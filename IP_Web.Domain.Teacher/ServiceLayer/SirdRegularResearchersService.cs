@@ -8,11 +8,14 @@ using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using System.Web;
 using IP_Web.Domain.Service.Report;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class SirdRegularResearchersService : ReadOnlyReportService<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdRegularResearchersService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdRegularResearchersService() : base(new SirdRegularResearchers())
         {
         }

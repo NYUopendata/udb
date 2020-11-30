@@ -9,6 +9,7 @@ using IP_Web.Domain.Teacher.ServiceLayer.PageParameter;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,9 +20,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class SirdFullTeacherArrearsService : ReadOnlyReportService<SirdFullTeacherArrearsViewModel, OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW>, ISirdFullTeacherArrearsService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
 
         public SirdFullTeacherArrearsService(
             ISirdFullTeacherArrears sirdFullTeacherArrears
+             , IReportDisplayFormService reportDisplayFormService
             , SirdFullTeacherArrearsDefinitionCollection sirdFullTeacherArrearsDefinitionCollection
             ) : base(sirdFullTeacherArrears, sirdFullTeacherArrearsDefinitionCollection)
         {

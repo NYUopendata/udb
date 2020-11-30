@@ -12,40 +12,41 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class SirdUniversityFullTeacherLvUpAndRateService : ReadOnlyReportService<SirdUniversityFullTeacherLvUpAndRateViewModel, OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW>, ISirdUniversityFullTeacherLvUpAndRateService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdUniversityFullTeacherLvUpAndRateService(
             ISirdUniversityFullTeacherLvUpAndRate sirdUniversityFullTeacherLvUpAndRate
+             , IReportDisplayFormService reportDisplayFormService
             , SirdUniversityFullTeacherLvUpAndRateDefinitionCollection sirdUniversityFullTeacherLvUpAndRateDefinitionCollection
             ) : base(sirdUniversityFullTeacherLvUpAndRate, sirdUniversityFullTeacherLvUpAndRateDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new
-            string[] {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"是否為教育部全部授權自審學校", "專任教師升等方式", "專任教師申請升等之人數(A)"
-                        , "專任教師通過升等之各職級人數-升等教授人數(B)"
-                        , "專任教師通過升等之各職級人數-升等副教授人數(C)"
-                        , "專任教師通過升等之各職級人數-升等助理教授人數(D)"
-                        , "專任教師通過升等之各職級人數-小計((E)=B+C+D)"
-                        , "專任教師通過升等比率(%)(F)=(E/A)*100%"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR","BUILD_TYPE_NAME","UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-						//,"ISCED_ID", "ISCED_NAME"
-                        ,"D_5_COUNT","D_6_COUNT","D_7_COUNT"
-                        ,"D_8_COUNT","D_9_COUNT","D_10_COUNT"
-                        ,"D_11_COUNT","D_12_COUNT"
-                                       };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

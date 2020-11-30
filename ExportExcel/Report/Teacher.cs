@@ -7,6 +7,8 @@ using IP_Web.Domain.Teacher.OpenData;
 using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -144,9 +146,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatRegularTeacher";
             IStatRegularTeacher IServcie = new StatRegularTeacher();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatRegularTeacherDefinitionCollection DefinitionCollection = new StatRegularTeacherDefinitionCollection();
 
-            var DataService = new StatRegularTeacherService(IServcie, DefinitionCollection);
+            var DataService = new StatRegularTeacherService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -168,9 +171,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatUniversityRegularTeacher";
             IStatUniversityRegularTeacher IServcie = new StatUniversityRegularTeacher();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatUniversityRegularTeacherDefinitionCollection DefinitionCollection = new StatUniversityRegularTeacherDefinitionCollection();
 
-            var DataService = new StatUniversityRegularTeacherService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityRegularTeacherService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -192,9 +196,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatPartTimeTeacher";
             IStatPartTimeTeacher IServcie = new StatPartTimeTeacher();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatPartTimeTeacherDefinitionCollection DefinitionCollection = new StatPartTimeTeacherDefinitionCollection();
 
-            var DataService = new StatPartTimeTeacherService(IServcie, DefinitionCollection);
+            var DataService = new StatPartTimeTeacherService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -216,9 +221,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatUniversityPartTimeTeacher";
             IStatUniversityPartTimeTeacher IServcie = new StatUniversityPartTimeTeacher();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatUniversityPartTimeTeacherDefinitionCollection DefinitionCollection = new StatUniversityPartTimeTeacherDefinitionCollection();
 
-            var DataService = new StatUniversityPartTimeTeacherService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityPartTimeTeacherService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -240,9 +246,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatForeignTeacher";
             IStatForeignTeacher IServcie = new StatForeignTeacher();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatForeignTeacherDefinitionCollection DefinitionCollection = new StatForeignTeacherDefinitionCollection();
 
-            var DataService = new StatForeignTeacherService(IServcie, DefinitionCollection);
+            var DataService = new StatForeignTeacherService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -264,9 +271,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdRegularTeacherClassHour";
             ISirdRegularTeacherClassHour IServcie = new SirdRegularTeacherClassHour();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdRegularTeacherClassHourDefinitionCollection DefinitionCollection = new SirdRegularTeacherClassHourDefinitionCollection();
 
-            var DataService = new SirdRegularTeacherClassHourService(IServcie, DefinitionCollection);
+            var DataService = new SirdRegularTeacherClassHourService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -288,9 +296,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatForeignTeacherUniversity";
             IStatForeignTeacherUniversity IServcie = new StatForeignTeacherUniversity();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatForeignTeacherUniversityDefinitionCollection DefinitionCollection = new StatForeignTeacherUniversityDefinitionCollection();
 
-            var DataService = new StatForeignTeacherUniversityService(IServcie, DefinitionCollection);
+            var DataService = new StatForeignTeacherUniversityService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -312,9 +321,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdUniversityRegularTeacherClassHour";
             ISirdUniversityRegularTeacherClassHour IServcie = new SirdUniversityRegularTeacherClassHour();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdUniversityRegularTeacherClassHourDefinitionCollection DefinitionCollection = new SirdUniversityRegularTeacherClassHourDefinitionCollection();
 
-            var DataService = new SirdUniversityRegularTeacherClassHourService(IServcie, DefinitionCollection);
+            var DataService = new SirdUniversityRegularTeacherClassHourService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -336,9 +346,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatUniversityTeacherStudentRatio";
             IStatUniversityTeacherStudentRatio IServcie = new StatUniversityTeacherStudentRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatUniversityTeacherStudentRatioDefinitionCollection DefinitionCollection = new StatUniversityTeacherStudentRatioDefinitionCollection();
 
-            var DataService = new StatUniversityTeacherStudentRatioService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityTeacherStudentRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -360,9 +371,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatUniversityRegularTeacherYearRatio";
             IStatUniversityRegularTeacherYearRatio IServcie = new StatUniversityRegularTeacherYearRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatUniversityRegularTeacherYearRatioDefinitionCollection DefinitionCollection = new StatUniversityRegularTeacherYearRatioDefinitionCollection();
 
-            var DataService = new StatUniversityRegularTeacherYearRatioService(IServcie, DefinitionCollection);
+            var DataService = new StatUniversityRegularTeacherYearRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -384,9 +396,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdEmplotmentCounselor";
             ISirdEmplotmentCounselor IServcie = new SirdEmplotmentCounselor();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdEmplotmentCounselorDefinitionCollection DefinitionCollection = new SirdEmplotmentCounselorDefinitionCollection();
 
-            var DataService = new SirdEmplotmentCounselorService(IServcie, DefinitionCollection);
+            var DataService = new SirdEmplotmentCounselorService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -408,9 +421,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdUniversityFullTeacherLvUpAndRate";
             ISirdUniversityFullTeacherLvUpAndRate IServcie = new SirdUniversityFullTeacherLvUpAndRate();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdUniversityFullTeacherLvUpAndRateDefinitionCollection DefinitionCollection = new SirdUniversityFullTeacherLvUpAndRateDefinitionCollection();
 
-            var DataService = new SirdUniversityFullTeacherLvUpAndRateService(IServcie, DefinitionCollection);
+            var DataService = new SirdUniversityFullTeacherLvUpAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -432,9 +446,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdUniversityOutsideTeacherAndRate";
             ISirdUniversityOutsideTeacherAndRate IServcie = new SirdUniversityOutsideTeacherAndRate();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdUniversityOutsideTeacherAndRateDefinitionCollection DefinitionCollection = new SirdUniversityOutsideTeacherAndRateDefinitionCollection();
 
-            var DataService = new SirdUniversityOutsideTeacherAndRateService(IServcie, DefinitionCollection);
+            var DataService = new SirdUniversityOutsideTeacherAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -456,9 +471,10 @@ namespace ExportExcel.Report
         {
             ReportID = "MoePrivateUniversityInsideRegularTeacherPayAndRate";
             IMoePrivateUniversityInsideRegularTeacherPayAndRate IServcie = new MoePrivateUniversityInsideRegularTeacherPayAndRate();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection();
 
-            var DataService = new MoePrivateUniversityInsideRegularTeacherPayAndRateService(IServcie, DefinitionCollection);
+            var DataService = new MoePrivateUniversityInsideRegularTeacherPayAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -480,9 +496,10 @@ namespace ExportExcel.Report
         {
             ReportID = "MoeUniversityOutsideRegularTeacherPayAndRate";
             IMoeUniversityOutsideRegularTeacherPayAndRate IServcie = new MoeUniversityOutsideRegularTeacherPayAndRate();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection();
 
-            var DataService = new MoeUniversityOutsideRegularTeacherPayAndRateService(IServcie, DefinitionCollection);
+            var DataService = new MoeUniversityOutsideRegularTeacherPayAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -504,9 +521,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdUniversityUnqualifiedAcadDirector";
             ISirdUniversityUnqualifiedAcadDirector IServcie = new SirdUniversityUnqualifiedAcadDirector();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdUniversityUnqualifiedAcadDirectorDefinitionCollection DefinitionCollection = new SirdUniversityUnqualifiedAcadDirectorDefinitionCollection();
 
-            var DataService = new SirdUniversityUnqualifiedAcadDirectorService(IServcie, DefinitionCollection);
+            var DataService = new SirdUniversityUnqualifiedAcadDirectorService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

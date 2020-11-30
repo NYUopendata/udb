@@ -9,14 +9,18 @@ using IP_Web.Domain.Service.Report;
 using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class StatUniversityRegularTeacherYearRatioService : ReadOnlyReportService<StatUniversityRegularTeacherYearRatioViewModel, OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW>
         , IStatUniversityRegularTeacherYearRatioService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public StatUniversityRegularTeacherYearRatioService(
             IStatUniversityRegularTeacherYearRatio statUniversityRegularTeacherYearRatio
+             , IReportDisplayFormService reportDisplayFormService
             , StatUniversityRegularTeacherYearRatioDefinitionCollection statUniversityRegularTeacherYearRatioDefinitionCollection
             ) : base(statUniversityRegularTeacherYearRatio, statUniversityRegularTeacherYearRatioDefinitionCollection)
         {
