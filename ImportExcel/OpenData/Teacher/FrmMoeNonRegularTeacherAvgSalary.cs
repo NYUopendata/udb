@@ -163,7 +163,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = Math.Round(Salary, 0, MidpointRounding.AwayFromZero).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "PROF", AVG_SALARY = cellValue });
                         continue;
@@ -173,7 +173,7 @@ namespace ImportExcel.OpenData.Teacher
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("PROF")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2, MidpointRounding.AwayFromZero)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("PROF")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
@@ -183,7 +183,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = Math.Round(Salary, 0, MidpointRounding.AwayFromZero).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "AP", AVG_SALARY = cellValue });
                         continue;
@@ -193,7 +193,7 @@ namespace ImportExcel.OpenData.Teacher
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("AP")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2, MidpointRounding.AwayFromZero)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("AP")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
@@ -203,7 +203,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = Math.Round(Salary, 0, MidpointRounding.AwayFromZero).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "ASST_PROF", AVG_SALARY = cellValue });
                         continue;
@@ -213,7 +213,7 @@ namespace ImportExcel.OpenData.Teacher
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("ASST_PROF")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2, MidpointRounding.AwayFromZero)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("ASST_PROF")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
@@ -223,7 +223,7 @@ namespace ImportExcel.OpenData.Teacher
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師平均支給數額"))
                     {
                         if (decimal.TryParse(cellValue, out decimal Salary))
-                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = Math.Round(Salary, 0).ToString("#,0") });
+                            objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = Math.Round(Salary, 0, MidpointRounding.AwayFromZero).ToString("#,0") });
                         else
                             objRequirement.AvgSalaryInfoList.Add(new AvgSalaryInfo { CONTRACT_RANK = "INSTRUCTOR", AVG_SALARY = cellValue });
                         continue;
@@ -233,7 +233,7 @@ namespace ImportExcel.OpenData.Teacher
                         if (objRequirement.AvgSalaryInfoList.Any(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")))
                         {
                             if (decimal.TryParse(cellValue, out decimal SalaryRatio))
-                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2)).ToString();
+                                objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = (Math.Round(SalaryRatio * 100, 2, MidpointRounding.AwayFromZero)).ToString();
                             else
                                 objRequirement.AvgSalaryInfoList.Where(x => x.CONTRACT_RANK.Equals("INSTRUCTOR")).SingleOrDefault().AVG_RATIO = cellValue;
                         }
