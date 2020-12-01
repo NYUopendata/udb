@@ -138,13 +138,12 @@
     //$('button').on('click', AjaxCorrect(qcTeacherKey, page));
         function RefreshPage() {
             var page = $("#PageNumber").val();
-            alert(page);
-        $.ajax({
-            url: '@Url.Action("Read", Model.ControllerName)',
-            data: {
-                PageNumber:page,
-                FilterParameters: GetFilterValue(page)
-            },
+            $.ajax({
+                url: '@Url.Action("Read", Model.ControllerName)',
+                data: {
+                    PageNumber: page,
+                    FilterParameters: GetFilterValue(page)
+                },
                 type: "POST",
                 traditional: true,
                 async: true,
@@ -175,7 +174,7 @@
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
                     type: "POST",
-                    headers:{__RequestVerificationToken: token,},
+                    headers: { __RequestVerificationToken: AntiForgeryToken(),},
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
@@ -241,7 +240,6 @@
 
         function PermissionReset(UserId) {
             var form = $('#__AjaxAntiForgeryForm');
-            var token = $('input[name="__RequestVerificationToken"]', form).val();
             var $btn = $(".btn btn-success");
                     $.ajax({
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
