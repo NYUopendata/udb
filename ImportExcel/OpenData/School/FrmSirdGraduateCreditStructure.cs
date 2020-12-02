@@ -104,6 +104,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<SIRD_GRADUATE_CREDIT_STRUCTURE> requirementList = new List<SIRD_GRADUATE_CREDIT_STRUCTURE>();
+            string[] areaId= IPEntities.GetsysKey("SEQ_RPT", ISheet.LastRowNum);
             int rowIndex = 1;
             while (rows.MoveNext())
             {
@@ -246,7 +247,7 @@ namespace ImportExcel.OpenData
                     Console.WriteLine($"資料列：{rowIndex},學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學院名稱：{objRequirement.COLLAGE_NAME}" +
                         $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID},資料列重覆");
                 }
-
+                objRequirement.AreaId = areaId[rowIndex-1];
                 requirementList.Add(objRequirement);
                 rowIndex++;
             }
@@ -273,6 +274,7 @@ namespace ImportExcel.OpenData
                     dr["CREDIT_STRUCTURE_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
                     dr["CREDIT_STRUCTURE_SERIAL_KEY"] = 1;
                     dr["YEAR"] = data.YEAR;
+                    dr["AREA_ID"] = data.AreaId;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
                     dr["COLLAGE_NAME"] = data.COLLAGE_NAME;
@@ -319,6 +321,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("AREA_ID");
             return obj;
         }
     }
