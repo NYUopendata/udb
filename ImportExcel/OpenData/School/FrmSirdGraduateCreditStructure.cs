@@ -241,7 +241,7 @@ namespace ImportExcel.OpenData
                         $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制代碼：{objRequirement.SYSTEM_ID},錯誤原因：畢業總學分等於0");
                 }
 
-                if(requirementList.Any(x=>x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.DEPARTMENT_ID==objRequirement.DEPARTMENT_ID && x.DEPARTMENT_NAME==objRequirement.DEPARTMENT_NAME&&x.SYSTEM_ID==objRequirement.SYSTEM_ID))
+                if(requirementList.Any(x=>x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.ISCED_ID==objRequirement.ISCED_ID && x.DEPARTMENT_NAME==objRequirement.DEPARTMENT_NAME&&x.SYSTEM_ID==objRequirement.SYSTEM_ID))
                     {
                     Console.WriteLine($"資料列：{rowIndex},學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學院名稱：{objRequirement.COLLAGE_NAME}" +
                         $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID},資料列重覆");
