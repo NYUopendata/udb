@@ -15,7 +15,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         }
 
         [Display(Name = "識別碼")]
-        public string YEAR;
+        public int YEAR;
 
         [Display(Name = "識別碼")]
         public string SEMESTER;
