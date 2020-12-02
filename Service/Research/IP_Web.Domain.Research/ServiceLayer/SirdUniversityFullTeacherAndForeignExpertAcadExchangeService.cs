@@ -8,11 +8,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : ReadOnlyReportService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())
         {
         }

@@ -12,28 +12,42 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdPatentAndAuthorizedCountRatioService : ReadOnlyReportService<SirdPatentAndAuthorizedCountRatioViewModel, OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW>, ISirdPatentAndAuthorizedCountRatioService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdPatentAndAuthorizedCountRatioService(
             ISirdPatentAndAuthorizedCountRatio sirdPatentAndAuthorizedCountRatio
+             , IReportDisplayFormService reportDisplayFormService
             , SirdPatentAndAuthorizedCountRatioDefinitionCollection sirdPatentAndAuthorizedCountRatioDefinitionCollection
             ) : base(sirdPatentAndAuthorizedCountRatio, sirdPatentAndAuthorizedCountRatioDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "中華民國有實體審查小計",  "中華民國有實體審查專利公告數",  "中華民國有實體審查新品種數", "美國專利公告數","其他國家有實體審查小計","其他國家有實體審查專利公告數","其他國家有實體審查新品種數", "已授權小計", "已授權專利公告數", "已授權新品種數"
-                   };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Roc_Total", "Roc_Patent", "Roc_New_Item", "Us_Total", "Other_Total", "Other_Patent", "Other_New_Item", "Authorised_Total", "Authorised_Patent", "Authorised_New_Item", };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

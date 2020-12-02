@@ -12,28 +12,42 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdIntellectualPropertyUseService : ReadOnlyReportService<SirdIntellectualPropertyUseViewModel, OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW>, ISirdIntellectualPropertyUseService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdIntellectualPropertyUseService(
             ISirdIntellectualPropertyUse sirdIntellectualPropertyUse
+             , IReportDisplayFormService reportDisplayFormService
             , SirdIntellectualPropertyUseDefinitionCollection sirdIntellectualPropertyUseDefinitionCollection
             ) : base(sirdIntellectualPropertyUse, sirdIntellectualPropertyUseDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]  { FormName,"年度", "設立別", "學校類別","學校統計處代碼", "學校名稱", "須繳交科發基金之現金金額(單位：元)-科技部", "須繳交科發基金之現金金額(單位：元)-經濟部", "須繳交科發基金之現金金額(單位：元)-中研院","須繳交科發基金之現金金額(單位：元)-其他部會"
-                    , "不須繳交科發基金之現金金額(單位：元)" };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE", "UNIVERSITY_ID", "UNIVERSITY_NAME", "Tech_Dollar", "Economic_Dollar", "Research_Total", "Other_Total", "Non_Total" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

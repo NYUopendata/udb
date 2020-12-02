@@ -7,6 +7,8 @@ using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -106,9 +108,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdIndustryCooperativeResearchProjectRatio";
             ISirdIndustryCooperativeResearchProjectRatio IServcie = new SirdIndustryCooperativeResearchProjectRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdIndustryCooperativeResearchProjectRatioDefinitionCollection DefinitionCollection = new SirdIndustryCooperativeResearchProjectRatioDefinitionCollection();
 
-            var DataService = new SirdIndustryCooperativeResearchProjectRatioService(IServcie, DefinitionCollection);
+            var DataService = new SirdIndustryCooperativeResearchProjectRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -130,9 +133,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdIndustryCooperativeResearchProject";
             ISirdIndustryCooperativeResearchProject IServcie = new SirdIndustryCooperativeResearchProject();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdIndustryCooperativeResearchProjectDefinitionCollection DefinitionCollection = new SirdIndustryCooperativeResearchProjectDefinitionCollection();
 
-            var DataService = new SirdIndustryCooperativeResearchProjectService(IServcie, DefinitionCollection);
+            var DataService = new SirdIndustryCooperativeResearchProjectService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -154,9 +158,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdPatentAndAuthorizedCountRatio";
             ISirdPatentAndAuthorizedCountRatio IServcie = new SirdPatentAndAuthorizedCountRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdPatentAndAuthorizedCountRatioDefinitionCollection DefinitionCollection = new SirdPatentAndAuthorizedCountRatioDefinitionCollection();
 
-            var DataService = new SirdPatentAndAuthorizedCountRatioService(IServcie, DefinitionCollection);
+            var DataService = new SirdPatentAndAuthorizedCountRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -178,9 +183,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdIntellectualPropertyUse";
             ISirdIntellectualPropertyUse IServcie = new SirdIntellectualPropertyUse();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdIntellectualPropertyUseDefinitionCollection DefinitionCollection = new SirdIntellectualPropertyUseDefinitionCollection();
 
-            var DataService = new SirdIntellectualPropertyUseService(IServcie, DefinitionCollection);
+            var DataService = new SirdIntellectualPropertyUseService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -201,9 +207,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdRegularTeacherSurveyProjectFunds";
             ISirdRegularTeacherSurveyProjectFunds IServcie = new SirdRegularTeacherSurveyProjectFunds();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdRegularTeacherSurveyProjectFundsDefinitionCollection DefinitionCollection = new SirdRegularTeacherSurveyProjectFundsDefinitionCollection();
 
-            var DataService = new SirdRegularTeacherSurveyProjectFundsService(IServcie, DefinitionCollection);
+            var DataService = new SirdRegularTeacherSurveyProjectFundsService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

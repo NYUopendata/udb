@@ -7,12 +7,15 @@ using IP_Web.Domain.Research.ServiceLayer.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdIndustryCooperativeResearchProjectCaseService : ReadOnlyReportService<SirdIndustryCooperativeResearchProjectCaseViewModel, OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW>
         , ISirdIndustryCooperativeResearchProjectCaseService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdIndustryCooperativeResearchProjectCaseService() : base(new SirdIndustryCooperativeResearchProjectCase())
         {
         }

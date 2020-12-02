@@ -8,12 +8,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
     public class SirdUniversityRegularTeacherActivitiesService : ReadOnlyReportService<SirdUniversityRegularTeacherActivitiesViewModel, OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW>
         , ISirdUniversityRegularTeacherActivitiesService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdUniversityRegularTeacherActivitiesService() : base(new SirdUniversityRegularTeacherActivities())
         {
         }
