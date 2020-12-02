@@ -12,33 +12,42 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdGraduateEarnService : ReadOnlyReportService<SirdGraduateEarnViewModel, OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW>
         , ISirdGraduateEarnService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdGraduateEarnService(
             ISirdGraduateEarn sirdGraduateEarn
+              , IReportDisplayFormService reportDisplayFormService
             , SirdGraduateEarnDefinitionCollection sirdGraduateEarnDefinitionCollection
             ) : base(sirdGraduateEarn, sirdGraduateEarnDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]   {FormName
-            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","系所代碼","系所名稱","學制班別(日間)"
-                        ,"畢業專業學分數","畢業通識/共同學分數","畢業實習學分數","畢業其他畢業學分數","畢業總學分數"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","ISCED_ID","ISCED_NAME","HEIP_SYSTEM_NAME"
-                        , "PROFESSION", "COMMON","PRACTICE","OTHER","TOTAL"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

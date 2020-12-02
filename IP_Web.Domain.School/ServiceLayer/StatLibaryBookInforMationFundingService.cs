@@ -9,13 +9,17 @@ using System.Web;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class StatLibaryBookInforMationFundingService : ReadOnlyReportService<StatLibaryBookInforMationFundingViewModel, OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW>, IStatLibaryBookInforMationFundingService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public StatLibaryBookInforMationFundingService(
             IStatLibaryBookInforMationFunding statLibaryBookInforMationFunding
+              , IReportDisplayFormService reportDisplayFormService
             , StatLibaryBookInforMationFundingDefinitionCollection statLibaryBookInforMationFundingDefinitionCollection
             ) : base(statLibaryBookInforMationFunding, statLibaryBookInforMationFundingDefinitionCollection)
         {

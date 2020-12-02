@@ -12,44 +12,41 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdTuitionTollCollegeService : ReadOnlyReportService<SirdTuitionTollCollegeViewModel, OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW>, ISirdTuitionTollCollegeService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdTuitionTollCollegeService(
             ISirdTuitionTollCollege sirdTuitionTollCollege
+              , IReportDisplayFormService reportDisplayFormService
             , SirdTuitionTollCollegeDefinitionCollection sirdTuitionTollCollegeDefinitionCollection
             ) : base(sirdTuitionTollCollege, sirdTuitionTollCollegeDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName
-            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-醫學系"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-牙醫學系"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-醫學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-工學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-理農學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-商學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-文法學院"
-                        ,"日間學制學士班學雜費收費基準(單位：元)-其他"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-工業類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-商管類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-醫護類"
-                        ,"日間學制副學士學雜費收費基準(五專後2年、二專)(單位：元)-其他"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

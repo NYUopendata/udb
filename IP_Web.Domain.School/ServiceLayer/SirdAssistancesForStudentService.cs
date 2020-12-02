@@ -12,39 +12,41 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class SirdAssistancesForStudentService : ReadOnlyReportService<SirdAssistancesForStudentViewModel, OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW>, ISirdAssistancesForStudentService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public SirdAssistancesForStudentService(
             ISirdAssistancesForStudent sirdAssistancesForStudent
+              , IReportDisplayFormService reportDisplayFormService
             , SirdAssistancesForStudentDefinitionCollection sirdAssistancesForStudentDefinitionCollection
             ) : base(sirdAssistancesForStudent, sirdAssistancesForStudentDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName
-                        ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                        , "在學學生數-小計"
-                        , "在學學生數-男"
-                        , "在學學生數-女"
-                        , "獲弱勢學生助學計畫補助之受惠學生人數-小計"
-                        , "獲弱勢學生助學計畫補助之受惠學生人數-男"
-                        , "獲弱勢學生助學計畫補助之受惠學生人數-女"
-                        , "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率(‰)"
-                     };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    , "TOTAL", "MALE", "FEMALE"
-                    , "VULNERABLE_TOTAL", "VULNERABLE_MALE", "VULNERABLE_FEMALE"
-                    , "VULNERABLE_FINANCIAL_AD_RATE" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

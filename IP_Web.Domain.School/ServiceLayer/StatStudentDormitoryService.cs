@@ -12,41 +12,42 @@ using IP_Web.Domain.School.ServiceLayer.ToruCard;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class StatStudentDormitoryService : ReadOnlyReportService<StatStudentDormitoryViewModel, OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW>, IStatStudentDormitoryService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public StatStudentDormitoryService(
             IStatStudentDormitory statStudentDormitory
+              , IReportDisplayFormService reportDisplayFormService
         , StatStudentDormitoryDefinitionCollection statStudentDormitoryDefinitionCollection
             ) : base(statStudentDormitory, statStudentDormitoryDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[]  {FormName,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱","縣市別"
-                        ,"申請學校宿舍人數(A)","學生實際住宿情形-自有宿舍住宿人數-小計(B)","學生實際住宿情形-自有宿舍住宿人數-男","學生實際住宿情形-自有宿舍住宿人數-女"
-                        ,"學生實際住宿情形-學校租賃宿舍住宿人數-小計(C)","學生實際住宿情形-學校租賃宿舍住宿人數-男","學生實際住宿情形-學校租賃宿舍住宿人數-女"
-                        ,"學生校外租屋人數(107學年度新增)-小計(D)","學生校外租屋人數(107學年度新增)-男","學生校外租屋人數(107學年度新增)-女"
-                        ,"學校提供學生實際住宿之比率(%)E=(B+C)/（B+C+D）"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        ,"CITY"
-                        , "NUMBER_OF_APPLICANTS"
-                        , "OWNERS_RESIDENCE_TOTAL" , "OWNERS_RESIDENCE_MALE", "OWNERS_RESIDENCE_FEMALE"
-                        , "RENT_RESIDENCE_TOTAL", "RENT_RESIDENCE_MALE" , "RENT_RESIDENCE_FEMALE"
-                        , "OUTSIDE_RENT_RESIDENCE_TOTAL", "OUTSIDE_RENT_RESIDENCE_MALE" , "OUTSIDE_RENT_RESIDENCE_FEMALE"
-                        , "RESIDENCE_PERCENT"
-                };
-            return columnList;
-        }
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
 
+            return reportDisplayFormList.ToArray();
+        }
         public override string ExportSheetFormName => string.Empty;
 
         public override bool IsReportAuditOperator => true;

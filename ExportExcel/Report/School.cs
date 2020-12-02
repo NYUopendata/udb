@@ -7,6 +7,8 @@ using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -52,7 +54,7 @@ namespace ExportExcel.Report
         public void ExportBase(IReportExport _reportService)
         {
             //writeLog.Log(DateTime.Now+"-" + ReportID + "||" + ReportName, path);
-            IReportExport export = _reportService as IReportExport;
+            IReportExport export = _reportService as IReportExport;            
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
@@ -164,9 +166,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdTuitionTollCollege";
             ISirdTuitionTollCollege IServcie = new SirdTuitionTollCollege();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdTuitionTollCollegeDefinitionCollection DefinitionCollection = new SirdTuitionTollCollegeDefinitionCollection();
 
-            var DataService = new SirdTuitionTollCollegeService(IServcie, DefinitionCollection);
+            var DataService = new SirdTuitionTollCollegeService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -187,9 +190,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdRequiredElectiveSubjectEarn";
             ISirdRequiredElectiveSubjectEarn IServcie = new SirdRequiredElectiveSubjectEarn();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdRequiredElectiveSubjectEarnDefinitionCollection DefinitionCollection = new SirdRequiredElectiveSubjectEarnDefinitionCollection();
 
-            var DataService = new SirdRequiredElectiveSubjectEarnService(IServcie, DefinitionCollection);
+            var DataService = new SirdRequiredElectiveSubjectEarnService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -211,9 +215,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdGraduateEarn";
             ISirdGraduateEarn IServcie = new SirdGraduateEarn();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdGraduateEarnDefinitionCollection DefinitionCollection = new SirdGraduateEarnDefinitionCollection();
 
-            var DataService = new SirdGraduateEarnService(IServcie, DefinitionCollection);
+            var DataService = new SirdGraduateEarnService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -235,9 +240,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatLibary";
             IStatLibary IServcie = new StatLibary();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatLibaryDefinitionCollection DefinitionCollection = new StatLibaryDefinitionCollection();
 
-            var DataService = new StatLibaryService(IServcie, DefinitionCollection);
+            var DataService = new StatLibaryService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -259,9 +265,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatLibaryBookInforMationFunding";
             IStatLibaryBookInforMationFunding IServcie = new StatLibaryBookInforMationFunding();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatLibaryBookInforMationFundingDefinitionCollection DefinitionCollection = new StatLibaryBookInforMationFundingDefinitionCollection();
 
-            var DataService = new StatLibaryBookInforMationFundingService(IServcie, DefinitionCollection);
+            var DataService = new StatLibaryBookInforMationFundingService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -283,9 +290,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatSchoolBuildingsAndArea";
             IStatSchoolBuildingsAndArea IServcie = new StatSchoolBuildingsAndArea();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatSchoolBuildingsAndAreaDefinitionCollection DefinitionCollection = new StatSchoolBuildingsAndAreaDefinitionCollection();
 
-            var DataService = new StatSchoolBuildingsAndAreaService(IServcie, DefinitionCollection);
+            var DataService = new StatSchoolBuildingsAndAreaService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -307,9 +315,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatStudentDormitory";
             IStatStudentDormitory IServcie = new StatStudentDormitory();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatStudentDormitoryDefinitionCollection DefinitionCollection = new StatStudentDormitoryDefinitionCollection();
 
-            var DataService = new StatStudentDormitoryService(IServcie, DefinitionCollection);
+            var DataService = new StatStudentDormitoryService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -331,9 +340,10 @@ namespace ExportExcel.Report
         {
             ReportID = "StatAccommodationStatus";
             IStatAccommodationStatus IServcie = new StatAccommodationStatus();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             StatAccommodationStatusDefinitionCollection DefinitionCollection = new StatAccommodationStatusDefinitionCollection();
 
-            var DataService = new StatAccommodationStatusService(IServcie, DefinitionCollection);
+            var DataService = new StatAccommodationStatusService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -355,9 +365,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdAssistancesForStudent";
             ISirdAssistancesForStudent IServcie = new SirdAssistancesForStudent();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdAssistancesForStudentDefinitionCollection DefinitionCollection = new SirdAssistancesForStudentDefinitionCollection();
 
-            var DataService = new SirdAssistancesForStudentService(IServcie, DefinitionCollection);
+            var DataService = new SirdAssistancesForStudentService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -379,9 +390,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdAssistancesForStudentResource";
             ISirdAssistancesForStudentResource IServcie = new SirdAssistancesForStudentResource();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdAssistancesForStudentResourceDefinitionCollection DefinitionCollection = new SirdAssistancesForStudentResourceDefinitionCollection();
 
-            var DataService = new SirdAssistancesForStudentResourceService(IServcie, DefinitionCollection);
+            var DataService = new SirdAssistancesForStudentResourceService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -403,9 +415,10 @@ namespace ExportExcel.Report
         {
             ReportID = "MoeTuitionsFeesWavier";
             IMoeTuitionsFeesWavier IServcie = new MoeTuitionsFeesWavier();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             MoeTuitionsFeesWavierDefinitionCollection DefinitionCollection = new MoeTuitionsFeesWavierDefinitionCollection();
 
-            var DataService = new MoeTuitionsFeesWavierService(IServcie, DefinitionCollection);
+            var DataService = new MoeTuitionsFeesWavierService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -427,9 +440,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdSchoolFeesChargesStandards";
             ISirdSchoolFeesChargesStandards IServcie = new SirdSchoolFeesChargesStandards();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdSchoolFeesChargesStandardsDefinitionCollection DefinitionCollection = new SirdSchoolFeesChargesStandardsDefinitionCollection();
 
-            var DataService = new SirdSchoolFeesChargesStandardsService(IServcie, DefinitionCollection);
+            var DataService = new SirdSchoolFeesChargesStandardsService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -451,9 +465,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdCoursesAndRatio";
             ISirdCoursesAndRatio IServcie = new SirdCoursesAndRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdCoursesAndRatioDefinitionCollection DefinitionCollection = new SirdCoursesAndRatioDefinitionCollection();
 
-            var DataService = new SirdCoursesAndRatioService(IServcie, DefinitionCollection);
+            var DataService = new SirdCoursesAndRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -475,9 +490,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdDirectorAndSupervisorList";
             ISirdDirectorAndSupervisorList IServcie = new SirdDirectorAndSupervisorList();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdDirectorAndSupervisorListDefinitionCollection DefinitionCollection = new SirdDirectorAndSupervisorListDefinitionCollection();
 
-            var DataService = new SirdDirectorAndSupervisorListService(IServcie, DefinitionCollection);
+            var DataService = new SirdDirectorAndSupervisorListService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -499,9 +515,10 @@ namespace ExportExcel.Report
         {
             ReportID = "SirdIRWebsiteList";
             ISirdIRWebsiteList IServcie = new SirdIRWebsiteList();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             SirdIRWebsiteListDefinitionCollection DefinitionCollection = new SirdIRWebsiteListDefinitionCollection();
 
-            var DataService = new SirdIRWebsiteListService(IServcie, DefinitionCollection);
+            var DataService = new SirdIRWebsiteListService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -522,10 +539,11 @@ namespace ExportExcel.Report
         public void SirdSchoolEstablishForeighnLanguageTeaching()
         {
             ReportID = "SirdSchoolEstablishForeighnLanguageTeaching";
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             ISirdSchoolEstablishForeighnLanguageTeaching IServcie = new SirdSchoolEstablishForeighnLanguageTeaching();
             SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection DefinitionCollection = new SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection();
 
-            var DataService = new SirdSchoolEstablishForeighnLanguageTeachingService(IServcie, DefinitionCollection);
+            var DataService = new SirdSchoolEstablishForeighnLanguageTeachingService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

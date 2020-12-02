@@ -12,54 +12,42 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
     public class StatLibaryService : ReadOnlyReportService<StatLibaryViewModel, OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW>
         , IStatLibaryService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public StatLibaryService(
             IStatLibary statLibary
+              , IReportDisplayFormService reportDisplayFormService
             , StatLibaryDefinitionCollection statLibaryDefinitionCollection
             ) : base(statLibary, statLibaryDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
-
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] {FormName
-            ,"學年度", "設立別", "學校類別","學校統計處代碼", "學校名稱"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-總類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-哲學類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-宗教類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-自然科學類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-應用科學類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-社會科學類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-史地類(含世界史地類)"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-語言文學類"
-                    , "紙本圖書收藏冊數(冊)-中文紙本圖書-藝術類"
-                    ,"紙本圖書收藏冊數(冊)-外文紙本圖書"
-                    ,"期刊合訂本(未以紙本圖書編目)(冊)"
-                    ,"電子資料可使用量-線上資料庫(種)"
-                    ,"電子資料可使用量-光碟及其他類型資料庫(種)"
-                    ,"電子資料可使用量-電子期刊(種)"
-                    ,"電子資料可使用量-電子書(冊)"
-                    ,"視聽資料(件)"
-                    ,"現期書報(種)-報紙(種)","現期書報(種)期刊-中日文(種)","現期書報(種)期刊-西文(種)"
-                    ,"圖書館服務(人次)-圖書閱覽座位數"
-                    ,"圖書館服務(人次)-借閱人次(僅含紙本圖書及非書資料)"
-                    ,"圖書館服務(人次)-借閱冊次(僅含紙本圖書及非書資料)"
-                    ,"圖書館服務(人次)-線上及光碟資料庫(含電子書及電子期刊)檢索人次"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME", "D_5_COUNT", "D_6_COUNT", "D_7_COUNT", "D_8_COUNT", "D_9_COUNT"
-                        , "D_10_COUNT", "D_11_COUNT", "D_12_COUNT", "D_13_COUNT", "D_14_COUNT", "D_15_COUNT", "D_16_COUNT", "D_17_COUNT", "D_18_COUNT", "D_19_COUNT"
-                        , "D_20_COUNT" , "D_21_COUNT" , "D_22_COUNT" , "D_23_COUNT" , "D_24_COUNT" , "D_25_COUNT" , "D_26_COUNT", "D_27_COUNT"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;
