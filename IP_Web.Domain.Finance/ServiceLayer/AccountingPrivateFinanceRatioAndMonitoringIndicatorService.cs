@@ -9,44 +9,42 @@ using System.Web;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingPrivateFinanceRatioAndMonitoringIndicatorService : ReadOnlyReportService<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel, OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW>, IAccountingPrivateFinanceRatioAndMonitoringIndicatorService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public AccountingPrivateFinanceRatioAndMonitoringIndicatorService(
             IAccountingPrivateFinanceRatioAndMonitoringIndicator accountingPrivateFinanceRatioAndMonitoringIndicator
+            , IReportDisplayFormService reportDisplayFormService
         , AccountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection accountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection
             ) : base(accountingPrivateFinanceRatioAndMonitoringIndicator, accountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] { FormName, "學年度","設立別","學校類別" ,"學校統計處代碼", "學校名稱"
-                ,"營運能力-學雜費收入變動率燈號","營運能力-學雜費收入變動率(%)數值"
-                ,"營運能力-現金餘絀變動率燈號","營運能力-現金餘絀變動率(%)數值"
-                ,"營運能力-本期餘絀比率燈號","營運能力-本期餘絀比率(%)數值"
-                ,"償債能力-現金流量比率燈號","償債能力-現金流量比率(%)數值"
-                ,"償債能力-速動比率燈號"  ,"償債能力-速動比率(%)數值"
-                ,"償債能力-可用資金比率燈號"  ,"償債能力-可用資金比率(%)數值"
-                ,"財務結構-負債權益比率燈號","財務結構-負債權益比率(%)數值"
-                ,"其他-舉債指數"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    , "TUITION_INCOME_LIGHT", "TUITION_INCOME"
-                    , "CASH_SURPLUS_LIGHT", "CASH_SURPLUS"
-                    , "CURRENTT_SURPLUS_LIGHT", "CURRENTT_SURPLUS"
-                    , "CASH_FLOW_LIGHT", "CASH_FLOW"
-                    , "QUICK_RATIO_LIGHT", "QUICK_RATIO"
-                    ,"AVAILABLE_FUND_LIGHT","AVAILABLE_FUND"
-                    , "LIABILITIES_LIGHT", "LIABILITIES"
-                    , "DEBT_INDEX" };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

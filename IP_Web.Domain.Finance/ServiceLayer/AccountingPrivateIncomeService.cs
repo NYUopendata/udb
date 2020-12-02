@@ -12,45 +12,42 @@ using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingPrivateIncomeService : ReadOnlyReportService<AccountingPrivateIncomeViewModel, OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW>, IAccountingPrivateIncomeService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public AccountingPrivateIncomeService(
             IAccountingPrivateIncome accountingPrivateIncome
+                , IReportDisplayFormService reportDisplayFormService
         , AccountingPrivateIncomeDefinitionCollection accountingPrivateIncomeDefinitionCollection
             ) : base(accountingPrivateIncome, accountingPrivateIncomeDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校名稱"
-                        , "學雜費收入金額(單位：千元)", "學雜費收入(%)"
-                        ,"推廣及產學收入金額(單位：千元)","推廣及產學收入(%)"
-                        ,"補助收入金額(單位：千元)","補助收入(%)"
-                        ,"受贈收入金額(單位：千元)","受贈收入(%)"
-                        ,"利息收入金額(單位：千元)","利息收入(%)"
-                        ,"投資、基金及附屬機構收益金額(單位：千元)","投資、基金及附屬機構收益(%)"
-                        ,"其他收入金額(單位：千元)","其他收入(%)"
-                        ,"合計金額(單位：千元)","合計(%)"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                    , "TUITION", "TUITION_PERCENT"
-                    , "INDUSTRY", "INDUSTRY_PERCENT"
-                    , "GRANTS", "GRANTS_PERCENT"
-                    , "RECEIVED", "RECEIVED_PERCENT"
-                    , "INTEREST", "INTEREST_PERCENT"
-                    , "INVEST", "INVEST_PERCENT"
-                    , "OTHER", "OTHER_PERCENT"
-                    , "TOTAL", "TOTAL_PERCENT"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

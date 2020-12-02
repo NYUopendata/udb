@@ -7,6 +7,8 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using IP_Web.Domain.Service.Interface;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -144,9 +146,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingCashFlowsStatement";
             IAccountingCashFlowsStatement IServcie = new AccountingCashFlowsStatement();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingCashFlowsStatementDefinitionCollection DefinitionCollection = new AccountingCashFlowsStatementDefinitionCollection();
 
-            var DataService = new AccountingCashFlowsStatementService(IServcie, DefinitionCollection);
+            var DataService = new AccountingCashFlowsStatementService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -168,9 +171,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingTuitionsFeesIncome";
             IAccountingTuitionsFeesIncome IServcie = new AccountingTuitionsFeesIncome();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingTuitionsFeesIncomeDefinitionCollection DefinitionCollection = new AccountingTuitionsFeesIncomeDefinitionCollection();
 
-            var DataService = new AccountingTuitionsFeesIncomeService(IServcie, DefinitionCollection);
+            var DataService = new AccountingTuitionsFeesIncomeService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -192,9 +196,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingBalanceSheet";
             IAccountingBalanceSheet IServcie = new AccountingBalanceSheet();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingBalanceSheetDefinitionCollection DefinitionCollection = new AccountingBalanceSheetDefinitionCollection();
 
-            var DataService = new AccountingBalanceSheetService(IServcie, DefinitionCollection);
+            var DataService = new AccountingBalanceSheetService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -216,9 +221,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingFinanceUrl";
             IAccountingFinanceUrl IServcie = new AccountingFinanceUrl();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingFinanceUrlDefinitionCollection DefinitionCollection = new AccountingFinanceUrlDefinitionCollection();
 
-            var DataService = new AccountingFinanceUrlService(IServcie, DefinitionCollection);
+            var DataService = new AccountingFinanceUrlService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -240,9 +246,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPublicFinanceRatio";
             IAccountingPublicFinanceRatio IServcie = new AccountingPublicFinanceRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPublicFinanceRatioDefinitionCollection DefinitionCollection = new AccountingPublicFinanceRatioDefinitionCollection();
 
-            var DataService = new AccountingPublicFinanceRatioService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPublicFinanceRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -264,9 +271,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPublicFinancialStatusFollowUp";
             IAccountingPublicFinancialStatusFollowUp IServcie = new AccountingPublicFinancialStatusFollowUp();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPublicFinancialStatusFollowUpDefinitionCollection DefinitionCollection = new AccountingPublicFinancialStatusFollowUpDefinitionCollection();
 
-            var DataService = new AccountingPublicFinancialStatusFollowUpService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPublicFinancialStatusFollowUpService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -288,9 +296,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateCashFlowsStatement";
             IAccountingCashFlowsStatement IServcie = new AccountingCashFlowsStatement();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateCashFlowsStatementDefinitionCollection DefinitionCollection = new AccountingPrivateCashFlowsStatementDefinitionCollection();
 
-            var DataService = new AccountingPrivateCashFlowsStatementService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateCashFlowsStatementService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -312,9 +321,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateTuitionsFeesIncome";
             IAccountingTuitionsFeesIncome IServcie = new AccountingTuitionsFeesIncome();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateTuitionsFeesIncomeDefinitionCollection DefinitionCollection = new AccountingPrivateTuitionsFeesIncomeDefinitionCollection();
 
-            var DataService = new AccountingPrivateTuitionsFeesIncomeService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateTuitionsFeesIncomeService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -336,9 +346,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateBalanceSheet";
             IAccountingBalanceSheet IServcie = new AccountingBalanceSheet();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateBalanceSheetDefinitionCollection DefinitionCollection = new AccountingPrivateBalanceSheetDefinitionCollection();
 
-            var DataService = new AccountingPrivateBalanceSheetService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateBalanceSheetService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -360,9 +371,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateFinanceUrl";
             IAccountingFinanceUrl IServcie = new AccountingFinanceUrl();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateFinanceUrlDefinitionCollection DefinitionCollection = new AccountingPrivateFinanceUrlDefinitionCollection(IServcie);
 
-            var DataService = new AccountingPrivateFinanceUrlService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateFinanceUrlService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -384,9 +396,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateFinanceRatio";
             IAccountingPrivateFinanceRatio IServcie = new AccountingPrivateFinanceRatio();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateFinanceRatioDefinitionCollection DefinitionCollection = new AccountingPrivateFinanceRatioDefinitionCollection();
 
-            var DataService = new AccountingPrivateFinanceRatioService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateFinanceRatioService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -408,9 +421,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateIncome";
             IAccountingPrivateIncome IServcie = new AccountingPrivateIncome();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateIncomeDefinitionCollection DefinitionCollection = new AccountingPrivateIncomeDefinitionCollection();
 
-            var DataService = new AccountingPrivateIncomeService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateIncomeService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -432,9 +446,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateCurrentExpenditure";
             IAccountingPrivateCurrentExpenditure IServcie = new AccountingPrivateCurrentExpenditure();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateCurrentExpenditureDefinitionCollection DefinitionCollection = new AccountingPrivateCurrentExpenditureDefinitionCollection();
 
-            var DataService = new AccountingPrivateCurrentExpenditureService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateCurrentExpenditureService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -456,9 +471,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateCapitalExpenditures";
             IAccountingPrivateCapitalExpenditures IServcie = new AccountingPrivateCapitalExpenditures();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateCapitalExpendituresDefinitionCollection DefinitionCollection = new AccountingPrivateCapitalExpendituresDefinitionCollection();
 
-            var DataService = new AccountingPrivateCapitalExpendituresService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateCapitalExpendituresService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -480,9 +496,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateFinancialStatusFollowUp";
             IAccountingPrivateFinancialStatusFollowUp IServcie = new AccountingPrivateFinancialStatusFollowUp();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateFinancialStatusFollowUpDefinitionCollection DefinitionCollection = new AccountingPrivateFinancialStatusFollowUpDefinitionCollection();
 
-            var DataService = new AccountingPrivateFinancialStatusFollowUpService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateFinancialStatusFollowUpService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -504,9 +521,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateBalanceOfPayments";
             IAccountingPrivateBalanceOfPayments IServcie = new AccountingPrivateBalanceOfPayments();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateBalanceOfPaymentsDefinitionCollection DefinitionCollection = new AccountingPrivateBalanceOfPaymentsDefinitionCollection();
 
-            var DataService = new AccountingPrivateBalanceOfPaymentsService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateBalanceOfPaymentsService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
@@ -528,9 +546,10 @@ namespace ExportExcel.Report
         {
             ReportID = "AccountingPrivateFinanceRatioAndMonitoringIndicator";
             IAccountingPrivateFinanceRatioAndMonitoringIndicator IServcie = new AccountingPrivateFinanceRatioAndMonitoringIndicator();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
             AccountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection DefinitionCollection = new AccountingPrivateFinanceRatioAndMonitoringIndicatorDefinitionCollection();
 
-            var DataService = new AccountingPrivateFinanceRatioAndMonitoringIndicatorService(IServcie, DefinitionCollection);
+            var DataService = new AccountingPrivateFinanceRatioAndMonitoringIndicatorService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

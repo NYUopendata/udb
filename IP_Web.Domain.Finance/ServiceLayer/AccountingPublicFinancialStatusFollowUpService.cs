@@ -12,38 +12,45 @@ using IP_Web.Domain.Finance.ServiceLayer.ToruCard;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingPublicFinancialStatusFollowUpService : ReadOnlyReportService<AccountingPublicFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW>
         , IAccountingPublicFinancialStatusFollowUpService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public AccountingPublicFinancialStatusFollowUpService(
             IAccountingPublicFinancialStatusFollowUp accountingPublicFinancialStatusFollowUp
+                , IReportDisplayFormService reportDisplayFormService
             , AccountingPublicFinancialStatusFollowUpDefinitionCollection accountingPublicFinancialStatusFollowUpDefinitionCollection
             ) : base(accountingPublicFinancialStatusFollowUp, accountingPublicFinancialStatusFollowUpDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] { FormName, "查核年度","設立別","學校類別" , "學校統計處代碼","學校名稱"
-                        , "受查範圍(年度)" , "未發現重大異常情形"
-                        , "建議改進事項(件)", "更正事項(件)","收回事項(件)"
-                        ,"查明事項(件)","其他事項(件)"
-                         ,"本部持續追蹤改善結果說明"
-                        ,"備註"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME","AUDIT_RANGE"
-                    , "NONE", "IMPROVE", "REVISE", "RECOVER", "INQUIRY"
-                        , "OTHER", "RESULT", "COMMENT"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
+
 
         public override string ExportSheetFormName => string.Empty;
 
@@ -89,5 +96,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             //card.UnitOfMeasurement = "%";
             return card;
         }
+
+   
     }
 }

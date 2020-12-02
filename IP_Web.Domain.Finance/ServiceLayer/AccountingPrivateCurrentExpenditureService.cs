@@ -12,45 +12,42 @@ using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
+using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
     public class AccountingPrivateCurrentExpenditureService : ReadOnlyReportService<AccountingPrivateCurrentExpenditureViewModel, OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW>, IAccountingPrivateCurrentExpenditureService
     {
+        private readonly IReportDisplayFormService _reportDisplayFormService;
+        protected readonly bool isNextVersionField;
         public AccountingPrivateCurrentExpenditureService(
             IAccountingPrivateCurrentExpenditure accountingPrivateCurrentExpenditure
+            , IReportDisplayFormService reportDisplayFormService
         , AccountingPrivateCurrentExpenditureDefinitionCollection accountingPrivateCurrentExpenditureDefinitionCollection
             ) : base(accountingPrivateCurrentExpenditure, accountingPrivateCurrentExpenditureDefinitionCollection)
         {
+            _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            return new string[] { FormName, "學年度","設立別","學校類別", "學校統計處代碼", "學校名稱"
-                        , "人事費支出(含退休撫卹+超額年金)金額(單位：千元)" , "人事費支出(含退休撫卹+超額年金)(%)"
-                        , "業務費(不含折舊及攤銷)金額(單位：千元)", "業務費(不含折舊及攤銷)(%)"
-                        ,"折舊及攤銷金額(單位：千元)","折舊及攤銷(%)"
-                        ,"獎學金支出金額(單位：千元)","獎學金支出(%)"
-                        ,"補助弱勢清寒學生之助學性支出金額(單位：千元)","補助弱勢清寒學生之助學性支出(%)"
-                        ," 建築物及設備之維護費用金額(單位：千元)"," 建築物及設備之維護費用(%)"
-                        ,"利息費用金額(單位：千元)","利息費用(%)"
-                        ,"各項投資、基金及附屬機構損失金額(單位：千元)","各項投資、基金及附屬機構損失(%)"
-                        ,"其他校務支出金額(單位：千元)","其他校務支出(%)"
-                        ,"合計金額(單位：千元)","合計(%)"
-                };
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+
+            reportDisplayFormList.Insert(0, FormName);
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            string[] columnList = { "YEAR", "BUILD_TYPE_NAME", "UNIVERSITY_TYPE_NAME", "UNIVERSITY_ID", "UNIVERSITY_NAME"
-                        , "PERSONNEL", "PERSONNEL_PERCENT", "AGENCY", "AGENCY_PERCENT"
-                        , "DEPRECIATION", "DEPRECIATION_PERCENT", "SCHOLARSHIP", "SCHOLARSHIP_PERCENT"
-                        , "SUBSIDIZE", "SUBSIDIZE_PERCENT", "MAINTENANCE", "MAINTENANCE_PERCENT"
-                        , "INTEREST_EXPENSE", "INTEREST_EXPENSE_PERCENT"
-                        , "INVESTMENT_LOSS", "INVESTMENT_LOSS_PERCENT"
-                        , "OTHER", "OTHER_PERCENT", "TOTAL", "TOTAL_PERCENT"
-                };
-            return columnList;
+            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
+            if (IsAuthenticated & isNextVersionField)
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+
+            return reportDisplayFormList.ToArray();
         }
 
         public override string ExportSheetFormName => string.Empty;

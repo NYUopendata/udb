@@ -179,6 +179,14 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
+      <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
+      <Name>IP_Web.DataAccess.IP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
+      <Project>{D6D53B91-8476-4536-871A-7E0279A8C07F}</Project>
+      <Name>IP_Web.Domain.ReportBase</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
       <Project>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</Project>
       <Name>IP_Web.Domain</Name>
@@ -198,6 +206,10 @@
     <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{BE47FB33-F35C-47FD-81B4-C0771B100D53}</Project>
       <Name>IP_Web.Domain.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
       <Project>{4746898B-E2AA-4486-906E-239C4017E4C0}</Project>
