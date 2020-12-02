@@ -18,7 +18,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度","係指學校決算經費之【年度】，國立學校會計年度，於每年1月1日開始，至同年12月31日止。"),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【國立】大學校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
-                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "基金名稱：","係指【基金名稱】。"),
+                new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：","係指【學校校名】。"),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學雜費收入占總收入比率(%)：","")
                 .AddSubDefinition(6,DefinitionNodeType.Sub,"學雜費收入占總收入比率＝學雜費收入／總收入")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"說明：學校收入來源中，仰賴學雜費收入之比率，比率愈高顯示學校越易受學生招生情形，影響整體收入。"),

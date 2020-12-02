@@ -9,7 +9,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.ViewModel
 {
     public class AccountingTuitionsFeesIncomeViewModel
     {
-        [Display(Name = "學年度")]
+        [Display(Name = "年度")]
         public int YEAR { get; set; }
 
         [Display(Name = "計算年度")]
