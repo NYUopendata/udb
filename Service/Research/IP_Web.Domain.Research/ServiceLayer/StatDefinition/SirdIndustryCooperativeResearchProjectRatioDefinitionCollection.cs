@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度[歷史資料]",OpenDataShardDefinition.YearDescription),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度[歷史資料]：",OpenDataShardDefinition.YearDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
@@ -35,7 +35,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(19,DefinitionNodeType.Sub,"2.經費：係指為每年3月統計學校前一年度承接其他部門資助之計畫經費。"),
                 new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root, "承接計畫總經費佔全校總經費比率(%)：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】占【全校總經費】之比率。"),
                 new OpenDataDefinition().BuildRootNode(21,DefinitionNodeType.Root, "專任教師每師平均承接計畫總經費：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】除以【全校專任教師數】。"),
-                new OpenDataDefinition().BuildRootNode(22,DefinitionNodeType.Root, "專任教師每師平均承接計畫總經費：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】除以【全校專任教師數】。"),
+
                 new OpenDataDefinition().BuildRootNode(23, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「研9.學校承接產學計畫經費表」、【教育部技職司技專校院校務資料庫】之「表14-1學校承接產學計畫經費與全校總經費資料表」提供，並以每年3月統計前一年度資料為主，其中專任教師數以前一年度10月15日為資料統計基準日。" ),
                 new OpenDataDefinition().BuildRootNode(24,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
