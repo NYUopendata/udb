@@ -62,7 +62,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(45,DefinitionNodeType.Sub,"●藍燈：指標比率數值介於20-40百分位數者。")
                 .AddSubDefinition(46,DefinitionNodeType.Sub,"●黃燈：指標比率數值介於40-60百分位數者。")
                 .AddSubDefinition(47,DefinitionNodeType.Sub,"●橙燈：指標比率數值介於60-80百分位數者。")
-                .AddSubDefinition(48,DefinitionNodeType.Sub,"●紅燈：指標比率數值介於80-100百分位數者。")
+                .AddSubDefinition(48,DefinitionNodeType.Sub,"●紅燈：指標比率數值介於80-100百分位數者。"),
          
                 new OpenDataDefinition().BuildRootNode(49, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
