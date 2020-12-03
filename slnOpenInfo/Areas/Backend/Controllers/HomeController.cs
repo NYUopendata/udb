@@ -8,39 +8,40 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using OpenData.Models;
+using OpenData.Areas.Backend.Models;
+using IP_Web.Service.ReportVerification.Interface;
+using IP_Web.Service.ReportVerification.ViewModel;
 
 namespace OpenData.Areas.Backend.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentService;
+        public HomeController(IQaOpenDataCurrentStatusService qaOpenDataCurrentService)
+        {
+            _qaOpenDataCurrentService = qaOpenDataCurrentService;
+        }
         // GET: Backend/Home
         [CreateMenu]
+        [HttpGet]
         public ActionResult Index()
         {
+            VerifyNotificatoinViewModel verifyNotification = new VerifyNotificatoinViewModel();
             if (User.IsUniversity())
             {
-                using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
-                {
-                    string universityKey = User.GetUserGroupUniversity();
-                    var query = (from qaOpendataStatFormCurrentStatus in db.QA_OPENDATA_STAT_FORM_CURRENT_STATUS.Where(x => x.UNIVERSITY_KEY.Equals(universityKey))
-                                 select new
-                                 {
-                                     FINISH_COUNT = qaOpendataStatFormCurrentStatus.FINISH_COUNT,
-                                     UNDONE_COUNT = qaOpendataStatFormCurrentStatus.UNDONE_COUNT
-                                 }).AsNoTracking().ToList();
-                    ViewData["FINISH_COUNT"] = query.FirstOrDefault().FINISH_COUNT;
-                    ViewData["UNDONE_COUNT"] = query.FirstOrDefault().UNDONE_COUNT; ;
-                    db.Dispose();
-                }
+                QaOpenDataCurrentStatusViewModel qaOpendataCurrentStatus=_qaOpenDataCurrentService.GetAll(x => x.UNIVERSITY_KEY==User.GetUserGroupUniversity()).FirstOrDefault();
+                verifyNotification.FinlishedCount = qaOpendataCurrentStatus.FINISH_COUNT;
+                verifyNotification.UnFinlishedCount = qaOpendataCurrentStatus.UNDONE_COUNT;
             }
-            return View();
+            return View(verifyNotification);
         }
 
+        [HttpGet]
         public ActionResult OperationManualDownload(string FileName)
         {
             if (string.IsNullOrEmpty(FileName))
                 return View("Index");
-            FileName = string.Format("{0}.pdf", FileName);
+            FileName =$"{FileName}.pdf";
             string Path = "Download\\OperationManual\\";
 
             Path = Path + FileName;

@@ -1,5 +1,7 @@
 ﻿@using OpenData.Helpers;
 @using OpenData.Models
+@using OpenData.Areas.Backend.Models;
+@model  VerifyNotificatoinViewModel
 @{
     ViewBag.Title = "教育部大專校院校務資訊公開平臺";
     Layout = "~/Areas/Backend/Views/Shared/AdminLayout.cshtml";
@@ -13,237 +15,234 @@
     @{
 
     }
-    @if (UserExtended.IsUniversity(User))
-    {
-        <div class="container">
-            <h1 class="text-center fontJhengHei">資訊公開檢核流程</h1>
-        </div>
-        <div class="container">
-            <h2 class="page-header fontJhengHei">Step 1: 下載操作流程手冊；資訊公開指標手冊；聯絡資訊</h2>
-            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108資訊公開檢核操作手冊" })">操作手冊下載 <i class="glyphicon glyphicon-file"></i></a>
-            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108年-資訊公開-手冊【網路版】" })">指標手冊下載 <i class="glyphicon glyphicon-file"></i></a>
-            <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108.12.11【資訊公開】第1階段之來源單位聯絡窗口" })">聯絡資訊下載 <i class="glyphicon glyphicon-file"></i></a>
-        </div>
-        <div class="container">
-            <h2 class="page-header fontJhengHei">Step 2: 第一階段公開表冊數據確認是否與資料提供單位一致</h2>
-            <div class="row margin-bottom">
-                <div class="col-xs-12">
-                    @{
-                        bool finish = false;
-                        string QaOpenDataStatFormButtonClass = "alert alert-info  fa-2x bg-info btn text-info center-block";
-                        if (int.Parse(ViewData["UNDONE_COUNT"].ToString()).Equals(0))
-                        {
-                            finish = true;
-                            QaOpenDataStatFormButtonClass = "alert alert-success  fa-2x bg-success btn text-success center-block";
-                        }
-
+    <div class="container">
+        <h1 class="text-center fontJhengHei">資訊公開檢核流程</h1>
+    </div>
+    <div class="container">
+        <h2 class="page-header fontJhengHei">Step 1: 下載操作流程手冊；資訊公開指標手冊；聯絡資訊</h2>
+        <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108資訊公開檢核操作手冊" })">操作手冊下載 <i class="glyphicon glyphicon-file"></i></a>
+        <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108年-資訊公開-手冊【網路版】" })">指標手冊下載 <i class="glyphicon glyphicon-file"></i></a>
+        <a class=" btn alert-success text-white fa-2x " href="@Url.RouteUrl( new { controller = "Home", action = "OperationManualDownload", FileName = "108.12.11【資訊公開】第1階段之來源單位聯絡窗口" })">聯絡資訊下載 <i class="glyphicon glyphicon-file"></i></a>
+    </div>
+    <div class="container">
+        <h2 class="page-header fontJhengHei">Step 2: 第一階段公開表冊數據確認是否與資料提供單位一致</h2>
+        <div class="row margin-bottom">
+            <div class="col-xs-12">
+                @{
+                    bool finish = false;
+                    string QaOpenDataStatFormButtonClass = "alert alert-info  fa-2x bg-info btn text-info center-block";
+                    if (Model.UnFinlishedCount.Equals(0))
+                    {
+                        finish = true;
+                        QaOpenDataStatFormButtonClass = "alert alert-success  fa-2x bg-success btn text-success center-block";
                     }
-                    <div class="@QaOpenDataStatFormButtonClass text-white glyphicon glyphicon-search" role="alert" style="cursor:pointer" onclick="location.href='@Url.Action("Index","QaOpenDataStatForm")'">
-                        <p><span class="fontJhengHei"> 資訊公開數據檢核作業</span></p>
-                        <p><span class="fontJhengHei">已完成：@ViewData["FINISH_COUNT"] </span><span>張</span></p>
-                        <p><span class="fontJhengHei">未完成：@ViewData["UNDONE_COUNT"]</span><span>張</span></p>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
-                        </div>
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow">
-                                <span class="glyphicon glyphicon-arrow-down"></span>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row margin-bottom">
-                <div class="col-xs-6 text-center margin-bottom">
-                    <div class="row margin-bottom">
-                        <p class="center-block"><span class="alert alert-success text-white">確認無誤</span></p>
-                    </div>
-                    <div class="row margin-bottom">
-                        <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                    </div>
-                    <div class="row margin-bottom margin">
-                        <p class="alert bg-info text-info text-wrap">填寫備註欄位，並按下新增按鈕</p>
-                    </div>
 
-                    <div class="row margin-bottom">
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
+                }
+                <div class="@QaOpenDataStatFormButtonClass text-white glyphicon glyphicon-search" role="alert" style="cursor:pointer" onclick="location.href='@Url.Action("Index","QaOpenDataStatForm")'">
+                    <p><span class="fontJhengHei"> 資訊公開數據檢核作業</span></p>
+                    <p><span class="fontJhengHei">已完成：@Model.FinlishedCount </span><span>張</span></p>
+                    <p><span class="fontJhengHei">未完成：@Model.UnFinlishedCount</span><span>張</span></p>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
+                    </div>
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow">
+                            <span class="glyphicon glyphicon-arrow-down"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-bottom">
+            <div class="col-xs-6 text-center margin-bottom">
+                <div class="row margin-bottom">
+                    <p class="center-block"><span class="alert alert-success text-white">確認無誤</span></p>
+                </div>
+                <div class="row margin-bottom">
+                    <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                </div>
+                <div class="row margin-bottom margin">
+                    <p class="alert bg-info text-info text-wrap">填寫備註欄位，並按下新增按鈕</p>
+                </div>
+
+                <div class="row margin-bottom">
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
+                    </div>
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow">
+                            <span class="glyphicon glyphicon-arrow-down"></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="row margin-bottom">
+                    <div class="col-xs-6 margin-bottom">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
                         </div>
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow">
-                                <span class="glyphicon glyphicon-arrow-down"></span>
-                            </p>
+                        <div class="row margin-bottom">
+                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
                         </div>
                     </div>
-                    <div class="row margin-bottom">
-                        <div class="col-xs-6 margin-bottom">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
-                            </div>
+                    <div class="col-xs-6 text-center margin-bottom">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-danger text-nowrap text-white">資訊公開系統呈現錯誤</span></p>
                         </div>
-                        <div class="col-xs-6 text-center margin-bottom">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-danger text-nowrap text-white">資訊公開系統呈現錯誤</span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-danger text-danger text-wrap">與原始資料比對，如有錯誤，重新修正數據，並請學校確認</p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
-                            </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-danger text-danger text-wrap">與原始資料比對，如有錯誤，重新修正數據，並請學校確認</p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-xs-6 text-center margin-bottom">
-                    <div class="row margin-bottom">
-                        <p class="center-block"><span class="alert alert-warning text-nowrap text-white">未完成數據檢核作業</span></p>
+            </div>
+            <div class="col-xs-6 text-center margin-bottom">
+                <div class="row margin-bottom">
+                    <p class="center-block"><span class="alert alert-warning text-nowrap text-white">未完成數據檢核作業</span></p>
+                </div>
+                <div class="row margin-bottom">
+                    <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                </div>
+                <div class="row margin-bottom margin">
+                    <p class="alert bg-info text-info text-wrap">@string.Format("{0}通知未完成學校進行確認作業", Model.ValidationUnfinishedNotifyDate)</p>
+                </div>
+                <div class="row margin-bottom">
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
                     </div>
-                    <div class="row margin-bottom">
-                        <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow">
+                            <span class="glyphicon glyphicon-arrow-down"></span>
+                        </p>
                     </div>
-                    <div class="row margin-bottom margin">
-                        <p class="alert bg-info text-info text-wrap">12/17(二)通知未完成學校進行確認作業</p>
-                    </div>
-                    <div class="row margin-bottom">
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
                         </div>
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow">
-                                <span class="glyphicon glyphicon-arrow-down"></span>
-                            </p>
+                        <div class="row margin-bottom">
+                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-xs-6">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-success text-white">確認完成</span></p>
+                    <div class="col-xs-6 text-center">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-danger  text-nowrap text-white">@string.Format("截止日期{0}到期，仍未完成作業", Model.ValidationDeadline)</span></p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-danger text-danger text-wrap" style="flex-direction: row">數據將於教育部表定日期公開，並將未完成核章作業學校名單通報教育部</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h2 class="page-header fontJhengHei">Step 3: 校長核章簽名檔上傳作業</h2>
+        <div class="row margin-bottom">
+            <div class="col-xs-12">
+                <div class="alert alert-info  fa-2x bg-info btn text-info center-block text-white" role="alert" style="cursor:pointer" onclick="location.href='@Url.Action("Index","QaOpendataStatAuditSignature")'">
+                    資訊公開數據核章簽名檔上傳作業
+                </div>
+                <div class="row margin-bottom">
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
+                    </div>
+                    <div class="col-xs-6 text-center">
+                        <p class="arrow">
+                            <span class="glyphicon glyphicon-arrow-down"></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="row margin-bottom">
+                    <div class="col-xs-6 text-center">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-success text-center text-white">上傳完成</span></p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-success text-success text-wrap">作業完成，數據將於教育部表定日期公開</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 text-center">
+                        <div class="row margin-bottom">
+                            <p class="center-block"><span class="alert alert-warning text-center text-white">未上傳核章檔案</span></p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                        </div>
+                        <div class="row margin-bottom margin">
+                            <p class="alert bg-info text-info text-wrap">@string.Format("{0}通知未完成學校進行上傳作業", Model.UploadFileUnfinishedNotifyDate)</p>
+                        </div>
+                        <div class="row margin-bottom">
+                            <div class="col-xs-6 text-center">
+                                <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
                             </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-success text-success text-wrap">Step 3：校長核章簽名檔上傳</p>
+                            <div class="col-xs-6 text-center">
+                                <p class="arrow">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </p>
                             </div>
                         </div>
-                        <div class="col-xs-6 text-center">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-danger  text-nowrap text-white">截止日期12/18(三)到期，仍未完成作業</span></p>
+                        <div class="row margin-bottom">
+                            <div class="col-xs-6">
+                                <div class="row margin-bottom">
+                                    <p class="center-block"><span class="alert alert-success text-center text-white">上傳完成</span></p>
+                                </div>
+                                <div class="row margin-bottom">
+                                    <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                                </div>
+                                <div class="row margin-bottom margin">
+                                    <p class="alert bg-success text-success text-wrap">作業完成，數據將於教育部表定日期公開</p>
+                                </div>
                             </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-danger text-danger text-wrap" style="flex-direction: row">數據將於教育部表定日期公開，並將未完成核章作業學校名單通報教育部</p>
+                            <div class="col-xs-6 text-center">
+                                <div class="row margin-bottom">
+                                    <p class="center-block"><span class="alert alert-danger text-center text-white">@string.Format("截止日期{0}到期，仍未上傳",Model.ValidationDeadline)</span></p>
+                                </div>
+                                <div class="row margin-bottom">
+                                    <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
+                                </div>
+                                <div class="row margin-bottom margin">
+                                    <p class="alert bg-danger text-danger text-wrap">數據將於教育部表定日期公開，並將未完成核章作業學校名單通報教育部</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+    <footer>
         <div class="container">
-            <h2 class="page-header fontJhengHei">Step 3: 校長核章簽名檔上傳作業</h2>
-            <div class="row margin-bottom">
-                <div class="col-xs-12">
-                    <div class="alert alert-info  fa-2x bg-info btn text-info center-block text-white" role="alert" style="cursor:pointer" onclick="location.href='@Url.Action("Index","QaOpendataStatAuditSignature")'">
-                        資訊公開數據核章簽名檔上傳作業
-                    </div>
-                    <div class="row margin-bottom">
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
-                        </div>
-                        <div class="col-xs-6 text-center">
-                            <p class="arrow">
-                                <span class="glyphicon glyphicon-arrow-down"></span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="row margin-bottom">
-                        <div class="col-xs-6 text-center">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-success text-center text-white">上傳完成</span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-success text-success text-wrap">作業完成，數據將於教育部表定日期公開</p>
-                            </div>
-                        </div>
-                        <div class="col-xs-6 text-center">
-                            <div class="row margin-bottom">
-                                <p class="center-block"><span class="alert alert-warning text-center text-white">未上傳核章檔案</span></p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                            </div>
-                            <div class="row margin-bottom margin">
-                                <p class="alert bg-info text-info text-wrap">12/17(二)通知未完成學校進行上傳作業</p>
-                            </div>
-                            <div class="row margin-bottom">
-                                <div class="col-xs-6 text-center">
-                                    <p class="arrow"><span class="glyphicon glyphicon-arrow-down"></span>
-                                </div>
-                                <div class="col-xs-6 text-center">
-                                    <p class="arrow">
-                                        <span class="glyphicon glyphicon-arrow-down"></span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="row margin-bottom">
-                                <div class="col-xs-6">
-                                    <div class="row margin-bottom">
-                                        <p class="center-block"><span class="alert alert-success text-center text-white">上傳完成</span></p>
-                                    </div>
-                                    <div class="row margin-bottom">
-                                        <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                                    </div>
-                                    <div class="row margin-bottom margin">
-                                        <p class="alert bg-success text-success text-wrap">作業完成，數據將於教育部表定日期公開</p>
-                                    </div>
-                                </div>
-                                <div class="col-xs-6 text-center">
-                                    <div class="row margin-bottom">
-                                        <p class="center-block"><span class="alert alert-danger text-center text-white">截止日期12/18(三)到期，仍未上傳</span></p>
-                                    </div>
-                                    <div class="row margin-bottom">
-                                        <p class="arrow center-block"><span class="glyphicon glyphicon-arrow-down"></span></p>
-                                    </div>
-                                    <div class="row margin-bottom margin">
-                                        <p class="alert bg-danger text-danger text-wrap">數據將於教育部表定日期公開，並將未完成核章作業學校名單通報教育部</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <hr>
+            <p>@*Footer information*@</p>
         </div>
-        <footer>
-            <div class="container">
-                <hr>
-                <p>@*Footer information*@</p>
-            </div>
-        </footer>
-    }
+    </footer>
 }
