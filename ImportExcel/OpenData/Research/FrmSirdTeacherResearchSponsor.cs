@@ -166,7 +166,7 @@ namespace ImportExcel.OpenData
                     dr["DEPARTMENT_ID"] = data.ISECEDId;
                     dr["ISCED_ID"] = data.ISECEDId;
                     dr["DEPARTMENT_NAME"] = data.DepartmentName;
-                    dr["DIRECTOR_TYPE"] = data.DirectorType;
+                    dr["DIRECTOR_TYPE"] = data.DirectorTypeId;
                     dr["DIRECTOR"] = "-";
                     dr["PROJECT_ID"] = "-";
                     dr["PROJECT_NAME"] = data.ProjectName;
