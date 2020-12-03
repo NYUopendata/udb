@@ -57,13 +57,13 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                   .AddSubDefinition(40,DefinitionNodeType.Sub,"  (2)應於借款後一個月內專案報本部備查：0＜Ｘ≦5")
                   .AddSubDefinition(41,DefinitionNodeType.Sub,"  (3)無須報本部核定或備查：X＝0。"),             
                 new OpenDataDefinition().BuildRootNode(42,DefinitionNodeType.Root, "備註：","")
-                .AddSubDefinition(43,DefinitionNodeType.Sub,"1. 指標燈號標準：")
+                .AddSubDefinition(43,DefinitionNodeType.Sub,"指標燈號標準：")
                 .AddSubDefinition(44,DefinitionNodeType.Sub,"●綠燈：指標比率數值位於前20百分位數者。")
                 .AddSubDefinition(45,DefinitionNodeType.Sub,"●藍燈：指標比率數值介於20-40百分位數者。")
                 .AddSubDefinition(46,DefinitionNodeType.Sub,"●黃燈：指標比率數值介於40-60百分位數者。")
                 .AddSubDefinition(47,DefinitionNodeType.Sub,"●橙燈：指標比率數值介於60-80百分位數者。")
                 .AddSubDefinition(48,DefinitionNodeType.Sub,"●紅燈：指標比率數值介於80-100百分位數者。")
-                  .AddSubDefinition(48,DefinitionNodeType.Sub,"2.  明道大學105至107學年度決算尚未備查。"),
+         
                 new OpenDataDefinition().BuildRootNode(49, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
             AddVersion("Current", currentDefinitionList);
