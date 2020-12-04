@@ -29,7 +29,8 @@ namespace OpenData.Areas.Backend.Controllers
             VerifyNotificatoinViewModel verifyNotification = new VerifyNotificatoinViewModel();
             if (User.IsUniversity())
             {
-                QaOpenDataCurrentStatusViewModel qaOpendataCurrentStatus=_qaOpenDataCurrentService.GetAll(x => x.UNIVERSITY_KEY==User.GetUserGroupUniversity()).FirstOrDefault();
+                string universityKey = User.GetUserGroupUniversity();
+                QaOpenDataCurrentStatusViewModel qaOpendataCurrentStatus=_qaOpenDataCurrentService.GetAll(x => x.UNIVERSITY_KEY== universityKey).FirstOrDefault();
                 verifyNotification.FinlishedCount = qaOpendataCurrentStatus.FINISH_COUNT;
                 verifyNotification.UnFinlishedCount = qaOpendataCurrentStatus.UNDONE_COUNT;
             }
