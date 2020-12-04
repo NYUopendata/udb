@@ -45,7 +45,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(210, DefinitionNodeType.Sub, "2.	本表107學年起學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。")
                 .AddSubDefinition(220, DefinitionNodeType.Sub, "3. 若學校因「增額錄取」因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。");
 
-        protected IStatDefinition Feature => new OpenDataDefinition().BuildRootNode(230, DefinitionNodeType.Root, "當學年度學制招生特色說明：", "為使學生、家長同時瞭解學校各學制特色，將一併呈現學校各學制【招生特色說明】。");
+        protected IStatDefinition Feature => new OpenDataDefinition().BuildRootNode(230, DefinitionNodeType.Root, "當年度各學制招生特色說明：", "為使學生、家長同時瞭解學校各學制特色，將一併呈現學校各學制【招生特色說明】。");
 
         protected IStatDefinition Comment => new OpenDataDefinition().BuildRootNode(240, DefinitionNodeType.Root, "備註：", "")
                 .AddSubDefinition(250, DefinitionNodeType.Sub, "1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。")
