@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         , ISirdUniversityRegularTeacherActivitiesService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdUniversityRegularTeacherActivitiesService() : base(new SirdUniversityRegularTeacherActivities())
         {
         }

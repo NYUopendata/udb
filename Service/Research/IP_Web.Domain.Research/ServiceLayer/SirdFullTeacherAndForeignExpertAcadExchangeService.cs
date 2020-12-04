@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         , ISirdFullTeacherAndForeignExpertAcadExchangeService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdFullTeacherAndForeignExpertAcadExchange())
         {
         }

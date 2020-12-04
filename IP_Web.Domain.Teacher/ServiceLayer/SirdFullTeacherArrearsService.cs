@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
     public class SirdFullTeacherArrearsService : ReadOnlyReportService<SirdFullTeacherArrearsViewModel, OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW>, ISirdFullTeacherArrearsService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
 
         public SirdFullTeacherArrearsService(
             ISirdFullTeacherArrears sirdFullTeacherArrears

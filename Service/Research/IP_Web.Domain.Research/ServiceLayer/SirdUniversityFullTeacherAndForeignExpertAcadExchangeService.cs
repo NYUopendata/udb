@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
     public class SirdUniversityFullTeacherAndForeignExpertAcadExchangeService : ReadOnlyReportService<SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel, OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW>, ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdUniversityFullTeacherAndForeignExpertAcadExchangeService() : base(new SirdUniversityFullTeacherAndForeignExpertAcadExchange())
         {
         }

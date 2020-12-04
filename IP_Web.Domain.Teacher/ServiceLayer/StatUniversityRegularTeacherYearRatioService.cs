@@ -17,7 +17,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         , IStatUniversityRegularTeacherYearRatioService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public StatUniversityRegularTeacherYearRatioService(
             IStatUniversityRegularTeacherYearRatio statUniversityRegularTeacherYearRatio
              , IReportDisplayFormService reportDisplayFormService

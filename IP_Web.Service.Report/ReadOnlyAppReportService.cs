@@ -22,11 +22,11 @@ namespace IP_Web.Service.Report
         private IReportDisplayService _ReportDisplay;
         public string ServiceName => _ReportBaseSetting.ServiceName;
 
-        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName,true);
+        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName, IsAuthenticated);
 
         public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(IsAuthenticated);
 
-        public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(true);
+        public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(IsAuthenticated);
 
         public string ExportSheetFormName => _ReportDisplay.GetReportName(ServiceName);
 

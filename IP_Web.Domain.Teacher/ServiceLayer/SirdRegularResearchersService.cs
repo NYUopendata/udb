@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
     public class SirdRegularResearchersService : ReadOnlyReportService<SirdRegularResearchersViewModel, OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW>, ISirdRegularResearchersService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdRegularResearchersService() : base(new SirdRegularResearchers())
         {
         }

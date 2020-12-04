@@ -19,7 +19,7 @@ namespace IP_Web.Domain.School.ServiceLayer
     public class SirdRequiredElectiveSubjectEarnService : ReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel, OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW>, ISirdRequiredElectiveSubjectEarnService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdRequiredElectiveSubjectEarnService(
            ISirdRequiredElectiveSubjectEarn sirdRequiredElectiveSubjectEarn
               , IReportDisplayFormService reportDisplayFormService
@@ -27,24 +27,24 @@ namespace IP_Web.Domain.School.ServiceLayer
             ) : base(sirdRequiredElectiveSubjectEarn, sirdRequiredElectiveSubjectEarnDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
-            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
+
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_HEADER).ToList();
-            if (IsAuthenticated & isNextVersionField)
+            if (IsAuthenticated)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
+            else
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NOW")).Select(x => x.SHEET_HEADER).ToList();
 
             reportDisplayFormList.Insert(0, FormName);
-
             return reportDisplayFormList.ToArray();
         }
-
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            var reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Select(x => x.SHEET_COLUMN).ToList();
-            if (IsAuthenticated & isNextVersionField)
+            if (IsAuthenticated)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
+            else
+                reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NOW")).Select(x => x.SHEET_COLUMN).ToList();
 
             return reportDisplayFormList.ToArray();
         }

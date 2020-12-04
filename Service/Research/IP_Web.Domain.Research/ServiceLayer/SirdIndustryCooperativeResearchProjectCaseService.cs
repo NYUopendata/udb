@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         , ISirdIndustryCooperativeResearchProjectCaseService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
-        protected readonly bool isNextVersionField;
+        protected List<string> reportDisplayFormList = new List<string>();
         public SirdIndustryCooperativeResearchProjectCaseService() : base(new SirdIndustryCooperativeResearchProjectCase())
         {
         }
