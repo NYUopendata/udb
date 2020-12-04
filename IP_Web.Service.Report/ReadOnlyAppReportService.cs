@@ -24,7 +24,7 @@ namespace IP_Web.Service.Report
 
         public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName,true);
 
-        public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(true);
+        public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(IsAuthenticated);
 
         public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(true);
 
