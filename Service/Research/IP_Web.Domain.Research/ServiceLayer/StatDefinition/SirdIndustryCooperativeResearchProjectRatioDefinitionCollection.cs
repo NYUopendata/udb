@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"學校承接計畫經費-企業部門資助","")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"1. 係指學校承接計畫之經費來源為企業部門，而企業部門包括國營與民營企業。")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"2.  經費：係指為每年3月統計學校前一年度承接企業部門資助之計畫經費。"),
-                new OpenDataDefinition().BuildRootNode(17,DefinitionNodeType.Root,"其他單位資助","")
+                new OpenDataDefinition().BuildRootNode(17,DefinitionNodeType.Root,"學校承接計畫經費-其他單位資助","")
                 .AddSubDefinition(18,DefinitionNodeType.Sub,"1.係指學校承接計畫之經費來源為其他大專校院及其附設醫院和育成中心、法人機構、學會、專業學術團體及其他非營利機構、國外機構等承接計畫，例如：財團法人工業技術研究院、各級醫療院所、農會、漁會、信用合作社等。")
                 .AddSubDefinition(19,DefinitionNodeType.Sub,"2.經費：係指為每年3月統計學校前一年度承接其他部門資助之計畫經費。"),
                 new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root, "承接計畫總經費佔全校總經費比率(%)：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】占【全校總經費】之比率。"),
