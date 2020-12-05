@@ -22,6 +22,8 @@ using Infrastructure.Helper.Password.Interface;
 using Infrastructure.Helper.Password;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Domain.ReportVerification.Interface;
+using IP_Web.Domain.ReportBase.Interface;
+using IP_Web.Domain.ReportBase;
 
 namespace OpenData
 {
@@ -50,6 +52,8 @@ namespace OpenData
             container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
             container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
             container.RegisterType<IReportDisplayFormService, ReportDisplayFormService>(TypeLifetime.Scoped);
+            container.RegisterType<IReportDisplayForm, ReportDisplayForm>(TypeLifetime.Transient);
+            
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Scoped);
             container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Scoped);
 
