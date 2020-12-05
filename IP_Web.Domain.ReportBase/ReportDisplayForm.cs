@@ -28,6 +28,14 @@ namespace IP_Web.Domain.ReportBase
             return x => x.ACTIVE == "Y";
         }
 
+        /// <summary>
+        /// 取得excel匯出時，所需要的標題列與資料欄位
+        /// </summary>
+        /// <param name="reportId">表冊編號</param>
+        /// <param name="IsAuthenticated">是否登入</param>
+        /// <param name="sheetColumn">識別取出值是標題，或是資料欄位</param>
+        /// <param name="formName">預設值為null，當取出值為標題列時，需填寫表冊名稱</param>
+        /// <returns>以陣列形式按照排列順序輸出標題或欄位</returns>
         public string[] GetExportSheetColumn(string reportId, bool IsAuthenticated, ExportColumnType sheetColumn, string formName=null)
         {
             bool HasNextVersion = ObjectSet.Any(x => x.STATUS == "NEXT");
