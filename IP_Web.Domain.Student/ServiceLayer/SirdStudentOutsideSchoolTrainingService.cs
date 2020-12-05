@@ -19,6 +19,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
+        private bool isNextVersionField;
         public SirdStudentOutsideSchoolTrainingService(
             ISirdStudentOutsideSchoolTraining sirdStudentOutsideSchoolTraining
              , IReportDisplayFormService reportDisplayFormService
@@ -26,11 +27,12 @@ namespace IP_Web.Domain.Student.ServiceLayer
             ) : base(sirdStudentOutsideSchoolTraining, sirdStudentOutsideSchoolTrainingDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
+            isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
         {
-            if (IsAuthenticated)
+            if (IsAuthenticated & isNextVersionField)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_HEADER).ToList();
             else
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NOW")).Select(x => x.SHEET_HEADER).ToList();
@@ -40,7 +42,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         }
         public override string[] ExportSheetColumn(bool IsAuthenticated)
         {
-            if (IsAuthenticated)
+            if (IsAuthenticated & isNextVersionField)
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NEXT")).Select(x => x.SHEET_COLUMN).ToList();
             else
                 reportDisplayFormList = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName) && x.STATUS.Equals("NOW")).Select(x => x.SHEET_COLUMN).ToList();

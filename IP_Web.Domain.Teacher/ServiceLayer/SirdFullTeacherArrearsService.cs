@@ -22,6 +22,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
+        private bool isNextVersionField;
 
         public SirdFullTeacherArrearsService(
             ISirdFullTeacherArrears sirdFullTeacherArrears
