@@ -138,6 +138,9 @@
     <Compile Include="Service\Report\ReadOnlyReportBaseService.cs" />
     <Compile Include="Service\Report\ReadOnlyReportService.cs" />
     <Compile Include="Service\Report\ReportViewService.cs" />
+    <Compile Include="ViewModel\AbstractViewModel.cs" />
+    <Compile Include="ViewModel\ColumnSequence.cs" />
+    <Compile Include="ViewModel\IFlattenValue.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure.WebExtension\Infrastructure.WebExtension.csproj">
