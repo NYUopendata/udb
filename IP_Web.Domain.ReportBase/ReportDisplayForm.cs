@@ -38,7 +38,7 @@ namespace IP_Web.Domain.ReportBase
         /// <returns>以陣列形式按照排列順序輸出標題或欄位</returns>
         public string[] GetExportSheetColumn(string reportId, bool IsAuthenticated, ExportColumnType sheetColumn, string formName=null)
         {
-            bool HasNextVersion = ObjectSet.Any(x => x.STATUS == "NEXT");
+            bool HasNextVersion = ObjectSet.Any(x =>x.REPORT_ID.Equals(reportId)& x.STATUS == "NEXT");
             string status = IsAuthenticated & HasNextVersion ? "NEXT" : "NOW";          
             List<string> value = new List<string>();
             var data = ObjectSet
