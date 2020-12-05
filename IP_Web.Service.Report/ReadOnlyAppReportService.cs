@@ -30,7 +30,7 @@ namespace IP_Web.Service.Report
 
        // public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName, IsAuthenticated);
 
-        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _ReportDisplayForm.GetExportSheetColumn(ReportId,IsAuthenticated, ExportColumnType.Header, ExportSheetFormName);
+        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _ReportDisplayForm.GetExportSheetColumn(ReportId,IsAuthenticated, ExportColumnType.Header, FormName);
      
         public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(IsAuthenticated);
 
