@@ -53,6 +53,14 @@
       <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
       <Name>Infrastructure</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
+      <Project>{D6D53B91-8476-4536-871A-7E0279A8C07F}</Project>
+      <Name>IP_Web.Domain.ReportBase</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Student\IP_Web.Domain.Student.csproj">
       <Project>{0BC450FA-76F7-4206-8A9A-CD5FCAF55689}</Project>
       <Name>IP_Web.Domain.Student</Name>

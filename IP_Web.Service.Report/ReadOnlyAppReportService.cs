@@ -1,4 +1,6 @@
 ﻿using Infrastructure.Helper.PageParameter;
+using IP_Web.Domain.ReportBase;
+using IP_Web.Domain.ReportBase.Interface;
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
@@ -20,13 +22,19 @@ namespace IP_Web.Service.Report
         private IReportExport _IReportExport;
         private IReportOperatorService _ReportOperator;
         private IReportDisplayService _ReportDisplay;
+        private IReportDisplayForm _ReportDisplayForm;
+
         public string ServiceName => _ReportBaseSetting.ServiceName;
 
-        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName, IsAuthenticated);
+        public string ReportId => _ReportBaseSetting.ServiceName;
 
+       // public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _IReportExport.ExportSheetHeader(ExportSheetFormName, IsAuthenticated);
+
+        public string[] ExportSheetHeader(string FormName, bool IsAuthenticated) => _ReportDisplayForm.GetExportSheetColumn(ReportId,IsAuthenticated, ExportColumnType.Header, ExportSheetFormName);
+     
         public string[] ExportStatisticalDefinition(bool IsAuthenticated) => _IReportExport.ExportStatisticalDefinition(IsAuthenticated);
 
-        public string[] ExportSheetColumn(bool IsAuthenticated) => _IReportExport.ExportSheetColumn(IsAuthenticated);
+        public string[] ExportSheetColumn(bool IsAuthenticated) => _ReportDisplayForm.GetExportSheetColumn(ReportId, IsAuthenticated, ExportColumnType.Column);
 
         public string ExportSheetFormName => _ReportDisplay.GetReportName(ServiceName);
 
@@ -41,6 +49,8 @@ namespace IP_Web.Service.Report
             _ReportDisplay = new ReportDisplayService();
             _ReportBaseSetting = ReportService as IReportBaseSetting;
             _IReportExport = ReportService as IReportExport;
+            _ReportDisplayForm = new ReportDisplayForm();
+
             //statCardService = new StatCardAppService();
         }
 
