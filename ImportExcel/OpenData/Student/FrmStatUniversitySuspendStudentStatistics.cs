@@ -173,7 +173,7 @@ namespace ImportExcel.OpenData
                         continue;
                     }
 
-                    if (HeaderValue.Trim() == "因病學期內新辦理休學人數")
+                    if (HeaderValue.Trim() == "因傷病學期內新辦理休學人數")
                     {
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
@@ -253,7 +253,7 @@ namespace ImportExcel.OpenData
                     //因志趣不合至學期底總休學人數  因工作需求至學期底總休學人數
                     //因懷孕至學期底總休學人數    因育嬰至學期底總休學人數 其他至學期底總休學人數
 
-                    if (HeaderValue.Trim() == "因病至學期底總休學人數")
+                    if (HeaderValue.Trim() == "因傷病至學期底總休學人數")
                     {
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
