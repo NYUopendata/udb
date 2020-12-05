@@ -262,13 +262,13 @@ namespace ImportExcel.OpenData
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
-                    //因考試訓練學期內新辦理休學人數
+                    //因傷病學期內新辦理休學人數
                     if (HeaderValue.Trim() == "因傷病學期內新辦理休學人數")
                     {
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
-                    //因考試訓練學期內新辦理休學人數
+                    //因逾期未註冊、繳費、選課學期內新辦理休學人數
                     if (HeaderValue.Trim() == "因逾期未註冊、繳費、選課學期內新辦理休學人數")
                     {
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
