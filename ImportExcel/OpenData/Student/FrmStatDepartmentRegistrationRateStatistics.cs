@@ -154,7 +154,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "系所招生特色說明")
                     {
-                        objRequirement.FEATURES = cellValue.ToString().HtmlDecodeGenerateCorrectWord();
+                        objRequirement.FEATURES = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'","''");
                     }
                     if (HeaderValue.Trim() == "招生特色說明資訊網")
                     {
@@ -222,7 +222,7 @@ namespace ImportExcel.OpenData
             ,N'{obj.FEATURES}',N'{obj.WEB_SITE}'
 ,'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}','{obj.FOREIGN_REGISTER_COUNT}'
 ,'{ obj.REGISTER_COUNT}','{ obj.REGISTER_PERCENT}'
-            ,'{'Y'}','{'-'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
+            ,'{'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}'
             ,'{"Robot"}','{1}')";
             return ExecuteSql;
         } 
