@@ -78,24 +78,13 @@ namespace IP_Web.DataAccess.Repository.Repository
         public void Update(TEntity entity, TEntity NewEntity)
         {
             DbContext contect = _Context.GetDbContext();
-            //this.ObjectSet.Attach(entity);
             contect.Entry(entity).State = EntityState.Modified;
             contect.Entry(entity).CurrentValues.SetValues(NewEntity);
             contect.SaveChanges();
-            //using (var contect = _Context.GetDbContext())
-            //{
-            //    this.ObjectSet.Attach(entity);
-            //    contect.Entry(entity).State = EntityState.Modified;
-            //    contect.Entry(entity).CurrentValues.SetValues(NewEntity);
-            //    contect.SaveChanges();
-            //}
         }
 
         public void Delete(TEntity entity)
         {
-            //this.ObjectSet.Attach(entity);
-            //int indexkey = _Context.ObjectContext.Entry(entity).CurrentValues.GetValue<int>("RPT_SEQ");
-            //T delteobj = this.ObjectSet.SingleOrDefault(FilterByPk("000012835B6F"));
             ObjectSet.Remove(entity);
             _Context.SaveChanges();
         }
@@ -150,22 +139,12 @@ namespace IP_Web.DataAccess.Repository.Repository
             Expression keyValue = Expression.Invoke(this.pkFieldExpression, entity);
             Expression pkValue = Expression.Constant(Pk, keyValue.Type);
             Expression body = Expression.Equal(keyValue, pkValue);
-            //finalExpression = Expression.AndAlso(finalExpression, body);
-            //return finalExpression;
             return Expression.Lambda<Func<TEntity, bool>>(body, entity);
         }
 
         public virtual TEntity Load(object Pk)
         {
-            //IEnumerable<T> table = this.ObjectSet.AsEnumerable<T>();
-            //table.SingleOrDefault(this.FilterByPk(Pk));
-            //            contentQuery.Where(
-            //   content => content.Tags.Any(tag => tags.Any(t => t.Name == tag.Name))
-            //);
             TEntity ent = ObjectSet.SingleOrDefault(this.FilterByPk(Pk));
-            //T
-            //return ObjectSet.SingleOrDefault(ent => this.pkFieldExpression == Pk);
-            //this.Entity = ent;
             return ent;
         }
 
