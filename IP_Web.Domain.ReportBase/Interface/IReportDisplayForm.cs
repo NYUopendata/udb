@@ -11,5 +11,7 @@ namespace IP_Web.Domain.ReportBase.Interface
     public interface IReportDisplayForm : IRepository<SBR_REPORT_DISPLAY_FORM>
     {
         string[] GetExportSheetColumn(string reportId,bool IsAuthenticated, ExportColumnType sheetColumn, string @formName = null);
+
+        bool ColumnSettingHasNextVersion(string reportId);
     }      
 }
