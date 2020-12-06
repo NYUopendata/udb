@@ -140,7 +140,7 @@ namespace ImportExcel.OpenData.Teacher
 
         public void Execute(IEnumerable<StatUniversityTeacherStudentRatio> dataList)
         {
-            DataSource = "MOE";
+            DataSource = "STAT";
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             DataTable insertDataTable = Data();
