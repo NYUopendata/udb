@@ -331,12 +331,12 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == "男")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0.ToString(), GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0.ToString(), STUDENT_STATUS = StudentStatus, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "女")
                     {
-                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0.ToString(), GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
+                        objRequirement.DetialStudentList.Add(new StatStudent { GRADE = 0.ToString(),STUDENT_STATUS= StudentStatus, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) });
                         continue;
                     }
                     if (HeaderValue.Trim() == "縣市名稱")
