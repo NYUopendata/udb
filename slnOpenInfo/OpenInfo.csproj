@@ -467,6 +467,7 @@
     <Compile Include="Models\ComBoBoxList\UniversityList.cs" />
     <Compile Include="Models\CustomResult.cs" />
     <Compile Include="Models\CustomResult\ExportResult.cs" />
+    <Compile Include="Models\CustomResult\GenerateExcel.cs" />
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\MenuModel\CreateMenuModel.cs" />
     <Compile Include="Models\StatCardViewModel.cs" />

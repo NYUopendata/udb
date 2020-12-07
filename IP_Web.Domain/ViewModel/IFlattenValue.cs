@@ -10,6 +10,6 @@ namespace IP_Web.Domain.ViewModel
     {
         bool UseGenerateValues { get; }
         IEnumerable<object> ManualFlattenValue();
-        IEnumerable<string> AutoFlattenValue();
+        IEnumerable<string> AutoFlattenValue(string[] columns);
     }
 }

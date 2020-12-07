@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,24 +25,20 @@ namespace IP_Web.Domain.ViewModel
 
         public abstract IEnumerable<object> ManualFlattenValue();
 
-        public IEnumerable<string> AutoFlattenValue()
+        public IEnumerable<string> AutoFlattenValue(string[] columns)
         {
-            var type = this.GetType();
-            var properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public);
-            var colseq = properties
-                .Select(x => new
-                {
-                    Property = x,
-                    Attribute = (ColumnSequence)Attribute.GetCustomAttribute(x, typeof(ColumnSequence), false)
-                })
-                .Where(x => x.Attribute != null)
-                .OrderBy(x => x.Attribute.Number)
-                .Select(x => x.Property)
-                .ToArray();
-            foreach (var col in colseq)
+            foreach (var column in columns)
             {
-                yield return col.GetValue(this).ToString();
+                yield return GetValue(this, column);
             }
+        }
+
+        private string GetValue(object item, string propertyName)
+        {
+            var parameter = Expression.Parameter(item.GetType(), "x");
+            var member = Expression.PropertyOrField(parameter, propertyName);
+            var propertyInfo = member.Member as PropertyInfo;
+            return propertyInfo.GetValue(item, null).ToString();
         }
     }
 }

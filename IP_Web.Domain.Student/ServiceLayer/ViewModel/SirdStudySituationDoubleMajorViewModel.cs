@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Domain.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class SirdStudySituationDoubleMajorViewModel
+    public class SirdStudySituationDoubleMajorViewModel : AbstractViewModel
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
@@ -61,5 +62,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "學制排序")]
         public int SORTING_CODE { get; set; }
+
+        public override bool UseGenerateValues => true;
+
+        public override IEnumerable<object> ManualFlattenValue()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

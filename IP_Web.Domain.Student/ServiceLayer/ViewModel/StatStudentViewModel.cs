@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Domain.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class StatStudentViewModel
+    public class StatStudentViewModel: AbstractViewModel
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
@@ -75,5 +76,22 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }
+
+        public override bool UseGenerateValues => true;
+
+        public override IEnumerable<object> ManualFlattenValue()
+        {
+            yield return YEAR;
+            yield return BUILD_TYPE_NAME;
+            yield return UNIVERSITY_TYPE_NAME;
+            yield return UNIVERSITY_ID;
+            yield return UNIVERSITY_NAME;
+            yield return ISCED_ID;
+            yield return ISCED_NAME;
+            yield return HEIP_SYSTEM_NAME;
+            yield return D_6_COUNT;
+            yield return D_7_COUNT;
+            yield return D_8_COUNT;
+        }
     }
 }

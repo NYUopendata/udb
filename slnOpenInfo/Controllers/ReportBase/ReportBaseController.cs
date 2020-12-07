@@ -22,6 +22,8 @@ using Infrastructure.WebExtension.Form.Controller.Interface;
 using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.Helper.Result.Interface;
 using System.Text;
+using System.Diagnostics;
+using IP_Web.Domain.ViewModel;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -229,15 +231,20 @@ namespace OpenData.Controllers.ReportBase
             string handle = Guid.NewGuid().ToString();
             TempData["Guid"] = handle;
 
-                          
-
+            Stopwatch s = new Stopwatch();
+            s.Start();
             using (var memoryStream = new MemoryStream())
-            {                
-                ExcelFile ExportFile = GenerateExcel.EntityToExcel(FilterDate, SheetHeader, SheetColumn, "Current", ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType);
+            {
+                GenerateExcel<TViewModel> exportData = new GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
+                ExcelFile ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType);
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();
             }
+            s.Stop();
+            var e = $"{SheetHeader[0]}  Gembox create excel it takes {s.Elapsed}";
+            Trace.WriteLine(e);
+            s.Reset();
             return Json(new { handle, fileName, fileResult = FilterDateResult });
         }
 
