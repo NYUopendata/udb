@@ -27,17 +27,17 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string HEIP_SYSTEM_ID { get; set; }
-        public int Factor1 { get; set; }
-        public int Factor2 { get; set; }
-        public int Factor3 { get; set; }
-        public int Factor4 { get; set; }
-        public int Factor5 { get; set; }
-        public int Factor6 { get; set; }
-        public int Factor7 { get; set; }
+        public Nullable<int> Factor1 { get; set; }
+        public Nullable<int> Factor2 { get; set; }
+        public Nullable<int> Factor3 { get; set; }
+        public Nullable<int> Factor4 { get; set; }
+        public Nullable<int> Factor5 { get; set; }
+        public Nullable<int> Factor6 { get; set; }
+        public Nullable<int> Factor7 { get; set; }
         public string Factor8 { get; set; }
-        public int Factor_count { get; set; }
+        public Nullable<int> Factor_count { get; set; }
         public string ACTIVE { get; set; }
-        public int SORTING_CODE { get; set; }
+        public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
 }
