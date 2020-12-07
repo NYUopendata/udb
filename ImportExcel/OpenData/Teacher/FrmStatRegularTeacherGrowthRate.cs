@@ -161,19 +161,19 @@ namespace ImportExcel.OpenData
                     ///專任教師增減比率106學年度	專任教師增減比率105學年度	專任教師增減比率104學年度
                     if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR)}學年度")
                     {
-                        objRequirement.CURRENT_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
+                        objRequirement.CURRENT_GROWTH_RATE = Math.Floor( decimal.Parse(cellValue.ToString(), NumberStyles.Number)*10000)/10000;
                         continue;
                     }
 
                     if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR) - 1}學年度")
                     {
-                        objRequirement.NEARLY_1_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
+                        objRequirement.NEARLY_1_GROWTH_RATE = Math.Floor(decimal.Parse(cellValue.ToString(), NumberStyles.Number) * 10000) / 10000;
                         continue;
                     }
 
                     if (HeaderValue.Trim() == $"專任教師增減比率{int.Parse(objRequirement.YEAR) - 2}學年度")
                     {
-                        objRequirement.NEARLY_2_GROWTH_RATE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.Number), 4);
+                        objRequirement.NEARLY_2_GROWTH_RATE = Math.Floor(decimal.Parse(cellValue.ToString(), NumberStyles.Number) * 10000) / 10000;
                         continue;
                     }
                 }
