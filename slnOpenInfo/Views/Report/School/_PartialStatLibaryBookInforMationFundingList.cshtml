@@ -48,7 +48,7 @@
                 </tr>
                 <tr>
                     @{int Year = 106;
-                        if (Model.DataList != null)
+                        if (Model.DataList != null & Model.DataList.Count()>0)
                         {
                             Year = Model.DataList.ToList().FirstOrDefault().YEAR - 2;
                         }
