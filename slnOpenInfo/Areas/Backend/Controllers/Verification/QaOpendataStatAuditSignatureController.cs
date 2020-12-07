@@ -183,10 +183,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result BeforeAddorUpdateResult = new Result();
             ///Check
-            BeforeAddorUpdateResult = CheckFinishStatus();
-
-            if (!BeforeAddorUpdateResult.Success)
-                return BeforeAddorUpdateResult;
+            if(User.IsUniversity())
+            {
+                BeforeAddorUpdateResult = CheckFinishStatus();
+                if (!BeforeAddorUpdateResult.Success)
+                    return BeforeAddorUpdateResult;
+            }
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
            .Where(x => x.ACTIVE.Equals("Y", StringComparison.InvariantCulture))
