@@ -161,7 +161,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 if (result.Success.Equals(false))
                     return PartialView("_MessageBox", result);
             }
-            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(108, previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName, "108年12月18日(三)下午16時", previewList);
+            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(109, previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName, "109年12月18日(五)下午16時", previewList);
             return View("_QaOpenDataStatFormPreview", auditResultViewModel);
         }
 
