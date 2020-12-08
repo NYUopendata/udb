@@ -2,6 +2,7 @@
 using IP_Web.Domain.ViewModel;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
@@ -19,11 +20,15 @@ namespace OpenData.Models.CustomResult
 
         public IEnumerable<TViewModel> DataList => _exportDatas;
 
+        private IEnumerable<IFlattenValue> FlattenData { get; set; }
+
         public string FormName { get; }
 
         public int TotalRowCount { get; }
 
         public bool HasFlattenType { get; }
+
+        private bool useFlattenGenerateValue { get; }
 
         private ExcelWorksheet workSheet { get; set; }
 
@@ -34,6 +39,12 @@ namespace OpenData.Models.CustomResult
             FormName = formName;
             TotalRowCount = _exportDatas.Count();
             HasFlattenType = typeof(IFlattenValue).IsAssignableFrom(typeof(TViewModel));
+            if (HasFlattenType)
+            {
+                FlattenData = data as IEnumerable<IFlattenValue>;
+                useFlattenGenerateValue = FlattenData.First().UseGenerateValues;
+            }
+
         }
 
         public void SetLicense()
@@ -81,13 +92,6 @@ namespace OpenData.Models.CustomResult
             }
 
             //因csv 取消表頭第一行，資料改為由第一行開始處理 坐標0,0
-
-
-            ///表冊詳細名稱合併欄位 --表頭
-
-            //CellRange trange = obj_Worksheet.Cells.GetSubrangeAbsolute(0, 0, 0, columns.Length - 1);
-
-
             ///凍結窗格
             workSheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
             ///標題列顏色
@@ -98,33 +102,21 @@ namespace OpenData.Models.CustomResult
             s.Start();
 
             #region 資料列
-            //if (HasFlattenType)
-            //{
-            //    if ((_exportDatas.FirstOrDefault()).UseGenerateValues)
-            //    {
-            //        TestQuickCreateRow(currentRow, headers, columns).FirstOrDefault();
-                    
-            //    }
-                    
-            //    else
-            //        workSheet = CreateRow(currentRow, headers, columns);
-            //}
-            //else
+            if (HasFlattenType && useFlattenGenerateValue)
+            {
+                QuickCreateRow(currentRow, headers, columns);
+            }
+            else
                 workSheet = CreateRow(currentRow, headers, columns);
 
 
             #endregion 資料列
-
-            //int columnCount = obj_Worksheet.CalculateMaxUsedColumns();
-            //for (int i = 0; i < columnCount; i++)
-            //    obj_Worksheet.Columns[i].AutoFit(1, obj_Worksheet.Rows[1], obj_Worksheet.Rows[obj_Worksheet.Rows.Count - 1]);
             s.Stop();
             var e = $"{headers[0]} Worksheet create row It takes {s.Elapsed},Total created {totalRowCount} rows";
             Trace.WriteLine(e);
             s.Reset();
 
             iStats_Row = totalRowCount + 2;
-
             if (iStats_Row == 2)
             {
                 int iEnds_Colum = columns.Length - 1;
@@ -269,90 +261,94 @@ namespace OpenData.Models.CustomResult
             if (headers == null || headers.Length == 0)
                 throw new ArgumentNullException(nameof(headers));
 
-            var totalRow = _exportDatas.ToArray();
             int rowIndex = currentRow;
             bool[] columnValuesCheck = new bool[columns.Length];
             bool lightData = columns.Any(x=>x.IndexOf("LIGHT") > 0) ;
-            for (int row = 0; row < TotalRowCount; row++)
+            int row=0;
+            foreach (var dataRow in _exportDatas)
             {
-                IFlattenValue flatten = totalRow[row] as IFlattenValue;
-                var rowValues = flatten.AutoFlattenValue(columns).ToArray();
-                SetRowPattern(rowIndex, columns.Length);
-                for (int column = 0; column < columns.Length; column++)
+                var rowValues = (dataRow as IFlattenValue).AutoFlattenValue(columns);
+                int column = 0;
+                foreach (var value in rowValues)
                 {
-                    string currentColumnValue = rowValues[column];
-                    workSheet.Rows[rowIndex].AllocatedCells[column].Value = currentColumnValue ?? "";
+                    workSheet.Rows[rowIndex].AllocatedCells[column].Value = value ?? "";
+                    SetRowPattern(rowIndex, column);
                     SetBorders(rowIndex, column);
                     if (lightData)
-                        SetColorCell(currentColumnValue, rowValues[column], rowIndex, column);
+                        SetColorCell(value, rowIndex, column);
                     if (row == 0)
                     {
-                        if (CheckValueIsDecimal(currentColumnValue))
+                        if (CheckValueIsDecimal(value))
                         {
                             if (!columnValuesCheck[column])
                                 columnValuesCheck[column] = true;
-                            SetCellFormat(currentColumnValue, headers, rowIndex, column);
+                            SetCellFormat(value, headers, rowIndex, column);
                         }
                     }
                     else
                     {
-                        if (CheckValueIsDecimal(currentColumnValue) && columnValuesCheck[column])
+                        if (CheckValueIsDecimal(value) && columnValuesCheck[column])
                         {
-                            SetCellFormat(currentColumnValue, headers, rowIndex, column);
+                            SetCellFormat(value, headers, rowIndex, column);
                         }
                     }
-
+                    column++;
                 }
                 rowIndex++;
             }
-            //SetColumnWidth(columns.Length);
+            SetColumnWidth(columns.Length);
             return workSheet;
         }
         
-        public IEnumerable<ExcelWorksheet> TestQuickCreateRow(int currentRow, string[] headers, string[] columns)
+        public ExcelWorksheet CreateDataTable(int currentRow, string[] headers, string[] columns)
         {
             if (columns == null || columns.Length == 0)
                 throw new ArgumentNullException(nameof(columns));
             if (headers == null || headers.Length == 0)
                 throw new ArgumentNullException(nameof(headers));
 
-            var totalRow = _exportDatas.ToArray();
+            //var totalRow = _exportDatas.ToArray();
             int rowIndex = currentRow;
-            bool[] columnValuesCheck = new bool[columns.Length];
-            bool lightData = columns.Any(x => x.IndexOf("LIGHT") > 0);
-            var tranfers = _exportDatas.Select(x => (x as IFlattenValue).ManualFlattenValue());
-            int row, column;
-            foreach (var rowData in tranfers)
+            bool haveLightData = columns.Any(x => x.Contains("LIGHT"));
+            DataTable dataTable = new DataTable(FormName);
+            dataTable.Columns.AddRange(CreateDataColumn(headers).ToArray());
+            foreach (var dataRow in _exportDatas)
             {
-                column = 0;
-                foreach (var value in rowData)
-                {
-                    workSheet.Rows[rowIndex].AllocatedCells[column].Value = value ?? "";
-                    SetBorders(rowIndex, column);
-                    SetRowPattern(rowIndex, column);
-                    //if (lightData)
-                    //    SetColorCell(value, testrow[column], rowIndex, column);
-                    //if (rowIndex - 2 == 0)
-                    //{
-                    //    if (CheckValueIsDecimal(value.ToString()))
-                    //    {
-                    //        if (!columnValuesCheck[column])
-                    //            columnValuesCheck[column] = true;
-                    //        SetCellFormat(value.ToString(), headers, rowIndex, column);
-                    //    }
-                    //}
-                    //else
-                    //{
-                    //    if (CheckValueIsDecimal(value.ToString()) && columnValuesCheck[column])
-                    //    {
-                    //        SetCellFormat(value.ToString(), headers, rowIndex, column);
-                    //    }
-                    //}
-                    column++;
-                }
+                var values =(dataRow as IFlattenValue).ManualFlattenValue().ToArray();
+                dataTable.Rows.Add(values);
                 rowIndex++;
+            }  
+            workSheet.InsertDataTable(dataTable,
+            new InsertDataTableOptions()
+            {
+                ColumnHeaders = false,
+                StartRow = currentRow,
+            });
+            return workSheet;
+        }
+
+        public IEnumerable<DataColumn> CreateDataColumn(string[] headers)
+        {
+            foreach (string col in headers)
+            {
+                yield return new DataColumn{ColumnName = col};
             }
-            yield return workSheet;
+        }
+
+        public IEnumerable<string> CreateDataRow(int rowIndex,TViewModel row,string[] headers,string[] columns,bool haveLightData)
+        {
+            var values =(row as IFlattenValue).ManualFlattenValue().ToArray();
+            int column=0;
+            foreach (var value in values)
+            {
+                yield return value.ToString();
+                SetBorders(rowIndex, column);
+                SetRowPattern(rowIndex,column);
+                if(haveLightData)
+                    SetColorCell(value.ToString(), rowIndex, column);
+                column++;
+
+            }
         }
         
         private void SetBorders(int rowIndex,int columnIndex)
@@ -360,14 +356,11 @@ namespace OpenData.Models.CustomResult
              workSheet.Rows[rowIndex].AllocatedCells[columnIndex].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
         }
 
-        private void SetColorCell(string value, string columnName,int rowIndex,int columnIndex)
+        private void SetColorCell(string value,int rowIndex,int columnIndex)
         {
-            if (columnName.IndexOf("LIGHT") > 0)
-            {
-                var color = value; //ex:color = "blue";
-                workSheet.Rows[rowIndex].AllocatedCells[columnIndex].Value = "●";
-                workSheet.Rows[rowIndex].AllocatedCells[columnIndex].Style.Font.Color = Color.FromName(color);
-            }
+            var color = value; //ex:color = "blue";
+            workSheet.Rows[rowIndex].AllocatedCells[columnIndex].Value = "●";
+            workSheet.Rows[rowIndex].AllocatedCells[columnIndex].Style.Font.Color = Color.FromName(color);
         }
 
         private bool CheckValueIsDecimal(string value) => DecimalPattern(value).Success;
