@@ -275,7 +275,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }
 
-        public override bool UseGenerateValues => false;
+        public override bool UseGenerateValues => true;
 
         public override IEnumerable<object> ManualFlattenValue()
         {
