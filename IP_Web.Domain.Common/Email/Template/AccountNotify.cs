@@ -57,7 +57,7 @@ namespace IP_Web.Domain.Common.Email.Template
         </tr>
         <tr>
             <td>
-                    (3)  帳號使用期限：108年12月12日至108年12月18日下午16時截止。
+                    (3)  帳號使用期限：{ExpirationDate}截止。
             </td>
         </tr>
     </tbody>
@@ -93,6 +93,8 @@ namespace IP_Web.Domain.Common.Email.Template
 
         public ContactInfo _view { get; set; }
         public string CC { get; set; }
+
+        public string ExpirationDate { get; set; }
 
         public AccountNotify(ContactInfo view)
         {
