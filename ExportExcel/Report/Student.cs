@@ -136,6 +136,10 @@ namespace ExportExcel.Report
                     case "SirdStudySituationMinor":
                         student.SirdStudySituationMinor();
                         break;
+                    case "SirdContinuingEducationAndExchangeStudent108":
+                        student.SirdContinuingEducationAndExchangeStudent108();
+                        break;
+
                     case "SirdStudySituationDoubleMajor":
                         student.SirdStudySituationDoubleMajor();
                         break;
@@ -195,6 +199,9 @@ namespace ExportExcel.Report
                         break;
                     case "SirdGraudatedMasterAndDoctorateThesis":
                         student.SirdGraudatedMasterAndDoctorateThesis();
+                        break;
+                    case "SirdUniversityGraudatedMasterAndDoctorateThesis":
+                        student.SirdUniversityGraudatedMasterAndDoctorateThesis();
                         break;
                 }
             }
@@ -396,6 +403,31 @@ namespace ExportExcel.Report
             IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
             var DataService = new SirdStudySituationInterscholasticService(IServcie, reportDisplayFormService, DefinitionCollection);
+            ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdContinuingEducationAndExchangeStudent108()
+        {
+            ReportID = "SirdContinuingEducationAndExchangeStudent108";
+            ISirdContinuingEducationAndExchangeStudent108 IServcie = new SirdContinuingEducationAndExchangeStudent108();
+            SirdContinuingEducationAndExchangeStudent108DefinitionCollection DefinitionCollection = new SirdContinuingEducationAndExchangeStudent108DefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdContinuingEducationAndExchangeStudent108Service(IServcie, reportDisplayFormService, DefinitionCollection);
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             ExportBase(DataService);
@@ -920,6 +952,30 @@ namespace ExportExcel.Report
             IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
             var DataService = new SirdGraudatedMasterAndDoctorateThesisService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_ID.Equals(unit) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        } 
+        public void SirdUniversityGraudatedMasterAndDoctorateThesis()
+        {
+            ReportID = "SirdUniversityGraudatedMasterAndDoctorateThesis";
+            ISirdUniversityGraudatedMasterAndDoctorateThesis IServcie = new SirdUniversityGraudatedMasterAndDoctorateThesis();
+            SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection DefinitionCollection = new SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdUniversityGraudatedMasterAndDoctorateThesisService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

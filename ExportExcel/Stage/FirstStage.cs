@@ -87,6 +87,7 @@ namespace ExportExcel.Stage
 
         public List<string> FirstStageReportList()
         {
+            //List<string> ReportList = new List<string>() { "SirdContinuingEducationAndExchangeStudent108", "SirdUniversityGraudatedMasterAndDoctorateThesis" };
             List<string> ReportList = new List<string>() {
              //學生
             "StatStudent",
@@ -114,6 +115,7 @@ namespace ExportExcel.Stage
             "StatUniversityDropOutStudent",
             "StudbUniversityStudentSchoolAttendanceRate",
             "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
+            "SirdUniversityGraudatedMasterAndDoctorateThesis", //2020 新表
 
 
             //教職
