@@ -21,10 +21,12 @@ namespace ExportExcel.Stage
         private string folder;
         private string unit;
         private string path { get; set; }
+        private string outPath { get; set; }
         private string unitKey;
         public FirstStage()
         {
             path = ConfigurationSettings.AppSettings["ExportPath"];
+            outPath = path + $@"\Zip\";
         }
 
         /* 第一階段檢核清單-表冊名稱
@@ -191,15 +193,15 @@ namespace ExportExcel.Stage
                 taskWhenAll.Wait();
                 Thread.Sleep(15000);
 
-                var zipPath = $@"{path}\{folder}";
-                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
-                writeLog.Log($"壓縮路徑：{zipPath}", path);
+               // var zipPath = $@"{path}\{folder}";
+               // writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+               // writeLog.Log($"壓縮路徑：{zipPath}", path);
 
-                Task CreateZip = Task.Run(() => Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME));
+                //Task CreateZip = Task.Run(() => Config.CreateZipFile(zipPath, outPath, university.UNIVERSITY_CHT_NAME));
 
-                await CreateZip;
+               // await CreateZip;
             }
-            writeLog.Log("壓縮完成");
+           // writeLog.Log("壓縮完成");
         }
    
     

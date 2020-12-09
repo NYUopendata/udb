@@ -39,6 +39,7 @@ namespace ExportExcel
         private string unit;
         private string unitKey;
         private string path { get; set; }
+        private string outPath { get; set; }
 
         private bool isAll { get; set; }
 
@@ -47,7 +48,8 @@ namespace ExportExcel
         {          
             new Initial().VirtualContext();
             var ConifgPath = ConfigurationSettings.AppSettings["ExportPath"];
-            path = $@"{ConifgPath}\全表冊匯出\2020";
+            //path = $@"{ConifgPath}\全表冊匯出\2020";
+            outPath = path + $@"\Zip\";
         }
                
         public void ExportAll()
@@ -81,11 +83,11 @@ namespace ExportExcel
                 //AllReport(false);
 
               
-                var zipPath = $@"{path}\{folder}";
-                writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
-                Config.CreateZipFile(zipPath, university.UNIVERSITY_CHT_NAME);               
+                //var zipPath = $@"{path}\{folder}";
+                //writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+                //Config.CreateZipFile(zipPath,outPath, university.UNIVERSITY_CHT_NAME);               
             }
-            writeLog.Log($"壓縮完成",path);
+            //writeLog.Log($"壓縮完成",path);
         }
        
         public async void AllReport(bool isAll)
