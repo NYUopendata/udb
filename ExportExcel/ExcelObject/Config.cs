@@ -15,35 +15,34 @@ namespace ExportExcel.ExcelObject
     {
         private static bool isThreadActive;
         private static List<int> ThreadList;
-        public static void CreateZipFile(string zipPath, string zipName)
-        {
-            var path = ConfigurationSettings.AppSettings["ExportPath"];
-            //var path = zipPath + @"\zip\";
 
-            path = path + $@"\Zip\";
-            var zipfile = $"{path + @"\" + zipName}.zip";
+        private static string path= ConfigurationSettings.AppSettings["ExportPath"];       
+     
+        public static void CreateZipFile(string zipPath,string outPath, string zipName)
+        {           
+            var zipfile = $"{outPath + @"\" + zipName}.zip";
 
             if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
 
             if (File.Exists(zipfile))
                 File.Delete(zipfile);
-
+          new WriteLog().Log($"{zipfile}壓縮打包..");
           ZipFile.CreateFromDirectory(zipPath, zipfile, CompressionLevel.Fastest, true);
-
+          new WriteLog().Log($"{zipfile}壓縮完成..");
             //using (FileStream zipToOpen = new FileStream(zipfile, FileMode.OpenOrCreate))
             //{
             //    using (ZipArchive archive = new ZipArchive(zipToOpen, ZipArchiveMode.Update))
             //    {
             //        ZipArchiveEntry readmeEntry;
 
-                   
-            //        readmeEntry = archive.CreateEntryFromFile(zipPath, zipfile + "/" + Path.GetFileName(zipPath));
-                
 
-                   
+            //        readmeEntry = archive.CreateEntryFromFile(zipPath, zipfile + "/" + Path.GetFileName(zipPath));
+
+
+
             //    }
-            
+
             //}
 
 
@@ -88,6 +87,33 @@ namespace ExportExcel.ExcelObject
                // semLim.Release();
             }
             thread.Abort();
+        }
+
+
+        public static void ZipFormDirectory(string path)
+        {           
+            var di= new DirectoryInfo(path);
+            var outPath= path + $@"\Zip\";
+
+            foreach (var dir in di.GetDirectories())
+            {
+                var zipPath = $@"{path}\{dir.Name}";
+                if (!dir.Name.Equals("Log")& !dir.Name.Equals("Zip"))
+                    Config.CreateZipFile(zipPath, outPath, dir.Name);
+            }
+        }
+
+        public static void ZipFormDirectoryForSchool(string path)
+        {
+            var di = new DirectoryInfo(path);
+            var outPath = path + $@"\Zip\";
+
+            foreach (var dir in di.GetDirectories())
+            {
+                var zipPath = $@"{path}\{dir.Name}";
+                if (!dir.Name.Equals("Log") & !dir.Name.Equals("Zip"))
+                    Config.CreateZipFile(zipPath, outPath, dir.Name.Split('-')[1]);
+            }
         }
     }
 }

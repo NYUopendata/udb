@@ -37,9 +37,10 @@ namespace ExportExcel
 		{			
 			ExportReport.ExportAll();
 		}
-
+		private static string path = ConfigurationSettings.AppSettings["ExportPath"];
 		public void exportFirstStage()
         {
+			Config.ZipFormDirectoryForSchool(path);
 			firstStage.ExportUniversity();
 
 		}
