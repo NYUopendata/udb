@@ -143,7 +143,7 @@ namespace IP_Web.Service.System
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL.Trim(),
             });
-            PasswordNotify.ExpirationDate = "108年12月12日至108年12月18日下午16時";
+            PasswordNotify.ExpirationDate = "109年12月10日至109年12月18日下午16時";
             return PasswordNotify;
         }
 
