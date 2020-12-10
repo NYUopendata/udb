@@ -22,8 +22,8 @@ namespace ExportExcel.ExcelObject
         {           
             var zipfile = $"{outPath + @"\" + zipName}.zip";
 
-            if (!Directory.Exists(path))
-                Directory.CreateDirectory(path);
+            if (!Directory.Exists(outPath))
+                Directory.CreateDirectory(outPath);
 
             if (File.Exists(zipfile))
                 File.Delete(zipfile);
@@ -89,30 +89,21 @@ namespace ExportExcel.ExcelObject
             thread.Abort();
         }
 
-
         public static void ZipFormDirectory(string path)
-        {           
-            var di= new DirectoryInfo(path);
-            var outPath= path + $@"\Zip\";
-
-            foreach (var dir in di.GetDirectories())
-            {
-                var zipPath = $@"{path}\{dir.Name}";
-                if (!dir.Name.Equals("Log")& !dir.Name.Equals("Zip"))
-                    Config.CreateZipFile(zipPath, outPath, dir.Name);
-            }
-        }
-
-        public static void ZipFormDirectoryForSchool(string path)
         {
             var di = new DirectoryInfo(path);
             var outPath = path + $@"\Zip\";
 
             foreach (var dir in di.GetDirectories())
             {
-                var zipPath = $@"{path}\{dir.Name}";
+                var zipPath = $@"{path}\{dir.Name}";               
                 if (!dir.Name.Equals("Log") & !dir.Name.Equals("Zip"))
-                    Config.CreateZipFile(zipPath, outPath, dir.Name.Split('-')[1]);
+                {
+                    if (dir.Name.Contains("-"))
+                        Config.CreateZipFile(zipPath, outPath, dir.Name.Split('-')[1].ToString());
+                    else
+                        Config.CreateZipFile(zipPath, outPath, dir.Name);
+                }
             }
         }
     }

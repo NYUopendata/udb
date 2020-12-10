@@ -89,70 +89,70 @@ namespace ExportExcel.Stage
 
         public List<string> FirstStageReportList()
         {
-            //List<string> ReportList = new List<string>() { "SirdContinuingEducationAndExchangeStudent108", "SirdUniversityGraudatedMasterAndDoctorateThesis" };
-            List<string> ReportList = new List<string>() {
-             //學生
-            "StatStudent",
-            "StatUniversityStudent",
-            "StatGraduateStudent" ,
-            "StatUniversityGraduateStudent",
-            "SirdCollegeGrandPeople",
-            "StatOutlandStudent",
-            "StatForeignStudent",
-            "StatStudentOverseasHK",
-            "StatStudentChina",
-            "StatForeignGraduateStudent108",
-            "StatUniversityForeignGraduateStudent108",
-            "StatForeignStudentGroupByIdentity",
-            "SirdContinuingEducationAndExchangeStudent108",
-            "SirdStudySituationInterscholastic",
-            "SirdStudySituationMinor",
-            "SirdStudySituationDoubleMajor",
-            "StatDepartmentRegistrationRate",
-            "StatSystemRegistrationRate",
-            "StatUniversityRegistrationRate",
-            "StatSuspendStudent",
-            "StatUniversitySuspendStudent",
-            "StatDropOutStudent",
-            "StatUniversityDropOutStudent",
-            "StudbUniversityStudentSchoolAttendanceRate",
-            "SirdGraudatedMasterAndDoctorateThesis", //2020 新表
-            "SirdUniversityGraudatedMasterAndDoctorateThesis", //2020 新表
+            List<string> ReportList = new List<string>() { "SirdContinuingEducationAndExchangeStudent108", "SirdUniversityGraudatedMasterAndDoctorateThesis" };
+            //List<string> ReportList = new List<string>() {
+            // //學生
+            //"StatStudent",
+            //"StatUniversityStudent",
+            //"StatGraduateStudent" ,
+            //"StatUniversityGraduateStudent",
+            //"SirdCollegeGrandPeople",
+            //"StatOutlandStudent",
+            //"StatForeignStudent",
+            //"StatStudentOverseasHK",
+            //"StatStudentChina",
+            //"StatForeignGraduateStudent108",
+            //"StatUniversityForeignGraduateStudent108",
+            //"StatForeignStudentGroupByIdentity",
+            //"SirdContinuingEducationAndExchangeStudent108",
+            //"SirdStudySituationInterscholastic",
+            //"SirdStudySituationMinor",
+            //"SirdStudySituationDoubleMajor",
+            //"StatDepartmentRegistrationRate",
+            //"StatSystemRegistrationRate",
+            //"StatUniversityRegistrationRate",
+            //"StatSuspendStudent",
+            //"StatUniversitySuspendStudent",
+            //"StatDropOutStudent",
+            //"StatUniversityDropOutStudent",
+            //"StudbUniversityStudentSchoolAttendanceRate",
+            //"SirdGraudatedMasterAndDoctorateThesis", //2020 新表
+            //"SirdUniversityGraudatedMasterAndDoctorateThesis", //2020 新表
 
 
-            //教職
-            "StatRegularTeacher",
-            "StatUniversityRegularTeacher",
-            "StatPartTimeTeacher",
-            "StatUniversityPartTimeTeacher",
-            "StatForeignTeacher",
-            "StatForeignTeacherUniversity",
-            "SirdRegularTeacherClassHour",
-            "SirdUniversityRegularTeacherClassHour",
-            "SirdEmplotmentCounselor",
-            "MoePrivateUniversityInsideRegularTeacherPayAndRate",
-            "MoeUniversityOutsideRegularTeacherPayAndRate",
-            "SirdUniversityOutsideTeacherAndRate",
-            "SirdUniversityUnqualifiedAcadDirector",
+            ////教職
+            //"StatRegularTeacher",
+            //"StatUniversityRegularTeacher",
+            //"StatPartTimeTeacher",
+            //"StatUniversityPartTimeTeacher",
+            //"StatForeignTeacher",
+            //"StatForeignTeacherUniversity",
+            //"SirdRegularTeacherClassHour",
+            //"SirdUniversityRegularTeacherClassHour",
+            //"SirdEmplotmentCounselor",
+            //"MoePrivateUniversityInsideRegularTeacherPayAndRate",
+            //"MoeUniversityOutsideRegularTeacherPayAndRate",
+            //"SirdUniversityOutsideTeacherAndRate",
+            //"SirdUniversityUnqualifiedAcadDirector",
 
-            //研究
-            "SirdIndustryCooperativeResearchProjectRatio",
-            "SirdIndustryCooperativeResearchProject",
+            ////研究
+            //"SirdIndustryCooperativeResearchProjectRatio",
+            //"SirdIndustryCooperativeResearchProject",
 
-            //財務
-            "AccountingCashFlowsStatement",
-            "AccountingTuitionsFeesIncome",
-            "AccountingBalanceSheet",
-            "AccountingPrivateCashFlowsStatement",
-            "AccountingPrivateTuitionsFeesIncome",
-            "AccountingPrivateBalanceSheet",
+            ////財務
+            //"AccountingCashFlowsStatement",
+            //"AccountingTuitionsFeesIncome",
+            //"AccountingBalanceSheet",
+            //"AccountingPrivateCashFlowsStatement",
+            //"AccountingPrivateTuitionsFeesIncome",
+            //"AccountingPrivateBalanceSheet",
 
-            //校務
-            "StatStudentDormitory",
-            "StatAccommodationStatus",
-            "SirdAssistancesForStudentResource",
+            ////校務
+            //"StatStudentDormitory",
+            //"StatAccommodationStatus",
+            //"SirdAssistancesForStudentResource",
 
-            };
+            //};
 
             return ReportList;
         }
@@ -191,17 +191,20 @@ namespace ExportExcel.Stage
                 var taskWhenAll= Task.WhenAll(FirstStageReportExportTask);
 
                 taskWhenAll.Wait();
-                Thread.Sleep(15000);
+                //Thread.Sleep(15000);
 
-               // var zipPath = $@"{path}\{folder}";
-               // writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
-               // writeLog.Log($"壓縮路徑：{zipPath}", path);
+              
+                // var zipPath = $@"{path}\{folder}";
+                // writeLog.Log($"壓縮打包…{ university.UNIVERSITY_CHT_NAME}",path);
+                // writeLog.Log($"壓縮路徑：{zipPath}", path);
 
                 //Task CreateZip = Task.Run(() => Config.CreateZipFile(zipPath, outPath, university.UNIVERSITY_CHT_NAME));
 
-               // await CreateZip;
+                // await CreateZip;
             }
-           // writeLog.Log("壓縮完成");
+            Config.ZipFormDirectory(path);
+            writeLog.Log("=========================================================", path);
+            writeLog.Log("壓縮完成,完成匯出",path);
         }
    
     
