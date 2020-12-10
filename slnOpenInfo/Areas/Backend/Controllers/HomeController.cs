@@ -38,16 +38,16 @@ namespace OpenData.Areas.Backend.Controllers
         }
 
         [HttpGet]
-        public ActionResult OperationManualDownload(string FileName)
+        public ActionResult OperationManualDownload(string FileName,string FileType)
         {
             if (string.IsNullOrEmpty(FileName))
                 return View("Index");
-            FileName =$"{FileName}.pdf";
+            FileName =$"{FileName}.{FileType}";
             string Path = "Download\\OperationManual\\";
 
             Path = Path + FileName;
 
-            return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pdf" };
+            return new ExcelResult { Path = Path, FileName = FileName, ContentType = FileType };
         }
     }
 }
