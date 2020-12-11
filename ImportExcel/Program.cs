@@ -1,6 +1,14 @@
 ﻿using IP_Web.DataAccess.IP;
+using IP_Web.Domain.ReportVerification;
+using IP_Web.Service.ReportVerification;
+using IP_Web.Service.ReportVerification.ViewModel;
+using IP_Web.Service.System;
+using IP_Web.Service.System.ViewModel;
 using Microsoft.Office.Core;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
@@ -25,8 +33,6 @@ namespace ImportExcel
         [STAThread]
         private static void Main(string[] args)
         {
-
-
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Agent_Conn agentConn = new Agent_Conn();
@@ -74,6 +80,46 @@ namespace ImportExcel
                 agentConn.WriteLog();
 
                 return;
+            }
+        }
+
+
+        public static void CreateAuditResult()
+        {
+            UniversityMtlService mtl = new UniversityMtlService();
+            SysUserService userService = new SysUserService();
+            SysSequenceService seqService = new SysSequenceService();
+            QaOpenDataStatAuditResultService auditResultService = new QaOpenDataStatAuditResultService( new QaOpenDataStatAuditResult(),new QaOpenDataStatAuditResultLog());
+            IEnumerable<SysUserViewModel> users2 = userService.GetAll();
+            IEnumerable <SysUserViewModel> users= userService.GetAll(x => x.ORGAN_ID != "N");
+           
+            foreach (var user in users)
+            {
+                string universityKey = "-";
+                if (mtl.GetCurrentUniversityList().Any(x => x.STAT_UNIVERSITY_ID == user.ORGAN_ID))
+                {
+                    universityKey = mtl.GetCurrentUniversityList().Where(x => x.STAT_UNIVERSITY_ID == user.ORGAN_ID).FirstOrDefault().UNIVERSITY_KEY;
+                }
+                
+                var alreadyAudit =auditResultService.GetAll(x => x.QA_OPENDATA_STAT_KEY == "00001745DD0D" && x.UNIVERSITY_KEY == universityKey);
+                if(alreadyAudit==null || alreadyAudit.Count()==0 && universityKey != "-")
+                {
+                    QaOpenDataStatAuditResultViewModel auditModel = new QaOpenDataStatAuditResultViewModel();
+                    auditModel.AUDIT_RESULT_KEY = seqService.GetsysKey("SEQ_RPT"); ;
+                    auditModel.AUDIT_RESULT_SERIAL_KEY = 1;
+                    auditModel.QA_OPENDATA_STAT_KEY = "00001745DD0D";
+                    auditModel.ERROR_ID = "已檢核";
+                    auditModel.COMMENT = "由教育部再另行確認";
+                    auditModel.ACTIVE = "Y";
+                    auditModel.TRX_MODE = "AddNew";
+                    auditModel.TRX_DATE = seqService.GetSysDateTime();
+                    auditModel.TRX_USER_KEY = user.USER_KEY;
+                    auditModel.TRX_USER_SERIAL_KEY = 1;
+                    auditModel.UNIVERSITY_KEY = universityKey;
+                    auditModel.LOCAL_HOST_IP = "127.0.0.1";
+                    auditModel.LOCAL_HOST_NAME = "Robot";
+                    auditResultService.Add(auditModel);
+                }
             }
         }
 
