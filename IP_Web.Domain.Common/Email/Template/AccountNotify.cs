@@ -32,8 +32,8 @@ namespace IP_Web.Domain.Common.Email.Template
 </head >
 <body>
     <p>敬啟者 您好：</p>
-    <p style = {'"'}margin-left:40px{'"'} >您的「大專校院校務資訊公開」之登入帳號已建立完成，
-請依下方資訊登入大專校院校務資訊公開，(<a href = { '"' }https://udb.moe.edu.tw/{'"'} target={'"'}_blank{'"'}>https://udb.moe.edu.tw/</a>，並完成「密碼修改作業」
+    <p style = {'"'}margin-left:40px{'"'} >有關教育部109學年度大專校院校務資訊公開平臺之資訊公布前置資料檢核作業，業由教育部以109年12月10日臺教高(通)字第1090177480號函知(諒達)，請貴承辦協助轉知相關校內資料檢核單位。
+貴校登入「大專校院校務資訊公開平臺(簡稱資訊公開平臺)」帳號已建立完成，請依下方資訊登入資訊公開平臺(<a href = { '"' }https://udb.moe.edu.tw/{'"'} target={'"'}_blank{'"'}>https://udb.moe.edu.tw/</a>)，並完成「密碼修改作業」
 ，即可使用資訊公開數據檢核作業。謝謝。</p>
 <p>1.您的帳號: {_view.Account}</p>
 <p>2.您的公務信箱: {_view.Email}</p>
