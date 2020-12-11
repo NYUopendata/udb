@@ -172,14 +172,20 @@
                     @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
                 </td>
 
+
                 <td>
-                    <div class="row align-middle" style="margin-top:20px;">
-                        <div class="col-sm-12">
-                            @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
-                           , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                           , htmlAttributes: new { @class = "btn btn-default" })
-                        </div>
-                    </div>
+                    @{
+                        if (item.QA_OPENDATA_STAT_KEY != "00001745DD0D")
+                        {
+                            <div class="row align-middle" style="margin-top:20px;">
+                                <div class="col-sm-12">
+                                    @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
+                                   , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                                   , htmlAttributes: new { @class = "btn btn-default" })
+                                </div>
+                            </div>
+                        }
+                    }
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
                         <div class="row" style="margin-top:20px;">
