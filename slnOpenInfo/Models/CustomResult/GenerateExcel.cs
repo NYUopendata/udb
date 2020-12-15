@@ -441,7 +441,7 @@ namespace OpenData.Models.CustomResult
             for (int i = 0; i < definitions.Length; i++)
             {
                 //合併儲存格
-                CellRange range = workSheet.Cells.GetSubrangeAbsolute(startRowIndex, 0, startRowIndex, endColumnIndex);
+                CellRange range = workSheet.Cells.GetSubrangeAbsolute(startRowIndex, 0, startRowIndex, endColumnIndex-1);
 
                 range.Value = definitions[i].Replace("&", "");
                 range.Merged = true;
