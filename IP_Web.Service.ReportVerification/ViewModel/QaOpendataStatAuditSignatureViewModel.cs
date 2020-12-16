@@ -55,6 +55,9 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [Display(Name = "學校代碼")]
         public string UNIVERSITY_ID { get; set; }
 
+        [Display(Name = "學校類別代碼")]
+        public string UNIVERSITY_TYPE { get; set; }
+
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 

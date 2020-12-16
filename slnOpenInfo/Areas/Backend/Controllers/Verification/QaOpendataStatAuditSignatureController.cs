@@ -91,7 +91,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = _qaOpendataStatAuditSignatureService.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
                     string period = $"{ objQaOpendataStatAuditSignature.YEAR}{objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0')}";
                     string universityDirectoryName = $"{objQaOpendataStatAuditSignature.UNIVERSITY_ID}-{objQaOpendataStatAuditSignature.UNIVERSITY_NAME}";
-                    string uploadFilePath = Path.Combine(Server.MapPath($"~/Uploads/{period}/{universityDirectoryName}"));
+                    string universityType = $"{objQaOpendataStatAuditSignature.UNIVERSITY_TYPE}";
+                    if (universityType.Equals("Tech"))
+                        universityType = "技職";
+                    if (universityType.Equals("Reg")||universityType.Equals("Rel"))
+                        universityType = "高教";
+                    string uploadFilePath = Path.Combine(Server.MapPath($"~/Uploads/{period}/{universityType}/{universityDirectoryName}"));
 
                     if (Directory.Exists(uploadFilePath))
                     {

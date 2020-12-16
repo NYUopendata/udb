@@ -57,6 +57,7 @@ namespace IP_Web.Service.ReportVerification
                                  PERIOD_KEY = QaSignature.PERIOD_KEY,
                                  YEAR = Period.YEAR,
                                  SEMESTER = Period.SEMESTER,
+                                 UNIVERSITY_TYPE = UniversityMtl.UNIVERSITY_TYPE,
                                  OPENDATA_UNIVERSITY_KEY = UniversityMtl.UNIVERSITY_KEY,
                                  UNIVERSITY_KEY = QaSignature.UNIVERSITY_KEY,
                                  UNIVERSITY_ID = UniversityMtl.STAT_UNIVERSITY_ID,
