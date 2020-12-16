@@ -10,5 +10,6 @@ namespace IP_Web.Domain.ReportVerification.Interface
 {
     public interface IQaOpenDataCurrentStatus : IRepository<QA_OPENDATA_STAT_FORM_CURRENT_STATUS>
     {
+        int GetQaStatFormCurrentStatusYear();
     }
 }

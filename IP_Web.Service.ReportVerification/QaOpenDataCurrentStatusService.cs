@@ -25,11 +25,13 @@ namespace IP_Web.Service.ReportVerification
     public class QaOpenDataCurrentStatusService : ServiceBase<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, QaOpenDataCurrentStatus>, IQaOpenDataCurrentStatusService
     {
         private readonly IQaOpenDataStatFormAuditService _qaOpenDataStatFormAuditService;
+        private readonly IQaOpenDataCurrentStatus _IQaOpenDataCurrentStatusRepository;
 
         public QaOpenDataCurrentStatusService(IQaOpenDataCurrentStatus obj, IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService)
             : base(obj)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
+            _IQaOpenDataCurrentStatusRepository = obj;
         }
 
         public override IResult Validation(QaOpenDataCurrentStatusViewModel entity)
@@ -83,12 +85,12 @@ namespace IP_Web.Service.ReportVerification
             if (UndoReportCount.Equals(0))
             {
                 if (!IsUndoUploadSignatureFile)
-                    UndoNotify.UndoReportListContent = $"有關108學年度資訊公開第一階段公布表冊，{ objUser.USER_NAME}尚未上傳已用印完成之學校檢核表。";
+                    UndoNotify.UndoReportListContent = $"有關{_IQaOpenDataCurrentStatusRepository.GetQaStatFormCurrentStatusYear()}學年度資訊公開第一階段公布表冊，{ objUser.USER_NAME}尚未上傳已用印完成之學校檢核表。";
             }
             else
             {
                 UndoNotify.UndoReportList = UndoReportList;
-                UndoNotify.UndoReportListContent = $@"有關108年度大專校院校務資訊公開第一階段公布項目
+                UndoNotify.UndoReportListContent = $@"有關{_IQaOpenDataCurrentStatusRepository.GetQaStatFormCurrentStatusYear()}學年度大專校院校務資訊公開第一階段公布項目
 ，{ objUser.USER_NAME}仍有{ UndoReportCount}張表冊尚未完成檢核，未完成檢核表冊之清單明細如下：";
             }
             return UndoNotify;

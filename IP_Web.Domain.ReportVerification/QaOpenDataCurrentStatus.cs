@@ -34,6 +34,11 @@ namespace IP_Web.Domain.ReportVerification
             return null;
         }
 
+        public int GetQaStatFormCurrentStatusYear()
+        {
+            return GetAll().Select(x => x.YEAR).Distinct().FirstOrDefault().Value;
+        }
+
         public override Expression<Func<QA_OPENDATA_STAT_FORM_CURRENT_STATUS, bool>> SearchFilters(QA_OPENDATA_STAT_FORM_CURRENT_STATUS obj)
         {
             return x => x.STAT_UNIVERSITY_ID == obj.STAT_UNIVERSITY_ID;
