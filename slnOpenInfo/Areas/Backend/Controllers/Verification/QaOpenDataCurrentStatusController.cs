@@ -54,6 +54,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             return InitialResult;
         }
 
+        [HttpPost]
         public ActionResult SendUndoNotify(string UniversityId)
         {
             string userKey = User.GetUserKey();
@@ -78,7 +79,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             QaOpenDataCurrentStatusViewModel TargetCurrentStatusObj = Service.GetSingle(x => x.STAT_UNIVERSITY_ID==UniversityId);
             QaOpenDataStatAuditNotifyService AuditNotifyService = new QaOpenDataStatAuditNotifyService();
             QaOpenDataStatAuditNotifyViewModel AuditNotify = new QaOpenDataStatAuditNotifyViewModel();
-            if (AuditNotifyService.GetAll().Any(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY))
+            if (AuditNotifyService.GetAll().Any(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY && x.YEAR== TargetCurrentStatusObj.YEAR))
             {
                 AuditNotify = AuditNotifyService.GetSingle(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY);
                 AuditNotify.AUDIT_NOTIFY_SERIAL_KEY = AuditNotify.AUDIT_NOTIFY_SERIAL_KEY + 1;
