@@ -37,7 +37,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "學雜費收入占總收入之比率(%)：","係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "備註：","")
                  .AddSubDefinition(9,DefinitionNodeType.Sub,"1.  明道大學105至107學年度決算尚未備查。")
-                 .AddSubDefinition(10,DefinitionNodeType.Sub,"本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。"),
+                 .AddSubDefinition(10,DefinitionNodeType.Sub,"2.本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。"),
 
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
