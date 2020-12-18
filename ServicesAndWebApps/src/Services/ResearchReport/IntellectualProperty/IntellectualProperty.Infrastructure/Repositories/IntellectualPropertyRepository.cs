@@ -44,5 +44,10 @@ namespace IntellectualProperty.Infrastructure.Repositories
         {
             _context.Entry(data).State = EntityState.Modified;
         }
+
+        public void Delete(IntellectualPropertyOperation data)
+        {
+            _context.intellectualProperties.Remove(data);
+        }
     }
 }

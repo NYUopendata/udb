@@ -11,6 +11,8 @@ namespace IntellectualProperty.Domain.AggregatesModel
         
         void Update(IntellectualPropertyOperation data);
 
+        void Delete(IntellectualPropertyOperation data);
+
         Task<IntellectualPropertyOperation> GetAsync(string id);
         
         Task<List<IntellectualPropertyOperation>> GetListAsync();
