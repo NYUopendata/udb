@@ -61,7 +61,7 @@ namespace IP_Web.Service.ReportVerification
                                  NOTIFY_COUNT = Notify.NOTIFY_COUNT,
                                  COMMENT = Notify.COMMENT,
                              }).AsNoTracking();
-                resultTable = query.AsParallel().ToList();
+                resultTable = query.ToList();
             }
             return resultTable;
         }

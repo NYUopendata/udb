@@ -58,10 +58,10 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult SendUndoNotify(string UniversityId)
         {
             string userKey = User.GetUserKey();
-            result = _qaOpenDataCurrentStatusService.SendUndoReportNotify(UniversityId);
-            if (result.InnerResults.Any(x => x.Messages=="寄送成功"))
+            result.InnerResults.Add(AddAuditNotifyTimes(UniversityId));
+            if (!result.InnerResults.Any(x => x.Success==false))
             {
-                AddAuditNotifyTimes(UniversityId);
+                result = _qaOpenDataCurrentStatusService.SendUndoReportNotify(UniversityId);
             }
             if (result != null || result.InnerResults.Count > 0)
             {
@@ -79,9 +79,10 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             QaOpenDataCurrentStatusViewModel TargetCurrentStatusObj = Service.GetSingle(x => x.STAT_UNIVERSITY_ID==UniversityId);
             QaOpenDataStatAuditNotifyService AuditNotifyService = new QaOpenDataStatAuditNotifyService();
             QaOpenDataStatAuditNotifyViewModel AuditNotify = new QaOpenDataStatAuditNotifyViewModel();
-            if (AuditNotifyService.GetAll().Any(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY && x.YEAR== TargetCurrentStatusObj.YEAR))
+            var auditNotifyModel=AuditNotifyService.GetAll(x => x.UNIVERSTIY_KEY == TargetCurrentStatusObj.UNIVERSITY_KEY).Where(x => x.YEAR == TargetCurrentStatusObj.YEAR).FirstOrDefault();
+            if (auditNotifyModel!=null)
             {
-                AuditNotify = AuditNotifyService.GetSingle(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY);
+                AuditNotify = AuditNotifyService.GetSingle(x => x.UNIVERSTIY_KEY==TargetCurrentStatusObj.UNIVERSITY_KEY && x.PERIOD_KEY== auditNotifyModel.PERIOD_KEY);
                 AuditNotify.AUDIT_NOTIFY_SERIAL_KEY = AuditNotify.AUDIT_NOTIFY_SERIAL_KEY + 1;
                 AuditNotify.NOTIFY_COUNT = AuditNotify.NOTIFY_COUNT + 1;
                 AuditNotify.TRX_MODE = FormMode.Modify.ToString();
