@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Threading;
 using System.Threading.Tasks;
 using IntellectualProperty.Domain.AggregatesModel;
 using IntellectualProperty.Domain.SeedWork;
@@ -79,6 +80,11 @@ namespace IntellectualProperty.Infrastructure
             }
         }
 
+        public async Task<bool> SaveEntitiesAsync(CancellationToken cancellationToken = default(CancellationToken))
+        {
+            var result = await base.SaveChangesAsync(cancellationToken);
 
+            return true;
+        }
     }
 }

@@ -9,10 +9,12 @@ namespace IntellectualProperty.API.Application.Commands
 {
     public class CreateIntellectualPropertyFromFileCommandHandler : IRequestHandler<CreateIntellectualPropertyFromFileCommand, bool>
     {
-          public List<IntellectualPropertyOperation> Report { get; set; }
-        public CreateIntellectualPropertyFromFileCommandHandler()
-        {
+        public List<IntellectualPropertyOperation> Report { get; set; }
 
+        private IIntellectualPropertyRepository _repository { get;}
+        public CreateIntellectualPropertyFromFileCommandHandler(IIntellectualPropertyRepository repository)
+        {
+            _repository = repository;
         }
         public Task<bool> Handle(CreateIntellectualPropertyFromFileCommand request, CancellationToken cancellationToken)
         {
@@ -44,9 +46,13 @@ namespace IntellectualProperty.API.Application.Commands
                     }
                 }
                 if (!otherDataisExist)
+                {
                     Report.Add(insertData);
+                    _repository.Add(insertData);
+                }
+                    
             }
-
+            _repository.UnitOfWork.SaveChangesAsync();
             return Task.FromResult(true);
         }
     }
