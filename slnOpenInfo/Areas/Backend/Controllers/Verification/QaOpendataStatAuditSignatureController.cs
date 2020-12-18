@@ -80,7 +80,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     {
                         FileName = CurrentFile.FileName;
                     }
-                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName)).ToList().Count() > 0)
+                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName)&& x.DATA_KEY== PrimaryKey).ToList().Count() > 0)
                         return Json(new { Success = false, message = "檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
                     if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
                         return Json(new { Success = false, message = "上傳檔案僅限3個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
