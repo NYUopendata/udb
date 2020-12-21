@@ -95,7 +95,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(37,DefinitionNodeType.Sub,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。")
                 .AddSubDefinition(38,DefinitionNodeType.Sub,"3.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學於107年2月1日合併為國立高雄科技大學，爰107年度國立高雄科技大學數據為3校合併後之數據。")
                 .AddSubDefinition(39,DefinitionNodeType.Sub,"4.	本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。")
-                .AddSubDefinition(40,DefinitionNodeType.Sub,"5.	本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
+                .AddSubDefinition(40,DefinitionNodeType.Sub,"5.	配合中央政府作業基金自107年度起導入企業會計準則（EAS），適用新修訂之會計科目，爰酌修可用資金公式。")
+                .AddSubDefinition(41,DefinitionNodeType.Sub,"6.	本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
                 ,
 
                 new OpenDataDefinition().BuildRootNode(41, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
