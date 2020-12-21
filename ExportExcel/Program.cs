@@ -154,7 +154,7 @@ namespace ExportExcel
             //var Exportpath = @"H:\Export";
             //var Logpath = @"H:\Log";
 
-            var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT
+            var FilterData = (from a in IpDb.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE
 								  //select a
 							  select new
 							  {

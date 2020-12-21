@@ -22,7 +22,7 @@ namespace IP_Web.DataAccess.IP
         public string SHEET_HEADER { get; set; }
         public Nullable<int> SHEET_SEQ { get; set; }
         public string ACTIVE { get; set; }
-        public string TRX_DATE { get; set; }
+        public Nullable<System.DateTime> TRX_DATE { get; set; }
         public string STATUS { get; set; }
     }
 }

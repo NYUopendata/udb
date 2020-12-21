@@ -191,6 +191,34 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
         </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="STAT_UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
+            <PropertyRef Name="GROUP_NAME" />
+            <PropertyRef Name="REPORT_NAME" />
+            <PropertyRef Name="GROUP_SEQ" />
+            <PropertyRef Name="REPORT_SEQ" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="GROUP_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="REPORT_ID" Type="varchar" MaxLength="100" />
+          <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="ERROR_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
+          <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" />
+          <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
+          <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM_LOG">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -384,21 +412,19 @@
           <Property Name="LOCAL_HOST_IP" Type="varchar" MaxLength="15" Nullable="false" />
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.SBR_REPORT_DISPLAY_FORM' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SBR_REPORT_DISPLAY_FORM">
           <Key>
             <PropertyRef Name="REPORT_DISPLAY_FORM_KEY" />
           </Key>
           <Property Name="REPORT_DISPLAY_FORM_KEY" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="YEAR" Type="int" />
-          <Property Name="REPORT_ID" Type="varchar" MaxLength="100" />
-          <Property Name="VERSION" Type="varchar" MaxLength="20" />
+          <Property Name="REPORT_ID" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="VERSION" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="SHEET_COLUMN" Type="varchar" MaxLength="255" />
-          <Property Name="SHEET_HEADER" Type="varchar" MaxLength="255" />
+          <Property Name="SHEET_HEADER" Type="nvarchar" MaxLength="255" />
           <Property Name="SHEET_SEQ" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" />
-          <Property Name="TRX_DATE" Type="varchar" MaxLength="19" />
+          <Property Name="TRX_DATE" Type="datetime" />
           <Property Name="STATUS" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_LOG">
@@ -2447,6 +2473,7 @@
           <EntitySet Name="SBR_REPORT_DISPLAY" EntityType="Self.SBR_REPORT_DISPLAY" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SBR_REPORT_DISPLAY_CONTACT" EntityType="Self.SBR_REPORT_DISPLAY_CONTACT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SBR_REPORT_DISPLAY_CONTACT_LOG" EntityType="Self.SBR_REPORT_DISPLAY_CONTACT_LOG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SBR_REPORT_DISPLAY_FORM" EntityType="Self.SBR_REPORT_DISPLAY_FORM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SBR_REPORT_DISPLAY_LOG" EntityType="Self.SBR_REPORT_DISPLAY_LOG" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SBR_REPORT_GROUP" EntityType="Self.SBR_REPORT_GROUP" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SBR_REPORT_GROUP_LOG" EntityType="Self.SBR_REPORT_GROUP_LOG" Schema="dbo" store:Type="Tables" />
@@ -2536,19 +2563,22 @@
           <EntitySet Name="SYS_SEQ" EntityType="Self.SYS_SEQ" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SYS_SYSTEM_DET" EntityType="Self.SYS_SYSTEM_DET" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SYS_SYSTEM_DET_LOG" EntityType="Self.SYS_SYSTEM_DET_LOG" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="SBR_REPORT_DISPLAY_FORM" EntityType="Self.SBR_REPORT_DISPLAY_FORM" store:Type="Tables" store:Schema="dbo">
+          <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" EntityType="Self.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
-    [SBR_REPORT_DISPLAY_FORM].[REPORT_DISPLAY_FORM_KEY] AS [REPORT_DISPLAY_FORM_KEY], 
-    [SBR_REPORT_DISPLAY_FORM].[YEAR] AS [YEAR], 
-    [SBR_REPORT_DISPLAY_FORM].[REPORT_ID] AS [REPORT_ID], 
-    [SBR_REPORT_DISPLAY_FORM].[VERSION] AS [VERSION], 
-    [SBR_REPORT_DISPLAY_FORM].[SHEET_COLUMN] AS [SHEET_COLUMN], 
-    [SBR_REPORT_DISPLAY_FORM].[SHEET_HEADER] AS [SHEET_HEADER], 
-    [SBR_REPORT_DISPLAY_FORM].[SHEET_SEQ] AS [SHEET_SEQ], 
-    [SBR_REPORT_DISPLAY_FORM].[ACTIVE] AS [ACTIVE], 
-    [SBR_REPORT_DISPLAY_FORM].[TRX_DATE] AS [TRX_DATE], 
-    [SBR_REPORT_DISPLAY_FORM].[STATUS] AS [STATUS]
-    FROM [dbo].[SBR_REPORT_DISPLAY_FORM] AS [SBR_REPORT_DISPLAY_FORM]</DefiningQuery>
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[YEAR] AS [YEAR], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[STAT_UNIVERSITY_ID] AS [STAT_UNIVERSITY_ID], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[UNIVERSITY_CHT_NAME] AS [UNIVERSITY_CHT_NAME], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[GROUP_NAME] AS [GROUP_NAME], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[REPORT_ID] AS [REPORT_ID], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[REPORT_NAME] AS [REPORT_NAME], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[ERROR_ID] AS [ERROR_ID], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[COMMENT] AS [COMMENT], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[TRX_DATE] AS [TRX_DATE], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[GROUP_SEQ] AS [GROUP_SEQ], 
+    [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE].[REPORT_SEQ] AS [REPORT_SEQ]
+    FROM [dbo].[QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE] AS [QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="STAT_ISCED" EntityType="Self.STAT_ISCED" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -4215,6 +4245,7 @@
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM_VIEW" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_VIEW" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS" EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" />
+          <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" />
           <EntitySet Name="SBR_REPORT_DISPLAY_FORM" EntityType="IPModel.SBR_REPORT_DISPLAY_FORM" />
         </EntityContainer>
         <EntityType Name="QCT_EXPERTISE_ERROR">
@@ -5188,19 +5219,45 @@
           <Property Name="STATUS" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="HAVE_FILE" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="STAT_UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
+            <PropertyRef Name="GROUP_NAME" />
+            <PropertyRef Name="REPORT_NAME" />
+            <PropertyRef Name="GROUP_SEQ" />
+            <PropertyRef Name="REPORT_SEQ" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="GROUP_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="ERROR_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="GROUP_SEQ" Type="Int32" Nullable="false" />
+          <Property Name="REPORT_SEQ" Type="Int32" Nullable="false" />
+        </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_FORM">
           <Key>
             <PropertyRef Name="REPORT_DISPLAY_FORM_KEY" />
           </Key>
           <Property Name="REPORT_DISPLAY_FORM_KEY" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="YEAR" Type="Int32" />
-          <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="VERSION" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_ID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="VERSION" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="SHEET_COLUMN" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="SHEET_HEADER" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="SHEET_HEADER" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="SHEET_SEQ" Type="Int32" />
           <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="DateTime" Precision="3" />
           <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
@@ -7645,6 +7702,25 @@
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
                 <ScalarProperty Name="SERIALNO" ColumnName="SERIALNO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
+            <EntityTypeMapping TypeName="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
+              <MappingFragment StoreEntitySet="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
+                <ScalarProperty Name="REPORT_SEQ" ColumnName="REPORT_SEQ" />
+                <ScalarProperty Name="GROUP_SEQ" ColumnName="GROUP_SEQ" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="ERROR_ID" ColumnName="ERROR_ID" />
+                <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />
+                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
+                <ScalarProperty Name="GROUP_NAME" ColumnName="GROUP_NAME" />
+                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
+                <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

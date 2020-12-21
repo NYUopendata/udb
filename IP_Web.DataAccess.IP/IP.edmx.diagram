@@ -120,6 +120,7 @@
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT" Width="1.5" PointX="35.375" PointY="24.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_VIEW" Width="1.5" PointX="35.375" PointY="15.75" />
         <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" Width="1.5" PointX="35.375" PointY="29.75" />
+        <EntityTypeShape EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" Width="1.5" PointX="15.375" PointY="36.75" />
         <EntityTypeShape EntityType="IPModel.SBR_REPORT_DISPLAY_FORM" Width="1.5" PointX="35.375" PointY="34.75" />
       </Diagram>
     </edmx:Diagrams>
