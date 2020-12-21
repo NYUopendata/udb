@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace Universities.Api.Controllers
+namespace IP.Universities.Api.Controllers
 {
     [ApiController]
     [Route("[controller]")]

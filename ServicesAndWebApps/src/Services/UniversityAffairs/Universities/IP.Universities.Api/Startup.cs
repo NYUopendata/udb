@@ -12,7 +12,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
 
-namespace Universities.Api
+namespace IP.Universities.Api
 {
     public class Startup
     {
@@ -30,7 +30,7 @@ namespace Universities.Api
             services.AddControllers();
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Universities.Api", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "IP.Universities.Api", Version = "v1" });
             });
         }
 
@@ -41,7 +41,7 @@ namespace Universities.Api
             {
                 app.UseDeveloperExceptionPage();
                 app.UseSwagger();
-                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Universities.Api v1"));
+                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "IP.Universities.Api v1"));
             }
 
             app.UseHttpsRedirection();

@@ -1,6 +1,6 @@
 using System;
 
-namespace Universities.Api
+namespace IP.Universities.Api
 {
     public class WeatherForecast
     {
