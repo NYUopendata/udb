@@ -3,7 +3,7 @@ using IP.Universities.Domain.Entities;
 using IP.Universities.Unittests.Builder;
 using Xunit;
 
-namespace IP.Universities.Unittests.EntitiyTests
+namespace IP.Universities.Unittests.EntityTests
 {
     public class UniversityTest
     {
@@ -12,7 +12,30 @@ namespace IP.Universities.Unittests.EntitiyTests
 
         }
 
-        
+        [Fact]
+        [Trait("University","CreateNew")]
+        public void University_IfCreateNew_ShouldBeReturnNewUniversity()
+        {
+            //Given
+            var category = Category.Public;
+            var educationSystem = EducationSystem.Tech;
+            string externalId = "0001";
+            string statId = "0001";
+            string chtName = "測試";
+            string engName = "test";
+            //When
+            var university = University.CreateNew(category, educationSystem
+            ,externalId,statId, chtName, engName);
+            //Then
+
+            Assert.Equal(category, university.Category);
+            Assert.Equal(educationSystem, university.EducationSystem);
+            Assert.Equal(externalId, university.ExternalId);
+            Assert.Equal(statId, university.StatId);
+            Assert.Equal(chtName, university.ChtName);
+            Assert.Equal(engName,university.EngName);
+            Assert.Equal(UniversityState.Current, university.State);
+        }      
 
         [Fact]
         [Trait("University","MergedUniversities")]
@@ -42,6 +65,32 @@ namespace IP.Universities.Unittests.EntitiyTests
             //Then
             Assert.Equal(newUniversity.UniversityKey, university.ParentId);
             Assert.Equal(UniversityState.Reorganized, university.State);
+        }
+
+        [Fact]
+        [Trait("University","Rename")]
+        public void University_IfRename_ShouldBeChangeName()
+        {
+            //Given
+            var university = FakeUniversityBuilder.CreateFakeUniversity();
+            string newName = "國立測試大學";
+            //When
+            university.Rename(newName);
+            //Then
+            Assert.Equal(newName, university.ChtName);
+        }
+
+        [Fact]
+        [Trait("University","Recode")]
+        public void University_IfRecode_ShouldBeChangeStatId()
+        {
+            //Given
+            var university = FakeUniversityBuilder.CreateFakeUniversity();
+            string newStatId = "A001";
+            //When
+            university.Recode(newStatId);
+            //Then
+            Assert.Equal(newStatId, university.StatId);
         }
 
         [Fact]
