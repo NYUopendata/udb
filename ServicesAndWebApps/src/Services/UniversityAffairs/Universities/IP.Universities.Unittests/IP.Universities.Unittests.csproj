@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Universities.Domain\Universities.Domain.csproj" />
+    <ProjectReference Include="..\IP.Universities.Domain\IP.Universities.Domain.csproj" />
   </ItemGroup>
 
 </Project>

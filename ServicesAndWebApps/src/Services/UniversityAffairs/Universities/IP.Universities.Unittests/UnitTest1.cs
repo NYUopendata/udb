@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace Universities.Unittests
+namespace IP.Universities.Unittests
 {
     public class UnitTest1
     {
