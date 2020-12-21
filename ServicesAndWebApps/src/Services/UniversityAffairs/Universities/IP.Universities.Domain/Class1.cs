@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Universities.Domain
+namespace IP.Universities.Domain
 {
     public class Class1
     {

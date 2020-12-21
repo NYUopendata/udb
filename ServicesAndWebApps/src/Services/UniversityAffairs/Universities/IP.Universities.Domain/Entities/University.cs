@@ -1,0 +1,103 @@
+using System.Collections.Generic;
+using System.Linq;
+using IP.Infrastructure.Domain.Kernal;
+
+namespace IP.Universities.Domain.Entities
+{
+    public class University:Entity
+    {
+        /// <summary>
+        /// 唯一識別碼
+        /// </summary>
+        /// <value></value>
+        public string UniversityKey { get; set; }
+        /// <summary>
+        /// 設立別
+        /// </summary>
+        /// <value></value>
+        public Category Category { get; private set; }
+        /// <summary>
+        /// 體系
+        /// </summary>
+        /// <value></value>
+        public EducationSystem EducationSystem { get; private set; }
+        /// <summary>
+        /// 父節點識別碼
+        /// </summary>
+        /// <value>併校、重組時，該識別碼會寫入新學校識別碼</value>
+        public string ParentId { get; private set; }
+        /// <summary>
+        /// 校務資料庫學校識別碼
+        /// </summary>
+        /// <value></value>
+        public string ExternalId { get; private set; }
+        /// <summary>
+        /// 統計處識別碼
+        /// </summary>
+        /// <value></value>
+        public string StatId { get; private set; }
+        /// <summary>
+        /// 學校中文名稱
+        /// </summary>
+        /// <value></value>
+        public string ChtName { get; private set; }
+        /// <summary>
+        /// 學校英文名稱
+        /// </summary>
+        /// <value></value>
+
+        public string EngName { get; private set; }
+        /// <summary>
+        /// 經營狀態
+        /// </summary>
+        /// <value></value>
+        public UniversityState State { get; private set; }
+
+        public University(Category category, EducationSystem educationSystem
+        , string externalId, string statId
+        ,string chtName,UniversityState state)
+        {
+            Category = category;
+            EducationSystem = educationSystem;
+            ExternalId = externalId;
+            StatId = statId;
+            ChtName = chtName;
+            State = state;
+        }
+
+        public IEnumerable<University> Merge(University[] oldUniversities)
+        {
+            foreach (var university in oldUniversities)
+            {
+                university.ChangeState(UniversityState.Mergered);
+                university.ParentId = this.UniversityKey;
+            }
+            oldUniversities.ToList()
+                .ForEach(x =>
+                {
+                    x.ChangeState(UniversityState.Mergered);
+                    x.SetParentId(this.UniversityKey);
+                });
+            // List<University> mergedList = new List<University>();
+            // mergedList.AddRange(oldUniversities);
+            return oldUniversities;
+        }
+
+        public University Reorganize(University newUniversity)
+        {
+            this.SetParentId(newUniversity.UniversityKey);
+            this.ChangeState(UniversityState.Reorganized);
+            return this;
+        }
+
+        public void SetParentId(string id)
+        {
+            ParentId = id;
+        }
+
+        public void ChangeState(UniversityState state)
+        {
+            State = state;
+        }
+    }
+}
