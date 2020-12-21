@@ -46,7 +46,7 @@ namespace IP.Universities.Unittests.EntitiyTests
 
         [Fact]
         [Trait("University","Close")]
-        public void University_IfChangeState_ShouldBeChange()
+        public void University_IfClose_ShouldBeChangeState()
         {
             //Given
             var university = FakeUniversityBuilder.CreateFakeUniversity();
