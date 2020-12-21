@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using IP.Infrastructure.Domain.Kernal;
 
 namespace IP.Universities.Domain.Entities
 {
-    public class University:Entity
+    public class University:Entity,IAggregateRoot
     {
         /// <summary>
         /// 唯一識別碼
@@ -55,15 +56,23 @@ namespace IP.Universities.Domain.Entities
 
         public University(Category category, EducationSystem educationSystem
         , string externalId, string statId
-        ,string chtName,UniversityState state)
+        ,string chtName,string engName=null)
         {
             Category = category;
             EducationSystem = educationSystem;
             ExternalId = externalId;
             StatId = statId;
             ChtName = chtName;
-            State = state;
+            EngName = engName;
+            State = UniversityState.Current;
         }
+
+        public static University CreateNew(
+            Category category, EducationSystem educationSystem
+        , string externalId, string statId
+        , string chtName, string engName = null) => new University(category, educationSystem
+        , externalId, statId, chtName, engName);
+
 
         public IEnumerable<University> Merge(University[] oldUniversities)
         {
@@ -90,12 +99,34 @@ namespace IP.Universities.Domain.Entities
             return this;
         }
 
-        public void SetParentId(string id)
+        public University Rename(string chtName, string @engName=null)
+        {
+            if (string.IsNullOrEmpty(chtName))
+                throw new ArgumentNullException(nameof(chtName));
+            this.ChtName = chtName;
+            if (!string.IsNullOrEmpty(engName))
+                this.EngName = engName;
+            return this;
+        }
+
+        public University Recode(string statId)
+        {
+            this.StatId = statId;
+            return this;
+        }
+
+        public University Close()
+        {
+            ChangeState(UniversityState.Close);
+            return this;
+        }
+
+        private void SetParentId(string id)
         {
             ParentId = id;
         }
 
-        public void ChangeState(UniversityState state)
+        private void ChangeState(UniversityState state)
         {
             State = state;
         }

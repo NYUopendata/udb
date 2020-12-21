@@ -12,18 +12,7 @@ namespace IP.Universities.Unittests.EntitiyTests
 
         }
 
-        [Fact]
-        [Trait("University","ChangeState")]
-        public void University_IfChangeState_ShouldBeChange()
-        {
-            //Given
-            var university = FakeUniversityBuilder.CreateFakeUniversity();
-            var changeState = UniversityState.Close;
-            //When
-            university.ChangeState(changeState);
-            //Then
-            Assert.Equal(changeState, university.State);
-        }
+        
 
         [Fact]
         [Trait("University","MergedUniversities")]
@@ -47,12 +36,25 @@ namespace IP.Universities.Unittests.EntitiyTests
             //Given
             var university = FakeUniversityBuilder.CreateFakeNewReorganizedUniversity();
             var newUniversity = new University(Category.Private, EducationSystem.Tech
-            , "5064", "1081", "東方學校財團法人東方設計大學", UniversityState.Current);
+            , "5064", "1081", "東方學校財團法人東方設計大學");
             //When
             university.Reorganize(newUniversity);
             //Then
             Assert.Equal(newUniversity.UniversityKey, university.ParentId);
             Assert.Equal(UniversityState.Reorganized, university.State);
+        }
+
+        [Fact]
+        [Trait("University","Close")]
+        public void University_IfChangeState_ShouldBeChange()
+        {
+            //Given
+            var university = FakeUniversityBuilder.CreateFakeUniversity();
+            var changeState = UniversityState.Close;
+            //When
+            university.Close();
+            //Then
+            Assert.Equal(changeState, university.State);
         }
     }
 }
