@@ -1,3 +1,4 @@
+using System.Security.AccessControl;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
 
@@ -6,7 +7,7 @@ namespace IP.Universities.Domain.Entities
     public sealed class Location : ValueObject
     {
         public int Id { get; set; }
-        public string StatId{ get; private set; }
+        public string StatId{ get; set; }
         public string LocationType { get; private set; }
 
         public string Name { get; private set; }
@@ -19,15 +20,19 @@ namespace IP.Universities.Domain.Entities
 
         public string DetailAddress { get; private set; }
 
-        public Location(string statId,string locationType,string name,string cityName,string zipCode,string distinct,string detailAddress)
+        public bool IsOfficialLetterAddress { get; private set; }
+
+        public Location(string locationType, string name, string cityName
+        , string zipCode, string distinct, string detailAddress
+        ,bool isOfficialLetterAddress=false)
         {
-            StatId = statId;
             LocationType = locationType;
             Name = name;
             CityName = cityName;
             ZipCode = zipCode;
             Distinct = distinct;
             DetailAddress = detailAddress;
+            IsOfficialLetterAddress = isOfficialLetterAddress;
         }
         
         protected override IEnumerable<object> GetAtomicValues()

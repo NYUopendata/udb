@@ -74,15 +74,20 @@ namespace IP.Universities.Unittests.EntityTests
             Assert.Equal(newUrl, info.Url);
         }
 
-        // [Fact]
-        // public void University_IfAddLocations_ShouldBeSuccess()
-        // {
-        // //Given
-        
-        // //When
-        
-        // //Then
-        // }      
+        [Fact]
+        [Trait("University","AddLocation")]
+        public void University_IfAddLocations_ShouldBeSuccess()
+        {
+            //Given
+            var university = FakeUniversityBuilder.CreateFakeUniversity();
+            var location = new Location("test", "總校區", "雲林縣", "64002", "斗六市", "大學路一段123號", true);
+            //When
+            university.AddLocation(location);
+            var selectedLocation = university.Locations.Where(x => x.Name == location.Name).FirstOrDefault();
+            //Then
+            Assert.True(university.Locations.Count > 0);
+            Assert.Equal(university.StatId, selectedLocation.StatId);
+        }      
 
         [Fact]
         [Trait("University","MergedUniversities")]

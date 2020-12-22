@@ -59,9 +59,9 @@ namespace IP.Universities.Domain.Entities
 
         public Information Infomations => _information;
 
-        // private List<Location> _locations{ get; set; }
+        private List<Location> _locations{ get; set; }
 
-        // public ICollection<Location> Locations => _locations;
+        public ICollection<Location> Locations => _locations;
 
         public University(Category category, EducationSystem educationSystem
         , string externalId, string statId
@@ -74,7 +74,7 @@ namespace IP.Universities.Domain.Entities
             ChtName = chtName;
             EngName = engName;
             State = UniversityState.Current;
-            // _locations = new List<Location>();
+            _locations = new List<Location>();
         }
 
         public static University CreateNew(
@@ -92,10 +92,14 @@ namespace IP.Universities.Domain.Entities
                 _information = info;
         }
 
-        // public void AddLocation()
-        // {
-            
-        // }
+        public void AddLocation(Location location)
+        {
+            if (!_locations.Any(x => x.Name == location.Name))
+            {
+                location.StatId = this.StatId;
+                _locations.Add(location);
+            }
+        }
 
         public IEnumerable<University> Merge(University[] oldUniversities)
         {
