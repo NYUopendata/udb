@@ -4,11 +4,16 @@ using IP.Infrastructure.Domain.Kernal;
 
 namespace IP.Universities.Domain.Entities
 {
+
+    public enum LocationType
+    {
+        Main,Branch,Area
+    }
     public sealed class Location : ValueObject
     {
         public int Id { get; set; }
         public string StatId{ get; set; }
-        public string LocationType { get; private set; }
+        public LocationType LocationType { get; private set; }
 
         public string Name { get; private set; }
 
@@ -22,7 +27,7 @@ namespace IP.Universities.Domain.Entities
 
         public bool IsOfficialLetterAddress { get; private set; }
 
-        public Location(string locationType, string name, string cityName
+        public Location(LocationType locationType, string name, string cityName
         , string zipCode, string distinct, string detailAddress
         ,bool isOfficialLetterAddress=false)
         {

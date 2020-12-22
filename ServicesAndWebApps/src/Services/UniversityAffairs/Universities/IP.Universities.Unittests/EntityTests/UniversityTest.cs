@@ -80,7 +80,7 @@ namespace IP.Universities.Unittests.EntityTests
         {
             //Given
             var university = FakeUniversityBuilder.CreateFakeUniversity();
-            var location = new Location("test", "總校區", "雲林縣", "64002", "斗六市", "大學路一段123號", true);
+            var location = new Location(LocationType.Main, "總校區", "雲林縣", "64002", "斗六市", "大學路一段123號", true);
             //When
             university.AddLocation(location);
             var selectedLocation = university.Locations.Where(x => x.Name == location.Name).FirstOrDefault();
