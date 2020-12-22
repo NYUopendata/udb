@@ -54,6 +54,26 @@ namespace IP.Universities.Unittests.EntityTests
             Assert.Equal(url, info.Url);
         }
 
+        [Fact]
+        [Trait("University","UpdateInformation")]
+        public void University_IfUpdateInformation_ShouldBeSuccess()
+        {
+            //Given
+            var university = FakeUniversityBuilder.CreateFakeUniversity();
+            string comment = "測試簡史";
+            string url = "https://google.com.tw";
+            university.AddNewInformation(comment, url);
+            string newComment = "測試簡史1";
+            string newUrl = "https://google1.com.tw";
+            //When
+            university.AddNewInformation(newComment, newUrl);
+            var info = university.Infomations;
+            //Then
+            Assert.Equal(university.StatId, info.StatId);
+            Assert.Equal(newComment, info.Comment);
+            Assert.Equal(newUrl, info.Url);
+        }
+
         // [Fact]
         // public void University_IfAddLocations_ShouldBeSuccess()
         // {

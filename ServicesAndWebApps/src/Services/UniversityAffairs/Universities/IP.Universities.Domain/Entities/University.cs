@@ -85,7 +85,11 @@ namespace IP.Universities.Domain.Entities
 
         public void AddNewInformation(string comment,string url)
         {
-            _information = new Information(this.StatId, comment, url);
+            var info=new Information(this.StatId, comment, url);
+            if (_information == null)
+                _information = info;
+            if (!_information.Equals(new Information(this.StatId, comment, url)))
+                _information = info;
         }
 
         // public void AddLocation()

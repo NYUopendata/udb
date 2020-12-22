@@ -7,9 +7,9 @@ namespace IP.Universities.Domain.Entities
     public sealed class Information : ValueObject
     {
         public int Id { get; }
-        public string StatId{ get; }
-        public string Comment { get; }
-        public string Url { get; }
+        public string StatId { get;  private set;}
+        public string Comment { get; private set; }
+        public string Url { get; private set;}
 
         public Information(string statId,string comment,string url)
         {
@@ -21,6 +21,7 @@ namespace IP.Universities.Domain.Entities
             Comment = comment;
             Url=url;
         }
+
         protected override IEnumerable<object> GetAtomicValues()
         {
             yield return Comment;
