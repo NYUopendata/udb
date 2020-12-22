@@ -1,3 +1,4 @@
+using System.Security.Cryptography.X509Certificates;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,6 +55,14 @@ namespace IP.Universities.Domain.Entities
         /// <value></value>
         public UniversityState State { get; private set; }
 
+        private Information _information{ get; set; }
+
+        public Information Infomations => _information;
+
+        // private List<Location> _locations{ get; set; }
+
+        // public ICollection<Location> Locations => _locations;
+
         public University(Category category, EducationSystem educationSystem
         , string externalId, string statId
         ,string chtName,string engName=null)
@@ -65,6 +74,7 @@ namespace IP.Universities.Domain.Entities
             ChtName = chtName;
             EngName = engName;
             State = UniversityState.Current;
+            // _locations = new List<Location>();
         }
 
         public static University CreateNew(
@@ -73,6 +83,15 @@ namespace IP.Universities.Domain.Entities
         , string chtName, string engName = null) => new University(category, educationSystem
         , externalId, statId, chtName, engName);
 
+        public void AddNewInformation(string comment,string url)
+        {
+            _information = new Information(this.StatId, comment, url);
+        }
+
+        // public void AddLocation()
+        // {
+            
+        // }
 
         public IEnumerable<University> Merge(University[] oldUniversities)
         {
