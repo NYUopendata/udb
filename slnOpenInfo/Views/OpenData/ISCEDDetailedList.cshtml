@@ -23,7 +23,7 @@
             @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i>首頁</a>*@
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("Discpline_List","Query",new { sDep_ID=Model.ISCED_ID })">@(Model.CHT_NAME)學門</a>
+            <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId=Model.ISCED_ID })">@(Model.CHT_NAME)學門</a>
         </div>
     </div>
 
