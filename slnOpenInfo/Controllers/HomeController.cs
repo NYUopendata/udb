@@ -46,7 +46,7 @@ namespace OpenData.Controllers
             }
             SysNoticeViewModel sysNoticeViewModel = new SysNoticeViewModel();
             sysNoticeViewModel.SysNoticeKeyList = _sysNotice.GetSysNoticeList(sNotice_Key);
-
+            ViewBag.Title = sysNoticeViewModel.SysNoticeKeyList.ToArray()[0].NOTICE_TITLE;
             return View(sysNoticeViewModel);
         }
 
