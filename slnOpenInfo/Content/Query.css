@@ -9,7 +9,7 @@ body {
 	margin: 0;
 	padding: 0;
 	color: #222;
-	font-size: 14px;
+	font-size: 0.875em;
 	font-family: "微軟正黑體" , "Microsoft JhengHei", Arial !important; 
 	background: #fff;
 	line-height: 22px;
@@ -24,7 +24,7 @@ body {
 /* 以學門找學校 */
 h4{
 	margin: 10px 0 8px;
-	font-size: 15px;
+	font-size: 0.938em;
 	font-weight: normal;
 }
 h4 span{
@@ -46,7 +46,7 @@ h4 span{
 	color: #fff;
 }
 .cata01 h4{
-	font-size: 15px!important;
+	font-size: 0.938em!important;
 }
 .cata01 h4, .cata01 a{ color: #9f2626;}
 .cata01 h4 span, .cata01 a:hover { background: #9f2626;}
@@ -95,7 +95,7 @@ h4 span{
 	width: 140px;
 	float: left;
 	line-height: 32px;
-	font-size: 15px;
+	font-size: 0.938em;
 }
 #pBQbox ul li a{ color: #5a5a5a;}
 #pBQbox ul li a:hover{ background: #fff;}
@@ -164,14 +164,14 @@ h4 span{
 	float: left;
 }
 #qSearch .title{
-	font-size: 19px;
+	font-size: 1.188em;
 	/*background: url("../Images/icon_qsearch.gif") no-repeat 0 0;*/
 	padding: 1px 0 0 30px;
 	overflow: hidden;
 }
 #qSearch .searchMore{
 	float: right;
-	font-size: 17px;
+	font-size: 1.1063em;
 	background: url("../Images/icon_msearch.gif") no-repeat 0 2px;
 	padding-left: 25px;
 	margin-top: 3px;
@@ -180,7 +180,7 @@ h4 span{
 #qSearch .searchMore a{ color: #555;}
 #qSearch .searchMore a:hover{ color: #05487a;}
 #qSearch .searchRadio{
-	font-size: 17px;
+	font-size: 1.1063em;
 	color: #5e5e5e;
 	margin: 2px 0 0 45px;
 	float: left;
@@ -216,7 +216,7 @@ h4 span{
 	float: left;
 }
 #qSearch .searchRadio .searchBox input[type="submit"] {
-	font-size: 15px;
+	font-size: 0.938em;
 	color: #555;
 	border: 0;
 	cursor: pointer;
@@ -257,7 +257,7 @@ h4 span{
 
  .searchMore{
 	float: right;
-	font-size: 17px;
+	font-size: 1.1063em;
 	background: url("Images/icon_msearch.gif") no-repeat 0 2px;
 	padding-left: 25px;
 	/*margin-top: -5px;*/
@@ -281,7 +281,7 @@ h4 span{
 
 .h4Title{
 	margin: 0px 0px 0px 0px;
-	font-size: 19px;
+	font-size: 1.188em;
 	color: #05487a;
 	padding: 1px 0 0px 20px;
 	/*border-bottom: 2px #a7bcbc solid;*/
@@ -313,7 +313,7 @@ h4 span{
 /*#iSearch .h4Title{ 
 	background: url("../Images/icon_qsearch.gif") no-repeat 0px 0px;
 				   padding: 1px 0 0 30px;
-				   font-size: 19px;
+				   font-size: 1.188em;
 }*/
 .iNews
 {
@@ -362,7 +362,7 @@ width: 860px;*/
 	margin: 0 auto 30px;
 }*/
 /*#contact h4{
-	font-size: 17px;
+	font-size: 1.1063em;
 	color: #7c7c7c;
 	font-weight: normal;
 }*/
@@ -374,7 +374,7 @@ width: 860px;*/
 	margin-top: 5px;
 }
 #contact .info .title{
-	font-size: 17px;
+	font-size: 1.1063em;
 	color: #05487a;
 	border-bottom: 2px solid #d3d3d3;
 	padding-bottom: 3px;
@@ -384,7 +384,7 @@ width: 860px;*/
 	height: 65px;
 	overflow: hidden;
 	float: right;
-	font-size: 15px;
+	font-size: 0.938em;
 	margin-top: 5px;
 }
 #contact .info .icon{
@@ -411,7 +411,7 @@ width: 860px;*/
 	margin: 0 auto;
 	color: #7c7c7c;
 	padding: 8px 10px;
-	font-size: 21px;
+	font-size: 1.313em;
 	border: 2px solid #74adac;
 	border-radius: 3px;
 	text-align: center;
@@ -458,7 +458,7 @@ width: 860px;*/
 	float: left;
 }
 .mapBox .cnt .title {
-	font-size: 17px;
+	font-size: 1.1063em;
 	color: #05487a;
 	border-bottom: 2px solid #d3d3d3;
 	padding-bottom: 3px;
@@ -468,7 +468,7 @@ width: 860px;*/
 	background: url("Images/icon_item.gif") no-repeat 0 8px;
 	padding-left: 15px;
 	line-height: 24px;
-	font-size: 15px;
+	font-size: 0.938em;
 }
 .mapBox .cnt .item a{ color: #7c7c7c;}
 .mapBox .cnt .title a,.cnt .item a:hover{ color: #05487a;}
@@ -479,7 +479,7 @@ width: 860px;*/
 }
 
 .footertext{
-	font-size:16px
+	font-size: 1.000em
 	
 }
 
@@ -503,7 +503,7 @@ table.data{
 table.data .bk{ background: #d5ecec;}
 table.data th,
 table.data td{
-	font-size: 17px;
+	font-size: 1.1063em;
 	text-align: center;
 	border-bottom: 1px solid #87b8b7;
 	border-right: 1px solid #87b8b7;
@@ -542,7 +542,7 @@ a.ods{ background: url("Images/icon_ods.png") repeat-x 0 0;}
 	  color: #FFFFFF; 
 	  border: 1px solid black; 
 	  padding: 15px;
-	  font-size: 14px;
+	  font-size: 0.875em;
   }
 
   /* Tooltip on top */
@@ -556,7 +556,7 @@ a.ods{ background: url("Images/icon_ods.png") repeat-x 0 0;}
 	height: 20px;
 	/*right: 0;
 	top: 22px;*/
-	font-size: 13px;
+	font-size: 0.813em;
 	color: #838383;
 	background: url("Images/icon_top.gif") no-repeat 30px 4px;
 	/*padding-right: 22px;*/
