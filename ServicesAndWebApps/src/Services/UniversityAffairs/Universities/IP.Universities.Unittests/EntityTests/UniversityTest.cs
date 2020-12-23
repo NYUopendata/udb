@@ -47,7 +47,7 @@ namespace IP.Universities.Unittests.EntityTests
             string url = "https://google.com.tw";
             //When
             university.AddNewInformation(comment, url);
-            var info = university.Infomations;
+            var info = university.Information;
             //Then
             Assert.Equal(university.StatId, info.StatId);
             Assert.Equal(comment, info.Comment);
@@ -67,7 +67,7 @@ namespace IP.Universities.Unittests.EntityTests
             string newUrl = "https://google1.com.tw";
             //When
             university.AddNewInformation(newComment, newUrl);
-            var info = university.Infomations;
+            var info = university.Information;
             //Then
             Assert.Equal(university.StatId, info.StatId);
             Assert.Equal(newComment, info.Comment);
@@ -85,7 +85,7 @@ namespace IP.Universities.Unittests.EntityTests
             university.AddLocation(location);
             var selectedLocation = university.Locations.Where(x => x.Name == location.Name).FirstOrDefault();
             //Then
-            Assert.True(university.Locations.Count > 0);
+            Assert.True(university.Locations.Count() > 0);
             Assert.Equal(university.StatId, selectedLocation.StatId);
         }      
 

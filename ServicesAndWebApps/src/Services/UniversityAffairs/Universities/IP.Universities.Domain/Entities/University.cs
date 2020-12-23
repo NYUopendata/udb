@@ -18,11 +18,16 @@ namespace IP.Universities.Domain.Entities
         /// </summary>
         /// <value></value>
         public Category Category { get; private set; }
+
+        private int _categoryId;
+
         /// <summary>
         /// 體系
         /// </summary>
         /// <value></value>
         public EducationSystem EducationSystem { get; private set; }
+
+        private int _educationSystemId;
         /// <summary>
         /// 父節點識別碼
         /// </summary>
@@ -55,17 +60,23 @@ namespace IP.Universities.Domain.Entities
         /// <value></value>
         public UniversityState State { get; private set; }
 
-        private Information _information{ get; set; }
+        private int _StateId;
 
-        public Information Infomations => _information;
+        private Information _information;
 
-        private List<Location> _locations{ get; set; }
+        public Information Information => _information;
 
-        public ICollection<Location> Locations => _locations;
+        private List<Location> _locations;
 
+        public IEnumerable<Location> Locations => _locations.AsReadOnly();
+
+        protected University()
+        {
+            _locations = new List<Location>();
+        }
         public University(Category category, EducationSystem educationSystem
         , string externalId, string statId
-        ,string chtName,string engName=null)
+        ,string chtName,string engName=null) : this()
         {
             Category = category;
             EducationSystem = educationSystem;
@@ -74,7 +85,6 @@ namespace IP.Universities.Domain.Entities
             ChtName = chtName;
             EngName = engName;
             State = UniversityState.Current;
-            _locations = new List<Location>();
         }
 
         public static University CreateNew(
