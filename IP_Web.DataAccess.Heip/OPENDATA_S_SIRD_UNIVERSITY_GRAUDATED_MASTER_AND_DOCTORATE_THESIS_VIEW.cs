@@ -23,6 +23,7 @@ namespace IP_Web.DataAccess.Heip
         public string EDU_SYSTEM_ID { get; set; }
         public string EDU_SYSTEM_NAME { get; set; }
         public Nullable<decimal> GRAUDATED_COUNT { get; set; }
+        public Nullable<decimal> STUDY_TOTAL_COUNT { get; set; }
         public Nullable<decimal> COMPULSORY_COUNT { get; set; }
         public Nullable<decimal> ELECTIVE_COUNT { get; set; }
         public Nullable<decimal> NONE_STUDY_COUNT { get; set; }

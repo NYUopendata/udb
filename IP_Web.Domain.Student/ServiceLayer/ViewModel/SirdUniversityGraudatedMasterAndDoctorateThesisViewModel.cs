@@ -21,6 +21,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 畢業生修讀學術倫理教育課程人數及比例
         /// </summary>
+        [Display(Name = "畢業生修讀學術倫理教育課程人數")]
+        public int STUDY_TOTAL_COUNT { get; set; }      
         [Display(Name = "課程必修或畢業條件")]
         public int COMPULSORY_COUNT { get; set; }       
         [Display(Name = "自主修讀")]
