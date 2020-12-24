@@ -56,9 +56,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
         public StatSystemRegistrationRateDefinitionCollection()
         {
-            
-            AddVersion("Current", CreateCurrentVersionDefinition);
-            AddVersion("Test", CreateTestVersionDefinition);
+            AddVersion("Current", CreateTestVersionDefinition);
         }
 
         private List<IStatDefinition> CreateCurrentVersionDefinition=>  new List<IStatDefinition>

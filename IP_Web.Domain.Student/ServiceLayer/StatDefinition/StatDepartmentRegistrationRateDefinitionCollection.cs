@@ -32,27 +32,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(1900, DefinitionNodeType.Sub, "2.  103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。");
         protected IStatDefinition Resource => new OpenDataDefinition().BuildRootNode(2000, DefinitionNodeType.Root, "資料來源 ：", "資料由【教育部高教司大學校院校務資料庫】之「學24.大學學系、所、學位學程核定招生名額「總量內新生註冊率」統計表」、【教育部技職司技專校院校務資料庫】之「報表2-1-3-1技專校院學系、所、學位學程核定招生名額總量內新生註冊率統計表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。");
         public StatDepartmentRegistrationRateDefinitionCollection()
-        {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
-            {
-                StatisticsDescription,
-                AcademicYear,
-                BuildType,
-                UniversityType,
-                UniversityName,
-                DepartmentName,
-                Dns,
-                EduSystem,
-                NewStudentRegistrationQuota,
-                ReservedRegistrationQuota,
-                NewStudentActualRegistrationQuota,
-                NewStudentRegistrationRate,
-                Feature,
-                Comment,
-                Resource,
-            };
-            AddVersion("Current", currentDefinitionList);
-            AddVersion("Test", CreateTestVersionDefinition());
+        {         
+         
+            AddVersion("Current", CreateTestVersionDefinition());
 
         }
 
