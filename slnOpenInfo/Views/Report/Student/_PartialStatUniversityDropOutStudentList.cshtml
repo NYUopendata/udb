@@ -51,18 +51,12 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         在學學生數
                     </th>
-                    @if (User.Identity.IsAuthenticated)
-                    {
-                        <th class="text-center" colspan="13" style="vertical-align:middle">
-                            學期內退學人數
-                        </th>
-                    }
-                    else
-                    {
-                        <th class="text-center" colspan="13" style="vertical-align:middle">
-                            至學期底總退學人數
-                        </th>
-                    }
+
+                    <th class="text-center" colspan="13" style="vertical-align:middle">
+                        學期內退學人數
+                    </th>
+
+
 
                 </tr>
                 @*小計	男	女*@
