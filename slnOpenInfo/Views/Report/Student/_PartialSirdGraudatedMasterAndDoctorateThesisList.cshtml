@@ -51,41 +51,17 @@
                     <th class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.GRAUDATED_COUNT)
                     </th>
-                    <th class="text-center" colspan="4" style="vertical-align:middle">
-                        畢業生修讀學術倫理<br />教育課程人數及比率
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        畢業生修讀學術倫理<br />教育課程人數
                     </th>
-                    <th class="text-center" colspan="4" style="vertical-align:middle">
-                        學位論文
+                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                        學位論文不公開件數
                     </th>
-                    <th class="text-center" colspan="4" style="vertical-align:middle">
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
                         學位論文考試委員人次
                     </th>
                 </tr>
-                <tr>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.COMPULSORY_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.ELECTIVE_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.NONE_STUDY_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.STUDY_RATE)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.OPEN_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.DELAY_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.HIDE_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.DELAY_AND_HIDE_RATE)
-                    </th>
+                <tr>                                
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.MEET_RANK_COUNT)
                     </th>
@@ -94,10 +70,7 @@
                     </th>
                     <th class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SPECIAL_COUNT)
-                    </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.SPECIAL_RATE)
-                    </th>
+                    </th>                
                 </tr>
             </thead>
             <tbody>
@@ -106,7 +79,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="21">無相關統計資料</td>
+                            <td class="text-center" colspan="14">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -142,29 +115,12 @@
                                     @Html.DisplayFor(modelItem => item.GRAUDATED_COUNT)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.COMPULSORY_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.ELECTIVE_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NONE_STUDY_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.STUDY_RATE)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.OPEN_COUNT)
-                                </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.DELAY_COUNT)
-                                </td>
+                                    @Html.DisplayFor(modelItem => item.STUDY_TOTAL_COUNT)
+                                </td>                               
                                 <td class="text-right">
                                     @Html.DisplayFor(modelItem => item.HIDE_COUNT)
                                 </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.DELAY_AND_HIDE_RATE)
-                                </td>
+                            
                                 <td class="text-right">
                                     @Html.DisplayFor(modelItem => item.MEET_RANK_COUNT)
                                 </td>
@@ -174,9 +130,7 @@
                                 <td class="text-right">
                                     @Html.DisplayFor(modelItem => item.SPECIAL_COUNT)
                                 </td>
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.SPECIAL_RATE)
-                                </td>
+                           
                             </tr>
                         }
                     }
