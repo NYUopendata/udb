@@ -109,26 +109,27 @@
                                     @Html.DisplayFor(modelItem => item.EDU_SYSTEM_NAME)
                                 </td>
                                 <td class="text-center">
-                                    @Html.DisplayFor(modelItem => item.GROUPING)
+                                    @String.Format("{0:#,##0}", item.GROUPING)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.GRAUDATED_COUNT)
+                                    @String.Format("{0:#,##0}", item.GRAUDATED_COUNT)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.STUDY_TOTAL_COUNT)
+                                    @String.Format("{0:#,##0}", item.STUDY_TOTAL_COUNT)
                                 </td>                               
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.HIDE_COUNT)
+                                    @String.Format("{0:#,##0}", item.HIDE_COUNT)
                                 </td>
                             
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.MEET_RANK_COUNT)
+                                    @String.Format("{0:#,##0}", item.MEET_RANK_COUNT)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.DOCTOR_COUNT)
+                                    @String.Format("{0:#,##0}", item.DOCTOR_COUNT)
                                 </td>
                                 <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.SPECIAL_COUNT)
+                                    @String.Format("{0:#,##0}", item.SPECIAL_COUNT)
+                                    
                                 </td>
                            
                             </tr>
