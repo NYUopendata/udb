@@ -54,6 +54,7 @@ namespace ExportExcel.Stage
           學13-2.休學人數-以「校」統計	StatUniversitySuspendStudent          
           學14-1.退學人數-以「系(所)」統計	StatDropOutStudent
           學14-2.退學人數-以「校」統計	StatUniversityDropOutStudent
+          學16.學士班以下就學穩定率-以「校(含學制班別)」統計 StudbUniversityStudentSchoolAttendanceRate	
 
           -------------------------------------------------------------------------------------------------------------
           教1-1.專任教師數-以「系(所)」統計	StatRegularTeacher
