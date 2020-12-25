@@ -177,7 +177,7 @@
     function GetFilterValue(pagenumber)
     {
         var year = $('#ddlYearList').selectpicker('val');
-        var semester = $('#ddlSemesterList').selectpicker('val');
+      //  var semester = $('#ddlSemesterList').selectpicker('val');
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
@@ -187,7 +187,7 @@
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
-             , Semester: semester
+            // , Semester: semester
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
