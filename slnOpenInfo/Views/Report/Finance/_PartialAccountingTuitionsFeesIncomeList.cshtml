@@ -16,37 +16,45 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Tuition = "tuition";
+    string sWCAG_Total = "total";
+    string sWCAG_IncomePercent = "incomePercent";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         年度
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Tuition" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TUITION_INCOME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Total" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_INCOME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_IncomePercent" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INCOME_PERCENT)
                     </th>
                 </tr>
@@ -57,7 +65,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="7">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="7">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -65,31 +73,30 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Tuition" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TUITION_INCOME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Total" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTAL_INCOME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomePercent" class="text-right">
                                     @String.Format("{0:#,##0.###}", item.INCOME_PERCENT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -108,63 +115,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>年度別</p></td>
-                <td><p>係指【年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【國立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>學雜費收入</p></td>
-                <td>
-                    <p>係指國立學校【學雜費收入】，其中不包括學雜費減免金額。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>總收入</p></td>
-                <td>
-                    <p>係指國立學校【業務總收入】，為學校收支餘絀決算表之「業務收入」與「業務外收入」之合計數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>學雜費收入占總收入之比率(%)</p></td>
-                <td>
-                    <p>係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>1.	國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。</p>
-                    <p>2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。</p>
-                    <p>3.	本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。</p>
-                </td>
-            </tr>
-            <tr>
-                <td>資料來源</td>
-                <td>資料由【教育部會計處】提供，並以學校決算數為主。</td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }

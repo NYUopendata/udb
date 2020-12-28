@@ -16,43 +16,53 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_TotalincomeRate = "totalincomeRate";
+    string sWCAG_DebtsRate = "debtsRate";
+    string sWCAG_QuickRate = "quickRate";
+    string sWCAG_CashflowRate = "cashflowRate";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
                         年度
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle">
                         學校名稱
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TotalincomeRate" class="text-center" style="vertical-align:middle">
                         <p>學雜費收入占總收入比率(%)</p><br />
                         <p>(財務結構，註1)</p>
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_DebtsRate" class="text-center" style="vertical-align:middle">
                         <p>負債占總資產比率(%)</p><br />
                         <p>(財務結構允當性)</p>
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_QuickRate" class="text-center" style="vertical-align:middle">
                         <p>速動比率(%)</p><br />
                         <p> (短期償債能力)</p>
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_CashflowRate" class="text-center" style="vertical-align:middle">
                         營運活動淨現金流量占流動負債比率(%)<br />
                         (指學校營運產生的主要收支現金賸餘，<br />
                         用以償還流動負債之能力)
@@ -65,7 +75,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="8">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="8">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -73,34 +83,33 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_TotalincomeRate" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTALINCOME_RATE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_DebtsRate" class="text-right">
                                     @String.Format("{0:#,##0.###}", item.DEBTS_RATE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_QuickRate" class="text-right">
                                     @String.Format("{0:#,##0.###}", item.QUICK_RATE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_CashflowRate" class="text-right">
                                     @String.Format("{0:#,##0.###}", item.CASHFLOW_RATE)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -120,74 +129,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>年度</p></td>
-                <td><p>係指學校決算經費之【年度】，國立學校會計年度，於每年1月1日開始，至同年12月31日止。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【國立】大學校院等分類。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>基金名稱</p></td>
-                <td><p>係指【基金名稱】。</p></td>
-            </tr>
-            <tr>
-                <td><p>學雜費收入占總收入比率(%)</p></td>
-                <td>
-                    <p>學雜費收入占總收入比率＝學雜費收入／總收入</p>
-                    <p>說明：學校收入來源中，仰賴學雜費收入之比率，比率愈高顯示學校越易受學生招生情形，影響整體收入。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>負債占總資產比率(%)</p></td>
-                <td>
-                    <p>負債占總資產比率＝（負債總額－應付代管資產）／（資產總額－代管資產淨額）</p>
-                    <p>(1)	負債占總資產比率是表示負債總額在資產總額中的比重，是測度學校總資產中由債權人提供資金比率的大小。其比率愈高，學校的財務結構愈不安全，因此其比率愈小愈好。</p>
-                    <p>(2)	因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>速動比率(%)</p></td>
-                <td>
-                    <p>速動比率＝（流動資產－存貨－預付款項）／流動負債</p>
-                    <p>說明：分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期債權人較有保障。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>營運活動淨現金流量占流動負債比率(%)</p></td>
-                <td>
-                    <p>營運活動淨現金占流動負債比率＝營運活動淨現金流量／流動負債說明：現金是所有流動資產中流動性最高之科目，此比率是用於分析學校以營運業務產生現金賸餘償還流動負債之能力高低。</p>
-                    <p>該數據如果為負數，顯示學校營運活動產生現金短絀，償還流動負債另需仰賴投資活動或融資活動現金挹注。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>1.	(註1)學雜費收入無須扣除學雜費減免。</p>
-                    <p>2.	財務比率分析皆含附設實驗國民小學之數據。本表不包括臺北市立大學資訊。</p>
-                    <p>3.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td><p>資料由【教育部會計處】提供；國立以學校每年4月30日前，由行政院院編決算資料為基礎，經教育部彙整後公告。</p></td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }

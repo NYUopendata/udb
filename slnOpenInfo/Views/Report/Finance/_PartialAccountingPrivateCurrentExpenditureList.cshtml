@@ -16,127 +16,162 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Expenditure = "expenditure";
+    string sWCAG_Personnel = "personnel";
+    string sWCAG_Agency = "agency";
+    string sWCAG_Depreciation = "depreciation";
+    string sWCAG_Scholarship = "scholarship";
+    string sWCAG_Subsidize = "subsidize";
+    string sWCAG_Maintenance = "maintenance";
+    string sWCAG_InterestExpense = "interestExpense";
+    string sWCAG_InvestmentLoss = "investmentLoss";
+    string sWCAG_Other = "other";
+    string sWCAG_Total = "total";
+    string sWCAG_PersonnelValue = sWCAG_Personnel + "Value";
+    string sWCAG_PersonnelPercent = sWCAG_Personnel + "Percent";
+    string sWCAG_AgencyValue = sWCAG_Agency + "Value";
+    string sWCAG_AgencyPercent = sWCAG_Agency + "Percent";
+    string sWCAG_DepreciationValue = sWCAG_Depreciation + "Value";
+    string sWCAG_DepreciationPercent = sWCAG_Depreciation + "Percent";
+    string sWCAG_ScholarshipValue = sWCAG_Scholarship + "Value";
+    string sWCAG_ScholarshipPercent = sWCAG_Scholarship + "Percent";
+    string sWCAG_SubsidizeValue = sWCAG_Subsidize + "Value";
+    string sWCAG_SubsidizePercent = sWCAG_Subsidize + "Percent";
+    string sWCAG_MaintenanceValue = sWCAG_Maintenance + "Value";
+    string sWCAG_MaintenancePercent = sWCAG_Maintenance + "Percent";
+    string sWCAG_InterestExpenseValue = sWCAG_InterestExpense + "Value";
+    string sWCAG_InterestExpensePercent = sWCAG_InterestExpense + "Percent";
+    string sWCAG_InvestmentLossValue = sWCAG_InvestmentLoss + "Value";
+    string sWCAG_InvestmentLossPercent = sWCAG_InvestmentLoss + "Percent";
+    string sWCAG_OtherValue = sWCAG_Other + "Value";
+    string sWCAG_OtherPercent = sWCAG_Other + "Percent";
+    string sWCAG_TotalValue = sWCAG_Total + "Value";
+    string sWCAG_TotalPercent = sWCAG_Total + "Percent";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
                         學年度
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th class="text-center" colspan="20" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                    <th id="@sWCAG_Expenditure" class="text-center" colspan="20" style="vertical-align:middle">
                         各項經常支出情形(單位：千元)
                     </th>
                 </tr>
                 <tr>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Personnel" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         人事費支出(含退休撫卹+超額年金)
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Agency" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         業務費(不含折舊及攤銷)
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Depreciation" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         折舊及攤銷
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Scholarship" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         獎學金支出
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Subsidize" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         補助弱勢清寒學生之助學性支出
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Maintenance" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         建築物及設備之維護費用
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_InterestExpense" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         利息費用
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_InvestmentLoss" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         各項投資、基金及附屬機構損失
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Other" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         其他校務支出
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Total" headers="@sWCAG_Expenditure" class="text-center" colspan="2" style="vertical-align:middle">
                         合計
                     </th>
                 </tr>
 
                 <tr>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_PersonnelValue" headers="@sWCAG_Expenditure @sWCAG_Personnel" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.PERSONNEL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_PersonnelPercent" headers="@sWCAG_Expenditure @sWCAG_Personnel" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.PERSONNEL_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AgencyValue" headers="@sWCAG_Expenditure @sWCAG_Agency" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.AGENCY)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AgencyPercent" headers="@sWCAG_Expenditure @sWCAG_Agency" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.AGENCY_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_DepreciationValue" headers="@sWCAG_Expenditure @sWCAG_Depreciation" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DEPRECIATION)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_DepreciationPercent" headers="@sWCAG_Expenditure @sWCAG_Depreciation" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DEPRECIATION_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ScholarshipValue" headers="@sWCAG_Expenditure @sWCAG_Scholarship" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SCHOLARSHIP)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ScholarshipPercent" headers="@sWCAG_Expenditure @sWCAG_Scholarship" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SCHOLARSHIP_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SubsidizeValue" headers="@sWCAG_Expenditure @sWCAG_Subsidize" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SUBSIDIZE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SubsidizePercent" headers="@sWCAG_Expenditure @sWCAG_Subsidize" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SUBSIDIZE_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_MaintenanceValue" headers="@sWCAG_Expenditure @sWCAG_Maintenance" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.MAINTENANCE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_MaintenancePercent" headers="@sWCAG_Expenditure @sWCAG_Maintenance" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.MAINTENANCE_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InterestExpenseValue" headers="@sWCAG_Expenditure @sWCAG_InterestExpense" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INTEREST_EXPENSE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InterestExpensePercent" headers="@sWCAG_Expenditure @sWCAG_InterestExpense" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INTEREST_EXPENSE_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InvestmentLossValue" headers="@sWCAG_Expenditure @sWCAG_InvestmentLoss" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INVESTMENT_LOSS)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InvestmentLossPercent" headers="@sWCAG_Expenditure @sWCAG_InvestmentLoss" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INVESTMENT_LOSS_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OtherValue" headers="@sWCAG_Expenditure @sWCAG_Other" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OtherPercent" headers="@sWCAG_Expenditure @sWCAG_Other" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TotalValue" headers="@sWCAG_Expenditure @sWCAG_Total" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TotalPercent" headers="@sWCAG_Expenditure @sWCAG_Total" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_PERCENT)
                     </th>
                 </tr>
@@ -147,7 +182,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="24">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="24">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -155,82 +190,69 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
-                                    @Html.DisplayFor(modelItem => item.YEAR)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                                </td>
-                                <td class="text-left">
-                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                                </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Personnel @sWCAG_PersonnelValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.PERSONNEL)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Personnel @sWCAG_PersonnelPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.PERSONNEL_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Agency @sWCAG_AgencyValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.AGENCY)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Agency @sWCAG_AgencyPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.AGENCY_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Depreciation @sWCAG_DepreciationValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.DEPRECIATION)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Depreciation @sWCAG_DepreciationPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.DEPRECIATION_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Scholarship @sWCAG_ScholarshipValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SCHOLARSHIP)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Scholarship @sWCAG_ScholarshipPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SCHOLARSHIP_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Subsidize @sWCAG_SubsidizeValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SUBSIDIZE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Subsidize @sWCAG_SubsidizePercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SUBSIDIZE_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Maintenance @sWCAG_MaintenanceValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.MAINTENANCE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Maintenance @sWCAG_MaintenancePercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.MAINTENANCE_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_InterestExpense @sWCAG_InterestExpenseValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INTEREST_EXPENSE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_InterestExpense @sWCAG_InterestExpensePercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INTEREST_EXPENSE_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_InvestmentLoss @sWCAG_InvestmentLossValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INVESTMENT_LOSS)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_InvestmentLoss @sWCAG_InvestmentLossPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INVESTMENT_LOSS_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Other @sWCAG_OtherValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.OTHER)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Other @sWCAG_OtherPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.OTHER_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Total @sWCAG_TotalValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTAL)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Expenditure @sWCAG_Total @sWCAG_TotalPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTAL_PERCENT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -250,54 +272,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>各項經常支出情形</p></td>
-                <td>
-                    <p>1.	係指人事費支出(含退休撫卹+超額年金)、業務費(不含折舊及攤銷)、折舊及攤銷、獎學金支出、補助弱勢清寒學生之助學性支出、建築物及設備之維護費用、利息費用、(各項投資、基金及附屬機構損失)、其他校務支出及合計。</p>
-                    <p>2.	業務費係學校處理一般事務所需之各項費用，包括行政及教學所需之文具、紙張、印刷、郵電、水電、運費、差旅費、租金、保險費、燃料、物品、公關、慶典福利、研究訓練、進修補助及各項雜支等屬之。</p>
-                    <p>3.	其他校務支出主要為學校試務費、財產交易短絀、雜項支出與董事會之出席及交通費等。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>1.本表之各項金額數據以新臺幣「千元」為統計單位。</p>
-                    <p>2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }

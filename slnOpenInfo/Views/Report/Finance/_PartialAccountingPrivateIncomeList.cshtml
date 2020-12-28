@@ -16,109 +16,157 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+
+    //收入情況
+    string sWCAG_IncomeStatus = "incomeStatus";
+
+    //學雜費收入
+    string sWCAG_Tuition = "tuition";
+    string sWCAG_TuitionValue = sWCAG_Tuition + "Value";
+    string sWCAG_TuitionPercent = sWCAG_Tuition + "Percent";
+
+    //推廣及產學收入
+    string sWCAG_Industry = "industry";
+    string sWCAG_IndustryValue = sWCAG_Industry + "Value";
+    string sWCAG_IndustryPercent = sWCAG_Industry + "Percent";
+
+    //補助收入
+    string sWCAG_Grants = "grants";
+    string sWCAG_GrantsValue = sWCAG_Grants + "Value";
+    string sWCAG_GrantsPercent = sWCAG_Grants + "Percent";
+
+    //受贈收入
+    string sWCAG_Received = "received";
+    string sWCAG_ReceivedValue = sWCAG_Received + "Value";
+    string sWCAG_ReceivedPercent = sWCAG_Received + "Percent";
+
+    //利息收入
+    string sWCAG_Interest = "interest";
+    string sWCAG_InterestValue = sWCAG_Interest + "Value";
+    string sWCAG_InterestPercent = sWCAG_Interest + "Percent";
+
+    //投資、基金及附屬機構收益
+    string sWCAG_Invest = "invest";
+    string sWCAG_InvestValue = sWCAG_Invest + "Value";
+    string sWCAG_InvestPercent = sWCAG_Invest + "Percent";
+
+    //其他收入
+    string sWCAG_Other = "other";
+    string sWCAG_OtherValue = sWCAG_Other + "Value";
+    string sWCAG_OtherPercent = sWCAG_Other + "Percent";
+
+    //合計
+    string sWCAG_Total = "total";
+    string sWCAG_TotalValue = sWCAG_Total + "Value";
+    string sWCAG_TotalPercent = sWCAG_Total + "Percent";
+}
+
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
                         學年度
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th class="text-center" colspan="16" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                    <th id="@sWCAG_IncomeStatus" class="text-center" colspan="16" style="vertical-align:middle">
                         各項收入情形(單位：千元)
                     </th>
                 </tr>
                 <tr>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Tuition" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         學雜費收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Industry" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         推廣及產學收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Grants" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         補助收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Received" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         受贈收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Interest" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         利息收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Invest" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         投資、基金及附屬機構收益
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Other" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         其他收入
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Total" headers="@sWCAG_IncomeStatus" class="text-center" colspan="2" style="vertical-align:middle">
                         合計
                     </th>
                 </tr>
 
                 <tr>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionValue" headers="@sWCAG_IncomeStatus @sWCAG_Tuition" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TUITION)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionPercent" headers="@sWCAG_IncomeStatus @sWCAG_Tuition" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TUITION_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_IndustryValue" headers="@sWCAG_IncomeStatus @sWCAG_Industry" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INDUSTRY)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_IndustryPercent" headers="@sWCAG_IncomeStatus @sWCAG_Industry" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INDUSTRY_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_GrantsValue" headers="@sWCAG_IncomeStatus @sWCAG_Grants" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.GRANTS)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_GrantsPercent" headers="@sWCAG_IncomeStatus @sWCAG_Grants" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.GRANTS_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ReceivedValue" headers="@sWCAG_IncomeStatus @sWCAG_Received" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.RECEIVED)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ReceivedPercent" headers="@sWCAG_IncomeStatus @sWCAG_Received" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.RECEIVED_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InterestValue" headers="@sWCAG_IncomeStatus @sWCAG_Interest" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INTEREST)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InterestPercent" headers="@sWCAG_IncomeStatus @sWCAG_Interest" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INTEREST_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InvestValue" headers="@sWCAG_IncomeStatus @sWCAG_Invest" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INVEST)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_InvestPercent" headers="@sWCAG_IncomeStatus @sWCAG_Invest" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.INVEST_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OtherValue" headers="@sWCAG_IncomeStatus @sWCAG_Other" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OtherPercent" headers="@sWCAG_IncomeStatus @sWCAG_Other" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER_PERCENT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TotalValue" headers="@sWCAG_IncomeStatus @sWCAG_Total" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TotalPercent" headers="@sWCAG_IncomeStatus @sWCAG_Total" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_PERCENT)
                     </th>
                 </tr>
@@ -129,7 +177,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="20">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="20">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -137,70 +185,69 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Tuition @sWCAG_TuitionValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TUITION)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Tuition @sWCAG_TuitionPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TUITION_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Industry @sWCAG_IndustryValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INDUSTRY)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Industry @sWCAG_IndustryPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INDUSTRY_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Grants @sWCAG_GrantsValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.GRANTS)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Grants @sWCAG_GrantsPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.GRANTS_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Received @sWCAG_ReceivedValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.RECEIVED)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Received @sWCAG_ReceivedPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.RECEIVED_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Interest @sWCAG_InterestValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INTEREST)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Interest @sWCAG_InterestPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INTEREST_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Invest @sWCAG_InvestValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INVEST)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Invest @sWCAG_InvestPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.INVEST_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Other @sWCAG_OtherValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.OTHER)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Other @sWCAG_OtherPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.OTHER_PERCENT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Total @sWCAG_TotalValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTAL)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_IncomeStatus @sWCAG_Total @sWCAG_TotalPercent" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TOTAL_PERCENT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -220,53 +267,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>各項收入情形</p></td>
-                <td>
-                    <p>1.	係指學校之學雜費收入、推廣及產學收入、補助收入、受贈收入、利息收入、投資、基金及附屬機構收益及其他收入等分類及合計。</p>
-                    <p>2.	其他收入係指主要為試務費收入、住宿費收入及財產交易賸餘等收入。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>1.本表之各項金額數據以新臺幣「千元」為統計單位。</p>
-                    <p>2.	105學年度決算尚未備查者：明道大學。106學年度決算尚未備查者：明道大學、亞太學校財團法人亞太創意技術學院。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }

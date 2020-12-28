@@ -8,32 +8,51 @@
 
 @{
     //以符合無障礙sWCAG 使用 id &headers
-    string sWCAG_NoData = "NoData";
-    string sWCAG_Year = "Year";
-    string sWCAG_Sch = "School";
-    string sWCAG_Schtype = "SchType";
+    string sWCAG_Year = "year";
+    string sWCAG_BulidType = "bulidType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
 
-    //Finance_02_1
-    string sWCAG_Finance = "Finance";
-    string sWCAG_Debt = "Debt";
-    string sWCAG_Operation = "Operation";
-    string sWCAG_Fin_Structure = "Finance_Structure";
+    //財務指標
+    string sWCAG_Finance = "finance";
+
+    //營運能力
+    string sWCAG_Operation = "operation";
+    //累積餘絀比率
+    string sWCAG_AccumlatedDefict = "accumlatedDefict";
+    string sWCAG_AccumlatedDefictLight = sWCAG_AccumlatedDefict + "Light";
+    string sWCAG_AccumlatedDefictValue = sWCAG_AccumlatedDefict + "Value";
+    //資產效益比率
+    string sWCAG_AssetEfficiency = "ASSET_EFFICIENCY";
+    string sWCAG_AssetEfficiencyLight = sWCAG_AssetEfficiency + "Light";
+    string sWCAG_AssetEfficiencyValue = sWCAG_AssetEfficiency + "Value";
+    //學雜費收入
+    string sWCAG_TuitionsIncome = "tuitionsIncome";
+    string sWCAG_TuitionsIncomeLight = sWCAG_TuitionsIncome + "Light";
+    string sWCAG_TuitionsIncomeValue = sWCAG_TuitionsIncome + "Value";
+
+    //償債能力
+    string sWCAG_Debt = "debt";
+    //現金流量比率
+    string sWCAG_CashFlow = "cashFlow";
+    string sWCAG_CashFlowLight = sWCAG_CashFlow + "Light";
+    string sWCAG_CashFlowValue = sWCAG_CashFlow + "Value";
+    //速動比率
+    string sWCAG_QuickRatio = "quickRatio";
+    string sWCAG_QuickRatioLight = sWCAG_QuickRatio + "Light";
+    string sWCAG_QuickRatioValue = sWCAG_QuickRatio + "Value";
+
+    //財務結構
+    string sWCAG_Fin_Structure = "financeStructure";
+    //負債權益比率
+    string sWCAG_Liabilities = "liabilities";
+    string sWCAG_LiabilitiesLight = sWCAG_Liabilities + "Light";
+    string sWCAG_LiabilitiesValue = sWCAG_Liabilities + "Value";
+
+    //其他
     string sWCAG_Other = "Other";
-
-    string sWCAG_Acc_Profit_Loss = "Acc_Profit_Loss";
-    string sWCAG_Cur_Profit_Loss = "Cur_Profit_Loss";
-    string sWCAG_Project = "Project";
-    string sWCAG_Tuitions_Income = "Tuitions_Income";
-
-    string sWCAG_Cash_Cur_Rate = "Cash_Cur_Rate";
-    string sWCAG_Quick_Rate = "Quick_Rate";
-
-    string sWCAG_Debt_Chg_Rate = "Debt_Chg_Rate";
-
+    //舉債指數
     string sWCAG_Debt_Index = "Debt_Index";
-
-    string sWCAG_Light = "Light";
-    string sWCAG_Value = "Value";
 }
 
 @section ResultheadingContent
@@ -46,9 +65,6 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
 @section ResultBodyContent
@@ -57,104 +73,95 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th headers="@sWCAG_Year" class="text-center" rowspan="4" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.YEAR)*@
+                    <th id="@sWCAG_Year" class="text-center" rowspan="4" style="vertical-align:middle">
                         學年度
                     </th>
-                    <th class="text-center" rowspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_BulidType" class="text-center" rowspan="4" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    @*
-                        <th class="text-center" style="vertical-align:middle">
-                            @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
-                        </th>*@
-                    <th id="style_universityType" headers="@sWCAG_Schtype" class="text-center" rowspan="4" style="vertical-align:middle">
-
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="4" style="vertical-align:middle">
                         學校類別
                     </th>
-
-                    <th id="style_universityName" headers="@sWCAG_Sch" class="text-center" rowspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" rowspan="4" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-
-                    <th @sWCAG_Finance class="text-center" colspan="13" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                    <th id="@sWCAG_Finance" class="text-center" colspan="13" style="vertical-align:middle">
                         財務指標
                     </th>
                 </tr>
                 <tr>
-                    <th headers="@sWCAG_Finance" id="@sWCAG_Operation" class="text-center" colspan="6" style="vertical-align:middle">
+                    <th id="@sWCAG_Operation" headers="@sWCAG_Finance" class="text-center" colspan="6" style="vertical-align:middle">
                         營運能力
                     </th>
-                    <th headers="@sWCAG_Finance" id="@sWCAG_Debt" class="text-center" colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_Debt" headers="@sWCAG_Finance" class="text-center" colspan="4" style="vertical-align:middle">
                         償債能力
                     </th>
-                    <th headers="@sWCAG_Finance" id="@sWCAG_Fin_Structure" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Fin_Structure" headers="@sWCAG_Finance" class="text-center" colspan="2" style="vertical-align:middle">
                         財務結構
                     </th>
-                    <th headers="@sWCAG_Finance" id="@sWCAG_Other" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Other" headers="@sWCAG_Finance" class="text-center" style="vertical-align:middle">
                         其他
                     </th>
                 </tr>
 
                 <tr>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Acc_Profit_Loss" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_AccumlatedDefict" headers="@sWCAG_Finance @sWCAG_Operation" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ACCUMULATED_DEFICIT) @*累積餘絀比率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Cur_Profit_Loss" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_AssetEfficiency" headers="@sWCAG_Finance @sWCAG_Operation" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ASSET_EFFICIENCY) @*資產效益比率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation" id="@sWCAG_Tuitions_Income" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionsIncome" headers="@sWCAG_Finance @sWCAG_Operation" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TUITION_INCOME) @*學雜費收入變動率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Debt" id="@sWCAG_Cash_Cur_Rate" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_CashFlow" headers="@sWCAG_Finance @sWCAG_Debt" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.CASH_FLOW) @*現金流量比率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Debt" id="@sWCAG_Quick_Rate" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_QuickRatio" headers="@sWCAG_Finance @sWCAG_Debt" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.QUICK_RATIO) @*速動比率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Fin_Structure" id="@sWCAG_Debt_Chg_Rate" class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Liabilities" headers="@sWCAG_Finance @sWCAG_Fin_Structure" class="text-center" colspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.LIABILITIES) @*負債變動率(%)*@
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Other" id="@sWCAG_Debt_Index" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Debt_Index" headers="@sWCAG_Finance @sWCAG_Other" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DEBT_INDEX) @*舉債指數*@
                     </th>
                 </tr>
                 <tr>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AccumlatedDefictLight" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AccumlatedDefict" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AccumlatedDefictValue" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AccumlatedDefict" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cur_Profit_Loss" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AssetEfficiencyLight" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AssetEfficiency" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cur_Profit_Loss" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AssetEfficiencyValue" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AssetEfficiency" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Tuitions_Income" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionsIncomeLight" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Tuitions_Income" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionsIncome" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cash_Cur_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_CashFlowLight" headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_CashFlow" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cash_Cur_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_CashFlowValue" headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_CashFlow" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Quick_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_QuickRatioLight" headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_QuickRatio" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Quick_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_QuickRatioValue" headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_QuickRatio" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Debt_Chg_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LiabilitiesLight" headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Liabilities" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Debt_Chg_Rate" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LiabilitiesValue" headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Liabilities" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
                 </tr>
@@ -179,65 +186,54 @@
                                 <td class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-
-                                <td headers="@sWCAG_Schtype" class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td headers="@sWCAG_Sch" class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AccumlatedDefict @sWCAG_AccumlatedDefictLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.ACCUMULATED_DEFICIT_LIGHT)">●</font>
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AccumlatedDefict @sWCAG_AccumlatedDefictValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.ACCUMULATED_DEFICIT)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cur_Profit_Loss @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AssetEfficiency @sWCAG_AssetEfficiencyLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.ASSET_EFFICIENCY_LIGHT)">●</font>
                                 </td>
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_AssetEfficiency @sWCAG_AssetEfficiencyValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.ASSET_EFFICIENCY)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Tuitions_Income @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome @sWCAG_TuitionsIncomeLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.TUITION_INCOME_LIGHT)">●</font>
                                 </td>
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome @sWCAG_TuitionsIncomeValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.TUITION_INCOME)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Cash_Cur_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_CashFlow @sWCAG_CashFlowLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.CASH_FLOW_LIGHT)">●</font>
                                 </td>
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_CashFlow @sWCAG_CashFlowValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.CASH_FLOW)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Quick_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_QuickRatio @sWCAG_QuickRatioLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.QUICK_RATIO_LIGHT)">●</font>
                                 </td>
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_QuickRatio @sWCAG_QuickRatioValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.QUICK_RATIO)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Debt_Chg_Rate @sWCAG_Light" style="vertical-align:middle;text-align:center">
+                                <td headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Liabilities @sWCAG_LiabilitiesLight" style="vertical-align:middle;text-align:center">
                                     <font color="@Html.DisplayFor(modelItem => item.LIABILITIES_LIGHT)">●</font>
                                 </td>
-                                <td headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_Acc_Profit_Loss @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Liabilities @sWCAG_LiabilitiesValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.LIABILITIES)
                                 </td>
-
-                                <td headers="@sWCAG_Finance @sWCAG_Fin_Structure @sWCAG_Debt_Chg_Rate @sWCAG_Value" class="text-right">
+                                <td headers="@sWCAG_Finance @sWCAG_Other @sWCAG_Debt_Index" class="text-right">
                                     @Html.DisplayFor(modelItem => item.DEBT_INDEX)
                                 </td>
                             </tr>
-
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -257,110 +253,4 @@
 }
 @section DefinitionContent
 {
-
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>累積餘絀比率(%)</p></td>
-                <td>
-                    <p>1.	指標公式：（累積餘絀+未指定用途權益基金）/總資產。</p>
-                    <p>2.	指標定義說明：該比率係在衡量學校長期獲利能力，比率愈高，表示學校財務狀況較佳，相對能承受的風險較高。</p>
-                    <p>3.	燈號依比值排序方式：高到低排序。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資產效益比率(%)(原本期餘絀比率)</p></td>
-                <td>
-                    <p>1.	指標公式：本期餘絀/平均總資產。</p>
-                    <p>2.	指標定義說明：該比率主要係評估學校運用總資產所產生之總體收益能力。比率愈高，表示學校財務狀況較佳，可承受之財務風險程度相對較高。</p>
-                    <p>3.	燈號依比值排序方式：高到低排序。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>現金流量比率(%)</p></td>
-                <td>
-                    <p>1.	指標公式：營運活動現金流量/流動負債。</p>
-                    <p>2.	指標定義說明：該比率是用於分析學校以營運業務產生現金賸餘償還流動負債之能力高低。該數據如果為負數，顯示學校營運活動產生現金短絀，償還流動負債另需仰賴投資活動或融資活動現金挹注。</p>
-                    <p>3.	燈號依比值排序方式：高到低排序。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>速動比率(%)</p></td>
-                <td>
-                    <p>1.	指標公式：（流動資產-材料-預付款項）/流動負債。</p>
-                    <p>2.	指標定義說明：該比率係分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期償債人較有保障。</p>
-                    <p>3.	燈號依比值排序方式：高到低排序。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>負債變動率(%)</p></td>
-                <td>
-                    <p>1.	指標公式：（總負債期末餘額-總負債期初餘額）/總負債期初餘額。</p>
-                    <p>2.	指標定義說明：該比率主要衡量學校負債變動情形，該比率如果為正數，顯示學校整體負債較前一年度增加，日後償付額度加大。</p>
-                    <p>3.	燈號依比值排序方式：低到高排序。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>學雜費收入變動率(%)</p></td>
-                <td>
-                    <p>1.	指標公式：（本學年度學雜費收入-上學年度學雜費收入）/上學年度學雜費收入。</p>
-                    <p>2.	指標定義說明：該比率是用來分析學校營運之主要收入來源變動情況。該數據如果為負數，顯示學校營運收入呈下滑現象，營運風險將上升。</p>
-                    <p>3.	燈號依比值排序方式：高到低排序。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>舉債指數(%)</p></td>
-                <td>
-                    <p>1.	指標公式：（貨幣性負債-貨幣性資產）／扣減不動產支出前現金餘絀。</p>
-                    <p>2.	指標定義說明：該指標僅作為評估學校融資之必要性與辦理相關作業之依據，避免學校過度舉債，致影響校務之運作及發展，不涉債務清償之保證效力。</p>
-                    <p>3.	燈號依比值排序方式：不排序。</p>
-                    <p>4.	(1)應於借款前，專案報本部核定後 始得辦理：Ｘ＞5、Ｘ＜0</p>
-                    <p> 	(2)應於借款後一個月內專案報本部備查：0＜Ｘ≦5</p>
-                    <p>	    (3)無須報本部核定或備查：X＝0。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>1.指標燈號標準：</p>
-                    <p>●綠燈：指標比率數值位於前20百分位數者</p>
-                    <p>●藍燈：指標比率數值介於20-40百分位數者</p>
-                    <p>●黃燈：指標比率數值介於40-60百分位數者</p>
-                    <p>●橙燈：指標比率數值介於60-80百分位數者</p>
-                    <p>●紅燈：指標比率數值介於80-100百分位數者。</p>
-                    <p>2.為提升財務指標對私校財務變化敏感程度之反應及考量私校得設立附屬機構之特殊性，故修正本表冊公告之財務相關比率，最新公告之財務指標請詳見財2-11。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td><p>資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。</p></td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }
