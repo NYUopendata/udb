@@ -133,7 +133,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總休學人數-小計
 		/// </summary>
-		[Display(Name = "小計")]
+		[Display(Name = "總計")]
         public int D_17_COUNT { get; set; }
         /// <summary>
         /// 至學期底總休學人數-因傷病

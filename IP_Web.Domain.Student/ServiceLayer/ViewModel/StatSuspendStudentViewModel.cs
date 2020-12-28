@@ -66,7 +66,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 學期內新辦理休學人數-小計
         /// </summary>
-        [Display(Name = "小計")]
+        [Display(Name = "總計")]
         [ColumnSequence(12)]
         public int D_8_COUNT { get; set; }
         /// <summary>
@@ -163,7 +163,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總休學人數-小計
 		/// </summary>
-		[Display(Name = "小計")]
+		[Display(Name = "總計")]
         [ColumnSequence(27)]
         public int D_17_COUNT { get; set; }
         /// <summary>
