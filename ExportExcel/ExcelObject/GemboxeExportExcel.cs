@@ -238,8 +238,9 @@ namespace ExportExcel.ExcelObject
 				var strLength = 0;
 
 				GemBox.Spreadsheet.SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
+				
 				ExcelFile obj_Exel = new ExcelFile();
-				ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add(Table_Name);
+				ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add("Current");
 				List<int> propertyIndices = new List<int>();
 				for (int i = 1; i < ExcelField.Length; i++)
 				{

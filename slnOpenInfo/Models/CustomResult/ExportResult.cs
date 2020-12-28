@@ -46,7 +46,7 @@ namespace OpenData.Models.CustomResult
             ExcelFile obj_Exel = new ExcelFile();
 
             //設定[工作表名稱]
-            ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add(Table_Name);
+            ExcelWorksheet obj_Worksheet = obj_Exel.Worksheets.Add("Current");
 
             //設定[工作表名稱]
             //obj_Worksheet = obj_Exel.Worksheets.Add(ExcelField[0]);//陣列第一項為工作表名 ex.{ "學1-1.正式學籍在學學生數", "x", "x", "ss" };
