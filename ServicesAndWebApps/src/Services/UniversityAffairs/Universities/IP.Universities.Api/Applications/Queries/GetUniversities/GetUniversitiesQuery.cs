@@ -15,6 +15,8 @@ namespace IP.Universities.Api.Applications.Queries.GetUniversities
         public string EducationSystem { get; set; }
         public string UniversityState { get; set; }
         public string StatId{ get; set; }
+
+        public string Name{ get; set; }
     }
 
     public class GetUniversityQueryHandler : IRequestHandler<GetUniversitiesQuery, IEnumerable<UniversityViewModel>>
@@ -34,6 +36,8 @@ namespace IP.Universities.Api.Applications.Queries.GetUniversities
             var universityStateName = string.IsNullOrEmpty(request.UniversityState) ? "" : universityState.Where(x => x.Name == request.UniversityState.ToLower()).SingleOrDefault().Name;
 
             var university = await _university.FindAsync(x => x.StatId != "");
+            if(!string.IsNullOrEmpty(request.Name))
+                university = university.Where(x => x.ChtName.Contains(request.Name));
             if(!string.IsNullOrEmpty(categoryName))
                 university = university.Where(x => x.Category.Name == categoryName);
             if(!string.IsNullOrEmpty(educationSystemName))
