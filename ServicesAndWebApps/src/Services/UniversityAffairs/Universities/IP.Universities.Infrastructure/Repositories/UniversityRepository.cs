@@ -40,19 +40,19 @@ namespace IP.Universities.Infrastructure.Repositories
            .Where(predicate).ToListAsync();
         }
 
-        public async Task<University> FindByCategoryAsync(Category category)
+        public async Task<IEnumerable<University>> FindByCategoryAsync(Category category)
         {
-            return await _context.Universities.Where(x => x.Category == category).SingleOrDefaultAsync();
+            return await _context.Universities.Where(x => x.Category == category).ToListAsync();
         }
 
-        public async Task<University> FindByEducationSystemAsync(EducationSystem educationSystem)
+        public async Task<IEnumerable<University>> FindByEducationSystemAsync(EducationSystem educationSystem)
         {
-            return await _context.Universities.Where(x => x.EducationSystem == educationSystem).SingleOrDefaultAsync();
+            return await _context.Universities.Where(x => x.EducationSystem == educationSystem).ToListAsync();
         }
 
-        public async Task<University> FindByEducationSystemAsync(UniversityState state)
+        public async Task<IEnumerable<University>> FindByUniversityStateAsync(UniversityState state)
         {
-            return await _context.Universities.Where(x => x.State == state).SingleOrDefaultAsync();
+            return await _context.Universities.Where(x => x.State == state).ToListAsync();
         }
 
         public async Task<University> FindByIdAsync(string StatId)

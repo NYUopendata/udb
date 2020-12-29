@@ -18,11 +18,11 @@ namespace IP.Universities.Domain.Repositories
         IQueryable<University> GetListAsync();
         Task<University> FindByIdAsync(string StatId);
         Task<IEnumerable<University>> FindAsync(Expression<Func<University, bool>> predicate);
-        Task<University> FindByCategoryAsync(Category category);
+        Task<IEnumerable<University>> FindByCategoryAsync(Category category);
 
-        Task<University> FindByEducationSystemAsync(EducationSystem educationSystem);
+        Task<IEnumerable<University>> FindByEducationSystemAsync(EducationSystem educationSystem);
 
-        Task<University> FindByEducationSystemAsync(UniversityState state);
+        Task<IEnumerable<University>> FindByUniversityStateAsync(UniversityState state);
 
     }
 }

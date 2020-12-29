@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Net;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using IP.Universities.Api.Applications;
 using IP.Universities.Api.Applications.Queries.GetUniversities;
+using IP.Universities.Domain.Repositories;
 
 namespace IP.Universities.Api.Controllers
 {
@@ -18,9 +20,13 @@ namespace IP.Universities.Api.Controllers
     public class UniversityController : ControllerBase
     {
         private IUniversityQueries _universityQueries;
-        public UniversityController(IUniversityQueries universityQueries)
+
+        private IUniversityRepository _university;
+        public UniversityController(IUniversityQueries universityQueries
+        ,IUniversityRepository university)
         {
-            _universityQueries=universityQueries;
+            _universityQueries = universityQueries;
+            _university = university;
         }
 
         [HttpGet]
@@ -29,7 +35,10 @@ namespace IP.Universities.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<IEnumerable<UniversityViewModel>>> GetUniversity([FromQuery]GetUniversitiesQuery query)
         {
-            var universities = await _universityQueries.GetCurrentUniversitiesAsync();
+            GetUniversityQueryHandler handler = new GetUniversityQueryHandler(_university);
+            var universities=await handler.Handle(query,CancellationToken.None);
+
+            // var universities = await _universityQueries.GetCurrentUniversitiesAsync();
             if (universities.Count()==0)
             {
                 return NotFound();
