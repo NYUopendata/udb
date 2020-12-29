@@ -21,9 +21,8 @@ namespace IP.Universities.Api.Applications.Queries
             var list = await _university
             .FindAsync(x => x.State == UniversityState.Current);
             return list.Select(x =>
-                new UniversityViewModel(x.Id, x.Category.Name, x.EducationSystem.Name,
-                x.StatId, x.ChtName, x.EngName, x.State.Name)
-            );
+                new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
+                x.StatId, x.ChtName, x.EngName, x.State));
         }
 
         public async Task<IEnumerable<UniversityViewModel>> GetUniversityByFinanceAsync()
@@ -31,8 +30,8 @@ namespace IP.Universities.Api.Applications.Queries
             var list = await _university
             .FindAsync(x => x.State == UniversityState.Current || x.State==UniversityState.Close);
             return list.Select(x =>
-                new UniversityViewModel(x.Id, x.Category.Name, x.EducationSystem.Name,
-                x.StatId, x.ChtName, x.EngName, x.State.Name)
+                new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
+                x.StatId, x.ChtName, x.EngName, x.State)
             );
         }
     }

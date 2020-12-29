@@ -8,14 +8,12 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
         public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Information> builder)
         {
             builder.ToTable("Information", UniversityContext.DefaultSchema);
-            builder.HasKey(o => o.Id);
-            builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-
-            builder.HasAlternateKey(x => x.StatId);
+            builder.HasKey(o => o.StatId);
+            // builder.Property(x => x.StatId).ValueGeneratedOnAdd().IsRequired();
             
+            // builder.Ignore(x => x.StatId);
             builder.Property<string>(x => x.StatId)
             .UsePropertyAccessMode(PropertyAccessMode.Property)
-            .HasColumnName("StatId")
             .HasMaxLength(4)
             .IsRequired();
 

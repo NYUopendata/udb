@@ -86,7 +86,7 @@ namespace IP.Universities.Unittests.EntityTests
             var selectedLocation = university.Locations.Where(x => x.Name == location.Name).FirstOrDefault();
             //Then
             Assert.True(university.Locations.Count() > 0);
-            Assert.Equal(university.StatId, selectedLocation.StatId);
+            Assert.Equal(university.StatId, selectedLocation.UniversityStatId);
         }      
 
         [Fact]

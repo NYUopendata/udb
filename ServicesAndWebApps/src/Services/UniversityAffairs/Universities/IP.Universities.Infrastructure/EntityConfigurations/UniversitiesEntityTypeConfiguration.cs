@@ -64,17 +64,17 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
 
             builder.Property<int>("_StateId")
             .UsePropertyAccessMode(PropertyAccessMode.Field)
-            .HasColumnName("State")
+            .HasColumnName("_StateId")
             .IsRequired();
 
             builder.HasOne(x => x.State)
             .WithMany()
-            .HasForeignKey("_StateId");
+            .HasForeignKey("_UniversityStateId");
 
             // builder.Ignore(b => b.Information);
             builder.HasOne(x => x.Information)
             .WithOne()
-            .HasPrincipalKey<University>(x=>x.StatId)
+            .HasForeignKey<University>("StatId")
             .OnDelete(DeleteBehavior.Cascade);
 
             var navigationInformation = builder.Metadata.FindNavigation(nameof(University.Information));
@@ -83,6 +83,7 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
             builder.HasMany(x => x.Locations)
             .WithOne()
             .HasPrincipalKey(x => x.StatId)
+            .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
 
             var navigationLocations = builder.Metadata.FindNavigation(nameof(University.Locations));

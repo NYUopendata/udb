@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using IP.Universities.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -9,14 +10,16 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
         public void Configure(EntityTypeBuilder<Location> builder)
         {
             builder.ToTable("Locations", UniversityContext.DefaultSchema);
+            
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
-            builder.HasAlternateKey(x => x.StatId);
 
-            builder.Property(x => x.StatId)
+            // builder.Ignore(x => x.StatId);
+            builder.Property(x => x.UniversityStatId)
+            .UsePropertyAccessMode(PropertyAccessMode.Property)
             .HasMaxLength(4)
-            
             .IsRequired();
+
 
             builder.Property(x => x.LocationType)
             .HasMaxLength(1)

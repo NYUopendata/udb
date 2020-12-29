@@ -106,7 +106,7 @@ namespace IP.Universities.Domain.Entities
         {
             if (!_locations.Any(x => x.Name == location.Name))
             {
-                location.StatId = this.StatId;
+                location.UniversityStatId = this.StatId;
                 _locations.Add(location);
             }
         }

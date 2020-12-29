@@ -33,7 +33,11 @@ namespace IP.Universities.Infrastructure.Repositories
 
         public async Task<IEnumerable<University>> FindAsync(Expression<Func<University, bool>> predicate)
         {
-           return await _context.Universities.Where(predicate).ToListAsync();
+            return await _context.Universities
+            .Include(x => x.Category)
+            .Include(x => x.EducationSystem)
+            .Include(x=>x.State)
+           .Where(predicate).ToListAsync();
         }
 
         public async Task<University> FindByCategoryAsync(Category category)

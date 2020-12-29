@@ -12,7 +12,7 @@ namespace IP.Universities.Domain.Entities
     public sealed class Location : ValueObject
     {
         public int Id { get; set; }
-        public string StatId{ get; set; }
+        public string UniversityStatId{ get; set; }
         public LocationType LocationType { get; private set; }
 
         public string Name { get; private set; }

@@ -18,6 +18,10 @@ namespace IP.Universities.Infrastructure
         public DbSet<Information> Information { get; set; }
         public DbSet<Location> Locations { get; set; }
 
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<EducationSystem> EducationSystems { get; set; }
+        public DbSet<UniversityState> UniversityStaties { get; set; }
+
         public const string DefaultSchema = "UniversityAffairs";
 
         private IDbContextTransaction _currentTransaction;
