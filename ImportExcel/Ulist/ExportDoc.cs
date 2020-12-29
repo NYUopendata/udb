@@ -596,14 +596,14 @@ ORDER BY A.SEQ, A.G_ORGAN COLLATE Chinese_PRC_Stroke_ci_as";
 
         public DataTable GetCollege(string UNIID)
         {
-            DataTable dt = new DataTable();
-            string sql = string.Format(@"       SELECT * FROM (
-    SELECT C.*,CASE WHEN C.COLLEGE_NAME='不分院' THEN 99 ELSE 0 END AS SEQ
+            string sql = $@"SELECT distinct C.*,CASE WHEN C.COLLEGE_NAME='不分院' THEN 99 ELSE 0 END AS SEQ
     FROM SYS_B_UNIVERSITY U
 INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
- WHERE U.UNIVERSITY_KEY='{0}' AND U.IMPORT_TYPE='SECOND')A
- ORDER BY A.SEQ,A.CUSTOMIEZ_COLLEGE_ID", UNIID);
-            dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_COLLEGE");
+inner join SYS_B_COLLEGE_GROUP cg on c.COLLEGE_KEY=cg.COLLEGE_KEY
+inner join SYS_B_DEPARTMENT d on cg.DEPARTMENT_KEY=d.DEPARTMENT_KEY
+inner join SYS_B_DEP_DET dd on d.DEPARTMENT_KEY=dd.DEPARTMENT_KEY
+ WHERE U.UNIVERSITY_KEY='{UNIID}' AND U.IMPORT_TYPE='SECOND' and dd.STATUS='y'";
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_COLLEGE");
             return dt;
         }
 
