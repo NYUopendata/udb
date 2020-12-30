@@ -29,7 +29,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"畢業僑生：","係指前一學年度畢業之僑生【男、女】人數。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"畢業港澳生：","係指前一學年度畢業之港澳生【男、女】人數。"),
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"畢業大陸地區來臺學位生：","係指前一學年度畢業之大陸地區來臺學位生【男、女】人數。"),
-                new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】提供，以每年10月15日為統計基準日。"),
+                new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

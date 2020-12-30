@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"4.	港澳生：係指依「香港澳門居民來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之港澳學生。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"5.大陸地區來臺學位生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。"),
                 new OpenDataDefinition().BuildRootNode(16,DefinitionNodeType.Root,"境外學位生數之在學比率(%)：","係指學校【日間學制境外學生人數】占【日間學制在學學生數】之比率。"),
-                new OpenDataDefinition().BuildRootNode(18,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】提供，以每年10月15日為統計基準日。"),
+                new OpenDataDefinition().BuildRootNode(18,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
         }
