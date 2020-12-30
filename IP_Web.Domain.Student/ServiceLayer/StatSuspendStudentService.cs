@@ -125,10 +125,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 }).ToList();
 
             StatSuspendStudentCardModel card = new StatSuspendStudentCardModel(sumList, objectId);
-            card.ReportName = "至學期底總休學人數";
+            card.ReportName = "於學年底處於休學狀態之人數";
             card.UnitOfMeasurement = "人";
-            card.AddSampleData(sumList.Where(x => x.Semester.Equals("上")), objectId, "上學期", "人");
-            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "下學期", "人");
+            card.AddSampleData(sumList.Where(x => x.Semester.Equals("下")), objectId, "總計", "人");
             return card;
         }
     }
