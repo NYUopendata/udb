@@ -55,15 +55,14 @@
                                         <td>
                                             @*<p style="line-height: 24px; text-indent: 3em; letter-spacing: 5px; font-size:16px;padding-left: 3em">*@
                                             <p style="line-height: 24px;  letter-spacing: 5px; font-size:16px;padding-left: 3em">
+                                                @*@item.NOTICE_CONTENT*@
+                                                @MvcHtmlString.Create(item.NOTICE_CONTENT)
                                                 @if (!String.IsNullOrEmpty(item.FILE_NAME))
                                                 {
                                                     <a title=item.FILE_NAME href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
                                                         @item.FILE_NAME
                                                     </a>
                                                 }
-
-                                                @*@item.NOTICE_CONTENT*@
-                                                @MvcHtmlString.Create(item.NOTICE_CONTENT)                                               
                                             </p>
                                             <br />
                                         </td>
