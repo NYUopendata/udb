@@ -17,10 +17,20 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_IscedName = "iscedName";
+    string sWCAG_SystemName = "systemName";
+    string sWCAG_Tuition = "tuition";
+    string sWCAG_Miscellaneous = "miscellaneous";
+    string sWCAG_Comment = "comment";
 }
 
 @section ResultBodyContent
@@ -29,33 +39,33 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_IscedName" class="text-center" style="vertical-align:middle">
                         系所名稱
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SystemName" class="text-center" style="vertical-align:middle">
                         學制班別(日間)
                     </th>
-                    <th class="text-center col-sm-1" style="vertical-align:middle">
+                    <th id="@sWCAG_Tuition" class="text-center col-sm-1" style="vertical-align:middle">
                         學費收費<br />
                         基準
                     </th>
-                    <th class="text-center col-sm-1" style="vertical-align:middle">
+                    <th id="@sWCAG_Miscellaneous" class="text-center col-sm-1" style="vertical-align:middle">
                         雜費收費<br />
                         基準
                     </th>
-                    <th class="text-center col-sm-1" style="vertical-align:middle">
+                    <th id="@sWCAG_Comment" class="text-center col-sm-1" style="vertical-align:middle">
                         備註
                     </th>
                 </tr>
@@ -66,7 +76,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="9">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="9">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -74,38 +84,36 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_IscedName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.ISCED_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_SystemName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                                 </td>
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Tuition" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Miscellaneous" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_Comment" class="text-left">
                                     @Html.DisplayFor(modelItem => item.D_7_COUNT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -124,67 +132,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>系所名稱</p></td>
-                <td><p>係指【學校系、所、學位學程】之名稱。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>學制班別(日間)</p></td>
-                <td>
-                    <p>係指本國籍日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>學費收費基準</p></td>
-                <td>
-                    <p>1.	學校依據大學法、私立學校法及專科以上學校學雜費收取辦法規定向學生收取【學費；雜費】等費用。</p>
-                    <p>2.	係指學校向日間學士班以下之「本國籍學生」收取【學費】收費基準；「學費」係指與教學活動直接相關，用以支付學校教學、訓輔、研究、人事所需之費用，不包括境外學生之學費收費基準。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>雜費收費基準</p></td>
-                <td>
-                    <p>係指學校向日間學士班以下之「本國籍學生」收取【雜費】之收費基準；「雜費」指與教學活動間接相關，用以支付學校行政、業務、實驗、基本設備使用所需之費用，不包括境外學生之雜費收費基準。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】之「校24.日間學制學士班以下學費、雜費收費基準-以「系(所)」統計」、【教育部技職司技專校院校務資料庫】之「表13-8.學校學制資料表」提供，以每年10月15日為統計基準日。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>各校詳細收費標準，依各校通知單資訊辦理。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
 }

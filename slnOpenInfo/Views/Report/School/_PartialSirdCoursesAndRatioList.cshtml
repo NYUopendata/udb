@@ -17,10 +17,23 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_Semester = "semester";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Category = "category";
+    string sWCAG_Compulsory = "compulsory";
+    string sWCAG_SemesterCount = "semesterCount";
+    string sWCAG_Courses = "courses";
+    string sWCAG_Low200 = "low200";
+    string sWCAG_Over200 = "over200";
 }
 
 @section ResultBodyContent
@@ -30,47 +43,43 @@
             <thead>
                 <tr role="row">
 
-                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-
-                    <th id="style_systemName" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
                         學制班別(日間)
                     </th>
-                    <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Category" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
                         科目類別
                     </th>
-                    <th class="text-center " width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Compulsory" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         必選修
                     </th>
-                    <th class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
                         每學期課程開課數
                     </th>
-                    <th class="text-center " colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Courses" class="text-center " colspan="2" style="vertical-align:middle">
                         課程數
                     </th>
                 </tr>
-                @*醫學系	牙醫學系	醫學院	工學院	理農學院	商學院	文法學院	其他
-                    工學類	其他學類	醫護學類	其他*@
-
                 <tr>
-                    <th class="text-center">
+                    <th id="@sWCAG_Low200" headers="@sWCAG_Courses" class="text-center">
                         上課人數達<br />
                         100至199人
                     </th>
-                    <th class="text-center">
+                    <th id="@sWCAG_Over200" headers="@sWCAG_Courses" class="text-center">
                         上課人數達<br />
                         200人以上
                     </th>
@@ -82,7 +91,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="11">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="11">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -90,46 +99,42 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Semester" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SEMESTER)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_EduSystem" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                                 </td>
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Category" class="text-right">
                                     @Html.DisplayFor(modelItem => item.D_5_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Compulsory" class="text-right">
                                     @Html.DisplayFor(modelItem => item.D_6_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_SemesterCount" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
                                 </td>
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Courses @sWCAG_Low200" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Courses @sWCAG_Over200" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -148,93 +153,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>學期</p></td>
-                <td><p>係指各學年度上、下學期，上學期為1；下學期為2。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>學制班別(日間)</p></td>
-                <td>
-                    <p>係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>科目類別</p></td>
-                <td>
-                    <p>
-                        係指學校每一學期課程【專業科目；通識科目；共同科目】等類型，其中：
-                    </p>
-                    <p>
-                        (1) 專業科目：係指學校各系所專業領域科目，包括實習課。
-                    </p>
-                    <p>
-                        (2) 通識科目：係指學校各系所為培養學生基本素養之科目。
-                    </p>
-                    <p>
-                        (3) 共同科目：係指學校為培養學生具備服務學習之精神所安排之服務、勞動課程。
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>必選修</p></td>
-                <td>
-                    <p>係指學校每一學期課程【必修課；選修課】等類型。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>每期課程開課數</p></td>
-                <td>
-                    <p>係指學校每一期課程開課數。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>課程數-上課人數達100至199人</p></td>
-                <td>
-                    <p>係指學校每一學期開設之課程數中，該課程之實際上課人數達100至199人之課程數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>課程數-上課人數達200人以上</p></td>
-                <td>
-                    <p>係指學校每一學期開設之課程數中，該課程之實際上課人數達200人以上之課程數。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計基準日。</p>
-                </td>
-            </tr>
-        
-        </tbody>
-    </table>*@
 }
