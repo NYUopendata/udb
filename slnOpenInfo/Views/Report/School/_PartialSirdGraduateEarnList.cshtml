@@ -16,59 +16,67 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_IscedName = "iscedName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Profession = "profession";
+    string sWCAG_Common = "common";
+    string sWCAG_Practice = "practice";
+    string sWCAG_Other = "other";
+    string sWCAG_Total = "total";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_depName" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_IscedName" class="text-center w80px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="style_systemName" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Profession" class="text-center " style="vertical-align:middle">
                         畢業專業<br />
                         學分數
-                        @*@Html.DisplayNameFor(model => model.Entity.PROFESSION)*@
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Common" class="text-center " style="vertical-align:middle">
                         畢業通識/共同<br />
                         學分數
-                        @*@Html.DisplayNameFor(model => model.Entity.COMMON)*@
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Practice" class="text-center " style="vertical-align:middle">
                         畢業實習<br />
                         學分數
-                        @*@Html.DisplayNameFor(model => model.Entity.PRACTICE)*@
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Other" class="text-center " style="vertical-align:middle">
                         畢業其他畢業<br />
                         學分數
-                        @*@Html.DisplayNameFor(model => model.Entity.OTHER)*@
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Total" class="text-center " style="vertical-align:middle">
                         畢業<br />
                         總學分數
-                        @*@Html.DisplayNameFor(model => model.Entity.TOTAL)*@
                     </th>
                 </tr>
             </thead>
@@ -78,7 +86,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="11">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="11">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -86,43 +94,42 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_IscedName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.ISCED_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_EduSystem" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Profession" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.PROFESSION)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Common" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.COMMON)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Practice" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.PRACTICE)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Other" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.OTHER)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Total" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.TOTAL)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -141,91 +148,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>系所名稱</p></td>
-                <td>
-                    <p>係指【學校系、所、學位學程】之名稱。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>學制班別(日間)</p></td>
-                <td>
-                    <p>係指日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>畢業專業學分數</p></td>
-                <td>
-                    <p>係指系所規劃新生於入學時，應修習畢業之【專業必修；專業選修】學分數，惟不包括「畢業通識/共同學分數」及「實習學分」及「畢業實習學分數」等。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>畢業通識/共同學分數</p></td>
-                <td>
-                    <p>1.	係指系所規劃新生於入學時，應修【畢業通識/共同(包括軍訓、體育、勞作教育等)】之必、選修學分數。</p>
-                    <p>2.	若學校系所未將「通識/共同學分數」之選修科目列為畢業條件者，則以0列計。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>畢業實習學分數</p></td>
-                <td>
-                    <p>係指系所規劃新生於入學時，應修【畢業實習學分數】，包括校內、校外之必修學分。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>畢業其他畢業學分數</p></td>
-                <td>
-                    <p>係指包括「自由選修」等其他無法歸類之畢業學分數。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>畢業總學分數</p></td>
-                <td>
-                    <p>係指系所規劃新生於入學時之畢業總學分數。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>備註</p></td>
-                <td>
-                    <p>本表不呈現已停招之系所資訊。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】之「校15.畢業學分結構表」、【教育部技職司技專校院校務資料庫】之「表3-1.新生入學的畢業學分結構統計表」提供，以每年10月15日為統計基準日。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
 }

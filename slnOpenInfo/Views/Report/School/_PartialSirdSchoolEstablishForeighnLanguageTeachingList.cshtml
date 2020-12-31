@@ -16,64 +16,81 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_IscedName = "iscedName";
+    string sWCAG_SystemName = "systemName";
+    string sWCAG_TeachingLanguage = "teachingLanguage";
+    string sWCAG_Student = "student";
+    string sWCAG_StudentDomestic = sWCAG_Student + "Domestic";
+    string sWCAG_StudentDomesticTotal = sWCAG_StudentDomestic + "Total";
+    string sWCAG_StudentDomesticMale = sWCAG_StudentDomestic + "Male";
+    string sWCAG_StudentDomesticFemale = sWCAG_StudentDomestic + "Female";
+    string sWCAG_StudentForeign = sWCAG_Student + "Foreign";
+    string sWCAG_StudentForeignTotal = sWCAG_StudentForeign + "Total";
+    string sWCAG_StudentForeignMale = sWCAG_StudentForeign + "Male";
+    string sWCAG_StudentForeignFemale = sWCAG_StudentForeign + "Female";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th rowspan="3" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th rowspan="3" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th rowspan="3" id="style_universityType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" rowspan="3" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th rowspan="3" id="style_universityName" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" rowspan="3" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th rowspan="3" id="style_depName" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_IscedName" rowspan="3" class="text-center w80px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th rowspan="3" id="style_systemName" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_SystemName" rowspan="3" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
                     </th>
-                    <th rowspan="3" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_TeachingLanguage" rowspan="3" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TEACHING_LANGUAGE)
                     </th>
-                    <th colspan="6" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_Student" colspan="6" class="text-center " style="vertical-align:middle">
                         修習全外語院、系所、學位學程之學生人數
                     </th>
-                 
-                </tr>          
+                </tr>
                 <tr>
-                    <th colspan="3" class="text-center" style="vertical-align:middle">本國學生數</th>
-                    <th colspan="3" class="text-center" style="vertical-align:middle">境外學生數</th>
+                    <th id="@sWCAG_StudentDomestic" headers="@sWCAG_Student" colspan="3" class="text-center" style="vertical-align:middle">本國學生數</th>
+                    <th id="@sWCAG_StudentForeign" headers="@sWCAG_Student" colspan="3" class="text-center" style="vertical-align:middle">境外學生數</th>
                 </tr>
                 <tr role="row">
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentDomesticTotal" headers="@sWCAG_Student @sWCAG_StudentDomestic" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DOMESTIC_STUDENT_COUNT)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentDomesticMale" headers="@sWCAG_Student @sWCAG_StudentDomestic" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DOMESTIC_STUDENT_MALE_COUNT)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentDomesticFemale" headers="@sWCAG_Student @sWCAG_StudentDomestic" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DOMESTIC_STUDENT_FEMALE_COUNT)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentForeignTotal" headers="@sWCAG_Student @sWCAG_StudentForeign" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_STUDENT_COUNT)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentForeignMale" headers="@sWCAG_Student @sWCAG_StudentForeign" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_STUDENT_MALE_COUNT)
                     </th>
-                    <th class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_StudentForeignFemale" headers="@sWCAG_Student @sWCAG_StudentForeign" class="text-center " style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_STUDENT_FEMALE_COUNT)
                     </th>
                 </tr>
@@ -84,57 +101,56 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="13">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="13">查無相關統計資料</td>
                         </tr>
                     }
                     else
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.TEACHING_LANGUAGE)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_MALE_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_FEMALE_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_MALE_COUNT)
-                </td>
-                <td class="text-right">
-                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_FEMALE_COUNT)
-                </td>
-            </tr>
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_IscedName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+                                <td headers="@sWCAG_SystemName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
+                                </td>
+                                <td headers="@sWCAG_TeachingLanguage" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.TEACHING_LANGUAGE)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentDomestic @sWCAG_StudentDomesticTotal" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentDomestic @sWCAG_StudentDomesticMale" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_MALE_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentDomestic @sWCAG_StudentDomesticFemale" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.DOMESTIC_STUDENT_FEMALE_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentForeign @sWCAG_StudentForeignTotal" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentForeign @sWCAG_StudentForeignMale" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_MALE_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Student @sWCAG_StudentForeign @sWCAG_StudentForeignFemale" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.FOREIGN_STUDENT_FEMALE_COUNT)
+                                </td>
+                            </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -153,5 +169,5 @@
 }
 @section DefinitionContent
 {
- 
+
 }
