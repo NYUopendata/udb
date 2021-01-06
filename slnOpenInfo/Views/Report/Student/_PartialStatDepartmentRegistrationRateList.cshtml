@@ -7,11 +7,6 @@
 
 @model IReadOnlyReportModel<StatDepartmentRegistrationRateViewModel>
 
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
 @section ResultheadingContent
 {
     <h3 class="panel-title">查詢結果</h3>
@@ -22,75 +17,80 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_IscedName = "iscedName";
+    string sWCAG_DnsName = "dnsName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Current = "current";
+    string sWCAG_CurrentNew = sWCAG_Current + "New";
+    string sWCAG_CurrentKeep = sWCAG_Current + "Keep";
+    string sWCAG_CurrentRegister = sWCAG_Current + "Register";
+    string sWCAG_CurrentForeignRegister = sWCAG_Current + "ForeignRegister";
+    string sWCAG_CurrentNewRate = sWCAG_Current + "NewRate";
+    string sWCAG_CurrentDescription = sWCAG_Current + "Description";
+    string sWCAG_CurrentUrl = sWCAG_Current + "Url";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th rowspan="2" class="text-center" style="vertical-align:middle;width:50px">
+                    <th id="@sWCAG_Year" rowspan="2" class="text-center styleYear" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="style_buildName" rowspan="2" class="text-center" style="vertical-align:middle;width:50px">
+                    <th id="@sWCAG_BuildType" rowspan="2" class="text-center styleBuildType" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" rowspan="2" class="text-center" style="vertical-align:middle;width:100px">
+                    <th id="@sWCAG_UniversityType" rowspan="2" class="text-center styleUniversityType" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" rowspan="2" class="text-center" style="vertical-align:middle;width:150px">
+                    <th id="@sWCAG_UniversityName" rowspan="2" class="text-center styleUniversityName" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th rowspan="2" class="text-center" style="vertical-align:middle;width:150px">
+                    <th id="@sWCAG_IscedName" rowspan="2" class="text-center styleDepNameLong" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th rowspan="2" class="text-center" style="vertical-align:middle;width:60px">
+                    <th id="@sWCAG_DnsName" rowspan="2" class="text-center styleDns" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.DNS_NAME)
                     </th>
-                    <th id="style_systemName" rowspan="2" class="text-center" style="vertical-align:middle;width:120px">
+                    <th id="@sWCAG_EduSystem" rowspan="2" class="text-center styleEduSystem" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-
-                    <th colspan="7" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Current" colspan="7" class="text-center" style="vertical-align:middle">
                         當學年度
                     </th>
-
-
                 </tr>
                 <tr role="row">
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
+                    <th id="@sWCAG_CurrentNew" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         總量內核定新生招生名額(A)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
+                    <th id="@sWCAG_CurrentKeep" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         新生保留入學資格人數(B)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
+                    <th id="@sWCAG_CurrentRegister" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         總量內新生招生核定名額之實際註冊人數(C)
                     </th>
-
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_CurrentForeignRegister" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         各學系境外(新生)學生實際註冊人數 (E)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
+                    <th id="@sWCAG_CurrentNewRate" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         新生註冊率(%)<br />
                         D=〔(C+E)/(A-B+E)〕＊100％
                     </th>
-
-
-
-
-                    <th class="text-center" style="vertical-align:middle;width:60px">
+                    <th id="@sWCAG_CurrentDescription" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
-                    <th class="text-center" style="vertical-align:middle;width:60px">
+                    <th id="@sWCAG_CurrentUrl" headers="@sWCAG_Current" class="text-center" style="vertical-align:middle;">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
                     </th>
                 </tr>
@@ -101,63 +101,59 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="14">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="14">無相關統計資料</td>
                         </tr>
                     }
                     else
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.DNS_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                </td>
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
-                </td>
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
-                </td>
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
-                </td>
-
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.FOREIGN_REGISTER_COUNT)
-                </td>
-
-                <td class="text-right">
-                    @*@String.Format("{0:#,##0.#####}", item.D_8_COUNT)*@
-                    @Html.DisplayFor(modelItem => item.D_8_COUNT)
-                </td>
-                <td class="text-left">
-                    <a href="javascript:return false;" title="系所招生特色說明" data-toggle="popover" data-trigger="hover" data-content="@Html.DisplayFor(modelItem => item.D_9_COUNT)">特色說明</a>
-                </td>
-                <td class="text-left">
-                    <a href="@Html.DisplayFor(modelItem => item.D_10_COUNT)" target="_blank" style="word-break:break-all;width:50px">網站連結</a>
-                </td>
-            </tr>
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_IscedName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+                                <td headers="@sWCAG_DnsName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.DNS_NAME)
+                                </td>
+                                <td headers="@sWCAG_EduSystem" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentNew" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentKeep" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentRegister" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_7_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentForeignRegister" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.FOREIGN_REGISTER_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentNewRate" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_8_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentDescription" class="text-left">
+                                    <a href="javascript:return false;" title="系所招生特色說明" data-toggle="popover" data-trigger="hover" data-content="@Html.DisplayFor(modelItem => item.D_9_COUNT)">特色說明</a>
+                                </td>
+                                <td headers="@sWCAG_Current @sWCAG_CurrentUrl" class="text-left">
+                                    <a href="@Html.DisplayFor(modelItem => item.D_10_COUNT)" target="_blank" style="word-break:break-all;">網站連結</a>
+                                </td>
+                            </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -183,6 +179,4 @@
 }
 @section DefinitionContent
 {
-    
-
 }

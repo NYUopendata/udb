@@ -17,47 +17,51 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Pervious = "previout";
+    string sWCAG_Current = "current";
+    string sWCAG_Rate = "rate";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_systemName" class="text-center" rowspan="2" style="vertical-align:middle">
-
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-                </tr>
-
-                <tr>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Pervious" class="text-center" style="vertical-align:middle">
                         前一學年度錄取<br />
                         1年級在學學生人數(A)
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Current" class="text-center" style="vertical-align:middle">
                         當學年度<br />
                         2年級在學學生數(B)
-                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Rate" class="text-center" style="vertical-align:middle">
                         前一學年度學生就學穩定率(%)<br />
                         (C)(C=B/A)
                     </th>
@@ -69,7 +73,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td colspan="8" class="text-center">
+                            <td headers="@sWCAG_Year" colspan="8" class="text-center">
                                 無相關統計資料
                             </td>
                         </tr>
@@ -79,39 +83,33 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-
-                                <td class="text-left">
+                                <td headers="@sWCAG_EduSystem" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                                 </td>
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Pervious" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_5_COUNT)
-                                    @*@Html.DisplayFor(modelItem => item.D_8_COUNT)*@
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Current" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_6_COUNT)
-                                    @*@Html.DisplayFor(modelItem => item.D_6_COUNT)*@
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Rate" class="text-right">
                                     @String.Format("{0:#,##0.###}", item.D_7_COUNT)
-                                    @*@Html.DisplayFor(modelItem => item.D_7_COUNT)*@
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -130,70 +128,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。例如：107學年度公布106學年度學校錄取具備正式學籍之1年級學生資料，以此類推。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】，本表以最新學年學校名稱為主呈現。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>學制班別</p></td>
-                <td>
-                    <p>本表僅統計學校日間學制在學學生就學穩定率，包括【二專(日間)、五專、學士班(日間)】：其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。 </p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>前一學年度錄取1年級在學學生人數(A)</p></td>
-                <td>
-                    <p>1.	係指學校前一學年度(10月15日)錄取具備正式學籍日間學士班以下「1年級」本國籍學生人數，不包括境外學生(外國學生、僑生、港澳生及大陸地區來臺學生等)、選讀生、學分班、無正式學籍學生及保留入學資格之學生、境外專班、外國專班、香港二技專班。例如：107學年度公布106學年度錄取具備正式學籍日間學士班以下「1年級」本國籍學生人數，以此類推。</p>
-                    <p>2.	本表不包括學校附設進修專校、附設進修學院、國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之在學學生數人數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>當學年度2年級在學學生數(B)</p></td>
-                <td>
-                    <p>1.	係指學校當學年度(10月15日)具備正式學籍日間學士班以下「2年級」本國籍學生人數，且於「前一學年度」錄取具備正式學籍日間學士班以下「1年級」本國籍學生者(亦即當學年度2年級在學學生且為前一學年度錄取為1年級學生之人數)，不包括境外學生(外國學生、僑生、港澳生及大陸地區來臺學生等)、選讀生、學分班、無正式學籍學生及保留入學資格之學生、境外專班、外國專班、香港二技專班。例如：107學年度公布107學年度具備正式學籍日間學士班以下「2年級」本國籍學生人數，以此類推。</p>
-                    <p>2.	本表不包括學校附設進修專校、附設進修學院、國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院之在學學生數人數。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>前一學年度學生就學穩定率(C)(C=B/A)*100%</p></td>
-                <td>
-                    <p>1.	係指學校(當學年度2年級在學學生且為前一學年度錄取為1年級學生之人數/前一學年度錄取1年級在學學生人數)*100%。</p>
-                    <p>2.	計算後之數值若超過100%者，將以100%呈現。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>備註</p></td>
-                <td><p>大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(<a href="https://depart.moe.edu.tw/ED4500/Default.aspx">https://depart.moe.edu.tw/ED4500/Default.aspx</a>)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>資料來源</p></td>
-                <td><p>資料由【大專校院學生基本資料庫】之「在學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日</p></td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }

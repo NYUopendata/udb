@@ -1287,20 +1287,56 @@ font-size: 1.313em !important;
 /*報表欄寬*/
 
 #style_universityType {
-    width: 120px;
+	width: 120px;
 }
-
-/*#style_buildName {
-    width: 10px;
-}*/
+.styleUniversityType {
+	width: 110px;
+}
 
 #style_universityName {
-    width: 120px;
+	width: 120px;
 }
+.styleUniversityName {
+	width: 120px;
+}
+
+.styleYear {
+	width: 50px;
+}
+
+.styleBuildType {
+	width: 50px;
+}
+
+.styleCollegeName {
+	width: 80px;
+}
+
 #style_depName {
-    width: 80px;
+	width: 80px;
+}
+.styleDepName {
+	width: 80px;
+}
+.styleDepNameLong {
+	width: 120px;
+}
+
+.styleDns {
+	width: 60px;
 }
 
 #style_systemName {
-    width: 120px;
+	width: 120px;
+}
+.styleEduSystem {
+	width: 120px;
+}
+
+.w120px {
+	width: 120px;
+}
+
+.w80px {
+	width: 80px;
 }

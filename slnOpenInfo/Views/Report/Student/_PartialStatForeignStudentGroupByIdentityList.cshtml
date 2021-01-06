@@ -18,96 +18,132 @@
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Nation = "nation";
+    string sWCAG_Area = "area";
+
+    string sWCAG_All = "all";
+    string sWCAG_AllTotal = sWCAG_All + "Total";
+    string sWCAG_AllMale = sWCAG_All + "Male";
+    string sWCAG_AllFemale = sWCAG_All + "Female";
+
+    string sWCAG_Foreign = "foreign";
+    string sWCAG_ForeignTotal = sWCAG_Foreign + "Total";
+    string sWCAG_ForeignMale = sWCAG_Foreign + "Male";
+    string sWCAG_ForeignFemale = sWCAG_Foreign + "Female";
+
+    string sWCAG_Overseas = "overseas";
+    string sWCAG_OverseasTotal = sWCAG_Overseas + "Total";
+    string sWCAG_OverseasMale = sWCAG_Overseas + "Male";
+    string sWCAG_OverseasFemale = sWCAG_Overseas + "Female";
+
+    string sWCAG_HongKong = "hongKong";
+    string sWCAG_HongKongTotal = sWCAG_HongKong + "Total";
+    string sWCAG_HongKongMale = sWCAG_HongKong + "Male";
+    string sWCAG_HongKongFemale = sWCAG_HongKong + "Female";
+
+    string sWCAG_China = "china";
+    string sWCAG_ChinaTotal = sWCAG_China + "Total";
+    string sWCAG_ChinaMale = sWCAG_China + "Male";
+    string sWCAG_ChinaFemale = sWCAG_China + "Female";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" rowspan="2"class="text-center" style="vertical-align:middle" width="80px">
+                    <th id="@sWCAG_UniversityType" rowspan="2" class="text-center styleUniversityType" style="vertical-align:middle" width="80px">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_systemName" rowspan="2" class="text-center"  style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" rowspan="2" class="text-center styleEduSystem" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
                     </th>
-                    <th id="style_systemName" rowspan="2" class="text-center"  style="vertical-align:middle">
+                    <th id="@sWCAG_Nation" rowspan="2" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.NATION_CHT_NAME)
                     </th>
-                    <th id="style_systemName" rowspan="2" class="text-center"  style="vertical-align:middle">
+                    <th id="@sWCAG_Area" rowspan="2" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.AREA_CHT_NAME)
                     </th>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_All" class="text-center" colspan="3" style="vertical-align:middle">
                         境外學位生總人數(A)<br />
                         (A=B+C+D+E)
                     </th>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Foreign" class="text-center" colspan="3" style="vertical-align:middle">
                         外國學生(B)
                     </th>
-
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Overseas" class="text-center" colspan="3" style="vertical-align:middle">
                         僑生(C)
                     </th>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_HongKong" class="text-center" colspan="3" style="vertical-align:middle">
                         港澳生(D)
                     </th>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_China" class="text-center" colspan="3" style="vertical-align:middle">
                         大陸地區來臺<br />
                         學位生(E)
                     </th>
                 </tr>
                 <tr>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AllTotal" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AllMale" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_MALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AllFemale" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL_FEMALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ForeignTotal" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ForeignMale" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_MALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ForeignFemale" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.FOREIGN_FEMALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OverseasTotal" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OVERSEA_TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OverseasMale" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OVERSEA_MALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OverseasFemale" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OVERSEA_FEMALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_HongKongTotal" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HK_TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_HongKongMale" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HK_MALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_HongKongFemale" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HK_FEMALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ChinaTotal" headers="@sWCAG_China" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.CHINA_TOTAL)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ChinaMale" headers="@sWCAG_China" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.CHINA_MALE)
                     </th>
-                    <th class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ChinaFemale" headers="@sWCAG_China" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.CHINA_FEMALE)
                     </th>
                 </tr>
@@ -118,81 +154,81 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="22">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="22">無相關統計資料</td>
                         </tr>
                     }
                     else
                     {
                         foreach (var item in Model.DataList.ToList())
                         {
-            <tr role="row">
-                <td class="text-right">
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.NATION_CHT_NAME)
-                </td>
-                <td class="text-left">
-                    @Html.DisplayFor(modelItem => item.AREA_CHT_NAME)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.TOTAL)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.TOTAL_MALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.TOTAL_FEMALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.FOREIGN_TOTAL)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.FOREIGN_MALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.FOREIGN_FEMALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.OVERSEA_TOTAL)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.OVERSEA_MALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.OVERSEA_FEMALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.HK_TOTAL)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.HK_MALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.HK_FEMALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.CHINA_TOTAL)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.CHINA_MALE)
-                </td>
-                <td class="text-right">
-                    @String.Format("{0:#,##0}", item.CHINA_FEMALE)
-                </td>
-            </tr>
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_EduSystem" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.SYSTEM_NAME)
+                                </td>
+                                <td headers="@sWCAG_Nation" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.NATION_CHT_NAME)
+                                </td>
+                                <td headers="@sWCAG_Area" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.AREA_CHT_NAME)
+                                </td>
+                                <td headers="@sWCAG_All @sWCAG_AllTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.TOTAL)
+                                </td>
+                                <td headers="@sWCAG_All @sWCAG_AllMale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.TOTAL_MALE)
+                                </td>
+                                <td headers="@sWCAG_All @sWCAG_AllFemale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.TOTAL_FEMALE)
+                                </td>
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.FOREIGN_TOTAL)
+                                </td>
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignMale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.FOREIGN_MALE)
+                                </td>
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignFemale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.FOREIGN_FEMALE)
+                                </td>
+                                <td headers="@sWCAG_Overseas @sWCAG_OverseasTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.OVERSEA_TOTAL)
+                                </td>
+                                <td headers="@sWCAG_Overseas @sWCAG_OverseasMale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.OVERSEA_MALE)
+                                </td>
+                                <td headers="@sWCAG_Overseas @sWCAG_OverseasFemale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.OVERSEA_FEMALE)
+                                </td>
+                                <td headers="@sWCAG_HongKong @sWCAG_HongKongTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.HK_TOTAL)
+                                </td>
+                                <td headers="@sWCAG_HongKong @sWCAG_HongKongMale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.HK_MALE)
+                                </td>
+                                <td headers="@sWCAG_HongKong @sWCAG_HongKongFemale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.HK_FEMALE)
+                                </td>
+                                <td headers="@sWCAG_China @sWCAG_ChinaTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.CHINA_TOTAL)
+                                </td>
+                                <td headers="@sWCAG_China @sWCAG_ChinaMale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.CHINA_MALE)
+                                </td>
+                                <td headers="@sWCAG_China @sWCAG_ChinaFemale" class="text-right">
+                                    @String.Format("{0:#,##0}", item.CHINA_FEMALE)
+                                </td>
+                            </tr>
                         }
                     }
                 }
@@ -213,5 +249,4 @@
 }
 @section DefinitionContent
 {
-    
 }
