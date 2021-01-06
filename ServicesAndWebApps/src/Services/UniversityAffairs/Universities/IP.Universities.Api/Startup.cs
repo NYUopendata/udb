@@ -65,8 +65,6 @@ namespace IP.Universities.Api
                     }
                 );
                 context.Database.EnsureCreated();
-                // UniversityContextSeed seed = new UniversityContextSeed();
-                // seed.SeedAsync(context).GetAwaiter();
             }
             else
             {
@@ -77,8 +75,9 @@ namespace IP.Universities.Api
             app.UseHttpsRedirection();
 
             app.UseRouting();
-
-            app.UseAuthorization();
+            
+            // 未使用
+            // app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {
