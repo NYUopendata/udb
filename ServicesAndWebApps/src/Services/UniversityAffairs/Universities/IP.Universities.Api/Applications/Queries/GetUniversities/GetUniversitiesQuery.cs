@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Security.Cryptography.X509Certificates;
 using System.Linq;
 using System.Threading;
@@ -15,7 +16,6 @@ namespace IP.Universities.Api.Applications.Queries.GetUniversities
         public string EducationSystem { get; set; }
         public string UniversityState { get; set; }
         public string StatId{ get; set; }
-
         public string Name{ get; set; }
     }
 
@@ -44,9 +44,17 @@ namespace IP.Universities.Api.Applications.Queries.GetUniversities
                 university = university.Where(x => x.EducationSystem.Name == educationSystemName);
             if(!string.IsNullOrEmpty(universityStateName))
                 university = university.Where(x => x.State.Name == universityStateName);
-            return university.Select(x =>
-                new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
+            if (university.Count() > 0)
+            {
+                return university.Select(x =>new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
                 x.StatId, x.ChtName, x.EngName, x.State));
+            }
+            else
+            {
+                return Enumerable.Empty<UniversityViewModel>();
+            }
+
+
         }
     }
 }
