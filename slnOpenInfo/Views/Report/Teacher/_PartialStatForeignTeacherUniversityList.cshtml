@@ -19,90 +19,104 @@
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Foreign = "foreign";
+    string sWCAG_ForeignTeacher = sWCAG_Foreign + "Teacher";
+    string sWCAG_ForeignTeacherTotal = sWCAG_ForeignTeacher + "Total";
+    string sWCAG_ForeignTeacherMale = sWCAG_ForeignTeacher + "Male";
+    string sWCAG_ForeignTeacherFemale = sWCAG_ForeignTeacher + "Female";
+    string sWCAG_ForeignProf = sWCAG_Foreign + "Prof";
+    string sWCAG_ForeignProfMale = sWCAG_ForeignProf + "Male";
+    string sWCAG_ForeignProfFemale = sWCAG_ForeignProf + "Female";
+    string sWCAG_ForeignAP = sWCAG_Foreign + "AP";
+    string sWCAG_ForeignAPMale = sWCAG_ForeignAP + "Male";
+    string sWCAG_ForeignAPFemale = sWCAG_ForeignAP + "Female";
+    string sWCAG_ForeignAsstProf = sWCAG_Foreign + "AsstProf";
+    string sWCAG_ForeignAsstProfMale = sWCAG_ForeignAsstProf + "Male";
+    string sWCAG_ForeignAsstProfFemale = sWCAG_ForeignAsstProf + "Female";
+    string sWCAG_ForeignLecturer = sWCAG_Foreign + "Lecturer";
+    string sWCAG_ForeignLecturerMale = sWCAG_ForeignLecturer + "Male";
+    string sWCAG_ForeignLecturerFemale = sWCAG_ForeignLecturer + "Female";
+    string sWCAG_ForeignOthers = sWCAG_Foreign + "Others";
+    string sWCAG_ForeignOthersMale = sWCAG_ForeignOthers + "Male";
+    string sWCAG_ForeignOthersFemale = sWCAG_ForeignOthers + "Female";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-
-                    <th class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Foreign" class="text-center " colspan="13" style="vertical-align:middle">
                         外籍專任教師
                     </th>
                 </tr>
                 <tr>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">教師總數</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">教授</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">助理教授</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">講師</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">其他教師</th>
+                    <th id="@sWCAG_ForeignTeacher" headers="@sWCAG_Foreign" class="text-center" colspan="3" style="vertical-align:middle">教師總數</th>
+                    <th id="@sWCAG_ForeignProf" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">教授</th>
+                    <th id="@sWCAG_ForeignAP" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
+                    <th id="@sWCAG_ForeignAsstProf" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">助理教授</th>
+                    <th id="@sWCAG_ForeignLecturer" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_ForeignOthers" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">其他教師</th>
                 </tr>
-                @*總計	男	女	男	女	男	女	男	女	男	女	男	女	總計	男	女	總計	男	女*@
                 <tr>
-                    <th>
+                    <th id="@sWCAG_ForeignTeacherTotal" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
                         總計
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignTeacherMale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignTeacherFemale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignProf">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignProf">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_9_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignAPMale" headers="@sWCAG_Foreign @sWCAG_ForeignAP">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_10_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignAPFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAP">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_11_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignAsstProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_12_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignAsstProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_13_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignLecturerMale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_14_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignLecturerFemale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_15_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignOthersMale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_16_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_ForeignOthersFemale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_17_COUNT)*@
                     </th>
                 </tr>
             </thead>
@@ -112,7 +126,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td colspan="24">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="17">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -120,56 +134,55 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignTeacher @sWCAG_ForeignTeacherTotal" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_5_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignTeacher @sWCAG_ForeignTeacherMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_6_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignTeacher @sWCAG_ForeignTeacherFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_7_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignProf @sWCAG_ForeignProfMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_8_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignProf @sWCAG_ForeignProfFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_9_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignAP @sWCAG_ForeignAPMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_10_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignAP @sWCAG_ForeignAPFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_11_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf @sWCAG_ForeignAsstProfMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_12_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf @sWCAG_ForeignAsstProfFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_13_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignLecturer @sWCAG_ForeignLecturerMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_14_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignLecturer @sWCAG_ForeignLecturerFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_15_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignOthers @sWCAG_ForeignOthersMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_16_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Foreign @sWCAG_ForeignOthers @sWCAG_ForeignOthersFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_17_COUNT)
                                 </td>
                             </tr>
@@ -190,53 +203,6 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>各職級外籍專任教師數</p></td>
-                <td>
-                    <p>1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。</p>
-                    <p>2.	外籍專任教師：係指經過正式人事提聘程序聘用者；並具有行政院勞動部之外國人聘僱許可證；若有中華民國國籍之雙重國籍身分教師，亦需有行政院勞動部之外國人聘僱許可證者，始計入外籍教師。若外籍教師符合就業服務法第48條規定，與中華民國境內設有戶籍之國民結婚且獲居留者，則不論有無工作證均可計入。</p>
-                    <p>3.	各職級外籍專任教師數：係指學校依相關規定「聘任」之外籍專任【教授、副教授、助理教授、講師、其他教師】等職級之【男、女】人數。</p>
-                    <p>4.	其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。另資料自106學年起包括運動教練。</p>
-                    <p>5.	本表資料不包括學校聘任來自於大陸、香港、澳門等地區之專任境外教師及僅授課於「附設進修學院及附設進修專校」之專任境外教師。</p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }
 @section ScriptContent
 {
@@ -247,53 +213,14 @@
     <script type="text/javascript">
 
         function ExportData() {
-            //var $preparingFileModal = $("#preparing-file-modal");
-            //$preparingFileModal.dialog({ modal: true });
-
             $.fileDownload($(this).prop('@Url.Action("Export", Model.ControllerName, new { FileType = "xlsx", Parameter = Model.FilterParameters })'), {
                 successCallback: function (url) {
                     alert('success');
-                    //$preparingFileModal.dialog('close');
                 },
                 failCallback: function (responseHtml, url) {
                     alert('fail');
-                    //$preparingFileModal.dialog('close');
-                    //$("#error-modal").dialog({ modal: true });
                 }
             });
-
-            @*$.UnifiedExportFile({
-                action: '@Url.Action("Export", Model.ControllerName)',
-                data: { FileType: 'xlsx' },
-                downloadType: 'Progress',
-                ajaxLoadingSelector: '#loading',
-                onSuccessCallBack: function () {
-                    alert('Completed exporting file from the server back to the client');
-                },
-                onFailCallBack: function () {
-                    alert('Fail to export file from the server back to the client');
-                }
-            });*@
-
-            @*var xhr = new XMLHttpRequest();
-            xhr.open("GET", '@Url.Action("Export", Model.ControllerName, new { FileType = "xlsx" })');
-            xhr.responseType = "text";
-            xhr.onprogress = function(e) {
-                if (e.lengthComputable) {
-                    progressBar.max = e.total;
-                    progressBar.value = e.loaded;
-                }
-            };
-            xhr.onloadstart = function(e) {
-                //progressBar.value = 0;
-                $('.progress-bar').width('0%');
-            };
-            xhr.onloadend = function(e) {
-                //progressBar.value = e.loaded;
-                $('.progress-bar').width(e.loaded + 100 + '%');
-            };
-            xhr.send(null);*@
-
         }
     </script>
 }

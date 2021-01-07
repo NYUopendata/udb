@@ -18,28 +18,39 @@
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Reason = "reason";
+    string sWCAG_Count = "count";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="YEAR" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.Year)
                     </th>
-                    <th id="SEMESTER" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BuildTypeName)
                     </th>
-                    <th id="BUILD_TYPE_NAME" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UniversityTypeName)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityType" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UniversityName)
                     </th>
-                    <th id="UNIVERSITY_NAME" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_Reason" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.Reason)
                     </th>
-                    <th id="UNIVERSITY_NAME" class="text-center" rowspan="1" style="vertical-align:middle">
+                    <th id="@sWCAG_Count" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.Count)
                     </th>
                 </tr>
@@ -50,7 +61,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td colspan="9">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="6">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -58,28 +69,27 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td headers="YEAR" class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.Year)
                                 </td>
-                                <td headers="BUILD_TYPE_NAME" class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BuildTypeName)
                                 </td>
-                                <td headers="style_universityType" class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UniversityTypeName)
                                 </td>
-                                <td headers="UNIVERSITY_NAME" class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UniversityName)
                                 </td>
-                                <td headers="p1 t1" class="text-right">
+                                <td headers="@sWCAG_Reason" class="text-right">
                                     @Html.DisplayFor(modelItem => item.Reason)
                                 </td>
-                                <td headers="p1 t2" class="text-right">
+                                <td headers="@sWCAG_Count" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.Count)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -102,5 +112,4 @@
 }
 @section DefinitionContent
 {
-
 }

@@ -6,11 +6,6 @@
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
 @model IReadOnlyReportModel<SirdUniversityRegularResearchersViewModel>
 
-@*@section FormheadingContent
-    {
-        <h3 class="panel-title">@Model.FormName</h3>
-    }*@
-
 @section ResultheadingContent
 {
     <h3 class="panel-title">查詢結果</h3>
@@ -21,56 +16,67 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_Semester = "semester";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Area = "area";
+    string sWCAG_Level = "level";
+    string sWCAG_LevelResearcher = sWCAG_Level + "Researcher";
+    string sWCAG_LevelAssociateResearcher = sWCAG_Level + "AssociateResearcher";
+    string sWCAG_LevelAssistantResearcher = sWCAG_Level + "AssistantResearcher";
+    string sWCAG_LevelResearchAssistant = sWCAG_Level + "ResearchAssistant";
+    string sWCAG_PhD = "phD";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="YEAR" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="SEMESTER" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th id="BUILD_TYPE_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="UNIVERSITY_NAME" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-
-                    <th id="AREA" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Area" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.AREA)
                     </th>
-
-                    <th id="p1" class="text-center" colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_Level" class="text-center" colspan="4" style="vertical-align:middle">
                         各等級 專任研究人員數
                     </th>
-
-                    <th id="p2" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_PhD" class="text-center" rowspan="2" style="vertical-align:middle">
                         博士後研究人員數
                     </th>
                 </tr>
                 <tr>
-                    <th id="t1" header="p1" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LevelResearcher" headers="@sWCAG_Level" class="text-center" style="vertical-align:middle">
                         研究員
                     </th>
-                    <th id="t2" header="p1" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LevelAssociateResearcher" headers="@sWCAG_Level" class="text-center" style="vertical-align:middle">
                         副研究員
                     </th>
-                    <th id="t3" header="p1" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LevelAssistantResearcher" headers="@sWCAG_Level" class="text-center" style="vertical-align:middle">
                         助理研究員
                     </th>
-                    <th id="t4" header="p1" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_LevelResearchAssistant" headers="@sWCAG_Level" class="text-center" style="vertical-align:middle">
                         研究助理
                     </th>
                 </tr>
@@ -81,7 +87,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td colspan="11" class="text-center">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="11" class="text-center">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -89,46 +95,42 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td headers="YEAR" class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td headers="SEMESTER" class="text-right">
+                                <td headers="@sWCAG_Semester" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SEMESTER)
                                 </td>
-                                <td headers="BUILD_TYPE_NAME" class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td headers="style_universityType" class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td headers="UNIVERSITY_NAME" class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-
-                                <td headers="area" class="text-left">
+                                <td headers="@sWCAG_Area" class="text-left">
                                     @Html.DisplayFor(modelItem => item.AREA)
                                 </td>
-
-                                <td headers="p1 t1" class="text-left">
+                                <td headers="@sWCAG_Level @sWCAG_LevelResearcher" class="text-left">
                                     @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
                                 </td>
-
-                                <td headers="p1 t2" class="text-right">
+                                <td headers="@sWCAG_Level @sWCAG_LevelAssociateResearcher" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
                                 </td>
-                                <td headers="p1 t3" class="text-right">
+                                <td headers="@sWCAG_Level @sWCAG_LevelAssistantResearcher" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
                                 </td>
-                                <td headers="p1 t4" class="text-right">
+                                <td headers="@sWCAG_Level @sWCAG_LevelResearchAssistant" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
                                 </td>
-                                <td headers="p2" class="text-right">
+                                <td headers="@sWCAG_PhD" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -151,100 +153,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>學期</p></td>
-                <td><p>係指各學年度上、下學期，上學期為1；下學期為2。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>國家(地區)區域別</p></td>
-                <td><p>係指該研究人員所屬國籍之國家(地區)區域別，包括【中華民國；東協地區；南亞地區；大陸地區；港澳地區；其他亞洲地區；北美洲地區；中南美洲地區；歐洲地區；非洲地區】之國家，詳細國家之區域別，請參閱後附表。</p></td>
-            </tr>
-
-            <tr>
-                <td><p>各等級專任研究人員數及博士後研究人員數</p></td>
-                <td>
-                    <p>
-                        係指依【研究員；副研究員；助理研究員；研究助理；博士後研究】等類別統計。
-                    </p>
-                    <p>
-                        1.研究人員：依據「大學研究人員聘任辦法」之規定，係指在大學本職為從事研究工作之專任人員。
-                    </p>
-                    <p>
-                        (1) 研究員應具下列資格之一：
-                    </p>
-                    <p>
-                        A. 任大學副研究員3年以上成績優良，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        B. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作8年以上，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        (2) 副研究員應具有下列資格之一：
-                    </p>
-                    <p>
-                        A. 任大學助理研究員3年以上，成績優良，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        B. 具有博士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        (3) 助理研究員應具下列資格之一：
-                    </p>
-                    <p>
-                        A. 任大學研究助理3年以上，成績優良，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        B. 具有博士學位或其同等學歷證書，成績優良，並有專門著作者。
-                    </p>
-                    <p>
-                        C. 具有碩士學位或其同等學歷證書，曾在大學或研究機構從事相關之研究工作4年以上，並有重要研究成果或專門著作者。
-                    </p>
-                    <p>
-                        (4) 研究助理應具下列資格之一：
-                    </p>
-                    <p>
-                        A. 具有碩士學位或其同等學歷證書，成績優良，並有專門著作者。
-                    </p>
-                    <p>
-                        B. 具有學士學位後，曾在大學或研究機構從事相關之研究工作六年以上，並有研究成果或專門著作者。
-                    </p>
-                    <p>
-                        2.博士後研究係指具博士學位，經學校聘用之編制外全時間能獨立進行或主持研究計畫者。
-                    </p>
-                </td>
-            </tr>
-
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】之「職5.專任研究人員及博士後研究人員統計表」、【教育部技職司技專校院校務資料庫】之「表1-15.公私立大專校院專任研究人員」提供，以每年3月15日、10月15日為統計基準日。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
 }
