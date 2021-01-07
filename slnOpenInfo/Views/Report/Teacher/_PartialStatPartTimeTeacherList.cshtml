@@ -16,139 +16,155 @@
         <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
         <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
         <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-        @*<a class="btn  btn-success" href="@Url.Action("Export",Model.ControllerName,new { FileType="xlsx",Parameter =Model.FilterParameters})" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-            <a class="btn  btn-warning" href="@Url.Action("Export",Model.ControllerName,new { FileType="csv",Parameter =Model.FilterParameters})" title="[下載 匯出為CSV通用檔案格式]"><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
-            <a class="btn  btn-primary" href="@Url.Action("Export",Model.ControllerName,new { FileType="ods",Parameter =Model.FilterParameters})" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>*@
     </div>
 }
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Unit = "unit";
+    string sWCAG_Part = "Part";
+    string sWCAG_PartTeacher = sWCAG_Part + "Teacher";
+    string sWCAG_PartTeacherTotal = sWCAG_PartTeacher + "Total";
+    string sWCAG_PartTeacherMale = sWCAG_PartTeacher + "Male";
+    string sWCAG_PartTeacherFemale = sWCAG_PartTeacher + "Female";
+    string sWCAG_PartProf = sWCAG_Part + "Prof";
+    string sWCAG_PartProfMale = sWCAG_PartProf + "Male";
+    string sWCAG_PartProfFemale = sWCAG_PartProf + "Female";
+    string sWCAG_PartAP = sWCAG_Part + "AP";
+    string sWCAG_PartAPMale = sWCAG_PartAP + "Male";
+    string sWCAG_PartAPFemale = sWCAG_PartAP + "Female";
+    string sWCAG_PartAsstProf = sWCAG_Part + "AsstProf";
+    string sWCAG_PartAsstProfMale = sWCAG_PartAsstProf + "Male";
+    string sWCAG_PartAsstProfFemale = sWCAG_PartAsstProf + "Female";
+    string sWCAG_PartLecturer = sWCAG_Part + "Lecturer";
+    string sWCAG_PartLecturerMale = sWCAG_PartLecturer + "Male";
+    string sWCAG_PartLecturerFemale = sWCAG_PartLecturer + "Female";
+    string sWCAG_PartOthers = sWCAG_Part + "Others";
+    string sWCAG_PartOthersMale = sWCAG_PartOthers + "Male";
+    string sWCAG_PartOthersFemale = sWCAG_PartOthers + "Female";
+
+    string sWCAG_OverAsstProf = "overAsstProf";
+    string sWCAG_OverAsstProfTotal = sWCAG_OverAsstProf + "Total";
+    string sWCAG_OverAsstProfMale = sWCAG_OverAsstProf + "Male";
+    string sWCAG_OverAsstProfFemale = sWCAG_OverAsstProf + "Female";
+
+    string sWCAG_OverLecturer = "overLecturer";
+    string sWCAG_OverLecturerTotal = sWCAG_OverLecturer + "Total";
+    string sWCAG_OverLecturerMale = sWCAG_OverLecturer + "Male";
+    string sWCAG_OverLecturerFemale = sWCAG_OverLecturer + "Female";
+}
+
 @section ResultBodyContent
 {
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="style_universityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="style_universityName" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="style_depName" class="text-center" rowspan="3" style="vertical-align:middle">
-                        @*@Html.DisplayNameFor(model => model.Entity.ISCED_NAME)*@
+                    <th id="@sWCAG_Unit" class="text-center styleDepName" rowspan="3" style="vertical-align:middle">
                         單位名稱
                     </th>
-                    <th class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Part" class="text-center " colspan="13" style="vertical-align:middle">
                         兼任教師數
                     </th>
-                    <th class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
                         兼任助理教授<br />
                         以上人數
                     </th>
-                    <th class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverLecturer" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
                         兼任講師<br />
                         以上人數
                     </th>
                 </tr>
                 <tr>
-                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_PartTeacher" headers="@sWCAG_Part" class="text-center" colspan="3" style="vertical-align:middle">
                         教師<br />
                         總數
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">教授</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_PartProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">教授</th>
+                    <th id="@sWCAG_PartAP" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
+                    <th id="@sWCAG_PartAsstProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
                         助理<br />
                         教授
                     </th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">講師</th>
-                    <th class="text-center" colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_PartLecturer" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_PartOthers" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
                         其他<br />
                         教師
                     </th>
                 </tr>
-                @*總計	男	女	男	女	男	女	男	女	男	女	男	女	總計	男	女	總計	男	女*@
                 <tr>
-                    <th>
+                    <th id="@sWCAG_PartTeacherTotal" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         總計
-                        @*@Html.DisplayNameFor(model => model.Entity.D_5_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartTeacherMale" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_6_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartTeacherFemale" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_7_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartProfMale" headers="@sWCAG_Part @sWCAG_PartProf">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_8_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartProfFemale" headers="@sWCAG_Part @sWCAG_PartProf">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_9_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartAPMale" headers="@sWCAG_Part @sWCAG_PartAP">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_10_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartAPFemale" headers="@sWCAG_Part @sWCAG_PartAP">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_11_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartAsstProfMale" headers="@sWCAG_Part @sWCAG_PartAsstProf">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_12_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartAsstProfFemale" headers="@sWCAG_Part @sWCAG_PartAsstProf">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_13_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartLecturerMale" headers="@sWCAG_Part @sWCAG_PartLecturer">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_14_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartLecturerFemale" headers="@sWCAG_Part @sWCAG_PartLecturer">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_15_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartOthersMale" headers="@sWCAG_Part @sWCAG_PartOthers">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_16_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_PartOthersFemale" headers="@sWCAG_Part @sWCAG_PartOthers">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_17_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverAsstProfTotal" headers="@sWCAG_OverAsstProf">
                         總計
-                        @*@Html.DisplayNameFor(model => model.Entity.D_18_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverAsstProfMale" headers="@sWCAG_OverAsstProf">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_19_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverAsstProfFemale" headers="@sWCAG_OverAsstProf">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_20_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverLecturerTotal" headers="@sWCAG_OverLecturer">
                         總計
-                        @*@Html.DisplayNameFor(model => model.Entity.D_21_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverLecturerMale" headers="@sWCAG_OverLecturer">
                         男
-                        @*@Html.DisplayNameFor(model => model.Entity.D_22_COUNT)*@
                     </th>
-                    <th>
+                    <th id="@sWCAG_OverLecturerFemale" headers="@sWCAG_OverLecturer">
                         女
-                        @*@Html.DisplayNameFor(model => model.Entity.D_23_COUNT)*@
                     </th>
                 </tr>
             </thead>
@@ -158,7 +174,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td colspan="24">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="24">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -166,82 +182,81 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
-                                <td class="text-right">
+                                <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_BuildType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityType" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td class="text-left">
+                                <td headers="@sWCAG_Unit" class="text-left">
                                     @Html.DisplayFor(modelItem => item.ISCED_NAME)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartTeacher @sWCAG_PartTeacherTotal" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_5_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartTeacher @sWCAG_PartTeacherMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_6_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartTeacher @sWCAG_PartTeacherFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_7_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartProf @sWCAG_PartProfMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_8_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartProf @sWCAG_PartProfFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_9_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartAP @sWCAG_PartAPMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_10_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartAP @sWCAG_PartAPFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_11_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartAsstProf @sWCAG_PartAsstProfMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_12_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartAsstProf @sWCAG_PartAsstProfFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_13_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartLecturer @sWCAG_PartLecturerMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_14_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartLecturer @sWCAG_PartLecturerFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_15_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartOthers @sWCAG_PartOthersMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_16_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_Part @sWCAG_PartOthers @sWCAG_PartOthersFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_17_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverAsstProf @sWCAG_OverAsstProfTotal" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_18_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverAsstProf @sWCAG_OverAsstProfMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_19_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverAsstProf @sWCAG_OverAsstProfFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_20_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverLecturer @sWCAG_OverLecturerTotal" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_21_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverLecturer @sWCAG_OverLecturerMale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_22_COUNT)
                                 </td>
-                                <td class="text-right">
+                                <td headers="@sWCAG_OverLecturer @sWCAG_OverLecturerFemale" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_23_COUNT)
                                 </td>
                             </tr>
                         }
                     }
-
                 }
             </tbody>
         </table>
@@ -261,64 +276,4 @@
 }
 @section DefinitionContent
 {
-    @*<h2>統計說明：</h2>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><p>學年度</p></td>
-                <td><p>係指【學年度】為篩選條件。</p></td>
-            </tr>
-            <tr>
-                <td><p>設立別</p></td>
-                <td><p>係指【公立、私立】大學校院等分類。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校類別</p></td>
-                <td><p>係指【一般大學、技專校院、宗教研修學院】等。</p></td>
-            </tr>
-            <tr>
-                <td><p>學校名稱</p></td>
-                <td><p>係指【學校校名】。</p></td>
-            </tr>
-            <tr>
-                <td><p>單位名稱</p></td>
-                <td><p>係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。</p></td>
-            </tr>
-            <tr>
-                <td><p>兼任教師數</p></td>
-                <td>
-                    <p>1.	兼任教師：係指學校依據「教師法」、「教育人員任用條例」及下列條件之一者，且依學校程序完成聘任之【男、女】兼任教師。</p>
-                    <p>(1)	公立大專院校：依「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」進用之兼任教師、兼任專業技術人員或兼任專業及技術教師，且依學校程序完成聘任及具授課事實之兼任教師。</p>
-                    <p>(2)	私立大專院校：僅從事發給學分或授予學位之課程教學，且為「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴聘辦法」所稱之兼任教師、兼任專業技術人員或兼任專業及技術教師。</p>
-                    <p>2.	各職級兼任教師數：係指學校依相關規定「聘任」之兼任【教授、副教授、助理教授、講師、其他教師】等職級之【男、女】教師人數，包括學校聘任之境內、外兼任教師數。</p>
-                    <p>3.	其他教師：係指學校軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。</p>
-                    <p>4.	本表資料不包括僅授課於「附設進修學院及附設進修專校」之兼任教師。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>兼任助理教授以上人數</p></td>
-                <td><p>係指學校依相關規定聘任之兼任【教授、副教授、助理教授】之教師人數加總。</p></td>
-            </tr>
-            <tr>
-                <td><p>兼任講師以上人數</p></td>
-                <td>
-                    <p>係指學校依相關規定聘任之兼任【教授、副教授、助理教授、講師】之教師人數加總。</p>
-                </td>
-            </tr>
-            <tr>
-                <td><p>資料來源</p></td>
-                <td>
-                    <p>資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。</p>
-                </td>
-            </tr>
-        </tbody>
-    </table>*@
-
 }
