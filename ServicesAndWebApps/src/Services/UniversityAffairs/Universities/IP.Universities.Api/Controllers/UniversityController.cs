@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using IP.Universities.Api.Applications;
 using IP.Universities.Api.Applications.Queries.GetUniversities;
 using IP.Universities.Domain.Repositories;
+using Microsoft.Extensions.Logging;
 
 namespace IP.Universities.Api.Controllers
 {
@@ -21,12 +22,17 @@ namespace IP.Universities.Api.Controllers
     {
         private IUniversityQueries _universityQueries;
 
+        private ILogger<UniversityController> _logger;
+
         private IUniversityRepository _university;
-        public UniversityController(IUniversityQueries universityQueries
-        ,IUniversityRepository university)
+        public UniversityController(
+        IUniversityQueries universityQueries,
+        IUniversityRepository university,
+        ILogger<UniversityController> logger)
         {
             _universityQueries = universityQueries;
             _university = university;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -35,11 +41,21 @@ namespace IP.Universities.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<IEnumerable<UniversityViewModel>>> GetUniversity([FromQuery]GetUniversitiesQuery query)
         {
+            _logger.LogDebug("Debug message Called Get method GetUniversity");
             GetUniversityQueryHandler handler = new GetUniversityQueryHandler(_university);
-            var universities=await handler.Handle(query,CancellationToken.None);
+            IEnumerable<UniversityViewModel> universities;
+            try
+            {
+                universities=await handler.Handle(query,CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                throw ex;
+            }
 
             // var universities = await _universityQueries.GetCurrentUniversitiesAsync();
-            if (universities.Count()==0)
+            if (universities==null |universities.Count()==0)
             {
                 return NotFound();
             }

@@ -30,7 +30,7 @@ namespace IP.Infrastructure.Domain.Unittests.Event.TestEvent
                 var handlerType = typeof(ITestEventHandler<>).MakeGenericType(eventType);
                 var handler = this._services.GetService(handlerType);
                 var method = handler.GetType().GetMethod("HandleAsync");
-                return await  (Task)((dynamic)method.Invoke(handler,new object[]{@event}));
+                await  (Task)((dynamic)method.Invoke(handler,new object[]{@event}));
                 // var method =handler.GetType().GetRuntimeMethods().First(x => x.Name.Equals(""));
                 // await  (Task) ((dynamic) handler).HandleAsync(@event);
             }
