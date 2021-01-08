@@ -13,6 +13,16 @@ namespace IP.Universities.Unittests.EntityTests
         }
 
         [Fact]
+        public void TestName()
+        {
+        //Given
+        
+        //When
+        
+        //Then
+        }
+
+        [Fact]
         [Trait("University","CreateNew")]
         public void University_IfCreateNew_ShouldBeReturnNewUniversity()
         {
