@@ -23,7 +23,7 @@
     string sWCAG_AccumlatedDefictLight = sWCAG_AccumlatedDefict + "Light";
     string sWCAG_AccumlatedDefictValue = sWCAG_AccumlatedDefict + "Value";
     //資產效益比率
-    string sWCAG_AssetEfficiency = "ASSET_EFFICIENCY";
+    string sWCAG_AssetEfficiency = "assetEfficiency";
     string sWCAG_AssetEfficiencyLight = sWCAG_AssetEfficiency + "Light";
     string sWCAG_AssetEfficiencyValue = sWCAG_AssetEfficiency + "Value";
     //學雜費收入
@@ -143,7 +143,7 @@
                     <th id="@sWCAG_TuitionsIncomeLight" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome" class="text-center" style="vertical-align:middle">
                         燈號
                     </th>
-                    <th id="@sWCAG_TuitionsIncome" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_TuitionsIncomeValue" headers="@sWCAG_Finance @sWCAG_Operation @sWCAG_TuitionsIncome" class="text-center" style="vertical-align:middle">
                         數值
                     </th>
                     <th id="@sWCAG_CashFlowLight" headers="@sWCAG_Finance @sWCAG_Debt @sWCAG_CashFlow" class="text-center" style="vertical-align:middle">
@@ -172,7 +172,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td class="text-center" colspan="17">查無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="17">查無相關統計資料</td>
                         </tr>
                     }
                     else

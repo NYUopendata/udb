@@ -48,11 +48,11 @@
     string sWCAG_Electronic = "electronic";
     string sWCAG_ElectronicOnline = sWCAG_Electronic + "Online";
     string sWCAG_ElectronicCdAndOthers = sWCAG_Electronic + "CdAndOthers";
-    string sWCAG_ElectronicBook = sWCAG_Electronic + "Book";
     string sWCAG_ElectronicNewspaper = sWCAG_Electronic + "Newspaper";
+    string sWCAG_ElectronicBook = sWCAG_Electronic + "Book";
 
     //視聽資料(件)
-    string sWCAG_Video = "electronic";
+    string sWCAG_Video = "video";
 
     //現期書報(種)
     string sWCAG_Current = "current";
@@ -120,10 +120,10 @@
                     <th id="@sWCAG_ElectronicCdAndOthers" headers="@sWCAG_Electronic" style="vertical-align:middle;text-align:center" rowspan="2">
                         光碟及其他類型資料庫(種)
                     </th>
-                    <th id="@sWCAG_ElectronicBook" headers="@sWCAG_Electronic" style="vertical-align:middle;text-align:center" rowspan="2">
+                    <th id="@sWCAG_ElectronicNewspaper" headers="@sWCAG_Electronic" style="vertical-align:middle;text-align:center" rowspan="2">
                         電子期刊(種)
                     </th>
-                    <th id="@sWCAG_ElectronicNewspaper" headers="@sWCAG_Electronic" style="vertical-align:middle;text-align:center" rowspan="2">
+                    <th id="@sWCAG_ElectronicBook" headers="@sWCAG_Electronic" style="vertical-align:middle;text-align:center" rowspan="2">
                         電子書(冊)
                     </th>
                     <th id="@sWCAG_CurrentNewpaper" headers="@sWCAG_Current" style="vertical-align:middle;text-align:center" rowspan="2">
@@ -247,10 +247,10 @@
                                 <td headers="@sWCAG_Electronic @sWCAG_ElectronicCdAndOthers" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_17_COUNT)
                                 </td>
-                                <td headers="@sWCAG_Electronic @sWCAG_ElectronicBook" class="text-right">
+                                <td headers="@sWCAG_Electronic @sWCAG_ElectronicNewspaper" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_18_COUNT)
                                 </td>
-                                <td headers="@sWCAG_Electronic @sWCAG_ElectronicNewspaper" class="text-right">
+                                <td headers="@sWCAG_Electronic @sWCAG_ElectronicBook" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.D_19_COUNT)
                                 </td>
                                 <td headers="@sWCAG_Video" class="text-right">
