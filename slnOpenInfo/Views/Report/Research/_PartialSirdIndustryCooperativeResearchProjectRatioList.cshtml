@@ -31,10 +31,10 @@
 
     //學校承接計畫經費
     string sWCAG_ProjectFunding = "projectFunding";
-    string sWCAG_Subttotal = "subttotal";
-    string sWCAG_Government = "government";
-    string sWCAG_Enterprise = "enterprise";
-    string sWCAG_Other = "other";
+    string sWCAG_ProjectFundingSubttotal = sWCAG_ProjectFunding + "Subttotal";
+    string sWCAG_ProjectFundingGovernment = sWCAG_ProjectFunding + "Government";
+    string sWCAG_ProjectFundingEnterprise = sWCAG_ProjectFunding + "Wnterprise";
+    string sWCAG_ProjectFundingOthers = sWCAG_ProjectFunding + "Others";
 
     string sWCAG_FundsRatio = "fundsRatio";
     string sWCAG_TeacherAvgTotalFunds = "teacherAvgTotalFunds";
@@ -75,16 +75,16 @@
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_Subttotal" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_ProjectFundingSubttotal" headers="@sWCAG_ProjectFunding" class="text-center">
                         @Html.DisplayNameFor(model => model.Entity.SUBTTOTAL)
                     </th>
-                    <th id="@sWCAG_Government" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_ProjectFundingGovernment" headers="@sWCAG_ProjectFunding" class="text-center">
                         @Html.DisplayNameFor(model => model.Entity.GOVERNMENT)
                     </th>
-                    <th id="@sWCAG_Enterprise" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_ProjectFundingEnterprise" headers="@sWCAG_ProjectFunding" class="text-center">
                         @Html.DisplayNameFor(model => model.Entity.ENTERPRISE)
                     </th>
-                    <th id="@sWCAG_TeacherAvgTotalFunds" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_ProjectFundingOthers" headers="@sWCAG_ProjectFunding" class="text-center">
                         @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
                 </tr>
@@ -122,18 +122,18 @@
                                     @*全校總經費(單位：元)*@
                                     @string.Format("{0:#,##0.#####}", item.TOTAL_FUNDS)
                                 </td>
-                                <td headers="@sWCAG_ProjectFunding @sWCAG_Subttotal" class="text-right">
+                                <td headers="@sWCAG_ProjectFunding @sWCAG_ProjectFundingSubttotal" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.SUBTTOTAL)
                                 </td>
-                                <td headers="@sWCAG_ProjectFunding @sWCAG_Government" class="text-right">
+                                <td headers="@sWCAG_ProjectFunding @sWCAG_ProjectFundingGovernment" class="text-right">
                                     @*政府部門資助*@
                                     @string.Format("{0:#,##0.#####}", item.GOVERNMENT)
                                 </td>
-                                <td headers="@sWCAG_ProjectFunding @sWCAG_Enterprise" class="text-right">
+                                <td headers="@sWCAG_ProjectFunding @sWCAG_ProjectFundingEnterprise" class="text-right">
                                     @*企業部門資助*@
                                     @string.Format("{0:#,##0.#####}", item.ENTERPRISE)
                                 </td>
-                                <td headers="@sWCAG_ProjectFunding @sWCAG_Other" class="text-right">
+                                <td headers="@sWCAG_ProjectFunding @sWCAG_ProjectFundingOthers" class="text-right">
                                     @*其他單位資助*@
                                     @string.Format("{0:#,##0.#####}", item.OTHER)
                                 </td>
