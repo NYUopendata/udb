@@ -54,8 +54,7 @@
         <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
-                    @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <div class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </div>
                 </div>
             </div>
         </div>
@@ -67,16 +66,8 @@
 {
     <script src="~/Scripts/Select/bootstrap-select.js"></script>
     <script type="text/javascript">
-    //$('.selectpicker').selectpicker();
-    //$('#ddluniversityList').on('click', function () {
-    //    alert($(this).val());
-    //    console.log($(this).val());
-    //});
     $(function () {
         $.ajaxSetup({ cache: false });
-        //handledropdown();
-        //handlebutton();
-            //$('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
     });
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
@@ -110,7 +101,6 @@
                     });
             }
         });
-        //alert("123");
     });
     $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
@@ -142,7 +132,6 @@
                     });
             }
         });
-        //alert("123");
     });
     function GetFilterValue(pagenumber)
     {
