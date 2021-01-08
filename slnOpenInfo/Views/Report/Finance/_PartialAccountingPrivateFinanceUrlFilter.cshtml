@@ -14,16 +14,6 @@
 @section FilterContent
 {
     <div class="form-horizontal">
-        @*<div class="form-group">
-                <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
-                <div class="col-sm-10">
-                        <select id="ddlBuildTypeList" class="selectpicker" multiple title="請選擇">
-                        <option value="PUBLIC">國立</option>
-                        <option value="PRIVATE">私立</option>
-                    </select>
-                </div>
-            </div>
-            <hr />*@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
@@ -50,7 +40,7 @@
         <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
-                    <a href="#" class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </a>
+                    <div class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </div>
                 </div>
             </div>
         </div>
@@ -62,16 +52,8 @@
 {
     <script src="~/Scripts/Select/bootstrap-select.js"></script>
     <script type="text/javascript">
-    //$('.selectpicker').selectpicker();
-    //$('#ddluniversityList').on('click', function () {
-    //    alert($(this).val());
-    //    console.log($(this).val());
-    //});
     $(function () {
         $.ajaxSetup({ cache: false });
-        //handledropdown();
-        //handlebutton();
-            //$('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
     });
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
@@ -104,12 +86,8 @@
                           }
                       }
                   });
-                //$('.selectpicker').selectpicker();
-                //handlebutton();
-                //handledropdown();
             }
         });
-        //alert("123");
     });
     $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
@@ -119,7 +97,6 @@
             url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
             data:
                 {
-                    //BuildType: buildType,
                     UniversityType: universityType
                 },
             traditional: true,
@@ -128,9 +105,6 @@
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
                 $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
-                //$('.selectpicker').selectpicker();
-                //handlebutton();
-                //handledropdown();
             }
         });
     });
@@ -143,7 +117,6 @@
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
-            // , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
             , PageSize: pageSize
