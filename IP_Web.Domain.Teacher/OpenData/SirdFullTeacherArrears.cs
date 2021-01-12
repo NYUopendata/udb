@@ -2,15 +2,10 @@
 using IP_Web.DataAccess.Repository.DbContextFactory;
 using IP_Web.DataAccess.Repository.Interface;
 using IP_Web.DataAccess.Repository.Repository;
-using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Teacher.OpenData.Interface;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity.Infrastructure;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.OpenData
 {
