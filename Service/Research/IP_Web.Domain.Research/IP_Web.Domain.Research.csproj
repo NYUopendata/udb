@@ -86,7 +86,6 @@
     <Compile Include="Kernal\IAggregateRoot.cs" />
     <Compile Include="Kernal\IRepository.cs" />
     <Compile Include="Kernal\IUnitOfWork.cs" />
-    <Compile Include="Kernal\Data\ResearchReportContext.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
@@ -211,6 +210,7 @@
     <Folder Include="Entities\SirdTeacherResearchSponsor\API\" />
     <Folder Include="Entities\SridIntellectualProperty\Domain\Events\" />
     <Folder Include="Entities\SridIntellectualProperty\Domain\Specifications\" />
+    <Folder Include="Kernal\Data\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

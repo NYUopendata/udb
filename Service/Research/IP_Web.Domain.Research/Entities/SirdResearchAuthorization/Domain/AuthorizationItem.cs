@@ -1,9 +1,4 @@
-﻿using GemBox.Spreadsheet;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 
 namespace IP_Web.Domain.Research.Entities.SirdResearchAuthorization.Domain
 {

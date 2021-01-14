@@ -1,12 +1,5 @@
-﻿using Infrastructure.Helper.Validation;
-using System;
-using System.Collections.Generic;
-using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Mvc;
 
 namespace IP_Web.Domain.Research.Entities.SirdIndustryCooperativeResearchProject.Domain
 {

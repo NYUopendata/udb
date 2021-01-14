@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain
+﻿namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain
 {
     public class Organize
     {
@@ -14,8 +8,18 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain
         public decimal Dollar { get; set; }
         public string Comment { get; set; }
 
-        public Organize(string id,string name, decimal dollar) => (Id,Name, Dollar) = (id,name, dollar);
+        public Organize(string id, string name, decimal dollar)
+        {
+            Id = id;
+            Name = name;
+            Dollar = dollar;
+        }
 
-        public Organize(string id,string name, string comment) => (Id,Name, Comment) = (id,name, comment);
+        public Organize(string id, string name, string comment)
+        {
+            Id = id;
+            Name = name;
+            Comment = comment;
+        }
     }
 }
