@@ -1,15 +1,10 @@
-﻿using IP_Web.DataAccess.Heip;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using IP_Web.Domain.Entities.Report;
+﻿using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
 {
