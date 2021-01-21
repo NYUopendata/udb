@@ -29,9 +29,9 @@ namespace Tests.IP.Universities.FunctionalTests
             var state = UniversityState.Current;
             var stateName = UniversityState.Current.Name;
             //When
-            var response = await _client.GetAsync($"/api/v1/University/{stateName}");
+            var response = await _client.GetAsync($"/api/v1/University?UniversityState={stateName}");
             //Then
-            // response.EnsureSuccessStatusCode(); // Status Code 200-299
+            response.EnsureSuccessStatusCode(); // Status Code 200-299
             // Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             // Assert.Equal("text/html; charset=utf-8", 
             //     response.Content.Headers.ContentType.ToString());
