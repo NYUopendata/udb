@@ -3,13 +3,13 @@ write-host (get-item $scriptPath ).parent.FullName
 $jsonfile = join-path -path $scriptPath -childpath 'setting.json'
 $WebsiteAvailabilityMonitoring=join-path -path  $scriptPath -childpath 'WebsiteAvailabilityMonitoring.ps1'
 $setting = Get-Content $jsonfile | ConvertFrom-Json
-$argument=$setting.website |select ip,website,HeartbeatProcessId
+$argument=$setting.website |Select-Object ip,website,HeartbeatProcessId
 $ip=$argument.ip
 $website=$argument.website
 $processId=$argument.HeartbeatProcessId
 write-host $ip,$website,$processId
 
-if((get-process | where-object -property id -eq $processId) -eq $null)
+if($null -eq (get-process | where-object -property id -eq $processId))
 {
     write-host "process is stop"
     write-host "begin to start"
@@ -19,6 +19,3 @@ if((get-process | where-object -property id -eq $processId) -eq $null)
     $setting | ConvertTo-Json | set-content $jsonfile -force
     write-host "write processId to setting.json"
 }
-
-# get-process -id 9576
-# stop-process -id 26320
