@@ -6,6 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{EE515AE5-D5ED-4D31-851F-6AD7291D625D}</ProjectGuid>
     <OutputType>Library</OutputType>
+	<RuntimeIdentifiers>win</RuntimeIdentifiers>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>IP_Web.Domain</RootNamespace>
     <AssemblyName>IP_Web.Domain</AssemblyName>
