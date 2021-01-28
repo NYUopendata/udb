@@ -1,0 +1,22 @@
+{
+    "notificationEmail":  [
+                              {
+                                  "email":  "loyc@yuntech.edu.tw"
+                              },
+                              {
+                                  "email":  "jiayang@yuntech.edu.tw"
+                              },
+                              {
+                                  "email":  "heipuser@yuntech.edu.tw"
+                              }
+                          ],
+    "website":  [
+                    {
+                        "ip":  "140.125.243.87",
+                        "Website":  "https://udb.moe.edu.tw/",
+                        "LastCheckTime":  "20201128 12:33:57",
+                        "ShutdownTime":  "20201128 11:50:34",
+                        "HeartbeatProcessId":  15908
+                    }
+                ]
+}
