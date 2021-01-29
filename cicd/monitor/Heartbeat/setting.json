@@ -4,30 +4,78 @@
         "Account":"heipuser",
         "Password":"9yL#2qdi"
     },
-    "NotificationEmail":  [
-                              {"Email":"loyc@yuntech.edu.tw"},
-                              {"Email":"jiayang@yuntech.edu.tw"},
-                              {"Email":"heipuser@yuntech.edu.tw"},
-                              { "Email": "opendata@yuntech.edu.tw" }
-                          ],
-    "Website":  [
-                    {
-                        "Ip":  "140.125.243.87",
-                        "Port":80,
-                        "ServerType":"WebServer",
-                        "Argument":"https://udb.moe.edu.tw/",
-                        "LastCheckTime":  "20201128 12:33:57",
-                        "ShutdownTime":  "20201128 11:50:34",
-                        "HeartbeatProcessId":  15908
-                    },
-                    {
-                        "Ip": "140.125.243.88",
-                        "Port": 1433,
-                        "ServerType": "DbServer",
-                        "Argument": "",
-                        "LastCheckTime": "",
-                        "ShutdownTime": "",
-                        "HeartbeatProcessId": 0
-                    }
-                ]
+    "NotificationEmail":
+    [
+        {"Email":"loyc@yuntech.edu.tw"},
+        {"Email":"jiayang@yuntech.edu.tw"},
+        {"Email":"heipuser@yuntech.edu.tw"},
+        {"Email":"opendata@yuntech.edu.tw"}
+    ],
+    "Server":  [
+        {
+            "Ip":  "140.125.243.110",
+            "Port":80,
+            "ServerType":"NormalServer",
+            "Info":{
+                "Url":"",
+                "Account":"",
+                "pwd":""
+            },
+            "LastCheckTime":  "",
+            "ShutdownTime":  "",
+            "HeartbeatProcessId":  0
+        },
+        {
+            "Ip":  "140.125.243.87",
+            "Port":80,
+            "ServerType":"WebServer",
+            "Info":{
+                "Url":"https://udb.moe.edu.tw/",
+                "Account":"",
+                "pwd":""
+            },
+            "LastCheckTime":  "",
+            "ShutdownTime":  "",
+            "HeartbeatProcessId":  15908
+        },
+        {
+            "Ip": "140.125.243.82",
+            "Port": 80,
+            "ServerType": "WebServer",
+            "Info": {
+                "Url": "https://ulist.moe.gov.tw/",
+                "Account": "",
+                "pwd": ""
+            },
+            "LastCheckTime": "",
+            "ShutdownTime": "",
+            "HeartbeatProcessId": 0
+        },
+        {
+            "Ip": "140.125.243.81",
+            "Port": 80,
+            "ServerType": "WebServer",
+            "Info": {
+                "Url": "https://heip.moe.edu.tw/",
+                "Account": "",
+                "pwd": ""
+            },
+            "LastCheckTime": "",
+            "ShutdownTime": "",
+            "HeartbeatProcessId": 15908
+        },
+        {
+            "Ip": "140.125.243.88",
+            "Port": 1433,
+            "ServerType": "DbServer",
+            "Info": {
+                "Url": "",
+                "Account": "",
+                "pwd": ""
+            },
+            "LastCheckTime": "",
+            "ShutdownTime": "",
+            "HeartbeatProcessId": 0
+        }
+    ]
 }

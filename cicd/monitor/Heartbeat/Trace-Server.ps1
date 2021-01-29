@@ -6,38 +6,37 @@ function Trace-Server{
         [string]$Url,
         [Parameter(Mandatory=$true)]
         [ValidateNotNullOrEmpty()]
-        [string]$HostName
+        [string]$HostName,
+        [ValidateNotNullOrEmpty()]
+        [string]$ServerType,
+        [int]$Port=80
     )
 
     begin {
         . $PSScriptRoot\Test-Port.ps1
+        . $PSScriptRoot\Test-WebSite.ps1
+        . $PSScriptRoot\Test-Db.ps1
+        $result=$null
+        $contentResult=$null
     }
 
     process {
-        $server=Test-Port -ComputerName $HostName;
-        if ($server.PortOpened) 
+        $server=Test-Port -ComputerName $HostName -Port $Port;
+        if ($server.PortOpened)
         {
-            #檢查url是否為空字串，或正則表達式pattern
-            $response = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 1 | Select-Object StatusCode,StatusDescription
-            $UrlTestResult=[PSCustomObject]@{
-                Url = $url
-                StatusCode=$response.StatusCode
-                Available={
-                    if($response.StatusCode -ne 200) {
-                        return $false
-                    } else {
-                        return $true
-                    }}
+            $contentResult=switch ($ServerType) {
+                "WebServer" {Test-WebSite -Url $Url }
+                "DbServer"{}
+                Default {}
             }
             #Db Default port 1433
-            $Result=[PSCustomObject]@{
+            $result=[PSCustomObject]@{
                 Server = $server
-                WebSite=$UrlTestResult
-                # Db=Value 
+                ContentResult=$contentResult
             }
         }
     }
     end {
-        return $Result
+        return $result
     }
 }

@@ -32,7 +32,7 @@ function Test-Port {
         
         foreach($computer in $ComputerName)
         {
-            #未做格式檢查
+            #ComputerName未做格式檢查
             $TcpClient = new-Object System.Net.Sockets.TcpClient
             $portOpened = $TcpClient.ConnectAsync($computer,$Port).Wait($Timeout)
             $null = $result.Add([PSCustomObject]@{
