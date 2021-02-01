@@ -1,15 +1,15 @@
 function Trace-Server{
     [CmdletBinding()]
     param(
-        [Parameter(Mandatory)]
-        [ValidateNotNullOrEmpty()]
-        [string]$Url,
         [Parameter(Mandatory=$true)]
         [ValidateNotNullOrEmpty()]
         [string]$HostName,
         [ValidateNotNullOrEmpty()]
         [string]$ServerType,
-        [int]$Port=80
+        [int]$Port=80,
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [hashtable]$Arguments
     )
 
     begin {
@@ -18,6 +18,10 @@ function Trace-Server{
         . $PSScriptRoot\Test-Db.ps1
         $result=$null
         $contentResult=$null
+        if($Arguments.Count -eq 0)
+        {
+            Write-Error -Message "Arguments can not be null or length is zero" -ErrorAction Stop
+        }
     }
 
     process {
@@ -25,11 +29,19 @@ function Trace-Server{
         if ($server.PortOpened)
         {
             $contentResult=switch ($ServerType) {
-                "WebServer" {Test-WebSite -Url $Url }
-                "DbServer"{}
+                "WebServer" {
+                    $Url=$Arguments.Url
+                    Test-WebSite -Url $Url 
+                }
+                "DbServer"{
+                    $uid=$Arguments.Uid
+                    $pwd=$Arguments.Pwd
+                    $database=$Arguments.Database
+                    Test-Db -DataSource $HostName -Account $uid -Pwd $pwd -DataBase $database
+                }
                 Default {}
             }
-            #Db Default port 1433
+
             $result=[PSCustomObject]@{
                 Server = $server
                 ContentResult=$contentResult

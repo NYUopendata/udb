@@ -19,7 +19,7 @@
             "Info":{
                 "Url":"",
                 "Account":"",
-                "pwd":""
+                "Pwd":""
             },
             "LastCheckTime":  "",
             "ShutdownTime":  "",
@@ -32,7 +32,7 @@
             "Info":{
                 "Url":"https://udb.moe.edu.tw/",
                 "Account":"",
-                "pwd":""
+                "Pwd":""
             },
             "LastCheckTime":  "",
             "ShutdownTime":  "",
@@ -45,7 +45,7 @@
             "Info": {
                 "Url": "https://ulist.moe.gov.tw/",
                 "Account": "",
-                "pwd": ""
+                "Pwd": ""
             },
             "LastCheckTime": "",
             "ShutdownTime": "",
@@ -58,7 +58,7 @@
             "Info": {
                 "Url": "https://heip.moe.edu.tw/",
                 "Account": "",
-                "pwd": ""
+                "Pwd": ""
             },
             "LastCheckTime": "",
             "ShutdownTime": "",
@@ -71,7 +71,8 @@
             "Info": {
                 "Url": "",
                 "Account": "",
-                "pwd": ""
+                "Pwd": "",
+                "Database":""
             },
             "LastCheckTime": "",
             "ShutdownTime": "",
