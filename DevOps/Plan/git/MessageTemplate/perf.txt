@@ -1,0 +1,36 @@
+#<perf>: (請簡述此次變更說明) </perf>
+#詳細說明
+
+
+#變更原因
+
+
+#提供其他連結、文件或其他參考資源
+
+
+
+# commit log 請遵造以下格式，並注意冒號後面有一個空格
+# 
+# <type>: <subject> {必要}
+# 
+# <body> {非必要}
+# 
+# <footer> {非必要}
+# 
+# 範例
+# <perf>: using sqlbulk insert</perf>
+#
+# import excel data using sqlbulk
+#
+# Closes OR-xxxx 
+# 
+# <Subject>
+# 用來簡要描述影響本次變動，概述即可
+# 
+# <Body>
+# 具體的修改訊息，越詳細越好
+# 
+# <Footer>
+# 如果是要關閉特定 Issue 或 Bug. 可以使用 Closes PROJECT-1 or Resolves PROJECT-1 or Fixes PROJECT-1 
+# 具體清參考 https://docs.gitlab.com/ee/user/project/integrations/jira.html
+#

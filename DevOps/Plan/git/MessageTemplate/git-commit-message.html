@@ -1,0 +1,64 @@
+<h1 id="git-commit-message">Git Commit Message</h1>
+<h2 id="設定commit-message-format">設定commit message format</h2>
+<ul>
+<li>新增.gitmessage.txt，內容可參考網路資源，或小組討論格式</li>
+<li>以下範例~環境中等價$home</li>
+<li>個人實驗路徑為 e:.template.gitmessage.txt</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> commit.template ~<span class="dt">\.</span>gitmessage.txt</span></code></pre></div>
+<h2 id="commit-message-line-break">commit message line break</h2>
+<ul>
+<li>於換行內容前輸入<code>-m</code>，即可換行</li>
+</ul>
+<h2 id="依照不同commit-type提供不同template">依照不同commit type提供不同template</h2>
+<ul>
+<li>透過commit 指令提供 -t –template=<code>&lt;file&gt;</code></li>
+<li>使用git config –global alias設定</li>
+<li>不同template參數並綁定alias，達成依提交類型使用不同message.template</li>
+</ul>
+<p>1.產生.template.txt,以下範例為powershell指令建立新檔案</p>
+<pre class="shell"><code>new-item -path &quot;e:\devops\gitmessage.template\&quot; -name feature.txt -itemtype &quot;file&quot; -value &quot;...&quot;</code></pre>
+<p>2.填寫內容, 以下內容僅供參考</p>
+<pre class="text"><code>#&lt;feature&gt;: (請簡述此次變更說明) &lt;/feature&gt;
+#詳細說明
+
+
+#變更原因
+
+
+#提供其他連結、文件或其他參考資源
+
+
+# --- end ---
+# commit log 請按照以下格式，並注意冒號後面有一個空格
+# 
+# &lt;type&gt;: &lt;subject&gt; {必要}
+# 
+# &lt;body&gt; {非必要}
+# 
+# &lt;footer&gt; {非必要}
+# 
+# 範例
+# &lt;feature&gt;: implementation login api function
+#
+# finished login module and integration with server login api
+#
+# Closes OR-xxxx 
+# 
+# &lt;Subject&gt;
+# 用來簡要描述影響本次變動，概述即可
+# 
+# &lt;Body&gt;
+# 具體的修改訊息，越詳細越好
+# 
+# &lt;Footer&gt;
+# 如果是要關閉特定 Issue 或 Bug. 可以使用 Closes PROJECT-1 or Resolves PROJECT-1 or Fixes PROJECT-1 
+# 具體清參考 https://docs.gitlab.com/ee/user/project/integrations/jira.html</code></pre>
+<p>3.設定git config alias，以下範例為新增feature alias指令</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> alias.addfeat <span class="st">&quot;commit -t e:</span><span class="dt">\\</span><span class="st">devops\gitmessage.template\feature.txt&quot;</span></span></code></pre></div>
+<p>4.當內容變更完成後，加入變更索引，輸入指令，預設編輯器則會出現template內容，提供填寫，圖中為vscode</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> addfeat</span></code></pre></div>
+<figure>
+<img src="/assets/images/git/gitmessage/gitmessagetemplate.png" alt="commitmessage" /><figcaption aria-hidden="true">commitmessage</figcaption>
+</figure>
+<p>5.填寫完內容ctrl+f4關閉後，則完成commit動作，可使用git log瀏覽提交內容</p>
