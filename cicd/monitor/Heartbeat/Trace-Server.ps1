@@ -5,11 +5,12 @@ function Trace-Server{
         [ValidateNotNullOrEmpty()]
         [string]$HostName,
         [ValidateNotNullOrEmpty()]
+        [ValidateSet("WebServer","DbServer","Normal")]
         [string]$ServerType,
         [int]$Port=80,
         [Parameter(Mandatory=$true)]
         [ValidateNotNullOrEmpty()]
-        [hashtable]$Arguments
+        [PSCustomObject]$Arguments
     )
 
     begin {
@@ -41,11 +42,18 @@ function Trace-Server{
                 }
                 Default {}
             }
-
-            $result=[PSCustomObject]@{
-                Server = $server
-                ContentResult=$contentResult
+        }
+        else {
+            $contentResult=[PSCustomObject]@{
+                Target=$HostName
+                Available=$false
+                Message= "Port:$($server.RemotePort) Test Failure"
+                Date=$(Get-date -format "yyyy-MM-dd HH:mm:ss")
             }
+        }
+        $result=[PSCustomObject]@{
+            Server = $server
+            ContentResult=$contentResult
         }
     }
     end {

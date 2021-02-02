@@ -44,12 +44,19 @@ Describe "Sockets.TcpClient" {
         
     }
 
-    Context "Assign Port" {
-         It "given server address and port,RemotePort should be equal Assign value" -TestCases @(
+    Context "Assign Port" -Tag "Port Test"{
+        It "given server address and port,RemotePort should be equal Assign value" -TestCases @(
             @{address='140.125.243.87';port=443}
         ){
             $Result= Test-Port -ComputerName $address -Port $port
             $Result.RemotePort |Should -Be $port
+        }
+
+        It "given Available server address and port,RemotePort should be equal $true" -TestCases @(
+            @{address='140.125.243.81';port=443}
+        ){
+            $Result= Test-Port -ComputerName $address -Port $port
+            $Result.RemotePort |Should -Be $true
         }
     }
 
@@ -63,10 +70,10 @@ Describe "Sockets.TcpClient" {
     }
     Context "Server Address List" {
         It "given server address list, it should be return test result list" -TestCases @(
-            @{address=@("140.125.243.87","140.125.243.82","140.125.243.81");port=80}
+            @{address=@("140.125.243.105","140.125.243.87","140.125.243.82","140.125.243.81","140.125.243.88");port=443}
         ){
             $Result= Test-Port -ComputerName $address -Port $port
-            $Result.Count |Should -Be 3
+            $Result.Count |Should -Be $address.Count
         }
     }
 }

@@ -20,4 +20,41 @@ Describe "Health Check"{
             $result.Server.PortOpened | Should -Be  $true
         }
     }
+
+    Context "Unavailable Server" -Tag "UnavailableServerTest"{
+        It "given Unavailable Server address , it should return $false" -TestCases @(
+            @{hostname="140.125.243.105";serverType="Normal";config=@{uid="";pwd=""}}
+        ){
+            $result= Trace-Server -HostName $hostname -ServerType $serverType -Arguments $config
+            $result.Server.PortOpened | Should -Be $false
+        }
+
+        It "given Unavailable Server address , contentResult should not be null" -TestCases @(
+            @{hostname="140.125.243.105";serverType="Normal";config=@{uid="";pwd=""}}
+        ){
+            $result= Trace-Server -HostName $hostname -ServerType $serverType -Arguments $config
+            $result.contentResult | Should -Not -BeNullOrEmpty
+        }
+
+        It "given Unavailable Server address , contentResult.Target should be equal hostname" -TestCases @(
+            @{hostname="140.125.243.105";serverType="Normal";config=@{uid="";pwd=""}}
+        ){
+            $result= Trace-Server -HostName $hostname -ServerType $serverType -Arguments $config
+            $result.contentResult.Target | Should -be $hostname
+        }
+
+        It "given Unavailable Server address , contentResult.Available should be equal $false" -TestCases @(
+            @{hostname="140.125.243.105";serverType="Normal";config=@{uid="";pwd=""}}
+        ){
+            $result= Trace-Server -HostName $hostname -ServerType $serverType -Arguments $config
+            $result.contentResult.Available | Should -be $false
+        }
+
+        It "given Unavailable Server address , contentResult.Message should be like Port:80 Test Failure" -TestCases @(
+            @{hostname="140.125.243.105";serverType="Normal";config=@{uid="";pwd=""}}
+        ){
+            $result= Trace-Server -HostName $hostname -ServerType $serverType -Arguments $config
+            $result.contentResult.Message | Should -be "Port:80 Test Failure"
+        }
+    }
 }

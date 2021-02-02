@@ -1,21 +1,19 @@
 {
     "MailServer":{
         "Mail":"heipuser@yuntech.edu.tw",
+        "SmptServer":"webmail.yuntech.edu.tw",
         "Account":"heipuser",
         "Password":"9yL#2qdi"
     },
     "NotificationEmail":
     [
-        {"Email":"loyc@yuntech.edu.tw"},
-        {"Email":"jiayang@yuntech.edu.tw"},
-        {"Email":"heipuser@yuntech.edu.tw"},
-        {"Email":"opendata@yuntech.edu.tw"}
+        "jiayang@yuntech.edu.tw"
     ],
     "Server":  [
         {
-            "Ip":  "140.125.243.110",
+            "Ip":"140.125.243.105",
             "Port":80,
-            "ServerType":"NormalServer",
+            "ServerType":"Normal",
             "Info":{
                 "Url":"",
                 "Account":"",
@@ -26,7 +24,7 @@
             "HeartbeatProcessId":  0
         },
         {
-            "Ip":  "140.125.243.87",
+            "Ip":"140.125.243.87",
             "Port":80,
             "ServerType":"WebServer",
             "Info":{
@@ -39,8 +37,8 @@
             "HeartbeatProcessId":  15908
         },
         {
-            "Ip": "140.125.243.82",
-            "Port": 80,
+            "Ip":"140.125.243.82",
+            "Port":443,
             "ServerType": "WebServer",
             "Info": {
                 "Url": "https://ulist.moe.gov.tw/",
@@ -52,8 +50,8 @@
             "HeartbeatProcessId": 0
         },
         {
-            "Ip": "140.125.243.81",
-            "Port": 80,
+            "Ip":"140.125.243.81",
+            "Port":443,
             "ServerType": "WebServer",
             "Info": {
                 "Url": "https://heip.moe.edu.tw/",
@@ -65,14 +63,14 @@
             "HeartbeatProcessId": 15908
         },
         {
-            "Ip": "140.125.243.88",
-            "Port": 1433,
+            "Ip":"140.125.243.88",
+            "Port":1433,
             "ServerType": "DbServer",
             "Info": {
                 "Url": "",
-                "Account": "",
-                "Pwd": "",
-                "Database":""
+                "Uid": "sa",
+                "Pwd": "qwer%TGB",
+                "Database":"IP_109_PRODUCTION"
             },
             "LastCheckTime": "",
             "ShutdownTime": "",
