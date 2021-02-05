@@ -1,6 +1,8 @@
 function Invoke-Monitor {
     [CmdletBinding()]
     param (
+        [Parameter(ParameterSetName = 'ConfigPath')]
+        [Parameter(Mandatory)]
         [string]$ConfigPath
     )
     
@@ -102,3 +104,5 @@ function Debug-Config {
         }
     }
 }
+
+

@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot\Send-Alarm.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Send-Alarm.ps1
 }
 
 Describe "Alarm Mail" {

@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot\Write-Log.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Write-Log.ps1
 }
 
 Describe "write log to file" {

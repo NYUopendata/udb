@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot\Invoke-Monitor.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Invoke-Monitor.ps1
 }
 Describe "monitor server status" {
     Context "validate config path" {
@@ -44,15 +44,15 @@ Describe "monitor server status" {
 
     Context "begin monitor" -Tag "Acceptance"{
         It "get monitor result, it should be return result list" -TestCases @(
-            @{testConfig=$PSScriptRoot +"\setting.json"}
+            @{testConfig=$PSScriptRoot +"\..\setting.json"}
         ){
-            $config = get-content ($PSScriptRoot +"\setting.json") | ConvertFrom-Json
+            $config = get-content ($PSScriptRoot +"\..\setting.json") | ConvertFrom-Json
             $results=Invoke-Monitor -ConfigPath $testConfig
             $results.Count | should -Be $config.Server.Count
         }
 
         It "get monitor result, it should be return result list" -TestCases @(
-            @{testConfig=$PSScriptRoot +"\setting.json"}
+            @{testConfig=$PSScriptRoot +"\..\setting.json"}
         ){
             $results=Invoke-Monitor -ConfigPath $testConfig
             $results.Count | should -Be 5

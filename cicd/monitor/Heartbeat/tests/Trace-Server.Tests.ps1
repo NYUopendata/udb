@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot/Trace-Server.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Trace-Server.ps1
 }
 
 Describe "Health Check"{

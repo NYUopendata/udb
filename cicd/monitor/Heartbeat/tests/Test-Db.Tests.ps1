@@ -1,5 +1,5 @@
 BeforeAll{
- .$PSScriptRoot\Test-Db.ps1
+ .$PSScriptRoot\..\Invoke-Monitor\Public\Test-Db.ps1
 }
 
 Describe "Test Db Health" {

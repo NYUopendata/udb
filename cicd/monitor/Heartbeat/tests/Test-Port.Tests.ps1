@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot\Test-Port.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Test-Port.ps1
 }
 
 Describe "Sockets.TcpClient" {

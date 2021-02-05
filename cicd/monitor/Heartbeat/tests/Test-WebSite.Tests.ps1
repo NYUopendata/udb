@@ -1,5 +1,5 @@
 BeforeAll{
-    . $PSScriptRoot\Test-WebSite.ps1
+    . $PSScriptRoot\..\Invoke-Monitor\Public\Test-WebSite.ps1
 }
 
 Describe "Test WebSite http status code" {
