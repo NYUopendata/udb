@@ -39,7 +39,7 @@ namespace OpenData.Controllers.Report.School
             ///Check
             ///
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
-            ViewBag.PeriodList = new SelectList(new List<int>() { 108 }, "YEAR");
+            ViewBag.PeriodList = new SelectList(new List<int>() { 109 }, "YEAR");
 
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
