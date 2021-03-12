@@ -32,12 +32,12 @@
     });
 
     function handledropdown() {
-        //$(".dropdown-menu li a").click(function () {
-        //    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
-        //    $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
-        //    $('#PageSize').val($(this).data('value'));
-        //    AjaxPageSize();
-        //});
+        $(".dropdown-menu li a").click(function () {
+            $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+            $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
+            $('#PageSize').val($(this).data('value'));
+            AjaxPageSize();
+        });
 
         $(".pagination a").on("click", function (e) {
             e.preventDefault(); /* prevent form submiting here */
@@ -45,12 +45,6 @@
             AjaxPaging("&" + pageindex);
         });
     }
-    //$(".dropdown-menu li a").click(function () {
-    //    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
-    //    $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
-    //    $('#PageSize').val($(this).data('value'));
-    //    AjaxPageSize();
-    //});
     //$(function () {
     //    $('#EditFormModalDialog').on('mousedown', function (e) {
     //        $(this).addClass('draggable').parents().on('mousemove', function (e) {
@@ -195,7 +189,6 @@
                 //Filter: Filter,
                 PageSize: PageSize,
                 PageNumber: 1,
-                FilterParameters: GetFilterValue(page[1])
             },
             type: "POST",
             traditional: true,

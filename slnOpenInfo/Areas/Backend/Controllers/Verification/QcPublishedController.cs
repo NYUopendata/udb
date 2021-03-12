@@ -71,9 +71,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public async Task<ActionResult> Read(FormDataRequest Parameter)
         {
             var UniversityList = await db.SYS_B_UNIVERSITY.Where(U => U.IMPORT_TYPE == "FIRST" && U.ACTIVE.Equals("N") && U.TRX_DATE.Contains("2018")).AsNoTracking().ToListAsync();
-            FormModel.DataList = UniversityList.AsParallel().OrderBy(p => p.UNIVERSITY_ID).AsPagination(Parameter.PageNumber);
+            FormModel.DataList = UniversityList.AsParallel().OrderBy(p => p.UNIVERSITY_ID).AsPagination(Parameter.PageNumber, Parameter.PageSize);
             ViewData["Page"] = Parameter.PageNumber;
-            ViewData["PageSize"] = PageSize;
+            ViewData["PageSize"] = Parameter.PageSize;
             return PartialView(FormModel.DisplayForm, FormModel);
         }
 
