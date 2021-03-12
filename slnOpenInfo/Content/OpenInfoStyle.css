@@ -11,7 +11,6 @@
 
 body {
 	font-family: "微軟正黑體", Arial;   /* 中文作業系統:使用微軟正黑體, 英文系統:使用Arial */
-	font-size: 1.5rem;
 }
 
 /*網站頁首*/
@@ -166,7 +165,7 @@ nav {
 }
 
 #OpenInfoMenu ul.subs > li > a {
-	font-size: 1.3em;
+	font-size: 1.300rem;
 	margin-bottom: 10px;
 	text-transform: uppercase;
 }
@@ -452,7 +451,7 @@ a.JumpCenterContext {
 	background: #fff;         /*#fff為白色*/
 	overflow: auto;           /*內容超過時,自動出現捲軸*/
 	text-align: center;       /*表格內文字,預設為置中*/
-	font-size: 1.000em;	
+	font-size: 1.000rem;	
 	border-collapse:collapse;  /*separate:空心框線  collapse:實心框線*/
 }
 
@@ -469,7 +468,7 @@ a.JumpCenterContext {
 	background: #fff;
 	overflow: hidden;
 	text-align: center;
-	font-size: 1.000em;
+	font-size: 1.000rem;
 	border-collapse:collapse;
 }
 
@@ -485,7 +484,7 @@ a.JumpCenterContext {
 	text-align: center;
 	line-height: 30px;
 	overflow: hidden;
-	font-size: 1.000em;		  
+	font-size: 1.000rem;		  
 	border-collapse: separate;
 	border-spacing: 10px;
 }
@@ -517,7 +516,7 @@ a.JumpCenterContext {
 	background: #fff;
 	overflow: auto;
 	text-align: center;
-	font-size: 1.000em;	
+	font-size: 1.000rem;	
 	border-collapse:collapse;
 }
 
@@ -533,7 +532,7 @@ a.JumpCenterContext {
 	/*text-align: center;*/
 	line-height: 30px;
 	overflow: hidden;
-	font-size: 1.000em;
+	font-size: 1.000rem;
 	border-collapse: separate;
 	border-spacing: 1px;
 	color:  #444;
@@ -555,7 +554,7 @@ ul#note{
 	padding-left: 5px;
 	color: #444;
 	list-style: decimal;
-	font-size: 0.875em;
+	font-size: 0.875rem;
 }
 
 
@@ -734,7 +733,7 @@ vertical-align:middle;
 }
 
 #pContent h2{
-	font-size: 1.188em;
+	font-size: 1.188rem;
 	color: #555;
 	padding-bottom: 8px;
 	border-bottom: none;
@@ -785,7 +784,7 @@ vertical-align:middle;
 
 #pBQ h3{
 	margin: 10px 0 8px;
-	font-size: 1.063em;
+	font-size: 1.063rem;
 }
 
 #pBQ .box{
@@ -804,7 +803,7 @@ vertical-align:middle;
 #pBQ .box > div{
 	width: 317px;
 	float: left;
-	font-size: 0.938em;
+	font-size: 0.938rem;
 }
 
 .cataP01 h3, .cataP01 a{ color: #9f2626;}
@@ -838,7 +837,7 @@ vertical-align:middle;
 /*領域:前面小方塊圖*/
 h3{
 	margin: 10px 0 8px;
-	font-size: 0.938em;
+	font-size: 0.938rem;
 	font-weight: normal;
 }
 
@@ -892,7 +891,7 @@ h3 span{
 	height: 20px;
 	right: 0;
 	top: 22px;
-	font-size: 0.813em;
+	font-size: 0.813rem;
 	color: #838383;
 	background: url("../Images/icon_top.gif") no-repeat 30px 4px;
 	padding-right: 22px;
@@ -908,7 +907,7 @@ h3 span{
 	background: url("../Images/qbot.gif") no-repeat 0 0;
 }
 .qBox h3{
-	font-size: 1.063em;
+	font-size: 1.063rem;
 	border-bottom: 2px solid;
 }
 
@@ -930,7 +929,7 @@ h3 span{
 	width: 310px;
 	float: left;
 	line-height: 32px;
-	font-size: 0.875em;
+	font-size: 0.875rem;
 }
 #pBQbox ul li a{ color: #5a5a5a;}
 #pBQbox ul li a:hover{ background: #fff;}
@@ -940,7 +939,7 @@ h3 span{
 /*radio 樣式*/
 
 label.btn span {
-  font-size: 1.5em ;
+  font-size: 1.5rem;
 }
 
 label input[type="radio"] ~ i.fa.fa-circle-o{
@@ -983,7 +982,7 @@ div[data-toggle="buttons"] label {
 display: inline-block;
 padding: 6px 12px;
 margin-bottom: 0;
-font-size: 0.875em;
+font-size: 0.875rem;
 font-weight: normal;
 line-height: 2em;
 text-align: left;
@@ -1131,7 +1130,7 @@ box-shadow: none;
 
 .circle-tile-number {
 	padding: 5px 0 15px;
-	font-size: 1.625em;
+	font-size: 1.625rem;
 	font-weight: 700;
 	line-height: 1;
 }
@@ -1186,20 +1185,20 @@ box-shadow: none;
 }*/
 #Query_Tab>li>a
 {
-	font-size: 1.313em;
+	font-size: 1.313rem;
 }
 #pBQ >h2{
-	font-size: 1.313em !important;
+	font-size: 1.313rem !important;
 }
 #navbar>ul>li>a{
-	font-size: 1.375em;
+	font-size: 1.375rem;
 }
 #iSearch>h6
 {
-		font-size: 1.313em !important;
+		font-size: 1.313rem !important;
 }
 .indexTabPageTextSize{
-font-size: 1.313em !important;
+font-size: 1.313rem !important;
 }
 
 
@@ -1248,7 +1247,7 @@ font-size: 1.313em !important;
 	color: rgba(0, 0, 0, 1);
 }
 #custom-bootstrap-menu.navbar-default {
-	font-size: 1.188em;
+	font-size: 1.188rem;
 	background-color: rgba(0, 182, 142, 1);
 	border-width: 1px;
 	border-radius: 4px;
