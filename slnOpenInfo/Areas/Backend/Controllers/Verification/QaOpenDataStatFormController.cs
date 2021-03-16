@@ -39,7 +39,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             FormModel.FormName = "資訊公開數據檢核作業";
             FormModel.ControllerName = "QaOpenDataStatForm";
             FormModel.DisplayForm = "_QaOpenDataStatFormList";
-            FormModel.FilterForm = string.Empty;
+            FormModel.FilterForm = "_QaOpenDataStatFormFilter";
             FormModel.RptType = string.Empty;
         }
 
@@ -64,9 +64,19 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             else
             {
-                FormModel.DataList = _qaOpenDataStatFormAuditService
+                if (String.IsNullOrEmpty(Parameter.FilterParameters))
+                {
+                    FormModel.DataList = _qaOpenDataStatFormAuditService
                     .GetProcessingAuditForm(User.GetUserKey())
                     .AsPagination(PageIndex, PageSize);
+                } else
+                {
+                    FormModel.DataList = _qaOpenDataStatFormAuditService
+                    .GetProcessingAuditForm(User.GetUserKey())
+                    .Where(x => x.REPORT_NAME.Contains(Parameter.FilterParameters))
+                    .AsPagination(PageIndex, PageSize);
+                }
+                
             }
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
