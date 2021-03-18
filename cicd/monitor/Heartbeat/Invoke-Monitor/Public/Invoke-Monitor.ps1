@@ -2,7 +2,6 @@ function Invoke-Monitor {
     [CmdletBinding()]
     param (
         [Parameter(ParameterSetName = 'ConfigPath')]
-        [Parameter(Mandatory)]
         [string]$ConfigPath
     )
     
@@ -23,7 +22,7 @@ function Invoke-Monitor {
         foreach ($property in $config.PSObject.Properties) {
             $hash[$property.Name] = $property.Value
         }
-        $monitorResults=@()
+        $monitorResults=New-Object System.Collections.ArrayList
     }
     
 
@@ -61,7 +60,6 @@ function Invoke-Monitor {
             }
             Write-Log -Level $level -Message $logMessage -LogFile "h:\log.txt"
             $monitorResults+=$traceResult
-            Start-Sleep 1
         }
     }
     

@@ -10,7 +10,7 @@ function Test-Db {
     begin {
         $SqlConn=New-Object System.Data.SqlClient.SqlConnection
         $SqlCmd = New-Object System.Data.SqlClient.SqlCommand
-        $ConnectionString="Server=$DataSource;uid=$Account;pwd=$pwd;Database=$DataBase;integrated Security=False;"
+        $ConnectionString="Server=$DataSource;uid=$Account;pwd=$pwd;Database=$DataBase;integrated Security=False;Connection Timeout=1"
         $SqlConn.ConnectionString=$ConnectionString
         
     }
@@ -24,6 +24,7 @@ function Test-Db {
         {
             $SqlConn.open()
             $SqlCmd.Connection = $SqlConn
+            $SqlCmd.CommandTimeout=1
             $SqlCmd.CommandText = 'select convert(char(19),getdate(),121) as Date'
             $reader=$SqlCmd.ExecuteReader()
             $table=New-Object System.Data.DataTable
