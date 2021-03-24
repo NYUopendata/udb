@@ -19,6 +19,8 @@ namespace IP_Web.Service.ReportBase
     {
         public string GroupType { get; }
 
+        public string MoneyUnit { get; }
+
         public ReportDisplayFormService() : base(new ReportDisplayForm())
         {
             GroupType = "OpenData";

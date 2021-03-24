@@ -36,7 +36,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override string ExportSheetFormName => throw new NotImplementedException();
 
-
+        public override string MoneyUnit => throw new NotImplementedException();
 
         public override string[] ExportSheetColumn(bool IsAuthenticated) => new string[] { "Year", "BuildTypeName", "UniversityTypeName", "UniversityName", "Reason", "Count" };
 

@@ -51,6 +51,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
+        public override string MoneyUnit => string.Empty;
+
         public override IEnumerable<StatUniversityRegularTeacherViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)

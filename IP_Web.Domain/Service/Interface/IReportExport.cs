@@ -15,5 +15,7 @@ namespace IP_Web.Domain.Service.Interface
         string[] ExportSheetColumn(bool IsAuthenticated);
 
         string ExportSheetFormName { get; }
+
+        string MoneyUnit { get; }
     }
 }

@@ -81,6 +81,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
+        public override string MoneyUnit => string.Empty;
+
         public override IEnumerable<SirdFullTeacherAndForeignExpertAcadExchangeViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)

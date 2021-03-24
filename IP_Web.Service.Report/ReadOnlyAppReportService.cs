@@ -40,6 +40,8 @@ namespace IP_Web.Service.Report
 
         public bool IsReportAuditOperator => _ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
 
+        public string MoneyUnit => _IReportExport.MoneyUnit;
+
         public ReadOnlyAppReportService(
             IReadOnlyReportService<TViewModel> ReportService
             )

@@ -56,6 +56,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
+        public override string MoneyUnit => string.Empty;
+
         private SirdIndustryCooperativeResearchProjectParameterRequest parameters;
 
         public override IEnumerable<SirdIndustryCooperativeResearchProjectViewModel> FilterExecuting(string Parameter, bool IsAudit)

@@ -56,6 +56,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public override string ExportSheetFormName => string.Empty;
         public override bool IsReportAuditOperator => true;
 
+        public override string MoneyUnit => throw new NotImplementedException();
+
         public override IEnumerable<SirdUniversityParticipationViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)

@@ -52,6 +52,8 @@ namespace OpenData.Controllers.ReportBase
         /// </summary>
         public string[] SheetColumn => ReportExport.ExportSheetColumn(User.Identity.IsAuthenticated);
 
+        public string MoneyUnit => ReportExport.MoneyUnit;
+
         /// <summary>
         /// 頁面Model
         /// </summary>
@@ -236,7 +238,7 @@ namespace OpenData.Controllers.ReportBase
             using (var memoryStream = new MemoryStream())
             {
                 GenerateExcel<TViewModel> exportData = new GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
-                ExcelFile ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType);
+                ExcelFile ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType,ReportExport.MoneyUnit);
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

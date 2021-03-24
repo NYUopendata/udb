@@ -24,6 +24,9 @@ namespace IP_Web.Domain.Service.Report
         protected IEnumerable<TViewModel> _FilterResult { get; set; }
         public IEnumerable<TViewModel> FilterResult => _FilterResult;
 
+        
+        public string MoneyUnit => throw new NotImplementedException();
+
         public abstract string[] ExportStatisticalDefinition(bool IsAuthenticated);
 
         public abstract string[] ExportSheetColumn(bool IsAuthenticated);
@@ -59,6 +62,7 @@ namespace IP_Web.Domain.Service.Report
 
         public abstract bool IsReportAuditOperator { get; }
 
+        public abstract string MoneyUnit { get;}
     
 
         public abstract string[] ExportSheetHeader(string FormName,bool IsAuthenticated);
@@ -66,6 +70,8 @@ namespace IP_Web.Domain.Service.Report
         public abstract string ExportSheetFormName { get; }
 
         public IDefinitionCollection DefinitionCollection { get; }
+
+      
 
         public virtual string[] ExportStatisticalDefinition(bool IsAuthenticated)
         {

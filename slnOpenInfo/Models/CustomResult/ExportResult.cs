@@ -33,6 +33,8 @@ namespace OpenData.Models.CustomResult
 
         public ExcelFile ExportFile { get; set; }
 
+        public string moneyUnit { get; set; }
+
         public ExportResult()
         {
         }
@@ -233,7 +235,7 @@ namespace OpenData.Models.CustomResult
                     s.Start();
                     //DataTabletoExcel(ExportData, "", SheetName, Header, StatisticalDefinition, "");
                     GenerateExcel<T> exportData = new GenerateExcel<T>(EntityData, Header[0]);
-                    ExcelFile ExportFile = exportData.EntityToExcel(Header, Columns, StatisticalDefinition, fileType);
+                    ExcelFile ExportFile = exportData.EntityToExcel(Header, Columns, StatisticalDefinition, fileType,moneyUnit);
                     s.Stop();
                     var e = string.Format("EntityToExcel It takes {0}", s.Elapsed.ToString());
                     Trace.WriteLine(e);
@@ -276,6 +278,8 @@ namespace OpenData.Models.CustomResult
         public string[] Header { get; set; }
         public string[] Columns { get; set; }
         public string[] StatisticalDefinition { get; set; }
+
+        public string moneyUnit { get; set; }
         public DataTable ExportData { get; set; }
 
         public IEnumerable<T> EntityData { get; set; }
@@ -300,7 +304,7 @@ namespace OpenData.Models.CustomResult
                 response.ContentEncoding = this.ContentEncoding;
             }
             GenerateExcel<T> exportData = new GenerateExcel<T>(EntityData, Header[0]);
-            ExcelFile ExportFile = exportData.EntityToExcel(Header, Columns, StatisticalDefinition, Filetype);
+            ExcelFile ExportFile = exportData.EntityToExcel(Header, Columns, StatisticalDefinition, Filetype,moneyUnit);
             using (var memoryStream = new MemoryStream())
             {
                 ExportFile.Save(memoryStream, FileType);

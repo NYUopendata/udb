@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        
+        public override string MoneyUnit => ""; 
 
         public override IEnumerable<SirdCollegeGrandPeopleViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {

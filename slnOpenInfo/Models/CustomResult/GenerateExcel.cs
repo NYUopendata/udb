@@ -28,6 +28,8 @@ namespace OpenData.Models.CustomResult
 
         public bool HasFlattenType { get; }
 
+        public string moneyUnit { get; }
+
         private bool useFlattenGenerateValue { get; }
 
         private ExcelWorksheet workSheet { get; set; }
@@ -52,7 +54,7 @@ namespace OpenData.Models.CustomResult
             SpreadsheetInfo.SetLicense("EUZ7-XW8V-BDKD-ROCW");
         }
 
-        public ExcelFile EntityToExcel(string[] headers, string[] columns, string[] definitions, string filetype)
+        public ExcelFile EntityToExcel(string[] headers, string[] columns, string[] definitions, string filetype,string moneyUnit)
         {
             if (headers == null || headers.Length == 0)
                 throw new ArgumentNullException(nameof(headers));
@@ -66,6 +68,8 @@ namespace OpenData.Models.CustomResult
             
             ExcelFile obj_Exel = new ExcelFile();
 
+           
+
             obj_Exel.AutomaticFormulaUpdate = false;
             workSheet = obj_Exel.Worksheets.Add("Current");
             if (filetype != "csv")
@@ -75,12 +79,20 @@ namespace OpenData.Models.CustomResult
                 trange.Merged = true;
                 trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 currentRow = 2;
+
+                workSheet.Cells[1, columns.Length - 1].Value = moneyUnit;
+                //workSheet.Cells[1,columns.Length - 1 ].Value = "單位元";
+                currentRow = 3;
             }
             else
             {
                 currentRow = 1;
             }
+
+          
+
             List<int> propertyIndices = new List<int>();
+           
             for (int i = 1; i < headers.Length; i++)
             {
                 workSheet.Cells[currentRow - 1, i - 1].Value = headers[i];
@@ -90,6 +102,7 @@ namespace OpenData.Models.CustomResult
                 workSheet.Cells[currentRow - 1, i - 1].Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 propertyIndices.Add(i - 1);
             }
+          
 
             //因csv 取消表頭第一行，資料改為由第一行開始處理 坐標0,0
             ///凍結窗格
@@ -124,7 +137,8 @@ namespace OpenData.Models.CustomResult
                 CellRange range = workSheet.Cells.GetSubrangeAbsolute(iStats_Row, 0, iStats_Row, iEnds_Colum);
                 range.Merged = true;
                 iStats_Row = 3;
-            }
+            }         
+
 
             if (filetype != "csv")
             {
