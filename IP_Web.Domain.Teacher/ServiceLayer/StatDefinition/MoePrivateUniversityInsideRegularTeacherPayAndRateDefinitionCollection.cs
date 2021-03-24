@@ -26,6 +26,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("編制內專任教師支給數額情形：-9",10,DefinitionNodeType.Sub,"(1)	係依公立大專校院編制內各職級教師【教授；副教授；助理教授；講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。")
                 .AddSelectedSubDefinition("編制內專任教師支給數額情形：-9",11,DefinitionNodeType.Sub,"(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。"),
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。" ),
+                 new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"備註 ：",OpenDataShardDefinition.RemarksCurrency ),
             };
             AddVersion("Current", currentDefinitionList);
         }

@@ -29,7 +29,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("負債占總資產比率(%)：-9",11,DefinitionNodeType.Sub,"(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "備註：","")
                  .AddSubDefinition(13,DefinitionNodeType.Sub,"1.  明道大學105至107學年度決算尚未備查。")
-                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2.本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。"),
+                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2.本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
+                 .AddSubDefinition(14,DefinitionNodeType.Sub,"3.	本表之各項金額數據以新臺幣「千元」為統計單位。"),
 
                 new OpenDataDefinition().BuildRootNode(15, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };

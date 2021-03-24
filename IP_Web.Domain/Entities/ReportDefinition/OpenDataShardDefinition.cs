@@ -26,6 +26,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public static string EduSystemDayDescription => "係指日間【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)。";
 
+        public static string RemarksCurrency => "本表之各項金額數據以新臺幣「元」為統計單位。";
 
         public static string NactionListPdf => "https://udb.moe.edu.tw/Download/NationList/%E9%99%84%E9%8C%84%E4%B8%80%E3%80%81%E5%9C%8B%E5%88%A5(%E5%9C%B0%E5%8D%80)%E4%BB%A3%E7%A2%BC";
     }

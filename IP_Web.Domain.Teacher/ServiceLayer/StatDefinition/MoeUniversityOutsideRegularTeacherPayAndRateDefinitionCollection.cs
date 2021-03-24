@@ -29,6 +29,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("編制外專任教師支給數額情形：-10",12,DefinitionNodeType.Sub,"(2)	依教育部107年2月1日臺教人(四)字第1070018216號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授100,165元；副教授80,670元；助理教授70,780元；講師58,135元。")
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"3.	本表不包括支給下列人員之薪資情形：公立學校教職員退休再任有給職務且支領薪資低於法定基本工資、客座講座教授、依科技部補助計畫及支給標準聘任人員或其他非屬一般薪資範圍(如生活津貼)。"),
                 new OpenDataDefinition().BuildRootNode(14, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"備註 ：",OpenDataShardDefinition.RemarksCurrency ),
+
             };
             AddVersion("Current", currentDefinitionList);
         }
