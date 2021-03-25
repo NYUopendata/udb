@@ -190,6 +190,18 @@
                         foreach (var item in Model.DataList.ToList())
                         {
                             <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
                                 <td headers="@sWCAG_Expenditure @sWCAG_Personnel @sWCAG_PersonnelValue" class="text-right">
                                     @Html.DisplayFor(modelItem => item.PERSONNEL)
                                 </td>
