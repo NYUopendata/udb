@@ -65,7 +65,9 @@ namespace OpenData.Models.CustomResult
 
             int iStats_Row, currentRow;
             int totalRowCount = _exportDatas.Count();
-            
+            int DataInitialRow = 0;
+
+
             ExcelFile obj_Exel = new ExcelFile();
 
            
@@ -78,10 +80,11 @@ namespace OpenData.Models.CustomResult
                 trange.Value = headers[0];
                 trange.Merged = true;
                 trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
-                currentRow = 2;
+               
 
                 workSheet.Cells[1, columns.Length - 1].Value = moneyUnit;               
                 currentRow = 3;
+                DataInitialRow = currentRow;
             }
             else
             {
@@ -128,14 +131,14 @@ namespace OpenData.Models.CustomResult
             Trace.WriteLine(e);
             s.Reset();
 
-            iStats_Row = totalRowCount + 2;
-            if (iStats_Row == 2)
+            iStats_Row = totalRowCount + DataInitialRow;
+            if (iStats_Row == DataInitialRow)
             {
                 int iEnds_Colum = columns.Length - 1;
                 workSheet.Rows[iStats_Row].Cells[0].Value = "無相關統計資料";
                 CellRange range = workSheet.Cells.GetSubrangeAbsolute(iStats_Row, 0, iStats_Row, iEnds_Colum);
                 range.Merged = true;
-                iStats_Row = 3;
+                iStats_Row = DataInitialRow + 1;
             }         
 
 
