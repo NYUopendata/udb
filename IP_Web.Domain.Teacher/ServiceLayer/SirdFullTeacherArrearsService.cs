@@ -34,9 +34,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => throw new NotImplementedException();
 
-        public override string ExportSheetFormName => throw new NotImplementedException();
+        public override string ExportSheetFormName => string.Empty;
 
-        public override string MoneyUnit => throw new NotImplementedException();
+        public override string MoneyUnit => string.Empty;
 
         public override string[] ExportSheetColumn(bool IsAuthenticated) => new string[] { "Year", "BuildTypeName", "UniversityTypeName", "UniversityName", "Reason", "Count" };
 
