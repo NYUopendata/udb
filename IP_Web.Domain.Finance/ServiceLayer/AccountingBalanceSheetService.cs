@@ -55,7 +55,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override string MoneyUnit => string.Empty;
+        public override string MoneyUnit => "(單位：千元)";
 
         public override IEnumerable<AccountingBalanceSheetViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
