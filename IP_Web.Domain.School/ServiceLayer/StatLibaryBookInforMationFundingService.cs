@@ -66,7 +66,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         private bool _IsReportAuditOperator;
         public override bool IsReportAuditOperator => _IsReportAuditOperator;
 
-        public override string MoneyUnit => string.Empty;
+        public override string MoneyUnit => "(單位：元)";
 
         public override IEnumerable<StatLibaryBookInforMationFundingViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
