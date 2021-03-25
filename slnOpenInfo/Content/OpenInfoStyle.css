@@ -190,8 +190,8 @@ article, ul {
 }
 
 article ul li {
-	font-size: 1.6rem;
-	line-height: 3rem;
+	font-size: 1.000rem;
+	line-height: 1.875rem;
 }
 
 /*Filter.cshtml 條件外框*/
