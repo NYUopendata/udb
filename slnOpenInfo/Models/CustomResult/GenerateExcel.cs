@@ -80,8 +80,7 @@ namespace OpenData.Models.CustomResult
                 trange.Style.Borders.SetBorders(MultipleBorders.Outside, Color.Black, GemBox.Spreadsheet.LineStyle.Thin);
                 currentRow = 2;
 
-                workSheet.Cells[1, columns.Length - 1].Value = moneyUnit;
-                //workSheet.Cells[1,columns.Length - 1 ].Value = "單位元";
+                workSheet.Cells[1, columns.Length - 1].Value = moneyUnit;               
                 currentRow = 3;
             }
             else

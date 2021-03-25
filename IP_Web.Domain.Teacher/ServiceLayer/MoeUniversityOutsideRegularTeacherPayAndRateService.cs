@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override string MoneyUnit => string.Empty;
+        public override string MoneyUnit => "(單位：元)";
 
         public override IEnumerable<MoeUniversityOutsideRegularTeacherPayAndRateViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {

@@ -57,7 +57,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override string MoneyUnit => throw new global::System.NotImplementedException();
+        public override string MoneyUnit => string.Empty;
 
         public override IEnumerable<AccountingPublicFinancialStatusFollowUpViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
