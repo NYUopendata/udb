@@ -233,14 +233,14 @@ namespace OpenData.Models.CustomResult
                             }
                         }
                         //偶數行換色與積數行換色
-                        if (currentRow % 2 == 0)
-                        {
-                            workSheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
-                        }
-                        else
-                        {
-                            workSheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
-                        }
+                        //if (currentRow % 2 == 0)
+                        //{
+                        //    workSheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 204));
+                        //}
+                        //else
+                        //{
+                        //    workSheet.Cells[currentRow, currentColumn].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(255, 255, 255));
+                        //}
                         //固定欄寬
                         int iColText = workSheet.Columns[currentColumn].Width;
                         int iColSize = 35 * 256;
@@ -288,7 +288,7 @@ namespace OpenData.Models.CustomResult
                 foreach (var value in rowValues)
                 {
                     workSheet.Rows[rowIndex].AllocatedCells[column].Value = value ?? "";
-                    SetRowPattern(rowIndex, column);
+                    //SetRowPattern(rowIndex, column);
                     SetBorders(rowIndex, column);
                     if (lightData)
                         SetColorCell(value, rowIndex, column);
@@ -359,7 +359,7 @@ namespace OpenData.Models.CustomResult
             {
                 yield return value.ToString();
                 SetBorders(rowIndex, column);
-                SetRowPattern(rowIndex,column);
+                //SetRowPattern(rowIndex,column);
                 if(haveLightData)
                     SetColorCell(value.ToString(), rowIndex, column);
                 column++;
