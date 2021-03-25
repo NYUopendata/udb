@@ -107,8 +107,8 @@ namespace OpenData.Models.CustomResult
           
 
             //因csv 取消表頭第一行，資料改為由第一行開始處理 坐標0,0
-            ///凍結窗格
-            workSheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 2, "A3", PanePosition.BottomLeft);
+            ///凍結窗格 x,y 變更儲存格位置需更改
+            workSheet.Panes = new WorksheetPanes(PanesState.Frozen, 0, 3, "A4", PanePosition.BottomLeft);
             ///標題列顏色
             //obj_Worksheet.Rows[1].Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(194, 230, 153));
 
