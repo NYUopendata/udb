@@ -59,7 +59,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         protected IStatDefinition TestComment => new OpenDataDefinition().BuildRootNode(1700, DefinitionNodeType.Root, "備註：", "")
                 .AddSubDefinition(1800, DefinitionNodeType.Sub, "1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。")
                 .AddSubDefinition(1900, DefinitionNodeType.Sub, "2.  103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。")
-                .AddSubDefinition(1901, DefinitionNodeType.Sub, "3.	本表自109學年各學系新生註冊率納入實際註冊之境外新生人數進行統計計算。");       
+                .AddSubDefinition(2000, DefinitionNodeType.Sub, "3.	本表自109學年各學系新生註冊率納入實際註冊之境外新生人數進行統計計算。")       
+                .AddSubDefinition(2100, DefinitionNodeType.Sub, "4.	108/11/8「專科學校夜間部設立辦法」修正為「專科學校進修部設立變更停辦辦法」，依規定本部核定所設之專科進修學校及夜間部轉型為進修部，故自109學年度起無「附設進專」學制資料。");       
 
         private List<IStatDefinition> CreateTestVersionDefinition()
         {
