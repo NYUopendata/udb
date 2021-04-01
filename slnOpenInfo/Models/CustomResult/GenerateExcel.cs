@@ -40,7 +40,10 @@ namespace OpenData.Models.CustomResult
             _exportDatas = data;
             FormName = formName;
             TotalRowCount = _exportDatas.Count();
+       
             HasFlattenType = typeof(IFlattenValue).IsAssignableFrom(typeof(TViewModel));
+            if (TotalRowCount == 0)
+                HasFlattenType = false;
             if (HasFlattenType)
             {
                 FlattenData = data as IEnumerable<IFlattenValue>;
