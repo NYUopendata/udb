@@ -611,32 +611,32 @@
 
                         <div id="RegistrationRate_List" class="tab-pane fade">
                             <div class="row">
-                                <h3 style="margin-left:10px">
+                                <h5 class="ml-3">
                                     *以統計處學校代碼排序<br />
                                     ※備註：自 107 學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
-                                </h3>
+                                </h5>
                             </div>
 
                             <div class="row">
 
                                 <div class="col-md-3 mb-3">
 
-                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
                                         <thead>
                                             <tr>
                                                 <th class="text-center" colspan="2" id="PublicUniversity">
                                                     <strong>
                                                         @ViewBag.CrrentYear 學年度
-                                                        </br>
+                                                        <br />
                                                         公立大學
                                                     </strong>
                                                 </th>
                                             </tr>
                                             <tr>
-                                                <th class="text-center" id="public_UNIVERSITY_NAME" style="vertical-align:middle">
+                                                <th class="text-center media-middle" id="public_UNIVERSITY_NAME">
                                                     學校名稱
                                                 </th>
-                                                <th id="public_rate" style="vertical-align:middle;white-space:nowrap">
+                                                <th id="public_rate" class="media-middle text-nowrap">
                                                     新生註冊率
                                                 </th>
                                             </tr>
@@ -650,9 +650,9 @@
                                                         <td headers="public_UNIVERSITY_NAME" class="text-left">
                                                             @item.UNIVERSITY_NAME
                                                         </td>
-                                                        <td headers="public_rate" class="text-right">                                                         
+                                                        <td headers="public_rate" class="text-right">
                                                             @item.D_8_COUNT
-                                                        
+
                                                         </td>
                                                     </tr>
                                                 }
@@ -663,22 +663,22 @@
 
                                 <div class="col-md-3 mb-3">
 
-                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
                                         <thead>
                                             <tr>
                                                 <th class="text-center" colspan="2" id="PublicTechUniversity">
                                                     <strong>
                                                         @ViewBag.CrrentYear 學年度
-                                                        </br>
+                                                        <br />
                                                         公立技專
                                                     </strong>
                                                 </th>
                                             </tr>
                                             <tr>
-                                                <th id="public_jc_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                <th id="public_jc_UNIVERSITY_NAME" class="text-center media-middle">
                                                     學校名稱
                                                 </th>
-                                                <th id="public_jc_rate" style="vertical-align:middle;white-space:nowrap">
+                                                <th id="public_jc_rate" class="media-middle text-nowrap">
                                                     新生註冊率
                                                 </th>
                                             </tr>
@@ -694,7 +694,7 @@
                                                         </td>
                                                         <td headers="public_jc_rate" class="text-right">
                                                             @item.D_8_COUNT
-                                                        
+
                                                         </td>
                                                     </tr>
                                                 }
@@ -705,22 +705,22 @@
 
                                 <div class="col-md-3 mb-3">
 
-                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline" role="grid">
                                         <thead>
                                             <tr>
                                                 <th class="text-center" colspan="2" id="PrivateUniversity">
                                                     <strong>
                                                         @ViewBag.CrrentYear  學年度
-                                                        </br>
+                                                        <br />
                                                         私立大學(含宗教研修學院)
                                                     </strong>
                                                 </th>
                                             </tr>
                                             <tr>
-                                                <th id="private_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                <th id="private_UNIVERSITY_NAME" class="text-center media-middle">
                                                     學校名稱
                                                 </th>
-                                                <th id="private_rate" style="vertical-align:middle;white-space:nowrap">
+                                                <th id="private_rate" class="media-middle text-nowrap">
                                                     新生註冊率
                                                 </th>
                                             </tr>
@@ -735,8 +735,8 @@
                                                             @item.UNIVERSITY_NAME
                                                         </td>
                                                         <td headers="private_rate" class="text-right">
-                                                           @item.D_8_COUNT
-                                                        
+                                                            @item.D_8_COUNT
+
                                                         </td>
                                                     </tr>
                                                 }
@@ -747,23 +747,23 @@
 
                                 <div class="col-md-3 mb-3">
 
-                                    <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+                                    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
                                         <thead>
 
                                             <tr>
                                                 <th class="text-center" colspan="2" id="PrivateTechUniversity">
                                                     <strong>
                                                         @ViewBag.CrrentYear  學年度
-                                                        </br>
+                                                        <br />
                                                         私立技專
                                                     </strong>
                                                 </th>
                                             </tr>
                                             <tr>
-                                                <th id="private_jc_UNIVERSITY_NAME" class="text-center" style="vertical-align:middle">
+                                                <th id="private_jc_UNIVERSITY_NAME" class="text-center media-middle">
                                                     學校名稱
                                                 </th>
-                                                <th id="private_jc_rate" style="vertical-align:middle;white-space:nowrap">
+                                                <th id="private_jc_rate" class="media-middle text-nowrap">
                                                     新生註冊率
                                                 </th>
                                             </tr>
@@ -778,8 +778,7 @@
                                                             @item.UNIVERSITY_NAME
                                                         </td>
                                                         <td headers="private_jc_rate" class="text-right">
-                                                           @item.D_8_COUNT
-                                                        
+                                                            @item.D_8_COUNT
                                                         </td>
                                                     </tr>
                                                 }
