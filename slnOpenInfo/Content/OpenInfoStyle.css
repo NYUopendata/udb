@@ -1339,3 +1339,11 @@ font-size: 1.313rem !important;
 .w80px {
 	width: 80px;
 }
+
+.fs-1 {
+	font-size: 1.000rem;
+}
+
+.fs-2 {
+	font-size: 1.125rem;
+}
