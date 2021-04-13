@@ -1,6 +1,5 @@
 ﻿@{
     ViewBag.Title = "計畫緣起";
-    //Layout = "~/Views/Shared/_LayoutDB.cshtml";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 
@@ -12,7 +11,6 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="/Home/Index">*@
             <a href="@Url.Action("Index", "OpenData")">
                 <i class="fa fa-home" aria-hidden="true"></i>
                 首頁
@@ -45,11 +43,6 @@
 
                             <a title="[下載 法令規定] Law_01.pdf"
                                href="@Url.Action("StartDownload", "Download",new { ClassName="About",FileName ="法令規定"})">法令規定-附件下載(PDF)</a>
-                               @*href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "LAW_N010000_E04" })">
-                                法令規定-附件下載(PDF)
-                            </a>*@
-
-                            @*法令規定-@Html.ActionLink("附件下載(PDF)", "FileDownload", "Home", new { sFileCode = "STU_N010000_E01" }, new { Class = "", title = "法令規定" })*@
                         </div>
                         <div class="panel-body">政府資訊公開法、大學法、私立學校法、專科以上學校學雜費收取辦法、教育經費編列與管理法</div>
                     </div>
@@ -62,14 +55,8 @@
                     </div>
                 </div>
             </div>
-
-
-
-
-
         </div>
     </article>
-
 }
 
 @section scripts
@@ -78,10 +65,7 @@
 
     $(document).ready(function ()
     {
-        //無障礙2.0分頁名稱
-        //更改title名稱以符合EV1080200　提供網頁的描述性標題
         $('#Head_Title').text("教育部大專校院校務資訊公開-計畫緣起");
     });
-
     </script>
 }
