@@ -1347,3 +1347,8 @@ font-size: 1.313rem !important;
 .fs-2 {
 	font-size: 1.125rem;
 }
+
+.error-message {
+	font-size: 2rem;
+	color: red;
+}
