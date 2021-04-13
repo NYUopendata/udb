@@ -185,7 +185,7 @@ nav {
 }
 
 /* article標籤設定*/
-article, ul {
+article ul {
 	list-style: none;
 }
 
