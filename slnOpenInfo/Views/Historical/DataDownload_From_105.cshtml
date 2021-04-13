@@ -20,7 +20,6 @@
         if (i < 10)
         {
             dicWCAG_File.Add("StuFile_" + 0 + i, "Student_RPT_" + 0 + i);
-            // disFile = "{sWCAG_File_" + 0 + i + ",\"Student_RPT_" + 0 + i + "\"}";
         }
         else if (i == 15 || i == 17 || i == 18)
         {
@@ -115,57 +114,6 @@
             {"FinFileName_04_2_2","委託會計師查核私立各校財務狀況結果及追蹤辦理情形"}
     };
     #endregion
-
-    #region old_Wcag_StuFileName
-    string sWCAG_FileName_01 = "學生數";
-    string sWCAG_FileName_02 = "畢業生數";
-    string sWCAG_FileName_03 = "學士班以下延修生數";
-    string sWCAG_FileName_04 = "外國學生數";
-    string sWCAG_FileName_05 = "僑生、港澳生數";
-    string sWCAG_FileName_06 = "大陸學位生數";
-    string sWCAG_FileName_07 = "本國學生出國進修交流";
-    string sWCAG_FileName_08 = "修讀校際選課人次";
-    string sWCAG_FileName_09 = "修讀輔系人次";
-    string sWCAG_FileName_10 = "修讀雙主修人次";
-    string sWCAG_FileName_11 = "學校建立跨國學位合作（雙聯學制）之校數";
-    string sWCAG_FileName_12 = "圖書館統計";
-    string sWCAG_FileName_13 = "校舍及校地面積";
-    string sWCAG_FileName_14 = "生師比";
-    string sWCAG_FileName_15_1 = "專任教師數";
-    string sWCAG_FileName_15_2 = "專任教師數增減比率";
-    string sWCAG_FileName_16 = "外籍專任教師數";
-    string sWCAG_FileName_17_1 = "註冊率";
-    string sWCAG_FileName_17_2 = "註冊率";
-    string sWCAG_FileName_18_1 = "課程資訊-一般大學";
-    string sWCAG_FileName_18_2 = ".課程資訊-技專校院";
-    string sWCAG_FileName_19 = "畢業生流向與薪資概況";
-
-    //校務類
-    string SWCAG_SchFileName_01 = "學生宿舍床位數";
-    string SWCAG_SchFileName_02 = "學雜費收費基準";
-    string SWCAG_SchFileName_03 = "弱勢學生助學計畫助學金學生數";
-    string SWCAG_SchFileName_04 = "學雜費減免人數";
-    string SWCAG_SchFileName_05 = "休學人數";
-    string SWCAG_SchFileName_06 = "退學人數";
-
-    //財務類
-    string SWCAG_FinFileName_01_1 = "公立各校財務報表公告網址";
-    string SWCAG_FinFileName_01_2 = "私立各校財務報表公告網址";
-
-    string SWCAG_FinFileName_02_1 = "公立學校財務相關比率";
-    string SWCAG_FinFileName_02_2_1 = "私立學校財務相關比率";
-    string SWCAG_FinFileName_02_2_2 = "私立學校各項收入情形";
-    string SWCAG_FinFileName_02_2_3 = "私立學校各項經常支出情形";
-    string SWCAG_FinFileName_02_2_4 = "私立學校各項資本支出情形";
-
-    string SWCAG_FinFileName_03_1 = "公立各校採購案件公告網址";
-    string SWCAG_FinFileName_03_2 = "私立各校採購案件公告網址";
-
-    string SWCAG_FinFileName_04_1_1 = "查核公立各校財務狀況之結果";
-    string SWCAG_FinFileName_04_1_2 = "查核公立各校財務狀況結果及追蹤辦理情形";
-    string SWCAG_FinFileName_04_2_1 = "委託會計師查核私立各校財務狀況之結果";
-    string SWCAG_FinFileName_04_2_2 = "委託會計師查核私立各校財務狀況結果及追蹤辦理情形";
-    #endregion
     }
 
 
@@ -180,12 +128,8 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            @*<a href="@Url.Action("Index", "Historical")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 歷史資訊</a>
-            <i class="fa fa-angle-double-right" aria-hidden="true"></i>*@
-            @*<a href="@Url.Action("DataDownload", "Home",new { RptType=sRptType})"> 歷史資訊(105學年度以前)</a>*@
             <a href="@Url.Action("DataDownload", "Historical",new {  Year = "105"})"> 歷史資訊(105學年度以前)</a>
         </div>
     </div>
@@ -229,7 +173,6 @@
                             @*學生類內容*@
                             <tbody>
                                 <tr>
-
                                     <td headers="@sWCAG_Type">學生類</td>
 
                                     <td headers="@sWCAG_FileName">1.@dicWCAG_FileName["StuFileName_01"]</td>
@@ -237,10 +180,6 @@
                                     <td headers="@sWCAG_Xlsx">
                                         @*因為要使用fontawesome,但@Html.ActionLink不支援fontawesome第三方元件*@
                                         @*sFileCode = 主檔名,編號,副檔名*@
-                                        @*<a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx"
-                                           href="@Url.Action("FileDownload","Historical",new {sFileCode="STU_N010000_E01"})">
-                                            <i class="fa fa-download" aria-hidden="true"></i> .xlsx1
-                                        </a>*@
                                         <a class="btn btn-success" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx"
                                            href="@Url.RouteUrl("FileDownload", new { controller = "Historical", action = "FileDownload", sFileCode = "STU_N010000_E01" })">
                                             <i class="fa fa-download" aria-hidden="true"></i> .xlsx
@@ -1538,19 +1477,13 @@
                                         </a>
                                     </td>
                                 </tr>
-
                             </tbody>
-
                         </table>
                     </div>
-
                 </div>
             </div>
-
         </div>
-        
     </article>
-
 }
 
 @section scripts
@@ -1563,37 +1496,12 @@
             //更改title名稱以符合EV1080200　提供網頁的描述性標題
             $('#Head_Title').text("教育部大專校院校務資訊公開- 資料下載");
             
-            //當使用者查詢完,按上一步時,可以回到原頁面
-            var strHideRptType = $("#HideRptType").val();
-
-            //設定活動的Tab    
-            //funSetActiveTab(strHideRptType)
-
-            //if(HideRptType == "學生類")
-            //{
-            //    ShowStudent();
-            //}
-
-            //if (HideRptType == "校務類")
-            //{
-            //    ShowSchool();
-            //}
-
-            //if (HideRptType == "財務類")
-            //{
-            //    ShowFinance();
-            //}
-
-            //=======================================
             //切換Tab時,
             $(".nav-tabs a").click(function () {
-
                 $(this).tab('show');
-                //alert($(this).text());
                 //當Tab改變,改變HideRptType Lable值
                 $("#HideRptType").val($(this).text());
             });
-
         });
 
         //設定活動Tab
@@ -1627,65 +1535,6 @@
             //設定<div class=in active>            
             strTabName = strTabName + '_List';
             $(strTabName).addClass('in active');
-
-            //alert(strTabName) 
         }
-
-        //function ShowStudent()
-        //{
-        //    //Tab設為active
-        //    $('#Student, #School, #Finance').removeClass('active');
-        //    $('#Student').addClass('active');
-
-        //    //Tab內容設為in active
-        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
-        //    $('#StudentItmes').addClass('in active');
-
-        //}
-
-        //function ShowSchool() {
-
-        //    $('#Student, #School, #Finance').removeClass('active');
-        //    $('#School').addClass('active');
-
-        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
-        //    $('#SchoolItmes').addClass('in active');
-        //}
-
-        //function ShowFinance()
-        //{
-        //    $('#Student, #School, #Finance').removeClass('active');
-        //    $('#Finance').addClass('active');
-
-        //    $('#StudentItmes, #SchoolItmes, #FinanceItmes').removeClass('in active');
-        //    $('#FinanceItmes').addClass('in active');
-        //}
-
-        //function dicWCAG_Stu()
-        //{
-        //    $("input[id^='but']").each(function (i) {
-        //        $(this).click(function () {
-        //            $("#co_" + (i + 1)).html("changed" + (i + 1));
-        //        });
-        //    });
-        //}
-
-
     </script>
-
 }
-
-@*@section scripts
-{
-    <script  language="javascript" type="text/javascript">
-
-        $(document).ready(function()
-        {
-             $(".nav-tabs a").click(function(){
-                $(this).tab('show');
-              });
-
-        });
-
-    </script>
-}*@
