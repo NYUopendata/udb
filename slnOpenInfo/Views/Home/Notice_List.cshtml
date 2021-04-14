@@ -1,8 +1,4 @@
-﻿@*@model IEnumerable<OpenData.Models.SYS_NOTICE_BOARD>*@
-@*@model OpenData.Models.BrowseViewModels*@
-
-
-@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
+﻿@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
 
 @section Styles
 {
@@ -14,46 +10,6 @@
     string sTitle = string.Empty;
     string sHyperLink = string.Empty;
 
-
-    @*<ol>
-            <li> Number Testing</li>
-        </ol>*@
-
-    @*<div class="container">
-            <div class="path">
-                網站尋覽列：
-                <a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/Home/Index"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
-            </div>
-
-            <h4 class="WebSiteBar">訊息公告</h4>
-            <article>
-                    <ul>
-                        @foreach (var item in Model)
-                        {
-                            //公告主旨
-                            sTitle = item.NOTICE_TITLE.ToString();
-
-                            //設定每一則公告,超連結位置
-                            sHyperLink = "/Home/Notice_Content?sNotice_Key=" + item.NOTICE_KEY;
-
-                            <li>
-                                <i class="fa fa-link" aria-hidden="true"></i>
-                                <a href="@sHyperLink" aria-hidden="true">
-                                    <span>@item.TRX_DATE</span>
-                                    <span>@sTitle</span>
-                                </a>
-                            </li>
-                        }
-
-                    </ul>
-
-            </article>
-        </div>
-    *@
-   
-    @*<h4 class="WebSiteBar">訊息公告</h4>*@
     <article>
         <div class="container">
 
@@ -62,7 +18,6 @@
                     :::
                 </a>
                 網站尋覽列：
-                @*<a href="/Home/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
                 <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                 <a href="@Url.Action("Notice", "Home")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
@@ -86,7 +41,6 @@
                     </li>
                 }
             </ul>
-
         </div>
     </article>
 
