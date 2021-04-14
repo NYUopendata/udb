@@ -6,7 +6,6 @@
 }
 @section css
 {
-
     <link href="~/Content/BootstrapCrad.css"  type="text/css" rel="stylesheet">
 }
 @section MainContent
@@ -17,7 +16,6 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id=Model.CITY_ID,City_name=Model.CITY_NAME })">@Model.CITY_NAME</a>
@@ -26,9 +24,7 @@
     <article>
         <div class="container table-responsive">
             <div id="pContent" class="cleanBoth">
-                <div class="h20"></div>
                 <section id="pBQbox">
-
                     <div class="cataArea qBox">
                         <div class="top"></div>
                         <div class="cnt">
@@ -50,14 +46,14 @@
                                         foreach (var item in Model.UniversityList)
                                         {
                                             <tr>
-                                                <td style="text-align:left">
+                                                <td>
                                                     @{if (item.UNIVERSITY_KIND == "Public")
                                                         { <p>公立</p>}
                                                         else
                                                         { <p>私立</p>}
                                                     }
                                                 </td>
-                                                <td style="text-align:left">
+                                                <td>
                                                     @{ switch (item.UNIVERSITY_TYPE)
                                                         {
                                                             case "Reg":
@@ -71,7 +67,7 @@
                                                                 break;
                                                         }}
                                                 </td>
-                                                <td style="text-align:left">
+                                                <td>
                                                     @Html.ActionLink(item.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "Area",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY
