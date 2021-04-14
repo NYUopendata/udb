@@ -1370,3 +1370,7 @@ font-size: 1.313rem !important;
 .relation-style {
 	min-height: 400px;
 }
+
+.list-type-none {
+	list-style-type: none;
+}

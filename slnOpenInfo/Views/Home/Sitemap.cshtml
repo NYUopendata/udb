@@ -1,23 +1,16 @@
 ﻿@{
     ViewBag.Title = "網站導覽";
-    //Layout = "~/Views/Shared/_LayoutDB.cshtml";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
 }
 
-
-
 @section MainContent
 {
-
-@*<link href="~/Content/Org.css" rel="stylesheet" />*@  
-@*<div class="select col-md-12">*@
     <div class="container">
         <div class="path">
             <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
                 :::
             </a>
             網站尋覽列：
-            @*<a href="/Home/Index">*@
             <a href="@Url.Action("Index", "OpenData")">
                 <i class="fa fa-home" aria-hidden="true"></i>
                 首頁
@@ -26,46 +19,6 @@
             <a href="@Url.Action("Sitemap", "Home")"><i class="fa fa-sitemap" aria-hidden="true"></i>網站導覽</a>
         </div>
     </div>
-
-@*<div class="container">    
-    <h3>無障礙操作說明</h3>
-    <div style="position:relative;">
-        <p>網站的主要樣版內容分為三大區塊： 1.網頁上方為本站主選單 2.網頁中間為主要內容區塊 3.網頁下方為本頁聯絡資訊</p>
-        <p>本網站的導盲磚﹝Accesskey,也稱為快速鍵﹞設定如下</p>
-        <p>
-            <div style="color:darkorchid">
-                <strong> Alt+U：</strong>
-                網頁上方為主導覽列，為本站主選單
-                <br />
-                <strong> Alt+C：</strong>
-                網頁中間為內容區，此區顯示網頁的主要資訊。
-                <br />
-                <strong>Alt+B：</strong>
-                網頁下方為其他資訊，為本頁聯絡資訊。
-                <br />
-                <strong>Alt+F4：</strong>
-                關閉視窗。
-                <br />
-            
-            </div>
-            <br />
-            <br />
-            
-         <p>※當本網站項目頁籤無法以滑鼠點選時，您可利用以下鍵盤操作方式瀏覽資料</p>
-        <div style="color:darkorchid">
-            <strong>Tab：</strong>
-            可利用Tab鍵跳至下一筆資料
-            <br />
-            <strong>Tab + Shift：</strong>
-            可利用Tab+Shift跳至上一筆資料
-            <br />
-        </div>
-           
-        <br /><br />        
-
-    </div>
-</div>*@
-
 
     <div class="container">
         <div class="select">
@@ -79,12 +32,10 @@
                 </li>
 
                 <li class="nav-header">
-                    @*<a href="@Url.Action("ReportCategories", "Report")">3.資訊查詢</a>*@
                     <a href="/ReportCategories">3.資訊查詢</a>
-                    <ul>
+                    <ul class="list-type-none">
                         <li>
                             <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })">學生類</a>
-
                         </li>
 
                         <li>
@@ -120,115 +71,9 @@
                 <li>
                     <a href="@Url.Action("RelationLink", "Home")">6.相關連結</a>
                 </li>
-
             </ul>
         </div>
     </div>
-
-
-    @*網站導覽(圖形版,但無RWD)*@
-    @*<div class="container">
-
-            <div class="OrgChart">
-                <ul>
-                    <li>
-                        <a href="/Home/Index">教育部大專校院校務資訊公開平臺</a>
-
-                        <ul>
-                            <li>
-                                <a href="/Home/Index">首頁</a>
-                            </li>
-
-                            <li>
-                                <a href="/Home/AboutProject">計畫緣起</a>
-                            </li>
-
-                            <li>
-                                <a href="/Form/AllFormList?RptType=教學面">校務資訊</a>
-                                <ul>
-                                    <li>
-                                        <a href="/Form/AllFormList?RptType=教學面">教學面</a>
-
-                                    </li>
-
-                                    <li>
-                                        <a href="/Form/AllFormList?RptType=學務面">學務面</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="/Form/AllFormList?RptType=財務面">財務面</a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <li>
-                                <a href="/Home/DataDownload?RptType=教學面">資料下載</a>
-                                <ul>
-                                    <li>
-                                        <a href="/Home/DataDownload?RptType=教學面">教學面</a>
-
-                                    </li>
-
-                                    <li>
-                                        <a href="/Home/DataDownload?RptType=學務面">學務面</a>
-                                    </li>
-
-                                    <li>
-                                        <a href="/Home/DataDownload?RptType=財務面">財務面</a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <li>
-                                <a href="/Home/Sitemap">網站導覽</a>
-                            </li>
-
-                            <li>
-                                <a href="/Home/RelationLink">相關連結</a>
-                            </li>
-
-                        </ul>
-
-                    </li>
-                </ul>
-            </div>
-
-        </div>*@
-
-    @*<div id="content" class="sitemap cleanBoth">
-            <div class="organize">
-
-                <div class="sitemapLogo"><img src="../Content/images/maplogo.gif" alt="大專校院校務資訊公開"></div>
-                <div class="sitemapLine"></div>
-
-                <div class="item">
-                    <div class="mainItem"><a href="/Home/AboutProject" title="計畫緣起">計畫緣起</a></div>
-                </div>
-
-                <div class="item">
-                    <div class="mainItem"><a href="/Form/FormIndex" title="校務資訊">校務資訊</a></div>
-                </div>
-
-                <div class="item">
-                    <div class="mainItem"><a href="/Home/DataDownload" title="其他下載">資料下載</a></div>
-                </div>
-
-                <div class="item last">
-                    <div class="mainItem"><a href="/Home/Sitemap" title="sitemap.html">網站導覽</a></div>
-                </div>
-
-                <div class="cleanBoth"></div>
-
-                <div class="item2box">
-                    <div class="sitemapLine"></div>
-                    <div class="listItem"><a href="/Form/FormIndex?RptType=教學面" title="教學面">教學面</a></div>
-                    <div class="listItem"><a href="/Form/FormIndex?RptType=學務面" title="學務面">學務面</a></div>
-                    <div class="listItem"><a href="/Form/FormIndex?RptType=財務面" title="財務面">財務面</a></div>
-                </div>
-            </div>
-
-        </div>*@
-
 }
 
 @section scripts
