@@ -4,23 +4,14 @@
 
 @model IP_Web.Service.System.ViewModel.UniversitybyISCEDViewModel
 
-@*@model LayoutModel*@
-
 @{
     ViewBag.Title = "以領域查詢-" + ViewBag.Class_Name + "細學類";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
-    //ViewBag.Title = "Index";
-    string Dep = "學門";
-    string Class = "學類";
 
-    string sWCAG_Year = "Year";
-    string sWCAG_Sch = "School";
-    string sWCAG_Dname = "Department_Name";
-    string sWCAG_Sysname = "System_Name";
-    string sWCAG_Stucount = "Student_Count";
-    string sWCAG_Unkind = "University_Kind";
-    string sWCAG_Untype = "University_Type";
-    string sWCAG_Unname = "University_Name";
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
 }
 
 @section MainContent
@@ -44,14 +35,9 @@
 
                 <thead>
                     <tr>
-                        <th class="kiketable-th">設立別</th>
-                        <th class="kiketable-th">學校類別</th>
-                        <th class="kiketable-th">學校名稱</th>
-                        @*<th class="kiketable-th">學類名稱</th>*@
-                        @*<th class="kiketable-th">系所名稱</th>
-                            <th class="kiketable-th">系所數</th>*@
-                        @*<th class="kiketable-th">學制</th>
-                            <th class="kiketable-th">學校網址</th>*@
+                        <th id="@sWCAG_BuildType">設立別</th>
+                        <th id="@sWCAG_UniversityType">學校類別</th>
+                        <th id="@sWCAG_UniversityName">學校名稱</th>
                     </tr>
                 </thead>
 
@@ -62,16 +48,15 @@
                         foreach (var item in Model.GetFinUniversitybyISCEDList)
                         {
                             <tr>
-                                <td style="text-align:left">
+                                <td headers="@sWCAG_BuildType">
                                     @item.BUILD_TYPE_NAME
                                 </td>
 
-                                <td style="text-align:left">
+                                <td headers="@sWCAG_UniversityType">
                                     @item.UNIVERSITY_TYPE_NAME
                                 </td>
 
-                                <td style="text-align:left">
-
+                                <td headers="@sWCAG_UniversityName">
                                     @*學類*@
                                     @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
                                    CardType = "ISCED",
@@ -83,7 +68,6 @@
                                }, new { title = @item.UNIVERSITY_NAME })
                                 </td>
                             </tr>
-
                         }
                     }
                 </tbody>
@@ -97,27 +81,9 @@
 
     <script language="javascript" type="text/javascript">
 
-        //$(function () {
-        //    $('.cnt ul li a').darkTooltip();
-        //});
-
         function SetRoot(id) {
-
-            //var $body = "";
-
-            //if (window.opera == true)
-            //{
-            //    alert('opera');
-            //}
-            //else
-            //{
-            //    alert('none opera');
-            //}
-
             //linux opera broswer
             var $body = (window.opera) ? (document.compatMode == "CSS1Compat" ? $('html') : $('body')) : $('html,body');
-
-            //alert(id);
 
             if (id >= 14) {
                 $body.animate({
@@ -128,5 +94,4 @@
             return false;
         }
     </script>
-
 }
