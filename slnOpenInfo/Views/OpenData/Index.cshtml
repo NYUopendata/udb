@@ -113,7 +113,6 @@
                                     }
                                 </section>
                             </div>
-                            @*@Html.Partial("_StatISCEDList", Model)*@
                         </div>
                         <div id="School_List" class="tab-pane fade">
                             <table id="schooltree" class="table">
@@ -266,7 +265,7 @@
                                                         <ul>
                                                             @foreach (var PrivateRel in Model.UniversityList)
                                                             {
-                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
+                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel")
                                                                 {
                                                                     <li>
                                                                         @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
