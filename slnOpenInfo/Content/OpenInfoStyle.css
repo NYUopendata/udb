@@ -1374,3 +1374,7 @@ font-size: 1.313rem !important;
 .list-type-none {
 	list-style-type: none;
 }
+
+.glyphicon {
+	font-family: '微軟正黑體', 'Glyphicons Halflings';
+}
