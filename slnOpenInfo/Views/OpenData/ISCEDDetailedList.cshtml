@@ -2,12 +2,10 @@
 @using OpenData.Models
 @using IP_Web.Service.System.ViewModel;
 @model StatIscedViewModel
-@*@model LayoutModel*@
 
 @{
     ViewBag.Title = "以領域查詢-" + Model.CHT_NAME + "學門";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
-    //ViewBag.Title = "Index";
     string Dep = "學門";
     string Class = "學類";
 }
@@ -20,7 +18,6 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="/OpenData/Index"><i class="fa fa-home" aria-hidden="true"></i>首頁</a>*@
             <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId=Model.ISCED_ID })">@(Model.CHT_NAME)學門</a>
@@ -43,7 +40,7 @@
                             @foreach (var MoreDetailed in Detailed.DetailedList)
                             {
                                 @*細學類*@
-                                <li class="list-group-item" style="float: left;margin-left:15px;">
+                                <li class="list-group-item ml-3 pull-left">
                                     @Html.ActionLink(MoreDetailed.CHT_NAME, "FindUniversityByISCED", "OpenData"
                                                    , new { ISCED = "ISCED", DiscplineId = Model.ISCED_ID, DiscplineName = Model.CHT_NAME, ClassId = MoreDetailed.ISCED_ID, ClassName = MoreDetailed.CHT_NAME }
                                                    , new
