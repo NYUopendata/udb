@@ -1,11 +1,9 @@
 ﻿<div class="row">
     <div class="col-lg-12">
         <div class="panel-group">
-
             <div class="panel panel-info ">
                 <div class="panel-heading">
                     @RenderSection("ResultheadingContent", required: false)
-                    @*<h3 class="panel-title">表冊群組設定</h3>*@
                 </div>
                 <div class="panel-body">
                     <div class="dataTables_wrapper form-inline dt-bootstrap no-footer">
@@ -20,10 +18,6 @@
                                     @{
                                         string PageSize = "請選擇";
                                         if (Model.DataList != null)
-                                        //{
-                                        //    PageSize = ViewData["PageSize"].ToString();
-                                        //}
-                                        //else
                                         {
                                             PageSize = Model.DataList.PageSize.ToString();
                                         }
@@ -60,19 +54,8 @@
                             </div>
                         </div>
                         @RenderSection("DefinitionContent", required: false)
-                    <div>
-                    </div>
-                        @*<div class="well">*@
-                        @*<h4>表冊定義</h4>*@
-
-                        @*</div>*@
-                        @*@Html.Partial(Model.DisplayForm, Model)*@
                     </div>
                 </div>
-                @*<div class="panel-footer">
-
-                        Html.Pager(Model).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
-                    </div>*@
             </div>
         </div>
     </div>
