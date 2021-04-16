@@ -2286,12 +2286,10 @@
     <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
-    <Content Include="Views\Historical\DataDownload_From_106.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList.cshtml" />
-    <Content Include="Views\Historical\Index.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceList.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdParticipationFilter.cshtml" />
