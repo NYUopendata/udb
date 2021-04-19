@@ -154,7 +154,10 @@ namespace IP_Web.Service.System
                 if (IsExistUser(UserId, OldPassword))
                 {
                     if (IsResetPassWordSuccess(UserId, ConfirmPassword))
+                    {
+                        ResetErrorTimes(UserId);
                         ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
+                    }
                 }
                 else
                     ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "舊密碼錯誤，請重新確認" });
@@ -194,7 +197,18 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            bool IsExist = base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y"));
+            bool IsExist = false;
+            if (base.GetAll().Any(x=>x.USER_ID.Equals(UserId) && x.ACTIVE=="Y"))
+            {
+                if(base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y")))
+                {
+                    IsExist = true;
+                }
+                else
+                {
+                    UpdateErrorTimes(UserId);
+                }
+            }
             return IsExist;
         }
 
@@ -243,6 +257,36 @@ namespace IP_Web.Service.System
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser);
 
+        }
+
+        public bool UpdateErrorTimes(string userId)
+        {
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
+            if (objUser.ERROR_TIMES<3)
+            {
+                objUser.ERROR_TIMES = objUser.ERROR_TIMES + 1;
+            }
+            if(objUser.ERROR_TIMES==3)
+            {
+                objUser.ACTIVE = "N";
+            }
+            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            return base.Update(objUser).Success;
+
+        }
+
+        public bool ResetErrorTimes(string userId)
+        {
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId);
+            objUser.ERROR_TIMES = 0;
+            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            return base.Update(objUser).Success;
         }
     }
 }
