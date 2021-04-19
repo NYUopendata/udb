@@ -155,7 +155,6 @@ namespace IP_Web.Service.System
                 {
                     if (IsResetPassWordSuccess(UserId, ConfirmPassword))
                     {
-                        ResetErrorTimes(UserId);
                         ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
                     }
                 }
@@ -215,11 +214,13 @@ namespace IP_Web.Service.System
         private bool IsResetPassWordSuccess(string UserId, string PassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.USER_SERIAL_KEY++;
             objUser.PASSWORD = Password.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            objUser.ERROR_TIMES = 0;
+            objUser.ACTIVE = "Y";
             return base.Update(objUser).Success;
         }
 
@@ -264,29 +265,18 @@ namespace IP_Web.Service.System
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
             if (objUser.ERROR_TIMES<3)
             {
-                objUser.ERROR_TIMES = objUser.ERROR_TIMES + 1;
+                objUser.ERROR_TIMES++;
             }
             if(objUser.ERROR_TIMES==3)
             {
                 objUser.ACTIVE = "N";
             }
-            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.USER_SERIAL_KEY++;
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser).Success;
 
-        }
-
-        public bool ResetErrorTimes(string userId)
-        {
-            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId);
-            objUser.ERROR_TIMES = 0;
-            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
-            objUser.TRX_DATE = IPEntities.GetSysDateTime();
-            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
-            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
-            return base.Update(objUser).Success;
         }
     }
 }
