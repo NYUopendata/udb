@@ -30,5 +30,7 @@ namespace IP_Web.Service.System.Interface
         Result SendAlarmNotify(string UserId);
 
         Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword);
+
+        bool UpdateErrorTimes(string userId);
     }
 }

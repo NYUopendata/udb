@@ -154,7 +154,9 @@ namespace IP_Web.Service.System
                 if (IsExistUser(UserId, OldPassword))
                 {
                     if (IsResetPassWordSuccess(UserId, ConfirmPassword))
+                    {
                         ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "密碼修改成功，下次登入後請使用新密碼" });
+                    }
                 }
                 else
                     ResultList.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "舊密碼錯誤，請重新確認" });
@@ -194,18 +196,31 @@ namespace IP_Web.Service.System
 
         public bool IsExistUser(string UserId, string Password)
         {
-            bool IsExist = base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y"));
+            bool IsExist = false;
+            if (base.GetAll().Any(x=>x.USER_ID.Equals(UserId) && x.ACTIVE=="Y"))
+            {
+                if(base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y")))
+                {
+                    IsExist = true;
+                }
+                else
+                {
+                    UpdateErrorTimes(UserId);
+                }
+            }
             return IsExist;
         }
 
         private bool IsResetPassWordSuccess(string UserId, string PassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
-            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            objUser.USER_SERIAL_KEY++;
             objUser.PASSWORD = Password.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            objUser.ERROR_TIMES = 0;
+            objUser.ACTIVE = "Y";
             return base.Update(objUser).Success;
         }
 
@@ -242,6 +257,25 @@ namespace IP_Web.Service.System
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser);
+
+        }
+
+        public bool UpdateErrorTimes(string userId)
+        {
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
+            if (objUser.ERROR_TIMES<3)
+            {
+                objUser.ERROR_TIMES++;
+            }
+            if(objUser.ERROR_TIMES==3)
+            {
+                objUser.ACTIVE = "N";
+            }
+            objUser.USER_SERIAL_KEY++;
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            return base.Update(objUser).Success;
 
         }
     }

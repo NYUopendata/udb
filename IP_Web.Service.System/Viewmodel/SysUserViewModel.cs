@@ -111,6 +111,9 @@ namespace IP_Web.Service.System.ViewModel
         [RegularExpression(@"(\S)+", ErrorMessage = "不可空白")]
         public string FIRST_TIME { get; set; }
 
+        [Display(Name ="錯誤次數")]
+        public int ERROR_TIMES { get; set; }
+
         public virtual IPagination<SYS_B_USER> Userlist { get; set; }
     }
 }

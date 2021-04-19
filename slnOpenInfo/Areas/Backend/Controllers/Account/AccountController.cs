@@ -79,7 +79,12 @@ namespace OpenData.Areas.Backend.Controllers.Account
             }
             else
             {
-                ModelState.AddModelError("", "帳號密碼不符，請確認是否輸入正確");
+                var errorUser =_sysUserService.GetSingle(x => x.USER_ID ==model.Email);
+                if(errorUser!=null && errorUser.ERROR_TIMES==3)
+                    ModelState.AddModelError("", "帳號密碼輸入錯誤已累計3次，已將帳號鎖定，請重新聯繫作業小組解除鎖定");
+                else
+                    ModelState.AddModelError("", "帳號密碼不符，請確認是否輸入正確");
+
                 return View(model);
             }
 

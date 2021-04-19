@@ -192,7 +192,7 @@
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -803,8 +803,8 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP_108_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP_109_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -1873,6 +1873,7 @@
           <Property Name="ORGAN_ID" Type="varchar" MaxLength="8" />
           <Property Name="ORGAN_NAME" Type="varchar" MaxLength="100" />
           <Property Name="PWD" Type="varchar" MaxLength="100" />
+          <Property Name="ERROR_TIMES" Type="int" />
         </EntityType>
         <EntityType Name="SYS_B_USER_GROUP">
           <Key>
@@ -2302,7 +2303,7 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEST">
           <Key>
             <PropertyRef Name="TEACHER_NAME" />
@@ -2312,7 +2313,7 @@
           <Property Name="EXPERTISE" Type="nvarchar" MaxLength="150" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_AUDIT_FORM_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_AUDIT_FORM_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_FORM_VIEW">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -2347,7 +2348,7 @@
           <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
           <Key>
             <PropertyRef Name="ERROR_ID" />
@@ -2369,7 +2370,7 @@
           <Property Name="REPORT_SEQ" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2397,7 +2398,7 @@
           <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_108_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
             <PropertyRef Name="STATUS" />
@@ -3686,6 +3687,7 @@
           <Property Name="ORGAN_ID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
           <Property Name="ORGAN_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="PWD" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ERROR_TIMES" Type="Int32" />
         </EntityType>
         <EntityType Name="SYS_B_USER_GROUP">
           <Key>
@@ -6278,6 +6280,7 @@
           <EntitySetMapping Name="SYS_B_USER">
             <EntityTypeMapping TypeName="IPModel.SYS_B_USER">
               <MappingFragment StoreEntitySet="SYS_B_USER">
+                <ScalarProperty Name="ERROR_TIMES" ColumnName="ERROR_TIMES" />
                 <ScalarProperty Name="PWD" ColumnName="PWD" />
                 <ScalarProperty Name="ORGAN_NAME" ColumnName="ORGAN_NAME" />
                 <ScalarProperty Name="ORGAN_ID" ColumnName="ORGAN_ID" />
