@@ -2689,11 +2689,6 @@
     <Folder Include="bower_components\datatables.net-bs\css\" />
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
-    <Folder Include="Views\Download\" />
-    <Folder Include="Views\FilterFormBase\" />
-    <Folder Include="Views\MasterFormBase\" />
-    <Folder Include="Views\ReportBase\" />
-    <Folder Include="Views\SirdFullTeacherArrears\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">
