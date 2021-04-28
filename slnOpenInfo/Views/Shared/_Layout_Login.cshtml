@@ -8,9 +8,7 @@
     <meta name="description" content="教育部大專校院校務資訊公開平臺">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
     <title>@ViewBag.Title</title>
-    @*<link href="~/Content/ModernBusiness.css" rel="stylesheet">*@
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
-    @*@Styles.Render("~/Content/css")*@
     <link href="~/Content/Query.css" type="text/css" rel="stylesheet">
     @*自訂的css樣式表*@
     <link href="~/Content/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
@@ -21,13 +19,8 @@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
-    @*@Scripts.Render("~/bundles/JS_scrolltabs")*@
-    @*@Styles.Render("~/Content/CSS_scrolltabs")*@
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
 
-    @*@Scripts.Render("~/bundles/modernizr")
-        @Scripts.Render("~/bundles/jquery")
-            @Scripts.Render("~/bundles/bootstrap")*@
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
       (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -47,16 +40,11 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    @*<button type="button" class="close" data-dismiss="modal">&times;</button>*@
                     <h4 class="modal-title">資料處理中，請稍待…</h4>
                 </div>
                 <div class="modal-body">
-                    @*<p>Some text in the modal.</p>*@
-                    <div class="loader" style="margin:0px auto;"></div>
+                    <div class="loader my-0 mx-auto"></div>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
 
         </div>
@@ -74,9 +62,6 @@
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
 
         </div>
@@ -93,9 +78,6 @@
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
 
         </div>
@@ -112,27 +94,16 @@
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                     </button>
-                    @*<a class="navbar-brand" href="/OpenData/Index">
-                            <img style="display:inline; vertical-align: bottom;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/ROC_Ministry_of_Education_Seal.svg/40px-ROC_Ministry_of_Education_Seal.svg.png" class="img-responsive" alt="教育部圖徽" title="教育部圖徽">
-                            教育部大專校院校務資訊公開平臺
-                        </a>*@
                 </div>
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="/Index" style="">
+                        <a href="/Index">
                             <i class="fa fa-home" aria-hidden="true"></i>
                             @*new首頁*@
                             @*學門查詢*@
                             首頁
                         </a>
                     </li>
-                    @*<li>
-                            <a href="/Notice">
-                                <i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i>
-                                公告
-                            </a>
-                        </li>*@
-
                     <li>
                         <a href="/Sitemap">
                             <i class="fa fa-sitemap" aria-hidden="true"></i>
@@ -164,19 +135,11 @@
     <!-- Header Carousel -->
     <header id="myCarousel" class="carousel slide">
         <!-- Indicators -->
-        @*<ol class="carousel-indicators">
-                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-            </ol>*@
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
-            <div class="active item" style="background: none repeat scroll 0% 0% #000000">
+            <div class="active item banner-style">
                 <a href="/Index"><img src="~/Images/banner.jpg" alt="大專校院校務資訊公開banner" /></a>
-
-                @*<img width="1700" height="500" alt="" src="/cmsimages/0/globe---Copy.png" style="margin: auto" />*@
             </div>
-            @*<div class="item active">
-                    <img src="~/Content/Ulist/Images/banner.jpg" class="center-block img-responsive" alt="大學校院校務資訊公開" , tabindex=5>
-                </div>*@
         </div>
     </header>
 
@@ -191,7 +154,7 @@
     <div class="row">
         <nav class="background-midnight col-md-12">
             <div class="container">
-                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" style="color:white;" title="網頁下方為本頁聯絡資訊">
+                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" class="text-white" title="網頁下方為本頁聯絡資訊">
                     :::
                 </a>
                 <div class="row">

@@ -65,171 +65,54 @@
                             <div class="table-responsive">
                                 <section id="pBQ">
                                     <h2 class="indexTabPageTextSize">領域</h2>
-                                    @*第一區領域*@
-                                    <div class="box cleanBoth">
-                                        @{
-                                            int i = 1;
-                                            int j = 3;
-                                            int k = 6;
-                                            int l = 9;
-                                            int classcnt = 1;
-                                        }
-
-                                        @foreach (var item in (Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct().Skip(0).Take(3)))
+                                    @{
+                                        int i = 1;
+                                        var itemList = Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct();
+                                        int levelCount = 3;
+                                        int maxLevel = Convert.ToInt32(Math.Ceiling(Convert.ToDouble(itemList.Count()) / levelCount));
+                                        int fillUpCount = maxLevel * levelCount - itemList.Count();
+                                        for (int nowLevel = 0; nowLevel < maxLevel; nowLevel++)
                                         {
+                                            <div class="box">
+                                            @{ 
+                                                foreach (var item in itemList.Skip(nowLevel * levelCount).Take(levelCount))
+                                                {
+                                                    <div class="@string.Format("cataP0{0}", i)">
+                                                        @*領域名稱*@
+                                                        <h3><span></span>@item.CHT_NAME.ToString()</h3>
 
-                                            //i處理div class格式
-                                            <div class="@string.Format("cataP0{0}", i)">
-
-                                                @*領域名稱*@
-                                                <h3>
-                                                    <span></span>@item.CHT_NAME.ToString()
-                                                </h3>
-
-                                                @*領域ID*@
-                                                <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
-
-                                                    @*學門*@
-                                                    @foreach (var displine in (Model.StatISCEDLevel2))
-                                                    {
-                                                        if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
-                                                        {
-                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
-                                                       , new { ISCEDId = displine.ISCED_ID }
-                                                       , new
-                                                       {
-                                                           title = displine.CHT_NAME,
-                                                           data_toggle = "popover",
-                                                           data_trigger = "hover",
-                                                           data_content = displine.COMMENT,
-                                                       })
-                                                        }
-                                                    }
-                                                </div>
+                                                        @*領域ID*@
+                                                        <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
+                                                            @*學門*@
+                                                            @foreach (var displine in (Model.StatISCEDLevel2))
+                                                            {
+                                                                if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
+                                                                {
+                                                                    @Html.ActionLink(
+                                                                        displine.CHT_NAME
+                                                                        , "ISCEDDetailedList"
+                                                                        , "OpenData"
+                                                                        , new { ISCEDId = displine.ISCED_ID }
+                                                                        , new
+                                                                        {
+                                                                            title = displine.CHT_NAME,
+                                                                            data_toggle = "popover",
+                                                                            data_trigger = "hover",
+                                                                            data_content = displine.COMMENT,
+                                                                        }
+                                                                    )
+                                                                }
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    i++;
+                                                }
+                                            }
                                             </div>
-
-                                            i++;
                                         }
-                                    </div>
-
-                                    @*第二區領域*@
-                                    <div class="box cleanBoth">
-                                        @foreach (var item in (Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct().Skip(3).Take(3)))
-                                        {
-
-                                            //i處理div class格式
-                                            <div class="@string.Format("cataP0{0}", i)">
-
-                                                @*領域名稱*@
-                                                <h3>
-                                                    <span></span>@item.CHT_NAME.ToString()
-                                                </h3>
-
-                                                @*領域ID*@
-                                                <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
-
-                                                    @*學門*@
-                                                    @foreach (var displine in (Model.StatISCEDLevel2))
-                                                    {
-                                                        if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
-                                                        {
-                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
-                                                       , new { ISCEDId = displine.ISCED_ID }
-                                                       , new
-                                                       {
-                                                           title = displine.CHT_NAME,
-                                                           data_toggle = "popover",
-                                                           data_trigger = "hover",
-                                                           data_content = displine.COMMENT,
-                                                       })
-                                                        }
-                                                    }
-                                                </div>
-                                            </div>
-
-                                            i++;
-                                        }
-                                    </div>
-
-                                    @*第三區領域*@
-                                    <div class="box cleanBoth">
-                                        @foreach (var item in (Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct().Skip(6).Take(3)))
-                                        {
-
-                                            //i處理div class格式
-                                            <div class="@string.Format("cataP0{0}", i)">
-
-                                                @*領域名稱*@
-                                                <h3>
-                                                    <span></span>@item.CHT_NAME.ToString()
-                                                </h3>
-
-                                                @*領域ID*@
-                                                <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
-
-                                                    @*學門*@
-                                                    @foreach (var displine in (Model.StatISCEDLevel2))
-                                                    {
-                                                        if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
-                                                        {
-                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
-                                                       , new { ISCEDId = displine.ISCED_ID }
-                                                       , new
-                                                       {
-                                                           title = displine.CHT_NAME,
-                                                           data_toggle = "popover",
-                                                           data_trigger = "hover",
-                                                           data_content = displine.COMMENT,
-                                                       })
-                                                        }
-                                                    }
-                                                </div>
-                                            </div>
-
-                                            i++;
-                                        }
-                                    </div>
-
-                                    @*第四區領域*@
-                                    <div class="box cleanBoth">
-                                        @foreach (var item in (Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct().Skip(9).Take(3)))
-                                        {
-
-                                            //i處理div class格式
-                                            <div class="@string.Format("cataP0{0}", i)">
-
-                                                @*領域名稱*@
-                                                <h3>
-                                                    <span></span>@item.CHT_NAME.ToString()
-                                                </h3>
-
-                                                @*領域ID*@
-                                                <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
-                                                    @*學門*@
-                                                    @foreach (var displine in (Model.StatISCEDLevel2))
-                                                    {
-                                                        if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
-                                                        {
-                                                            @Html.ActionLink(displine.CHT_NAME, "ISCEDDetailedList", "OpenData"
-                                                       , new { ISCEDId = displine.ISCED_ID }
-                                                       , new
-                                                       {
-                                                           title = displine.CHT_NAME,
-                                                           data_toggle = "popover",
-                                                           data_trigger = "hover",
-                                                           data_content = displine.COMMENT,
-                                                       })
-                                                        }
-                                                    }
-                                                </div>
-                                            </div>
-
-                                            i++;
-                                        }
-                                    </div>
+                                    }
                                 </section>
                             </div>
-                            @*@Html.Partial("_StatISCEDList", Model)*@
                         </div>
                         <div id="School_List" class="tab-pane fade">
                             <table id="schooltree" class="table">
@@ -382,7 +265,7 @@
                                                         <ul>
                                                             @foreach (var PrivateRel in Model.UniversityList)
                                                             {
-                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel" /*&& PrivateTech.UNIVERSITY_TYPE == "Tech"*/)
+                                                                if (PrivateRel.UNIVERSITY_TYPE == "Rel")
                                                                 {
                                                                     <li>
                                                                         @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {

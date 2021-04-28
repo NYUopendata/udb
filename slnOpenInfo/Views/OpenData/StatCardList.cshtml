@@ -14,7 +14,6 @@
 
 @section MainContent
 {
-
     @{
         string Header = Model.Parameter.UniversityName;
         string[] reportType = { "Student", "Teacher", "Research", "School", "Finance" };
@@ -26,7 +25,6 @@
         {
             Header = string.Format("{0}-{1}細學類", Model.Parameter.UniversityName, Model.Parameter.IscedName);
         }
-
     }
 
     <div class="container">
@@ -35,7 +33,6 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             @if (!string.IsNullOrEmpty(Model.Parameter.EduSystemName) && !Model.Parameter.EduSystemName.Equals("N"))
             {
                 <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
@@ -62,8 +59,6 @@
             }
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="#"> 統計資訊一覽</a>
-            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
         </div>
     </div>
     <article>
@@ -130,7 +125,7 @@
                                                     @foreach (StatCard item in list)
                                                     {
                                                         <div class="col-md-4 mb-4 partialContents" id="@item.ReportName" data-url="@Url.Action("TourCard", item.ReportName, new { Card = "Parameter", Parameter =ParameterTranslate.Serialize(Model.Parameter) })">
-                                                            <div class="loader keyframes" style="margin:0px auto;margin-top: 25%;"></div>
+                                                            <div class="loader keyframes loader-style"></div>
                                                         </div>
                                                     }
                                                 </div>
@@ -145,9 +140,6 @@
                         </div>
                     </div>
                 </div>
-                @*<div class="panel panel-default">
-                        <div class="panel-body">Panel Content</div>
-                    </div>*@
             </div>
         </div>
     </article>
@@ -170,7 +162,6 @@
                 var url = $(item).data("url");
                 var position = $(item).data("controller");
                 if (url && url.length > 0) {
-                    //$(item).load(url);
                     $.ajax({
                         url: url,
                         type: "GET",
@@ -184,13 +175,10 @@
                     });
                 }
             })
-            //handlebutton();
         });
 
         function handlebutton() {
             $("a[data-modal]").on("click", function (e) {
-                // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
-                //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
                 e.preventDefault();
                 $("#CardModalDialog").show();
                 $('#CardModalContent').load(this.href, function () {
@@ -200,7 +188,6 @@
                     }, 'show');
                     $("#CardModal").on('hidden.bs.modal', function () {
                         $("#CardModalDialog").removeAttr("style").hide();
-                        //$("#EditFormModalDialog").attr("style", "display:none");
                     });
                     bindForm(this);
 
@@ -210,7 +197,6 @@
         }
         function bindForm(dialog) {
             $('form', dialog).submit(function () {
-                var test = $(this).serialize();
                 $.ajax({
                     url: this.action,
                     type: this.method,
@@ -219,8 +205,6 @@
                         if (result.success) {
                             $('#CardModal').modal('hide');
                             window.location.href = result.url;
-                            //$('#replacetarget').load(result.url);
-                            //  Load data from the server and place the returned HTML into the matched element
                         } else {
                             $('#CardModalContent').html(result);
                             bindForm(dialog);
