@@ -2061,6 +2061,8 @@
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Images\banner_short.jpg" />
+    <Content Include="Images\hot.svg" />
+    <Content Include="Images\new.svg" />
     <Content Include="Images\watermark.jpg" />
     <Content Include="Images\watermark.png" />
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.js" />
