@@ -12,8 +12,6 @@
 
 }
 
-@*<link href="~/Content/BootstrapCrad.css" rel="stylesheet">*@
-    }
 @section MainContent
 {
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
@@ -30,9 +28,6 @@
             <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })">@Model.RptType</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index",@Model.ControllerName)">@Model.FormName</a>
-
-            @*<i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="/Home/DataDownload?RptType=@sRptType"><i class="fa fa-download" aria-hidden="true"></i> 資料下載</a>*@
         </div>
     </div>
     <div class="row">
@@ -64,7 +59,6 @@
     $(function () {
         $.ajaxSetup({ cache: false });
         handledropdown();
-        //handlebutton();
     });
 
      function handledropdown() {
@@ -87,7 +81,6 @@
             } else {
                 AjaxPaging("&" + pageindex);
             }
-
         });
     }
 
@@ -128,7 +121,6 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
-                //handlebutton();
                 handledropdown();
             }
         });
@@ -139,7 +131,6 @@
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
             data: {
-                //Filter: Filter,
                 PageSize: PageSize,
                 PageNumber: 1,
                 FilterParameters: GetFilterValue(1)
@@ -150,7 +141,6 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
-                //handlebutton();
                 handledropdown();
             }
         });
@@ -183,7 +173,6 @@
     //各表冊資料查詢鈕(放大鏡的圖示)
     function QueryData() {
         $('#DataProcessModal').modal('show');
-
     }
     //匯出
     function ExportFile(exportType) {
@@ -208,7 +197,6 @@
                                        { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
 
                 }
-                //+ '&filename=' + response.FileName;
                 //成功的話
                 $('#DataProcessModal').modal('hide');
             },

@@ -8,9 +8,7 @@
     <meta name="description" content="教育部大專校院校務資訊公開平臺">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
     <title>@ViewBag.Title</title>
-    @*<link href="~/Content/ModernBusiness.css" rel="stylesheet">*@
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
-    @*@Styles.Render("~/Content/css")*@
     <link href="~/Content/Query.css" type="text/css" rel="stylesheet">
     @*自訂的css樣式表*@
     <link href="~/Content/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
@@ -19,13 +17,8 @@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
-    @*@Scripts.Render("~/bundles/JS_scrolltabs")*@
-    @*@Styles.Render("~/Content/CSS_scrolltabs")*@
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
 
-    @*@Scripts.Render("~/bundles/modernizr")
-        @Scripts.Render("~/bundles/jquery")
-            @Scripts.Render("~/bundles/bootstrap")*@
     <script>
         (function (i, s, o, g, r, a, m) {
             i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
@@ -58,16 +51,11 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    @*<button type="button" class="close" data-dismiss="modal">&times;</button>*@
                     <h4 class="modal-title">資料處理中，請稍待…</h4>
                 </div>
                 <div class="modal-body">
-                    @*<p>Some text in the modal.</p>*@
-                    <div class="loader" style="margin:0px auto;"></div>
+                    <div class="loader mx-auto my-0"></div>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
         </div>
     </div>
@@ -84,9 +72,6 @@
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
         </div>
     </div>
@@ -102,9 +87,6 @@
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
                 </div>
-                @*<div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    </div>*@
             </div>
         </div>
     </div>
@@ -120,16 +102,12 @@
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                     </button>
-                    @*<a class="navbar-brand" href="/OpenData/Index">
-                            <img style="display:inline; vertical-align: bottom;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/ROC_Ministry_of_Education_Seal.svg/40px-ROC_Ministry_of_Education_Seal.svg.png" class="img-responsive" alt="教育部圖徽" title="教育部圖徽">
-                            教育部大專校院校務資訊公開平臺
-                        </a>*@
                 </div>
                 <ul class="nav navbar-nav navbar-right">
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li>
-                            <a href="/Index" style="">
+                            <a href="/Index">
                                 <i class="fa fa-home" aria-hidden="true"></i>
                                 @*new首頁*@
                                 @*學門查詢*@
@@ -137,14 +115,6 @@
                             </a>
                         </li>
                     }
-
-
-                    @*<li>
-                            <a href="/Notice">
-                                <i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i>
-                                公告
-                            </a>
-                        </li>*@
 
                     <li>
                         <a href="/Sitemap">
@@ -165,26 +135,6 @@
                             連絡我們
                         </a>
                     </li>
-                    @*<li>
-                            @Html.Partial("_LoginPartial")
-                        </li>*@
-                    @*<li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">資料查詢<b class="caret"></b></a>
-                            <ul class="dropdown-menu">
-                                <li>
-                                    <a href="/Ulist/Query">快速查詢</a>
-                                </li>
-                                <li>
-                                    <a href="/Ulist/Query">進階查詢</a>
-                                </li>
-                                <li><a href="/Ulist/Query">教師查詢</a></li>
-                                <li><a href="/Ulist/Discipline">以學門查詢</a></li>
-                                <li><a href="/Ulist/Area">以地區查詢</a></li>
-                            </ul>
-                        </li>*@
-
-                    @*<li><a href="/Ulist/UniversityMap">大學校院分佈圖</a></li>
-                        <li><a href="/Ulist/Download">相關下載</a></li>*@
                 </ul>
             </div>
             <!-- /.navbar-collapse -->
@@ -194,23 +144,15 @@
     <!-- Header Carousel -->
     <header id="myCarousel" class="carousel slide">
         <!-- Indicators -->
-        @*<ol class="carousel-indicators">
-                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-            </ol>*@
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
-            <div class="active item" style="background: none repeat scroll 0% 0% #ffffff">
+            <div class="active item banner-style">
                 <a href="/Index"><img src="~/Images/banner.jpg" alt="大專校院校務資訊公開banner" /></a>
-
-                @*<img width="1700" height="500" alt="" src="/cmsimages/0/globe---Copy.png" style="margin: auto" />*@
             </div>
-            @*<div class="item active">
-                    <img src="~/Content/Ulist/Images/banner.jpg" class="center-block img-responsive" alt="大學校院校務資訊公開" , tabindex=5>
-                </div>*@
         </div>
     </header>
 
-    <nav class="navbar navbar-default" role="navigation" style="margin-bottom: 0px">
+    <nav class="navbar navbar-default mb-0" role="navigation">
         <div class="container text-center">
             <div class="navbar-header">
                 <a class="navbar-brand" accesskey="U" href="#Top_Brick" id="Top_Brick" title="網頁上方為本站主選單">
@@ -220,16 +162,9 @@
             <div id="navbar" class="navbar-collapse">
                 <ul class="nav navbar-nav">
                     <li><a class="navbar-brand" href="/Introduction"><i class="fa fa-book" aria-hidden="true"></i>資訊介紹</a></li>
-                    @*<li><a class="navbar-brand" href="/Form/AllFormList?RptType=教學面"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>校務資訊查詢</a></li>*@
                     <li><a class="navbar-brand" href="/ReportCategories"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
-
                     <li><a class="navbar-brand" href="/Historical"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
-
-                    @*<li><a class="navbar-brand" href="/Historical"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊</a></li>*@
-
                     <li><a class="navbar-brand" href="/Notice"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
-
-                    @*<li><a class="navbar-brand" href="/Home/DataDownload?RptType=教學面"><i class="fa fa-download" aria-hidden="true"></i>資訊表單下載</a></li>*@
                     <li><a class="navbar-brand" href="/RelationLink"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a></li>
                 </ul>
             </div>
@@ -241,157 +176,23 @@
     <!-- Page Content -->
     <div class="container">
         <!-- Marketing Icons Section -->
-
         @RenderSection("MainContent", required: false)
 
-        @*<div class="modal fade" id="myModal" role="dialog">
-                <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title">Modal Header</h4>
-                        </div>
-                        <div class="modal-body">
-                            <p>This is a large modal.</p>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>*@
         <!-- Footer -->
     </div>
     <div class="modal fade" id="EditFormModal" role="dialog">
         <div class="modal-dialog modal-lg" id="EditFormModalDialog">
             <div class="modal-content" id='EditFormModalContent'>
-                @*<div id='EditFormModalContent'></div>*@
             </div>
         </div>
     </div>
     <br />
     <div class="row">
         <nav class="background-midnight col-md-12">
-            @*<div class="col-md-2 col-md-offset-2">
-                    <h3 class="page-header">出版品</h3>
-                    <div id="carousel" class="carousel slide" data-ride="carousel">
-                        <!-- Menu -->
-                        <ol class="carousel-indicators">
-                            <li data-target="#carousel" data-slide-to="0" class="active"></li>
-                            <li data-target="#carousel" data-slide-to="1"></li>
-                            <li data-target="#carousel" data-slide-to="2"></li>
-                            <li data-target="#carousel" data-slide-to="3"></li>
-                            <li data-target="#carousel" data-slide-to="4"></li>
-                            <li data-target="#carousel" data-slide-to="5"></li>
-                        </ol>
-
-                        <!-- Items -->
-                        <div class="carousel-inner">
-
-                            <div class="item active">
-                                <img src="~/Content/Ulist/Images/105mini.jpg" alt="Chania">
-                            </div>
-                            <div class="item">
-                                <img src="~/Content/Ulist/Images/104mini.jpg" alt="Chania">
-                            </div>
-                            <div class="item">
-                                <img src="~/Content/Ulist/Images/103mini.jpg" alt="Flower">
-                            </div>
-                            <div class="item">
-                                <img src="~/Content/Ulist/Images/102mini.jpg" alt="Flower">
-                            </div>
-                            <div class="item">
-                                <img src="~/Content/Ulist/Images/101mini.jpg" alt="Flower">
-                            </div>
-                            <div class="item">
-                                <img src="~/Content/Ulist/Images/100mini.jpg" alt="Flower">
-                            </div>
-                        </div>
-                        <a href="#carousel" class="left carousel-control" data-slide="prev">
-                            <span class="glyphicon glyphicon-chevron-left"></span>
-                        </a>
-                        <a href="#carousel" class="right carousel-control" data-slide="next">
-                            <span class="glyphicon glyphicon-chevron-right"></span>
-                        </a>
-                    </div>
-                </div>*@
             <div class="container">
-                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" style="color:white;" title="網頁下方為本頁聯絡資訊">
+                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" class="text-white" title="網頁下方為本頁聯絡資訊">
                     :::
                 </a>
-                <div class="row">
-                    @*<div class="col-md-4">
-                            <h3 class="page-header">相關資源</h3>
-                            <ul class="text-info footertext">
-                                <li><a href="/Home/Sitemap"><i aria-hidden="true"></i>公告</a></li>
-                                <li><a href="/Home/Index"><i aria-hidden="true"></i>校務資訊介紹</a></li>
-                                <li><a href="/Form/AllFormList?RptType=教學面"><i aria-hidden="true"></i>校務資訊查詢(舊制統計處代碼)</a></li>
-                                <li><a href="/Home/DataDownload?RptType=教學面"><i aria-hidden="true"></i>校務資訊表單下載(舊制統計處代碼)</a></li>
-                            </ul>
-                        </div>*@
-                    @*<div id="contact" class="col-md-4">
-                            <h3 class="page-header">聯絡我們</h3>
-                            <div class="row">
-                                <div class="info">
-                                    <div class="title">相關人員</div>
-                                    <div class="icon i01"></div>
-                                    <div class="member">行政：謝小姐<br>系統：羅先生</div>
-                                </div>
-                                <div class="info">
-                                    <div class="title">聯絡電話</div>
-                                    <div class="icon i02"></div>
-                                    <div class="member">電話：(05)534-2601<br>分機：5370</div>
-                                    <div class="cleanBoth"></div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="info">
-                                    <div class="title">電子信箱</div>
-                                    <div class="icon i03"></div>
-                                    <div class="member">信箱： <a href="mailto:opendata@yuntech.edu.tw"><font color="blue">opendata@yuntech.edu.tw</font></a></div>
-                                    <div class="cleanBoth"></div>
-                                </div>
-                                <div class="info">
-                                    <div class="title">備註</div>
-                                    <div class="icon i04"></div>
-                                    <div class="member">如對本計畫內容及服務項目有任何指教請洽教育部高教司蘇小姐（電話：02-7736-5882）</div>
-                                </div>
-                            </div>
-                        </div>*@
-                    @*<div class="col-md-4">
-                            <h3 class="page-header">相關連結</h3>
-                            <ul class="list-group">
-                                <li class="list-group-item">
-                                    入大學前
-                                    <ul class="text-info footertext">
-                                        <li><a href="http://www.jbcrc.edu.tw/" target="_blank" class="linkItem1" title="大學招生資料資訊網"><span></span>大學招生資料資訊網</a></li>
-                                        <li><a href="http://major.ceec.edu.tw/search/ceec.htm" target="_blank" class="linkItem1" title="漫步在大學"><span></span>漫步在大學</a></li>
-                                        <li><a href="https://www.jctv.ntut.edu.tw/" target="_blank" class="linkItem1" title="技專校院招生委員會聯合會"><span></span>技專校院招生委員會聯合會</a></li>
-                                    </ul>
-                                </li>
-                                <li class="list-group-item">
-                                    入大學後
-                                    <ul>
-                                        <li><a href="https://ulist.moe.gov.tw/" target="_blank" class="linkItem1" title="大專校院一覽表"><span></span>大專校院一覽表</a></li>
-                                        <li><a href="http://ucourse-tvc.yuntech.edu.tw/WebU/index.aspx" target="_blank" class="linkItem1" title="大學校院課程資源網"><span></span>大學校院課程資源網</a></li>
-                                        <li><a href="http://course-tvc.yuntech.edu.tw/Web/index.aspx" target="_blank" class="linkItem1" title="技專校院課程資源網"><span></span>技專校院課程資源網</a></li>
-                                        <li><a href="https://ucan.moe.edu.tw" target="_blank" class="linkItem1" title="大專校院就業職能平臺"><span></span>大專校院就業職能平臺</a></li>
-                                    </ul>
-                                </li>
-                                <li class="list-group-item">
-                                    教育部
-                                    <ul>
-                                        <li><a href="http://depart.moe.edu.tw/ED2200/" target="_blank" class="linkItem1" title="教育部高教司"><span></span>教育部高教司</a></li>
-                                        <li><a href="http://depart.moe.edu.tw/ED2300/" target="_blank" class="linkItem1" title="教育部技職司"><span></span>教育部技職司</a></li>
-                                        <li><a href="https://depart.moe.edu.tw/ED4400/" target="_blank" class="linkItem1" title="教育部會計處"><span></span>教育部會計處</a></li>
-                                        <li><a href="http://depart.moe.edu.tw/ED4500/" target="_blank" class="linkItem1" title="教育部統計處"><span></span>教育部統計處</a></li>
-                                        <li><a href="https://stats.moe.gov.tw/bcode/" target="_blank" class="linkItem1" title="大專校院學科標準分類查詢(統計處)"><span></span>大專校院學科標準分類查詢(統計處)</a></li>
-                                        <li><a href="https://depart.moe.edu.tw/ed4500/cp.aspx?n=A2790260857AA541" target="_blank" class="linkItem1" title="學制說明(統計處)"><span></span>學制說明(統計處)</a></li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>*@
-                </div>
             </div>
             <br />
             <footer class="background-midnight">
@@ -402,27 +203,12 @@
                     @*<a href="https://www.handicap-free.nat.gov.tw/Applications/Detail?category=20170825135408" title="無障礙網站">
 
                     </a>*@
-                    <img src="/04_Data_Download/06_WCAG/WCAG_2.0.png" border="0" style="height:53px; width:150px" alt="通過A優先等級無障礙網頁檢測" />
+                    <img src="/04_Data_Download/06_WCAG/WCAG_2.0.png" border="0" class="WCAG-img-style" alt="通過A優先等級無障礙網頁檢測" />
                 </div>
             </footer>
         </nav>
     </div>
-    @*Google Analytic*@
-    @*<script>
-            (function (i, s, o, g, r, a, m) {
-                i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-                    (i[r].q = i[r].q || []).push(arguments)
-                }, i[r].l = 1 * new Date(); a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-            })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-            ga('create', 'UA-18794872-2', 'auto');
-            ga('send', 'pageview');
-        </script>*@
     @*==============================  Javascript  ==============================*@
-
-    @*@Scripts.Render("~/bundles/jquery")
-        @Scripts.Render("~/bundles/bootstrap")*@
 
     @*每頁[不強制]要有scripts區段*@
     @RenderSection("scripts", required: false)
@@ -459,7 +245,7 @@
 <!-- Google Tag Manager (noscript) -->
 <noscript>
     <iframe title="GoogleTagManager" src="https://www.googletagmanager.com/ns.html?id=GTM-N8KJ9ML"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+            class="d-none"></iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
 </html>

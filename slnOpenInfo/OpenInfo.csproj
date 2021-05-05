@@ -2286,12 +2286,10 @@
     <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
-    <Content Include="Views\Historical\DataDownload_From_106.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdUniversityFullTeacherAndForeignExpertAcadExchangeList.cshtml" />
-    <Content Include="Views\Historical\Index.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdFreshmanSourceList.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdParticipationFilter.cshtml" />
@@ -2481,14 +2479,12 @@
     <Content Include="Scripts\umd\popper-utils.min.js" />
     <Content Include="Scripts\umd\popper.js" />
     <Content Include="Scripts\umd\popper.min.js" />
-    <Content Include="Views\Shared\Error.html" />
     <Content Include="Views\Shared\_Layout.cshtml">
       <SubType>Code</SubType>
     </Content>
     <Content Include="Views\Web.config">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Home\AboutProject.cshtml" />
     <Content Include="Views\Home\Notice.cshtml" />
     <Content Include="Views\Home\Sitemap.cshtml" />
@@ -2509,7 +2505,6 @@
     <Content Include="Views\Error\Error.cshtml" />
     <Content Include="Views\Home\RelationLink.cshtml" />
     <Content Include="Views\Historical\DataDownload_From_105.cshtml" />
-    <Content Include="Views\Home\MyView.cshtml" />
     <Content Include="Views\OpenData\Index.cshtml" />
     <Content Include="Views\Home\Introduction.cshtml" />
     <Content Include="Views\Report\ReportCategories.cshtml" />
@@ -2554,7 +2549,6 @@
     <Content Include="Views\Report\Teacher\_PartialStatPartTimeTeacherFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdRegularTeacherClassHourList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdRegularTeacherClassHourFilter.cshtml" />
-    <Content Include="Views\Shared\NumberTemplate.cshtml" />
     <Content Include="Views\Shared\TourReportBasePage.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdAssistancesForStudentResourceList.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdAssistancesForStudentResourceFilter.cshtml" />
@@ -2695,11 +2689,6 @@
     <Folder Include="bower_components\datatables.net-bs\css\" />
     <Folder Include="Content\adminBootstrap\Images\" />
     <Folder Include="Uploads\" />
-    <Folder Include="Views\Download\" />
-    <Folder Include="Views\FilterFormBase\" />
-    <Folder Include="Views\MasterFormBase\" />
-    <Folder Include="Views\ReportBase\" />
-    <Folder Include="Views\SirdFullTeacherArrears\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">

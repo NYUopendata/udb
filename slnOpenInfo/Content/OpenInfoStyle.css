@@ -1111,6 +1111,9 @@ box-shadow: none;
 	color: rgba(255,255,255,0.7);
 }
 
+.text-white {
+	color: white;
+}
 
 
 .circle-tile-heading .fa {
@@ -1348,6 +1351,10 @@ font-size: 1.313rem !important;
 	font-size: 1.125rem;
 }
 
+.fs-3 {
+	font-size: 1.500rem;
+}
+
 .error-message {
 	font-size: 2rem;
 	color: red;
@@ -1377,4 +1384,20 @@ font-size: 1.313rem !important;
 
 .glyphicon {
 	font-family: '微軟正黑體', 'Glyphicons Halflings';
+}
+
+.loader-style {
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 25%;
+	margin-bottom: 0;
+}
+
+.WCAG-img-style {
+	height: 53px;
+	width: 150px;
+}
+
+.banner-style {
+	background: none repeat scroll 0% 0% #ffffff
 }
