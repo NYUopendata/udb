@@ -229,7 +229,7 @@ namespace ImportExcel.OpenData
                     {
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.ACCUMULATED_PROFIT_AND_LOSS = count;
+                        objRequirement.ACCUMULATED_PROFIT_AND_LOSS = Math.Round(count,0);
                     }
 
                     #endregion Cell填值

@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.OpenData.Financial;
 using ImportExcel.OpenDataInputModel;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -13,6 +14,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -52,12 +54,8 @@ namespace ImportExcel.OpenData
                 DataSource = "TVEDB";
             if (FileName.Contains("統計處"))
                 DataSource = "STAT";
-            if (FileName.Contains("會計處"))
-                DataSource = "ACCOUNTING";
-            if (FileName.Contains("公校"))
-                YearType = "FY";
-            if (FileName.Contains("私校"))
-                YearType = "SY";
+            DataSource = FinancialMethod.GetDataSource(FileName);
+            YearType = FinancialMethod.GetYearType(FileName);
             return true;
         }
 
@@ -82,7 +80,7 @@ namespace ImportExcel.OpenData
                     return false;
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
-                this.FileName = openFileDialog.FileName;
+                this.FileName = openFileDialog.SafeFileName;
 
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
@@ -172,7 +170,7 @@ namespace ImportExcel.OpenData
                     {
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.INCOME_PERCENT = Math.Round(count * 100, 2, MidpointRounding.AwayFromZero);
+                        objRequirement.INCOME_PERCENT = FinancialMethod.CalculateIncomePercent(count);
                     }
                 }
 
