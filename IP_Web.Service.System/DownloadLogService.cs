@@ -47,9 +47,52 @@ namespace IP_Web.Service.System
             return result;
         }
 
+        public IResult AddEventlog(string userId, string userIp,string host_ip, string event_id, string event_name)
+        {
+
+            DownloadLogViewModel downloadViewModel = new DownloadLogViewModel();
+            SysNoticeService noticeService = new SysNoticeService();
+
+            var EventName = noticeService.GetAll().Where(x => x.NOTICE_KEY.Contains(event_name.Split('=')[1])).FirstOrDefault();
+
+            DownloadLogService downloadService = new DownloadLogService();
 
 
-        public IResult AddtDownloadlog(string userId, string userIp, string fileName)
+
+            bool isTesting = Convert.ToBoolean(ConfigurationSettings.AppSettings["TestingStage"]);
+
+            if (isTesting)
+                downloadViewModel.SYSTEM_NAME = "OpenInfoTest";
+            else
+                downloadViewModel.SYSTEM_NAME = "OpenInfo";
+
+            if (userId.Contains("Notice"))
+            {
+                downloadViewModel.EVENT_NAME = EventName.NOTICE_KEY;
+                downloadViewModel.EVENT_ID = event_id;
+            }
+
+            else
+                downloadViewModel.EVENT_NAME = event_name;
+
+            downloadViewModel.TRX_DATE = HEIPEntities.GetSysDateTime();
+            downloadViewModel.DOWNLOAD_LOG_KEY = HEIPEntities.GetsysKey("SEQ_RPT");
+            downloadViewModel.USER_ID = userId;
+            downloadViewModel.IP_ADR = userIp;
+            downloadViewModel.DOWNLOAD_LOG_SERIAL_KEY = 1;
+            downloadViewModel.ACTION = "Notice";
+            downloadViewModel.TRX_USER_KEY = "AP";
+            downloadViewModel.TRX_USER_SERIAL_KEY = 1;
+            downloadViewModel.ACTIVE = "Y";
+            downloadViewModel.HOST_IP = host_ip;
+
+
+
+            return downloadService.Add(downloadViewModel);
+        }
+
+
+        public IResult AddtDownloadlog(string userId, string userIp ,string host_ip, string fileName)
         {
           
             DownloadLogViewModel downloadViewModel = new DownloadLogViewModel();
@@ -86,7 +129,8 @@ namespace IP_Web.Service.System
             downloadViewModel.TRX_USER_KEY = "AP";
             downloadViewModel.TRX_USER_SERIAL_KEY = 1;     
             downloadViewModel.ACTIVE = "Y";
-                     
+            downloadViewModel.HOST_IP = host_ip;
+
 
 
             return downloadService.Add(downloadViewModel);

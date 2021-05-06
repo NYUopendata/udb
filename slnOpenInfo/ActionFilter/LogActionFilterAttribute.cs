@@ -37,16 +37,26 @@ namespace OpenData.ActionFilter
 		}
 		public override void OnResultExecuted(ResultExecutedContext filterContext)
 		{
+
+			var host_ip = HttpContext.Current.Request.ServerVariables.Get("HTTP_HOST");
+			var event_id = filterContext.HttpContext.Request.Url.LocalPath.ToString();
+			var event_name = filterContext.HttpContext.Request.Url.Query.ToString();
+			
 			UserIP = HttpContext.Current.Request.UserHostAddress;
-			
-			var controller = filterContext.Controller as Controller;
-			var controllerName =controller.ControllerContext.Controller.ToString().Replace("OpenData.Controllers","");
-			
-			var fileName = controller.ViewData["fileName"].ToString();		
 
-			DownloadLogService downloadService =new DownloadLogService();
+			DownloadLogService downloadService = new DownloadLogService();
 
-			downloadService.AddtDownloadlog(UserID, UserIP, fileName);
+			if (event_id.Contains("Notice"))
+					downloadService.AddEventlog(UserID, UserIP, host_ip, event_id, event_name);
+			else
+            {
+				var controller = filterContext.Controller as Controller;
+				var controllerName = controller.ControllerContext.Controller.ToString().Replace("OpenData.Controllers", "").ToString();
+
+				var fileName = controller.ViewData["fileName"].ToString();
+				downloadService.AddtDownloadlog(UserID, UserIP, host_ip, fileName);
+			}
+		
 			downloadService.GetDownloadList();
 		}	
 
