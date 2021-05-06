@@ -40,7 +40,8 @@
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
                             @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)
                             {
-                                <span>@sTitle</span><img src="~/Images/new.svg" width="25" alt="*"><img src="~/Images/hot.svg" width="30" alt="*">
+                                <span>@sTitle</span>   <img src="~/Images/new.svg" width="25" alt="*">
+                              
                             }
                             else
                             {
