@@ -163,7 +163,7 @@ namespace IP.Universities.Domain.Entities
             ParentId = id;
         }
 
-        private void ChangeState(UniversityState state)
+        public void ChangeState(UniversityState state)
         {
             State = state;
         }

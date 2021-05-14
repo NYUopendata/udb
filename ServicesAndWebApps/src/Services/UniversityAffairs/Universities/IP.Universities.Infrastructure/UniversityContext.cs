@@ -105,8 +105,8 @@ namespace IP.Universities.Infrastructure
         public UniversityContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<UniversityContext>();
-            optionsBuilder.UseSqlServer(@"Data Source=140.125.243.111;Initial Catalog=IP.Services.UniversityAffairs.University;Persist Security Info=True;User ID=sa;password=qwer%TGB;");
-        
+            // optionsBuilder.UseSqlServer(@"Data Source=140.125.243.111;Initial Catalog=IP.Services.UniversityAffairs.University;Persist Security Info=True;User ID=sa;password=qwer%TGB;");
+            optionsBuilder.UseSqlServer(@"Data Source=127.0.0.1;Initial Catalog=IP.Services.University;Persist Security Info=True;User ID=SA;password=qwer%TGB;");
             return new UniversityContext(optionsBuilder.Options);
         }
     }

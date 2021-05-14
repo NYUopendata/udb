@@ -7,7 +7,7 @@ namespace IP.Universities.Domain.Entities
 
     public enum LocationType
     {
-        Main,Branch,Area
+        Main,Branch,Area,OutCampus
     }
     public sealed class Location : ValueObject
     {

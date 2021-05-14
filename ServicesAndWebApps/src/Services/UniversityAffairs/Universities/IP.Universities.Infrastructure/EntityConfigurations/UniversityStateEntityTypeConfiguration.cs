@@ -8,7 +8,7 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
     {
         public void Configure(EntityTypeBuilder<UniversityState> builder)
         {
-            builder.ToTable("UniversityStaties", UniversityContext.DefaultSchema);
+            builder.ToTable("UniversityState", UniversityContext.DefaultSchema);
             builder.HasKey(x => x.Id);
 
             builder.Property(x => x.Id)

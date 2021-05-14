@@ -62,14 +62,16 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
             .HasMaxLength(250)
             .IsRequired();
 
+            builder.Ignore(x => x.State);
+
             builder.Property<int>("_StateId")
             .UsePropertyAccessMode(PropertyAccessMode.Field)
-            .HasColumnName("_StateId")
+            .HasColumnName("StateId")
             .IsRequired();
 
-            builder.HasOne(x => x.State)
-            .WithMany()
-            .HasForeignKey("_UniversityStateId");
+            // builder.HasOne(x => x.State)
+            // .WithOne()
+            // .HasForeignKey("UniversityStateId");
 
             // builder.Ignore(b => b.Information);
             builder.HasOne(x => x.Information)
@@ -89,6 +91,7 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
             var navigationLocations = builder.Metadata.FindNavigation(nameof(University.Locations));
             navigationLocations.SetPropertyAccessMode(PropertyAccessMode.Field);
 
+            // builder.HasData(UniversityContextSeed.LoadUniversitiesFormStream());
         }
     }
 }

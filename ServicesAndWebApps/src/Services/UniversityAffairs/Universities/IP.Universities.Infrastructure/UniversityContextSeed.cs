@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Infrastructure.CustomConverter;
+using Newtonsoft.Json;
 
 namespace IP.Universities.Infrastructure
 {
@@ -31,7 +35,7 @@ namespace IP.Universities.Infrastructure
                 }
                 if (!context.Universities.Any() && useCustomizationData)
                 {
-                    await context.Universities.AddRangeAsync(GetPreConfigurationUniversity());
+                    await context.Universities.AddRangeAsync(LoadUniversitiesFormStream("StaticFiles/Universities.json"));
                     await context.SaveChangesAsync();
                 }
                 else
@@ -61,6 +65,15 @@ namespace IP.Universities.Infrastructure
             };
         }
 
+        public static IList<University> LoadUniversitiesFormStream(string filepath)
+        {
+            var json = File.ReadAllText(filepath, Encoding.UTF8);
+            var universities = JsonConvert.DeserializeObject<University[]>(json,new UniversityConverter());
+            return universities.OrderBy(x => x.Id).ToList();
+        }
+
+
+
         public IEnumerable<Information> GetPreConfigurationInformation()
         {
             return new List<Information>()
@@ -75,6 +88,13 @@ namespace IP.Universities.Infrastructure
             Location location1 = new Location(LocationType.Main, "校本部", "臺北市", "11605", "文山區", "臺北市文山區指南路2萬64號");
             location1.UniversityStatId = "0001";
             return locations ;
+        }
+
+        public static IList<Location> LoadLocationsFormStream(string filepath)
+        {
+            var json = File.ReadAllText(filepath, Encoding.UTF8);
+            var locations = JsonConvert.DeserializeObject<Location[]>(json,new LocationConverter());
+            return locations;
         }
     }
 }

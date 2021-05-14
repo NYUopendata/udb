@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../IP.Universities.Domain/IP.Universities.Domain.csproj" />
+    <ProjectReference Include="../../IP.Universities.Infrastructure/IP.Universities.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
