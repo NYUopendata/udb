@@ -2,7 +2,6 @@ using System;
 using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
-using IP.Infrastructure.Domain.DataContext;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.Entities;
 using IP.Universities.Infrastructure.EntityConfigurations;

@@ -1,10 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
-using IP.Universities.Domain.Entities;
 using IP.Universities.Infrastructure;
-using IP.Universities.Infrastructure.CustomConverter;
 using Xunit;
 
 namespace Tests.IP.Universities.Unittests.Data
