@@ -1,0 +1,41 @@
+using System.Text.RegularExpressions;
+using System;
+using System.Collections.Generic;
+using IP.Infrastructure.Domain.Kernal;
+using IP.Universities.Domain.Exceptions;
+
+namespace IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives
+{
+    public class StatId : ValueObject
+    {
+        public string Value { get; private set; }
+
+        protected StatId(){}
+        internal StatId(string statId)
+        {
+            Value = statId;
+        }
+
+        public static StatId FromString(string id)
+        {
+            if(string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("Stat id must be has value", nameof(id));
+            Validate(id);
+            return new StatId(id);
+        }
+
+        private static void Validate(string id)
+        {
+            string pattern = @"(^[0-9][AR][0-9]{2}$)|(^[0-9]{4}$)";
+            if(!Regex.IsMatch(id,pattern))
+                throw new ArgumentException("StatId has wrong format");
+        }
+
+        public static implicit operator string(StatId statId) => statId.Value;
+
+        protected override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Value;
+        }
+    }
+}

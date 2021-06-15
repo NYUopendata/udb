@@ -5,24 +5,17 @@ using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.Entities;
 using System.Collections.Generic;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 
 namespace IP.Universities.Domain.Repositories
 {
     public interface IUniversityRepository:IRepository<University>
     {
-        University Add(University university);
-        University Update(University university);
+        void Add(University entity);
+        void Update(University entity);
 
-        void Delete(int Id);
-
-        IQueryable<University> GetListAsync();
-        Task<University> FindByIdAsync(string StatId);
-        Task<IEnumerable<University>> FindAsync(Expression<Func<University, bool>> predicate);
-        Task<IEnumerable<University>> FindByCategoryAsync(Category category);
-
-        Task<IEnumerable<University>> FindByEducationSystemAsync(EducationSystem educationSystem);
-
-        Task<IEnumerable<University>> FindByUniversityStateAsync(UniversityState state);
+        Task<bool> Exists (StatId statId);
+        Task<University> FindByStatIdAsync(StatId statId);
 
     }
 }

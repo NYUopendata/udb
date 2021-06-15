@@ -20,7 +20,6 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
             .HasMaxLength(4)
             .IsRequired();
 
-
             builder.Property(x => x.LocationType)
             .HasMaxLength(1)
             .IsRequired();

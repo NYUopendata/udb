@@ -1,5 +1,5 @@
 using System.Linq;
-using IP.Universities.Api.Applications;
+using IP.Universities.Api.ViewModels;
 
 namespace IP.Universities.Api.Repositories
 {

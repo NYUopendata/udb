@@ -5,13 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using IP.Universities.Api.Applications.Queries;
-using IP.Universities.Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using IP.Universities.Api.Applications;
-using IP.Universities.Api.Applications.Queries.GetUniversities;
-using IP.Universities.Domain.Repositories;
 using Microsoft.Extensions.Logging;
+using IP.Universities.Api.ViewModels;
+using IP.Universities.Api.Applications.Contracts;
 
 namespace IP.Universities.Api.Controllers
 {
@@ -24,14 +22,11 @@ namespace IP.Universities.Api.Controllers
 
         private ILogger<UniversityController> _logger;
 
-        private IUniversityRepository _university;
         public UniversityController(
         IUniversityQueries universityQueries,
-        IUniversityRepository university,
         ILogger<UniversityController> logger)
         {
             _universityQueries = universityQueries;
-            _university = university;
             _logger = logger;
         }
 
@@ -39,27 +34,25 @@ namespace IP.Universities.Api.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(IEnumerable<UniversityViewModel>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<UniversityViewModel>>> GetUniversity([FromQuery]GetUniversitiesQuery query)
+        public async Task<IActionResult> GetUniversity([FromQuery]GetCurrentUniversities request)
         {
             _logger.LogDebug("Debug message Called Get method GetUniversity");
-            GetUniversityQueryHandler handler = new GetUniversityQueryHandler(_university);
-            IEnumerable<UniversityViewModel> universities;
             try
             {
-                universities=await handler.Handle(query,CancellationToken.None);
+                var universities=await _universityQueries.Query(request);
+                if (universities==null |universities.Count()==0)
+                {
+                    return NoContent();
+                }
+                return new OkObjectResult(universities.ToArray());
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex.Message);
-                throw ex;
+                _logger.LogError(ex, "Error handling the query");
+                return new BadRequestObjectResult(
+                    new {error=ex.Message,stackTrace=ex.StackTrace}
+                );
             }
-
-            // var universities = await _universityQueries.GetCurrentUniversitiesAsync();
-            if (universities==null |universities.Count()==0)
-            {
-                return NotFound();
-            }
-            return universities.ToArray();
         }
     }
 }

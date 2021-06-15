@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 
 namespace IP.Universities.Unittests.Builder
 {
@@ -7,18 +8,33 @@ namespace IP.Universities.Unittests.Builder
     {
         public static University CreateFakeUniversity()
         {
-            return new University(Category.Public, EducationSystem.Regular, "0001", "0001", "國立政治大學");
+            return University.New(
+                Category.Public,
+                EducationSystem.Regular,
+                "0001",
+                ChtName.FromString("國立政治大學"),
+                EngName.FromString("National Chengchi University"));
         }
 
         public static University CreateFakeNewReorganizedUniversity()
         {
-            return new University(Category.Private, EducationSystem.Tech, "1184", "5064", "東方設計學院");
+            return University.New(
+                Category.Private,
+                EducationSystem.Tech,
+                "1184",
+                ChtName.FromString("東方設計學院"),
+                EngName.FromString("tungfang design institute")   
+            );
         }
 
         public static University CreateFakeNewMergedUniversity()
         {
-            var university =new University(Category.Public, EducationSystem.Tech, "0053", "1025", "國立高雄科技大學");
-            university.UniversityKey = "20201220Tech0053";
+            var university =University.New(
+                Category.Public,
+                EducationSystem.Tech,
+                "1025",
+                ChtName.FromString("國立高雄科技大學"),
+                EngName.FromString("National Kaohsiung University of Science and Technology"));
             return university;
         }
 
@@ -26,9 +42,23 @@ namespace IP.Universities.Unittests.Builder
         {
             return new List<University>()
             {
-                new University(Category.Public, EducationSystem.Tech, "0034", "1003", "國立高雄海洋科技大學"),
-                new University(Category.Public, EducationSystem.Tech, "0026", "1008", "國立高雄第一科技大學"),
-                new University(Category.Public, EducationSystem.Tech, "0027", "1013", "國立高雄應用科技大學"),
+                University.New(Category.Public,
+                    EducationSystem.Tech,
+                    "0034",
+                    ChtName.FromString("國立高雄海洋科技大學"),
+                    EngName.FromString("National Kaohsiung Marine University")),
+                University.New(
+                    Category.Public,
+                    EducationSystem.Tech,
+                    "0026",
+                    ChtName.FromString("國立高雄第一科技大學"),
+                    EngName.FromString("National Kaohsiung First University of Science and Technology")),
+                University.New(
+                    Category.Public,
+                    EducationSystem.Tech,
+                    "0027",
+                    ChtName.FromString("國立高雄應用科技大學"),
+                    EngName.FromString("National Kaohsiung University of Applied Science")),
             };
         }
     }

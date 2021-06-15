@@ -2,6 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Event;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Domain.Repositories;
 
 namespace IP.Universities.Api.Applications.Command
@@ -23,20 +24,22 @@ namespace IP.Universities.Api.Applications.Command
 
     public class CreateUniversityCommandHandler : IRequestHandler<CreateUniversityCommand, int>
     {
-        private readonly IUniversityRepository _university;
-        public CreateUniversityCommandHandler(IUniversityRepository university)
+        private readonly IUniversityRepository _repo;
+        public CreateUniversityCommandHandler(IUniversityRepository repo)
         {
-            _university = university;
+            _repo = repo;
         }
         public async Task<int> Handle(CreateUniversityCommand request, CancellationToken cancellationToken)
         {
-            Category.FromDisplayName<Category>(request.Category);
-            var university =University.CreateNew(
-                Category.FromDisplayName<Category>(request.Category),
-                Category.FromDisplayName<EducationSystem>(request.EducationSystem)
-            , request.ExternalId, request.StatId, request.ChtName, request.EngName);
-            _university.Add(university);
-            var executed=await _university.UnitOfWork.SaveChangesAsync();
+            var university =University.New(
+                Category.FromName(request.Category),
+                EducationSystem.FromName(request.EducationSystem),
+                request.StatId,
+                ChtName.FromString(request.ChtName),
+                EngName.FromString(request.EngName)
+                );
+            _repo.Add(university);
+            var executed=await _repo.UnitOfWork.SaveChangesAsync();
             return executed;
         }
     }

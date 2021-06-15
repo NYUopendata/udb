@@ -1,33 +1,39 @@
-using System.Security.Cryptography.X509Certificates;
+using System.Diagnostics.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using IP.Infrastructure.Domain.Kernal;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.Kernel;
+using IP.Universities.Domain.Event;
+using IP.Infrastructure.Domain.Event;
 
 namespace IP.Universities.Domain.Entities
 {
-    public class University:Entity,IAggregateRoot
+    public class University:AggregateRoot
     {
+
+        private string _universityKey;
         /// <summary>
         /// 唯一識別碼
         /// </summary>
         /// <value></value>
-        public string UniversityKey { get; set; }
+        public string UniversityKey => _universityKey;
         /// <summary>
         /// 設立別
         /// </summary>
         /// <value></value>
-        public Category Category { get; private set; }
-
-        private int _categoryId;
+        public Category Category => Category.FromName(_category);
+        private string _category;
 
         /// <summary>
         /// 體系
         /// </summary>
         /// <value></value>
-        public EducationSystem EducationSystem { get; private set; }
+        public EducationSystem EducationSystem => EducationSystem.FromName(_educationSystem);
 
-        private int _educationSystemId;
+        private string _educationSystem;
+
         /// <summary>
         /// 父節點識別碼
         /// </summary>
@@ -42,25 +48,25 @@ namespace IP.Universities.Domain.Entities
         /// 統計處識別碼
         /// </summary>
         /// <value></value>
-        public string StatId { get; private set; }
+        public StatId StatId { get; private set; }
         /// <summary>
         /// 學校中文名稱
         /// </summary>
         /// <value></value>
-        public string ChtName { get; private set; }
+        public ChtName ChtName { get; private set; }
         /// <summary>
         /// 學校英文名稱
         /// </summary>
         /// <value></value>
 
-        public string EngName { get; private set; }
+        public EngName EngName { get; private set; }
         /// <summary>
         /// 經營狀態
         /// </summary>
         /// <value></value>
-        public UniversityState State { get; private set; }
+        public UniversityState State => UniversityState.FromName(_state);
 
-        private int _StateId;
+        private string _state;
 
         private Information _information;
 
@@ -74,24 +80,42 @@ namespace IP.Universities.Domain.Entities
         {
             _locations = new List<Location>();
         }
-        public University(Category category, EducationSystem educationSystem
-        , string externalId, string statId
-        ,string chtName,string engName=null) : this()
+        public University(
+            Category category,
+            EducationSystem educationSystem,
+            string statId,
+            ChtName chtName,
+            EngName engName) : this()
         {
-            Category = category;
-            EducationSystem = educationSystem;
-            ExternalId = externalId;
-            StatId = statId;
+            _category = category.Name;
+            _educationSystem=educationSystem.Name;
+            StatId = StatId.FromString(statId);
             ChtName = chtName;
             EngName = engName;
-            State = UniversityState.Current;
+            _state = UniversityState.Current.Name;
+            _universityKey = $"{Category.Id}-{EducationSystem.Id}-{StatId}";
         }
 
-        public static University CreateNew(
-            Category category, EducationSystem educationSystem
-        , string externalId, string statId
-        , string chtName, string engName = null) => new University(category, educationSystem
-        , externalId, statId, chtName, engName);
+        public static University New(Category category,
+        EducationSystem educationSystem,
+        string statId,
+        ChtName chtName,
+        EngName engName)
+        {
+            var university = new University(
+                category,
+                educationSystem,
+                statId,
+                chtName,
+                engName);
+            university.AddDomainEvent(new UniversityCreated(
+                university.StatId,
+                university.Category.Name,
+                university.EducationSystem.Name,
+                university.ChtName,
+                university.EngName));
+            return university;
+        }
 
         public void AddNewInformation(string comment,string url)
         {
@@ -111,61 +135,106 @@ namespace IP.Universities.Domain.Entities
             }
         }
 
-        public IEnumerable<University> Merge(University[] oldUniversities)
+        public void Recode(string statId,string universityKey=null)
         {
-            foreach (var university in oldUniversities)
+            if(string.IsNullOrEmpty(universityKey))
             {
-                university.ChangeState(UniversityState.Mergered);
-                university.ParentId = this.UniversityKey;
+                UpdateStatId(statId);
+                return;
             }
-            oldUniversities.ToList()
-                .ForEach(x =>
-                {
-                    x.ChangeState(UniversityState.Mergered);
-                    x.SetParentId(this.UniversityKey);
-                });
-            // List<University> mergedList = new List<University>();
-            // mergedList.AddRange(oldUniversities);
-            return oldUniversities;
+            _state = UniversityState.Recode.Name;
+            ParentId=universityKey;
+            AddDomainEvent(new UniversityRecoded(this, universityKey, statId));
         }
 
-        public University Reorganize(University newUniversity)
+        private void UpdateStatId(string statId)
         {
-            this.SetParentId(newUniversity.UniversityKey);
-            this.ChangeState(UniversityState.Reorganized);
-            return this;
+            StatId = StatId.FromString(statId);
+            AddDomainEvent(new UniversityStatIdUpdated(statId));
         }
 
-        public University Rename(string chtName, string @engName=null)
+        public void SourceBinding(string externalId)
         {
-            if (string.IsNullOrEmpty(chtName))
-                throw new ArgumentNullException(nameof(chtName));
-            this.ChtName = chtName;
-            if (!string.IsNullOrEmpty(engName))
-                this.EngName = engName;
-            return this;
+            ExternalId = externalId;
+            AddDomainEvent(new UniversityDataSourceBound(Id, externalId));
         }
 
-        public University Recode(string statId)
+        public void UpdateName(string chtName, string engName)
         {
-            this.StatId = statId;
-            return this;
+            this.ChtName = ChtName.FromString(chtName);
+            this.EngName = EngName.FromString(engName);
+            AddDomainEvent(new UniversityRenamed(Id,chtName,engName));
         }
 
-        public University Close()
+        public void MergeWith(University university)
         {
-            ChangeState(UniversityState.Close);
-            return this;
+            _state = UniversityState.Mergered.Name;
+            ParentId=university.UniversityKey;
+            AddDomainEvent(new UniversityMerged(university));
         }
 
-        private void SetParentId(string id)
+        public void ReorganizeTo(University newUniversity)
         {
-            ParentId = id;
+            _state = UniversityState.Reorganized.Name;
+            ParentId=newUniversity.UniversityKey;
+            AddDomainEvent(new UniversityReorganized(newUniversity));
+        }
+        
+        public void Close()
+        {
+            _state = UniversityState.Close.Name;
+            AddDomainEvent(new UniversityClosed(this));
         }
 
-        public void ChangeState(UniversityState state)
+        // public IEnumerable<University> Merge(University[] oldUniversities)
+        // {
+        //     foreach (var university in oldUniversities)
+        //     {
+        //         university.ChangeState(UniversityState.Mergered);
+        //         university.ParentId = this.UniversityKey;
+        //     }
+        //     oldUniversities.ToList()
+        //         .ForEach(x =>
+        //         {
+        //             x.ChangeState(UniversityState.Mergered);
+        //             x.SetParentId(this.UniversityKey);
+        //         });
+        //     return oldUniversities;
+        // }
+        protected override void When(INotification @event)
         {
-            State = state;
+            switch(@event)
+            {
+                case UniversityCreated e:
+                    _category = Category.FromName(e.Category).Name;
+                    _educationSystem = EducationSystem.FromName(e.EducationSystem).Name;
+                    StatId = StatId.FromString(e.StatId);
+                    ChtName = ChtName.FromString(e.ChtName);
+                    EngName = EngName.FromString(e.EngName);
+                    _state = UniversityState.Current.Name;
+                    break;
+                case UniversityRenamed e:
+                    ChtName=ChtName.FromString(e.ChtName);
+                    EngName = EngName.FromString(e.EngName);
+                    break;
+                case UniversityRecoded e:
+                    _state = UniversityState.Recode.Name;
+                    break;
+                case UniversityClosed e:
+                    _state = UniversityState.Close.Name;
+                    break;
+                case UniversityReorganized e:
+                    _state = UniversityState.Reorganized.Name;
+                    break;
+                case UniversityMerged e:
+                    _state = UniversityState.Mergered.Name;
+                    break;
+            }
+        }
+
+        protected override void EnsureValidState()
+        {
+            throw new NotImplementedException();
         }
     }
 }

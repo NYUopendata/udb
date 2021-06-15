@@ -3,36 +3,43 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using IP.Universities.Domain.Entities;
-using IP.Universities.Domain.Repositories;
 using System.Linq;
+using IP.Universities.Api.ViewModels;
+using IP.Universities.Api.Applications.Contracts;
+using Microsoft.Extensions.Configuration;
+using System;
+using Microsoft.Data.SqlClient;
+using Dapper;
 
 namespace IP.Universities.Api.Applications.Queries
 {
     public class UniversityQueries:IUniversityQueries
     {
-        private readonly IUniversityRepository _university;
-        public UniversityQueries(IUniversityRepository university)
+        private string _connectionString = string.Empty;
+        public UniversityQueries(IConfiguration config)
         {
-            _university = university;
+            var connectionString = config.GetConnectionString("DefaultConnection");
+            _connectionString = !string.IsNullOrWhiteSpace(connectionString) ? 
+                connectionString : throw new ArgumentNullException(nameof(connectionString));
         }
 
-        public async Task<IEnumerable<UniversityViewModel>> GetCurrentUniversitiesAsync()
+        public async Task<IEnumerable<UniversityViewModel>> Query(GetCurrentUniversities query)
         {
-            var list = await _university
-            .FindAsync(x => x.State == UniversityState.Current);
-            return list.Select(x =>
-                new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
-                x.StatId, x.ChtName, x.EngName, x.State));
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+                var result = await connection.QueryAsync<UniversityViewModel>(@"
+                select * from universities u
+                where state=@state
+                
+                ",new {state=UniversityState.Current.Name});
+                return result;
+            }
         }
 
-        public async Task<IEnumerable<UniversityViewModel>> GetUniversityByFinanceAsync()
+        public async Task<IEnumerable<UniversityViewModel>> Query()
         {
-            var list = await _university
-            .FindAsync(x => x.State == UniversityState.Current || x.State==UniversityState.Close);
-            return list.Select(x =>
-                new UniversityViewModel(x.Id, x.Category, x.EducationSystem,
-                x.StatId, x.ChtName, x.EngName, x.State)
-            );
+            throw new System.NotImplementedException();
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Linq.Expressions;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,53 +22,26 @@ namespace IP.Universities.Infrastructure.Repositories
             _context=context?? throw new ArgumentNullException(nameof(context));
         }
 
-        public University Add(University university)
+        public void Add(University entity)
         {
-            throw new NotImplementedException();
+            _context.Universities.Add(entity);
         }
 
-        public void Delete(int Id)
+        public void Update(University entity)
         {
-            throw new NotImplementedException();
+            _context.Entry(entity).State = EntityState.Modified;
         }
 
-        public async Task<IEnumerable<University>> FindAsync(Expression<Func<University, bool>> predicate)
+        public async Task<bool> Exists(StatId statId)
         {
-            return await _context.Universities
-            .Include(x => x.Category)
-            .Include(x => x.EducationSystem)
-            .Include(x=>x.State)
-           .Where(predicate).ToListAsync();
+            return await FindByStatIdAsync(statId)!=null;
         }
 
-        public async Task<IEnumerable<University>> FindByCategoryAsync(Category category)
+        public async Task<University> FindByStatIdAsync(StatId statId)
         {
-            return await _context.Universities.Where(x => x.Category == category).ToListAsync();
-        }
-
-        public async Task<IEnumerable<University>> FindByEducationSystemAsync(EducationSystem educationSystem)
-        {
-            return await _context.Universities.Where(x => x.EducationSystem == educationSystem).ToListAsync();
-        }
-
-        public async Task<IEnumerable<University>> FindByUniversityStateAsync(UniversityState state)
-        {
-            return await _context.Universities.Where(x => x.State == state).ToListAsync();
-        }
-
-        public async Task<University> FindByIdAsync(string StatId)
-        {
-            return await _context.Universities.Where(x =>x.StatId==StatId).SingleOrDefaultAsync();
-        }
-
-        public IQueryable<University> GetListAsync()
-        {
-            return _context.Universities.AsQueryable();
-        }
-
-        public University Update(University university)
-        {
-            throw new NotImplementedException();
+            var university = await _context.Universities.Where(x=>x.StatId==statId)
+                .FirstOrDefaultAsync();
+            return university;
         }
     }
 }

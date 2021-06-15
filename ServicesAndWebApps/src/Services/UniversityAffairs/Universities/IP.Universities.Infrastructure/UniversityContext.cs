@@ -14,12 +14,12 @@ namespace IP.Universities.Infrastructure
     public class UniversityContext:DbContext,IUnitOfWork
     {
         public DbSet<University> Universities { get; set; }
-        public DbSet<Information> Information { get; set; }
-        public DbSet<Location> Locations { get; set; }
+        // public DbSet<Information> Information { get; set; }
+        // public DbSet<Location> Locations { get; set; }
 
-        public DbSet<Category> Categories { get; set; }
-        public DbSet<EducationSystem> EducationSystems { get; set; }
-        public DbSet<UniversityState> UniversityStaties { get; set; }
+        // public DbSet<Category> Categories { get; set; }
+        // public DbSet<EducationSystem> EducationSystems { get; set; }
+        // public DbSet<UniversityState> UniversityStaties { get; set; }
 
         public const string DefaultSchema = "UniversityAffairs";
 
@@ -104,8 +104,7 @@ namespace IP.Universities.Infrastructure
         public UniversityContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<UniversityContext>();
-            // optionsBuilder.UseSqlServer(@"Data Source=140.125.243.111;Initial Catalog=IP.Services.UniversityAffairs.University;Persist Security Info=True;User ID=sa;password=qwer%TGB;");
-            optionsBuilder.UseSqlServer(@"Data Source=127.0.0.1;Initial Catalog=IP.Services.University;Persist Security Info=True;User ID=SA;password=qwer%TGB;");
+            optionsBuilder.UseSqlServer(@"Data Source=127.0.0.1;Initial Catalog=IP.Services.University;Persist Security Info=True;User ID=SA;password=Heip5375;");
             return new UniversityContext(optionsBuilder.Options);
         }
     }

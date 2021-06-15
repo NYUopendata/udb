@@ -1,5 +1,8 @@
+using System.Linq;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
+using System;
+using IP.Universities.Domain.Exceptions;
 
 namespace IP.Universities.Domain.Entities
 {
@@ -11,6 +14,19 @@ namespace IP.Universities.Domain.Entities
 
         public Category(int id, string name) : base(id, name)
         {
+
+        }
+
+        public static Category FromName(string name)
+        {
+            var category=List().FirstOrDefault(x=>
+            string.Equals(x.Name,name,StringComparison.CurrentCultureIgnoreCase));
+            if (category == null)
+            {
+                throw new UniversityDomainException($"Possible values for Category: {String.Join(",", List().Select(s => s.Name))}");
+            }
+
+            return category;
         }
 
         public static IEnumerable<Category> List() => new[] { Public, Private};

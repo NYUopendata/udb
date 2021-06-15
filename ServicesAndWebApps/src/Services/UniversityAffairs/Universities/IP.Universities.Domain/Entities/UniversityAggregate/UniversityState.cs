@@ -1,15 +1,13 @@
+using System.Linq;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
+using System;
+using IP.Universities.Domain.Exceptions;
 
 namespace IP.Universities.Domain.Entities
 {
     public class UniversityState:Enumeration
     {
-         /// <summary>
-        /// 創校
-        /// </summary>
-        public static UniversityState New = new UniversityState(0, nameof(New).ToLowerInvariant());
-
         /// <summary>
         /// 現存
         /// </summary>
@@ -42,6 +40,18 @@ namespace IP.Universities.Domain.Entities
 
         public UniversityState(int id, string name) : base(id, name)
         {
+        }
+
+        public static UniversityState FromName(string name)
+        {
+            var state = List().FirstOrDefault(x =>
+                string.Equals(x.Name,name,StringComparison.CurrentCultureIgnoreCase));
+            if (state == null)
+            {
+                throw new UniversityDomainException($"Possible values for UniversityState: {String.Join(",", List().Select(s => s.Name))}");
+            }
+
+            return state;
         }
 
         public static IEnumerable<UniversityState> List() => new[] { Current, Mergered, Recode, Reorganized, Close };

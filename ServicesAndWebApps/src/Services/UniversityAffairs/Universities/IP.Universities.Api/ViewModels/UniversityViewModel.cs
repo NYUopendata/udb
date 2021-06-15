@@ -1,6 +1,6 @@
 using IP.Universities.Domain.Entities;
 
-namespace IP.Universities.Api.Applications
+namespace IP.Universities.Api.ViewModels
 {
     public class UniversityViewModel
     {

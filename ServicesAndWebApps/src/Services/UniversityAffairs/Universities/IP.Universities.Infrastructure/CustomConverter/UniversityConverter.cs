@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -19,14 +20,14 @@ namespace IP.Universities.Infrastructure.CustomConverter
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
             JObject item = JObject.Load(reader);
-            var transferObj=University.CreateNew(Category.FromDisplayName<Category>(item["Category"].ToString().ToLower()),
-            EducationSystem.FromDisplayName<EducationSystem>(item["EducationSystem"].ToString().ToLower()),
-            item["ExternalId"].ToString(),
-            item["StatId"].ToString(),
-            item["ChtName"].ToString(),
-            item["EngName"].ToString()
+            var transferObj=new University(
+                Category.FromName(item["Category"].ToString().ToLower()),
+                EducationSystem.FromName(item["EducationSystem"].ToString().ToLower()),
+                StatId.FromString(item["StatId"].ToString()),
+                ChtName.FromString(item["ChtName"].ToString()),
+                EngName.FromString(item["EngName"].ToString())
             );
-            transferObj.ChangeState(UniversityState.FromDisplayName<UniversityState>(item["StateId"].ToString().ToLower()));
+            // transferObj.ChangeState(UniversityState.FromDisplayName<UniversityState>(item["StateId"].ToString().ToLower()));
             return transferObj;
         }
 

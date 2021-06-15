@@ -2,8 +2,8 @@ using System.Text;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using IP.Universities.Api.Applications;
 using Newtonsoft.Json;
+using IP.Universities.Api.ViewModels;
 
 namespace IP.Universities.Api.Repositories
 {

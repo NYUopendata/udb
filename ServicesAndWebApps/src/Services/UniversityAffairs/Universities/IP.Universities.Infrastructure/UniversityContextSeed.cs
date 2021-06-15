@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Infrastructure.CustomConverter;
 using Newtonsoft.Json;
 
@@ -18,21 +19,21 @@ namespace IP.Universities.Infrastructure
             string contentPath = Environment.CurrentDirectory;
             try
             {
-                if (!context.Categories.Any())
-                {
-                    await context.Categories.AddRangeAsync(Category.List());
-                    await context.SaveChangesAsync();
-                }
-                if (!context.EducationSystems.Any())
-                {
-                    await context.EducationSystems.AddRangeAsync(EducationSystem.List());
-                    await context.SaveChangesAsync();
-                }
-                if (!context.UniversityStaties.Any())
-                {
-                    await context.UniversityStaties.AddRangeAsync(UniversityState.List());
-                    await context.SaveChangesAsync();
-                }
+                // if (!context.Categories.Any())
+                // {
+                //     await context.Categories.AddRangeAsync(Category.List());
+                //     await context.SaveChangesAsync();
+                // }
+                // if (!context.EducationSystems.Any())
+                // {
+                //     await context.EducationSystems.AddRangeAsync(EducationSystem.List());
+                //     await context.SaveChangesAsync();
+                // }
+                // if (!context.UniversityStaties.Any())
+                // {
+                //     await context.UniversityStaties.AddRangeAsync(UniversityState.List());
+                //     await context.SaveChangesAsync();
+                // }
                 if (!context.Universities.Any() && useCustomizationData)
                 {
                     await context.Universities.AddRangeAsync(LoadUniversitiesFormStream("StaticFiles/Universities.json"));
@@ -61,14 +62,20 @@ namespace IP.Universities.Infrastructure
         {
             return new List<University>()
             {
-                new University(Category.Public,EducationSystem.Regular,"0001","0001","國立政治大學"),
+                new University(
+                    Category.Public,
+                    EducationSystem.Regular,
+                    "0001",
+                    ChtName.FromString("國立政治大學"),
+                    EngName.FromString("National Chengchi University")),
             };
         }
 
         public static IList<University> LoadUniversitiesFormStream(string filepath)
         {
             var json = File.ReadAllText(filepath, Encoding.UTF8);
-            var universities = JsonConvert.DeserializeObject<University[]>(json,new UniversityConverter());
+            var universities = JsonConvert.DeserializeObject<University[]>
+            (json,new UniversityConverter());
             return universities.OrderBy(x => x.Id).ToList();
         }
 

@@ -1,0 +1,12 @@
+version: '3.5'
+
+services: 
+    mssql:
+        image: mcr.microsoft.com/mssql/server:latest
+        container_name: IP.University-sqlserver
+        ports:
+            - 1433:1433
+        environment:
+            SA_PASSWORD: "Heip5375"
+            ACCEPT_EULA: "Y"
+            MSSQL_PID: Developer
