@@ -3,9 +3,9 @@ using System;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 using System.Collections.Generic;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 
 namespace IP.Universities.Domain.Repositories
 {

@@ -9,7 +9,7 @@
     "ParentId": "N",
     "ChtName": "國立政治大學",
     "EngName": "National Chengchi Universerity",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 2,
@@ -21,7 +21,7 @@
     "ParentId": "N",
     "ChtName": "國立清華大學",
     "EngName": "National Tsing Hua University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 3,
@@ -33,7 +33,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣大學",
     "EngName": "NATIONAL TAIWAN UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 4,
@@ -45,7 +45,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣師範大學",
     "EngName": "National Taiwan Normal University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 5,
@@ -57,7 +57,7 @@
     "ParentId": "N",
     "ChtName": "國立成功大學",
     "EngName": "National Cheng Kung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 6,
@@ -69,7 +69,7 @@
     "ParentId": "N",
     "ChtName": "國立中興大學",
     "EngName": "National Chung Hsing University ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 7,
@@ -81,7 +81,7 @@
     "ParentId": "N",
     "ChtName": "國立交通大學",
     "EngName": "National Chiao Tung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 8,
@@ -93,7 +93,7 @@
     "ParentId": "N",
     "ChtName": "國立中央大學",
     "EngName": "National Central University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 9,
@@ -105,7 +105,7 @@
     "ParentId": "N",
     "ChtName": "國立中山大學",
     "EngName": "National Sun Yat-sen University ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 10,
@@ -117,7 +117,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣海洋大學",
     "EngName": "National Taiwan Ocean University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 11,
@@ -129,7 +129,7 @@
     "ParentId": "N",
     "ChtName": "國立中正大學",
     "EngName": "National Chung Cheng University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 12,
@@ -141,7 +141,7 @@
     "ParentId": "N",
     "ChtName": "國立高雄師範大學",
     "EngName": "National Kaohsiung Normal University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 13,
@@ -153,7 +153,7 @@
     "ParentId": "N",
     "ChtName": "國立彰化師範大學",
     "EngName": "National Changhua University of Education",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 14,
@@ -165,7 +165,7 @@
     "ParentId": "N",
     "ChtName": "國立陽明大學",
     "EngName": "National Yang-Ming University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 15,
@@ -177,7 +177,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北大學",
     "EngName": "NATIONAL TAIPEI UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 16,
@@ -189,7 +189,7 @@
     "ParentId": "N",
     "ChtName": "國立嘉義大學",
     "EngName": "National Chiayi University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 17,
@@ -201,7 +201,7 @@
     "ParentId": "N",
     "ChtName": "國立高雄大學",
     "EngName": "National University of Kaohsiung",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 18,
@@ -213,7 +213,7 @@
     "ParentId": "N",
     "ChtName": "國立東華大學",
     "EngName": "National Dong Huan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 19,
@@ -225,7 +225,7 @@
     "ParentId": "N",
     "ChtName": "國立暨南國際大學",
     "EngName": "National Chi Nan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 20,
@@ -237,7 +237,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北藝術大學",
     "EngName": "Taipei National University of the Arts",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 21,
@@ -249,7 +249,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣藝術大學",
     "EngName": "National Taiwan University of Arts",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 22,
@@ -261,7 +261,7 @@
     "ParentId": "N",
     "ChtName": "國立臺東大學",
     "EngName": "National Taitung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 23,
@@ -273,7 +273,7 @@
     "ParentId": "N",
     "ChtName": "國立宜蘭大學",
     "EngName": "National Ilan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 24,
@@ -285,7 +285,7 @@
     "ParentId": "N",
     "ChtName": "國立聯合大學",
     "EngName": "National United University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 25,
@@ -297,7 +297,7 @@
     "ParentId": "N",
     "ChtName": "國立臺南藝術大學",
     "EngName": "Tainan National University of the Arts",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 26,
@@ -309,7 +309,7 @@
     "ParentId": "N",
     "ChtName": "國立臺南大學",
     "EngName": "National University of Tainan ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 27,
@@ -321,7 +321,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北教育大學",
     "EngName": "National Taipei University of Education",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 28,
@@ -333,7 +333,7 @@
     "ParentId": "N",
     "ChtName": "國立臺中教育大學",
     "EngName": "National Taichung University of Education",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 29,
@@ -345,7 +345,7 @@
     "ParentId": "N",
     "ChtName": "國立屏東大學",
     "EngName": "National Pingtung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 30,
@@ -357,7 +357,7 @@
     "ParentId": "N",
     "ChtName": "國立體育大學",
     "EngName": "National Taiwan Sport University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 31,
@@ -369,7 +369,7 @@
     "ParentId": "N",
     "ChtName": "國立金門大學",
     "EngName": "National Quemoy University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 32,
@@ -381,7 +381,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣體育運動大學",
     "EngName": "National Taiwan University of Sport",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 33,
@@ -393,7 +393,7 @@
     "ParentId": "N",
     "ChtName": "東海大學",
     "EngName": "Tunghai University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 34,
@@ -405,7 +405,7 @@
     "ParentId": "N",
     "ChtName": "輔仁大學",
     "EngName": "Fu Jen Catholic University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 35,
@@ -417,7 +417,7 @@
     "ParentId": "N",
     "ChtName": "東吳大學",
     "EngName": "Soochow University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 36,
@@ -429,7 +429,7 @@
     "ParentId": "N",
     "ChtName": "中原大學",
     "EngName": "Chung Yuan Christian University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 37,
@@ -441,7 +441,7 @@
     "ParentId": "N",
     "ChtName": "淡江大學學校財團法人淡江大學",
     "EngName": "Tamkang University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 38,
@@ -453,7 +453,7 @@
     "ParentId": "N",
     "ChtName": "中國文化大學",
     "EngName": "Chinese Culture University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 39,
@@ -465,7 +465,7 @@
     "ParentId": "N",
     "ChtName": "逢甲大學",
     "EngName": "Feng Chia University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 40,
@@ -477,7 +477,7 @@
     "ParentId": "N",
     "ChtName": "靜宜大學",
     "EngName": "PROVIDENCE UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 41,
@@ -489,7 +489,7 @@
     "ParentId": "N",
     "ChtName": "長庚大學",
     "EngName": "Chang Gung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 42,
@@ -501,7 +501,7 @@
     "ParentId": "N",
     "ChtName": "元智大學",
     "EngName": "Yuan Ze University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 43,
@@ -513,7 +513,7 @@
     "ParentId": "N",
     "ChtName": "中華大學學校財團法人中華大學",
     "EngName": "Chung Hua University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 44,
@@ -525,7 +525,7 @@
     "ParentId": "N",
     "ChtName": "大葉大學",
     "EngName": "Da-Yeh University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 45,
@@ -537,7 +537,7 @@
     "ParentId": "N",
     "ChtName": "華梵大學",
     "EngName": "Huafan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 46,
@@ -549,7 +549,7 @@
     "ParentId": "N",
     "ChtName": "義守大學",
     "EngName": "I-Shou University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 47,
@@ -561,7 +561,7 @@
     "ParentId": "N",
     "ChtName": "世新大學",
     "EngName": "Shih Hsin University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 48,
@@ -573,7 +573,7 @@
     "ParentId": "N",
     "ChtName": "銘傳大學",
     "EngName": "Ming Chuan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 49,
@@ -585,7 +585,7 @@
     "ParentId": "N",
     "ChtName": "實踐大學",
     "EngName": "Shih Chien University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 50,
@@ -597,7 +597,7 @@
     "ParentId": "N",
     "ChtName": "高雄醫學大學",
     "EngName": "Kaohsiung Medical University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 51,
@@ -609,7 +609,7 @@
     "ParentId": "N",
     "ChtName": "南華大學",
     "EngName": "Nanhua university",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 52,
@@ -621,7 +621,7 @@
     "ParentId": "N",
     "ChtName": "真理大學",
     "EngName": "Aletheia University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 53,
@@ -633,7 +633,7 @@
     "ParentId": "N",
     "ChtName": "大同大學",
     "EngName": "Tatung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 54,
@@ -645,7 +645,7 @@
     "ParentId": "N",
     "ChtName": "慈濟學校財團法人慈濟大學",
     "EngName": "Tzu Chi University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 55,
@@ -657,7 +657,7 @@
     "ParentId": "N",
     "ChtName": "臺北醫學大學",
     "EngName": "Taipei Medical University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 56,
@@ -669,7 +669,7 @@
     "ParentId": "N",
     "ChtName": "中山醫學大學",
     "EngName": "CHUNG SHAN MEDICAL UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 57,
@@ -681,7 +681,7 @@
     "ParentId": "N",
     "ChtName": "長榮大學",
     "EngName": "Chang Jung Christian University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 58,
@@ -693,7 +693,7 @@
     "ParentId": "N",
     "ChtName": "中國醫藥大學",
     "EngName": "CHINA MEDICAL UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 59,
@@ -705,7 +705,7 @@
     "ParentId": "N",
     "ChtName": "玄奘大學",
     "EngName": "Hsuan Chuang University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 60,
@@ -717,7 +717,7 @@
     "ParentId": "N",
     "ChtName": "亞洲大學",
     "EngName": "Asia University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 61,
@@ -729,7 +729,7 @@
     "ParentId": "N",
     "ChtName": "開南大學",
     "EngName": "Kainan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 62,
@@ -741,7 +741,7 @@
     "ParentId": "N",
     "ChtName": "佛光大學",
     "EngName": "Fo Guang University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 63,
@@ -753,7 +753,7 @@
     "ParentId": "N",
     "ChtName": "明道學校財團法人明道大學",
     "EngName": "MINGDAO UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 64,
@@ -765,7 +765,7 @@
     "ParentId": "N",
     "ChtName": "康寧學校財團法人康寧大學",
     "EngName": "University of Kang Ning",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 65,
@@ -777,7 +777,7 @@
     "ParentId": "N",
     "ChtName": "台灣首府學校財團法人台灣首府大學",
     "EngName": "Taiwan Shoufu University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 66,
@@ -789,7 +789,7 @@
     "ParentId": "N",
     "ChtName": "中信學校財團法人中信金融管理學院",
     "EngName": "CTBC Financial Management College",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 67,
@@ -801,7 +801,7 @@
     "ParentId": "N",
     "ChtName": "稻江科技暨管理學院",
     "EngName": "TOKO  UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 68,
@@ -813,7 +813,7 @@
     "ParentId": "N",
     "ChtName": "法鼓學校財團法人法鼓文理學院",
     "EngName": "Dharma Drum Institute of Liberal Art",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 69,
@@ -825,7 +825,7 @@
     "ParentId": "N",
     "ChtName": "馬偕學校財團法人馬偕醫學院",
     "EngName": "Mackay Medical College",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 70,
@@ -837,7 +837,7 @@
     "ParentId": "N",
     "ChtName": "學校財團法人中華浸信會基督教台灣浸會神學院",
     "EngName": "TAIWAN BAPTIST CHRISTIAN SEMINARY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 71,
@@ -849,7 +849,7 @@
     "ParentId": "N",
     "ChtName": "臺北基督學院",
     "EngName": "Christ’s College Taipei",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 72,
@@ -861,7 +861,7 @@
     "ParentId": "N",
     "ChtName": "財團法人一貫道天皇基金會一貫道天皇學院",
     "EngName": "I-Kuan Tao College",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 73,
@@ -873,7 +873,7 @@
     "ParentId": "N",
     "ChtName": "台神學校財團法人台灣神學研究學院",
     "EngName": " Taiwan Graduate School of Theology ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 74,
@@ -885,7 +885,7 @@
     "ParentId": "N",
     "ChtName": "一貫道崇德學院",
     "EngName": "i.k.t chong-de school",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 75,
@@ -897,7 +897,7 @@
     "ParentId": "N",
     "ChtName": "臺北市立大學",
     "EngName": "University of Taipei",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 76,
@@ -909,7 +909,7 @@
     "ParentId": "N",
     "ChtName": "國立空中大學",
     "EngName": "National Open University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 77,
@@ -921,7 +921,7 @@
     "ParentId": "N",
     "ChtName": "高雄市立空中大學",
     "EngName": "Open University of Kaohsiung",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 78,
@@ -933,7 +933,7 @@
     "ParentId": "N",
     "ChtName": "國立臺中科技大學",
     "EngName": "National  Taichung University Of  Science And technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 79,
@@ -945,7 +945,7 @@
     "ParentId": "N",
     "ChtName": "國立屏東科技大學",
     "EngName": "National Pingtung University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 80,
@@ -957,7 +957,7 @@
     "ParentId": "00001476A5D4",
     "ChtName": "國立高雄海洋科技大學",
     "EngName": "National Kaohsiung Marine University",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 81,
@@ -969,7 +969,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣科技大學",
     "EngName": "National Taiwan University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 82,
@@ -981,7 +981,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北護理健康大學",
     "EngName": "National Taipei University of Nursing and Health Sciences",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 83,
@@ -993,7 +993,7 @@
     "ParentId": "N",
     "ChtName": "國立臺灣戲曲學院",
     "EngName": "National Taiwan College of Performing Arts",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 84,
@@ -1005,7 +1005,7 @@
     "ParentId": "00001476A5D4",
     "ChtName": "國立高雄第一科技大學",
     "EngName": "National Kaohsiung First University of Science and technology",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 86,
@@ -1017,7 +1017,7 @@
     "ParentId": "N",
     "ChtName": "國立臺南護理專科學校",
     "EngName": "National Tainan Junior College of Nursing",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 87,
@@ -1029,7 +1029,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北科技大學",
     "EngName": "National Taipei University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 88,
@@ -1041,7 +1041,7 @@
     "ParentId": "N",
     "ChtName": "國立臺北商業大學",
     "EngName": "National Taipei University of  Business ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 89,
@@ -1053,7 +1053,7 @@
     "ParentId": "00001476A5D4",
     "ChtName": "國立高雄應用科技大學",
     "EngName": "National Kaohsiung University of Applied Sciences",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 90,
@@ -1065,7 +1065,7 @@
     "ParentId": "N",
     "ChtName": "國立虎尾科技大學",
     "EngName": "National Formosa University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 91,
@@ -1077,7 +1077,7 @@
     "ParentId": "N",
     "ChtName": "國立澎湖科技大學",
     "EngName": "National Penghu University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 92,
@@ -1089,7 +1089,7 @@
     "ParentId": "N",
     "ChtName": "國立高雄餐旅大學",
     "EngName": "National Kaohsiung University of Hospitality and Tourism ",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 93,
@@ -1101,7 +1101,7 @@
     "ParentId": "N",
     "ChtName": "國立雲林科技大學",
     "EngName": "National Yunlin University of Science technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 94,
@@ -1113,7 +1113,7 @@
     "ParentId": "N",
     "ChtName": "國立勤益科技大學",
     "EngName": "National Chin-Yi University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 95,
@@ -1125,7 +1125,7 @@
     "ParentId": "N",
     "ChtName": "國立臺東專科學校",
     "EngName": "National Taitung Junior College",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 96,
@@ -1137,7 +1137,7 @@
     "ParentId": "N",
     "ChtName": "樹人醫護管理專科學校",
     "EngName": "Shu Zen Junior College of Medicine and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 97,
@@ -1149,7 +1149,7 @@
     "ParentId": "N",
     "ChtName": "大漢技術學院",
     "EngName": "Dahan Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 98,
@@ -1161,7 +1161,7 @@
     "ParentId": "N",
     "ChtName": "修平學校財團法人修平科技大學",
     "EngName": "Hsiuping University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 99,
@@ -1173,7 +1173,7 @@
     "ParentId": "N",
     "ChtName": "萬能學校財團法人萬能科技大學",
     "EngName": "Vanung University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 100,
@@ -1185,7 +1185,7 @@
     "ParentId": "N",
     "ChtName": "景文科技大學",
     "EngName": "Jinwen University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 102,
@@ -1197,7 +1197,7 @@
     "ParentId": "N",
     "ChtName": "亞東技術學院",
     "EngName": "Oriental Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 103,
@@ -1209,7 +1209,7 @@
     "ParentId": "N",
     "ChtName": "華夏學校財團法人華夏科技大學",
     "EngName": "Hwa Hsia University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 104,
@@ -1221,7 +1221,7 @@
     "ParentId": "N",
     "ChtName": "臺灣觀光學院",
     "EngName": "Taiwan Hospitality and Tourism University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 105,
@@ -1233,7 +1233,7 @@
     "ParentId": "N",
     "ChtName": "朝陽科技大學",
     "EngName": "Chaoyang University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 106,
@@ -1245,7 +1245,7 @@
     "ParentId": "N",
     "ChtName": "光宇學校財團法人元培醫事科技大學",
     "EngName": "Yuanpei University of Medical technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 107,
@@ -1257,7 +1257,7 @@
     "ParentId": "N",
     "ChtName": "僑光科技大學",
     "EngName": "Overseas Chinese University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 108,
@@ -1269,7 +1269,7 @@
     "ParentId": "N",
     "ChtName": "廣亞學校財團法人育達科技大學",
     "EngName": "Yu Da University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 109,
@@ -1281,7 +1281,7 @@
     "ParentId": "N",
     "ChtName": "龍華科技大學",
     "EngName": "Lunghwa University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 110,
@@ -1293,7 +1293,7 @@
     "ParentId": "N",
     "ChtName": "大仁科技大學",
     "EngName": "Tajen University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 112,
@@ -1305,7 +1305,7 @@
     "ParentId": "N",
     "ChtName": "崇右學校財團法人崇右影藝科技大學",
     "EngName": "Chungyu University of Film and Arts",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 113,
@@ -1317,7 +1317,7 @@
     "ParentId": "N",
     "ChtName": "聖約翰科技大學",
     "EngName": "St. John's University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 114,
@@ -1329,7 +1329,7 @@
     "ParentId": "N",
     "ChtName": "長庚學校財團法人長庚科技大學",
     "EngName": "Chang Gung University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 115,
@@ -1341,7 +1341,7 @@
     "ParentId": "N",
     "ChtName": "嶺東科技大學",
     "EngName": "LING TUNG UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 116,
@@ -1353,7 +1353,7 @@
     "ParentId": "N",
     "ChtName": "東南科技大學",
     "EngName": "Tungnan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 117,
@@ -1365,7 +1365,7 @@
     "ParentId": "N",
     "ChtName": "弘光科技大學",
     "EngName": "HUNGKUANG UNIVERSITY",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 118,
@@ -1377,7 +1377,7 @@
     "ParentId": "000012CE6213",
     "ChtName": "南榮學校財團法人南榮科技大學",
     "EngName": "Nan Jeon University of Science and technology",
-    "StateId": "Close"
+    "State": "Close"
   },
   {
     "Id": 119,
@@ -1389,7 +1389,7 @@
     "ParentId": "N",
     "ChtName": "醒吾學校財團法人醒吾科技大學",
     "EngName": "Hsing Wu University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 120,
@@ -1401,7 +1401,7 @@
     "ParentId": "N",
     "ChtName": "城市學校財團法人臺北城市科技大學",
     "EngName": "Taipei City University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 121,
@@ -1413,7 +1413,7 @@
     "ParentId": "N",
     "ChtName": "環球學校財團法人環球科技大學",
     "EngName": "TransWorld University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 122,
@@ -1425,7 +1425,7 @@
     "ParentId": "N",
     "ChtName": "德明財經科技大學",
     "EngName": "Takming University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 123,
@@ -1437,7 +1437,7 @@
     "ParentId": "N",
     "ChtName": "嘉藥學校財團法人嘉南藥理大學",
     "EngName": "Chia Nan University of Pharmacy & Science",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 124,
@@ -1449,7 +1449,7 @@
     "ParentId": "N",
     "ChtName": "樹德科技大學",
     "EngName": "Shu-Te University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 125,
@@ -1461,7 +1461,7 @@
     "ParentId": "N",
     "ChtName": "輔英科技大學",
     "EngName": "Fooyin University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 126,
@@ -1473,7 +1473,7 @@
     "ParentId": "N",
     "ChtName": "中華學校財團法人中華科技大學",
     "EngName": "China University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 127,
@@ -1485,7 +1485,7 @@
     "ParentId": "N",
     "ChtName": "南臺學校財團法人南臺科技大學",
     "EngName": "Southern Taiwan University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 128,
@@ -1497,7 +1497,7 @@
     "ParentId": "N",
     "ChtName": "慈濟學校財團法人慈濟科技大學",
     "EngName": "Tzu Chi University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 129,
@@ -1509,7 +1509,7 @@
     "ParentId": "N",
     "ChtName": "遠東科技大學",
     "EngName": "Far East University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 130,
@@ -1521,7 +1521,7 @@
     "ParentId": "N",
     "ChtName": "文藻學校財團法人文藻外語大學",
     "EngName": "Wenzao Ursuline University of Languages",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 131,
@@ -1533,7 +1533,7 @@
     "ParentId": "N",
     "ChtName": "慈惠醫護管理專科學校",
     "EngName": "TZU HUI Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 132,
@@ -1545,7 +1545,7 @@
     "ParentId": "N",
     "ChtName": "建國科技大學",
     "EngName": "Chienkuo technology University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 133,
@@ -1557,7 +1557,7 @@
     "ParentId": "N",
     "ChtName": "致理學校財團法人致理科技大學",
     "EngName": "Chihlee University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 134,
@@ -1569,7 +1569,7 @@
     "ParentId": "N",
     "ChtName": "南開科技大學",
     "EngName": "Nan Kai University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 135,
@@ -1581,7 +1581,7 @@
     "ParentId": "N",
     "ChtName": "大華學校財團法人敏實科技大學",
     "EngName": "Ta Hwa University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 136,
@@ -1593,7 +1593,7 @@
     "ParentId": "N",
     "ChtName": "蘭陽技術學院",
     "EngName": "Lan Yang Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 137,
@@ -1605,7 +1605,7 @@
     "ParentId": "N",
     "ChtName": "台北海洋學校財團法人台北海洋科技大學",
     "EngName": "Taipei University of Marine technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 138,
@@ -1617,7 +1617,7 @@
     "ParentId": "N",
     "ChtName": "中國科技大學",
     "EngName": "China University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 139,
@@ -1629,7 +1629,7 @@
     "ParentId": "N",
     "ChtName": "吳鳳科技大學",
     "EngName": "WuFeng University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 140,
@@ -1641,7 +1641,7 @@
     "ParentId": "N",
     "ChtName": "美和學校財團法人美和科技大學",
     "EngName": "Meiho University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 141,
@@ -1653,7 +1653,7 @@
     "ParentId": "N",
     "ChtName": "耕莘健康管理專科學校",
     "EngName": "Cardinal Tien Junior College of Healthcare And Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 142,
@@ -1665,7 +1665,7 @@
     "ParentId": "N",
     "ChtName": "台南家專學校財團法人台南應用科技大學",
     "EngName": "Tainan University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 143,
@@ -1677,7 +1677,7 @@
     "ParentId": "N",
     "ChtName": "中華醫事科技大學",
     "EngName": "Chung Hwa University of Medical technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 144,
@@ -1689,7 +1689,7 @@
     "ParentId": "N",
     "ChtName": "中臺科技大學",
     "EngName": "Central Taiwan University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 145,
@@ -1701,7 +1701,7 @@
     "ParentId": "N",
     "ChtName": "經國管理暨健康學院",
     "EngName": "CHING KUO INSTITUTE OF MANAGEMENT AND HEALTH",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 146,
@@ -1713,7 +1713,7 @@
     "ParentId": "N",
     "ChtName": "正修學校財團法人正修科技大學",
     "EngName": "Cheng Shiu University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 147,
@@ -1725,7 +1725,7 @@
     "ParentId": "N",
     "ChtName": "明志科技大學",
     "EngName": "Ming Chi University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 148,
@@ -1737,7 +1737,7 @@
     "ParentId": "N",
     "ChtName": "明新學校財團法人明新科技大學",
     "EngName": "Minghsin University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 149,
@@ -1749,7 +1749,7 @@
     "ParentId": "N",
     "ChtName": "宏國學校財團法人宏國德霖科技大學",
     "EngName": "Hungkuo Delin University of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 150,
@@ -1761,7 +1761,7 @@
     "ParentId": "N",
     "ChtName": "中州學校財團法人中州科技大學",
     "EngName": "Chung Chou University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 152,
@@ -1773,7 +1773,7 @@
     "ParentId": "N",
     "ChtName": "南亞科技學校財團法人南亞技術學院",
     "EngName": "Nanya Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 153,
@@ -1785,7 +1785,7 @@
     "ParentId": "N",
     "ChtName": "黎明技術學院",
     "EngName": "Lee-Ming Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 154,
@@ -1797,7 +1797,7 @@
     "ParentId": "000012CE6237",
     "ChtName": "亞太學校財團法人亞太創意技術學院",
     "EngName": "Asia-Pacific Institute of Creativity",
-    "StateId": "Close"
+    "State": "Close"
   },
   {
     "Id": 155,
@@ -1809,7 +1809,7 @@
     "ParentId": "N",
     "ChtName": "健行學校財團法人健行科技大學",
     "EngName": "Chien Hsin University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 156,
@@ -1821,7 +1821,7 @@
     "ParentId": "N",
     "ChtName": "崑山科技大學",
     "EngName": "Kun Shan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 157,
@@ -1833,7 +1833,7 @@
     "ParentId": "N",
     "ChtName": "東方學校財團法人東方設計大學",
     "EngName": "TungFang Design University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 158,
@@ -1845,7 +1845,7 @@
     "ParentId": "N",
     "ChtName": "馬偕學校財團法人馬偕醫護管理專科學校",
     "EngName": "Mackay Junior College of Medicine, Nursing, and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 159,
@@ -1857,7 +1857,7 @@
     "ParentId": "N",
     "ChtName": "高苑科技大學",
     "EngName": "Kao Yuan University",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 160,
@@ -1869,7 +1869,7 @@
     "ParentId": "N",
     "ChtName": "和春技術學院",
     "EngName": "Fortune Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 161,
@@ -1881,7 +1881,7 @@
     "ParentId": "N",
     "ChtName": "仁德醫護管理專科學校",
     "EngName": "Jen-Teh Junior College of Medicine, Nursing and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 162,
@@ -1893,7 +1893,7 @@
     "ParentId": "N",
     "ChtName": "大同技術學院",
     "EngName": "Tatung Institute of technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 163,
@@ -1905,7 +1905,7 @@
     "ParentId": "N",
     "ChtName": "育英醫護管理專科學校",
     "EngName": "Yuh-Ing Junior College of Health Care &amp; Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 164,
@@ -1917,7 +1917,7 @@
     "ParentId": "N",
     "ChtName": "敏惠醫護管理專科學校",
     "EngName": "Min-Hwei Junior College of Health Care Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 165,
@@ -1929,7 +1929,7 @@
     "ParentId": "000012CE6242",
     "ChtName": "高美醫護管理專科學校",
     "EngName": "Kaomei junior College Of Health Care & Management",
-    "StateId": "Close"
+    "State": "Close"
   },
   {
     "Id": 166,
@@ -1941,7 +1941,7 @@
     "ParentId": "N",
     "ChtName": "新生醫護管理專科學校",
     "EngName": "Hsin Sheng Junior College of Medical Care and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 167,
@@ -1953,7 +1953,7 @@
     "ParentId": "N",
     "ChtName": "聖母醫護管理專科學校",
     "EngName": "St. Mary's Junior College of Medicine, Nursing and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 168,
@@ -1965,7 +1965,7 @@
     "ParentId": "0000158FC4F7",
     "ChtName": "崇仁醫護管理專科學校",
     "EngName": "Chung-Jen Junior College of Nursing, Health Sciences and Management",
-    "StateId": "Recode"
+    "State": "Recode"
   },
   {
     "Id": 171,
@@ -1977,7 +1977,7 @@
     "ParentId": "000012CE619E",
     "ChtName": "國立清華大學南大校區(原：國立新竹教育大學)",
     "EngName": "National Hsinchu University of Education",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 174,
@@ -1989,7 +1989,7 @@
     "ParentId": "000012CE6232",
     "ChtName": "德霖技術學院",
     "EngName": "De Lin Institute Of technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 175,
@@ -2001,7 +2001,7 @@
     "ParentId": "000012CE623A",
     "ChtName": "東方設計學院",
     "EngName": "TungFang Design Institute",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 177,
@@ -2013,7 +2013,7 @@
     "ParentId": "000012CE620D",
     "ChtName": "崇右技術學院",
     "EngName": "Chungyu Institute of technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 178,
@@ -2025,7 +2025,7 @@
     "ParentId": "000012CE6226",
     "ChtName": "台北海洋技術學院",
     "EngName": "Taipei College of Maritime technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 179,
@@ -2037,7 +2037,7 @@
     "ParentId": "N",
     "ChtName": "台灣基督長老教會南神神學院",
     "EngName": "Tainan Theological College and Seminary",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 180,
@@ -2049,7 +2049,7 @@
     "ParentId": "N",
     "ChtName": "國立高雄科技大學",
     "EngName": "National Kaohsiung University of Science and technology",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 182,
@@ -2061,7 +2061,7 @@
     "ParentId": "00001406C302",
     "ChtName": "永達技術學院",
     "EngName": "Yung Ta Institute of technology Commerce",
-    "StateId": "Close"
+    "State": "Close"
   },
   {
     "Id": 183,
@@ -2073,7 +2073,7 @@
     "ParentId": "N",
     "ChtName": "崇仁醫護管理專科學校",
     "EngName": "Chung-Jen Junior College of Nursing, Health Sciences and Management",
-    "StateId": "Current"
+    "State": "Current"
   },
   {
     "Id": 184,
@@ -2085,7 +2085,7 @@
     "ParentId": "000012CE61DC",
     "ChtName": "康寧大學",
     "EngName": "University of Kang Ning",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 185,
@@ -2097,7 +2097,7 @@
     "ParentId": "000012CE61DC",
     "ChtName": "康寧醫護暨管理專科學校",
     "EngName": "kang-Ning Junior College of Medical Care and Management",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 186,
@@ -2109,7 +2109,7 @@
     "ParentId": "000012CE621D",
     "ChtName": "慈濟技術學院",
     "EngName": "Tzu Chi College of technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 187,
@@ -2121,7 +2121,7 @@
     "ParentId": "000012CE6222",
     "ChtName": "致理技術學院",
     "EngName": "Chihlee Institute of technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 188,
@@ -2133,7 +2133,7 @@
     "ParentId": "000012CE61B9",
     "ChtName": "國立屏東商業技術學院",
     "EngName": "National Pingtung Institute of Commerce ",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 189,
@@ -2145,7 +2145,7 @@
     "ParentId": "000012CE61B9",
     "ChtName": "國立屏東教育大學",
     "EngName": "National Pingtung University of Education",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 190,
@@ -2157,7 +2157,7 @@
     "ParentId": "000012CE61E0",
     "ChtName": "法鼓佛教學院",
     "EngName": "Dharma Drum Buddhist College",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 191,
@@ -2169,7 +2169,7 @@
     "ParentId": "000012CE61F4",
     "ChtName": "國立臺北商業技術學院",
     "EngName": "National Taipei College of Business",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 192,
@@ -2181,7 +2181,7 @@
     "ParentId": "000012CE6204",
     "ChtName": "華夏技術學院",
     "EngName": "Hwa Hsia Institute of technology",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 193,
@@ -2193,7 +2193,7 @@
     "ParentId": "000012CE61E7",
     "ChtName": "臺北市立教育大學",
     "EngName": "-",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 194,
@@ -2205,7 +2205,7 @@
     "ParentId": "000012CE61E7",
     "ChtName": "臺北市立體育學院",
     "EngName": "-",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 195,
@@ -2217,7 +2217,7 @@
     "ParentId": "000012CE6213",
     "ChtName": "南榮技術學院",
     "EngName": "-",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 196,
@@ -2229,7 +2229,7 @@
     "ParentId": "000012CE621F",
     "ChtName": "文藻外語學院",
     "EngName": "-",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 197,
@@ -2241,7 +2241,7 @@
     "ParentId": "000012CE6214",
     "ChtName": "醒吾技術學院",
     "EngName": "-",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 198,
@@ -2253,7 +2253,7 @@
     "ParentId": "000012CE6224",
     "ChtName": "大華技術學院",
     "EngName": "-",
-    "StateId": "Reorganized"
+    "State": "Reorganized"
   },
   {
     "Id": 199,
@@ -2265,7 +2265,7 @@
     "ParentId": "000012CE61EA",
     "ChtName": "國立臺中技術學院",
     "EngName": "-",
-    "StateId": "Mergered"
+    "State": "Mergered"
   },
   {
     "Id": 200,
@@ -2277,6 +2277,6 @@
     "ParentId": "000012CE61EA",
     "ChtName": "國立臺中護理專科學校",
     "EngName": "-",
-    "StateId": "Mergered"
+    "State": "Mergered"
   }
 ]

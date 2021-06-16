@@ -1,14 +1,12 @@
-using IP.Universities.Domain.Entities;
-
 namespace IP.Universities.Api.ViewModels
 {
     public class UniversityViewModel
     {
         public int RowId { get; }
 
-        public Category Category { get; }
+        public string Category { get; }
 
-        public EducationSystem EducationSystem { get; }
+        public string EducationSystem { get; }
 
         public string Id { get; }
 
@@ -16,11 +14,11 @@ namespace IP.Universities.Api.ViewModels
 
         public string EngName { get; }
 
-        public UniversityState State { get; }
+        public string State { get; }
 
-        public UniversityViewModel(int rowId, Category category
-        , EducationSystem educationSystem, string id, string chtName
-        , string engName, UniversityState state)
+        public UniversityViewModel(int rowId, string category
+        , string educationSystem, string id, string chtName
+        , string engName, string state)
         {
             this.RowId = rowId;
             this.Category = category;

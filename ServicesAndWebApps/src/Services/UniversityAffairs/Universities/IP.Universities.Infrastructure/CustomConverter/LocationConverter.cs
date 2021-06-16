@@ -1,6 +1,6 @@
 using System;
 using System.Reflection;
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 

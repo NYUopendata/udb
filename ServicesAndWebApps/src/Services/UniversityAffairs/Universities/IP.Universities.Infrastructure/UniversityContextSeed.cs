@@ -4,8 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using IP.Universities.Domain.Entities;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Infrastructure.CustomConverter;
 using Newtonsoft.Json;
 

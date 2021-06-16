@@ -3,7 +3,7 @@ using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 using IP.Universities.Infrastructure.EntityConfigurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
@@ -37,8 +37,8 @@ namespace IP.Universities.Infrastructure
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UniversitiesEntityTypeConfiguration());
-            modelBuilder.ApplyConfiguration(new InformationEntityTypeConfiguration());
-            modelBuilder.ApplyConfiguration(new LocationEntityTypeConfiguration());
+            // modelBuilder.ApplyConfiguration(new InformationEntityTypeConfiguration());
+            // modelBuilder.ApplyConfiguration(new LocationEntityTypeConfiguration());
 
         }
         

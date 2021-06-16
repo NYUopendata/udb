@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.Exceptions;
 
-namespace IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives
+namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives
 {
     public class StatId : ValueObject
     {

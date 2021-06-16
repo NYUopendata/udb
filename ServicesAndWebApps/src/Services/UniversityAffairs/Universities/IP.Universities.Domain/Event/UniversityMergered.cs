@@ -1,12 +1,12 @@
 using IP.Infrastructure.Domain.Event;
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 
 namespace IP.Universities.Domain.Event
 {
-    public class UniversityMerged:INotification
+    public class UniversityMergered:INotification
     {
         public University University { get; set; }
-        public UniversityMerged(University university)
+        public UniversityMergered(University university)
         {
             University = university;
         }

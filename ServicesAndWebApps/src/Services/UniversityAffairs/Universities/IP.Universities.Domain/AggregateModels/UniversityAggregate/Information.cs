@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
 
-namespace IP.Universities.Domain.Entities
+namespace IP.Universities.Domain.AggregateModels
 {
     public sealed class Information : ValueObject
     {

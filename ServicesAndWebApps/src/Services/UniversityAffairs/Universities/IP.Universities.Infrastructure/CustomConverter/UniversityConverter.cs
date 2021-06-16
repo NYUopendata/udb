@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
-using IP.Universities.Domain.Entities;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -27,7 +27,7 @@ namespace IP.Universities.Infrastructure.CustomConverter
                 ChtName.FromString(item["ChtName"].ToString()),
                 EngName.FromString(item["EngName"].ToString())
             );
-            // transferObj.ChangeState(UniversityState.FromDisplayName<UniversityState>(item["StateId"].ToString().ToLower()));
+            // transferObj.ChangeState(UniversityState.FromDisplayName<UniversityState>(item["State"].ToString().ToLower()));
             return transferObj;
         }
 

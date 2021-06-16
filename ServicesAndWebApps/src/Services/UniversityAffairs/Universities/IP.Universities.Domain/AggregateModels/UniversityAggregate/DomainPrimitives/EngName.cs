@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using IP.Infrastructure.Domain.Kernal;
 
-namespace IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives
+namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives
 {
     public class EngName : ValueObject
     {
@@ -23,6 +23,8 @@ namespace IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives
             Validate(name);
             return new EngName(name);
         }
+
+        public static EngName NoName() => EngName.FromString("-");
 
         private static void Validate(string value)
         {

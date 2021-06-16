@@ -23,12 +23,12 @@ namespace IP.Universities.Domain.Kernel
 
         protected void Apply(INotification @event)
         {
-            When(@event);
+            // When(@event);
             EnsureValidState();
-            _changes.Add(@event);
+            // _changes.Add(@event);
         }
 
-        public void Handle(INotification @event) => When(@event);
+        private void Handle(INotification @event) => When(@event);
 
         protected abstract void EnsureValidState();
 

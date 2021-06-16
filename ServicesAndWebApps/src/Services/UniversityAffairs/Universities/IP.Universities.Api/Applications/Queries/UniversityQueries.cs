@@ -2,7 +2,7 @@
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 using System.Linq;
 using IP.Universities.Api.ViewModels;
 using IP.Universities.Api.Applications.Contracts;

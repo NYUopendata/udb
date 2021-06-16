@@ -1,6 +1,6 @@
 using System.Data.SqlTypes;
 using System;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using Xunit;
 
 namespace IP.Universities.Unittests.EntityTests

@@ -4,8 +4,8 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
-using IP.Universities.Domain.Entities;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 

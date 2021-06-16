@@ -4,7 +4,7 @@ using IP.Infrastructure.Domain.Kernal;
 using System;
 using IP.Universities.Domain.Exceptions;
 
-namespace IP.Universities.Domain.Entities
+namespace IP.Universities.Domain.AggregateModels
 {
     public class Category:Enumeration
     {

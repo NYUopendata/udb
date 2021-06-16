@@ -1,4 +1,4 @@
-using IP.Universities.Domain.Entities;
+using IP.Universities.Domain.AggregateModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace IP.Universities.Infrastructure.EntityConfigurations

@@ -2,13 +2,12 @@ using System.Diagnostics.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using IP.Infrastructure.Domain.Kernal;
-using IP.Universities.Domain.Entities.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Domain.Kernel;
 using IP.Universities.Domain.Event;
 using IP.Infrastructure.Domain.Event;
 
-namespace IP.Universities.Domain.Entities
+namespace IP.Universities.Domain.AggregateModels
 {
     public class University:AggregateRoot
     {
@@ -170,7 +169,7 @@ namespace IP.Universities.Domain.Entities
         {
             _state = UniversityState.Mergered.Name;
             ParentId=university.UniversityKey;
-            AddDomainEvent(new UniversityMerged(university));
+            AddDomainEvent(new UniversityMergered(university));
         }
 
         public void ReorganizeTo(University newUniversity)
@@ -226,7 +225,7 @@ namespace IP.Universities.Domain.Entities
                 case UniversityReorganized e:
                     _state = UniversityState.Reorganized.Name;
                     break;
-                case UniversityMerged e:
+                case UniversityMergered e:
                     _state = UniversityState.Mergered.Name;
                     break;
             }

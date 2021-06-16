@@ -4,7 +4,7 @@ using System.Linq;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.Exceptions;
 
-namespace IP.Universities.Domain.Entities
+namespace IP.Universities.Domain.AggregateModels
 {
     public class EducationSystem:Enumeration
     {
