@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 using IP.Universities.Domain.AggregateModels.UlistAggregate;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 

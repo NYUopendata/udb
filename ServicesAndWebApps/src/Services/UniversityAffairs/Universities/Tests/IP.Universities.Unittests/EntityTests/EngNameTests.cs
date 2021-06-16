@@ -1,5 +1,5 @@
 using System;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 using Xunit;
 
 namespace IP.Universities.Unittests.EntityTests

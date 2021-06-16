@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.AggregateModels;
 using System.Collections.Generic;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 
 namespace IP.Universities.Domain.Repositories
 {

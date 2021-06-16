@@ -1,10 +1,9 @@
 using System;
-using System.Security.Cryptography.X509Certificates;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
 using System.Text.RegularExpressions;
 
-namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives
+namespace IP.Universities.Domain.AggregateModels.Shared
 {
     public class ChtName : ValueObject
     {

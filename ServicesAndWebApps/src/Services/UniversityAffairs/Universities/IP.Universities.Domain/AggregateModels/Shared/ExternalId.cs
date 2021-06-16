@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
 
-namespace IP.Universities.Domain.AggregateModels.UlistAggregate
+namespace IP.Universities.Domain.AggregateModels.Shared
 {
     public class ExternalId : ValueObject
     {

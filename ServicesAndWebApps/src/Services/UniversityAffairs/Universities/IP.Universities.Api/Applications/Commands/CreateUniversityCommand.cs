@@ -2,7 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using IP.Infrastructure.Domain.Event;
 using IP.Universities.Domain.AggregateModels;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.Repositories;
 
 namespace IP.Universities.Api.Applications.Command

@@ -2,7 +2,7 @@ using System.Diagnostics.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.Kernel;
 using IP.Universities.Domain.Event;
 using IP.Infrastructure.Domain.Event;

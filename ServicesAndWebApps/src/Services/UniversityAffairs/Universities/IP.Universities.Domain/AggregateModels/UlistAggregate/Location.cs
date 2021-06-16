@@ -1,7 +1,7 @@
 using System.Security.AccessControl;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 
 namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 {

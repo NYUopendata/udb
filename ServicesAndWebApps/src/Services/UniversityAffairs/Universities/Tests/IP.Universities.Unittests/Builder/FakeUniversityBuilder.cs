@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using IP.Universities.Domain.AggregateModels;
-using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
+using IP.Universities.Domain.AggregateModels.Shared;
 
 namespace IP.Universities.Unittests.Builder
 {

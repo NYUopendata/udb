@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using IP.Infrastructure.Domain.Kernal;
 
-namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives
+namespace IP.Universities.Domain.AggregateModels.Shared
 {
     public class EngName : ValueObject
     {
