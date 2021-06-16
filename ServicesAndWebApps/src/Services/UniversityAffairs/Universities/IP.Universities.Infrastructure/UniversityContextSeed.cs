@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UlistAggregate;
 using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using IP.Universities.Infrastructure.CustomConverter;
 using Newtonsoft.Json;
@@ -93,7 +94,7 @@ namespace IP.Universities.Infrastructure
         {
             var locations = new List<Location>();
             Location location1 = new Location(LocationType.Main, "校本部", "臺北市", "11605", "文山區", "臺北市文山區指南路2萬64號");
-            location1.UniversityStatId = "0001";
+            location1.StatId = StatId.University("0001");
             return locations ;
         }
 

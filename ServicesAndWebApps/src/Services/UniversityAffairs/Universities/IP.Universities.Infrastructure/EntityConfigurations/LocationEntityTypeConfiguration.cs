@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UlistAggregate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,7 +16,7 @@ namespace IP.Universities.Infrastructure.EntityConfigurations
             builder.Property(x => x.Id).ValueGeneratedOnAdd().IsRequired();
 
             // builder.Ignore(x => x.StatId);
-            builder.Property(x => x.UniversityStatId)
+            builder.Property(x => x.StatId)
             .UsePropertyAccessMode(PropertyAccessMode.Property)
             .HasMaxLength(4)
             .IsRequired();

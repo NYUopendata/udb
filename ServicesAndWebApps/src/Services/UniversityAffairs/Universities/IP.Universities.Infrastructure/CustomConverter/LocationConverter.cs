@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
-using IP.Universities.Domain.AggregateModels;
+using IP.Universities.Domain.AggregateModels.UlistAggregate;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -35,7 +36,7 @@ namespace IP.Universities.Infrastructure.CustomConverter
             item["Distinct"].ToString(),
             item["DetailAddress"].ToString(),
             item["IsOfficialLetterAddress"].ToString()=="Y"?true:false);
-            transferObj.UniversityStatId = item["UniversityStatId"].ToString();
+            transferObj.StatId = StatId.University(item["UniversityStatId"].ToString());
             return transferObj;
         }
 

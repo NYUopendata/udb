@@ -6,6 +6,10 @@ using IP.Universities.Domain.Exceptions;
 
 namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives
 {
+    public enum StatType
+    {
+        University,Department
+    }
     public class StatId : ValueObject
     {
         public string Value { get; private set; }
@@ -16,17 +20,26 @@ namespace IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimi
             Value = statId;
         }
 
-        public static StatId FromString(string id)
+        public static StatId University(string id)
         {
-            if(string.IsNullOrEmpty(id))
-                throw new ArgumentNullException("Stat id must be has value", nameof(id));
-            Validate(id);
+            string pattern = @"(^[0-9][AR][0-9]{2}$)|(^[0-9]{4}$)";
+            Validate(id,pattern);
             return new StatId(id);
         }
 
-        private static void Validate(string id)
+        public static StatId Department(string id)
         {
-            string pattern = @"(^[0-9][AR][0-9]{2}$)|(^[0-9]{4}$)";
+            string pattern = @"^\d{6,8}$";
+            Validate(id,pattern);
+            return new StatId(id);
+        }
+
+        private static void Validate(string id,string pattern)
+        {
+            if(string.IsNullOrEmpty(id))
+                throw new ArgumentNullException("Stat id must be has value", nameof(id));
+            if(string.IsNullOrEmpty(pattern))
+                throw new ArgumentNullException("pattern cannot be null", nameof(id));
             if(!Regex.IsMatch(id,pattern))
                 throw new ArgumentException("StatId has wrong format");
         }

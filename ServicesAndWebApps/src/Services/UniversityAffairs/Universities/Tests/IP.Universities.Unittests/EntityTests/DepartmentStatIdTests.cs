@@ -1,23 +1,21 @@
-using System.Data.SqlTypes;
 using System;
 using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 using Xunit;
 
 namespace IP.Universities.Unittests.EntityTests
 {
-    public class StatIdTests
+    public class DepartmentStatIdTest
     {
-        [Theory]
+        [Fact]
         [Trait("statid","new")]
-        [InlineData("0001")]
-        [InlineData("1R01")]
-        [InlineData("0A01")]
-        public void test_create_stat_id(string id)
+        [InlineData("11111111")]
+        [InlineData("140203")]
+        public void test_create_department_stat_id(string id)
         {
             //Given
-
+            
             //When
-            var statid = StatId.FromString(id);
+             var statid = StatId.Department(id);
             //Then
             Assert.Equal(id, statid);
         }
@@ -26,10 +24,10 @@ namespace IP.Universities.Unittests.EntityTests
         [Trait("statid","null_or_empty")]
         [InlineData("")]
         [InlineData(null)]
-        public void test_throw_when_statid_was_null_or_empty(string id)
+        public void test_throw_when_department_statid_was_null_or_empty(string id)
         {
             //Given
-            Action statid = () => StatId.FromString(id);
+            Action statid = () => StatId.Department(id);
             //When
             var exception = Assert.Throws<ArgumentNullException>(statid);
             //Then
@@ -39,18 +37,18 @@ namespace IP.Universities.Unittests.EntityTests
 
         [Theory]
         [Trait("statid","format")]
-        [InlineData("B123")]
-        [InlineData("12345")]
+        [InlineData("B12333434")]
+        [InlineData("123453333")]
         [InlineData("1A2B")]
-        [InlineData("123")]
+        [InlineData("1234")]
         [InlineData("12")]
         [InlineData("1")]
         [InlineData("測試")]
         [InlineData("a")]
-        public void test_throw_when_stat_id_was_wrong_format(string id)
+        public void test_throw_when_department_stat_id_was_wrong_format(string id)
         {
             //Given
-            Action statid = ()=>StatId.FromString(id);
+            Action statid = ()=>StatId.Department(id);
             //When
             var exception = Assert.Throws<ArgumentException>(statid);
             //Then

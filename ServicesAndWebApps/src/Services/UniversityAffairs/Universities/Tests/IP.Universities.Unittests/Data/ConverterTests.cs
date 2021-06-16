@@ -46,7 +46,7 @@ namespace Tests.IP.Universities.Unittests.Data
             var data=UniversityContextSeed.LoadLocationsFormStream(testFilePath);
             //When
             var location = data
-                .Where(x => x.UniversityStatId.Equals(statId))
+                .Where(x => x.StatId.Equals(statId))
                 .FirstOrDefault();
             //Then
             Assert.NotNull(location);

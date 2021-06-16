@@ -1,8 +1,9 @@
 using System.Security.AccessControl;
 using System.Collections.Generic;
 using IP.Infrastructure.Domain.Kernal;
+using IP.Universities.Domain.AggregateModels.UniversityAggregate.DomainPrimitives;
 
-namespace IP.Universities.Domain.AggregateModels
+namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 {
 
     public enum LocationType
@@ -12,7 +13,7 @@ namespace IP.Universities.Domain.AggregateModels
     public sealed class Location : ValueObject
     {
         public int Id { get; set; }
-        public string UniversityStatId{ get; set; }
+        public StatId StatId{ get; set; }
         public LocationType LocationType { get; private set; }
 
         public string Name { get; private set; }
@@ -24,6 +25,10 @@ namespace IP.Universities.Domain.AggregateModels
         public string Distinct { get; private set; }
 
         public string DetailAddress { get; private set; }
+
+        public Phone Phone { get;private set;}
+
+        public Fax Fax { get; private set;}
 
         public bool IsOfficialLetterAddress { get; private set; }
 

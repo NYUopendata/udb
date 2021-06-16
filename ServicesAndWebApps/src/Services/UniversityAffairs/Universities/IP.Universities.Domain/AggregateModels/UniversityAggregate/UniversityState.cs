@@ -9,6 +9,7 @@ namespace IP.Universities.Domain.AggregateModels
 {
     public class UniversityState:Enumeration
     {
+        public static readonly UniversityState New = new UniversityState(0, nameof(New).ToLowerInvariant());
 
         /// <summary>
         /// 現存
@@ -58,6 +59,6 @@ namespace IP.Universities.Domain.AggregateModels
 
         public static implicit operator string(UniversityState state) => state.Name;
 
-        public static IEnumerable<UniversityState> List() => new[] { Current, Mergered, Recode, Reorganized, Close };
+        public static IEnumerable<UniversityState> List() => new[] { New,Current, Mergered, Recode, Reorganized, Close };
     }
 }

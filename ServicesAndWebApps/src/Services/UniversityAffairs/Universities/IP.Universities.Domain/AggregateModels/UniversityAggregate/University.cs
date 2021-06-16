@@ -67,17 +67,17 @@ namespace IP.Universities.Domain.AggregateModels
 
         private string _state;
 
-        private Information _information;
+        // private Information _information;
 
-        public Information Information => _information;
+        // public Information Information => _information;
 
-        private List<Location> _locations;
+        // private List<Location> _locations;
 
-        public IEnumerable<Location> Locations => _locations.AsReadOnly();
+        // public IEnumerable<Location> Locations => _locations.AsReadOnly();
 
         protected University()
         {
-            _locations = new List<Location>();
+            // _locations = new List<Location>();
         }
         public University(
             Category category,
@@ -88,7 +88,7 @@ namespace IP.Universities.Domain.AggregateModels
         {
             _category = category.Name;
             _educationSystem=educationSystem.Name;
-            StatId = StatId.FromString(statId);
+            StatId = StatId.University(statId);
             ChtName = chtName;
             EngName = engName;
             _state = UniversityState.Current.Name;
@@ -116,23 +116,23 @@ namespace IP.Universities.Domain.AggregateModels
             return university;
         }
 
-        public void AddNewInformation(string comment,string url)
-        {
-            var info=new Information(this.StatId, comment, url);
-            if (_information == null)
-                _information = info;
-            if (!_information.Equals(new Information(this.StatId, comment, url)))
-                _information = info;
-        }
+        // public void AddNewInformation(string comment,string url)
+        // {
+        //     var info=new Information(this.StatId, comment, url);
+        //     if (_information == null)
+        //         _information = info;
+        //     if (!_information.Equals(new Information(this.StatId, comment, url)))
+        //         _information = info;
+        // }
 
-        public void AddLocation(Location location)
-        {
-            if (!_locations.Any(x => x.Name == location.Name))
-            {
-                location.UniversityStatId = this.StatId;
-                _locations.Add(location);
-            }
-        }
+        // public void AddLocation(Location location)
+        // {
+        //     if (!_locations.Any(x => x.Name == location.Name))
+        //     {
+        //         location.UniversityStatId = this.StatId;
+        //         _locations.Add(location);
+        //     }
+        // }
 
         public void Recode(string statId,string universityKey=null)
         {
@@ -148,7 +148,7 @@ namespace IP.Universities.Domain.AggregateModels
 
         private void UpdateStatId(string statId)
         {
-            StatId = StatId.FromString(statId);
+            StatId = StatId.University(statId);
             AddDomainEvent(new UniversityStatIdUpdated(statId));
         }
 
@@ -207,7 +207,7 @@ namespace IP.Universities.Domain.AggregateModels
                 case UniversityCreated e:
                     _category = Category.FromName(e.Category).Name;
                     _educationSystem = EducationSystem.FromName(e.EducationSystem).Name;
-                    StatId = StatId.FromString(e.StatId);
+                    StatId = StatId.University(e.StatId);
                     ChtName = ChtName.FromString(e.ChtName);
                     EngName = EngName.FromString(e.EngName);
                     _state = UniversityState.Current.Name;

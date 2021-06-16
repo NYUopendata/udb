@@ -23,7 +23,7 @@ namespace IP.Universities.Infrastructure.CustomConverter
             var transferObj=new University(
                 Category.FromName(item["Category"].ToString().ToLower()),
                 EducationSystem.FromName(item["EducationSystem"].ToString().ToLower()),
-                StatId.FromString(item["StatId"].ToString()),
+                StatId.University(item["StatId"].ToString()),
                 ChtName.FromString(item["ChtName"].ToString()),
                 EngName.FromString(item["EngName"].ToString())
             );
