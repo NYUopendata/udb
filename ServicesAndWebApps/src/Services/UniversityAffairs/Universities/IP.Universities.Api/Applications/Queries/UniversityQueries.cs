@@ -32,7 +32,7 @@ namespace IP.Universities.Api.Applications.Queries
                 select * from universities u
                 where state=@state
                 
-                ",new {state=UniversityState.Current.Name});
+                ",new {state=MileStone.Current.Name});
                 return result;
             }
         }

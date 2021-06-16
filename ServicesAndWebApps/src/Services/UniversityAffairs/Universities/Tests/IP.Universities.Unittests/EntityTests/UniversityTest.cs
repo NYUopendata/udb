@@ -37,7 +37,7 @@ namespace IP.Universities.Unittests.EntityTests
             Assert.Equal(statId, university.StatId);
             Assert.Equal(chtName, university.ChtName);
             Assert.Equal(engName,university.EngName);
-            Assert.Equal(UniversityState.Current, university.State);
+            Assert.Equal(MileStone.Current, university.MileStone);
         }
 
         // [Fact]
@@ -107,7 +107,7 @@ namespace IP.Universities.Unittests.EntityTests
 
         [Fact]
         [Trait("university","merge")]
-        public void test_merge_with_another_university_then_state_should_be_Merged()
+        public void test_merge_with_another_university_then_milestone_should_be_Merged()
         {
             var originUniversity = FakeUniversityBuilder.CreateFakeNewMergedUniversity();
             var newUniversity = University.New(
@@ -121,12 +121,12 @@ namespace IP.Universities.Unittests.EntityTests
             
             //Then
             Assert.Equal(newUniversity.UniversityKey,originUniversity.ParentId);
-            Assert.Equal(UniversityState.Mergered,originUniversity.State);
+            Assert.Equal(MileStone.Mergered,originUniversity.MileStone);
         }
 
         [Fact]
         [Trait("university","reorganize")]
-        public void test_reorganize_then_state_should_be_Reorganize()
+        public void test_reorganize_then_milestone_should_be_Reorganize()
         {
             //Given
             var originUniversity = FakeUniversityBuilder.CreateFakeNewReorganizedUniversity();
@@ -140,7 +140,7 @@ namespace IP.Universities.Unittests.EntityTests
             originUniversity.ReorganizeTo(newUniversity);
             //Then
             Assert.Equal(newUniversity.UniversityKey, originUniversity.ParentId);
-            Assert.Equal(UniversityState.Reorganized, originUniversity.State);
+            Assert.Equal(MileStone.Reorganized, originUniversity.MileStone);
         }
 
         [Fact]
@@ -160,7 +160,7 @@ namespace IP.Universities.Unittests.EntityTests
 
         [Fact]
         [Trait("university","update_stat_id")]
-        public void test_recode_when_parentid_is_null_then_state_should_be_current()
+        public void test_recode_when_parentid_is_null_then_milestone_should_be_current()
         {
             //Given
             var university = FakeUniversityBuilder.CreateFakeUniversity();
@@ -169,12 +169,12 @@ namespace IP.Universities.Unittests.EntityTests
             university.Recode(newStatId);
             //Then
             Assert.Equal(newStatId, university.StatId);
-            Assert.Equal(UniversityState.Current, university.State);
+            Assert.Equal(MileStone.Current, university.MileStone);
         }
 
         [Fact]
         [Trait("university","recode")]
-        public void test_recode_then_state_should_be_recode()
+        public void test_recode_then_milestone_should_be_recode()
         {
             //Given
             var originUniversity = FakeUniversityBuilder.CreateFakeUniversity();
@@ -186,7 +186,7 @@ namespace IP.Universities.Unittests.EntityTests
             //Then
             Assert.True(originUniversity.StatId == originStatId);
             Assert.Equal(fakeParentId, originUniversity.ParentId);
-            Assert.Equal(UniversityState.Recode, originUniversity.State);
+            Assert.Equal(MileStone.Recode, originUniversity.MileStone);
         }
 
         [Fact]
@@ -195,11 +195,11 @@ namespace IP.Universities.Unittests.EntityTests
         {
             //Given
             var university = FakeUniversityBuilder.CreateFakeUniversity();
-            var changeState = UniversityState.Close;
+            var changeState = MileStone.Close;
             //When
             university.Close();
             //Then
-            Assert.Equal(changeState, university.State);
+            Assert.Equal(changeState, university.MileStone);
         }
     }
 }

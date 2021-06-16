@@ -20,15 +20,15 @@ namespace IP.Universities.Domain.Validations
                 StateIsNotNull() &&
                 ChtNameIsNotNull() &&
                 EngNameIsNotNull() &&
-                ValidateMergeState(Entity.State);
+                ValidateMergeState(Entity.MileStone);
             return valid;
         }
 
-        private bool ValidateMergeState(UniversityState state)
+        private bool ValidateMergeState(MileStone state)
         {
-            if(state == UniversityState.Mergered ||
-               state==UniversityState.Reorganized ||
-               state== UniversityState.Recode)
+            if(state == MileStone.Mergered ||
+               state==MileStone.Reorganized ||
+               state== MileStone.Recode)
                return ParentIdIsNotNull();
             else
                 return true;
@@ -41,6 +41,6 @@ namespace IP.Universities.Domain.Validations
         private bool ExternalIdIsNotNull() => !string.IsNullOrEmpty(Entity.ExternalId);
         private bool ChtNameIsNotNull() => Entity.ChtName != null ? true : false;
         private bool EngNameIsNotNull() => Entity.EngName != null ? true : false;
-        private bool StateIsNotNull() => Entity.State != null ? true:false;
+        private bool StateIsNotNull() => Entity.MileStone != null ? true:false;
     }
 }

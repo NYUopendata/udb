@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace IP.Universities.Infrastructure.EntityConfigurations
 {
-    public class UniversityStateEntityTypeConfiguration : IEntityTypeConfiguration<UniversityState>
+    public class MileStoneEntityTypeConfiguration : IEntityTypeConfiguration<MileStone>
     {
-        public void Configure(EntityTypeBuilder<UniversityState> builder)
+        public void Configure(EntityTypeBuilder<MileStone> builder)
         {
-            builder.ToTable("UniversityState", UniversityContext.DefaultSchema);
+            builder.ToTable("MileStone", UniversityContext.DefaultSchema);
             builder.HasKey(x => x.Id);
 
             builder.Property(x => x.Id)

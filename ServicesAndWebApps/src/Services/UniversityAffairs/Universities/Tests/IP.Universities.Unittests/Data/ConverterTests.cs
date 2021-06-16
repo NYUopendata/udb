@@ -29,7 +29,7 @@ namespace Tests.IP.Universities.Unittests.Data
             Assert.Equal(category, university.Category.Name);
             Assert.Equal(educationSystem, university.EducationSystem.Name);
             Assert.Equal(statId, university.StatId);
-            Assert.Equal(state, university.State.Name);
+            Assert.Equal(state, university.MileStone.Name);
         }
 
         [Theory]

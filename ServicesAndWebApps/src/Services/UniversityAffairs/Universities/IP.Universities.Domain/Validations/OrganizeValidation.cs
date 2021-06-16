@@ -15,5 +15,15 @@ namespace IP.Universities.Domain.Validations
         {
             throw new System.NotImplementedException();
         }
+
+        private bool ChtNameFormatIsMatch()
+        {
+            return false;
+        }
+
+        private bool EngNameFormatIsMatch()
+        {
+            return false;
+        }
     }
 }

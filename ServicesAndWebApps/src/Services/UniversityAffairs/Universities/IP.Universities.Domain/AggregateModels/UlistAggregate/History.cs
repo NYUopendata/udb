@@ -7,7 +7,7 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 {
     public class History : ValueObject
     {
-        public UniversityState MileStone { get; private set; }
+        public MileStone MileStone { get; private set; }
 
         public string Date { get; private set;}
 
@@ -17,7 +17,7 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 
         internal History(string mileStone,string date,string comment)
         {
-            MileStone =UniversityState.FromName(mileStone);
+            MileStone =MileStone.FromName(mileStone);
             Date = date;
             Comment = comment;
         }
@@ -28,7 +28,7 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
                 throw new ArgumentNullException("MileStone cannot be null");
             if(string.IsNullOrEmpty(date))
                 throw new ArgumentNullException("Date cannot be null");
-            if(UniversityState.FromName(mileStone)==null)
+            if(MileStone.FromName(mileStone)==null)
                 throw new ArgumentException("MileStone format invalid");
             string pattern = @"^([1][9]\d{2}\/([0]\d|[1][0-2])(\/([0-2]\d|[3][0-1]))?)$|^([2][0]\d{2}\/([0]\d|[1][0-2])(\/([0-2]\d|[3][0-1]))?)$";
             if(!Regex.IsMatch(date,pattern))

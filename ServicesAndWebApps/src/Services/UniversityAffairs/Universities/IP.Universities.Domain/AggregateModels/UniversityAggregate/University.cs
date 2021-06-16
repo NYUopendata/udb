@@ -9,9 +9,14 @@ using IP.Infrastructure.Domain.Event;
 
 namespace IP.Universities.Domain.AggregateModels
 {
+    public enum OperationState
+    {
+        InActive,
+        PendingforReview,
+        Active
+    }
     public class University:AggregateRoot
     {
-
         private string _universityKey;
         /// <summary>
         /// 唯一識別碼
@@ -63,9 +68,11 @@ namespace IP.Universities.Domain.AggregateModels
         /// 經營狀態
         /// </summary>
         /// <value></value>
-        public UniversityState State => UniversityState.FromName(_state);
+        public MileStone MileStone => MileStone.FromName(_mileStone);
 
-        private string _state;
+        private string _mileStone;
+
+        public OperationState State { get; private set; }
 
         // private Information _information;
 
@@ -91,7 +98,7 @@ namespace IP.Universities.Domain.AggregateModels
             StatId = StatId.University(statId);
             ChtName = chtName;
             EngName = engName;
-            _state = UniversityState.Current.Name;
+            _mileStone = MileStone.Current.Name;
             _universityKey = $"{Category.Id}-{EducationSystem.Id}-{StatId}";
         }
 
@@ -141,7 +148,7 @@ namespace IP.Universities.Domain.AggregateModels
                 UpdateStatId(statId);
                 return;
             }
-            _state = UniversityState.Recode.Name;
+            _mileStone = MileStone.Recode.Name;
             ParentId=universityKey;
             AddDomainEvent(new UniversityRecoded(this, universityKey, statId));
         }
@@ -167,21 +174,21 @@ namespace IP.Universities.Domain.AggregateModels
 
         public void MergeWith(University university)
         {
-            _state = UniversityState.Mergered.Name;
+            _mileStone = MileStone.Mergered.Name;
             ParentId=university.UniversityKey;
             AddDomainEvent(new UniversityMergered(university));
         }
 
         public void ReorganizeTo(University newUniversity)
         {
-            _state = UniversityState.Reorganized.Name;
+            _mileStone = MileStone.Reorganized.Name;
             ParentId=newUniversity.UniversityKey;
             AddDomainEvent(new UniversityReorganized(newUniversity));
         }
         
         public void Close()
         {
-            _state = UniversityState.Close.Name;
+            _mileStone = MileStone.Close.Name;
             AddDomainEvent(new UniversityClosed(this));
         }
 
@@ -189,13 +196,13 @@ namespace IP.Universities.Domain.AggregateModels
         // {
         //     foreach (var university in oldUniversities)
         //     {
-        //         university.ChangeState(UniversityState.Mergered);
+        //         university.ChangeState(MileStone.Mergered);
         //         university.ParentId = this.UniversityKey;
         //     }
         //     oldUniversities.ToList()
         //         .ForEach(x =>
         //         {
-        //             x.ChangeState(UniversityState.Mergered);
+        //             x.ChangeState(MileStone.Mergered);
         //             x.SetParentId(this.UniversityKey);
         //         });
         //     return oldUniversities;
@@ -210,23 +217,23 @@ namespace IP.Universities.Domain.AggregateModels
                     StatId = StatId.University(e.StatId);
                     ChtName = ChtName.FromString(e.ChtName);
                     EngName = EngName.FromString(e.EngName);
-                    _state = UniversityState.Current.Name;
+                    _mileStone = MileStone.Current.Name;
                     break;
                 case UniversityRenamed e:
                     ChtName=ChtName.FromString(e.ChtName);
                     EngName = EngName.FromString(e.EngName);
                     break;
                 case UniversityRecoded e:
-                    _state = UniversityState.Recode.Name;
+                    _mileStone = MileStone.Recode.Name;
                     break;
                 case UniversityClosed e:
-                    _state = UniversityState.Close.Name;
+                    _mileStone = MileStone.Close.Name;
                     break;
                 case UniversityReorganized e:
-                    _state = UniversityState.Reorganized.Name;
+                    _mileStone = MileStone.Reorganized.Name;
                     break;
                 case UniversityMergered e:
-                    _state = UniversityState.Mergered.Name;
+                    _mileStone = MileStone.Mergered.Name;
                     break;
             }
         }
