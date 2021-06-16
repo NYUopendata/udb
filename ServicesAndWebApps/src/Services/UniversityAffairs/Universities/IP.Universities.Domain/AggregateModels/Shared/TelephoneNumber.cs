@@ -22,13 +22,17 @@ namespace IP.Universities.Domain.AggregateModels.Shared
             Extension = extension;
         }
 
-        public static TelephoneNumber  FromString(string area,string number,string extension)
+        public static TelephoneNumber FromString(string area,string number,string extension)
         {
+            if(string.IsNullOrEmpty(area))
+                throw new ArgumentNullException("Area number cannot be null");
+            if(string.IsNullOrEmpty(number))
+                throw new ArgumentNullException("Phone number cannot be null");
+            if(string.IsNullOrEmpty(extension))
+                throw new ArgumentNullException("Extension number cannot be null");
+                
             string value = $"{area}{number}";
-            string pattern = @"^((02[235-8]|04[23])\d{7}|
-            (03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\d{6}|
-            (082[2-57-9]|(037|089)[2-9])\d{5}|
-            (0826[6]|0836[2-9])\d{4})$";
+            string pattern = @"(^((02[235-8]|04[23])\d{7}|(03[2-689]|04[78]|05[2-7]|06[235-79]|(049|07)[2-9]|08[478])\d{6}|(082[2-57-9]|(037|089)[2-9])\d{5}|(0826[6]|0836[2-9])\d{4})$)|無無";
             if(!Regex.IsMatch(value,pattern))
                 throw new ArgumentException("Phone number cannot match NCC number format");
             return new TelephoneNumber(area, number, extension);

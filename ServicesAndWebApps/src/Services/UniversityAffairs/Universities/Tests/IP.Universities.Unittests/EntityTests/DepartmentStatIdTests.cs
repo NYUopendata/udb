@@ -6,7 +6,7 @@ namespace IP.Universities.Unittests.EntityTests
 {
     public class DepartmentStatIdTest
     {
-        [Fact]
+        [Theory]
         [Trait("statid","new")]
         [InlineData("11111111")]
         [InlineData("140203")]
