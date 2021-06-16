@@ -16,7 +16,7 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 
         public static AcademicYear FromString(string value)
         {
-            string pattern = @"^\d{2,3}+$";
+            string pattern = @"^\d{2,3}$";
             if(string.IsNullOrEmpty(value))
                 throw new ArgumentNullException("Academic year cannot be null");
             if(!Regex.IsMatch(value,pattern))
