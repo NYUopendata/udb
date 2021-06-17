@@ -7,36 +7,38 @@ namespace IP.Universities.Unittests.EntityTests
     public class DepartmentStatIdTest
     {
         [Theory]
-        [Trait("statid","new")]
+        [Trait("department_id","new")]
+        [Trait("Priority","1")]
         [InlineData("11111111")]
         [InlineData("140203")]
         public void test_create_department_stat_id(string id)
         {
             //Given
-            
+             var departmentId = StatId.Department(id);
             //When
-             var statid = StatId.Department(id);
+            departmentId.Validate();
             //Then
-            Assert.Equal(id, statid);
+            Assert.Equal(id, departmentId);
         }
 
         [Theory]
-        [Trait("statid","null_or_empty")]
+        [Trait("department_id","null_or_empty")]
         [InlineData("")]
         [InlineData(null)]
         public void test_throw_when_department_statid_was_null_or_empty(string id)
         {
             //Given
-            Action statid = () => StatId.Department(id);
+            var noId=StatId.Department(id);
+            Action validate = () => noId.Validate();
             //When
-            var exception = Assert.Throws<ArgumentNullException>(statid);
+            var exception = Assert.Throws<ArgumentNullException>(validate);
             //Then
-            Assert.NotNull(statid);
+            Assert.NotNull(validate);
             Assert.Contains("Stat id must be has value", exception.Message);
         }
 
         [Theory]
-        [Trait("statid","format")]
+        [Trait("department_id","format")]
         [InlineData("B12333434")]
         [InlineData("123453333")]
         [InlineData("1A2B")]
@@ -48,9 +50,10 @@ namespace IP.Universities.Unittests.EntityTests
         public void test_throw_when_department_stat_id_was_wrong_format(string id)
         {
             //Given
-            Action statid = ()=>StatId.Department(id);
+            var wrongFormat=StatId.Department(id);
+            Action validate = () => wrongFormat.Validate();
             //When
-            var exception = Assert.Throws<ArgumentException>(statid);
+            var exception = Assert.Throws<ArgumentException>(validate);
             //Then
             Assert.NotNull(exception);
             Assert.Contains("StatId has wrong format", exception.Message);

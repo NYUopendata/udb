@@ -6,7 +6,7 @@ using IP.Universities.Domain.Exceptions;
 
 namespace IP.Universities.Domain.AggregateModels.Shared
 {
-    public enum StatType
+    internal enum StatIdType
     {
         University,Department
     }
@@ -14,33 +14,35 @@ namespace IP.Universities.Domain.AggregateModels.Shared
     {
         public string Value { get; private set; }
 
+        private StatIdType _idType;
+
         protected StatId(){}
-        internal StatId(string statId)
+        internal StatId(string statId,StatIdType type)
         {
             Value = statId;
+            _idType = type;
         }
 
         public static StatId University(string id)
-        {
-            string pattern = @"(^[0-9][AR][0-9]{2}$)|(^[0-9]{4}$)";
-            Validate(id,pattern);
-            return new StatId(id);
-        }
+            => new StatId(id,StatIdType.University);
 
         public static StatId Department(string id)
-        {
-            string pattern = @"^\d{6,8}$";
-            Validate(id,pattern);
-            return new StatId(id);
-        }
+            =>new StatId(id,StatIdType.Department);
 
-        private static void Validate(string id,string pattern)
+        public void Validate()
         {
-            if(string.IsNullOrEmpty(id))
-                throw new ArgumentNullException("Stat id must be has value", nameof(id));
+            if(string.IsNullOrEmpty(Value))
+                throw new ArgumentNullException("Stat id must be has value", nameof(StatId));
+            string pattern = _idType switch
+            {
+                StatIdType.University => @"(^[0-9][AR][0-9]{2}$)|(^[0-9]{4}$)",
+                StatIdType.Department => @"^\d{6,8}$",
+                _ => "",
+            };
             if(string.IsNullOrEmpty(pattern))
-                throw new ArgumentNullException("pattern cannot be null", nameof(id));
-            if(!Regex.IsMatch(id,pattern))
+                throw new ArgumentNullException("Pattern cannot be null", nameof(pattern));
+
+            if(!Regex.IsMatch(Value,pattern))
                 throw new ArgumentException("StatId has wrong format");
         }
 
