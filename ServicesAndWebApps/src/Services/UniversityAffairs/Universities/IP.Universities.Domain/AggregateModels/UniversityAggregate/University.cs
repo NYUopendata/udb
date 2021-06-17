@@ -3,6 +3,7 @@ using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.Kernel;
 using IP.Universities.Domain.Event;
 using IP.Infrastructure.Domain.Event;
+using IP.Universities.Domain.Validations;
 
 namespace IP.Universities.Domain.AggregateModels
 {
@@ -234,7 +235,8 @@ namespace IP.Universities.Domain.AggregateModels
 
         protected override void EnsureValidState()
         {
-            throw new NotImplementedException();
+            var valid = new UniversityValidation(this);
+            valid.Validate();
         }
     }
 }

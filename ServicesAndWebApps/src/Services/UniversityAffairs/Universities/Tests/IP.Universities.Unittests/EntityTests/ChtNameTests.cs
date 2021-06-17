@@ -17,7 +17,7 @@ namespace IP.Universities.Unittests.EntityTests
             //Given
             var chinese = ChtName.FromString(name);
             //When
-
+            chinese.Validate();
             //Then
             Assert.Equal(name, chinese);
         }
@@ -29,9 +29,10 @@ namespace IP.Universities.Unittests.EntityTests
         public void test_throw_when_name_is_null_or_empty(string name)
         {
             //Given
-            Action createChtName = () => ChtName.FromString(name);
+            var noName =ChtName.FromString(name);
+            Action validate = () => noName.Validate();
             //When
-            ArgumentNullException exception = Assert.Throws<ArgumentNullException>(createChtName);
+            ArgumentNullException exception = Assert.Throws<ArgumentNullException>(validate);
             //Then
             Assert.NotNull(exception);
             Assert.Contains("chinese name cannot be null", exception.Message);
@@ -44,9 +45,10 @@ namespace IP.Universities.Unittests.EntityTests
         public void test_throw_when_name_contain_non_chinese_characters(string name)
         {
             //Given
-            Action createChtName = () => ChtName.FromString(name);
+            var wrongName =ChtName.FromString(name);
+            Action validate = () => wrongName.Validate();
             //When
-            ArgumentException exception = Assert.Throws<ArgumentException>(createChtName);
+            ArgumentException exception = Assert.Throws<ArgumentException>(validate);
             //Then
             Assert.Contains("Chinese Name cannot be have another characters", exception.Message);
         }
