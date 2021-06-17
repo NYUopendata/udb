@@ -26,6 +26,8 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 
         public static implicit operator int(AcademicYear year) => year.Value;
 
+        public static implicit operator string(AcademicYear year) => year.Value.ToString();
+
         protected override IEnumerable<object> GetAtomicValues()
         {
             yield return Value;

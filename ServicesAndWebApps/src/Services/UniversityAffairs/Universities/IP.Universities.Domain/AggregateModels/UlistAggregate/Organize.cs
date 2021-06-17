@@ -1,21 +1,18 @@
+using System.Security.Cryptography.X509Certificates;
 using System.Collections;
 using System.Collections.Generic;
-using IP.Infrastructure.Domain.Kernal;
 using IP.Universities.Domain.AggregateModels.Shared;
+using IP.Universities.Domain.Kernel;
+using IP.Infrastructure.Domain.Event;
+using IP.Universities.Domain.Validations;
+using IP.Universities.Domain.Event;
+
 namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 {
 
-    public enum ImportState
-    {
-        InActive,
-        SelfChecked,
-        PendingForReview,
-        Active
-    }
-    public class Organize : Entity
+    public class Organize : AggregateRoot
     {
         public AcademicYear Year { get; private set; }
-
         public Category Category => Category.FromName(_category);
         private string _category;
 
@@ -35,10 +32,82 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 
         public Comment Comment { get; private set; }
 
-        public ImportState State { get; private set;}
+        public OperationState State { get; private set; }
 
-        private List<History> _history;
-        public IEnumerable<History> History => _history.AsReadOnly();
+        // private List<History> _history;
+        // public IEnumerable<History> History => _history.AsReadOnly();
 
+        public Organize(string year,
+            string externalId,
+            string category,
+            string edu,
+            string statId)
+        {
+            Year =AcademicYear.FromString(year);
+            ExternalId = ExternalId.FromString(externalId);
+            _category =category;
+            _educationSystem =edu;
+            StatId = StatId.University(statId);
+            State=OperationState.InActive;
+        }
+
+        internal Organize SetChineseName(string name)
+        {
+            ChtName = ChtName.FromString(name);
+            return this;
+        }
+
+        internal Organize SetEnglishName(string name)
+        {
+            EngName=EngName.FromString(name);
+            return this;
+        }
+
+        internal Organize SetUrl(string url)
+        {
+            Url = WebAddress.FromString(url);
+            return this;
+        }
+
+        internal Organize SetComment(string content)
+        {
+            Comment = Comment.FromString(content,800);
+            return this;
+        }
+
+        public static Organize New(string year,
+             string externalId,string statId,
+             string category,string education,
+             string chtName,string engName,
+             string url,string comment)
+             =>new Organize(year, externalId, category, education, statId)
+                .SetChineseName(chtName)
+                .SetEnglishName(engName)
+                .SetUrl(url)
+                .SetComment(comment);
+
+        public void RequestToPublish() =>
+            Apply(new OrganizeSendToReview(this.Id));
+        public void Publish()=>
+            Apply(new OrganizePublished(this.Id));
+
+        protected override void When(INotification @event)
+        {
+            switch(@event)
+            {
+                case OrganizeSendToReview e:
+                    State = OperationState.PendingforReview;
+                    break;
+                case OrganizePublished e:
+                    State = OperationState.Active;
+                    break;
+            }
+        }
+
+        protected override void EnsureValidState()
+        {
+            var valid = new OrganizeValidation(this);
+            valid.Validate();
+        }
     }
 }

@@ -12,7 +12,7 @@ namespace IP.Universities.Domain.AggregateModels.Shared
 
         public static EducationSystem Tech = new EducationSystem(0, nameof(Tech).ToLowerInvariant());
 
-        public static EducationSystem religion = new EducationSystem(0, nameof(religion).ToLowerInvariant());
+        public static EducationSystem Religion = new EducationSystem(0, nameof(Religion).ToLowerInvariant());
         
         public static EducationSystem Open = new EducationSystem(0, nameof(Open).ToLowerInvariant());
         public EducationSystem(int id, string name) : base(id, name)
@@ -31,6 +31,6 @@ namespace IP.Universities.Domain.AggregateModels.Shared
             return edu;
         }
 
-        public static IEnumerable<EducationSystem> List() => new[] { Regular, Tech, religion, Open };
+        public static IEnumerable<EducationSystem> List() => new[] { Regular, Tech, Religion, Open };
     }
 }

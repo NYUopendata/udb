@@ -1,6 +1,6 @@
-using System.ComponentModel.DataAnnotations;
 using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.AggregateModels.UlistAggregate;
+using IP.Universities.Domain.Exceptions;
 using IP.Universities.Domain.Kernel;
 
 namespace IP.Universities.Domain.Validations
@@ -13,17 +13,115 @@ namespace IP.Universities.Domain.Validations
 
         public override bool Validate()
         {
-            throw new System.NotImplementedException();
+            var valid = Entity.State switch
+            {
+                OperationState.PendingforReview=>
+                    ExternalIdValid() && 
+                    StatIdValid()&&
+                    CategoryIsNotNull()&&
+                    EducationSystemIsNotNull()&&
+                    ChtNameValid() &&
+                    EngNameValid() &&
+                    UrlValid() &&
+                    CommentValid(),
+                OperationState.Active=>
+                    ExternalIdValid() && 
+                    StatIdValid()&&
+                    CategoryIsNotNull()&&
+                    EducationSystemIsNotNull()&&
+                    ChtNameValid() &&
+                    EngNameValid() &&
+                    UrlValid() &&
+                    CommentValid()&&
+                    StatIsPending(),
+                _=> true
+            };
+            if(!valid)
+                throw new InvalidOperationStateException(Entity,$"Post-checks failed in state {Entity.State}");
+            return valid;
         }
 
-        private bool ChtNameFormatIsMatch()
+        private bool ExternalIdValid()
         {
-            return false;
+            try
+            {
+                Entity.ExternalId.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
         }
 
-        private bool EngNameFormatIsMatch()
+        private bool StatIdValid()
         {
-            return false;
+            try
+            {
+                Entity.StatId.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool CategoryIsNotNull() => Entity.Category != null;
+        private bool EducationSystemIsNotNull() => Entity.EducationSystem != null;
+
+        private bool StatIsPending() => Entity.State == OperationState.PendingforReview;
+
+        private bool ChtNameValid()
+        {
+            try
+            {
+                Entity.ChtName.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool EngNameValid()
+        {
+            try
+            {
+                Entity.EngName.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool UrlValid()
+        {
+            try
+            {
+                Entity.Url.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool CommentValid()
+        {
+            try
+            {
+                Entity.Comment.Validate();
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

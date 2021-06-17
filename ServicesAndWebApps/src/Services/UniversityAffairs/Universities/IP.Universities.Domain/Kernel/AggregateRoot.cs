@@ -23,9 +23,9 @@ namespace IP.Universities.Domain.Kernel
 
         protected void Apply(INotification @event)
         {
-            // When(@event);
+            When(@event);
             EnsureValidState();
-            // _changes.Add(@event);
+            _changes.Add(@event);
         }
 
         private void Handle(INotification @event) => When(@event);
