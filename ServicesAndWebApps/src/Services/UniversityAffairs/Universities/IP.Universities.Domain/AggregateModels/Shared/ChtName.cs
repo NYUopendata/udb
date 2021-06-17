@@ -17,10 +17,7 @@ namespace IP.Universities.Domain.AggregateModels.Shared
 
         public static ChtName FromString(string name)
         {
-            // if(string.IsNullOrEmpty(name))
-            //     throw new ArgumentNullException("chinese name cannot be null",nameof(name));
-            // Validate(name);
-            if(string.IsNullOrEmpty(name))return ChtName.NoChineseName();
+            if(string.IsNullOrEmpty(name))return ChtName.NoName();
             return new ChtName(name);
         }
 
@@ -33,7 +30,7 @@ namespace IP.Universities.Domain.AggregateModels.Shared
                 throw new ArgumentException("Chinese Name cannot be have another characters");
         }
 
-        public static ChtName NoChineseName() => new ChtName();
+        public static ChtName NoName() => new ChtName();
 
         public static implicit operator string(ChtName cht) => cht.Value;
 

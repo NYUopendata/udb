@@ -14,22 +14,24 @@ namespace IP.Universities.Unittests.EntityTests
             string fakeName = "National Chengchi University";
             //When
             var engName = EngName.FromString(fakeName);
+            engName.Validate();
             //Then
             Assert.Equal(fakeName,engName);
         }
 
         [Theory]
-        [Trait("english_name","null_or_empty")]
+        [Trait("english_name","default")]
         [InlineData("")]
         [InlineData(null)]
-        public void test_throw_when_name_is_null_or_empty(string name)
+        public void test_default_value_when_name_is_null_or_empty(string name)
         {
             //Given
-            Action createEngName = ()=>EngName.FromString(name);
+            var defaultName = EngName.NoName();
+            var noName=EngName.FromString(name);
             //When
-            var exception = Assert.Throws<ArgumentNullException>(createEngName);
+            noName.Validate();
             //Then
-            Assert.Contains("English name cannot be null", exception.Message);
+            Assert.Equal(defaultName.Value, noName.Value);
         }
 
         [Theory]
@@ -39,11 +41,12 @@ namespace IP.Universities.Unittests.EntityTests
         public void test_throw_when_name_contain_non_english_charaters(string name)
         {
             //Given
-            Action createEngName = () => EngName.FromString(name);
+            var wrong =EngName.FromString(name);
+            Action validate = () => wrong.Validate();
             //When
-            var exception = Assert.Throws<ArgumentException>(createEngName);
+            var exception = Assert.Throws<ArgumentException>(validate);
             //Then
-            Assert.Contains("English Name cannot be have anther characters", exception.Message);
+            Assert.Contains("English Name cannot be have another characters", exception.Message);
         }
     }
 }

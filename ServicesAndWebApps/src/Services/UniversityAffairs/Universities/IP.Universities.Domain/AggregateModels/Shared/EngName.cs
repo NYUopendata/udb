@@ -18,18 +18,18 @@ namespace IP.Universities.Domain.AggregateModels.Shared
 
         public static EngName FromString(string name)
         {
-            if(string.IsNullOrEmpty(name))
-                throw new ArgumentNullException("English name cannot be null", nameof(name));
-            Validate(name);
+            if(string.IsNullOrEmpty(name))return EngName.NoName();
             return new EngName(name);
         }
 
         public static EngName NoName() => EngName.FromString("-");
 
-        private static void Validate(string value)
+        public void Validate()
         {
+            if(string.IsNullOrEmpty(Value))
+                throw new ArgumentNullException("English name cannot be null", nameof(EngName));
             string pattern = @"^[a-zA-Z0-9_\s&()（）,，’'\-.;\/、]+$";
-            if(!Regex.IsMatch(value,pattern))
+            if(!Regex.IsMatch(Value,pattern))
                 throw new ArgumentException("English Name cannot be have another characters");
         }
 
