@@ -17,10 +17,19 @@ namespace IP.Universities.Domain.AggregateModels.Shared
 
         public static ExternalId FromString(string value)
         {
-            if(string.IsNullOrEmpty(value))
-                throw new ArgumentNullException("ExternalId cannot be null");
+            if(string.IsNullOrEmpty(value))return ExternalId.NoId();
             return new ExternalId(value);
         }
+
+        public static ExternalId NoId() => ExternalId.FromString("-");
+
+        public void Validate()
+        {
+            if(string.IsNullOrEmpty(Value))
+                throw new ArgumentNullException("ExternalId cannot be null");
+        }
+
+        public static implicit operator string(ExternalId id) => id.Value;
         protected override IEnumerable<object> GetAtomicValues()
         {
             yield return Value;
