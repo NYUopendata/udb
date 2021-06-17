@@ -1,7 +1,4 @@
-using System.Diagnostics.Contracts;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.Kernel;
 using IP.Universities.Domain.Event;
@@ -9,12 +6,6 @@ using IP.Infrastructure.Domain.Event;
 
 namespace IP.Universities.Domain.AggregateModels
 {
-    public enum OperationState
-    {
-        InActive,
-        PendingforReview,
-        Active
-    }
     public class University:AggregateRoot
     {
         private string _universityKey;
@@ -74,6 +65,8 @@ namespace IP.Universities.Domain.AggregateModels
 
         public OperationState State { get; private set; }
 
+        public UserId ApprovedBy { get; private set;}
+
         // private Information _information;
 
         // public Information Information => _information;
@@ -100,6 +93,7 @@ namespace IP.Universities.Domain.AggregateModels
             EngName = engName;
             _mileStone = MileStone.Current.Name;
             _universityKey = $"{Category.Id}-{EducationSystem.Id}-{StatId}";
+            State = OperationState.InActive;
         }
 
         public static University New(Category category,
