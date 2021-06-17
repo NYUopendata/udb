@@ -38,7 +38,7 @@ namespace IP.Universities.Unittests.EntityTests
         [Trait("english_name","english")]
         [InlineData("University @dda")]
         [InlineData("私立test's university")]
-        public void test_throw_when_name_contain_non_english_charaters(string name)
+        public void test_throw_when_name_contain_non_english_characters(string name)
         {
             //Given
             var wrong =EngName.FromString(name);

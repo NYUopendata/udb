@@ -89,7 +89,7 @@ namespace IP.Universities.Unittests.EntityTests
 
         [Fact]
         [Trait("comment","wrong")]
-        public void test_throw_when_comment_has_invalid_charasters()
+        public void test_throw_when_comment_has_invalid_characters()
         {
             //Given
             var wrong = Comment.FromString("?");
