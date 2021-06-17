@@ -1,3 +1,5 @@
+using System.Linq;
+using IP.Universities.Domain.AggregateModels;
 using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.AggregateModels.UlistAggregate;
 using IP.Universities.Unittests.Builder;
@@ -39,6 +41,21 @@ namespace IP.Universities.Unittests.EntityTests
             Assert.Equal(url, university.Url);
             Assert.Equal(comment, university.Comment);
             Assert.Equal(OperationState.InActive, university.State);
+        }
+
+        [Fact]
+        [Trait("organize","add_history")]
+        public void test_add_history()
+        {
+            //Given
+            var university = UlistFakeBuilder.CreateUniversity();
+            string fakeMileStone = MileStone.New.Name;
+            string fakeDate = "1999/05";
+            string fakeComment = "-";
+            //When
+            university.AddHistory(fakeMileStone, fakeDate, fakeComment);
+            //Then
+            Assert.True(university.History.Count() > 0);
         }
 
         

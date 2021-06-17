@@ -34,14 +34,19 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
 
         public OperationState State { get; private set; }
 
-        // private List<History> _history;
-        // public IEnumerable<History> History => _history.AsReadOnly();
+        private List<History> _history;
+        public IEnumerable<History> History => _history.AsReadOnly();
+
+        protected Organize()
+        {
+            _history = new List<History>();
+        }
 
         public Organize(string year,
             string externalId,
             string category,
             string edu,
-            string statId)
+            string statId):this()
         {
             Year =AcademicYear.FromString(year);
             ExternalId = ExternalId.FromString(externalId);
@@ -86,10 +91,12 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
                 .SetUrl(url)
                 .SetComment(comment);
 
-        public void RequestToPublish() =>
-            Apply(new OrganizeSendToReview(this.Id));
-        public void Publish()=>
-            Apply(new OrganizePublished(this.Id));
+        public void RequestToPublish() 
+            =>Apply(new OrganizeSendToReview(this.Id));
+        public void Publish()
+            =>Apply(new OrganizePublished(this.Id));
+        public void AddHistory(string mileStone, string date, string comment)
+            => Apply(new HistoryCreated(mileStone, date, comment));
 
         protected override void When(INotification @event)
         {
@@ -100,6 +107,11 @@ namespace IP.Universities.Domain.AggregateModels.UlistAggregate
                     break;
                 case OrganizePublished e:
                     State = OperationState.Active;
+                    break;
+                case HistoryCreated e:
+                    var newHistory = new History(Apply);
+                    ApplyToEntity(newHistory, e);
+                    _history.Add(newHistory);
                     break;
             }
         }

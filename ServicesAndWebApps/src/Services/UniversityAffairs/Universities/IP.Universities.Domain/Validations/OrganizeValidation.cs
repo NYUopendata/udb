@@ -1,3 +1,5 @@
+using System.Linq;
+using IP.Universities.Domain.AggregateModels;
 using IP.Universities.Domain.AggregateModels.Shared;
 using IP.Universities.Domain.AggregateModels.UlistAggregate;
 using IP.Universities.Domain.Exceptions;
@@ -71,6 +73,8 @@ namespace IP.Universities.Domain.Validations
         private bool EducationSystemIsNotNull() => Entity.EducationSystem != null;
 
         private bool StatIsPending() => Entity.State == OperationState.PendingforReview;
+
+        private bool HasHistory() => Entity.History.Any(x => x.MileStone == MileStone.New);
 
         private bool ChtNameValid()
         {

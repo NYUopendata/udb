@@ -5,7 +5,7 @@ using IP.Infrastructure.Domain.Kernal;
 
 namespace IP.Universities.Domain.Kernel
 {
-    public abstract class AggregateRoot:IAggregateRoot
+    public abstract class AggregateRoot:IAggregateRoot,IInternalEventHandler
     {
         private int _Id{get;set;}
 
@@ -28,7 +28,7 @@ namespace IP.Universities.Domain.Kernel
             _changes.Add(@event);
         }
 
-        private void Handle(INotification @event) => When(@event);
+        public void Handle(INotification @event) => When(@event);
 
         protected abstract void EnsureValidState();
 
@@ -44,5 +44,7 @@ namespace IP.Universities.Domain.Kernel
         {
             _changes?.Remove(eventItem);
         }
+
+        protected void ApplyToEntity(IInternalEventHandler entity, INotification @event) => entity?.Handle(@event);
     }
 }
