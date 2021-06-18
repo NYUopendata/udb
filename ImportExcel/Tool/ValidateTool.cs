@@ -128,6 +128,12 @@ namespace ImportExcel.Tool
             {
                 return false;
             }
+            List<int> symbol = new List<int> {
+                Convert.ToInt32("28", 16) //「(」
+                , Convert.ToInt32("29", 16) //「)」
+                , Convert.ToInt32("ff08", 16) //「（」
+                , Convert.ToInt32("ff09", 16) //「）」
+            };
             bool flag = true;
             bool haveContent = false;
             for (int i = 0; i < str.Length; i++)
@@ -137,6 +143,10 @@ namespace ImportExcel.Tool
                 {
                     flag = flag && true;
                     haveContent = true;
+                }
+                else if (symbol.IndexOf(dRange) != -1)
+                {
+                    flag = flag && true;
                 }
                 else
                 {
@@ -155,6 +165,7 @@ namespace ImportExcel.Tool
 
             List<int> symbol = new List<int> {
                 Convert.ToInt32("2c", 16) //「,」
+                , Convert.ToInt32("2f", 16) //「/」
                 , Convert.ToInt32("27", 16) //「'」
                 , Convert.ToInt32("2d", 16) //「-」
                 , Convert.ToInt32("2e", 16) //「.」
