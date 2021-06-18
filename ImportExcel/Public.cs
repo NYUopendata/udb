@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace ImportExcel
 {
+    
     public class Public
     {
         public static string GetUniversityKey(string universityId)
@@ -18,6 +19,35 @@ FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{unive
             if (dt.Rows.Count > 0)
                 Key = dt.Rows[0]["UNIVERSITY_KEY"].ToString().Trim();
             return Key;
+        }
+
+        public static UniversityInfo GetUniversityInfo(string id)
+        {
+            string sql = $@"select 
+                                sl.DATA_NAME as build_type,
+                                sl1.DATA_NAME as universtiy_type,
+                                u.UNIVERSITY_KEY as university_key,
+                                u.UNIVERSITY_ID as university_id,
+                                u.UNIVERSITY_NAME as universtity_name,
+                                u.is_old as is_old
+                                from SYS_B_UNIVERSITY u
+                                left join SSYS_COMBOBOX_LIST sl on u.UNIVERSITY_KIND=sl.DATA_ID and sl.DATA_TYPE='build_type'
+                                left join SSYS_COMBOBOX_LIST sl1 on u.UNIVERSITY_TYPE=sl1.DATA_ID and sl1.DATA_TYPE='university_type'
+                                where u.UNIVERSITY_ID='{id}'";
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
+           
+            if (dt.Rows.Count > 0)
+            {
+                return  new UniversityInfo(
+                     dt.Rows[0]["build_type"].ToString().Trim(),
+                      dt.Rows[0]["universtiy_type"].ToString().Trim(),
+                      dt.Rows[0]["university_key"].ToString().Trim(),
+                       dt.Rows[0]["university_id"].ToString().Trim(),
+                        dt.Rows[0]["universtity_name"].ToString().Trim(),
+                        dt.Rows[0]["is_old"].ToString().Trim()
+                    );
+            }
+            return null;
         }
 
         public static DataTable GetUniversity()
@@ -129,6 +159,38 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
             if (dt.Rows.Count > 0)
                 key = dt.Rows[0]["SYSTEM_DET_KEY"].ToString().Trim();
             return key;
+        }
+
+        public static EduSystemInfo GetEduSystembyId(string id)
+        {
+            string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
+WHERE  SD.SCHOOL_SYSTEM='{0}'", id);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+            {
+                return new EduSystemInfo(
+                    dt.Rows[0]["SYSTEM_DET_KEY"].ToString().Trim(),
+                    dt.Rows[0]["SCHOOL_SYSTEM"].ToString(),
+                     dt.Rows[0]["SYSTEM_NAME"].ToString()
+                    );
+            }
+            return null;
+        }
+
+        public static EduSystemInfo GetEduSystembyName(string DetName)
+        {
+            string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
+WHERE  SD.SYSTEM_NAME='{0}'", DetName);
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            if (dt.Rows.Count > 0)
+            {
+                return new EduSystemInfo(
+                    dt.Rows[0]["SYSTEM_DET_KEY"].ToString().Trim(),
+                    dt.Rows[0]["SCHOOL_SYSTEM"].ToString(),
+                     dt.Rows[0]["SYSTEM_NAME"].ToString()
+                    ) ;
+            }
+            return null;
         }
 
         public static string GetDegree(string schoolsystem)

@@ -262,7 +262,14 @@
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
     <Compile Include="OpenDataInputModel\StatEduSystem.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeChineseName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglshName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglsihShortName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EducationDegreeReadModel.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EduSustem.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\UniversityKey.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\ValidationResult.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
@@ -837,6 +844,7 @@
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherType.Designer.cs">
       <DependentUpon>FrmStatUniversityTeacherType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Queries.cs" />
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
     <Compile Include="StatService\FrmStatISCED_FService.cs">
       <SubType>Form</SubType>
