@@ -8,55 +8,50 @@ namespace ImportExcel.Tool
 {
     public class ValidateTool
     {
-        public static bool ValidateName(string cht)
+        public static bool ValidateName(string str)
         {
-            if (String.IsNullOrEmpty(cht))
+            if (String.IsNullOrEmpty(str))
             {
                 return false;
             }
 
-            //-,
             List<int> hyphen = new List<int> {
-                Convert.ToInt32("2d", 16)
-                ,  Convert.ToInt32("2c", 16)
+                Convert.ToInt32("2d", 16) //「-」
+                ,  Convert.ToInt32("2c", 16) //「,」
             };
 
-            //'
-            int apostrophe = Convert.ToInt32("27", 16);
+            int apostrophe = Convert.ToInt32("27", 16); //「'」
 
-            //.‧．··
             List<int> dot = new List<int> {
-                Convert.ToInt32("2f", 16)
-                , Convert.ToInt32("2e", 16)
-                , Convert.ToInt32("2027", 16)
-                , Convert.ToInt32("ff0e", 16)
-                , Convert.ToInt32("b7", 16)
+                Convert.ToInt32("2e", 16) //「.」
+                , Convert.ToInt32("2027", 16) //「‧」
+                , Convert.ToInt32("ff0e", 16) //「．」
+                , Convert.ToInt32("b7", 16) //「·」
             };
 
-            //()（）
-            int lSBracket = Convert.ToInt32("28", 16);
-            int rSBracket = Convert.ToInt32("29", 16);
-            int lBBracket = Convert.ToInt32("ff08", 16);
-            int rBBracket = Convert.ToInt32("ff09", 16);
+            int lSBracket = Convert.ToInt32("28", 16); //「(」
+            int rSBracket = Convert.ToInt32("29", 16); //「)」
+            int lBBracket = Convert.ToInt32("ff08", 16); //「（」
+            int rBBracket = Convert.ToInt32("ff09", 16); //「）」
 
             bool flag = true;
             bool haveContent = false;
-            for (int i = 0; i < cht.Length; i++)
+            for (int i = 0; i < str.Length; i++)
             {
-                int dRange = Convert.ToInt32(Convert.ToChar(cht.Substring(i, 1)));
+                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
                 //判斷括號位置及是否重複出現
                 if (dRange == lSBracket || dRange == rSBracket || dRange == lBBracket || dRange == rBBracket)
                 {
                     string bracket = Convert.ToChar(dRange).ToString();
                     string anotherBracket;
-                    if (cht.IndexOf(bracket, i + 1) != -1)
+                    if (str.IndexOf(bracket, i + 1) != -1)
                     {
                         flag = false;
                     }
                     else if (dRange == lSBracket)
                     {
                         anotherBracket = Convert.ToChar(rSBracket).ToString();
-                        if (cht.IndexOf(anotherBracket) == -1 || cht.IndexOf(anotherBracket) <= i + 1)
+                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1)
                         {
                             flag = false;
                         }
@@ -68,7 +63,7 @@ namespace ImportExcel.Tool
                     else if (dRange == rSBracket)
                     {
                         anotherBracket = Convert.ToChar(lSBracket).ToString();
-                        if (cht.IndexOf(anotherBracket) == -1 || cht.IndexOf(anotherBracket) >= i - 1)
+                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1)
                         {
                             flag = false;
                         }
@@ -80,7 +75,7 @@ namespace ImportExcel.Tool
                     else if (dRange == lBBracket)
                     {
                         anotherBracket = Convert.ToChar(rBBracket).ToString();
-                        if (cht.IndexOf(anotherBracket) == -1 || cht.IndexOf(anotherBracket) <= i + 1)
+                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1)
                         {
                             flag = false;
                         }
@@ -92,7 +87,7 @@ namespace ImportExcel.Tool
                     else if (dRange == rBBracket)
                     {
                         anotherBracket = Convert.ToChar(lBBracket).ToString();
-                        if (cht.IndexOf(anotherBracket) == -1 || cht.IndexOf(anotherBracket) >= i - 1)
+                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1)
                         {
                             flag = false;
                         }
@@ -103,7 +98,7 @@ namespace ImportExcel.Tool
                     }
                 }
                 //判斷是否出現非允許字元的存在
-                else if(
+                else if (
                     IsChinese(dRange)
                     || IsEnglish(dRange)
                     || IsLatin(dRange))
@@ -116,6 +111,71 @@ namespace ImportExcel.Tool
                     || hyphen.IndexOf(dRange) != -1
                     || dRange == apostrophe
                     || dot.IndexOf(dRange) != -1)
+                {
+                    flag = flag && true;
+                }
+                else
+                {
+                    flag = false;
+                }
+            }
+            return flag && haveContent;
+        }
+
+        public static bool ValidateDegreeChinese(string str)
+        {
+            if (String.IsNullOrEmpty(str))
+            {
+                return false;
+            }
+            bool flag = true;
+            bool haveContent = false;
+            for (int i = 0; i < str.Length; i++)
+            {
+                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
+                if (IsChinese(dRange))
+                {
+                    flag = flag && true;
+                    haveContent = true;
+                }
+                else
+                {
+                    flag = false;
+                }
+            }
+            return flag && haveContent;
+        }
+
+        public static bool ValidateDegreeEnglish(string str)
+        {
+            if (String.IsNullOrEmpty(str))
+            {
+                return false;
+            }
+
+            List<int> symbol = new List<int> {
+                Convert.ToInt32("2c", 16) //「,」
+                , Convert.ToInt32("27", 16) //「'」
+                , Convert.ToInt32("2d", 16) //「-」
+                , Convert.ToInt32("2e", 16) //「.」
+                , Convert.ToInt32("28", 16) //「(」
+                , Convert.ToInt32("29", 16) //「)」
+                , Convert.ToInt32("ff08", 16) //「（」
+                , Convert.ToInt32("ff09", 16) //「）」
+            };
+            bool flag = true;
+            bool haveContent = false;
+            for (int i = 0; i < str.Length; i++)
+            {
+                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
+                if (IsEnglish(dRange)
+                    || IsSpace(dRange)
+                    || IsLatin(dRange))
+                {
+                    flag = flag && true;
+                    haveContent = true;
+                }
+                else if (symbol.IndexOf(dRange) != -1)
                 {
                     flag = flag && true;
                 }
