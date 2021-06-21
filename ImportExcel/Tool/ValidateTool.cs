@@ -29,73 +29,14 @@ namespace ImportExcel.Tool
                 , Convert.ToInt32("b7", 16) //「·」
             };
 
-            int lSBracket = Convert.ToInt32("28", 16); //「(」
-            int rSBracket = Convert.ToInt32("29", 16); //「)」
-            int lBBracket = Convert.ToInt32("ff08", 16); //「（」
-            int rBBracket = Convert.ToInt32("ff09", 16); //「）」
-
             bool flag = true;
             bool haveContent = false;
             for (int i = 0; i < str.Length; i++)
             {
                 int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
-                //判斷括號位置及是否重複出現
-                if (dRange == lSBracket || dRange == rSBracket || dRange == lBBracket || dRange == rBBracket)
+                if (IsBracket(dRange, str, i))
                 {
-                    string bracket = Convert.ToChar(dRange).ToString();
-                    string anotherBracket;
-                    if (str.IndexOf(bracket, i + 1) != -1)
-                    {
-                        flag = false;
-                    }
-                    else if (dRange == lSBracket)
-                    {
-                        anotherBracket = Convert.ToChar(rSBracket).ToString();
-                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1)
-                        {
-                            flag = false;
-                        }
-                        else
-                        {
-                            flag = flag && true;
-                        }
-                    }
-                    else if (dRange == rSBracket)
-                    {
-                        anotherBracket = Convert.ToChar(lSBracket).ToString();
-                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1)
-                        {
-                            flag = false;
-                        }
-                        else
-                        {
-                            flag = flag && true;
-                        }
-                    }
-                    else if (dRange == lBBracket)
-                    {
-                        anotherBracket = Convert.ToChar(rBBracket).ToString();
-                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1)
-                        {
-                            flag = false;
-                        }
-                        else
-                        {
-                            flag = flag && true;
-                        }
-                    }
-                    else if (dRange == rBBracket)
-                    {
-                        anotherBracket = Convert.ToChar(lBBracket).ToString();
-                        if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1)
-                        {
-                            flag = false;
-                        }
-                        else
-                        {
-                            flag = flag && true;
-                        }
-                    }
+                    flag = flag && true;
                 }
                 //判斷是否出現非允許字元的存在
                 else if (
@@ -129,10 +70,7 @@ namespace ImportExcel.Tool
                 return false;
             }
             List<int> symbol = new List<int> {
-                Convert.ToInt32("28", 16) //「(」
-                , Convert.ToInt32("29", 16) //「)」
-                , Convert.ToInt32("ff08", 16) //「（」
-                , Convert.ToInt32("ff09", 16) //「）」
+                Convert.ToInt32("2f", 16) //「/」
             };
             bool flag = true;
             bool haveContent = false;
@@ -144,7 +82,8 @@ namespace ImportExcel.Tool
                     flag = flag && true;
                     haveContent = true;
                 }
-                else if (symbol.IndexOf(dRange) != -1)
+                else if (symbol.IndexOf(dRange) != -1
+                    || IsBracket(dRange))
                 {
                     flag = flag && true;
                 }
@@ -166,13 +105,10 @@ namespace ImportExcel.Tool
             List<int> symbol = new List<int> {
                 Convert.ToInt32("2c", 16) //「,」
                 , Convert.ToInt32("2f", 16) //「/」
+                , Convert.ToInt32("26", 16) //「&」
                 , Convert.ToInt32("27", 16) //「'」
                 , Convert.ToInt32("2d", 16) //「-」
                 , Convert.ToInt32("2e", 16) //「.」
-                , Convert.ToInt32("28", 16) //「(」
-                , Convert.ToInt32("29", 16) //「)」
-                , Convert.ToInt32("ff08", 16) //「（」
-                , Convert.ToInt32("ff09", 16) //「）」
             };
             bool flag = true;
             bool haveContent = false;
@@ -186,13 +122,15 @@ namespace ImportExcel.Tool
                     flag = flag && true;
                     haveContent = true;
                 }
-                else if (symbol.IndexOf(dRange) != -1)
+                else if (symbol.IndexOf(dRange) != -1
+                    || IsBracket(dRange))
                 {
                     flag = flag && true;
                 }
                 else
                 {
                     flag = false;
+                    Console.WriteLine(String.Join("|", str, str.Substring(i, 1), Convert.ToString(dRange, 16)));
                 }
             }
             return flag && haveContent;
@@ -223,9 +161,9 @@ namespace ImportExcel.Tool
         {
             //空格
             List<int> space = new List<int> {
-                Convert.ToInt32("20", 16)
-                , Convert.ToInt32("a0", 16)
-            };
+            Convert.ToInt32("20", 16)
+            , Convert.ToInt32("a0", 16)
+        };
 
             return space.IndexOf(utf8Code) != -1;
         }
@@ -249,12 +187,53 @@ namespace ImportExcel.Tool
             int latinMax = Convert.ToInt32("24f", 16);
             int latinMin = Convert.ToInt32("c0", 16);
             List<int> latinExclude = new List<int>
-            {
-                Convert.ToInt32("d7", 16)
-                , Convert.ToInt32("f7", 16)
-            };
+        {
+            Convert.ToInt32("d7", 16)
+            , Convert.ToInt32("f7", 16)
+        };
 
             return (utf8Code >= latinMin && utf8Code <= latinMax && latinExclude.IndexOf(utf8Code) == -1);
+        }
+
+        private static bool IsBracket(int utf8Code, string str = "", int i = 0)
+        {
+            //判斷括號位置及是否重複出現
+            int lSBracket = Convert.ToInt32("28", 16); //「(」
+            int rSBracket = Convert.ToInt32("29", 16); //「)」
+            int lBBracket = Convert.ToInt32("ff08", 16); //「（」
+            int rBBracket = Convert.ToInt32("ff09", 16); //「）」
+
+            if (!String.IsNullOrEmpty(str)) return utf8Code == lSBracket || utf8Code == rSBracket || utf8Code == lBBracket || utf8Code == rBBracket;
+
+            string bracket = Convert.ToChar(utf8Code).ToString();
+            string anotherBracket;
+            if (str.IndexOf(bracket, i + 1) != -1) { return false; }
+
+            else if (utf8Code == lSBracket)
+            {
+                anotherBracket = Convert.ToChar(rSBracket).ToString();
+                if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1) { return false; }
+                else { return true; }
+            }
+            else if (utf8Code == rSBracket)
+            {
+                anotherBracket = Convert.ToChar(lSBracket).ToString();
+                if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1) { return false; }
+                else { return true; }
+            }
+            else if (utf8Code == lBBracket)
+            {
+                anotherBracket = Convert.ToChar(rBBracket).ToString();
+                if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) <= i + 1) { return false; }
+                else { return true; }
+            }
+            else if (utf8Code == rBBracket)
+            {
+                anotherBracket = Convert.ToChar(lBBracket).ToString();
+                if (str.IndexOf(anotherBracket) == -1 || str.IndexOf(anotherBracket) >= i - 1) { return false; }
+                else { return true; }
+            }
+            else { return false; }
         }
     }
 }
