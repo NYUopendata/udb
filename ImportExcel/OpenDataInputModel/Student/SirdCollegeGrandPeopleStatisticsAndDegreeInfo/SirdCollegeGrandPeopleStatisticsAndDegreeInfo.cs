@@ -50,11 +50,8 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private void CheckEducationDegree(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
-            if (!_educationDegrees.Any(
-                x => x.ChineseName == entity.ChinieseName &&
-                x.EngListName.ToLowerInvariant() == entity.EnglishName.Value.ToLowerInvariant() &&
-                x.EnglishShortName ==entity.EnglishShortName
-            ))
+            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLowerInvariant()}-{entity.EnglishShortName.Value}";
+            if (!_educationDegrees.Any(x => x.CombineValue == degree))
             {
                 _errors.Add(
                    ErrorRow
@@ -103,7 +100,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 
         }
 
-        public void CreateExcelFile()
+        public void  CreateExcelFile()
         {
             //建立Excel 2003檔案
 

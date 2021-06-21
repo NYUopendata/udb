@@ -12,15 +12,17 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
 
         public string ChineseName { get; private set; }
 
-        public string EngListName { get; private set; }
+        public string EnglishName { get; private set; }
 
         public string EnglishShortName { get; private set; }
+
+        public string CombineValue => $"{ChineseName}-{EnglishName.ToLowerInvariant()}-{EnglishShortName}";
 
         public EducationDegreeReadModel(int id,string chtName,string engName,string engShortName)
         {
             Id = id;
             ChineseName = chtName;
-            EngListName = engName;
+            EnglishName = engName;
             EnglishShortName = engShortName;
         }
     }
