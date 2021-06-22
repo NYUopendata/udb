@@ -203,7 +203,7 @@ namespace ImportExcel.Tool
             int lBBracket = Convert.ToInt32("ff08", 16); //「（」
             int rBBracket = Convert.ToInt32("ff09", 16); //「）」
 
-            if (!String.IsNullOrEmpty(str)) return utf8Code == lSBracket || utf8Code == rSBracket || utf8Code == lBBracket || utf8Code == rBBracket;
+            if (String.IsNullOrEmpty(str)) return utf8Code == lSBracket || utf8Code == rSBracket || utf8Code == lBBracket || utf8Code == rBBracket;
 
             string bracket = Convert.ToChar(utf8Code).ToString();
             string anotherBracket;
