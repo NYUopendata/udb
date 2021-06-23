@@ -109,7 +109,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             ////建立Excel 2007檔案
             IWorkbook wb = new XSSFWorkbook();
             ISheet ws = wb.CreateSheet("Class");
-            string[] headers = { "學年度", "設立別","學校類別","學校代碼","學校名稱","學院名稱","學系代碼","學系名稱","學制班別","學籍分組","畢業授予學位中文名稱","畢業授予d學位英文名稱","畢業授予學位英文簡稱","男","女","原因"};
+            string[] headers = { "學年度", "設立別","學校類別","學校代碼","學校名稱","學院名稱","學系代碼","學系名稱","學制班別","學籍分組","畢業授予學位中文名稱","畢業授予學位英文名稱","畢業授予學位英文簡稱","男","女","原因"};
             ws.CreateRow(0);
             int headerColumnIndex = 0;
             foreach(var header in headers)
