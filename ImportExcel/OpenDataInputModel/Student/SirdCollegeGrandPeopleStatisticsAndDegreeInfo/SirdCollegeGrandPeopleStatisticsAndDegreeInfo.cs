@@ -56,11 +56,16 @@ namespace ImportExcel.OpenDataInputModel.Student
             if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
                 Console.WriteLine($"{degree}");
-                _errors.Add(
-                   ErrorRow
-                       .FromEntity(entity)
-                       .AddError(ValidationResult.CreateNew(nameof(entity), $"{degree}-驗證清單查無此授予學位組合"))
-                   );
+                var matchError = ValidationResult.CreateNew(nameof(entity), $"驗證清單查無此授予學位組合");
+                var existsEntity =_errors.Where(x => x.Data.RowIndex == entity.RowIndex).FirstOrDefault();
+                if(existsEntity != null)
+                {
+                    existsEntity.AddError(matchError);
+                }
+                else
+                {
+                    _errors.Add(ErrorRow.FromEntity(entity).AddError(matchError));
+                }
             }
         }
 
@@ -88,7 +93,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         public void AddRow(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
             entity.Validate();
-            if(entity.Errors.Count()>0)
+            if (entity.Errors.Count()>0)
             {
                 _errors.Add(ErrorRow
                         .FromEntity(entity)
@@ -190,6 +195,7 @@ namespace ImportExcel.OpenDataInputModel.Student
     public class SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel
     {
         public int RPT_SEQ;
+        public int RowIndex { get; set; }
         public int ACADEMIC_YEAR;
         public University University;
         public string COLLEGE_NAME;

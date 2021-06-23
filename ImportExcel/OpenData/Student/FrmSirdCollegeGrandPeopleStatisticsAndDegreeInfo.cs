@@ -178,6 +178,7 @@ namespace ImportExcel.OpenData.Student
                 #region Cell填值
 
                 SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel();
+                objRequirement.RowIndex = row.RowNum;
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
