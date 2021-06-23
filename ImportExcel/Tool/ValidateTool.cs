@@ -135,6 +135,30 @@ namespace ImportExcel.Tool
             return flag && haveContent;
         }
 
+        public static bool ValidateGrouping(string str)
+        {
+            if (string.IsNullOrEmpty(str))
+            {
+                return true;
+            }
+
+            bool flag = true;
+            for (int i = 0; i < str.Length; i++)
+            {
+                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
+                //判斷是否出現非允許字元的存在
+                if (IsChinese(dRange))
+                {
+                    flag = flag && true;
+                }
+                else
+                {
+                    flag = false;
+                }
+            }
+            return flag;
+        }
+
         private static bool IsChinese(int utf8Code)
         {
             //UTF-8 中日韓統一表意文字1
