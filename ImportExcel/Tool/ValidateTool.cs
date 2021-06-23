@@ -8,6 +8,13 @@ namespace ImportExcel.Tool
 {
     public class ValidateTool
     {
+        /**
+         * 姓名檢核
+         * 檢核條件:
+         * 1. 不為空值
+         * 2. 可輸入中文字、英文字母、拉丁字母、半形空格與特定符號「-,'.‧．·()（）」
+         * 3. 如果字串包含括號，括號一定要對稱存在，且只允許一組。
+         **/
         public static bool ValidateName(string str)
         {
             if (String.IsNullOrEmpty(str))
@@ -63,9 +70,17 @@ namespace ImportExcel.Tool
             return flag && haveContent;
         }
 
+        /**
+         * 中文學位名稱檢核
+         * 檢核條件:
+         * 1. 不為空值
+         * 2. 內容包含「士」字
+         * 3. 僅可輸入中文字與特定符號「()（）/」
+         * 4. 如果字串包含括號，括號一定要對稱存在，且只允許一組。
+         **/
         public static bool ValidateDegreeChinese(string str)
         {
-            if (String.IsNullOrEmpty(str))
+            if (String.IsNullOrEmpty(str) || !str.Contains("士"))
             {
                 return false;
             }
@@ -95,6 +110,12 @@ namespace ImportExcel.Tool
             return flag && haveContent;
         }
 
+        /**
+         * 英文學位名稱(含英文學位簡稱)檢核
+         * 檢核條件:
+         * 1. 不為空值
+         * 2. 僅可輸入英文字、拉丁字母、半形空格與特定符號「,/&'-.()（）」
+         **/
         public static bool ValidateDegreeEnglish(string str)
         {
             if (String.IsNullOrEmpty(str))
@@ -133,30 +154,6 @@ namespace ImportExcel.Tool
                 }
             }
             return flag && haveContent;
-        }
-
-        public static bool ValidateGrouping(string str)
-        {
-            if (string.IsNullOrEmpty(str))
-            {
-                return true;
-            }
-
-            bool flag = true;
-            for (int i = 0; i < str.Length; i++)
-            {
-                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
-                //判斷是否出現非允許字元的存在
-                if (IsChinese(dRange))
-                {
-                    flag = flag && true;
-                }
-                else
-                {
-                    flag = false;
-                }
-            }
-            return flag;
         }
 
         private static bool IsChinese(int utf8Code)
