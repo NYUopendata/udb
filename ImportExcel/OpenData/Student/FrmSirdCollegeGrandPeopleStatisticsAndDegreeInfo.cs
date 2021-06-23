@@ -190,6 +190,7 @@ namespace ImportExcel.OpenData.Student
                 #endregion Cell填值
                 requirementList.AddRow(objRequirement);
             }
+            requirementList.Validate();
             requirementList.CreateExcelFile();
             //Execute(requirementList.Rows);
             return true;

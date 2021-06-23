@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
+using ImportExcel.Tool;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -54,8 +55,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName?.Value.ToLower()??""}";
             if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
-                var matchDegree=_educationDegrees.Where(x => x.Id == 779).FirstOrDefault();
-                Console.WriteLine($"{matchDegree.CombineValue}/{degree}");
+                Console.WriteLine($"{degree}");
                 _errors.Add(
                    ErrorRow
                        .FromEntity(entity)
@@ -101,6 +101,26 @@ namespace ImportExcel.OpenDataInputModel.Student
                 _rows.Add(entity);
             }
                 
+        }
+
+        public void Validate()
+        {
+            //學位中文名稱/英文名稱/英文簡稱未通過亂碼、多餘符號檢核
+            foreach (var error in _errors)
+            {
+                if (!ValidateTool.ValidateDegreeChinese(error.Data.ChinieseName.Value))
+                    error.AddError(ValidationResult.CreateNew(nameof(DegreeChineseName), "學位中文名稱未通過亂碼、多餘符號檢核"));
+                if (!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishName.Value))
+                    error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglishName), "英文名稱名稱未通過亂碼、多餘符號檢核"));
+                 if (error.Data.EnglishShortName !=null)
+                {
+                    if(!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishShortName.Value))
+                    {
+                        error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglsihShortName), "英文簡稱名稱未通過亂碼、多餘符號檢核"));
+                    }
+
+                }
+            }
         }
 
         public void  CreateExcelFile()
