@@ -241,11 +241,11 @@ namespace ImportExcel.OpenData.Student
             //類別 國別代碼    國別名稱
             if (headerValue.Trim() == "畢業授予學位中文名稱")
             {
-                objRequirement.ChinieseName =DegreeChineseName.FromString(cellValue.ToString());
+                objRequirement.ChinieseName =DegreeChineseName.FromString(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱全稱")
             {
-                objRequirement.EnglishName = DegreeEnglishName.FromString(cellValue.ToString());
+                objRequirement.EnglishName = DegreeEnglishName.FromString(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱簡稱")
             {

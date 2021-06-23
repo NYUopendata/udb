@@ -35,28 +35,30 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private void LoadEducationDegrees()
         {
-                string SQL = $@"select * from education_degree_list";
-                DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
+            string SQL = $@"select * from education_degree_list";
+            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             foreach(DataRow row in dt.Rows)
             {
                 _educationDegrees.Add(new EducationDegreeReadModel(
                     int.Parse(row["id"].ToString()),
                     row["degree_chinese_name"].ToString(),
-                    row["degree_english_name"].ToString(),
-                    row["degree_english_short_name"].ToString())
+                    row["degree_english_name"].ToString().ToLower(),
+                    row["degree_english_short_name"].ToString().ToLower())
                     );
             }
         }
 
         private void CheckEducationDegree(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
-            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLowerInvariant()}-{entity.EnglishShortName.Value}";
-            if (!_educationDegrees.Any(x => x.CombineValue == degree))
+            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName?.Value.ToLower()??""}";
+            if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
+                var matchDegree=_educationDegrees.Where(x => x.Id == 779).FirstOrDefault();
+                Console.WriteLine($"{matchDegree.CombineValue}/{degree}");
                 _errors.Add(
                    ErrorRow
                        .FromEntity(entity)
-                       .AddError(ValidationResult.CreateNew(nameof(entity), "驗證清單查無此授予學位組合"))
+                       .AddError(ValidationResult.CreateNew(nameof(entity), $"{degree}-驗證清單查無此授予學位組合"))
                    );
             }
         }
@@ -116,7 +118,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 headerColumnIndex++;
             }
             int dataRowIndex = 1;
-            
+            string dataSource = _errors.FirstOrDefault().Data.University.EducationSystem;
             foreach (var data in _errors)
             {
                 ws.CreateRow(dataRowIndex);
@@ -130,7 +132,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(error);
                 dataRowIndex++;
             }
-            FileStream file = new FileStream(@"e:\學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
+            FileStream file = new FileStream($@"e:\{dataSource}-學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
             wb.Write(file);
             file.Close();
         }
@@ -198,9 +200,26 @@ namespace ImportExcel.OpenDataInputModel.Student
         public void Validate()
         {
             _errors.AddRange(University.Validate());
-            _errors.AddRange(ChinieseName.Validate());
-            _errors.AddRange(EnglishName.Validate());
-            _errors.AddRange(EnglishShortName.Validate());
+            if (ChinieseName == null)
+                _errors.Add( ValidationResult.CreateNew(nameof(ChinieseName), "學位中文名稱空白"));
+            else
+                _errors.AddRange(ChinieseName.Validate());
+            if(EnglishName ==null)
+            {
+                _errors.Add(ValidationResult.CreateNew(nameof(EnglishName), "學位英文名稱空白"));
+            }
+            else
+            {
+                _errors.AddRange(EnglishName.Validate());
+            }
+            if(EnglishShortName == null)
+            {
+                _errors.Add(ValidationResult.CreateNew(nameof(EnglishShortName), "學位英文簡稱空白"));
+            }
+            else
+            {
+                _errors.AddRange(EnglishShortName.Validate());
+            }
         }
 
         public IEnumerable<object> GetValue()
@@ -217,7 +236,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             yield return this.DEPARTMENT_GROUP;
             yield return ChinieseName.Value;
             yield return EnglishName.Value;
-            yield return EnglishShortName.Value;
+            yield return EnglishShortName?.Value??"";
             yield return this.GRADUATION_MALE_COUNT;
             yield return this.GRADUATION_FEMALE_COUNT;
         }
