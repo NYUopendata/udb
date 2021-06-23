@@ -859,6 +859,7 @@
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
     <Compile Include="TableMapping\DbMapping.cs" />
+    <Compile Include="Tool\ValidateTool.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
