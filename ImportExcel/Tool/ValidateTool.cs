@@ -130,7 +130,6 @@ namespace ImportExcel.Tool
                 else
                 {
                     flag = false;
-                    Console.WriteLine(String.Join("|", str, str.Substring(i, 1), Convert.ToString(dRange, 16)));
                 }
             }
             return flag && haveContent;
