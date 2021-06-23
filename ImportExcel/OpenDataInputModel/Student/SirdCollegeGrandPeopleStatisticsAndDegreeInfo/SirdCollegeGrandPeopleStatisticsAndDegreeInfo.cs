@@ -7,6 +7,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student
@@ -174,8 +175,8 @@ namespace ImportExcel.OpenDataInputModel.Student
         public string COLLEGE_NAME;
         public string ISCED_ID;
         public string DEPARTMENT_NAME;
-        public EduSustem EduSystem;
         public string DEPARTMENT_GROUP;
+        public EduSustem EduSystem;
         public DegreeChineseName ChinieseName;
         public DegreeEnglishName EnglishName;
         public DegreeEnglsihShortName EnglishShortName;
@@ -220,6 +221,16 @@ namespace ImportExcel.OpenDataInputModel.Student
             {
                 _errors.AddRange(EnglishShortName.Validate());
             }
+            if(CheckOtherCharacter(DEPARTMENT_GROUP))
+                _errors.Add(ValidationResult.CreateNew(nameof(DEPARTMENT_GROUP), "學籍分組含有其他字元"));
+        }
+
+        private bool CheckOtherCharacter(string value)
+        {
+            string pattern = @"^[\dA-Za-z]+$";
+            if (Regex.IsMatch(value, pattern))
+                return true;
+            return false;
         }
 
         public IEnumerable<object> GetValue()
