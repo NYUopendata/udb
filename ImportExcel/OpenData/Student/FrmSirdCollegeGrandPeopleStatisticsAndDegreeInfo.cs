@@ -98,11 +98,11 @@ namespace ImportExcel.OpenData.Student
                 DataRow dr = insertDataTable.NewRow();
                 dr["ACADEMIC_YEAR"] = data.ACADEMIC_YEAR;
                 dr["UNIVERSITY_KEY"] = data.University;
-                dr["COLLEGE_NAME"] = data.COLLEGE_NAME;
-                dr["ISCED_ID"] = data.ISCED_ID;
-                dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
+                dr["COLLEGE_NAME"] = data.Unit.College;
+                dr["ISCED_ID"] = data.Unit.ISCED;
+                dr["DEPARTMENT_NAME"] = data.Unit.Name;
                 dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EduSystem) ? "-" : data.EduSystem;
-                dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.DEPARTMENT_GROUP) ? "-" : data.DEPARTMENT_GROUP; ;
+                dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.Unit.Group) ? "-" : data.Unit.Group; ;
                 dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.ChinieseName) ? "-" : data.ChinieseName;
                 dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.EnglishName) ? "-" : data.EnglishName;
                 dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.EnglishShortName) ? "-" : data.EnglishShortName;
@@ -213,15 +213,15 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學院")
             {
-                objRequirement.COLLEGE_NAME = cellValue.ToString();
+                objRequirement.Unit.UpdateCollege(cellValue.ToString());
             }
             if (headerValue.Trim() == "科系代碼")
             {
-                objRequirement.ISCED_ID = cellValue.ToString();
+                objRequirement.Unit.UpdateISCED(cellValue.ToString());
             }
             if (headerValue.Trim() == "科系名稱")
             {
-                objRequirement.DEPARTMENT_NAME = cellValue.ToString();
+                objRequirement.Unit.UpdateName(cellValue.ToString());
             }
             if (headerValue.Trim() == "學制代碼")
             {
@@ -234,24 +234,24 @@ namespace ImportExcel.OpenData.Student
             if (headerValue.Trim() == "學籍分組")
             {
                 if (string.IsNullOrEmpty(cellValue.ToString()))
-                    objRequirement.DEPARTMENT_GROUP = "-";
+                    objRequirement.Unit.UpdateGroup("-");
                 else
-                    objRequirement.DEPARTMENT_GROUP = cellValue.ToString();
+                    objRequirement.Unit.UpdateGroup(cellValue.ToString());
 
             }
 
             //類別 國別代碼    國別名稱
             if (headerValue.Trim() == "畢業授予學位中文名稱")
             {
-                objRequirement.ChinieseName =DegreeChineseName.FromString(cellValue.ToString().Trim());
+                objRequirement.ChinieseName.UpdateName(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱全稱")
             {
-                objRequirement.EnglishName = DegreeEnglishName.FromString(cellValue.ToString().Trim());
+                objRequirement.EnglishName.UpdateName(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱簡稱")
             {
-                objRequirement.EnglishShortName = DegreeEnglsihShortName.FromString(cellValue.Replace(" ", "").ToString());
+                objRequirement.EnglishShortName.UpdateName(cellValue.Replace(" ", "").ToString());
             }
             if (headerValue.Trim() == "畢業總人數男")
             {

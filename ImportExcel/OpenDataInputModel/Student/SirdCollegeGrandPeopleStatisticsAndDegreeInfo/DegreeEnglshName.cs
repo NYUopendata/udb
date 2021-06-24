@@ -9,12 +9,22 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
     public class DegreeEnglishName
     {
         public string  Value { get; private set; }
+
+        protected DegreeEnglishName() { }
         internal DegreeEnglishName(string value)
         {
             Value = value;
         }
 
+        public static DegreeEnglishName NoName() => new DegreeEnglishName();
+
         public static DegreeEnglishName FromString(string name) => new DegreeEnglishName(name);
+
+        public DegreeEnglishName UpdateName(string name)
+        {
+            Value = name;
+            return this;
+        }
 
         public IEnumerable<ValidationResult> Validate()
         {

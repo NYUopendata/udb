@@ -72,11 +72,11 @@ namespace ImportExcel.OpenDataInputModel.Student
         private bool IsExist(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
             if (Rows.Any(x => x.University.Equals(entity.University)
-              && x.COLLEGE_NAME.Equals(entity.COLLEGE_NAME)
-              && x.ISCED_ID.Equals(entity.ISCED_ID)
-              && x.DEPARTMENT_NAME.Equals(entity.DEPARTMENT_NAME)
+              && x.Unit.College.Equals(entity.Unit.College)
+              && x.Unit.ISCED.Equals(entity.Unit.ISCED)
+              && x.Unit.Name.Equals(entity.Unit.Name)
               && x.EduSystem.Equals(entity.EduSystem)
-              && x.DEPARTMENT_GROUP.Equals(entity.DEPARTMENT_GROUP)
+              && x.Unit.Group.Equals(entity.Unit.Group)
               && x.ChinieseName.Equals(entity.ChinieseName)
               && x.EnglishName.Equals(entity.EnglishName)))
             {
@@ -198,10 +198,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         public int RowIndex { get; set; }
         public int ACADEMIC_YEAR;
         public University University;
-        public string COLLEGE_NAME;
-        public string ISCED_ID;
-        public string DEPARTMENT_NAME;
-        public string DEPARTMENT_GROUP;
+        public AcademicUnit Unit { get; private set; }
         public EduSustem EduSystem;
         public DegreeChineseName ChinieseName;
         public DegreeEnglishName EnglishName;
@@ -221,42 +218,20 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel()
         {
+            Unit = AcademicUnit.NoUnit();
+            ChinieseName = DegreeChineseName.NoName();
+            EnglishName = DegreeEnglishName.NoName();
+            EnglishShortName = DegreeEnglsihShortName.NoName();
             _errors = new List<ValidationResult>();
         }
 
         public void Validate()
         {
             _errors.AddRange(University.Validate());
-            if (ChinieseName == null)
-                _errors.Add( ValidationResult.CreateNew(nameof(ChinieseName), "學位中文名稱空白"));
-            else
-                _errors.AddRange(ChinieseName.Validate());
-            if(EnglishName ==null)
-            {
-                _errors.Add(ValidationResult.CreateNew(nameof(EnglishName), "學位英文名稱空白"));
-            }
-            else
-            {
-                _errors.AddRange(EnglishName.Validate());
-            }
-            if(EnglishShortName == null)
-            {
-                _errors.Add(ValidationResult.CreateNew(nameof(EnglishShortName), "學位英文簡稱空白"));
-            }
-            else
-            {
-                _errors.AddRange(EnglishShortName.Validate());
-            }
-            if(CheckOtherCharacter(DEPARTMENT_GROUP))
-                _errors.Add(ValidationResult.CreateNew(nameof(DEPARTMENT_GROUP), "學籍分組含有其他字元"));
-        }
-
-        private bool CheckOtherCharacter(string value)
-        {
-            string pattern = @"^[\dA-Za-z]+$";
-            if (Regex.IsMatch(value, pattern))
-                return true;
-            return false;
+            _errors.AddRange(ChinieseName.Validate());
+            _errors.AddRange(EnglishName.Validate());
+            _errors.AddRange(EnglishShortName.Validate());
+            _errors.AddRange(Unit.Validate());
         }
 
         public IEnumerable<object> GetValue()
@@ -266,11 +241,11 @@ namespace ImportExcel.OpenDataInputModel.Student
             yield return University.EducationSystem;
             yield return University.Id;
             yield return University.Name;
-            yield return COLLEGE_NAME;
-            yield return ISCED_ID;
-            yield return DEPARTMENT_NAME;
+            yield return Unit.College;
+            yield return Unit.ISCED;
+            yield return Unit.Name;
             yield return this.EduSystem.Name;
-            yield return this.DEPARTMENT_GROUP;
+            yield return this.Unit.Group;
             yield return ChinieseName.Value;
             yield return EnglishName.Value;
             yield return EnglishShortName?.Value??"";
