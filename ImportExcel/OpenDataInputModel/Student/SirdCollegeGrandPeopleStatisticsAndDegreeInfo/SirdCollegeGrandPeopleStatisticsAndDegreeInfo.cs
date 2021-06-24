@@ -24,14 +24,14 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private readonly List<EducationDegreeReadModel> _educationDegrees;
 
-        public IEnumerable<ErrorRow> Errors => _errors.AsReadOnly();
+        public IEnumerable<ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>> Errors => _errors.AsReadOnly();
 
-        private readonly List<ErrorRow> _errors;
+        private readonly List<ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>> _errors;
 
         public CollegeGrantedGraduatesDegreeStatistics()
         {
             _rows = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>();
-            _errors = new List<ErrorRow>();
+            _errors = new List<ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>>();
             _educationDegrees = new List<EducationDegreeReadModel>();
             LoadEducationDegrees();
         }
@@ -65,7 +65,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 }
                 else
                 {
-                    _errors.Add(ErrorRow.FromEntity(entity).AddError(matchError));
+                    _errors.Add(ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>.FromEntity(entity).AddError(matchError));
                 }
             }
         }
@@ -76,13 +76,13 @@ namespace ImportExcel.OpenDataInputModel.Student
               && x.Unit.College.Equals(entity.Unit.College)
               && x.Unit.ISCED.Equals(entity.Unit.ISCED)
               && x.Unit.Name.Equals(entity.Unit.Name)
-              && x.EduSystem.Equals(entity.EduSystem)
+              && x.EducationSystem.Equals(entity.EducationSystem)
               && x.Unit.Group.Equals(entity.Unit.Group)
               && x.ChinieseName.Equals(entity.ChinieseName)
               && x.EnglishName.Equals(entity.EnglishName)))
             {
                 _errors.Add(
-                    ErrorRow
+                    ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>
                         .FromEntity(entity)
                         .AddError(ValidationResult.CreateNew(nameof(entity), "重覆資料列"))
                     );
@@ -96,7 +96,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             entity.Validate();
             if (entity.Errors.Count()>0)
             {
-                _errors.Add(ErrorRow
+                _errors.Add(ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>
                         .FromEntity(entity)
                         .AddErrors(entity.Errors)
                       );
@@ -165,47 +165,18 @@ namespace ImportExcel.OpenDataInputModel.Student
         }
     }
 
-    public class ErrorRow
-    {
-        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel Data { get; private set; }
-
-        public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
-
-        private readonly List<ValidationResult> _errors;
-        internal ErrorRow(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
-        {
-            Data = entity;
-            _errors = new List<ValidationResult>();
-        }
-
-        public static ErrorRow FromEntity(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
-            => new ErrorRow(entity);
-        public ErrorRow AddErrors(IEnumerable<ValidationResult> errors)
-        {
-            _errors.AddRange(errors);
-            return this;
-        }
-        public ErrorRow AddError(ValidationResult error)
-        {
-            _errors.Add(error);
-            return this;
-        }
-    }
-
-
     public class SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel
     {
-        public int RPT_SEQ;
-        public int RowIndex { get; set; }
-        public int ACADEMIC_YEAR;
-        public SirdCollegeGrandPeopleStatisticsAndDegreeInfo.UniversityInfo University { get; private set; }
+        public int RowIndex { get; private set; }
+        public AcademicYear Year {get;private set;}
+        public UniversityInfo University { get; private set; }
         public AcademicUnit Unit { get; private set; }
-        public EduSustem EduSystem { get; private set; }
+        public EduSustem EducationSystem { get; private set; }
         public DegreeChineseName ChinieseName { get; private set; }
         public DegreeEnglishName EnglishName { get; private set; }
         public DegreeEnglsihShortName EnglishShortName { get; private set; }
-        public int GRADUATION_MALE_COUNT;
-        public int GRADUATION_FEMALE_COUNT;
+        public Male MaleCount { get; private set; }
+        public Female FemaleCount { get; private set; }
         public string HAVE_DATA;
         public string ACTIVE;
         public string TRX_DATE;
@@ -217,28 +188,76 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private readonly List<ValidationResult> _errors;
 
-        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel()
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel(int index)
         {
+            RowIndex = index;
+            Year = AcademicYear.NoYear();
             University = UniversityInfo.NoUniversity();
             Unit = AcademicUnit.NoUnit();
+            EducationSystem = EduSustem.NoEduSystem();
             ChinieseName = DegreeChineseName.NoName();
             EnglishName = DegreeEnglishName.NoName();
             EnglishShortName = DegreeEnglsihShortName.NoName();
+            MaleCount = Male.NoNumber();
+            FemaleCount = Female.NoNumber();
             _errors = new List<ValidationResult>();
+        }
+
+        public static SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel NewRow(int index)
+            =>new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel(index);
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateYear(string year)
+        {
+            Year = AcademicYear.FromValue(year);
+            return this;
+        }
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateUniversity(string id)
+        {
+            University = UniversityInfo.FromString(id);
+            return this;
+        }
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemById(string id)
+        {
+            EducationSystem = EduSustem.FromId(id);
+            return this;
+        }
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemByName(string name)
+        {
+            EducationSystem = EduSustem.FromName(name);
+            return this;
+        }
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateMale(string value)
+        {
+            MaleCount = Male.Create(Count.Parse(value));
+            return this;
+        }
+
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateFemale(string value)
+        {
+            FemaleCount = Female.Create(Count.Parse(value));
+            return this;
         }
 
         public void Validate()
         {
+            _errors.AddRange(Year.Validate());
             _errors.AddRange(University.Validate());
+            _errors.AddRange(Unit.Validate());
             _errors.AddRange(ChinieseName.Validate());
             _errors.AddRange(EnglishName.Validate());
             _errors.AddRange(EnglishShortName.Validate());
-            _errors.AddRange(Unit.Validate());
+            _errors.AddRange(MaleCount.Validate());
+            _errors.AddRange(FemaleCount.Validate());
         }
 
         public IEnumerable<object> GetValue()
         {
-            yield return ACADEMIC_YEAR;
+            yield return Year.Value;
             yield return University.BuildType;
             yield return University.EducationSystem;
             yield return University.Id;
@@ -246,13 +265,13 @@ namespace ImportExcel.OpenDataInputModel.Student
             yield return Unit.College;
             yield return Unit.ISCED;
             yield return Unit.Name;
-            yield return this.EduSystem.Name;
+            yield return this.EducationSystem.Name;
             yield return this.Unit.Group;
             yield return ChinieseName.Value;
             yield return EnglishName.Value;
             yield return EnglishShortName?.Value??"";
-            yield return this.GRADUATION_MALE_COUNT;
-            yield return this.GRADUATION_FEMALE_COUNT;
+            yield return MaleCount.Value;
+            yield return FemaleCount.Value;
         }
     }
 }

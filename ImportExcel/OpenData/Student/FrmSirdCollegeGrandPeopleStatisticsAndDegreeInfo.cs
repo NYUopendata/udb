@@ -96,18 +96,18 @@ namespace ImportExcel.OpenData.Student
             foreach (var data in dataList)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["ACADEMIC_YEAR"] = data.ACADEMIC_YEAR;
+                dr["ACADEMIC_YEAR"] = data.Year.Value;
                 dr["UNIVERSITY_KEY"] = data.University;
                 dr["COLLEGE_NAME"] = data.Unit.College;
                 dr["ISCED_ID"] = data.Unit.ISCED;
                 dr["DEPARTMENT_NAME"] = data.Unit.Name;
-                dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EduSystem) ? "-" : data.EduSystem;
+                dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EducationSystem) ? "-" : data.EducationSystem;
                 dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.Unit.Group) ? "-" : data.Unit.Group; ;
                 dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.ChinieseName) ? "-" : data.ChinieseName;
                 dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.EnglishName) ? "-" : data.EnglishName;
                 dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.EnglishShortName) ? "-" : data.EnglishShortName;
-                dr["GRADUATION_MALE_COUNT"] = data.GRADUATION_MALE_COUNT;
-                dr["GRADUATION_FEMALE_COUNT"] = data.GRADUATION_FEMALE_COUNT;
+                dr["GRADUATION_MALE_COUNT"] = data.MaleCount.Value;
+                dr["GRADUATION_FEMALE_COUNT"] = data.FemaleCount.Value;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -177,8 +177,7 @@ namespace ImportExcel.OpenData.Student
 
                 #region Cell填值
 
-                SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel();
-                objRequirement.RowIndex = row.RowNum;
+                SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel.NewRow(row.RowNum);
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -201,13 +200,13 @@ namespace ImportExcel.OpenData.Student
         {
             if (headerValue == "學年度")
             {
-                objRequirement.ACADEMIC_YEAR = int.Parse(cellValue.ToString());
+                objRequirement.UpdateYear(cellValue.ToString());
             }
             if (headerValue.Trim() == "學校代碼")
             {
-                objRequirement.University = OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo.UniversityInfo.FromString(cellValue.ToString().PadLeft(4, '0'));
+                objRequirement.UpdateUniversity(cellValue.ToString().PadLeft(4, '0'));
             }
-            if(headerValue.Trim()=="學校名稱")
+            if (headerValue.Trim() == "學校名稱")
             {
                 objRequirement.University.UpdateName(cellValue.ToString());
             }
@@ -225,11 +224,11 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學制代碼")
             {
-                objRequirement.EduSystem = EduSustem.FromId(cellValue.ToString());
+                objRequirement.UpdateEducationSystemById(cellValue.ToString());
             }
             if (headerValue.Trim() == "學制名稱")
             {
-                objRequirement.EduSystem = EduSustem.FromName(cellValue.ToString());
+                objRequirement.UpdateEducationSystemByName(cellValue.ToString());
             }
             if (headerValue.Trim() == "學籍分組")
             {
@@ -255,11 +254,11 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "畢業總人數男")
             {
-                objRequirement.GRADUATION_MALE_COUNT = int.Parse(cellValue.ToString());
+                objRequirement.UpdateMale(cellValue.ToString());
             }
             if (headerValue.Trim() == "畢業總人數女")
             {
-                objRequirement.GRADUATION_FEMALE_COUNT = int.Parse(cellValue.ToString());
+                objRequirement.UpdateFemale(cellValue.ToString());
             }
         }
     }
