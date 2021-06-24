@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using ImportExcel.Tool;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -197,12 +198,12 @@ namespace ImportExcel.OpenDataInputModel.Student
         public int RPT_SEQ;
         public int RowIndex { get; set; }
         public int ACADEMIC_YEAR;
-        public University University;
+        public University University { get; private set; }
         public AcademicUnit Unit { get; private set; }
-        public EduSustem EduSystem;
-        public DegreeChineseName ChinieseName;
-        public DegreeEnglishName EnglishName;
-        public DegreeEnglsihShortName EnglishShortName;
+        public EduSustem EduSystem { get; private set; }
+        public DegreeChineseName ChinieseName { get; private set; }
+        public DegreeEnglishName EnglishName { get; private set; }
+        public DegreeEnglsihShortName EnglishShortName { get; private set; }
         public int GRADUATION_MALE_COUNT;
         public int GRADUATION_FEMALE_COUNT;
         public string HAVE_DATA;
