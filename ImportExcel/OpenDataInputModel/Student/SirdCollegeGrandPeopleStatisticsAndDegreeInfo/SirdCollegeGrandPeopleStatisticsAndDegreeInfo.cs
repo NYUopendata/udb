@@ -198,7 +198,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         public int RPT_SEQ;
         public int RowIndex { get; set; }
         public int ACADEMIC_YEAR;
-        public University University { get; private set; }
+        public SirdCollegeGrandPeopleStatisticsAndDegreeInfo.UniversityInfo University { get; private set; }
         public AcademicUnit Unit { get; private set; }
         public EduSustem EduSystem { get; private set; }
         public DegreeChineseName ChinieseName { get; private set; }
@@ -219,6 +219,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel()
         {
+            University = UniversityInfo.NoUniversity();
             Unit = AcademicUnit.NoUnit();
             ChinieseName = DegreeChineseName.NoName();
             EnglishName = DegreeEnglishName.NoName();

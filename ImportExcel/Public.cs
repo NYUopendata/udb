@@ -21,7 +21,7 @@ FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{unive
             return Key;
         }
 
-        public static UniversityInfo GetUniversityInfo(string id)
+        public static UniversityInfoReadModel GetUniversityInfo(string id)
         {
             string sql = $@"select 
                                 sl.DATA_NAME as build_type,
@@ -38,7 +38,7 @@ FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{unive
            
             if (dt.Rows.Count > 0)
             {
-                return  new UniversityInfo(
+                return  new UniversityInfoReadModel(
                      dt.Rows[0]["build_type"].ToString().Trim(),
                       dt.Rows[0]["universtiy_type"].ToString().Trim(),
                       dt.Rows[0]["university_key"].ToString().Trim(),

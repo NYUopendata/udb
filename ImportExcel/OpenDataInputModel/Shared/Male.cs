@@ -15,6 +15,12 @@ namespace ImportExcel.OpenDataInputModel.Shared
         {
         }
 
-        public IEnumerable<ValidationResult>
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var result = new List<ValidationResult>();
+            if (Value<0)
+                result.Add(ValidationResult.CreateNew(nameof(Male), "數字不可小於0"));
+            return result;
+        }
     }
 }

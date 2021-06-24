@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel
 {
-    public class UniversityInfo
+    public class UniversityInfoReadModel
     {
         public string BuildType { get; private set; }
         public string UniversityType { get; private set; }
@@ -17,7 +17,7 @@ namespace ImportExcel
 
         public bool Old { get; private set; }
 
-        public UniversityInfo(string buildType,string universityType,string key,string id,string name,string isOld)
+        public UniversityInfoReadModel(string buildType,string universityType,string key,string id,string name,string isOld)
         {
             BuildType = buildType;
             UniversityType = universityType;

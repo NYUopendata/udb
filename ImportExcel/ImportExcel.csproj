@@ -271,7 +271,7 @@
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EduSustem.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\Unit.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\UniversityKey.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\UniversityInfo.cs" />
     <Compile Include="OpenDataInputModel\Shared\ValidationResult.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />

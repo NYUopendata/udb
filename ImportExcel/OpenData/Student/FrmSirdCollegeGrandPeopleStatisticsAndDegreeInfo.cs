@@ -205,7 +205,7 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學校代碼")
             {
-                objRequirement.University =University.FromString(cellValue.ToString().PadLeft(4, '0'));
+                objRequirement.University = OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo.UniversityInfo.FromString(cellValue.ToString().PadLeft(4, '0'));
             }
             if(headerValue.Trim()=="學校名稱")
             {

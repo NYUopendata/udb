@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo
 {
-    public class University
+    public class UniversityInfo
     {
         public string BuildType { get; private set; }
         public string EducationSystem { get; private set; }
@@ -16,9 +16,9 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
         private string _key;
         public bool Old { get; private set; }
 
-        protected University() { }
+        protected UniversityInfo() { }
 
-        internal University(string build,string type, string key, string id,string name,bool old)
+        internal UniversityInfo(string build,string type, string key, string id,string name,bool old)
         {
             BuildType = build;
             EducationSystem = type;
@@ -30,28 +30,28 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
 
         public void UpdateName(string name) => Name = name;
 
-        public static University FromString(string id)
+        public static UniversityInfo FromString(string id)
         {
             var info=Public.GetUniversityInfo(id.PadLeft(4, '0'));
             if(info==null)
             {
                 return NoUniversity();
             }
-            return new University(info.BuildType,info.UniversityType,info.UniversityKey,info.UniversityId,info.UniversityName,info.Old);
+            return new UniversityInfo(info.BuildType,info.UniversityType,info.UniversityKey,info.UniversityId,info.UniversityName,info.Old);
         }
 
         public IEnumerable<ValidationResult> Validate()
         {
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(_key))
-                result.Add(ValidationResult.CreateNew(nameof(University), "查無此學校基本資料"));
+                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學校基本資料"));
             if (Old)
-                result.Add(ValidationResult.CreateNew(nameof(University), "學校代碼已不在最新名單中"));
+                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
             return result;
         }
 
-        public static University NoUniversity() => new University();
+        public static UniversityInfo NoUniversity() => new UniversityInfo();
 
-        public static implicit operator string (University university)=>university._key;
+        public static implicit operator string (UniversityInfo university)=>university._key;
     }
 }
