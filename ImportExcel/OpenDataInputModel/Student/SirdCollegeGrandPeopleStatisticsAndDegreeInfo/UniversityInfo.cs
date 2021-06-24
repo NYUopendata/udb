@@ -1,0 +1,57 @@
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+{
+    public class University
+    {
+        public string BuildType { get; private set; }
+        public string EducationSystem { get; private set; }
+        public string Id { get; private set; }
+        public string Name { get; private  set; }
+        private string _key;
+        public bool Old { get; private set; }
+
+        protected University() { }
+
+        internal University(string build,string type, string key, string id,string name,bool old)
+        {
+            BuildType = build;
+            EducationSystem = type;
+            _key = key;
+            Id = id;
+            Name = name;
+            Old = old;
+        }
+
+        public void UpdateName(string name) => Name = name;
+
+        public static University FromString(string id)
+        {
+            var info=Public.GetUniversityInfo(id.PadLeft(4, '0'));
+            if(info==null)
+            {
+                return NoUniversity();
+            }
+            return new University(info.BuildType,info.UniversityType,info.UniversityKey,info.UniversityId,info.UniversityName,info.Old);
+        }
+
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var result = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(_key))
+                result.Add(ValidationResult.CreateNew(nameof(University), "查無此學校基本資料"));
+            if (Old)
+                result.Add(ValidationResult.CreateNew(nameof(University), "學校代碼已不在最新名單中"));
+            return result;
+        }
+
+        public static University NoUniversity() => new University();
+
+        public static implicit operator string (University university)=>university._key;
+    }
+}
