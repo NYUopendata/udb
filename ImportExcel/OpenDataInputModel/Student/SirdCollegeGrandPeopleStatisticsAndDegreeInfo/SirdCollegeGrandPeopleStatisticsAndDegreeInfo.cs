@@ -52,7 +52,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private void CheckEducationDegree(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
-            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName?.Value.ToLower()??""}";
+            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName.Value?.ToLower()??""}";
             if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
                 Console.WriteLine($"{degree}");
