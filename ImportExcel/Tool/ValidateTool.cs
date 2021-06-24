@@ -80,7 +80,7 @@ namespace ImportExcel.Tool
          **/
         public static bool ValidateDegreeChinese(string str)
         {
-            if (String.IsNullOrEmpty(str) || !str.Contains("士"))
+            if (String.IsNullOrEmpty(str))
             {
                 return false;
             }
