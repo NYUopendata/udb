@@ -7,22 +7,22 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo
 {
-    public class DegreeEnglsihShortName
+    public class DegreeEnglishShortName
     {
         public string Value { get;private set; }
 
-        protected DegreeEnglsihShortName() { }
+        protected DegreeEnglishShortName() { }
 
-        internal DegreeEnglsihShortName(string value)
+        internal DegreeEnglishShortName(string value)
         {
             Value = value;
         }
 
-        public static DegreeEnglsihShortName NoName() => new DegreeEnglsihShortName();
+        public static DegreeEnglishShortName NoName() => new DegreeEnglishShortName();
 
-        public static DegreeEnglsihShortName FromString(string name) => new DegreeEnglsihShortName(name);
+        public static DegreeEnglishShortName FromString(string name) => new DegreeEnglishShortName(name);
 
-        public DegreeEnglsihShortName UpdateName(string name)
+        public DegreeEnglishShortName UpdateName(string name)
         {
             Value = name;
             return this;
@@ -36,6 +36,6 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
             return result;
         }
 
-        public static implicit operator string (DegreeEnglsihShortName name)=>name.Value;
+        public static implicit operator string (DegreeEnglishShortName name)=>name.Value;
     }
 }

@@ -103,7 +103,7 @@ namespace ImportExcel.OpenData.Student
                 dr["DEPARTMENT_NAME"] = data.Unit.Name;
                 dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EducationSystem) ? "-" : data.EducationSystem;
                 dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.Unit.Group) ? "-" : data.Unit.Group; ;
-                dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.ChinieseName) ? "-" : data.ChinieseName;
+                dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.ChineseName) ? "-" : data.ChineseName;
                 dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.EnglishName) ? "-" : data.EnglishName;
                 dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.EnglishShortName) ? "-" : data.EnglishShortName;
                 dr["GRADUATION_MALE_COUNT"] = data.MaleCount.Value;
@@ -242,7 +242,7 @@ namespace ImportExcel.OpenData.Student
             //類別 國別代碼    國別名稱
             if (headerValue.Trim() == "畢業授予學位中文名稱")
             {
-                objRequirement.ChinieseName.UpdateName(cellValue.ToString().Trim());
+                objRequirement.ChineseName.UpdateName(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱全稱")
             {

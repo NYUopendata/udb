@@ -20,7 +20,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private readonly List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel> _rows;
 
-        public IEnumerable<EducationDegreeReadModel> EdcationDegrees => _educationDegrees.AsReadOnly();
+        public IEnumerable<EducationDegreeReadModel> EducationDegrees => _educationDegrees.AsReadOnly();
 
         private readonly List<EducationDegreeReadModel> _educationDegrees;
 
@@ -53,7 +53,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         private void CheckEducationDegree(SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel entity)
         {
-            string degree = $"{entity.ChinieseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName.Value?.ToLower()??""}";
+            string degree = $"{entity.ChineseName.Value}-{entity.EnglishName.Value.ToLower()}-{entity.EnglishShortName.Value?.ToLower()??""}";
             if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
                 Console.WriteLine($"{degree}");
@@ -78,7 +78,7 @@ namespace ImportExcel.OpenDataInputModel.Student
               && x.Unit.Name.Equals(entity.Unit.Name)
               && x.EducationSystem.Equals(entity.EducationSystem)
               && x.Unit.Group.Equals(entity.Unit.Group)
-              && x.ChinieseName.Equals(entity.ChinieseName)
+              && x.ChineseName.Equals(entity.ChineseName)
               && x.EnglishName.Equals(entity.EnglishName)))
             {
                 _errors.Add(
@@ -114,7 +114,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             //學位中文名稱/英文名稱/英文簡稱未通過亂碼、多餘符號檢核
             foreach (var error in _errors)
             {
-                if (!ValidateTool.ValidateDegreeChinese(error.Data.ChinieseName.Value))
+                if (!ValidateTool.ValidateDegreeChinese(error.Data.ChineseName.Value))
                     error.AddError(ValidationResult.CreateNew(nameof(DegreeChineseName), "學位中文名稱未通過亂碼、多餘符號檢核"));
                 if (!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishName.Value))
                     error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglishName), "英文名稱名稱未通過亂碼、多餘符號檢核"));
@@ -122,7 +122,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 {
                     if(!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishShortName.Value))
                     {
-                        error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglsihShortName), "英文簡稱名稱未通過亂碼、多餘符號檢核"));
+                        error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglishShortName), "英文簡稱名稱未通過亂碼、多餘符號檢核"));
                     }
 
                 }
@@ -171,10 +171,10 @@ namespace ImportExcel.OpenDataInputModel.Student
         public AcademicYear Year {get;private set;}
         public UniversityInfo University { get; private set; }
         public AcademicUnit Unit { get; private set; }
-        public EduSustem EducationSystem { get; private set; }
-        public DegreeChineseName ChinieseName { get; private set; }
+        public EduSystem EducationSystem { get; private set; }
+        public DegreeChineseName ChineseName { get; private set; }
         public DegreeEnglishName EnglishName { get; private set; }
-        public DegreeEnglsihShortName EnglishShortName { get; private set; }
+        public DegreeEnglishShortName EnglishShortName { get; private set; }
         public Male MaleCount { get; private set; }
         public Female FemaleCount { get; private set; }
         public string HAVE_DATA;
@@ -195,10 +195,10 @@ namespace ImportExcel.OpenDataInputModel.Student
             Year = AcademicYear.NoYear();
             University = UniversityInfo.NoUniversity();
             Unit = AcademicUnit.NoUnit();
-            EducationSystem = EduSustem.NoEduSystem();
-            ChinieseName = DegreeChineseName.NoName();
+            EducationSystem = EduSystem.NoEduSystem();
+            ChineseName = DegreeChineseName.NoName();
             EnglishName = DegreeEnglishName.NoName();
-            EnglishShortName = DegreeEnglsihShortName.NoName();
+            EnglishShortName = DegreeEnglishShortName.NoName();
             MaleCount = Male.NoNumber();
             FemaleCount = Female.NoNumber();
             _errors = new List<ValidationResult>();
@@ -221,13 +221,13 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemById(string id)
         {
-            EducationSystem = EduSustem.FromId(id);
+            EducationSystem = EduSystem.FromId(id);
             return this;
         }
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemByName(string name)
         {
-            EducationSystem = EduSustem.FromName(name);
+            EducationSystem = EduSystem.FromName(name);
             return this;
         }
 
@@ -248,7 +248,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             _errors.AddRange(Year.Validate());
             _errors.AddRange(University.Validate());
             _errors.AddRange(Unit.Validate());
-            _errors.AddRange(ChinieseName.Validate());
+            _errors.AddRange(ChineseName.Validate());
             _errors.AddRange(EnglishName.Validate());
             _errors.AddRange(EnglishShortName.Validate());
             _errors.AddRange(MaleCount.Validate());
@@ -267,9 +267,9 @@ namespace ImportExcel.OpenDataInputModel.Student
             yield return Unit.Name;
             yield return this.EducationSystem.Name;
             yield return this.Unit.Group;
-            yield return ChinieseName.Value;
+            yield return ChineseName.Value;
             yield return EnglishName.Value;
-            yield return EnglishShortName?.Value??"";
+            yield return EnglishShortName.Value?.ToString()??"";
             yield return MaleCount.Value;
             yield return FemaleCount.Value;
         }

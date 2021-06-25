@@ -25,10 +25,10 @@ FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{unive
         {
             string sql = $@"select 
                                 sl.DATA_NAME as build_type,
-                                sl1.DATA_NAME as universtiy_type,
+                                sl1.DATA_NAME as university_type,
                                 u.UNIVERSITY_KEY as university_key,
                                 u.UNIVERSITY_ID as university_id,
-                                u.UNIVERSITY_NAME as universtity_name,
+                                u.UNIVERSITY_NAME as university_name,
                                 u.is_old as is_old
                                 from SYS_B_UNIVERSITY u
                                 left join SSYS_COMBOBOX_LIST sl on u.UNIVERSITY_KIND=sl.DATA_ID and sl.DATA_TYPE='build_type'
@@ -40,10 +40,10 @@ FROM SYS_B_UNIVERSITY WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)='{unive
             {
                 return  new UniversityInfoReadModel(
                      dt.Rows[0]["build_type"].ToString().Trim(),
-                      dt.Rows[0]["universtiy_type"].ToString().Trim(),
+                      dt.Rows[0]["university_type"].ToString().Trim(),
                       dt.Rows[0]["university_key"].ToString().Trim(),
                        dt.Rows[0]["university_id"].ToString().Trim(),
-                        dt.Rows[0]["universtity_name"].ToString().Trim(),
+                        dt.Rows[0]["university_name"].ToString().Trim(),
                         dt.Rows[0]["is_old"].ToString().Trim()
                     );
             }
@@ -161,7 +161,7 @@ WHERE  SD.SYSTEM_NAME='{0}'", DetName);
             return key;
         }
 
-        public static EduSystemInfo GetEduSystembyId(string id)
+        public static EduSystemInfo GetEduSystemById(string id)
         {
             string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
 WHERE  SD.SCHOOL_SYSTEM='{0}'", id);
@@ -177,7 +177,7 @@ WHERE  SD.SCHOOL_SYSTEM='{0}'", id);
             return null;
         }
 
-        public static EduSystemInfo GetEduSystembyName(string DetName)
+        public static EduSystemInfo GetEduSystemByName(string DetName)
         {
             string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
 WHERE  SD.SYSTEM_NAME='{0}'", DetName);
