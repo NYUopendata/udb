@@ -286,7 +286,6 @@
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\CooperationOrganize.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\ExchangeCategory.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\Exchanges.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\LearnChinese.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\LevenshteinDistanceService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />

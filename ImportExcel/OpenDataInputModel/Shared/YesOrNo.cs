@@ -16,16 +16,14 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Value = value;
         }
 
-        public static YesOrNo NoValue() => new YesOrNo();
+        public static YesOrNo NoValue() => new YesOrNo("-");
 
-        public static YesOrNo Yes() => new YesOrNo("Y");
-        public static YesOrNo No() => new YesOrNo("N");
         public static YesOrNo FromString(string value) => new YesOrNo(value);
 
         public IEnumerable<ValidationResult> Validate()
         {
             var result = new List<ValidationResult>();
-            string pattern = "^([YNyn])$";
+            string pattern = "^([YNyn-])$";
             if (!Regex.IsMatch(Value,pattern))
                 result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "值必須是Y 或 N"));
             return result;

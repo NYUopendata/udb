@@ -22,7 +22,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Period NoPeriod() => new Period();
 
-        public static Period FromString(string year, string semester)
+        public static Period FromString(string year, string semester="0")
         {
             switch(semester)
             {
@@ -35,9 +35,16 @@ namespace ImportExcel.OpenDataInputModel.Shared
             };
          }
 
-        public void Bind()
+        public Period UpdateSemester(string semester)
+        {
+            Semester = semester;
+            return this;
+        }
+
+        public Period Bind()
         {
             Key = Public.GetRptMstKey(Year.Value.ToString(), Semester);
+            return this;
         }
         
         public IEnumerable<ValidationResult> Validate()

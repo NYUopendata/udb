@@ -32,7 +32,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public override IEnumerable<object> GetAtomicValues()
         {
-            throw new NotImplementedException();
+            yield return Id;
+            yield return Name;
         }
     }
 }

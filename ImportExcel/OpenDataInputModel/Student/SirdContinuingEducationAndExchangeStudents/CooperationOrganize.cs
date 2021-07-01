@@ -24,11 +24,21 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             EnglishName = engName;
         }
 
-        public static CooperationOrganize NoUniversity() => new CooperationOrganize();
+        public static CooperationOrganize NoOrganize() => new CooperationOrganize();
 
-        public static CooperationOrganize FromString(string chtName,string engName) => new CooperationOrganize(chtName,engName);
+        public static CooperationOrganize FromString(string chtName,string engName="") => new CooperationOrganize(chtName,engName);
 
         public static implicit operator string (CooperationOrganize university)=>university.Name;
+
+        public void UpdateChineseName(string name)
+        {
+            ChineseName = name;
+        }
+
+        public void UpdateEnglishName(string name)
+        {
+            EnglishName = name;
+        }
 
         public override string ToString()=> Name;
 

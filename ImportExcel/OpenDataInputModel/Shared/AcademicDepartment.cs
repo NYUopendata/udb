@@ -19,6 +19,16 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static AcademicDepartment NoDepartment() => new AcademicDepartment();
         public static AcademicDepartment FromString(string isced, string name) => new AcademicDepartment(isced, name);
+
+        public void UpdateId(string id)
+        {
+            ISCED = id;
+        }
+
+        public void UpdateName(string name)
+        {
+            Name = name;
+        }
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return ISCED;

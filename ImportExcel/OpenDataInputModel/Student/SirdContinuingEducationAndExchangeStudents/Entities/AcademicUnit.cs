@@ -26,6 +26,18 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public static AcademicUnit FromString(string college, string isced, string name)
             => new AcademicUnit(college, AcademicDepartment.FromString(isced, name));
 
+        public AcademicUnit UpdateCollege(string name)
+        {
+            College = name;
+            return this;
+        }
+
+        public AcademicUnit UpdateDepartment(string id,string name="")
+        {
+            Department = AcademicDepartment.FromString(id, name);
+            return this;
+        }
+
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return College;
