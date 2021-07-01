@@ -261,11 +261,16 @@
     <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
+    <Compile Include="OpenDataInputModel\Shared\AcademicDepartment.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicYear.cs" />
     <Compile Include="OpenDataInputModel\Shared\Count.cs" />
     <Compile Include="OpenDataInputModel\Shared\ErrorRow.cs" />
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Period.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ReportRow.cs" />
+    <Compile Include="OpenDataInputModel\Shared\YesOrNo.cs" />
     <Compile Include="OpenDataInputModel\StatEduSystem.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeChineseName.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglishName.cs" />
@@ -276,7 +281,13 @@
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\Unit.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\UniversityInfo.cs" />
     <Compile Include="OpenDataInputModel\Shared\ValidationResult.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudents.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\AcademicUnit.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\ContinuingEducationAndExchangeStudents.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\CooperationOrganize.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\ExchangeCategory.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\Exchanges.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\LearnChinese.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\LevenshteinDistanceService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
@@ -313,6 +324,7 @@
     <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY.cs" />
     <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY_AVG_FEE.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ValueObject.cs" />
     <Compile Include="OpenData\Financial\FinancialMethod.cs" />
     <Compile Include="OpenData\Financial\FrmAccountingBalanceOfPayments.cs">
       <SubType>Form</SubType>
@@ -690,7 +702,7 @@
     <Compile Include="Interface\ImportDataAction.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_ACCOMMODATION_STATUS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_STUDY_SITUATION_STATISTICS.cs" />
@@ -866,6 +878,7 @@
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
     <Compile Include="TableMapping\DbMapping.cs" />
+    <Compile Include="Tool\LevenshteinDistance.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
@@ -1950,7 +1963,9 @@
       <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AggregateModels\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>

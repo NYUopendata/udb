@@ -1,11 +1,10 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents
+namespace ImportExcel.OpenDataInputModel.Shared
 {
     public abstract class ReportRow
     {
@@ -22,16 +21,5 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         }
 
         public abstract void Validate();
-    }
-    public class ContinuingEducationAndExchangeStudents : ReportRow
-    {
-        public ContinuingEducationAndExchangeStudents(int index) : base(index)
-        {
-        }
-
-        public override void Validate()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

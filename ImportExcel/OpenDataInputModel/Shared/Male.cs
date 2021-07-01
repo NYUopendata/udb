@@ -8,6 +8,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class Male:Count
     {
+        public const string Gender = "Male";
         public static Male Create(int count) => new Male(count);
         public static Male NoNumber() => new Male(-1);
         protected Male() { }
