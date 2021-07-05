@@ -9,6 +9,35 @@ using System.Threading.Tasks;
 namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities
 {
 
+    public class ContinuingEducationAndExchangeStudentsAppService
+    {
+        public IEnumerable<ContinuingEducationAndExchangeStudents> Rows => _rows.AsReadOnly();
+
+        private List<ContinuingEducationAndExchangeStudents> _rows;
+
+        public IEnumerable<ErrorRow<ContinuingEducationAndExchangeStudents>> Errors => _errors.AsReadOnly();
+
+        private readonly List<ErrorRow<ContinuingEducationAndExchangeStudents>> _errors;
+        public ContinuingEducationAndExchangeStudentsAppService()
+        {
+            _rows = new List<ContinuingEducationAndExchangeStudents();
+            _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudents>>();
+        }
+
+        public void AddRow(ContinuingEducationAndExchangeStudents entity)
+            =>_rows.Add(entity);
+
+        public void Verify()
+        {
+            foreach(var entity in Rows)
+            {
+                entity.Validate();
+                if (entity.Errors.Count() > 0)
+                    _errors.Add(ErrorRow<ContinuingEducationAndExchangeStudents>.FromEntity(entity).AddErrors(entity.Errors));
+            }
+        }
+    }
+
     public class ContinuingEducationAndExchangeStudents : ReportRow
     {
         public Period Period { get; private set; }
@@ -102,7 +131,15 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
 
         public override void Validate()
         {
-            throw new NotImplementedException();
+            _errors.AddRange(Period.Validate());
+            _errors.AddRange(University.Validate());
+            _errors.AddRange(Unit.Validate());
+            _errors.AddRange(Organize.Validate());
+            _errors.AddRange(Category.Validate());
+            _errors.AddRange(LearnChinese.Validate());
+            _errors.AddRange(Exchanges.Validate());
+            _errors.AddRange(Male.Validate());
+            _errors.AddRange(Female.Validate());
         }
     }
 }

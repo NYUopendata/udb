@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Tool;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -38,6 +40,18 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public void UpdateEnglishName(string name)
         {
             EnglishName = name;
+        }
+
+        public IEnumerable<ValidationResult> Validate()
+        {
+
+            bool result= ValidateTool.Validate(EnglishName).HaveChinese().HaveEng().Sum();
+            var errors = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(ChineseName))
+                errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));
+            if (string.IsNullOrEmpty(EnglishName))
+                errors.Add(ValidationResult.CreateNew(nameof(EnglishName),"對方學校(機構)英文名稱不可空白"));
+            return errors;
         }
 
         public override string ToString()=> Name;

@@ -12,7 +12,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
 
-        private readonly List<ValidationResult> _errors;
+        protected readonly List<ValidationResult> _errors;
 
         protected ReportRow(int index)
         {

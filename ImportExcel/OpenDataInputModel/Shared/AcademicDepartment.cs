@@ -25,6 +25,16 @@ namespace ImportExcel.OpenDataInputModel.Shared
             ISCED = id;
         }
 
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var errors = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(ISCED))
+                errors.Add(ValidationResult.CreateNew(nameof(ISCED), "學系代碼不可空白"));
+            if (string.IsNullOrEmpty(Name))
+                errors.Add(ValidationResult.CreateNew(nameof(Name), "學系名稱不可空白"));
+            return errors;
+        }
+
         public void UpdateName(string name)
         {
             Name = name;

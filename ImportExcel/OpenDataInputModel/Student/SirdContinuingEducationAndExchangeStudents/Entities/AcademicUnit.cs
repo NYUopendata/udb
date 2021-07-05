@@ -38,6 +38,17 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             return this;
         }
 
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var errors = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(College))
+                errors.Add(ValidationResult.CreateNew(nameof(College), "學院名稱為必填欄位"));
+            if (Department == null)
+                errors.Add(ValidationResult.CreateNew(nameof(College), "學系為必填欄位"));
+            errors.AddRange(Department.Validate());
+            return errors;
+        }
+
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return College;

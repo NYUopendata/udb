@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -100,6 +101,14 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public void UpdateId(string id)
         {
             Id = Transfer(id);
+        }
+
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var errors = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(Id))
+                errors.Add(ValidationResult.CreateNew(nameof(Id), "進修、交流期間為必填欄位"));
+            return errors;
         }
         public override IEnumerable<object> GetAtomicValues()
         {
