@@ -1,162 +1,165 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
-namespace ImportExcel.Tool
+
+namespace ConsoleApp1
 {
-    public class ValidateTool
+    class ValidateTool
     {
-        /**
-         * 姓名檢核
-         * 檢核條件:
-         * 1. 不為空值
-         * 2. 可輸入中文字、英文字母、拉丁字母、半形空格與特定符號「-,'.‧．·()（）」
-         * 3. 如果字串包含括號，括號一定要對稱存在，且只允許一組。
-         **/
-        public static bool ValidateName(string str)
+        public string Value { private set; get; }
+        private bool _allowChinese = false;
+        private bool _allowEnglish = false;
+        private bool _allowSpace = false;
+        private bool _allowBracket = false;
+        private bool _allowLatin = false;
+        private bool _allowRomanNumber = false;
+        private bool _allowSymbol = false;
+        private bool _checkBracketRepeat = false;
+
+        public ValidateTool(string str)
         {
-            if (String.IsNullOrEmpty(str))
+            Value = str;
+        }
+
+        public bool Validate()
+        {
+            if (String.IsNullOrEmpty(Value))
             {
                 return false;
             }
-
-            List<int> hyphen = new List<int> {
-                Convert.ToInt32("2d", 16) //「-」
-                ,  Convert.ToInt32("2c", 16) //「,」
-            };
-
-            int apostrophe = Convert.ToInt32("27", 16); //「'」
-
-            List<int> dot = new List<int> {
-                Convert.ToInt32("2e", 16) //「.」
-                , Convert.ToInt32("2027", 16) //「‧」
-                , Convert.ToInt32("ff0e", 16) //「．」
-                , Convert.ToInt32("b7", 16) //「·」
-            };
-
-            bool flag = true;
-            bool haveContent = false;
-            for (int i = 0; i < str.Length; i++)
+            bool result = true;
+            for (int i = 0; i < Value.Length; i++)
             {
-                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
-                if (IsBracket(dRange, str, i))
+                int dRange = Convert.ToInt32(Convert.ToChar(Value.Substring(i, 1)));
+                if (_allowChinese && IsChinese(dRange))
                 {
-                    flag = flag && true;
+                    result = result && true;
                 }
-                //判斷是否出現非允許字元的存在
-                else if (
-                    IsChinese(dRange)
-                    || IsEnglish(dRange)
-                    || IsLatin(dRange))
+                else if (_allowEnglish && IsEnglish(dRange))
                 {
-                    flag = flag && true;
-                    haveContent = true;
+                    result = result && true;
                 }
-                else if (
-                    IsSpace(dRange)
-                    || hyphen.IndexOf(dRange) != -1
-                    || dRange == apostrophe
-                    || dot.IndexOf(dRange) != -1)
+                else if (_allowSpace && IsSpace(dRange))
                 {
-                    flag = flag && true;
+                    result = result && true;
+                }
+                else if (_allowLatin && IsLatin(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowRomanNumber && IsRomanNumber(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowSymbol && IsSymbol(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowBracket && _checkBracketRepeat && IsBracket(dRange, Value, i))
+                {
+                    result = result && true;
+                }
+                else if (_allowBracket && !_checkBracketRepeat && IsBracket(dRange))
+                {
+                    result = result && true;
                 }
                 else
                 {
-                    flag = false;
+                    result = false;
                 }
             }
-            return flag && haveContent;
+            return result;
+        }
+
+        public ValidateTool HaveChinese()
+        {
+            _allowChinese = true;
+            return this;
+        }
+
+        public ValidateTool HaveEnglish()
+        {
+            _allowEnglish = true;
+            return this;
+        }
+
+        public ValidateTool HaveSpace()
+        {
+            _allowSpace = true;
+            return this;
+        }
+
+        public ValidateTool HaveLatin()
+        {
+            _allowLatin = true;
+            return this;
+        }
+        
+        public ValidateTool HaveRomanNumber()
+        {
+            _allowRomanNumber = true;
+            return this;
+        }
+        
+        public ValidateTool HaveSymbol()
+        {
+            _allowSymbol = true;
+            return this;
+        }
+        
+        public ValidateTool HaveBracket(bool checkRepeat = true)
+        {
+            _allowBracket = true;
+            _checkBracketRepeat = checkRepeat;
+            return this;
         }
 
         /**
-         * 中文學位名稱檢核
-         * 檢核條件:
+         * 姓名檢核
+         * 檢核內容:
          * 1. 不為空值
-         * 2. 內容包含「士」字
-         * 3. 僅可輸入中文字與特定符號「()（）/」
-         * 4. 如果字串包含括號，括號一定要對稱存在，且只允許一組。
+         * 2. 可輸入中文字
+         * 3. 可輸入特定符號
+         * 4. 可輸入括號，並有對稱檢查，且只允許存在一組。
+         * 5. 可輸入英文
+         * 6. 可輸入拉丁字母
+         * 7. 可輸入半形空格
+         **/
+        public static bool ValidateName(string str)
+        {
+            return new ValidateTool(str).HaveChinese().HaveSymbol().HaveBracket().HaveEnglish().HaveLatin().HaveSpace().Validate();
+        }
+        /**
+         * 中文學位名稱檢核
+         * 檢核內容:
+         * 1. 不為空值
+         * 2. 可輸入中文字
+         * 3. 可輸入特定符號
+         * 4. 可輸入括號，並有對稱檢查，且只允許存在一組。
          **/
         public static bool ValidateDegreeChinese(string str)
         {
-            if (String.IsNullOrEmpty(str))
-            {
-                return false;
-            }
-            List<int> symbol = new List<int> {
-                Convert.ToInt32("2f", 16) //「/」
-            };
-            bool flag = true;
-            bool haveContent = false;
-            for (int i = 0; i < str.Length; i++)
-            {
-                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
-                if (IsChinese(dRange))
-                {
-                    flag = flag && true;
-                    haveContent = true;
-                }
-                else if (symbol.IndexOf(dRange) != -1
-                    || IsBracket(dRange))
-                {
-                    flag = flag && true;
-                }
-                else
-                {
-                    flag = false;
-                }
-            }
-            return flag && haveContent;
+            return new ValidateTool(str).HaveChinese().HaveSymbol().HaveBracket().Validate();
         }
 
         /**
          * 英文學位名稱(含英文學位簡稱)檢核
-         * 檢核條件:
+         * 檢核內容:
          * 1. 不為空值
-         * 2. 僅可輸入英文字、拉丁字母、半形空格與特定符號「,/&'-.()（）」
+         * 2. 可輸入特定符號
+         * 3. 可輸入括號，並有對稱檢查，且只允許存在一組。
+         * 4. 可輸入英文
+         * 5. 可輸入拉丁字母
+         * 6. 可輸入半形空格
          **/
         public static bool ValidateDegreeEnglish(string str)
         {
-            if (String.IsNullOrEmpty(str))
-            {
-                return false;
-            }
-
-            List<int> symbol = new List<int> {
-                Convert.ToInt32("2c", 16) //「,」
-                , Convert.ToInt32("2f", 16) //「/」
-                , Convert.ToInt32("26", 16) //「&」
-                , Convert.ToInt32("27", 16) //「'」
-                , Convert.ToInt32("2d", 16) //「-」
-                , Convert.ToInt32("2e", 16) //「.」
-            };
-            bool flag = true;
-            bool haveContent = false;
-            for (int i = 0; i < str.Length; i++)
-            {
-                int dRange = Convert.ToInt32(Convert.ToChar(str.Substring(i, 1)));
-                if (IsEnglish(dRange)
-                    || IsSpace(dRange)
-                    || IsLatin(dRange))
-                {
-                    flag = flag && true;
-                    haveContent = true;
-                }
-                else if (symbol.IndexOf(dRange) != -1
-                    || IsBracket(dRange))
-                {
-                    flag = flag && true;
-                }
-                else
-                {
-                    flag = false;
-                }
-            }
-            return flag && haveContent;
+            return new ValidateTool(str).HaveSymbol().HaveBracket().HaveEnglish().HaveLatin().HaveSpace().Validate();
         }
 
-        private static bool IsChinese(int utf8Code)
+        private bool IsChinese(int utf8Code)
         {
             //UTF-8 中日韓統一表意文字1
             int cht1Max = Convert.ToInt32("9fff", 16);
@@ -176,8 +179,8 @@ namespace ImportExcel.Tool
 
             return (utf8Code >= cht1Min && utf8Code <= cht1Max) || (utf8Code >= cht2Min && utf8Code <= cht2Max) || (utf8Code >= cht3Min && utf8Code <= cht3Max) || (utf8Code >= utf16Min && utf8Code <= utf16Max);
         }
-
-        private static bool IsSpace(int utf8Code)
+        
+        private bool IsSpace(int utf8Code)
         {
             //空格
             List<int> space = new List<int> {
@@ -187,8 +190,8 @@ namespace ImportExcel.Tool
 
             return space.IndexOf(utf8Code) != -1;
         }
-
-        private static bool IsEnglish(int utf8Code)
+        
+        private bool IsEnglish(int utf8Code)
         {
             //英文大寫
             int eBMax = Convert.ToInt32("5a", 16);
@@ -200,8 +203,8 @@ namespace ImportExcel.Tool
 
             return (utf8Code >= eBMin && utf8Code <= eBMax) || (utf8Code >= eSMin && utf8Code <= eSMax);
         }
-
-        private static bool IsLatin(int utf8Code)
+        
+        private bool IsLatin(int utf8Code)
         {
             //拉丁字母擴充
             int latinMax = Convert.ToInt32("24f", 16);
@@ -214,8 +217,51 @@ namespace ImportExcel.Tool
 
             return (utf8Code >= latinMin && utf8Code <= latinMax && latinExclude.IndexOf(utf8Code) == -1);
         }
+        
+        private bool IsRomanNumber(int utf8Code)
+        {
+            //羅馬數字區間
+            int eBMax = Convert.ToInt32("217F", 16);
+            int eBMin = Convert.ToInt32("2160", 16);
 
-        private static bool IsBracket(int utf8Code, string str = "", int i = 0)
+            return (utf8Code >= eBMin && utf8Code <= eBMax);
+        }
+
+        private bool IsSymbol(int utf8Code)
+        {
+            List<int> symbol = new List<int> {
+                Convert.ToInt32("26", 16) //「&」
+                , Convert.ToInt32("27", 16) //「'」
+                , Convert.ToInt32("2c", 16) //「,」
+                , Convert.ToInt32("2d", 16) //「-」
+                , Convert.ToInt32("2e", 16) //「.」
+                , Convert.ToInt32("2f", 16) //「/」
+                , Convert.ToInt32("b7", 16) //「·」
+                , Convert.ToInt32("2018", 16) //「‘」
+                , Convert.ToInt32("2019", 16) //「’」
+                , Convert.ToInt32("201A", 16) //「‚」
+                , Convert.ToInt32("201B", 16) //「‛」
+                , Convert.ToInt32("201C", 16) //「“」
+                , Convert.ToInt32("201D", 16) //「”」
+                , Convert.ToInt32("201E", 16) //「„」
+                , Convert.ToInt32("201F", 16) //「‟」
+                , Convert.ToInt32("2024", 16) //「․」
+                , Convert.ToInt32("2025", 16) //「‥」
+                , Convert.ToInt32("2026", 16) //「…」
+                , Convert.ToInt32("2027", 16) //「‧」
+                , Convert.ToInt32("2032", 16) //「′」
+                , Convert.ToInt32("2033", 16) //「″」
+                , Convert.ToInt32("2034", 16) //「‴」
+                , Convert.ToInt32("2035", 16) //「‵」
+                , Convert.ToInt32("2036", 16) //「‶」
+                , Convert.ToInt32("2037", 16) //「‷」
+                , Convert.ToInt32("ff0e", 16) //「．」
+            };
+
+            return (symbol.IndexOf(utf8Code) != -1);
+        }
+
+        private bool IsBracket(int utf8Code, string str = "", int i = 0)
         {
             //判斷括號位置及是否重複出現
             int lSBracket = Convert.ToInt32("28", 16); //「(」
