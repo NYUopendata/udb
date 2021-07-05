@@ -99,10 +99,9 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<ContinuingEducationAndExchangeStudents> requirementList = new List<ContinuingEducationAndExchangeStudents>();
+            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService();
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -165,8 +164,6 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Equals("附設華語文中心"))
                         dataRow.UpdateLearnChinese(cellValue.Trim());
-                    //if (HeaderValue.Equals("性別"))
-                    //    objRequirement.GENDER = cellValue;
                     if (HeaderValue.Equals("男"))
                         dataRow.UpdateMale(cellValue);
                     if (HeaderValue.Equals("女"))
@@ -180,9 +177,10 @@ namespace ImportExcel.OpenData
                     Console.WriteLine($"學校代碼：{dataRow.University.Id}；對方中文學校名稱：{dataRow.Organize.ChineseName}；對方英文學校名稱{dataRow.Organize.EnglishName}；原因：英文學校名稱含有其他字元");
                 }
 
-                requirementList.Add(dataRow);
+                service.AddRow(dataRow);
             }
-            Execute(requirementList);
+            service.Verify();
+            Execute(service.Rows);
             return true;
         }
 
