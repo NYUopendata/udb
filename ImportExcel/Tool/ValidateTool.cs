@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace ConsoleApp1
 {
-    class ValidateTool
+    public class ValidateTool
     {
         public string Value { private set; get; }
         private bool _allowChinese = false;
