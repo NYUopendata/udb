@@ -244,7 +244,7 @@ namespace ConsoleApp1
             int numberMax = Convert.ToInt32("39", 16);
             int numberMin = Convert.ToInt32("30", 16);
 
-            return (utf8Code >= numberMax && utf8Code <= numberMin);
+            return (utf8Code >= numberMin && utf8Code <= numberMax);
         }
 
         private bool IsSymbol(int utf8Code)
