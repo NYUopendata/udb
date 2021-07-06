@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,12 +33,12 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
 
         public static UniversityInfo FromString(string id)
         {
-            var info=Public.GetUniversityInfo(id.PadLeft(4, '0'));
+            var info= UniversityQuerySerivce.ActiveService.Find(id.PadLeft(4, '0'));
             if(info==null)
             {
                 return NoUniversity();
             }
-            return new UniversityInfo(info.BuildType,info.UniversityType,info.UniversityKey,info.UniversityId,info.UniversityName,info.Old);
+            return new UniversityInfo(info.BuildType,info.EducationSystem,info.Key,info.Id,info.Name,info.Old);
         }
 
         public IEnumerable<ValidationResult> Validate()

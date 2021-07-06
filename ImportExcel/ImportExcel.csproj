@@ -268,6 +268,7 @@
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
+    <Compile Include="Queries\NationQueryService.cs" />
     <Compile Include="OpenDataInputModel\Shared\Period.cs" />
     <Compile Include="OpenDataInputModel\Shared\ReportRow.cs" />
     <Compile Include="OpenDataInputModel\Shared\YesOrNo.cs" />
@@ -863,6 +864,8 @@
       <DependentUpon>FrmStatUniversityTeacherType.cs</DependentUpon>
     </Compile>
     <Compile Include="Queries.cs" />
+    <Compile Include="Queries\PeriodQuerySerivce.cs" />
+    <Compile Include="Queries\UniversityQuerySerivce.cs" />
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
     <Compile Include="StatService\FrmStatISCED_FService.cs">
       <SubType>Form</SubType>
@@ -877,6 +880,7 @@
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
     <Compile Include="TableMapping\DbMapping.cs" />
+    <Compile Include="Tool\ExportService.cs" />
     <Compile Include="Tool\LevenshteinDistance.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />

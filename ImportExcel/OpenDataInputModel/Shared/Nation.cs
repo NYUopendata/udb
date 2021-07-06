@@ -20,6 +20,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Nation NoNation() => new Nation();
 
+        public static Nation FromString(string id, string name) => new Nation(id, name);
+
         public static Nation FromId(string id)
         {
             return new Nation(id, "");

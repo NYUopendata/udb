@@ -129,17 +129,6 @@ order by COOPERATION_E_NAME";
             foreach (var name in universities)
             {
                 Console.WriteLine($"{row}: {name} begin");
-                if (!ValidateTool.ValidateDegreeChinese(name.ChineseName))
-                {
-                    Console.WriteLine($"{name.ChineseName} validate error");
-                    ChineseIssueList.Add(new NameIssue(name.ChineseName, "含有不知名字元"));
-                }
-                    
-                if (!ValidateTool.ValidateDegreeEnglish(name.EnglishName))
-                {
-                    Console.WriteLine($"{name.EnglishName} validate error");
-                    EnglishIssueList.Add(new NameIssue(name.EnglishName, "含有不知名字元"));
-                }
                 if (issueList.Select(x => x.Compare).Contains(name))
                     continue;
                 if (issueList.Count() > 0)
@@ -163,12 +152,6 @@ order by COOPERATION_E_NAME";
                     issueList.AddRange(outlier.Distinct());
                 row++;
             }
-            string[] chineseHeaders = { "對方學校中文名稱", "原因" };
-            CreateExcelFile(ChineseIssueList, "中文亂碼", "105學年度", chineseHeaders);
-
-            string[] englishHeaders = { "對方學校英文名稱", "原因" };
-            CreateExcelFile(EnglishIssueList, "英文亂碼", "105學年度", englishHeaders);
-
             string[] distanceHeaders = { "目標字串", "比對字串", "相似度" };
             CreateExcelFile(issueList, "相似度比對", "105學年度", distanceHeaders);
         }

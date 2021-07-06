@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.Queries;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +21,16 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Semester = semester;
         }
 
+        internal Period(string year,string semester,string key)
+        {
+            Year = AcademicYear.FromValue(year);
+            Semester = semester;
+            Key = key;
+        }
+
         public static Period NoPeriod() => new Period();
 
-        public static Period FromString(string year, string semester="0")
+        public static Period FromString(string year, string semester)
         {
             switch(semester)
             {
@@ -35,23 +43,29 @@ namespace ImportExcel.OpenDataInputModel.Shared
             };
          }
 
-        public Period UpdateSemester(string semester)
-        {
-            Semester = semester;
-            return this;
+        public void UpdateYear(string year)
+        { 
+            Year = AcademicYear.FromValue(year);
+            Bind();
         }
 
-        public Period Bind()
+        public void UpdateSemester(string semester)
         {
-            Key = Public.GetRptMstKey(Year.Value.ToString(), Semester);
-            return this;
+            Semester = semester;
+            Bind();
+        }
+
+        public void Bind()
+        {
+            if(Year!=null && Semester!=null)
+            Key = PeriodQuerySerivce.ActiveService.FindPeriod(Year.Value.ToString(), Semester).Key;
         }
         
         public IEnumerable<ValidationResult> Validate()
         {
             var result = new List<ValidationResult>();
             string pattern = "^([上下12])$";
-            if (Regex.IsMatch(Semester, pattern))
+            if (!Regex.IsMatch(Semester, pattern))
                 throw new ArgumentException(nameof(Semester), "無法轉換學期，請確認格式");
             if (string.IsNullOrEmpty(Key))
                 result.Add(ValidationResult.CreateNew(nameof(Male), "無此學年度學期選項"));

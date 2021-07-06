@@ -45,12 +45,16 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public IEnumerable<ValidationResult> Validate()
         {
 
-            bool result= ValidateTool.Validate(EnglishName).HaveChinese().HaveEng().Sum();
+           
             var errors = new List<ValidationResult>();
             if (string.IsNullOrEmpty(ChineseName))
                 errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));
+            if (!ValidateTool.ValidateDegreeChinese(ChineseName))
+                errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱含有非法字元"));
             if (string.IsNullOrEmpty(EnglishName))
                 errors.Add(ValidationResult.CreateNew(nameof(EnglishName),"對方學校(機構)英文名稱不可空白"));
+            if (!ValidateTool.ValidateDegreeEnglish(EnglishName))
+                errors.Add(ValidationResult.CreateNew(nameof(EnglishName), "對方學校(機構)英文名稱含有非法字元"));
             return errors;
         }
 

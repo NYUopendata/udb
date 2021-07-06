@@ -88,7 +88,7 @@ namespace ImportExcel.Tool
         /// <param name="similarity">輸出：相似度，值在0～１</param>
         /// <param name="isCaseSensitive">是否大小寫敏感</param>
         /// <returns>源串和目標串之間的編輯距離</returns>
-        public static Int32 LevenshteinDistance1(String source, String target, out Double similarity, Boolean isCaseSensitive = false)
+        public static Int32 LevenshteinDistance1(String source, String target, out Double similarity, Boolean isCaseSensitive = false,bool IsReplaceSpace=true)
         {
             if (String.IsNullOrEmpty(source))
             {
@@ -119,6 +119,13 @@ namespace ImportExcel.Tool
             {   // 大小寫無關
                 From = source.ToLower();
                 To = target.ToLower();
+            }
+
+            //取代所有空白
+            if(IsReplaceSpace)
+            {
+                From = source.Trim().Replace(" ", "");
+                To = target.ToString().Trim().Replace(" ", "");
             }
 
             // 初始化

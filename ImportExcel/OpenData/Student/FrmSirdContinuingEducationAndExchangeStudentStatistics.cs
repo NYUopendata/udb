@@ -1,21 +1,17 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
+using ImportExcel.Tool;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -126,21 +122,13 @@ namespace ImportExcel.OpenData
                     {
                         dataRow.UpdateUniversity(cellValue);
                     }
-                    if (HeaderValue.Equals("學系代碼(新制統計處代碼)"))
-                    {
-                        dataRow.UpdateISCED(cellValue);
-                    }
-                    //if (HeaderValue.Equals("學系代碼(資料庫學系識別碼"))
-                    //{
-                    //    objRequirement.EXTERNAL_DEPARTMENT_ID = cellValue;
-                    //}
-                    //if (HeaderValue.Equals("學系代碼(舊制統計處)"))
-                    //{
-                    //    objRequirement.DEPARTMENT_ID = cellValue;
-                    //}
                     if (HeaderValue.Equals("學院名稱"))
                     {
                         dataRow.Unit.UpdateCollege(cellValue);
+                    }
+                    if (HeaderValue.Equals("學系代碼"))
+                    {
+                        dataRow.UpdateISCED(cellValue);
                     }
                     if (HeaderValue.Equals("學系名稱"))
                     {
@@ -158,7 +146,7 @@ namespace ImportExcel.OpenData
                         dataRow.UpdateOrganizeChineseName(cellValue.Trim().Replace("'", "''").Trim());
                     if (HeaderValue.Equals("英文名稱"))
                         dataRow.UpdateOrganizeEnglishName(cellValue.Replace("'", "''").Trim());
-                    if (HeaderValue.Equals("出國進修、交流期間名稱"))
+                    if (HeaderValue.Equals("出國進修、交流期間"))
                     {
                         dataRow.UpdateCategory(cellValue.ToString());
                     }
@@ -171,16 +159,12 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-
-                if (!Regex.IsMatch(dataRow.Organize.EnglishName, @"(?![0-9 &()（）,，’'-.;\/、]+$)(^[a-zA-Z0-9 　&()（）,，’'-.;\/、]+$)"))
-                {
-                    Console.WriteLine($"學校代碼：{dataRow.University.Id}；對方中文學校名稱：{dataRow.Organize.ChineseName}；對方英文學校名稱{dataRow.Organize.EnglishName}；原因：英文學校名稱含有其他字元");
-                }
-
                 service.AddRow(dataRow);
             }
             service.Verify();
-            Execute(service.Rows);
+            if(service.Errors.Count()>0)
+                ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}問題.xlsx", "錯誤", service.Headers);
+            //Execute(service.Rows);
             return true;
         }
 
@@ -253,7 +237,7 @@ key
 
             var MaleQuery = dataList.Select(x => new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
             {
-                RPT_MST_KEY = x.Period.Bind().Key,
+                RPT_MST_KEY = x.Period.Key,
                 DATA_SOURCE = DataSource,
                 UNIVERSITY_ID = x.University.Id,
                 UNIVERSITY_KEY = x.University,
@@ -280,7 +264,7 @@ key
             }
             var FemaleQuery = dataList.Select(x => new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
             {
-                RPT_MST_KEY = x.Period.Bind().Key,
+                RPT_MST_KEY = x.Period.Key,
                 DATA_SOURCE = DataSource,
                 UNIVERSITY_ID = x.University.Id,
                 UNIVERSITY_KEY = x.University,
