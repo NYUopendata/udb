@@ -15,6 +15,7 @@ namespace ConsoleApp1
         private bool _allowBracket = false;
         private bool _allowLatin = false;
         private bool _allowRomanNumber = false;
+        private bool _allowNumber = false;
         private bool _allowSymbol = false;
         private bool _checkBracketRepeat = false;
 
@@ -50,6 +51,10 @@ namespace ConsoleApp1
                     result = result && true;
                 }
                 else if (_allowRomanNumber && IsRomanNumber(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowNumber && IsNumber(dRange))
                 {
                     result = result && true;
                 }
@@ -96,13 +101,19 @@ namespace ConsoleApp1
             _allowLatin = true;
             return this;
         }
-        
+
         public ValidateTool HaveRomanNumber()
         {
             _allowRomanNumber = true;
             return this;
         }
-        
+
+        public ValidateTool HaveNumber()
+        {
+            _allowNumber = true;
+            return this;
+        }
+
         public ValidateTool HaveSymbol()
         {
             _allowSymbol = true;
@@ -203,7 +214,7 @@ namespace ConsoleApp1
 
             return (utf8Code >= eBMin && utf8Code <= eBMax) || (utf8Code >= eSMin && utf8Code <= eSMax);
         }
-        
+
         private bool IsLatin(int utf8Code)
         {
             //拉丁字母擴充
@@ -217,7 +228,7 @@ namespace ConsoleApp1
 
             return (utf8Code >= latinMin && utf8Code <= latinMax && latinExclude.IndexOf(utf8Code) == -1);
         }
-        
+
         private bool IsRomanNumber(int utf8Code)
         {
             //羅馬數字區間
@@ -227,16 +238,26 @@ namespace ConsoleApp1
             return (utf8Code >= eBMin && utf8Code <= eBMax);
         }
 
+        private bool IsNumber(int utf8Code)
+        {
+            //拉丁字母擴充
+            int numberMax = Convert.ToInt32("39", 16);
+            int numberMin = Convert.ToInt32("30", 16);
+
+            return (utf8Code >= numberMax && utf8Code <= numberMin);
+        }
+
         private bool IsSymbol(int utf8Code)
         {
             List<int> symbol = new List<int> {
                 Convert.ToInt32("26", 16) //「&」
                 , Convert.ToInt32("27", 16) //「'」
-                , Convert.ToInt32("2c", 16) //「,」
-                , Convert.ToInt32("2d", 16) //「-」
-                , Convert.ToInt32("2e", 16) //「.」
-                , Convert.ToInt32("2f", 16) //「/」
-                , Convert.ToInt32("b7", 16) //「·」
+                , Convert.ToInt32("2C", 16) //「,」
+                , Convert.ToInt32("2D", 16) //「-」
+                , Convert.ToInt32("2E", 16) //「.」
+                , Convert.ToInt32("2F", 16) //「/」
+                , Convert.ToInt32("B7", 16) //「·」
+                , Convert.ToInt32("2013", 16) //「–」
                 , Convert.ToInt32("2018", 16) //「‘」
                 , Convert.ToInt32("2019", 16) //「’」
                 , Convert.ToInt32("201A", 16) //「‚」
@@ -255,7 +276,9 @@ namespace ConsoleApp1
                 , Convert.ToInt32("2035", 16) //「‵」
                 , Convert.ToInt32("2036", 16) //「‶」
                 , Convert.ToInt32("2037", 16) //「‷」
-                , Convert.ToInt32("ff0e", 16) //「．」
+                , Convert.ToInt32("30FB", 16) //「・」
+                , Convert.ToInt32("FF0D", 16) //「－」
+                , Convert.ToInt32("FF0E", 16) //「．」
             };
 
             return (symbol.IndexOf(utf8Code) != -1);
