@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 
-namespace ConsoleApp1
+namespace ImportExcel.Tool
 {
     public class ValidateTool
     {
