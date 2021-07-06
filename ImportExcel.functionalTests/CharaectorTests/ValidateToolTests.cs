@@ -1,5 +1,4 @@
-﻿using ConsoleApp1;
-using ImportExcel.Tool;
+﻿using ImportExcel.Tool;
 using System;
 using Xunit;
 

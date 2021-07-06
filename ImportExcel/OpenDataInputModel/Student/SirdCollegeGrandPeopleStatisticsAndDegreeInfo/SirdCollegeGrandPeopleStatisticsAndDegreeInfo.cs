@@ -1,5 +1,4 @@
-﻿using ConsoleApp1;
-using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using ImportExcel.Tool;
 using NPOI.SS.UserModel;
