@@ -22,9 +22,7 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
             var result = new ValidateTool(name)
                 .HaveChinese()
                 .HaveNumber()
-                .HaveSymbol()
                 .HaveBracket()
-                .HaveSpace()
                 .Validate();
             Assert.Equal(result, expect);
         }
@@ -33,7 +31,7 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
         [Trait("validateTool","organize_english_name")]
         [InlineData("KADIR HAS UNIVERSITY",true)]
         [InlineData("UNIVERSITE LUMIERE LYON 2",true)]
-        [InlineData("MOST-DAAD",false)]
+        [InlineData("MOST-DAAD", true)]
         [InlineData("University of Munich （LMU-Munich)",false)]
         [InlineData("Institute of Advanced Studies on Asia、Toyo University",false)]
         public void Test_cooperation_organize_english_name(string name,bool expect)
