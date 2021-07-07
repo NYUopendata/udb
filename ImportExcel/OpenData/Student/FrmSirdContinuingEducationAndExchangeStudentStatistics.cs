@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.AppService;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Tool;
 using IP_Web.DataAccess.IP;
@@ -169,9 +170,6 @@ namespace ImportExcel.OpenData
                 {
                     ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.StringSimilarityList[value], $"{service.FileName}{value}%界限", "錯誤", service.Headers);
                 }
-                
-                //ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}80%界限.xlsx", "錯誤", service.Headers);
-                //ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}70%界限.xlsx", "錯誤", service.Headers);
             }
                 
             //Execute(service.Rows);
