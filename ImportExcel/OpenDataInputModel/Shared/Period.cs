@@ -43,6 +43,19 @@ namespace ImportExcel.OpenDataInputModel.Shared
             };
          }
 
+        private static string Transfer(string value)
+        {
+            switch (value)
+            {
+                case "上":
+                    return "1";
+                case "下":
+                    return  "2";
+                default:
+                    return value;
+            };
+        }
+
         public void UpdateYear(string year)
         { 
             Year = AcademicYear.FromValue(year);
@@ -51,7 +64,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public void UpdateSemester(string semester)
         {
-            Semester = semester;
+            Semester = Transfer(semester);
             Bind();
         }
 

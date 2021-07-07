@@ -49,7 +49,7 @@ namespace ImportExcel.Tool
                 ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(message);
                 dataRowIndex++;
             }
-            FileStream file = new FileStream($@"e:\{sheetName}-{fileName}.xlsx", FileMode.Create);//產生檔案
+            FileStream file = new FileStream($@"e:\{fileName}.xlsx", FileMode.Create);//產生檔案
             wb.Write(file);
             file.Close();
         }

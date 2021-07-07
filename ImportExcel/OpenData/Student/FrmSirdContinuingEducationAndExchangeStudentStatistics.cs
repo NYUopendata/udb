@@ -163,7 +163,17 @@ namespace ImportExcel.OpenData
             }
             service.Verify();
             if(service.Errors.Count()>0)
-                ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}問題.xlsx", "錯誤", service.Headers);
+            {
+                ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}問題", "錯誤", service.Headers);
+                foreach(var value in service.StringSimilarityList.Keys)
+                {
+                    ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.StringSimilarityList[value], $"{service.FileName}{value}%界限", "錯誤", service.Headers);
+                }
+                
+                //ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}80%界限.xlsx", "錯誤", service.Headers);
+                //ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}70%界限.xlsx", "錯誤", service.Headers);
+            }
+                
             //Execute(service.Rows);
             return true;
         }
