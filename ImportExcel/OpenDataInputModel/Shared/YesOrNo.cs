@@ -25,7 +25,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             string pattern = "^([YNyn-])$";
             if (!Regex.IsMatch(Value,pattern))
-                result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "值必須是Y 或 N"));
+                result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "預設值為-，或值必須是Y 或 N"));
             return result;
         }
         public override IEnumerable<object> GetAtomicValues()

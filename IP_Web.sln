@@ -120,6 +120,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExportExcelService", "Expor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImportExcel.FunctionalTests", "ImportExcel.functionalTests\ImportExcel.FunctionalTests.csproj", "{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContinuingEducationAndExchangeStudents.UnitTests", "ContinuingEducationAndExchangeStudents.UnitTests\ContinuingEducationAndExchangeStudents.UnitTests.csproj", "{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -701,6 +703,22 @@ Global
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x64.Build.0 = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.ActiveCfg = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.Build.0 = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|x64.Build.0 = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|x86.Build.0 = Debug|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x64.ActiveCfg = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x64.Build.0 = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x86.ActiveCfg = Release|Any CPU
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -744,6 +762,7 @@ Global
 		{0DE3F1EF-3C23-415A-BF81-144C45CBB272} = {A92215A0-1038-446F-8854-252F74C49597}
 		{E6E95456-1991-4A44-92D4-4BC284E8718A} = {5F393801-1B7F-467F-99AE-63131C410FD8}
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD} = {A92215A0-1038-446F-8854-252F74C49597}
+		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4} = {A92215A0-1038-446F-8854-252F74C49597}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FC95A5E8-C780-49E9-B349-88F5FD27C6B1}

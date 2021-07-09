@@ -18,7 +18,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Name = name;
         }
     }
-    public class NationQueryService
+
+    public interface INationQueryService
+    {
+        NationViewModel FindNationById(string id);
+    }
+
+    public class NationQueryService:INationQueryService
     {
         private static NationQueryService _nationService;
         public static NationQueryService ActiveService

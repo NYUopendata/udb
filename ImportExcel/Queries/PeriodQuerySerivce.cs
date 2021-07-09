@@ -21,7 +21,12 @@ namespace ImportExcel.Queries
             Semester = semester;
         }
     }
-    public class PeriodQuerySerivce
+
+    public interface IPeriodQueryService
+    {
+        PeriodViewModel Find(string year, string semester);
+    }
+    public class PeriodQuerySerivce: IPeriodQueryService
     {
         private static PeriodQuerySerivce _service;
         public static PeriodQuerySerivce ActiveService
@@ -55,7 +60,7 @@ namespace ImportExcel.Queries
             }
         }
 
-        public PeriodViewModel FindPeriod(string year,string semester)
+        public PeriodViewModel Find(string year,string semester)
            => PeriodList.Where(x => x.Year== year && x.Semester==semester ).FirstOrDefault();
     }
 }

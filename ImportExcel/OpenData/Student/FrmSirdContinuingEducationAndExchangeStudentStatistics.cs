@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.AppService;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Tool;
@@ -17,7 +18,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdContinuingEducationAndExchangeStudentStatistics : BaseForm, InputDataAction<ContinuingEducationAndExchangeStudents>
+    public partial class FrmSirdContinuingEducationAndExchangeStudentStatistics : BaseForm, InputDataAction<ContinuingEducationAndExchangeStudent>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -106,7 +107,8 @@ namespace ImportExcel.OpenData
 
                 #region Cell填值
 
-                ContinuingEducationAndExchangeStudents dataRow = new ContinuingEducationAndExchangeStudents(row.RowNum);
+                //ContinuingEducationAndExchangeStudents dataRow = new ContinuingEducationAndExchangeStudents(row.RowNum);
+                ContinuingEducationAndExchangeStudentsDto dataRow = new ContinuingEducationAndExchangeStudentsDto(row.RowNum);
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -117,28 +119,28 @@ namespace ImportExcel.OpenData
                         dataRow.UpdateYear(cellValue);
                     if (HeaderValue.Equals("學期"))
                     {
-                        dataRow.Period.UpdateSemester(cellValue);
+                        dataRow.UpdateSemester(cellValue);
                     }
                     if (HeaderValue.Equals("學校代碼"))
                     {
-                        dataRow.UpdateUniversity(cellValue);
+                        dataRow.UpdateUniversityId(cellValue);
                     }
                     if (HeaderValue.Equals("學院名稱"))
                     {
-                        dataRow.Unit.UpdateCollege(cellValue);
+                        dataRow.UpdateCollege(cellValue);
                     }
                     if (HeaderValue.Equals("學系代碼"))
                     {
-                        dataRow.UpdateISCED(cellValue);
+                        dataRow.UpdateDepartmentId(cellValue);
                     }
                     if (HeaderValue.Equals("學系名稱"))
                     {
-                        dataRow.Unit.Department.UpdateName(cellValue);
+                        dataRow.UpdateDepartmentName(cellValue);
                     }
                     if (HeaderValue.Equals("學制代碼"))
-                        dataRow.UpdateEducationSystemById(cellValue.Trim());
+                        dataRow.UpdateEduSystemId(cellValue.Trim());
                     if (HeaderValue.Equals("學制名稱"))
-                        dataRow.UpdateEducationSystemByName(cellValue.Trim());
+                        dataRow.UpdateEduSystemName(cellValue.Trim());
                     if (HeaderValue.Equals("國別代碼"))
                         dataRow.UpdateNationId(cellValue.Trim());
                     if (HeaderValue.Equals("對方學校國別名稱"))
@@ -165,10 +167,10 @@ namespace ImportExcel.OpenData
             service.Verify();
             if(service.Errors.Count()>0)
             {
-                ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.Errors, $"{service.FileName}問題", "錯誤", service.ErrorHeaders);
+                ExportService<ContinuingEducationAndExchangeStudent>.ExportError(service.Errors, $"{service.FileName}問題", "錯誤", service.ErrorHeaders);
                 foreach(var value in service.StringSimilarityList.Keys)
                 {
-                    ExportService<ContinuingEducationAndExchangeStudents>.ExportError(service.StringSimilarityList[value], $"{service.FileName}{value}%界限", "錯誤", service.ErrorHeaders);
+                    ExportService<ContinuingEducationAndExchangeStudent>.ExportError(service.StringSimilarityList[value], $"{service.FileName}{value}%界限", "錯誤", service.ErrorHeaders);
                 }
             }
                 
@@ -230,7 +232,7 @@ key
             return ExecuteSql;
         }
 
-        public void Execute(IEnumerable<ContinuingEducationAndExchangeStudents> dataList)
+        public void Execute(IEnumerable<ContinuingEducationAndExchangeStudent> dataList)
         {
             //var periods = dataList.Select(x => new { Year = x.Period.Year, Semester = x.Period.Semester }).Distinct().ToList();
             //foreach (var period in periods)

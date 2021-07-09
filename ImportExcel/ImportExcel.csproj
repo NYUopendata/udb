@@ -269,6 +269,8 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
+    <Compile Include="Queries\EduSystemQuerySerivce.cs" />
     <Compile Include="Queries\NationQueryService.cs" />
     <Compile Include="OpenDataInputModel\Shared\Period.cs" />
     <Compile Include="OpenDataInputModel\Shared\ReportRow.cs" />
@@ -278,10 +280,10 @@
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglishName.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglishShortName.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EducationDegreeReadModel.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EduSystem.cs" />
+    <Compile Include="OpenDataInputModel\Shared\EduSystem.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\Unit.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\UniversityInfo.cs" />
+    <Compile Include="OpenDataInputModel\Shared\UniversityInfo.cs" />
     <Compile Include="OpenDataInputModel\Shared\ValidationResult.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\AcademicUnit.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AggregateModels\ContinuingEducationAndExchangeStudents.cs" />

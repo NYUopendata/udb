@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo
+namespace ImportExcel.OpenDataInputModel.Student.Shared
 {
     public class UniversityInfo
     {
@@ -31,9 +31,9 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
 
         public void UpdateName(string name) => Name = name;
 
-        public static UniversityInfo FromString(string id)
+        public static UniversityInfo FromString(string id,IUniversityQueryService universityQuery)
         {
-            var info= UniversityQuerySerivce.ActiveService.Find(id.PadLeft(4, '0'));
+            var info= universityQuery.Find(id.PadLeft(4, '0'));
             if(info==null)
             {
                 return NoUniversity();

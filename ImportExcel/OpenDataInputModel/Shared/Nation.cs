@@ -22,20 +22,20 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Nation FromString(string id, string name) => new Nation(id, name);
 
-        public static Nation FromId(string id)
-        {
-            return new Nation(id, "");
-        }
-
-        public static Nation FromName(string name)
-        {
-            return new Nation("", name);
-        }
-
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return Id;
             yield return Name;
+        }
+
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var result = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(Id))
+                result.Add(ValidationResult.CreateNew(nameof(Nation.Id), "國別代碼不可空白"));
+            if (string.IsNullOrEmpty(Name))
+                result.Add(ValidationResult.CreateNew(nameof(Nation.Name), "國別名稱不可空白"));
+            return result;
         }
     }
 }

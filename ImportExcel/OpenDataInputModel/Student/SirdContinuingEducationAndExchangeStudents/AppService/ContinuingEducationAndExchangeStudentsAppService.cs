@@ -1,5 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
+using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,35 +12,55 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
 {
     public class ContinuingEducationAndExchangeStudentsAppService
     {
-        public IEnumerable<ContinuingEducationAndExchangeStudents> Rows => _rows.AsReadOnly();
+        public IEnumerable<ContinuingEducationAndExchangeStudent> Rows => _rows.AsReadOnly();
 
-        private List<ContinuingEducationAndExchangeStudents> _rows;
+        private List<ContinuingEducationAndExchangeStudent> _rows;
 
         public string[] ErrorHeaders { get; private set; }
 
         public string FileName { get; private set; }
 
-        public IEnumerable<ErrorRow<ContinuingEducationAndExchangeStudents>> Errors => _errors.AsReadOnly();
+        public IEnumerable<ErrorRow<ContinuingEducationAndExchangeStudent>> Errors => _errors.AsReadOnly();
 
-        private readonly List<ErrorRow<ContinuingEducationAndExchangeStudents>> _errors;
+        private readonly List<ErrorRow<ContinuingEducationAndExchangeStudent>> _errors;
 
-        public IReadOnlyDictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudents>>> StringSimilarityList => _stringSimilarityList;
+        public IReadOnlyDictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>> StringSimilarityList => _stringSimilarityList;
 
-        private readonly Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudents>>> _stringSimilarityList;
+        private readonly Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>> _stringSimilarityList;
 
         public LevenshteinDistanceService _stringSimilarityService;
+
+        private IPeriodQueryService _periodQuery;
+
+        private IUniversityQueryService _universityQuery;
+
+        private IEduSystemQueryService _eduSystemQuery;
         public ContinuingEducationAndExchangeStudentsAppService()
         {
-            _rows = new List<ContinuingEducationAndExchangeStudents>();
-            _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudents>>();
+            _rows = new List<ContinuingEducationAndExchangeStudent>();
+            _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudent>>();
             _stringSimilarityService = new LevenshteinDistanceService();
-            _stringSimilarityList = new Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudents>>>();
+            _periodQuery = new PeriodQuerySerivce();
+            _universityQuery = new UniversityQuerySerivce();
+            _eduSystemQuery = new EduSystemQuerySerivce();
+            _stringSimilarityList = new Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>>();
             ErrorHeaders = new string[] { "學年度", "學期", "學校代碼", "學校名稱", "學院名稱", "學系代碼", "學系名稱", "學制代碼", "學制名稱", "國別代碼", "國別名稱", "中文名稱", "英文名稱", "出國進修、交流期間", "出國進修、交流期間名稱", "附設華語文中心", "男", "女", "原因" };
             FileName = "本國學生出國進修、交流人數";
         }
 
-        public void AddRow(ContinuingEducationAndExchangeStudents entity)
-            => _rows.Add(entity);
+        public void AddRow(ContinuingEducationAndExchangeStudentsDto dto)
+            => _rows.Add(ContinuingEducationAndExchangeStudent.CreateNew(dto.RowIndex,
+                Period.FromString(dto.Year, dto.Semester, _periodQuery),
+                UniversityInfo.FromString(dto.UniversityId, _universityQuery),
+                AcademicUnit.FromString(dto.College, dto.DepartmentId, dto.DepartmentName),
+                EduSystem.FromId(dto.EducationSystemId, _eduSystemQuery),
+                Nation.FromString(dto.NationId,dto.NationName),
+                CooperationOrganize.FromString(dto.OrganizeChineseName, dto.OrganizeEnglishName),
+                ExchangeCategory.FromString(dto.Category),
+                dto.LearnChinese==null?YesOrNo.NoValue():YesOrNo.FromString(dto.LearnChinese),
+                Male.Create(Count.Parse(dto.Male)),
+                Female.Create(Count.Parse(dto.Female))
+                ));
 
         public void Verify()
         {
@@ -48,7 +70,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 StringSimilarity(entity);
                 if (entity.Errors.Count() > 0)
                 {
-                    _errors.Add(ErrorRow<ContinuingEducationAndExchangeStudents>
+                    _errors.Add(ErrorRow<ContinuingEducationAndExchangeStudent>
                         .FromEntity(entity)
                         .AddErrors(entity.Errors)
                         );
@@ -60,7 +82,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         private List<CompareString> _issueList = new List<CompareString>();
         private List<string> exclusionSet = new List<string>();
 
-        public void StringSimilarity(ContinuingEducationAndExchangeStudents entity)
+        public void StringSimilarity(ContinuingEducationAndExchangeStudent entity)
         {
             var errorList = new List<ValidationResult>();
             var targetString = entity.Organize.Name;
@@ -88,7 +110,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             _stringSimilarityService.Clear();
         }
 
-        private void AddLimitError(IEnumerable<CompareString> issues, ContinuingEducationAndExchangeStudents entity, int limit)
+        private void AddLimitError(IEnumerable<CompareString> issues, ContinuingEducationAndExchangeStudent entity, int limit)
         {
             if (issues.Count() > 0)
             {
@@ -104,13 +126,13 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 }
                 if (!_stringSimilarityList.ContainsKey(limit.ToString()))
                 {
-                    var list = new List<ErrorRow<ContinuingEducationAndExchangeStudents>>();
-                    list.Add(ErrorRow<ContinuingEducationAndExchangeStudents>.FromEntity(entity).AddErrors(errorList));
+                    var list = new List<ErrorRow<ContinuingEducationAndExchangeStudent>>();
+                    list.Add(ErrorRow<ContinuingEducationAndExchangeStudent>.FromEntity(entity).AddErrors(errorList));
                     _stringSimilarityList.Add(limit.ToString(), list);
                 }
                 else
                 {
-                    _stringSimilarityList[limit.ToString()].Add(ErrorRow<ContinuingEducationAndExchangeStudents>.FromEntity(entity).AddErrors(errorList));
+                    _stringSimilarityList[limit.ToString()].Add(ErrorRow<ContinuingEducationAndExchangeStudent>.FromEntity(entity).AddErrors(errorList));
                 }
             }
         }

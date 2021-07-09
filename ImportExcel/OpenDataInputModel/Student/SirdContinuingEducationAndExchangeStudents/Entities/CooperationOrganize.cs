@@ -32,20 +32,9 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
 
         public static implicit operator string (CooperationOrganize university)=>university.Name;
 
-        public void UpdateChineseName(string name)
-        {
-            ChineseName = name;
-        }
-
-        public void UpdateEnglishName(string name)
-        {
-            EnglishName = name;
-        }
 
         public IEnumerable<ValidationResult> Validate()
         {
-
-           
             var errors = new List<ValidationResult>();
             if (string.IsNullOrEmpty(ChineseName))
                 errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));

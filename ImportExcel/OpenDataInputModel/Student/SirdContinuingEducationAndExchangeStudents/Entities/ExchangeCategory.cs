@@ -21,10 +21,6 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public static ExchangeCategory NoCategory() => new ExchangeCategory();
 
         public static ExchangeCategory FromString(string value)=> Transfer(value);
-        //{
-        //    string id = Transfer(value);
-        //    return new ExchangeCategory(id, value);
-        //}
 
         private static ExchangeCategory Transfer(string value)
         {
@@ -74,8 +70,6 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                     return NoCategory();
             }
         }
-
-        public ExchangeCategory UpdateId(string id) => Transfer(id);
 
         public IEnumerable<ValidationResult> Validate()
         {

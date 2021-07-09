@@ -26,7 +26,13 @@ namespace ImportExcel.Queries
             Old = isOld == "Y";
         }
     }
-    public class UniversityQuerySerivce
+
+    public interface IUniversityQueryService
+    {
+        UniversityViewModel Find(string id);
+    }
+
+    public class UniversityQuerySerivce: IUniversityQueryService
     {
         private static UniversityQuerySerivce _service;
         public static UniversityQuerySerivce ActiveService
