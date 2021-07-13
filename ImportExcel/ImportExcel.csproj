@@ -234,6 +234,7 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
+    <Compile Include="Kernal\Enumeration.cs" />
     <Compile Include="Mapping\SirdRegularTeacherPromotionStatisticsProfile.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_SHEET.cs" />
@@ -268,6 +269,8 @@
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
+    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
+    <Compile Include="Queries\HistoryQueryService.cs" />
     <Compile Include="Queries\NationQueryService.cs" />
     <Compile Include="OpenDataInputModel\Shared\Period.cs" />
     <Compile Include="OpenDataInputModel\Shared\ReportRow.cs" />
@@ -883,6 +886,12 @@
     <Compile Include="Tool\ExportService.cs" />
     <Compile Include="Tool\LevenshteinDistance.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
+    <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
+    <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
+    <Compile Include="UlistInputModel\Domain\BuildType.cs" />
+    <Compile Include="UlistInputModel\Domain\University.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityInfo.cs" />
+    <Compile Include="UlistInputModel\Domain\UniversityType.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
