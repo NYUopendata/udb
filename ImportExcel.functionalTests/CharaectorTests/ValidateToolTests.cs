@@ -41,7 +41,7 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
                 .HaveNumber()
                 .HaveRomanNumber()
                 .HaveSpace()
-                .HaveSymbol()
+                .HaveEnglishSymbol()
                 .Validate();
             Assert.Equal(result,expect);
         }
@@ -63,6 +63,39 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
         {
             var result = new ValidateTool(name)
                 .HaveHtmlCharsets()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "organize_chinese_symbol")]
+        [InlineData("。，、；：？！「」『』─—-…（）（）［］《》〈〉‧", true)]
+        public void Test_chinese_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveChineseSymbol()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "organize_english_symbol")]
+        [InlineData(".,;:?!\"'“”‘’－-…()[]", true)]
+        public void Test_english_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveEnglishSymbol()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "organize_other_symbol")]
+        [InlineData("/&", true)]
+        public void Test_other_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveOtherSymbol()
                 .Validate();
             Assert.Equal(result, expect);
         }

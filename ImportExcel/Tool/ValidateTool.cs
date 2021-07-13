@@ -16,7 +16,9 @@ namespace ImportExcel.Tool
         private bool _allowLatin = false;
         private bool _allowRomanNumber = false;
         private bool _allowNumber = false;
-        private bool _allowSymbol = false;
+        private bool _allowChineseSymbol = false;
+        private bool _allowEnglishSymbol = false;
+        private bool _allowOtherSymbol = false;
         private bool _allowHtmlCharsets = false;
         private bool _checkBracketRepeat = false;
 
@@ -59,7 +61,15 @@ namespace ImportExcel.Tool
                 {
                     result = result && true;
                 }
-                else if (_allowSymbol && IsSymbol(dRange))
+                else if (_allowEnglishSymbol && IsEnglishSymbol(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowChineseSymbol && IsChineseSymbol(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowOtherSymbol && IsOtherSymbol(dRange))
                 {
                     result = result && true;
                 }
@@ -121,10 +131,30 @@ namespace ImportExcel.Tool
 
         public ValidateTool HaveSymbol()
         {
-            _allowSymbol = true;
+            _allowEnglishSymbol = true;
+            _allowChineseSymbol = true;
+            _allowOtherSymbol = true;
             return this;
         }
-        
+
+        public ValidateTool HaveEnglishSymbol()
+        {
+            _allowEnglishSymbol = true;
+            return this;
+        }
+
+        public ValidateTool HaveChineseSymbol()
+        {
+            _allowChineseSymbol = true;
+            return this;
+        }
+
+        public ValidateTool HaveOtherSymbol()
+        {
+            _allowOtherSymbol = true;
+            return this;
+        }
+
         public ValidateTool HaveBracket(bool checkRepeat = true)
         {
             _allowBracket = true;
@@ -261,36 +291,14 @@ namespace ImportExcel.Tool
             return (utf8Code >= numberMin && utf8Code <= numberMax);
         }
 
-        private bool IsSymbol(int utf8Code)
+        private bool IsChineseSymbol(int utf8Code)
         {
             List<int> symbol = new List<int> {
-                Convert.ToInt32("26", 16) //「&」
-                , Convert.ToInt32("27", 16) //「'」
-                , Convert.ToInt32("2C", 16) //「,」
-                , Convert.ToInt32("2D", 16) //「-」
-                , Convert.ToInt32("2E", 16) //「.」
-                , Convert.ToInt32("2F", 16) //「/」
-                , Convert.ToInt32("B7", 16) //「·」
+                Convert.ToInt32("2D", 16) //「-」
                 , Convert.ToInt32("2013", 16) //「–」
                 , Convert.ToInt32("2014", 16) //「—」
-                , Convert.ToInt32("2018", 16) //「‘」
-                , Convert.ToInt32("2019", 16) //「’」
-                , Convert.ToInt32("201A", 16) //「‚」
-                , Convert.ToInt32("201B", 16) //「‛」
-                , Convert.ToInt32("201C", 16) //「“」
-                , Convert.ToInt32("201D", 16) //「”」
-                , Convert.ToInt32("201E", 16) //「„」
-                , Convert.ToInt32("201F", 16) //「‟」
-                , Convert.ToInt32("2024", 16) //「․」
-                , Convert.ToInt32("2025", 16) //「‥」
                 , Convert.ToInt32("2026", 16) //「…」
                 , Convert.ToInt32("2027", 16) //「‧」
-                , Convert.ToInt32("2032", 16) //「′」
-                , Convert.ToInt32("2033", 16) //「″」
-                , Convert.ToInt32("2034", 16) //「‴」
-                , Convert.ToInt32("2035", 16) //「‵」
-                , Convert.ToInt32("2036", 16) //「‶」
-                , Convert.ToInt32("2037", 16) //「‷」
                 , Convert.ToInt32("2500", 16) //「─」
                 , Convert.ToInt32("3001", 16) //「、」
                 , Convert.ToInt32("3002", 16) //「。」
@@ -306,14 +314,54 @@ namespace ImportExcel.Tool
                 , Convert.ToInt32("3015", 16) //「〕」
                 , Convert.ToInt32("30FB", 16) //「・」
                 , Convert.ToInt32("FF01", 16) //「！」
+                , Convert.ToInt32("FF08", 16) //「（」
+                , Convert.ToInt32("FF09", 16) //「）」
                 , Convert.ToInt32("FF0C", 16) //「，」
                 , Convert.ToInt32("FF0D", 16) //「－」
                 , Convert.ToInt32("FF0E", 16) //「．」
                 , Convert.ToInt32("FF1A", 16) //「：」
                 , Convert.ToInt32("FF1B", 16) //「；」
                 , Convert.ToInt32("FF1F", 16) //「？」
-                , Convert.ToInt32("FF3F", 16) //「＿」
+                , Convert.ToInt32("FF3B", 16) //「［」
+                , Convert.ToInt32("FF3D", 16) //「］」
                 , Convert.ToInt32("FF5E", 16) //「～」
+            };
+
+            return (symbol.IndexOf(utf8Code) != -1);
+        }
+
+        private bool IsEnglishSymbol(int utf8Code)
+        {
+            List<int> symbol = new List<int> {
+                Convert.ToInt32("21", 16) //「!」
+                , Convert.ToInt32("22", 16) //「"」
+                , Convert.ToInt32("27", 16) //「'」
+                , Convert.ToInt32("28", 16) //「(」
+                , Convert.ToInt32("29", 16) //「)」
+                , Convert.ToInt32("2C", 16) //「,」
+                , Convert.ToInt32("2D", 16) //「-」
+                , Convert.ToInt32("2E", 16) //「.」
+                , Convert.ToInt32("3B", 16) //「;」
+                , Convert.ToInt32("3A", 16) //「:」
+                , Convert.ToInt32("3F", 16) //「?」
+                , Convert.ToInt32("5B", 16) //「[」
+                , Convert.ToInt32("5D", 16) //「]」
+                , Convert.ToInt32("2018", 16) //「‘」
+                , Convert.ToInt32("2019", 16) //「’」
+                , Convert.ToInt32("201C", 16) //「“」
+                , Convert.ToInt32("201D", 16) //「”」
+                , Convert.ToInt32("2026", 16) //「…」
+                , Convert.ToInt32("FF0D", 16) //「－」
+            };
+
+            return (symbol.IndexOf(utf8Code) != -1);
+        }
+
+        private bool IsOtherSymbol(int utf8Code)
+        {
+            List<int> symbol = new List<int> {
+                Convert.ToInt32("26", 16) //「&」
+                , Convert.ToInt32("2F", 16) //「/」
             };
 
             return (symbol.IndexOf(utf8Code) != -1);
