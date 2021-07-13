@@ -17,6 +17,7 @@ namespace ImportExcel.Tool
         private bool _allowRomanNumber = false;
         private bool _allowNumber = false;
         private bool _allowSymbol = false;
+        private bool _allowHtmlCharsets = false;
         private bool _checkBracketRepeat = false;
 
         public ValidateTool(string str)
@@ -67,6 +68,10 @@ namespace ImportExcel.Tool
                     result = result && true;
                 }
                 else if (_allowBracket && !_checkBracketRepeat && IsBracket(dRange))
+                {
+                    result = result && true;
+                }
+                else if (_allowHtmlCharsets && IsHtmlCharsets(Value))
                 {
                     result = result && true;
                 }
@@ -124,6 +129,12 @@ namespace ImportExcel.Tool
         {
             _allowBracket = true;
             _checkBracketRepeat = checkRepeat;
+            return this;
+        }
+
+        public ValidateTool HaveHtmlCharsets()
+        {
+            _allowHtmlCharsets = true;
             return this;
         }
 
@@ -347,6 +358,12 @@ namespace ImportExcel.Tool
                 else { return true; }
             }
             else { return false; }
+        }
+
+        private bool IsHtmlCharsets(string str)
+        {
+            Regex regex = new Regex(@"&#?[a-z0-9]{1,};?|\\[ux]{?[\da-fA-F]{1,}}?");
+            return regex.IsMatch(str);
         }
     }
 }

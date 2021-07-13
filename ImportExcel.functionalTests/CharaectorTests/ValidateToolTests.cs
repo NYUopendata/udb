@@ -45,5 +45,26 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
                 .Validate();
             Assert.Equal(result,expect);
         }
+
+        [Theory]
+        [Trait("validateTool", "organize_html_charsets")]
+        [InlineData("&nbsp;", true)]
+        [InlineData("&nbsp", true)]
+        [InlineData("&61;", true)]
+        [InlineData("&x0041;", true)]
+        [InlineData("&x41;", true)]
+        [InlineData("\\x41", true)]
+        [InlineData("\\u41", true)]
+        [InlineData("\\u0041", true)]
+        [InlineData("\\u{41}", true)]
+        [InlineData("\\u{0041}", true)]
+        [InlineData("u{0041}", false)]
+        public void Test_html_charsets(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveHtmlCharsets()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
     }
 }
