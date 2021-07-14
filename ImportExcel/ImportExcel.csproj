@@ -103,6 +103,9 @@
     <Reference Include="AutoMapper, Version=6.1.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\packages\AutoMapper.6.1.0\lib\net45\AutoMapper.dll</HintPath>
     </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.6\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
       <Private>True</Private>
@@ -124,17 +127,17 @@
     <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
-    <Reference Include="NPOI, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.dll</HintPath>
+    <Reference Include="NPOI, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OOXML, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OOXML.dll</HintPath>
+    <Reference Include="NPOI.OOXML, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OOXML.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OpenXml4Net, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OpenXmlFormats, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
     </Reference>
     <Reference Include="office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -235,6 +238,8 @@
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="Kernal\Enumeration.cs" />
+    <Compile Include="Kernal\FileMapping\AbstractFileMapping.cs" />
+    <Compile Include="Kernal\FileMapping\IFileMapping.cs" />
     <Compile Include="Mapping\SirdRegularTeacherPromotionStatisticsProfile.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_SHEET.cs" />
@@ -886,12 +891,15 @@
     <Compile Include="Tool\ExportService.cs" />
     <Compile Include="Tool\LevenshteinDistance.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
+    <Compile Include="UlistInputModel\AppService\UlistAppService.cs" />
     <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
     <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
     <Compile Include="UlistInputModel\Domain\BuildType.cs" />
     <Compile Include="UlistInputModel\Domain\University.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityInfo.cs" />
     <Compile Include="UlistInputModel\Domain\UniversityType.cs" />
+    <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />

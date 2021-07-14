@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="Builder\FakeHistoryQueryService.cs" />
     <Compile Include="Entities\UniversityInfo_Spec.cs" />
+    <Compile Include="Mapping\UniversityInfoMapper_Spec.cs" />
     <Compile Include="Primitive\BriefHistory_Spec.cs" />
     <Compile Include="Primitive\University_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

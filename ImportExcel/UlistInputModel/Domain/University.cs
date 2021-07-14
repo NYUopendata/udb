@@ -34,7 +34,28 @@ namespace ImportExcel.UlistInputModel.Domain
         public static University NoUniversity() => new University();
 
         public static University FromString(string buildType,string universityType,string id,string externalId,string name)
-            =>new University(Enumeration.FromDisplayName<BuildType>(buildType), Enumeration.FromDisplayName<UniversityType>(universityType), id, externalId, name);
+        {
+            switch(buildType)
+            {
+                case "Public":
+                    buildType = "public";
+                    break;
+
+                case "Private":
+                    buildType = "private";
+                    break;
+
+                case "國立":
+                    buildType = "Public";
+                    break;
+
+                case "私立":
+                    buildType ="Private";
+                    break;
+            }
+
+            return new University(Enumeration.FromDisplayName<BuildType>(buildType), Enumeration.FromDisplayName<UniversityType>(universityType), id, externalId, name);
+        }
         
         public IEnumerable<ValidationResult> Validate()
         {
