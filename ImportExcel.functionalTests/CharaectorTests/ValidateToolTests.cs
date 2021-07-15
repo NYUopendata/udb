@@ -41,9 +41,87 @@ namespace ImportExcel.FunctionalTests.CharaectorTests
                 .HaveNumber()
                 .HaveRomanNumber()
                 .HaveSpace()
-                .HaveSymbol()
+                .HaveEnglishSymbol()
                 .Validate();
             Assert.Equal(result,expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "organize_html_charsets")]
+        [InlineData("&nbsp;", true)]
+        [InlineData("&nbsp", true)]
+        [InlineData("&61;", true)]
+        [InlineData("&x0041;", true)]
+        [InlineData("&x41;", true)]
+        [InlineData("\\x41", true)]
+        [InlineData("\\u41", true)]
+        [InlineData("\\u0041", true)]
+        [InlineData("\\u{41}", true)]
+        [InlineData("\\u{0041}", true)]
+        [InlineData("u{0041}", false)]
+        public void Test_html_charsets(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveHtmlCharsets()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "chinese_symbol")]
+        [InlineData("。，、；：？！「」『』─—-…（）（）［］《》〈〉‧", true)]
+        [InlineData("自小養成節儉的習慣，似乎並不曾加強我對財富的觀念。", true)]
+        [InlineData("一天比一天、一年比一年的少了",true)]
+        [InlineData("你好嗎？", true)]
+        [InlineData("「勝固欣然，敗亦可喜。」正是重要的運動精神之一，否則就要變成「悻悻然」的小人了！",true)]
+        [InlineData("〈內文〉",true)]
+        [InlineData("海倫‧凱勒",true)]
+        [InlineData("《浮生六記》", true)]
+        [InlineData("鹹─甜─脆─",true)]
+        [InlineData("這個，這個……",true)]
+        [InlineData("『時間就是金錢』",true)]
+        public void Test_chinese_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveChinese()
+                .HaveChineseSymbol()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "english_symbol")]
+        [InlineData("it is a test .",true)]
+        [InlineData("He said to me, \"Hello World\". How are you?",true)]
+        [InlineData("The words Ivan spoke were very kind: “Mary, I made this dinner especially for you, dear.”",true)]
+        [InlineData("Bible verses and chapters(Matthew 2:24)",true)]
+        [InlineData("Hmm … sounds interesting.",true)]
+        [InlineData("Amy asked, “When’s dinner?”",true)]
+        [InlineData("And then, he said, “She yelled at me and exclaimed, ‘This is ridiculous!’”",true)]
+        [InlineData("Mandy works very hard; she doesn’t want to fail the exam.",true)]
+        [InlineData("ex-girlfriend, well-known, fast-moving",true)]
+        public void Test_english_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveEnglish()
+                .HaveEnglishSymbol()
+                .HaveNumber()
+                .HaveSpace()
+                .Validate();
+            Assert.Equal(result, expect);
+        }
+
+        [Theory]
+        [Trait("validateTool", "other_symbol")]
+        [InlineData("Half/All",true)]
+        [InlineData("black&white",true)]
+        public void Test_other_symbol(string name, bool expect)
+        {
+            var result = new ValidateTool(name)
+                .HaveEnglish()
+                .HaveOtherSymbol()
+                .Validate();
+            Assert.Equal(result, expect);
         }
     }
 }
