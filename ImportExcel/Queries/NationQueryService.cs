@@ -18,7 +18,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Name = name;
         }
     }
-    public class NationQueryService
+
+    public interface INationQueryService
+    {
+        NationViewModel FindNationById(string id);
+    }
+
+    public class NationQueryService:INationQueryService
     {
         private static NationQueryService _nationService;
         public static NationQueryService ActiveService
@@ -48,11 +54,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             foreach (DataRow dr in dt.Rows)
             {
-                _nationList.Add(new NationViewModel(dr["NATION_ID"].ToString(), dr["NAME"].ToString()));
+                _nationList.Add(new NationViewModel(dr["NATION_ID"].ToString().PadLeft(3,'0'), dr["NAME"].ToString()));
             }
         }
 
         public NationViewModel FindNationById(string id)
-            =>NationList.Where(x => x.Id == id).FirstOrDefault();
+            =>NationList.Where(x => x.Id == id.PadLeft(3,'0')).FirstOrDefault();
     }
 }

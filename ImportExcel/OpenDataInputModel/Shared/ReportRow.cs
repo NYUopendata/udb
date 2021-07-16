@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public abstract class ReportRow:ValueObject
+    public abstract class ReportRow
     {
         public int RowIndex { get; private set; }
 
@@ -19,6 +19,12 @@ namespace ImportExcel.OpenDataInputModel.Shared
             RowIndex = index;
             _errors = new List<ValidationResult>();
         }
+
+        public void AddError(ValidationResult error)
+            => _errors.Add(error);
+
+        public void AddError(IEnumerable<ValidationResult> errors)
+            => _errors.AddRange(errors);
 
         public abstract void Validate();
     }

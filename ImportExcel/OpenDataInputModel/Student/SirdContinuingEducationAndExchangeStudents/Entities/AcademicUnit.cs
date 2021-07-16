@@ -26,18 +26,6 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public static AcademicUnit FromString(string college, string isced, string name)
             => new AcademicUnit(college, AcademicDepartment.FromString(isced, name));
 
-        public AcademicUnit UpdateCollege(string name)
-        {
-            College = name;
-            return this;
-        }
-
-        public AcademicUnit UpdateDepartment(string id,string name="")
-        {
-            Department = AcademicDepartment.FromString(id, name);
-            return this;
-        }
-
         public IEnumerable<ValidationResult> Validate()
         {
             var errors = new List<ValidationResult>();
@@ -45,7 +33,8 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 errors.Add(ValidationResult.CreateNew(nameof(College), "學院名稱為必填欄位"));
             if (Department == null)
                 errors.Add(ValidationResult.CreateNew(nameof(College), "學系為必填欄位"));
-            errors.AddRange(Department.Validate());
+            else
+                errors.AddRange(Department.Validate());
             return errors;
         }
 

@@ -1,5 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
+using ImportExcel.Queries;
 using ImportExcel.Tool;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -215,19 +217,19 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateUniversity(string id)
         {
-            University = UniversityInfo.FromString(id);
+            University = UniversityInfo.FromString(id, UniversityQuerySerivce.ActiveService);
             return this;
         }
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemById(string id)
         {
-            EducationSystem = EduSystem.FromId(id);
+            EducationSystem = EduSystem.FromId(id,EduSystemQuerySerivce.ActiveService);
             return this;
         }
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateEducationSystemByName(string name)
         {
-            EducationSystem = EduSystem.FromName(name);
+            EducationSystem = EduSystem.FromName(name, EduSystemQuerySerivce.ActiveService);
             return this;
         }
 

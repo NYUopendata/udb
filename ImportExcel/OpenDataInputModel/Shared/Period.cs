@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
+    public delegate string GetPeriodKey(string year,string semester);
     public class Period : ValueObject
     {
         public  string Key { get; private set; }
@@ -21,7 +22,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Semester = semester;
         }
 
-        internal Period(string year,string semester,string key)
+        internal Period(string year,string semester,string key=null)
         {
             Year = AcademicYear.FromValue(year);
             Semester = semester;
@@ -30,45 +31,39 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Period NoPeriod() => new Period();
 
-        public static Period FromString(string year, string semester)
+        public static Period FromString(string year, string semester, IPeriodQueryService periodQueryService)
         {
-            switch(semester)
-            {
-                case "上":
-                    return new Period(AcademicYear.FromValue(year), "1");
-                case "下":
-                    return new Period(AcademicYear.FromValue(year), "2");
-                default:
-                    return new Period(AcademicYear.FromValue(year), semester);
-            };
+            var _semester = Transfer(semester);
+            var periodKey = periodQueryService.Find(year, _semester)?.Key;
+            return new Period(year, _semester, periodKey);
          }
 
-        public void UpdateYear(string year)
-        { 
-            Year = AcademicYear.FromValue(year);
-            Bind();
+        private static string Transfer(string value)
+        {
+            switch (value)
+            {
+                case "上":
+                    return "1";
+                case "下":
+                    return  "2";
+                default:
+                    return value;
+            };
         }
 
-        public void UpdateSemester(string semester)
-        {
-            Semester = semester;
-            Bind();
-        }
-
-        public void Bind()
-        {
-            if(Year!=null && Semester!=null)
-            Key = PeriodQuerySerivce.ActiveService.FindPeriod(Year.Value.ToString(), Semester).Key;
-        }
-        
         public IEnumerable<ValidationResult> Validate()
         {
             var result = new List<ValidationResult>();
             string pattern = "^([上下12])$";
-            if (!Regex.IsMatch(Semester, pattern))
-                throw new ArgumentException(nameof(Semester), "無法轉換學期，請確認格式");
-            if (string.IsNullOrEmpty(Key))
-                result.Add(ValidationResult.CreateNew(nameof(Male), "無此學年度學期選項"));
+            if (Year == null | Semester == null)
+                result.Add(ValidationResult.CreateNew(nameof(Period), "學年度、學期為必槙選項"));
+            else
+            {
+                if (!Regex.IsMatch(Semester, pattern))
+                    result.Add(ValidationResult.CreateNew(nameof(Semester), "無法轉換學期，請確認格式"));
+                if (string.IsNullOrEmpty(Key))
+                    result.Add(ValidationResult.CreateNew(nameof(Key), "無此學年度學期選項"));
+            }
             return result;
         }
 

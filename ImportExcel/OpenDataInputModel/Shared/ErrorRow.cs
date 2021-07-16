@@ -23,7 +23,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
             => new ErrorRow<T>(entity);
         public ErrorRow<T> AddErrors(IEnumerable<ValidationResult> errors)
         {
-            _errors.AddRange(errors);
+            if(errors.Count()>0)
+                _errors.AddRange(errors);
             return this;
         }
         public ErrorRow<T> AddError(ValidationResult error)

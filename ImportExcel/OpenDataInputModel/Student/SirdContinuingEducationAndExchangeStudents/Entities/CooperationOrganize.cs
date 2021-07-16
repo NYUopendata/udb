@@ -6,14 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents
+namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities
 {
     public class CooperationOrganize : ValueObject
     {
         public string ChineseName { get; private set; }
         public string EnglishName { get; private set; }
 
-        private string Name => $"{ChineseName}-{EnglishName}";
+        public string Name => $"{ChineseName}-{EnglishName}";
 
         protected CooperationOrganize()
         {
@@ -32,28 +32,27 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
 
         public static implicit operator string (CooperationOrganize university)=>university.Name;
 
-        public void UpdateChineseName(string name)
-        {
-            ChineseName = name;
-        }
-
-        public void UpdateEnglishName(string name)
-        {
-            EnglishName = name;
-        }
 
         public IEnumerable<ValidationResult> Validate()
         {
-
-           
             var errors = new List<ValidationResult>();
             if (string.IsNullOrEmpty(ChineseName))
                 errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));
-            if (!ValidateTool.ValidateDegreeChinese(ChineseName))
+            if (!new ValidateTool(ChineseName)
+                .HaveChinese()
+                .HaveNumber()
+                .HaveBracket()
+                .Validate())
                 errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱含有非法字元"));
             if (string.IsNullOrEmpty(EnglishName))
                 errors.Add(ValidationResult.CreateNew(nameof(EnglishName),"對方學校(機構)英文名稱不可空白"));
-            if (!ValidateTool.ValidateDegreeEnglish(EnglishName))
+            if (!new ValidateTool(EnglishName).HaveEnglish()
+                .HaveLatin()
+                .HaveNumber()
+                .HaveRomanNumber()
+                .HaveSpace()
+                .HaveSymbol()
+                .Validate())
                 errors.Add(ValidationResult.CreateNew(nameof(EnglishName), "對方學校(機構)英文名稱含有非法字元"));
             return errors;
         }
