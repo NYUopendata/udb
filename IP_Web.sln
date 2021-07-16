@@ -120,6 +120,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExportExcelService", "Expor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImportExcel.FunctionalTests", "ImportExcel.functionalTests\ImportExcel.FunctionalTests.csproj", "{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "intellectualproperty.infrastructure", "servicesandwebapps\src\services\researchreport\intellectualproperty\intellectualproperty.infrastructure\intellectualproperty.infrastructure.csproj", "{8601527F-0AC2-484A-AF45-149781EA41CE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
