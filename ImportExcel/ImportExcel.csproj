@@ -898,9 +898,7 @@
     <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
     <Compile Include="UlistInputModel\Domain\BuildType.cs" />
     <Compile Include="UlistInputModel\Domain\Entities\Location.cs" />
-    <Compile Include="UlistInputModel\Domain\Fax.cs" />
     <Compile Include="UlistInputModel\Domain\LocationCategory.cs" />
-    <Compile Include="UlistInputModel\Domain\Phone.cs" />
     <Compile Include="UlistInputModel\Domain\Telecom.cs" />
     <Compile Include="UlistInputModel\Domain\University.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityInfo.cs" />
