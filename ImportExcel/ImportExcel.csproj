@@ -275,9 +275,14 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
 <<<<<<< HEAD
+<<<<<<< HEAD
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
     <Compile Include="Queries\EduSystemQuerySerivce.cs" />
+=======
+    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
+    <Compile Include="Queries\HistoryQueryService.cs" />
+>>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
 =======
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />
