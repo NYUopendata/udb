@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Ulist;
+using ImportExcel.UlistInputModel.AppService;
 using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.ReportVerification;
@@ -154,65 +155,69 @@ namespace ImportExcel
         {
             int startRowCnt = 1;
             string SheetName = ISheet.SheetName;
+            IRow headerRow = ISheet.GetRow(0);
+            var headers = headerRow.Cells.Select(x => x.ToString()).ToArray();
+            UlistAppService ulist = new UlistAppService();
             for (int i = startRowCnt; i < ISheet.LastRowNum + 1; i++)
             {
                 DataRow dr = dt.NewRow();
-                IRow crow = ISheet.GetRow(i);
-                IRow headerRow = ISheet.GetRow(0);
-                if (crow == null)
+                IRow dataRow = ISheet.GetRow(i);
+                var values = dataRow.Cells.Select(x => x.ToString()).ToArray();
+                if (dataRow == null)
                     break;
                 switch (SheetName)
                 {
                     case "學校":
-                        AddUniversity(crow, headerRow);
+                        ulist.AddUniversity(headers, values);
+                        AddUniversity(dataRow, headerRow);
                         break;
 
                     case "學校(2)":
-                        Details(crow, headerRow);
+                        Details(dataRow, headerRow);
                         break;
 
                     case "校區":
-                        AddUniverArea(crow, headerRow);
+                        AddUniverArea(dataRow, headerRow);
                         break;
 
                     case "學院":
-                        AddCollege(crow, headerRow);
+                        AddCollege(dataRow, headerRow);
                         break;
 
                     case "學系":
-                        AddDeppartment(crow, headerRow);
+                        AddDeppartment(dataRow, headerRow);
                         break;
 
                     case "學制":
-                        AddDeppartment_Det(crow, headerRow);
+                        AddDeppartment_Det(dataRow, headerRow);
                         break;
 
                     case "系聘教師":
-                        AddTeacher(crow, headerRow, "Teacher", "Department");
+                        AddTeacher(dataRow, headerRow, "Teacher", "Department");
                         break;
 
                     case "系所主管":
-                        AddTeacher(crow, headerRow, "Manager", "Department");
+                        AddTeacher(dataRow, headerRow, "Manager", "Department");
                         break;
 
                     case "院聘教師":
-                        AddTeacher(crow, headerRow, "Teacher", "College");
+                        AddTeacher(dataRow, headerRow, "Teacher", "College");
                         break;
 
                     case "院聘主管":
-                        AddTeacher(crow, headerRow, "Manager", "College");
+                        AddTeacher(dataRow, headerRow, "Manager", "College");
                         break;
 
                     case "行政主管":
-                        AddTeacher(crow, headerRow, "Manager", "University");
+                        AddTeacher(dataRow, headerRow, "Manager", "University");
                         break;
 
                     case "行政教師":
-                        AddTeacher(crow, headerRow, "Teacher", "University");
+                        AddTeacher(dataRow, headerRow, "Teacher", "University");
                         break;
 
                     case "行政單位":
-                        AddUnit(crow, headerRow);
+                        AddUnit(dataRow, headerRow);
                         break;
                 }
             }
