@@ -883,8 +883,12 @@
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
     <Compile Include="TableMapping\DbMapping.cs" />
+    <Compile Include="Tool\DictService.cs" />
     <Compile Include="Tool\ExportService.cs" />
     <Compile Include="Tool\LevenshteinDistance.cs" />
+    <Compile Include="Tool\Model\UniversityAddress.cs" />
+    <Compile Include="Tool\RegexHelper.cs" />
+    <Compile Include="Tool\RegexPattern.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
@@ -1896,6 +1900,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="Tool\Dictionaries\en.dict" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.0">

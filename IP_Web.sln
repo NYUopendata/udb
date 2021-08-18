@@ -120,7 +120,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExportExcelService", "Expor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImportExcel.FunctionalTests", "ImportExcel.functionalTests\ImportExcel.FunctionalTests.csproj", "{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "intellectualproperty.infrastructure", "servicesandwebapps\src\services\researchreport\intellectualproperty\intellectualproperty.infrastructure\intellectualproperty.infrastructure.csproj", "{8601527F-0AC2-484A-AF45-149781EA41CE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "intellectualproperty.infrastructure", "servicesandwebapps\src\services\researchreport\intellectualproperty\intellectualproperty.infrastructure\intellectualproperty.infrastructure.csproj", "{8601527F-0AC2-484A-AF45-149781EA41CE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContinuingEducationAndExchangeStudents.UnitTests", "ContinuingEducationAndExchangeStudents.UnitTests\ContinuingEducationAndExchangeStudents.UnitTests.csproj", "{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}"
 EndProject
@@ -705,6 +705,22 @@ Global
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x64.Build.0 = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.ActiveCfg = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.Build.0 = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|x64.Build.0 = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|x86.Build.0 = Debug|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x64.ActiveCfg = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x64.Build.0 = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x86.ActiveCfg = Release|Any CPU
+		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x86.Build.0 = Release|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
