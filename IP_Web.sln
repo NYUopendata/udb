@@ -120,21 +120,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExportExcelService", "Expor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImportExcel.FunctionalTests", "ImportExcel.functionalTests\ImportExcel.FunctionalTests.csproj", "{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}"
 EndProject
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "intellectualproperty.infrastructure", "servicesandwebapps\src\services\researchreport\intellectualproperty\intellectualproperty.infrastructure\intellectualproperty.infrastructure.csproj", "{8601527F-0AC2-484A-AF45-149781EA41CE}"
-=======
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "intellectualproperty.infrastructure", "servicesandwebapps\src\services\researchreport\intellectualproperty\intellectualproperty.infrastructure\intellectualproperty.infrastructure.csproj", "{8601527F-0AC2-484A-AF45-149781EA41CE}"
->>>>>>> 4a5cf58a5e3a4842b09cc05bb53762eee57ac0a9
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContinuingEducationAndExchangeStudents.UnitTests", "ContinuingEducationAndExchangeStudents.UnitTests\ContinuingEducationAndExchangeStudents.UnitTests.csproj", "{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}"
-=======
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulist.UnitTests", "Ulist.UnitTests\Ulist.UnitTests.csproj", "{4A62874B-80DB-4CA0-B07D-4E8B83587091}"
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
-=======
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ulist.UnitTests", "Ulist.UnitTests\Ulist.UnitTests.csproj", "{4A62874B-80DB-4CA0-B07D-4E8B83587091}"
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -717,10 +707,6 @@ Global
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x64.Build.0 = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.ActiveCfg = Release|Any CPU
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD}.Release|x86.Build.0 = Release|Any CPU
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -737,7 +723,6 @@ Global
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x64.Build.0 = Release|Any CPU
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x86.ActiveCfg = Release|Any CPU
 		{8601527F-0AC2-484A-AF45-149781EA41CE}.Release|x86.Build.0 = Release|Any CPU
->>>>>>> 4a5cf58a5e3a4842b09cc05bb53762eee57ac0a9
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -754,9 +739,6 @@ Global
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x64.Build.0 = Release|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x86.ActiveCfg = Release|Any CPU
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4}.Release|x86.Build.0 = Release|Any CPU
-=======
-=======
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
@@ -773,10 +755,6 @@ Global
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Release|x64.Build.0 = Release|Any CPU
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Release|x86.ActiveCfg = Release|Any CPU
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091}.Release|x86.Build.0 = Release|Any CPU
-<<<<<<< HEAD
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
-=======
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -820,15 +798,8 @@ Global
 		{0DE3F1EF-3C23-415A-BF81-144C45CBB272} = {A92215A0-1038-446F-8854-252F74C49597}
 		{E6E95456-1991-4A44-92D4-4BC284E8718A} = {5F393801-1B7F-467F-99AE-63131C410FD8}
 		{98027F75-AA3D-4A7F-BF43-0C1F97B45BDD} = {A92215A0-1038-446F-8854-252F74C49597}
-<<<<<<< HEAD
-<<<<<<< HEAD
 		{A5DFF6B4-7B47-4EC4-93CE-4017782AF9D4} = {A92215A0-1038-446F-8854-252F74C49597}
-=======
 		{4A62874B-80DB-4CA0-B07D-4E8B83587091} = {A92215A0-1038-446F-8854-252F74C49597}
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
-=======
-		{4A62874B-80DB-4CA0-B07D-4E8B83587091} = {A92215A0-1038-446F-8854-252F74C49597}
->>>>>>> 0c0475f7d613ba8356ddb8b13112d82e090cd98d
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FC95A5E8-C780-49E9-B349-88F5FD27C6B1}

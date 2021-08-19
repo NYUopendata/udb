@@ -47,6 +47,7 @@
     <Compile Include="Entities\UniversityInfo_Spec.cs" />
     <Compile Include="Mapping\AddLocationCommandMapping_Spec.cs" />
     <Compile Include="Mapping\UniversityInfoMapper_Spec.cs" />
+    <Compile Include="Primitive\Address_Spec.cs" />
     <Compile Include="Primitive\BriefHistory_Spec.cs" />
     <Compile Include="Primitive\University_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
