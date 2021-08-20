@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.UlistInputModel.Domain
@@ -27,6 +28,11 @@ namespace ImportExcel.UlistInputModel.Domain
             Extension = extension;
         }
 
+        private const string ROCTelecomEncodeFormat = @"(^02)([0-9]{8})|^03[0-9]{7}|^037[0-9]{6}|(^042|^043)[0-9]{7}|(^047|^048)[0-9]{6}|(^049)([0-9]{7})|(^05)([0-9]{7})|(^06)([0-9]{7})|(^07)([0-9]{7})|(^089)([0-9]{6})|(^08)([0-9]{7})|(^082)([0-9]{6})";
+
+        public bool IsCorrectFormat()
+            => Regex.IsMatch(AreaNumber + Number, ROCTelecomEncodeFormat);
+
         public static Telecom FromString(string areaNumber, string number, string extension)
             => new Telecom(areaNumber, number, extension);
 
@@ -39,6 +45,8 @@ namespace ImportExcel.UlistInputModel.Domain
                 errors.Add(ValidationResult.CreateNew(nameof(Number), "電話號碼不可為空"));
             if (string.IsNullOrEmpty(Extension))
                 errors.Add(ValidationResult.CreateNew(nameof(Extension), "分機不可為空"));
+            if (!IsCorrectFormat())
+                errors.Add(ValidationResult.CreateNew(nameof(Telecom), "電話號碼格式錯誤"));
             return errors;
         }
 

@@ -49,6 +49,7 @@
     <Compile Include="Mapping\UniversityInfoMapper_Spec.cs" />
     <Compile Include="Primitive\Address_Spec.cs" />
     <Compile Include="Primitive\BriefHistory_Spec.cs" />
+    <Compile Include="Primitive\Telecom_Spec.cs" />
     <Compile Include="Primitive\University_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
