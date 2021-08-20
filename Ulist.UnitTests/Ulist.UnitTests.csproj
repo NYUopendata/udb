@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Builder\FakeHistoryQueryService.cs" />
+    <Compile Include="Builder\LocationBuilder.cs" />
     <Compile Include="Entities\Location_Spec.cs" />
     <Compile Include="Entities\UniversityInfo_Spec.cs" />
     <Compile Include="Mapping\AddLocationCommandMapping_Spec.cs" />

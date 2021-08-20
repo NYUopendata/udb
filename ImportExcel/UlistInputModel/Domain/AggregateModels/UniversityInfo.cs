@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
+using ImportExcel.UlistInputModel.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,12 +21,16 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
         public bool IsChanged { get; private set; }
 
+        public IEnumerable<Location> Locations => _locations.AsReadOnly();
+
+        private readonly List<Location> _locations;
+
         protected UniversityInfo()
         {
-
+            _locations = new List<Location>();
         }
 
-        public UniversityInfo(AcademicYear year,University university,Uri url,BriefHistory history)
+        public UniversityInfo(AcademicYear year,University university,Uri url,BriefHistory history):this()
         {
             Year = year;
             University = university;
@@ -36,14 +41,27 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
         public void CompareHistory(IHistoryQueryService historyQuery)
             => IsChanged=historyQuery.IsHistoryChanged(University.Id, BriefHistory.Value);
 
+
+
         public IEnumerable<ValidationResult> Validate()
         {
             var errors = new List<ValidationResult>();
             errors.AddRange(Year?.Validate());
             errors.AddRange(University?.Validate());
             errors.AddRange(BriefHistory.Validate());
+            if (! _locations.Any(x=>x.Category== LocationCategory.Main))
+                errors.Add(ValidationResult.CreateNew(nameof(Location), "每校至少一個校本部"));
+            foreach(var location in Locations)
+            {
+                errors.AddRange(location.Validate());
+            }
             return errors;
         }
-        
+
+        public void AddLocation(Location location)
+        {
+            if (!_locations.Any(x => x.Id == location.Id))
+                _locations.Add(location);
+        }
     }
 }
