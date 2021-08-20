@@ -48,13 +48,14 @@ namespace ImportExcel.UlistInputModel.Domain.Entities
             var errors = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Id))
                 errors.Add(ValidationResult.CreateNew(nameof(Id), "校區代碼不可為空"));
+            if(string.IsNullOrEmpty(Name))
+                errors.Add(ValidationResult.CreateNew(nameof(Id), "校區名稱不可為空"));
             if (Address != null)
                 errors.AddRange(Address.Validate());
             if (Phone != null)
                 errors.AddRange(Phone.Validate());
             if (Fax != null)
                 errors.AddRange(Fax.Validate());
-
             return errors;
         }
     }
