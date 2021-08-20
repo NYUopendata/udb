@@ -43,6 +43,7 @@ namespace Ulist.UnitTests.Entities
                 BriefHistory.FromString(briefHistory));
 
             universityInfo.CompareHistory(historyQuery);
+            universityInfo.AddLocation(LocationBuilder.Create());
             var errors=universityInfo.Validate();
 
             Assert.NotNull(universityInfo);
@@ -73,6 +74,49 @@ namespace Ulist.UnitTests.Entities
 
             Assert.NotNull(universityInfo);
             Assert.True(universityInfo.IsChanged);
+        }
+
+        [Fact]
+        public void Test_add_new_locations()
+        {
+            var fakeLocation =LocationBuilder.Create();
+            string year = "109";
+            string buildType = "public";
+            string universityType = "regular";
+            string id = "0001";
+            string externalId = "0001";
+            string name = "國立政治大學";
+            string url = "https://www.nccu.edu.tw";
+            string briefHistory = "測試1";
+            var universityInfo = new UniversityInfo(
+               AcademicYear.FromValue(year),
+               University.FromString(buildType, universityType, id, externalId, name),
+               new Uri(url),
+               BriefHistory.FromString(briefHistory));
+            universityInfo.AddLocation(fakeLocation);
+            Assert.True(universityInfo.Locations.Count() > 0);
+        }
+
+        [Fact]
+        public void Test_error_when_location_is_empty()
+        {
+            string year = "109";
+            string buildType = "public";
+            string universityType = "regular";
+            string id = "0001";
+            string externalId = "0001";
+            string name = "國立政治大學";
+            string url = "https://www.nccu.edu.tw";
+            string briefHistory = "測試1";
+
+            var universityInfo = new UniversityInfo(
+                AcademicYear.FromValue(year),
+                University.FromString(buildType, universityType, id, externalId, name),
+                new Uri(url),
+                BriefHistory.FromString(briefHistory));
+            var errors = universityInfo.Validate()
+                .Any(x => x.Message.Contains("每校至少一個校本部"));
+            Assert.True(errors);
         }
     }
 }
