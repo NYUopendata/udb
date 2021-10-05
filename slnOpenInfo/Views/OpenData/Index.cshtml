@@ -20,8 +20,7 @@
                         {
                             @Html.AntiForgeryToken()
                             <div class="col-sm-10">
-                                <label for="KeyWord" class="d-none"></label>
-                                @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱" })
+                                @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title="KeyWord" })
                             </div>
                             <div class="col-sm-2">
                                 <input type="submit" value="查詢" class="btn btn-default fs-1" />
