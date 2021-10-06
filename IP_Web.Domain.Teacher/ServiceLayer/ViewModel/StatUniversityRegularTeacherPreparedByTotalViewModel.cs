@@ -32,10 +32,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
         [Display(Name = "編制內外")]
         public string PREPAREDBY { get; set; }
-        [Display(Name = "學位別")]
-        public string DEGREE { get; set; }
 
-        [Display(Name = "教師總數總計")]
+        [Display(Name = "總計")]
         public int TOTAL { get; set; }
         [Display(Name = "教授")]
         public int PROFESSOR { get; set; }
