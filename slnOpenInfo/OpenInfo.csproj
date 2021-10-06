@@ -425,6 +425,9 @@
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityPartTimeTeacherHourlyFeeController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByAgeController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByDegreeController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByTotalController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherYearRatioController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherUniversityController.cs" />
@@ -2348,6 +2351,12 @@
     <Content Include="Views\Report\Student\_PartialSirdUniversityGraudatedMasterAndDoctorateThesisList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityPartTimeTeacherHourlyFeeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityPartTimeTeacherHourlyFeeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByAgeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByAgeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

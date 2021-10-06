@@ -34,6 +34,20 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityRegularTeacherPreparedByTotalViewModel>), typeof(ReadOnlyAppReportService<StatUniversityRegularTeacherPreparedByTotalViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityRegularTeacherPreparedByTotalViewModel>), typeof(StatUniversityRegularTeacherPreparedByTotalService));
 
+            container.RegisterType<IReadOnlyReportModel<StatUniversityRegularTeacherPreparedByAgeViewModel>, ReadOnlyReportModel<StatUniversityRegularTeacherPreparedByAgeViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IStatUniversityRegularTeacherPreparedByAge, StatUniversityRegularTeacherPreparedByAge>();
+            container.RegisterType<IStatUniversityRegularTeacherPreparedByAgeService, StatUniversityRegularTeacherPreparedByAgeService>();
+            container.RegisterType<StatUniversityRegularTeacherPreparedByAgeDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityRegularTeacherPreparedByAgeViewModel>), typeof(ReadOnlyAppReportService<StatUniversityRegularTeacherPreparedByAgeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityRegularTeacherPreparedByAgeViewModel>), typeof(StatUniversityRegularTeacherPreparedByAgeService));
+
+            container.RegisterType<IReadOnlyReportModel<StatUniversityRegularTeacherPreparedByDegreeViewModel>, ReadOnlyReportModel<StatUniversityRegularTeacherPreparedByDegreeViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IStatUniversityRegularTeacherPreparedByDegree, StatUniversityRegularTeacherPreparedByDegree>();
+            container.RegisterType<IStatUniversityRegularTeacherPreparedByDegreeService, StatUniversityRegularTeacherPreparedByDegreeService>();
+            container.RegisterType<StatUniversityRegularTeacherPreparedByDegreeDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityRegularTeacherPreparedByDegreeViewModel>), typeof(ReadOnlyAppReportService<StatUniversityRegularTeacherPreparedByDegreeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityRegularTeacherPreparedByDegreeViewModel>), typeof(StatUniversityRegularTeacherPreparedByDegreeService));
+
 
             container.RegisterType<IReadOnlyReportModel<StatUniversityRegularTeacherViewModel>, ReadOnlyReportModel<StatUniversityRegularTeacherViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<IStatUniversityRegularTeacher, StatUniversityRegularTeacher>();
@@ -156,6 +170,14 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdFullTeacherArrearsDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdFullTeacherArrearsViewModel>), typeof(ReadOnlyAppReportService<SirdFullTeacherArrearsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdFullTeacherArrearsViewModel>), typeof(SirdFullTeacherArrearsService));
+
+            container.RegisterType<IReadOnlyReportModel<StatUniversityPartTimeTeacherHourlyFeeViewModel>, ReadOnlyReportModel<StatUniversityPartTimeTeacherHourlyFeeViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IStatUniversityPartTimeTeacherHourlyFee, StatUniversityPartTimeTeacherHourlyFee>();
+            container.RegisterType<IStatUniversityPartTimeTeacherHourlyFeeService, StatUniversityPartTimeTeacherHourlyFeeService>();
+            container.RegisterType<StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityPartTimeTeacherHourlyFeeViewModel>), typeof(ReadOnlyAppReportService<StatUniversityPartTimeTeacherHourlyFeeViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityPartTimeTeacherHourlyFeeViewModel>), typeof(StatUniversityPartTimeTeacherHourlyFeeService));
+
         }
     }
 }
