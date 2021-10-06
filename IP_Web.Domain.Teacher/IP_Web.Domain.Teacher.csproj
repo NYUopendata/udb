@@ -59,6 +59,7 @@
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularResearchers.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityUnqualifiedAcadDirector.cs" />
+    <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherPreparedByTotal.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityRegularTeacherYearRatio.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacherUniversity.cs" />
     <Compile Include="OpenData\Interface\IStatForeignTeacher.cs" />
@@ -77,6 +78,7 @@
     <Compile Include="OpenData\SirdRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\SirdUniversityRegularTeacherClassHour.cs" />
     <Compile Include="OpenData\SirdRegularResearchers.cs" />
+    <Compile Include="OpenData\StatUniversityRegularTeacherPreparedByTotal.cs" />
     <Compile Include="OpenData\StatUniversityRegularTeacherYearRatio.cs" />
     <Compile Include="OpenData\SirdUniversityUnqualifiedAcadDirector.cs" />
     <Compile Include="OpenData\StatUniversityTeacherStudentRatio.cs" />
@@ -103,6 +105,7 @@
     <Compile Include="ServiceLayer\Interface\IStatPartTimeTeacherService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatRegularTeacherService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityPartTimeTeacherService.cs" />
+    <Compile Include="ServiceLayer\Interface\IStatUniversityRegularTeacherPreparedByTotalService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityRegularTeacherService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityRegularTeacherYearRatioService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatUniversityTeacherStudentRatioService.cs" />
@@ -123,6 +126,7 @@
     <Compile Include="ServiceLayer\PageParameter\StatPartTimeTeacherParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatRegularTeacherParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityPartTimeTeacherParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\StatUniversityRegularTeacherPreparedByTotalParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityRegularTeacherParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityRegularTeacherYearRatioParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatUniversityTeacherStudentRatioParameterRequest.cs" />
@@ -149,6 +153,7 @@
     <Compile Include="ServiceLayer\StatDefinition\StatRegularTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatForeignTeacherUniversityDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityPartTimeTeacherDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegularTeacherPreparedByTotalDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegularTeacherDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityRegularTeacherYearRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatUniversityTeacherStudentRatioDefinitionCollection.cs" />
@@ -157,6 +162,7 @@
     <Compile Include="ServiceLayer\StatPartTimeTeacherService.cs" />
     <Compile Include="ServiceLayer\StatRegularTeacherService.cs" />
     <Compile Include="ServiceLayer\StatUniversityPartTimeTeacherService.cs" />
+    <Compile Include="ServiceLayer\StatUniversityRegularTeacherPreparedByTotalService.cs" />
     <Compile Include="ServiceLayer\StatUniversityRegularTeacherService.cs" />
     <Compile Include="ServiceLayer\StatUniversityRegularTeacherYearRatioService.cs" />
     <Compile Include="ServiceLayer\StatUniversityTeacherStudentRatioService.cs" />
@@ -188,6 +194,7 @@
     <Compile Include="ServiceLayer\ViewModel\StatPartTimeTeacherViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatRegularTeacherViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityPartTimeTeacherViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\StatUniversityRegularTeacherPreparedByTotalViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityRegularTeacherViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityRegularTeacherYearRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatUniversityTeacherStudentRatioViewModel.cs" />

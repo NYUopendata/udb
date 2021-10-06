@@ -425,6 +425,7 @@
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByTotalController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherYearRatioController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherUniversityController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherController.cs" />
@@ -2345,6 +2346,8 @@
     <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdUniversityGraudatedMasterAndDoctorateThesisFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdUniversityGraudatedMasterAndDoctorateThesisList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
