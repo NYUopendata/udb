@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition() { Seq = 0, NodeType = DefinitionNodeType.Root,Title = "統計說明", },
                 new OpenDataDefinition() {Seq = 1, NodeType = DefinitionNodeType.Root, Title = "學年度：", Content=OpenDataShardDefinition.AcademicYearDescription  },
-                new OpenDataDefinition() { Seq = 2,NodeType = DefinitionNodeType.Root,Title = "設立別：",  Content=OpenDataShardDefinition.BuildTypeDescription },
+                new OpenDataDefinition() { Seq = 2,NodeType = DefinitionNodeType.Root,Title = "設立別：",  Content=OpenDataShardDefinition.BuildTypeByPrivateDescription },
                 new OpenDataDefinition() { Seq = 3, NodeType = DefinitionNodeType.Root,Title = "學校類別：", Content=OpenDataShardDefinition.UniversityTypeDescription},
                 new OpenDataDefinition() { Seq = 4, NodeType = DefinitionNodeType.Root,Title = "學校名稱：", Content=OpenDataShardDefinition.UniversityNameDescription },
                   new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"授課時間 ：","")
@@ -27,6 +27,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"1.	現行支給數額規定開始適用之日期：係指學校現行兼任教師鐘點費支給數額規定「最近一次修正適用之日期」。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"2.	鐘點費支給數額：係指私立大專校院兼任教師之各職級【教授、副教授、助理教授、講師(聘書職級)】之【鐘點費支給數額(元)】。"),
                 new OpenDataDefinition() { Seq = 11, NodeType = DefinitionNodeType.Root,Title = "資料來源：", Content="資料由資料由【教育部高教司大學校院校務資料庫】之「教7. 私立大專校院兼任教師鐘點費」、【教育部技職司技專校院校務資料庫】之「表1-21私立大專校院兼任教師鐘點費」產出，並由【教育部高教司】、【教育部技職司】彙整提供，以每年10月15日為統計基準日。"},
+                  new OpenDataDefinition() { Seq = 11, NodeType = DefinitionNodeType.Root,Title = "備註：", Content="本表之各項金額數據以新臺幣「元」為統計單位。"},
                };
             AddVersion("Current", currentDefinitionList);
         }

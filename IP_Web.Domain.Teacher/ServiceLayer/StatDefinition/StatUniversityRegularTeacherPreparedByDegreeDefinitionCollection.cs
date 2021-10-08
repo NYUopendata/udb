@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition() { Seq = 4, NodeType = DefinitionNodeType.Root,Title = "學校名稱：", Content=OpenDataShardDefinition.UniversityNameDescription },
                   new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"編制內外 ：","")
                 .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	「編制內」專任教師：係指學校「員額」編制內教師，且有辦理退休撫卹者。國立及私立大學專任教師員額應依教育部核定教職員「員額編制」規定辦理；而直轄市立、縣(市)立者，則依地方政府規定辦理，並由所屬地方政府轉陳考試院核備之「員額編制」規定。")
-                .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	「編制外」專任教師：係指教師屬「員額編制外且依相關規定聘任者。"),
+                .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	「編制外」專任教師：係指教師屬「員額」編制外且依相關規定聘任者。"),
                new OpenDataDefinition() { Seq = 8, NodeType = DefinitionNodeType.Root,Title = "學位別：", Content="係指專任教師之最高學位別【博士；碩士；學士；副學士或其他】等。" },
 
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"專任教師數 ：","")
