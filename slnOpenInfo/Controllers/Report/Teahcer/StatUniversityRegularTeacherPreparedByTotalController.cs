@@ -42,6 +42,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.PreparedByList = SystemComboBoxList.GetPreparedByList();
 
             FormModel.Entity = new StatUniversityRegularTeacherPreparedByTotalViewModel();
             if (InitialResult.InnerResults.Count == 0)
