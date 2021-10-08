@@ -20,6 +20,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
         //public string IscedId { get; set; }
         public string EduSystemId { get; set; }
 
+        public string[] PreparedByList { get; set; }
+
+        public string[] DegreeList { get; set; }
         //public string DepartmentName { get; set; }
     }
 }
