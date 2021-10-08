@@ -81,8 +81,10 @@ namespace OpenData.Models.ComBoBoxList
 			return new SelectList(universityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
 		}
 
+     
 
-		public static SelectList GetSemesterList()
+
+        public static SelectList GetSemesterList()
 		{
 			var Semester = new[] { "1", "2"};
 
