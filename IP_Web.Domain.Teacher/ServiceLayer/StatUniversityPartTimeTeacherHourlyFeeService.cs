@@ -71,7 +71,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey)); 
+                if (parameters.TimeType != null && parameters.TimeType.Length > 0)
+                    AddCondition(x => parameters.TimeType.Contains(x.TEACH_TYPE));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;

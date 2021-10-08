@@ -13,7 +13,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
         public string UniversityKey { get; set; }
-
+         public string[] TimeType { get; set; }
         /// <summary>
         /// 國際標準學科分類
         /// </summary>

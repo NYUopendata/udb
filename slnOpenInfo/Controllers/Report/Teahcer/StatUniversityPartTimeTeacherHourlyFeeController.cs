@@ -42,6 +42,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.TimeType = SystemComboBoxList.GetTimeTypeList();
 
             FormModel.Entity = new StatUniversityPartTimeTeacherHourlyFeeViewModel();
             if (InitialResult.InnerResults.Count == 0)
