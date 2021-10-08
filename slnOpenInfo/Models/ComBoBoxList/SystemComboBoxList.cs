@@ -63,7 +63,56 @@ namespace OpenData.Models.ComBoBoxList
 				AreaNationList = query.ToList();
 				db.Dispose();
 			}
-			return new SelectList(AreaNationList, "AREA_ID", "AREA_NAME");
+			return new SelectList(AreaNationList, "Key", "Value");
 		}
-	}
+
+        public static SelectList GetPreparedByList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "In", "編制內" },
+                { "Out", "編制外" },
+            }.Select(X => new{ DATA_NAME = X.Value, DATA_ID = X.Key }).ToList();
+
+            return new SelectList(query, "DATA_ID", "DATA_NAME");
+            //return query;
+        }
+
+        public static SelectList GetAgeRangeList()
+        {
+            var query = new Dictionary<int, string>()
+            {
+                { 25, "未滿25歲" },
+                { 2530, "25歲至未滿30歲" },   { 3035, "30歲至未滿35歲" },
+                { 3540, "35歲至未滿40歲" },   { 4045, "40歲至未滿45歲" },
+                { 4550, "45歲至未滿50歲" },   { 5055, "55歲至未滿60歲" },
+                { 5560, "55歲至未滿60歲" },   { 6065, "60歲至未滿65歲" },
+                { 6500, "65歲以上" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+        public static SelectList GetTimeTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "D", "日間" },
+                { "N", "夜間" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+
+        public static SelectList GetDegreeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "D", "博士" },{ "M", "碩士" },
+                { "B", "學士" }, { "A", "副學士" },
+                { "O", "其他" }
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+    }
 }
