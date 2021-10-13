@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"專任教師數(不含其他教師)(A)：","係指學校依「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師及其他教師(軍訓教官、護理教師、運動教練)等。"),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"編制外專任教師各職級人數(不含其他教師)：","")
-                  .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	係指學校依相關規定「聘任」之編制外專任教師人數，包括專案教學人員、專業技術人員及專業技術教師等類別教師，但不包括其他教師(軍訓教官、護理教師、運動教練)，並按學校「聘任」之【教授；副教授；助理教授；講師(聘書職級)】職級呈現。")
+                  .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	係指學校依相關規定「聘任」之編制外專任教師人數，包括專案教學人員、專業技術人員及專業技術教師等類別教師，但不包括其他教師(軍訓教官、護理教師、運動教練)，並按學校「聘任」之【教授、副教授、助理教授、講師(聘書職級)】職級呈現。")
                   .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	各職級(教授、副教授、助理教授、講師)及各類編制外專任教師(專案教學人員、專業技術人員及專業技術教師)占【專任教師數(不含其他教師)】之比率，如：")
                   .AddSubDefinition(7,DefinitionNodeType.Sub,"(1)	各職級專案教學人員小計(B)占【專任教師數(不含其他教師) (A)】之比率。")
                   .AddSubDefinition(7,DefinitionNodeType.Sub,"(2)	各職級專業技術人員小計(C)占【專任教師數(不含其他教師) (A)】之比率。")
