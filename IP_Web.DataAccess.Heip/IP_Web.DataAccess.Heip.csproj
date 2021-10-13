@@ -398,6 +398,9 @@
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>

@@ -53,6 +53,7 @@
     <Compile Include="OpenData\Interface\IMoeUniversityOutsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherArrears.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherLvUpAndRate.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityNonRegularOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenData\Interface\ISirdRegularTeacherClassHour.cs" />
@@ -76,6 +77,7 @@
     <Compile Include="OpenData\SirdUniversityFullTeacherLvUpAndRate.cs" />
     <Compile Include="OpenData\MoePrivateUniversityInsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\MoeUniversityOutsideRegularTeacherPayAndRate.cs" />
+    <Compile Include="OpenData\SirdUniversityNonRegularOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityRegularResearchers.cs" />
     <Compile Include="OpenData\SirdRegularTeacherClassHour.cs" />
@@ -102,6 +104,7 @@
     <Compile Include="ServiceLayer\Interface\ISirdRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdRegularTeacherClassHourService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityFullTeacherLvUpAndRateService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityNonRegularOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityUnqualifiedAcadDirectorService.cs" />
@@ -127,6 +130,7 @@
     <Compile Include="ServiceLayer\PageParameter\SirdRegularResearchersParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdRegularTeacherClassHourParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityFullTeacherLvUpAndRateParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdUniversityNonRegularOutsideTeacherAndRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityOutsideTeacherAndRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityRegularResearchersParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityUnqualifiedAcadDirectorParameterRequest.cs" />
@@ -147,6 +151,7 @@
     <Compile Include="ServiceLayer\SirdRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\SirdRegularTeacherClassHourService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityFullTeacherLvUpAndRateService.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityNonRegularOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularResearchersService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityUnqualifiedAcadDirectorService.cs" />
@@ -157,6 +162,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdFullTeacherArrearsDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRegularTeacherClassHourDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityFullTeacherLvUpAndRateDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityNonRegularOutsideTeacherAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityOutsideTeacherAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityRegularTeacherClassHourDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityUnqualifiedAcadDirectorDefinitionCollection.cs" />
@@ -203,6 +209,7 @@
     <Compile Include="ServiceLayer\ViewModel\SirdRegularResearchersViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdRegularTeacherClassHourViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityFullTeacherLvUpAndRateViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityNonRegularOutsideTeacherAndRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityOutsideTeacherAndRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityRegularResearchersViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityUnqualifiedAcadDirectorViewModel.cs" />

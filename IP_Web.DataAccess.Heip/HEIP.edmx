@@ -8621,6 +8621,62 @@
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_109_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="REGULAR_TEACHER" />
+            <PropertyRef Name="TOTAL" />
+            <PropertyRef Name="PROJECT_PROF" />
+            <PropertyRef Name="PROJECT_AP" />
+            <PropertyRef Name="PROJECT_ASST_PROF" />
+            <PropertyRef Name="PROJECT_INSTRUCTOR" />
+            <PropertyRef Name="TECHNICAL_STAFF_PROF" />
+            <PropertyRef Name="TECHNICAL_STAFF_AP" />
+            <PropertyRef Name="TECHNICAL_STAFF_ASST_PROF" />
+            <PropertyRef Name="TECHNICAL_STAFF_INSTRUCTOR" />
+            <PropertyRef Name="TECHNICAL_TEACHER_PROF" />
+            <PropertyRef Name="TECHNICAL_TEACHER_AP" />
+            <PropertyRef Name="TECHNICAL_TEACHER_ASST_PROF" />
+            <PropertyRef Name="TECHNICAL_TEACHER_INSTRUCTOR" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="REGULAR_TEACHER" Type="int" Nullable="false" />
+          <Property Name="TOTAL" Type="int" Nullable="false" />
+          <Property Name="PROJECT_PROF" Type="int" Nullable="false" />
+          <Property Name="PROJECT_AP" Type="int" Nullable="false" />
+          <Property Name="PROJECT_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="PROJECT_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="PROJECT_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="TECHNICAL_STAFF_PROF" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_AP" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="TECHNICAL_TEACHER_PROF" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_AP" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="NON_REGULAR_TEACHER_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_109_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
           <Key>
@@ -13251,6 +13307,37 @@
     [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
     [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE]
     FROM [dbo].[OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW] AS [OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="Self.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[REGULAR_TEACHER] AS [REGULAR_TEACHER], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[PROJECT_PROF] AS [PROJECT_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[PROJECT_AP] AS [PROJECT_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[PROJECT_ASST_PROF] AS [PROJECT_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[PROJECT_INSTRUCTOR] AS [PROJECT_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[PROJECT_RATIO] AS [PROJECT_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_STAFF_PROF] AS [TECHNICAL_STAFF_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_STAFF_AP] AS [TECHNICAL_STAFF_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_STAFF_ASST_PROF] AS [TECHNICAL_STAFF_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_STAFF_INSTRUCTOR] AS [TECHNICAL_STAFF_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_STAFF_RATIO] AS [TECHNICAL_STAFF_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_TEACHER_PROF] AS [TECHNICAL_TEACHER_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_TEACHER_AP] AS [TECHNICAL_TEACHER_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_TEACHER_ASST_PROF] AS [TECHNICAL_TEACHER_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_TEACHER_INSTRUCTOR] AS [TECHNICAL_TEACHER_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECHNICAL_TEACHER_RATIO] AS [TECHNICAL_TEACHER_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_TEACHER_RATIO] AS [NON_REGULAR_TEACHER_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
+    FROM [dbo].[OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW] AS [OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="Self.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -20574,6 +20661,7 @@
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -25017,6 +25105,60 @@
           <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
           <Property Name="ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
           <Property Name="LECTURER" Type="Int32" Nullable="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="REGULAR_TEACHER" />
+            <PropertyRef Name="TOTAL" />
+            <PropertyRef Name="PROJECT_PROF" />
+            <PropertyRef Name="PROJECT_AP" />
+            <PropertyRef Name="PROJECT_ASST_PROF" />
+            <PropertyRef Name="PROJECT_INSTRUCTOR" />
+            <PropertyRef Name="TECHNICAL_STAFF_PROF" />
+            <PropertyRef Name="TECHNICAL_STAFF_AP" />
+            <PropertyRef Name="TECHNICAL_STAFF_ASST_PROF" />
+            <PropertyRef Name="TECHNICAL_STAFF_INSTRUCTOR" />
+            <PropertyRef Name="TECHNICAL_TEACHER_PROF" />
+            <PropertyRef Name="TECHNICAL_TEACHER_AP" />
+            <PropertyRef Name="TECHNICAL_TEACHER_ASST_PROF" />
+            <PropertyRef Name="TECHNICAL_TEACHER_INSTRUCTOR" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="REGULAR_TEACHER" Type="Int32" Nullable="false" />
+          <Property Name="TOTAL" Type="Int32" Nullable="false" />
+          <Property Name="PROJECT_PROF" Type="Int32" Nullable="false" />
+          <Property Name="PROJECT_AP" Type="Int32" Nullable="false" />
+          <Property Name="PROJECT_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="PROJECT_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="PROJECT_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="TECHNICAL_STAFF_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_AP" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_STAFF_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="TECHNICAL_TEACHER_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_AP" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="TECHNICAL_TEACHER_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="NON_REGULAR_TEACHER_RATIO" Type="Decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -33755,6 +33897,39 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="NON_REGULAR_TEACHER_RATIO" ColumnName="NON_REGULAR_TEACHER_RATIO" />
+                <ScalarProperty Name="TECHNICAL_TEACHER_RATIO" ColumnName="TECHNICAL_TEACHER_RATIO" />
+                <ScalarProperty Name="TECHNICAL_TEACHER_INSTRUCTOR" ColumnName="TECHNICAL_TEACHER_INSTRUCTOR" />
+                <ScalarProperty Name="TECHNICAL_TEACHER_ASST_PROF" ColumnName="TECHNICAL_TEACHER_ASST_PROF" />
+                <ScalarProperty Name="TECHNICAL_TEACHER_AP" ColumnName="TECHNICAL_TEACHER_AP" />
+                <ScalarProperty Name="TECHNICAL_TEACHER_PROF" ColumnName="TECHNICAL_TEACHER_PROF" />
+                <ScalarProperty Name="TECHNICAL_STAFF_RATIO" ColumnName="TECHNICAL_STAFF_RATIO" />
+                <ScalarProperty Name="TECHNICAL_STAFF_INSTRUCTOR" ColumnName="TECHNICAL_STAFF_INSTRUCTOR" />
+                <ScalarProperty Name="TECHNICAL_STAFF_ASST_PROF" ColumnName="TECHNICAL_STAFF_ASST_PROF" />
+                <ScalarProperty Name="TECHNICAL_STAFF_AP" ColumnName="TECHNICAL_STAFF_AP" />
+                <ScalarProperty Name="TECHNICAL_STAFF_PROF" ColumnName="TECHNICAL_STAFF_PROF" />
+                <ScalarProperty Name="PROJECT_RATIO" ColumnName="PROJECT_RATIO" />
+                <ScalarProperty Name="PROJECT_INSTRUCTOR" ColumnName="PROJECT_INSTRUCTOR" />
+                <ScalarProperty Name="PROJECT_ASST_PROF" ColumnName="PROJECT_ASST_PROF" />
+                <ScalarProperty Name="PROJECT_AP" ColumnName="PROJECT_AP" />
+                <ScalarProperty Name="PROJECT_PROF" ColumnName="PROJECT_PROF" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="REGULAR_TEACHER" ColumnName="REGULAR_TEACHER" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

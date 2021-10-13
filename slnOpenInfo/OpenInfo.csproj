@@ -419,6 +419,7 @@
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityNonRegularOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularResearchersController.cs" />
@@ -2357,6 +2358,8 @@
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByAgeFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -147,6 +147,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityOutsideTeacherAndRateViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityOutsideTeacherAndRateViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityOutsideTeacherAndRateViewModel>), typeof(SirdUniversityOutsideTeacherAndRateService));
 
+
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>, ReadOnlyReportModel<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityNonRegularOutsideTeacherAndRate, SirdUniversityNonRegularOutsideTeacherAndRate>();
+            container.RegisterType<ISirdUniversityNonRegularOutsideTeacherAndRateService, SirdUniversityNonRegularOutsideTeacherAndRateService>();
+            container.RegisterType<SirdUniversityNonRegularOutsideTeacherAndRateDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>), typeof(SirdUniversityNonRegularOutsideTeacherAndRateService));
+
+
             container.RegisterType<IReadOnlyReportModel<SirdUniversityUnqualifiedAcadDirectorViewModel>, ReadOnlyReportModel<SirdUniversityUnqualifiedAcadDirectorViewModel>>(TypeLifetime.Scoped);
             container.RegisterType<ISirdUniversityUnqualifiedAcadDirector, SirdUniversityUnqualifiedAcadDirector>();
             container.RegisterType<ISirdUniversityUnqualifiedAcadDirectorService, SirdUniversityUnqualifiedAcadDirectorService>();
