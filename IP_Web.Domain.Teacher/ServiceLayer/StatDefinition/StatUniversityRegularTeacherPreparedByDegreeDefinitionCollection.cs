@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                   new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"編制內外 ：","")
                 .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	「編制內」專任教師：係指學校「員額」編制內教師，且有辦理退休撫卹者。國立及私立大學專任教師員額應依教育部核定教職員「員額編制」規定辦理；而直轄市立、縣(市)立者，則依地方政府規定辦理，並由所屬地方政府轉陳考試院核備之「員額編制」規定。")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	「編制外」專任教師：係指教師屬「員額」編制外且依相關規定聘任者。"),
-               new OpenDataDefinition() { Seq = 8, NodeType = DefinitionNodeType.Root,Title = "學位別：", Content="係指專任教師之最高學位別【博士；碩士；學士；副學士或其他】等。" },
+               new OpenDataDefinition() { Seq = 8, NodeType = DefinitionNodeType.Root,Title = "學位別：", Content="係指專任教師之最高學位別【博士、碩士、學士、副學士或其他】等。" },
 
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"專任教師數 ：","")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。")
