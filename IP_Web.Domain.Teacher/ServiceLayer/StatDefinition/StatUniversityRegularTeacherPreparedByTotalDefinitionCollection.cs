@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
 
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"專任教師數 ：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師，但不包括借調至他校或民間之專任教師。")
-                .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	依學校聘任專任教師之【一般教師；專案教學人員；專業技術人員及教師；其他教師】等教師類別區分：")
+                .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	依學校聘任專任教師之【一般教師、專案教學人員、專業技術人員及教師、其他教師】等教師類別區分：")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"(1)	一般教師：係指學校編制內專任教師，且辦理退休撫卹，並依「學校教職員退休條例」或「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」等相關規定者。另學校聘任專任「講座教師」者，則認列為一般教師。")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"(2)	專案教學人員：係指學校員額編制外之專任教師，例如國立大學校院依「國立大學校務基金進用教學人員研究人員及工作人員實施原則」聘任者，或私立大學校院依校內聘任規定聘有全部時間擔任學校教學職務者，並支給合格專任教師薪資者。")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"(3)	專業技術人員及教師：")
