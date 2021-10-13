@@ -20,7 +20,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition() { Seq = 3, NodeType = DefinitionNodeType.Root,Title = "學校類別：", Content=OpenDataShardDefinition.UniversityTypeDescription},
                 new OpenDataDefinition() { Seq = 4, NodeType = DefinitionNodeType.Root,Title = "學校名稱：", Content=OpenDataShardDefinition.UniversityNameDescription },
                   new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"授課時間 ：","")
-                .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	本表統計私立大專校院兼任教師授課鐘點費支給數額規定及金額，其中「兼任教師」係指符合「教師法」、「教育人員任用條例」及「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴選辦法」所稱之兼任教師(一般教師；專業技術人員；專業技術教師)，且依學校程序完成聘任及具授課事實及從事發給學分或授予學位之課程教學之兼任教師。  ")
+                .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	本表統計私立大專校院兼任教師授課鐘點費支給數額規定及金額，其中「兼任教師」係指符合「教師法」、「教育人員任用條例」及「專科以上學校兼任教師聘任辦法」、「大學聘任專業技術人員擔任教學辦法」或「專科學校專業及技術教師遴選辦法」所稱之兼任教師(一般教師、專業技術人員、專業技術教師)，且依學校程序完成聘任及具授課事實及從事發給學分或授予學位之課程教學之兼任教師。  ")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	係指學校兼任教師授課時間為【日間、夜間】，其中「夜間」授課時間為下午6時以後。"),
 
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"鐘點費支給數額適用日期及金額 ：","")
