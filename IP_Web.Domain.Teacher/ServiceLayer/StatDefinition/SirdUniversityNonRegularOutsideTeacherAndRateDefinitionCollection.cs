@@ -29,7 +29,6 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                   .AddSubDefinition(7,DefinitionNodeType.Sub,"3.	總數(E)係指各職級之專案教學人員小計(B)、專業技術人員小計(C)、專業技術教師小計(D)之合計數。")
                 ,
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "編制外專任教師比率(%)(F)：","係指學校依相關規定「聘任」之編制外專任教師人數，包括專案教學人員、專業技術人員及專業技術教師等類教師，但不包括其他教師(軍訓教官、護理教師)，並按學校「聘任」之【教授；副教授；助理教授；講師(聘書職級)】職級呈現。"),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "編制外專任教師比率(%)：","係指學校【編制外專任教師數(不包括其他教師)】占【專任教師數(不含其他教師)】之比率。"),
                 new OpenDataDefinition().BuildRootNode(8, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」產出，並由【教育部高教司】、【教育部技職司】彙整提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
