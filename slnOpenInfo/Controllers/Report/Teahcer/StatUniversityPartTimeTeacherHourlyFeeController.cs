@@ -40,7 +40,7 @@ namespace OpenData.Controllers.Report.Teahcer
             var PeriodList = ReadOnlyAppReportService.GetAll(null).Where(x => x.ACTIVE.Equals("Y")).Select(x => x.YEAR).Distinct().ToList();
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPrivateUniversityMtlList();
+            ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
             ViewBag.TimeType = SystemComboBoxList.GetTimeTypeList();
 
             FormModel.Entity = new StatUniversityPartTimeTeacherHourlyFeeViewModel();
