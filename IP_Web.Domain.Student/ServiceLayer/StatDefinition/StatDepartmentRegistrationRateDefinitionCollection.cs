@@ -41,8 +41,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
         protected IStatDefinition TestNewStudentRegisterQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。");
 
-        protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota
-               .AddSubDefinition(1201, DefinitionNodeType.Sub, "3.	109學年實際註冊人數含資通訊擴充名額之實際註冊人數。");
+        protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota;
+  
 
         protected IStatDefinition ForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(1202, DefinitionNodeType.Root, "當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)", "")
             .AddSubDefinition(1203, DefinitionNodeType.Sub, "1.	係指學校每年10月15日完成實際註冊之正式學籍之各學系【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數。")

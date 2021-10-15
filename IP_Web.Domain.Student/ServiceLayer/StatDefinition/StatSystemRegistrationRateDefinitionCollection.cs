@@ -91,14 +91,15 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
             }
         }
 
-        protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota
-              .AddSubDefinition(111, DefinitionNodeType.Sub, "3.	109學年實際註冊人數含資通訊擴充名額之實際註冊人數。");
+        protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota;
+          
 
         protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(190, DefinitionNodeType.Root, "當學年度各學制新生註冊率(%)&E=〔(C+D)/(A-B+D)〕*100％：", "")
                .AddSubDefinition(200, DefinitionNodeType.Sub, "1.	本表106學年以前各學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】。")
                .AddSubDefinition(210, DefinitionNodeType.Sub, "2.	107-108學年各學制班別新生註冊率：係指學校【各學制班別新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數】。")
-               .AddSubDefinition(220, DefinitionNodeType.Sub, "3.	109學年各學制新生註冊率：係指學校【各學制新生實際註冊人數(含資通訊擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】。")
-               .AddSubDefinition(221, DefinitionNodeType.Sub, "4. 若學校因「增額錄取」或「資通訊擴充」等因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。");
+               .AddSubDefinition(220, DefinitionNodeType.Sub, "3.	109學年起各學制新生註冊率：係指學校【各學制新生實際註冊人數(含各類擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】。")
+               .AddSubDefinition(221, DefinitionNodeType.Sub, "4.	各類擴充名額人數，109學年以擴充「資通訊領域系所」為主；110學年以擴充「半導體、AI、機械領域系所」為主。")
+               .AddSubDefinition(221, DefinitionNodeType.Sub, "5.	若學校因「增額錄取」或「各類擴充」等因素造成學校實際註冊人數高於核定招生名額，其註冊率超過100％者，將以100％呈現。");
 
         private List<IStatDefinition> CreateTestVersionDefinition=> new List<IStatDefinition>()
             {
