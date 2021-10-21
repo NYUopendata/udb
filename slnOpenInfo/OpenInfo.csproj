@@ -2105,7 +2105,6 @@
     </Content>
     <Content Include="Views\Shared\_Layout_Login.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\AdminLayout.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
     <Content Include="bower_components\Ionicons\.bower.json" />
     <Content Include="bower_components\Ionicons\bower.json" />
