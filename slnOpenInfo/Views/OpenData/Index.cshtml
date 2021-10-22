@@ -12,7 +12,7 @@
         <div class="col-md-12">
             <div class="panel panel-info">
                 <div id="iSearch" class="panel-heading ">
-                    <h6 class="h4Title"><i class="glyphicon glyphicon-search"></i> 快速搜尋</h6>
+                    <p class="quick-search-style"><i class="glyphicon glyphicon-search"></i> 快速搜尋</p>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -38,22 +38,22 @@
                 <div class="CustomizePanel-Heading">
                     <ul id="Query_Tab" class="nav nav-tabs">
                         <li id="Dep" class="active">
-                            <a data-toggle="pill" href="#Dep_List" class="indexTabPageTextSize">以領域查詢</a>
+                            <a data-toggle="pill" href="#Dep_List"><h2 class="indexTabPageTextSize my-0">以領域查詢</h2></a>
                         </li>
 
                         <li id="School">
-                            <a data-toggle="pill" href="#School_List">以學校設立別查詢</a>
+                            <a data-toggle="pill" href="#School_List"><h2 class="indexTabPageTextSize my-0">以學校設立別查詢</h2></a>
                         </li>
 
                         <li id="Area">
-                            <a data-toggle="pill" href="#Area_List">以地區查詢</a>
+                            <a data-toggle="pill" href="#Area_List"><h2 class="indexTabPageTextSize my-0">以地區查詢</h2></a>
                         </li>
 
                         <li id="Degree">
-                            <a data-toggle="pill" href="#Degree_List">以學位查詢</a>
+                            <a data-toggle="pill" href="#Degree_List"><h2 class="indexTabPageTextSize my-0">以學位查詢</h2></a>
                         </li>
                         <li id="RegistrationRate">
-                            <a data-toggle="pill" href="#RegistrationRate_List">   @ViewBag.currentYear  學年度全校新生註冊率</a>
+                            <a data-toggle="pill" href="#RegistrationRate_List"><h2 class="indexTabPageTextSize my-0">@ViewBag.currentYear  學年度全校新生註冊率</h2></a>
                         </li>
                     </ul>
                 </div>
@@ -63,7 +63,7 @@
                         <div id="Dep_List" class="tab-pane fade in active">
                             <div class="table-responsive">
                                 <section id="pBQ">
-                                    <h2 class="indexTabPageTextSize">領域</h2>
+                                    <p class="dep-style">領域</p>
                                     @{
                                         int i = 1;
                                         var itemList = Model.StatISCEDLevel1.AsEnumerable().OrderBy(d => d.ISCED_ID).Distinct();
@@ -78,7 +78,7 @@
                                                 {
                                                     <div class="@string.Format("cataP0{0}", i)">
                                                         @*領域名稱*@
-                                                        <h3><span></span>@item.CHT_NAME.ToString()</h3>
+                                                        <p class="dep-title-style"><span></span>@item.CHT_NAME.ToString()</p>
 
                                                         @*領域ID*@
                                                         <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
@@ -493,10 +493,10 @@
 
                         <div id="RegistrationRate_List" class="tab-pane fade">
                             <div class="row">
-                                <h5 class="ml-3">
+                                <p class="ml-3">
                                     *以統計處學校代碼排序<br />
                                     ※備註：自 107 學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
-                                </h5>
+                                </p>
                             </div>
 
                             <div class="row">

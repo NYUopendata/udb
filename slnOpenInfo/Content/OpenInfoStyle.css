@@ -7,7 +7,6 @@
    使用後h1, ol會無法使用
    必須remark語法,加重開機才能恢復
 */
-/*html{color:#000;background:#FFF}body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,p,blockquote,th,td{margin:0;padding:0}table{border-collapse:collapse;border-spacing:0}fieldset,img{border:0}address,caption,cite,code,dfn,em,strong,th,var{font-style:normal;font-weight:normal}ol,ul{list-style:none}caption,th{text-align:left}h1,h2,h3,h4,h5,h6{font-size:100%;font-weight:normal}q:before,q:after{content:''}abbr,acronym{border:0;font-variant:normal}sup{vertical-align:text-top}sub{vertical-align:text-bottom}input,textarea,select{font-family:inherit;font-size:inherit;font-weight:inherit;*font-size:100%}legend{color:#000}#yui3-css-stamp.cssreset{display:none}*/
 
 body {
 	font-family: "微軟正黑體", Arial;   /* 中文作業系統:使用微軟正黑體, 英文系統:使用Arial */
@@ -223,20 +222,6 @@ article ul li {
 	margin-bottom:10px;
 }
 
-/*.FilterDownLoad {
-	padding-left: 50px;
-	margin-left:50px;
-}*/
-
-/*查詢結果div*/
-/*.QueryResult {
-	display: block;
-	border-radius: 10px;
-	border: 2px dashed #648db7;
-	margin: 10px 0 10px 0;
-	padding: 10px 20px 20px 20px;
-}*/
-
 /* ===================================================== */
 /*Filter.cshtml格式*/
 /*01.學生數*/
@@ -262,13 +247,6 @@ article ul li {
 	overflow: hidden;    /*條件名稱太長,則隱藏溢出的文字*/
 	float: left;         /*浮在左邊*/
 }
-
-/*下拉選單 寬度,長度,文*/
-/*.selectItem > button {
-	height:45px; 
-	width: 180px;       
-	overflow: hidden;        
-}*/
 
 /*[舊版下拉選單]-CSS修改*/
 .ui-multiselect{
@@ -335,14 +313,6 @@ article ul li {
 }
 /*===================================================*/
 
-/*分頁div置中*/
-/*.PagerCenter{
-	margin-left:auto;
-	margin-right:auto;
-	text-align:center;
-	/*height:110px;
-}*/
-
 /*每頁筆數：10,50,100*/
 .FilterPageSize{
 	text-align: right; 
@@ -356,70 +326,6 @@ a.JumpCenterContext {
 	float: left;
 }
 
-/*a.sr-only {
-	background: #000;
-	color: #FFF;
-	float: left;
-}*/
-
-/*a.focusable {
-	background: #000;
-	color: #FFF;
-	float: left;
-	text-decoration: none;
-	padding: 5px 10px;
-}
-
-.focusable {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	margin: -1px;
-	padding: 0;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	border: 0;
-}*/
-
-/*沒有使用*/
-/*.downloadfilterbar{
-	padding: 10;
-	margin-bottom: 30;
-}*/
-	
- /*2017/08/24 宇傑 加入查詢進度條*/
- /*.progress{
-		position: fixed;
-		top: 0;
-		right: 0;
-		left: 0;
-		height: 20px;
-		background: #f5f5f5;
-		border-bottom: 1px solid #ddd;
-	}
-
-	.progress-inner{
-		width: 1%;
-		background: #d43f3a;
-		position: absolute;
-		top: 0;
-		left: 0;
-		bottom: 0;
-	}*/
-
-	
-
-/*沒有使用*/
-/*.filterpage .dropdown-menu{
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 1000;
-  text-align:center;
-}*/
-
-
-
 /*相關連結圖形格式*/
 .RelationLinkGraph{
 	padding:2.6rem;      /*內距:2.6 上,右,下,左*/
@@ -427,8 +333,6 @@ a.JumpCenterContext {
 	text-align:center;
 	line-height:6.2rem;
 }
-
-
 
 /* pListForm是查詢後,資料表的格式(不含加總表格)*/
 
@@ -664,24 +568,11 @@ vertical-align:middle;
 	.FilterPageSize{
 	  display:none;
 	}
-
-	/*FormExplain.cshtml 統計說明外框*/
-	/*.StatisticPanel {	
-		margin: 20px 0 10px 0;
-		padding:0 0 0 0;
-	}*/
 }
 
 
 /*415px以下套用下面設定*/
 @media all and (max-width : 415px) {
-
-	/*.filterboard {
-		padding-right:5px;
-		padding-left:5px;
-		margin-right:0px;
-		margin-left:0px;
-	}*/
 }
 
 @media all and (max-width:360px) {
@@ -709,19 +600,6 @@ vertical-align:middle;
 	.MultiSelectFmt{    
 		width:100px;
 	}
-
-	/*.SelectPenel {
-		padding-left:5px;
-		padding-right:5px;    
-	}*/
-
-	
-	/*.filterboard {
-		padding-right:5px;
-		padding-left:5px;
-		margin-right:0px;
-		margin-left:0px;
-	}*/
 }
 
 /*======================================================*/
@@ -777,11 +655,6 @@ vertical-align:middle;
 	margin-bottom: 15px;
 }
 
-#pBQ h2{
-	/*background: url("Images/icon_browse.gif") no-repeat 0 0;*/
-	border-bottom: 2px #a7bcbc solid;
-}
-
 #pBQ h3{
 	margin: 10px 0 8px;
 	font-size: 1.063rem;
@@ -795,53 +668,48 @@ vertical-align:middle;
 	padding-bottom: 10px;
 }
 
-/*控制首頁學門中的虛線*/
-/*#pBQ .box:nth-child(4){
-	border-bottom: none;
-}*/
-
 #pBQ .box > div{
 	width: 317px;
 	float: left;
 	font-size: 0.938rem;
 }
 
-.cataP01 h3, .cataP01 a{ color: #9f2626;}
-.cataP01 h3 span, .cataP01 a:hover { background: #9f2626; color:#ffffff}
+.cataP01 .dep-title-style, .cataP01 a{ color: #9f2626;}
+.cataP01 .dep-title-style span, .cataP01 a:hover { background: #9f2626; color:#ffffff}
 .cataP01 a{ border-color: #9f2626;}
-.cataP02 h3, .cataP02 a{ color: #d38c11;}
-.cataP02 h3 span, .cataP02 a:hover { background: #d38c11;color:#ffffff}
+.cataP02 .dep-title-style, .cataP02 a{ color: #d38c11;}
+.cataP02 .dep-title-style span, .cataP02 a:hover { background: #d38c11;color:#ffffff}
 .cataP02 a{ border-color: #d38c11;}
-.cataP03 h3, .cataP03 a{ color: #b18a21;}
-.cataP03 h3 span, .cataP03 a:hover { background: #b18a21;color:#ffffff}
+.cataP03 .dep-title-style, .cataP03 a{ color: #b18a21;}
+.cataP03 .dep-title-style span, .cataP03 a:hover { background: #b18a21;color:#ffffff}
 .cataP03 a{ border-color: #b18a21;}
-.cataP04 h3, .cataP04 a{ color: #506f3f;}
-.cataP04 h3 span, .cataP04 a:hover { background: #506f3f;color:#ffffff}
+.cataP04 .dep-title-style, .cataP04 a{ color: #506f3f;}
+.cataP04 .dep-title-style span, .cataP04 a:hover { background: #506f3f;color:#ffffff}
 .cataP04 a{ border-color: #506f3f;}
-.cataP05 h3, .cataP05 a{ color: #3b7d6a;}
-.cataP05 h3 span, .cataP05 a:hover { background: #3b7d6a;color:#ffffff}
+.cataP05 .dep-title-style, .cataP05 a{ color: #3b7d6a;}
+.cataP05 .dep-title-style span, .cataP05 a:hover { background: #3b7d6a;color:#ffffff}
 .cataP05 a{ border-color: #3b7d6a;}
-.cataP06 h3, .cataP06 a{ color: #306892;}
-.cataP06 h3 span, .cataP06 a:hover { background: #306892;color:#ffffff}
+.cataP06 .dep-title-style, .cataP06 a{ color: #306892;}
+.cataP06 .dep-title-style span, .cataP06 a:hover { background: #306892;color:#ffffff}
 .cataP06 a{ border-color: #306892;}
-.cataP07 h3, .cataP07 a{ color: #454070;}
-.cataP07 h3 span, .cataP07 a:hover { background: #454070;color:#ffffff}
+.cataP07 .dep-title-style, .cataP07 a{ color: #454070;}
+.cataP07 .dep-title-style span, .cataP07 a:hover { background: #454070;color:#ffffff}
 .cataP07 a{ border-color: #454070;}
-.cataP08 h3, .cataP08 a{ color: #704688;}
-.cataP08 h3 span, .cataP08 a:hover { background: #704688;color:#ffffff}
+.cataP08 .dep-title-style, .cataP08 a{ color: #704688;}
+.cataP08 .dep-title-style span, .cataP08 a:hover { background: #704688;color:#ffffff}
 .cataP08 a{ border-color: #704688;}
-.cataP09 h3, .cataP09 a{ color: #40093d;}
-.cataP09 h3 span, .cataP09 a:hover { background: #40093d;color:#ffffff}
+.cataP09 .dep-title-style, .cataP09 a{ color: #40093d;}
+.cataP09 .dep-title-style span, .cataP09 a:hover { background: #40093d;color:#ffffff}
 .cataP09 a{ border-color: #40093d;}
 
 /*領域:前面小方塊圖*/
-h3{
-	margin: 10px 0 8px;
-	font-size: 0.938rem;
+.dep-title-style {
 	font-weight: normal;
+	margin: 10px 0 8px;
+	font-size: 1.063rem;
 }
 
-h3 span{
+.dep-title-style span {
 	width: 5px;
 	height: 5px;
 	overflow: hidden;
@@ -1011,8 +879,6 @@ box-shadow: none;
 }
 
 
-
-
 /*======================================================*/
 /*校務資訊查詢-五大類*/
 @media (min-width: 768px){
@@ -1154,38 +1020,6 @@ box-shadow: none;
 
 
 /*======================================================*/
-
-
-/*.navbar .navbar-header,
-.navbar-collapse {
-	float:none;
-	display:inline-block;
-	vertical-align: top;
-}
-
-@media (max-width: 768px) {
-	.navbar-collapse  {
-		display: block;
-	}
-}*/
-
-/*.nav-tabs{
-  background-color:#ddd;
-}
-.tab-content{
-	background-color:#303136;
-	color:#fff;
-	padding:5px
-}
-.nav-tabs > li > a{
-  border: medium none;
-}
-.nav-tabs > li > a:hover{
-  background-color: #303136 !important;
-	border: medium none;
-	border-radius: 0;
-	color:#fff;
-}*/
 #Query_Tab>li>a
 {
 	font-size: 1.313rem;
@@ -1400,4 +1234,17 @@ font-size: 1.313rem !important;
 
 .banner-style {
 	background: none repeat scroll 0% 0% #ffffff
+}
+
+.quick-search-style {
+	margin: 0px 0px 0px 0px;
+	font-size: 1.313rem;
+	color: #05487a;
+	padding: 1px 0 0px 20px;
+	font-weight: normal;
+}
+
+#pBQ .dep-style {
+	font-size: 1.313rem;
+	border-bottom: 2px #a7bcbc solid;
 }
