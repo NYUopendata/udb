@@ -677,12 +677,12 @@ vertical-align:middle;
 .cataP01 .dep-title-style, .cataP01 a{ color: #9f2626;}
 .cataP01 .dep-title-style span, .cataP01 a:hover { background: #9f2626; color:#ffffff}
 .cataP01 a{ border-color: #9f2626;}
-.cataP02 .dep-title-style, .cataP02 a{ color: #d38c11;}
-.cataP02 .dep-title-style span, .cataP02 a:hover { background: #d38c11;color:#ffffff}
-.cataP02 a{ border-color: #d38c11;}
-.cataP03 .dep-title-style, .cataP03 a{ color: #b18a21;}
-.cataP03 .dep-title-style span, .cataP03 a:hover { background: #b18a21;color:#ffffff}
-.cataP03 a{ border-color: #b18a21;}
+.cataP02 .dep-title-style, .cataP02 a{ color: #bb3d00;}
+.cataP02 .dep-title-style span, .cataP02 a:hover { background: #bb3d00;color:#ffffff}
+.cataP02 a{ border-color: #bb3d00;}
+.cataP03 .dep-title-style, .cataP03 a{ color: #9f5000;}
+.cataP03 .dep-title-style span, .cataP03 a:hover { background: #9f5000;color:#ffffff}
+.cataP03 a{ border-color: #9f5000;}
 .cataP04 .dep-title-style, .cataP04 a{ color: #506f3f;}
 .cataP04 .dep-title-style span, .cataP04 a:hover { background: #506f3f;color:#ffffff}
 .cataP04 a{ border-color: #506f3f;}
@@ -701,6 +701,12 @@ vertical-align:middle;
 .cataP09 .dep-title-style, .cataP09 a{ color: #40093d;}
 .cataP09 .dep-title-style span, .cataP09 a:hover { background: #40093d;color:#ffffff}
 .cataP09 a{ border-color: #40093d;}
+.cataP010 .dep-title-style, .cataP010 a{ color: #272727;}
+.cataP010 .dep-title-style span, .cataP010 a:hover { background: #272727;color:#ffffff}
+.cataP010 a{ border-color: #272727;}
+.cataP011 .dep-title-style, .cataP011 a{ color: #272727;}
+.cataP011 .dep-title-style span, .cataP011 a:hover { background: #272727;color:#ffffff}
+.cataP011 a{ border-color: #272727;}
 
 /*領域:前面小方塊圖*/
 .dep-title-style {
@@ -1247,4 +1253,51 @@ font-size: 1.313rem !important;
 #pBQ .dep-style {
 	font-size: 1.313rem;
 	border-bottom: 2px #a7bcbc solid;
+}
+
+.index-tab-style {
+	font-size: 1.313rem;
+	color: #05487a;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.more-style {
+	color: #05487a;
+}
+
+.btn-success {
+	background-image: linear-gradient(to bottom,#0c850c 0,#5cb85c 100%);
+}
+
+.btn-success:focus, .btn-success:hover {
+	background-color: #5cb85c;
+}
+
+.btn-danger {
+	background-image: linear-gradient(to bottom,#d9332f 0,#c12e2a 100%);
+}
+
+.btn-danger:focus, .btn-danger:hover {
+	background-color: #c12e2a;
+}
+
+.btn-warning {
+	background-image: linear-gradient(to bottom,#bf5900 0,#eb9316 100%);
+}
+
+.btn-warning:focus, .btn-warning:hover {
+	background-color: #eb9316;
+}
+
+.btn-primary {
+	background-image: linear-gradient(to bottom,#265a88 0,#337ab7 100%);
+}
+
+.btn-primary:focus, .btn-primary:hover {
+	background-color: #337ab7;
+}
+
+.bootstrap-select > .dropdown-toggle.bs-placeholder, .bootstrap-select > .dropdown-toggle.bs-placeholder:hover, .bootstrap-select > .dropdown-toggle.bs-placeholder:focus, .bootstrap-select > .dropdown-toggle.bs-placeholder:active {
+	color: #666666;
 }
