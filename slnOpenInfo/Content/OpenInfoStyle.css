@@ -1264,6 +1264,7 @@ font-size: 1.313rem !important;
 
 .more-style {
 	color: #05487a;
+	font-size: 0.750rem;
 }
 
 .btn-success {
@@ -1300,4 +1301,10 @@ font-size: 1.313rem !important;
 
 .bootstrap-select > .dropdown-toggle.bs-placeholder, .bootstrap-select > .dropdown-toggle.bs-placeholder:hover, .bootstrap-select > .dropdown-toggle.bs-placeholder:focus, .bootstrap-select > .dropdown-toggle.bs-placeholder:active {
 	color: #666666;
+}
+
+.contact-style, .isced-title-style {
+	margin: 10px 0 8px;
+	font-size: 0.938rem;
+	font-weight: normal;
 }
