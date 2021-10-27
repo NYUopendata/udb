@@ -116,10 +116,10 @@
                         <div id="School_List" class="tab-pane fade">
                             <table id="schooltree" class="table">
                                 <tr class="treegrid-1">
-                                    <td>公立</td>
+                                    <td><label class="treegridOption" tabindex="0">公立</label></td>
                                 </tr>
                                 <tr id="PublicRegTreeNode" class="treegrid-1-1 treegrid-parent-1">
-                                    <td>一般大學</td>
+                                    <td><label class="treegridOption" tabindex="0">一般大學</label></td>
                                 </tr>
                                 <tr class="treegrid-0 treegrid-parent-1-1">
                                     <td>
@@ -150,7 +150,7 @@
                                     </td>
                                 </tr>
                                 <tr id="PublicTechTreeNode" class="treegrid-1-2 treegrid-parent-1">
-                                    <td>技專校院</td>
+                                    <td><label class="treegridOption" tabindex="0">技專校院</label></td>
                                 </tr>
                                 <tr class="treegrid-0 treegrid-parent-1-2">
                                     <td>
@@ -183,10 +183,10 @@
                                     </td>
                                 </tr>
                                 <tr class="treegrid-2">
-                                    <td>私立</td>
+                                    <td><label class="treegridOption" tabindex="0">私立</label></td>
                                 </tr>
                                 <tr id="PrivateRegTreeNode" class="treegrid-2-1 treegrid-parent-2">
-                                    <td>一般大學</td>
+                                    <td><label class="treegridOption" tabindex="0">一般大學</label></td>
                                 </tr>
                                 <tr class="treegrid-0 treegrid-parent-2-1">
                                     <td>
@@ -218,7 +218,7 @@
                                     </td>
                                 </tr>
                                 <tr id="PrivateTechTreeNode" class="treegrid-2-2 treegrid-parent-2">
-                                    <td>技專校院</td>
+                                    <td><label class="treegridOption" tabindex="0">技專校院</label></td>
                                 </tr>
                                 <tr class="treegrid-0 treegrid-parent-2-2">
                                     <td>
@@ -252,7 +252,7 @@
                                 </tr>
 
                                 <tr id="PrivateRelTreeNode" class="treegrid-2-3 treegrid-parent-2">
-                                    <td>宗教研修學院</td>
+                                    <td><label class="treegridOption" tabindex="0">宗教研修學院</label></td>
                                 </tr>
                                 <tr class="treegrid-0 treegrid-parent-2-3">
                                     <td>
@@ -693,8 +693,10 @@
             $('#PrivateRegTreeNode').treegrid('collapse');
             $('#PrivateTechTreeNode').treegrid('collapse');
             $('#PrivateRelTreeNode').treegrid('collapse');
-
             $('[data-toggle="popover"]').popover({ container: 'body' });
+            $('.treegridOption').on("click", treegridClick);
+            $('.treegridOption').on("focusin", treegridFocusin);
+            $('.treegridOption').on("focusout", treegridFocusout);
 
             TabPageSelect();
         });
@@ -710,6 +712,22 @@
                 item = '#' + item + ' a';
                 $(item).tab('show');
             }
+        }
+
+        function treegridClick(e) {
+            $(e.target).prev(".treegrid-expander").trigger("click");
+        }
+
+        function treegridFocusin(e) {
+            $(this).on('keydown', (e) => {
+                if (e.keyCode === 13) {
+                    treegridClick(e);
+                }
+            });
+        }
+
+        function treegridFocusout(e) {
+            $(this).off('keydown');
         }
     </script>
 }
