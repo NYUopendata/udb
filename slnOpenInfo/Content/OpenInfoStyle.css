@@ -1308,3 +1308,21 @@ font-size: 1.313rem !important;
 	font-size: 0.938rem;
 	font-weight: normal;
 }
+
+a.sr-only {
+    padding: 0.5rem;
+    position: absolute;
+    top: -2.5rem;
+    left: 0;
+    -webkit-transition: top .1s ease-out;
+    transition: top .1s ease-out;
+    z-index: 100;
+	color: black;
+}
+
+a.sr-only:focus {
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	border: #05487a dotted 0.4rem;
+}
