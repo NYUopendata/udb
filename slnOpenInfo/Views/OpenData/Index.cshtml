@@ -698,6 +698,34 @@
             $('.treegridOption').on("focusin", treegridFocusin);
             $('.treegridOption').on("focusout", treegridFocusout);
 
+            $("#Query_Tab > li").bind("click", (e) => {
+                if (e.currentTarget.id === "Dep") {
+                    if ($(e.currentTarget).hasClass("active")) {
+                        $("#Dep_List .box .itemBox a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Dep_List .box .itemBox a").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "School") {
+                    if ($(e.currentTarget).hasClass("active")) {
+                        $("#School_List table tbody td label").first().focus();
+                    } else {
+                        setTimeout(() => { $("#School_List table tbody td label").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "Area") {
+                    if ($(e.currentTarget).hasClass("active")) {
+                        $("#Area_List table tbody td a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Area_List table tbody td a").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "Degree") {
+                    if ($(e.currentTarget).hasClass("active")) {
+                        $("#Degree_List table tbody td a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Degree_List table tbody td a").first().focus(); }, 200);
+                    }
+                }
+            });
+
             TabPageSelect();
         });
         //決定要show那個tabPage，EX:從EDU_SYSTEM.cshtml返回首頁時，tabPage要show以地區查詢

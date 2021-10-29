@@ -1502,6 +1502,34 @@
                 //當Tab改變,改變HideRptType Lable值
                 $("#HideRptType").val($(this).text());
             });
+
+            $("#Query_Tab > li").bind("click", (e) => {
+                if (e.currentTarget.id === "Student") {
+                    if ($("#Student_List").hasClass("active")) {
+                        $("#Student_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Student_List table tbody a").first().focus();}, 150);
+                    }
+                } else if (e.currentTarget.id === "Teacher") {
+                    if ($("#Teacher_List").hasClass("active")) {
+                        $("#Teacher_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Teacher_List table tbody a").first().focus(); }, 150);
+                    }
+                } else if (e.currentTarget.id === "School") {
+                    if ($("#School_List").hasClass("active")) {
+                        $("#School_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#School_List table tbody a").first().focus(); }, 150);
+                    }
+                } else if (e.currentTarget.id === "Finance") {
+                    if ($("#Finance_List").hasClass("active")) {
+                        $("#Finance_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Finance_List table tbody a").first().focus(); }, 150);
+                    }
+                }
+            });
         });
 
         //設定活動Tab
