@@ -13,10 +13,10 @@
                     :::
                 </a>
                 網站尋覽列：
-                <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+                <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
 
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Notice", "Home")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+                <a href="@Url.Action("Notice", "Home")" title="訊息公告"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
             </div>
 
             <div class="mt-4">
@@ -42,7 +42,7 @@
                                         @*附檔*@
                                         @if (!String.IsNullOrEmpty(item.FILE_NAME))
                                         {
-                                            <a title=item.FILE_NAME href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
+                                            <a title=@item.FILE_NAME href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
                                                 @item.FILE_NAME
                                             </a>
                                         }
