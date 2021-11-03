@@ -1326,3 +1326,8 @@ a.sr-only:focus {
 	top: 0px;
 	border: #05487a dotted 0.4rem;
 }
+
+.index-ac-div-style {
+	position: absolute;
+	font-size: 1.150rem;
+}
