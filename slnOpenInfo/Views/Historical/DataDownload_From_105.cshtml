@@ -128,9 +128,9 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("DataDownload", "Historical",new {  Year = "105"})"> 歷史資訊(105學年度以前)</a>
+            <a href="@Url.Action("DataDownload", "Historical",new {  Year = "105"})" title="歷史資訊(105學年度以前)"> 歷史資訊(105學年度以前)</a>
         </div>
     </div>
 
@@ -1501,6 +1501,34 @@
                 $(this).tab('show');
                 //當Tab改變,改變HideRptType Lable值
                 $("#HideRptType").val($(this).text());
+            });
+
+            $("#Query_Tab > li").bind("click", (e) => {
+                if (e.currentTarget.id === "Student") {
+                    if ($("#Student_List").hasClass("active")) {
+                        $("#Student_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Student_List table tbody a").first().focus();}, 150);
+                    }
+                } else if (e.currentTarget.id === "Teacher") {
+                    if ($("#Teacher_List").hasClass("active")) {
+                        $("#Teacher_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Teacher_List table tbody a").first().focus(); }, 150);
+                    }
+                } else if (e.currentTarget.id === "School") {
+                    if ($("#School_List").hasClass("active")) {
+                        $("#School_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#School_List table tbody a").first().focus(); }, 150);
+                    }
+                } else if (e.currentTarget.id === "Finance") {
+                    if ($("#Finance_List").hasClass("active")) {
+                        $("#Finance_List table tbody a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Finance_List table tbody a").first().focus(); }, 150);
+                    }
+                }
             });
         });
 

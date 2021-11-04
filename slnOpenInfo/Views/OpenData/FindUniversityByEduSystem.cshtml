@@ -13,9 +13,9 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })" title="首頁(以學位查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.HEIP_SYSTEM_ID, HEIP_SYSTEM_NAME=Model.HEIP_SYSTEM_NAME})">@Model.HEIP_SYSTEM_NAME</a>
+            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.HEIP_SYSTEM_ID, HEIP_SYSTEM_NAME=Model.HEIP_SYSTEM_NAME})" title=@Model.HEIP_SYSTEM_NAME>@Model.HEIP_SYSTEM_NAME</a>
         </div>
     </div>
     <article>

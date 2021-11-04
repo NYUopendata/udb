@@ -175,44 +175,43 @@
                     });
                 }
             })
-        });
 
-        function handlebutton() {
-            $("a[data-modal]").on("click", function (e) {
-                e.preventDefault();
-                $("#CardModalDialog").show();
-                $('#CardModalContent').load(this.href, function () {
-                    $('#CardModal').modal({
-                        backdrop: true,
-                        keyboard: true,
-                    }, 'show');
-                    $("#CardModal").on('hidden.bs.modal', function () {
-                        $("#CardModalDialog").removeAttr("style").hide();
-                    });
-                    bindForm(this);
-
-                });
-                return false;
-            });
-        }
-        function bindForm(dialog) {
-            $('form', dialog).submit(function () {
-                $.ajax({
-                    url: this.action,
-                    type: this.method,
-                    data: $(this).serialize(),
-                    success: function (result) {
-                        if (result.success) {
-                            $('#CardModal').modal('hide');
-                            window.location.href = result.url;
-                        } else {
-                            $('#CardModalContent').html(result);
-                            bindForm(dialog);
-                        }
+            $("#Query_Tab > li").bind("click", (e) => {
+                if (e.currentTarget.id === "StudentClass") {
+                    console.log("StudentClass");
+                    if ($("#Student_List").hasClass("active")) {
+                        console.log("active");
+                        $("#Student_List .card a").first().focus();
+                    } else {
+                        console.log("no active");
+                        setTimeout(() => { $("#Student_List .card a").first().focus(); }, 200);
                     }
-                });
-                return false;
+                } else if (e.currentTarget.id === "TeacherClass") {
+                    if ($("#Teacher_List").hasClass("active")) {
+                        $("#Teacher_List .card a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Teacher_List .card a").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "ResearchClass") {
+                    if ($("#Research_List").hasClass("active")) {
+                        $("#Research_List .card a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Research_List .card a").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "SchoolClass") {
+                    if ($("#School_List").hasClass("active")) {
+                        $("#School_List .card a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#School_List .card a").first().focus(); }, 200);
+                    }
+                } else if (e.currentTarget.id === "FinanceClass") {
+                    if ($("#Finance_List").hasClass("active")) {
+                        $("#Finance_List .card a").first().focus();
+                    } else {
+                        setTimeout(() => { $("#Finance_List .card a").first().focus(); }, 200);
+                    }
+                }
             });
-        }
+        });
     </script>
 }

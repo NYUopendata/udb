@@ -7,7 +7,7 @@
 
 @section FormheadingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h2 class="panel-title">@Model.FormName</h2>
 }
 
 @Html.AntiForgeryToken()
@@ -54,7 +54,7 @@
         <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
-                    <div class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </div>
+                    <button class="btn btn-primary" id="QueryData" title="查詢"><i class="fa fa-search" aria-hidden="true"></i></button>
                 </div>
             </div>
         </div>
