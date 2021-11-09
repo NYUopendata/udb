@@ -49,6 +49,9 @@
   <ItemGroup>
     <Compile Include="Domain\Entities\RptStatStudent.cs" />
     <Compile Include="Domain\Entities\RptStatStudentItem.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityPartTimeStipendSituation.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityAdjunctAssistantPaymentAmount.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityAdjunctAssistant.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenData\Interface\ISirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenData\Interface\ISirdContinuingEducationAndExchangeStudent108.cs" />
@@ -92,6 +95,9 @@
     <Compile Include="OpenData\Interface\IStatUniversityRegistrationRate.cs" />
     <Compile Include="OpenData\Interface\IStatUniversityStudent.cs" />
     <Compile Include="OpenData\Interface\IStatUniversitySuspendStudent.cs" />
+    <Compile Include="OpenData\SirdUniversityPartTimeStipendSituation.cs" />
+    <Compile Include="OpenData\SirdUniversityAdjunctAssistantPaymentAmount.cs" />
+    <Compile Include="OpenData\SirdUniversityAdjunctAssistant.cs" />
     <Compile Include="OpenData\SirdUniversityGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenData\SirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenData\SirdContinuingEducationAndExchangeStudent108.cs" />
@@ -136,6 +142,9 @@
     <Compile Include="OpenData\StatUniversityStudent.cs" />
     <Compile Include="OpenData\StatUniversitySuspendStudent.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityAdjunctAssistantPaymentAmountService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityPartTimeStipendSituationService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityAdjunctAssistantService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityGraudatedMasterAndDoctorateThesisService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdGraudatedMasterAndDoctorateThesisService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdContinuingEducationAndExchangeStudent108Service.cs" />
@@ -180,6 +189,9 @@
     <Compile Include="ServiceLayer\Interface\IStudbUniversityStudentSchoolAttendanceRateService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatForeignGraduateStudentService.cs" />
     <Compile Include="ServiceLayer\PageParameter\OpenDataParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdUniversityAdjunctAssistantPaymentAmountParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdUniversityPartTimeStipendSituationParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdUniversityAdjunctAssistantParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityGraudatedMasterAndDoctorateThesisParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdGraudatedMasterAndDoctorateThesisParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatForeignStudentGroupByIdentityRequest.cs" />
@@ -216,6 +228,9 @@
     <Compile Include="ServiceLayer\PageParameter\StatUniversitySuspendStudentParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StudbUniversityStudentSchoolAttendanceRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StudentParameterRequest.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityAdjunctAssistantPaymentAmountService.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityPartTimeStipendSituationService.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityAdjunctAssistantService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityGraudatedMasterAndDoctorateThesisService.cs" />
     <Compile Include="ServiceLayer\SirdGraudatedMasterAndDoctorateThesisService.cs" />
     <Compile Include="ServiceLayer\SirdContinuingEducationAndExchangeStudent108Service.cs" />
@@ -236,6 +251,9 @@
     <Compile Include="ServiceLayer\SirdStudySituationMinorService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityParticipationService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityStudentOutsideSchoolTrainingService.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityPartTimeStipendSituationDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityAdjunctAssistantPaymentAmountDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityAdjunctAssistantDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdGraudatedMasterAndDoctorateThesisDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdContinuingEducationAndExchangeStudent108DefinitionCollection.cs" />
@@ -326,6 +344,9 @@
     <Compile Include="ServiceLayer\ToruCard\StatForeignStudentGroupByIdentityCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StudbUniversityStudentSchoolAttendanceRateCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\BaseOpenDataViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityAdjunctAssistantPaymentAmountViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityPartTimeStipendSituationViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityAdjunctAssistantViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityGraudatedMasterAndDoctorateThesisViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdGraudatedMasterAndDoctorateThesisViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdJointDualTransnationalDegree108ViewModel.cs" />
