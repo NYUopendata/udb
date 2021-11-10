@@ -31,10 +31,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
 
         [Display(Name = "獎助生人數")]
-        public string AWARD_STUDENTS { get; set; }
+        public int AWARD_STUDENTS { get; set; }
 
         [Display(Name = "勞僱型學生兼任助理人數")]
-        public string LABOR_STUDENTS { get; set; }
+        public int LABOR_STUDENTS { get; set; }
 
         public override bool UseGenerateValues => true;
 

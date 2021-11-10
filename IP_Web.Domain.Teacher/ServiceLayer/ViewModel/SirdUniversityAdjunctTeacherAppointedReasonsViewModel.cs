@@ -32,22 +32,28 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public string UNIVERSITY_TYPE_NAME { get; set; }
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
+        [Display(Name = "學校名稱")]
+        public string TEACH_TYPE { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "專任輔導人員數")]
-        public int D_5_COUNT { get; set; }
+        [Display(Name = "前一學期兼任教師聘任人數(A)")]
+        public int ADJUNCT_TEACHER { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "兼任輔導人員數")]
-        public int D_6_COUNT { get; set; }
+        [Display(Name = "再聘(B)")]
+        public int RENEW { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "專任就業輔導人員數")]
-        public int D_7_COUNT { get; set; }
+        [Display(Name = "新聘(C)")]
+        public int NEW { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "兼任就業輔導人員數")]
-        public int D_8_COUNT { get; set; }
+        [Display(Name = "小計 (D = B + C)")]
+        public int TOTAL { get; set; }
+        
+        [DisplayFormat(DataFormatString = "{0:0,0}")]
+        [Display(Name = "不再續聘 (E = A - B)")]
+        public int NOT_RENEW { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

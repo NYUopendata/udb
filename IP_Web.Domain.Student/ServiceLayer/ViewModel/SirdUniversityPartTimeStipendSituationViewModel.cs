@@ -37,12 +37,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string STIPENDS_METHOD { get; set; }
 
         [Display(Name = "參與人數")]
-        public string PARTICIPANTS { get; set; }
+        public int PARTICIPANTS { get; set; }
         [Display(Name = "領取金額(單位：元)")]
-        public string AMOUNT_RECEIVED { get; set; }
+        public int AMOUNT_RECEIVED { get; set; }
           
         [Display(Name = "服務(工作)時數")]
-        public int HOUR { get; set; }
+        public decimal HOUR { get; set; }
      
 
         public override bool UseGenerateValues => true;

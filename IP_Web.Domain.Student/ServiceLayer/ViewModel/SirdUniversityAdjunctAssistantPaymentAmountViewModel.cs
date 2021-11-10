@@ -31,38 +31,38 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
 
         [Display(Name = "工作月數")]
-        public string MONTH { get; set; }
+        public int MONTH { get; set; }
 
         [Display(Name = "月領3,000元以下")]
-        public string AWARD_COLLAR_3K { get; set; }
+        public int AWARD_COLLAR_3K { get; set; }
 
         [Display(Name = "參與人數月領3,001~6,000元以下")]
-        public string AWARD_COLLAR_6K { get; set; }
+        public int AWARD_COLLAR_6K { get; set; }
         [Display(Name = "月領6,001~9,000元以下")]
-        public string AWARD_COLLAR_9K { get; set; }
+        public int AWARD_COLLAR_9K { get; set; }
           
         [Display(Name = "月領9,001~基本工資一半以下")]
         public int AWARD_COLLAR_9K_A_HALF { get; set; }
         
         [Display(Name = "月領基本工資一半以上~未達基本工資以下")]
-        public string AWARD_COLLAR_BASE_A_HALF { get; set; }
+        public int AWARD_COLLAR_BASE_A_HALF { get; set; }
 
         [Display(Name = "月領基本工資以上")]
-        public string AWARD_COLLAR_BASE { get; set; }
+        public int AWARD_COLLAR_BASE { get; set; }
 
         [Display(Name = "月領3,000元以下")]
-        public string LABOR_COLLAR_3K { get; set; }       
+        public int LABOR_COLLAR_3K { get; set; }       
         [Display(Name = "參與人數月領3,001~6,000元以下")]
-        public string LABOR_COLLAR_6K { get; set; }
+        public int LABOR_COLLAR_6K { get; set; }
         [Display(Name = "月領6,001~9,000元以下")]
-        public string LABOR_COLLAR_9K { get; set; }
+        public int LABOR_COLLAR_9K { get; set; }
 
         [Display(Name = "月領9,001~基本工資一半以下")]
-        public string LABOR_COLLAR_9K_A_HALF { get; set; }
+        public int LABOR_COLLAR_9K_A_HALF { get; set; }
         [Display(Name = "月領基本工資一半以上~未達基本工資以下")]
-        public string LABOR_COLLAR_BASE_A_HALF { get; set; }
+        public int LABOR_COLLAR_BASE_A_HALF { get; set; }
         [Display(Name = "月領基本工資以上")]
-        public string LABOR_COLLAR_BASE { get; set; }
+        public int LABOR_COLLAR_BASE { get; set; }
 
         public override bool UseGenerateValues => true;
 
