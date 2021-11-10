@@ -31,7 +31,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
 
         [Display(Name = "工作月數")]
-        public int MONTH { get; set; }
+        public string MONTH { get; set; }
 
         [Display(Name = "月領3,000元以下")]
         public int AWARD_COLLAR_3K { get; set; }

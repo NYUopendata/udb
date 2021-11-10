@@ -372,6 +372,8 @@
     <Compile Include="Controllers\Report\School\SirdAssistancesForStudentResourceController.cs" />
     <Compile Include="Controllers\Report\School\StatLibaryController.cs" />
     <Compile Include="Controllers\Report\School\StatAccommodationStatusController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityAdjunctAssistantPaymentAmountController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityPartTimeStipendSituationController.cs" />
     <Compile Include="Controllers\Report\Student\SirdUniversityGraudatedMasterAndDoctorateThesisController.cs" />
     <Compile Include="Controllers\Report\Student\SirdGraudatedMasterAndDoctorateThesisController.cs" />
     <Compile Include="Controllers\Report\Student\SirdContinuingEducationAndExchangeStudent108Controller.cs" />
@@ -409,6 +411,7 @@
     <Compile Include="Controllers\Report\Student\StatSuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatSystemRegistrationRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityDropOutStudentController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityAdjunctAssistantController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityRegistrationRateController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeDropOutStatusController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeSuspensionStatusController.cs" />
@@ -416,6 +419,7 @@
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdFullTeacherArrearsController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherNotRenewingReasonsController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
@@ -426,6 +430,7 @@
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherAppointedReasonsController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityPartTimeTeacherHourlyFeeController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByAgeController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByDegreeController.cs" />
@@ -2360,6 +2365,16 @@
     <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherNotRenewingReasonsFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherNotRenewingReasonsList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherAppointedReasonsFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherAppointedReasonsList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityPartTimeStipendSituationList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityPartTimeStipendSituationFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantPaymentAmountList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantPaymentAmountFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
