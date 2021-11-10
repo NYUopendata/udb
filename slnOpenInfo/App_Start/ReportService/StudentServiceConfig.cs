@@ -311,6 +311,29 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdUniversityGraudatedMasterAndDoctorateThesisDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityGraudatedMasterAndDoctorateThesisViewModel>), typeof(SirdUniversityGraudatedMasterAndDoctorateThesisService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityAdjunctAssistantViewModel>, ReadOnlyReportModel<SirdUniversityAdjunctAssistantViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityAdjunctAssistant, SirdUniversityAdjunctAssistant>();
+            container.RegisterType<ISirdUniversityAdjunctAssistantService, SirdUniversityAdjunctAssistantService>();
+            container.RegisterType<SirdUniversityAdjunctAssistantDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityAdjunctAssistantViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityAdjunctAssistantViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityAdjunctAssistantViewModel>), typeof(SirdUniversityAdjunctAssistantService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityPartTimeStipendSituationViewModel>, ReadOnlyReportModel<SirdUniversityPartTimeStipendSituationViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityPartTimeStipendSituation, SirdUniversityPartTimeStipendSituation>();
+            container.RegisterType<ISirdUniversityPartTimeStipendSituationService, SirdUniversityPartTimeStipendSituationService>();
+            container.RegisterType<SirdUniversityPartTimeStipendSituationDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityPartTimeStipendSituationViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityPartTimeStipendSituationViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityPartTimeStipendSituationViewModel>), typeof(SirdUniversityPartTimeStipendSituationService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityAdjunctAssistantPaymentAmountViewModel>, ReadOnlyReportModel<SirdUniversityAdjunctAssistantPaymentAmountViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityAdjunctAssistantPaymentAmount, SirdUniversityAdjunctAssistantPaymentAmount>();
+            container.RegisterType<ISirdUniversityAdjunctAssistantPaymentAmountService, SirdUniversityAdjunctAssistantPaymentAmountService>();
+            container.RegisterType<SirdUniversityAdjunctAssistantPaymentAmountDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>), typeof(SirdUniversityAdjunctAssistantPaymentAmountService));
+
+
         }
     }
 }

@@ -187,6 +187,20 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<StatUniversityPartTimeTeacherHourlyFeeViewModel>), typeof(ReadOnlyAppReportService<StatUniversityPartTimeTeacherHourlyFeeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatUniversityPartTimeTeacherHourlyFeeViewModel>), typeof(StatUniversityPartTimeTeacherHourlyFeeService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityAdjunctTeacherAppointedReasonsViewModel>, ReadOnlyReportModel<SirdUniversityAdjunctTeacherAppointedReasonsViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityAdjunctTeacherAppointedReasons, SirdUniversityAdjunctTeacherAppointedReasons>();
+            container.RegisterType<ISirdUniversityAdjunctTeacherAppointedReasonsService, SirdUniversityAdjunctTeacherAppointedReasonsService>();
+            container.RegisterType<SirdUniversityAdjunctTeacherAppointedReasonsDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityAdjunctTeacherAppointedReasonsViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityAdjunctTeacherAppointedReasonsViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityAdjunctTeacherAppointedReasonsViewModel>), typeof(SirdUniversityAdjunctTeacherAppointedReasonsService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityAdjunctTeacherNotRenewingReasonsViewModel>, ReadOnlyReportModel<SirdUniversityAdjunctTeacherNotRenewingReasonsViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<ISirdUniversityAdjunctTeacherNotRenewingReasons, SirdUniversityAdjunctTeacherNotRenewingReasons>();
+            container.RegisterType<ISirdUniversityAdjunctTeacherNotRenewingReasonsService, SirdUniversityAdjunctTeacherNotRenewingReasonsService>();
+            container.RegisterType<SirdUniversityAdjunctTeacherNotRenewingReasonsDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityAdjunctTeacherNotRenewingReasonsViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityAdjunctTeacherNotRenewingReasonsViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityAdjunctTeacherNotRenewingReasonsViewModel>), typeof(SirdUniversityAdjunctTeacherNotRenewingReasonsService));
+
         }
     }
 }
