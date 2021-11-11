@@ -16,7 +16,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeByPrivateDescription),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學期：",OpenDataShardDefinition.SemesterDescription),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"兼任教師類別：","")

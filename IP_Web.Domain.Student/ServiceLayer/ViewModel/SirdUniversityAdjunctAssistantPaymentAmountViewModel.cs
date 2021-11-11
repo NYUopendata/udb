@@ -36,7 +36,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "月領3,000元以下")]
         public int AWARD_COLLAR_3K { get; set; }
 
-        [Display(Name = "參與人數月領3,001~6,000元以下")]
+        [Display(Name = "月領3,001~6,000元以下")]
         public int AWARD_COLLAR_6K { get; set; }
         [Display(Name = "月領6,001~9,000元以下")]
         public int AWARD_COLLAR_9K { get; set; }
@@ -52,7 +52,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 
         [Display(Name = "月領3,000元以下")]
         public int LABOR_COLLAR_3K { get; set; }       
-        [Display(Name = "參與人數月領3,001~6,000元以下")]
+        [Display(Name = "月領3,001~6,000元以下")]
         public int LABOR_COLLAR_6K { get; set; }
         [Display(Name = "月領6,001~9,000元以下")]
         public int LABOR_COLLAR_9K { get; set; }

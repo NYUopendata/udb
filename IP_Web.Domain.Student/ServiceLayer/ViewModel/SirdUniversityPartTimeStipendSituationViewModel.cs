@@ -30,9 +30,13 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
+        [Display(Name = "助學金類別代碼")]
+        public string STIPENDS_TYPE_ID { get; set; }
         [Display(Name = "助學金類別")]
         public string STIPENDS_TYPE { get; set; }
 
+        [Display(Name = "助學方式代碼")]
+        public string STIPENDS_METHOD_ID { get; set; }
         [Display(Name = "助學方式")]
         public string STIPENDS_METHOD { get; set; }
 

@@ -32,6 +32,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public string UNIVERSITY_TYPE_NAME { get; set; }
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
+
+        [Display(Name = "兼任教師類別代碼")]
+        public string TEACH_TYPE_ID { get; set; }
         [Display(Name = "兼任教師類別")]
         public string TEACH_TYPE { get; set; }
 
@@ -110,6 +113,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
     
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
+
+
 
     }
 }

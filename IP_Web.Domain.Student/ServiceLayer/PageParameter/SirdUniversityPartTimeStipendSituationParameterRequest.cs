@@ -22,6 +22,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
         public string[] EduSystem { get; set; }
         public string UniversityId { get; set; }
 
-        public string[] AreaNation { get; set; }
+        public string[] StipendsType { get; set; }
+        public string[] StipendsMethod { get; set; }
+        
     }
 }

@@ -45,6 +45,8 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.StipendsTypeList = SystemComboBoxList.GetStipendsTypeList();
+            ViewBag.StipendsMethodList = SystemComboBoxList.GetStipendsMethodList();
 
             FormModel.Entity = new SirdUniversityPartTimeStipendSituationViewModel();
             if (InitialResult.InnerResults.Count == 0)

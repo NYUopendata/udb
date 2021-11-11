@@ -114,5 +114,33 @@ namespace OpenData.Models.ComBoBoxList
 
             return new SelectList(query, "Key", "Value");
         }
+
+        public static SelectList GetTeachTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "Y", "具本職兼任教師" },{ "N", "未具本職兼任教師" },     
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }  
+        public static SelectList GetStipendsTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "P", "工讀助學金" },{ "L", "生活助學金" },     
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+        public static SelectList GetStipendsMethodList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "A", "純助學型" },{ "L", "勞僱型" },{ "S", "附服務負擔型" }
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
     }
 }

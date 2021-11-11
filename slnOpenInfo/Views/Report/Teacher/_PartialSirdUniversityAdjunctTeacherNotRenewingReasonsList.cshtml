@@ -80,6 +80,9 @@
                         @Html.DisplayNameFor(model => model.Entity.ADJUNCT_TEACHER_TEACH)
                     </th>
                     <th id="@sWCAG_EmploymentPart" headers="@sWCAG_Employment" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TRANSFER_REGULAR_TEACHER)
+                    </th>
+                    <th id="@sWCAG_EmploymentPart" headers="@sWCAG_Employment" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.TRANSFER_OTHER_POST)
                     </th>
                     <th id="@sWCAG_EmploymentPart" headers="@sWCAG_Employment" class="text-center" style="vertical-align:middle">
@@ -124,7 +127,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td headers="@sWCAG_Year" colspan="23">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" colspan="24">無相關統計資料</td>
                         </tr>
                     }
                     else

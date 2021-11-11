@@ -23,5 +23,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
 
         public string EduSystemId { get; set; }
         public string UniversityId { get; set; }
+
+        public string[] Teachtype { get; set; }
     }
 }

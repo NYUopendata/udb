@@ -59,6 +59,14 @@
                 })
             </div>
         </div>
+
+        <hr />
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="ddlTeachtype">兼任教師類別：</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("ddlTeachtype", ViewBag.TeachtypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_actions_box = "true", @title = "請選擇" })
+            </div>
+        </div>
         <hr />
         <div class="form-group">
             <div class="col-sm-10 pull-right">
@@ -149,6 +157,7 @@
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
+        var teachtype = $('#ddlTeachtype').selectpicker('val');  
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
@@ -156,6 +165,7 @@
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
+            , Teachtype: teachtype
             , PageSize: pageSize
             , PageNumber: pagenumber
         });
