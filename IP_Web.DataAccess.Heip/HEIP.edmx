@@ -6517,7 +6517,9 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="STIPENDS_TYPE_ID" />
             <PropertyRef Name="STIPENDS_TYPE" />
+            <PropertyRef Name="STIPENDS_METHOD_ID" />
             <PropertyRef Name="STIPENDS_METHOD" />
             <PropertyRef Name="PARTICIPANTS" />
             <PropertyRef Name="AMOUNT_RECEIVED" />
@@ -6531,7 +6533,9 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="STIPENDS_TYPE_ID" Type="varchar" MaxLength="14" Nullable="false" />
           <Property Name="STIPENDS_TYPE" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="STIPENDS_METHOD_ID" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="STIPENDS_METHOD" Type="varchar" MaxLength="8" Nullable="false" />
           <Property Name="PARTICIPANTS" Type="int" Nullable="false" />
           <Property Name="AMOUNT_RECEIVED" Type="int" Nullable="false" />
@@ -8707,6 +8711,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
             <PropertyRef Name="ADJUNCT_TEACHER" />
             <PropertyRef Name="RENEW" />
@@ -8723,6 +8728,7 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="TEACHER_TYPE_ID" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ADJUNCT_TEACHER" Type="int" Nullable="false" />
           <Property Name="RENEW" Type="int" Nullable="false" />
@@ -8744,6 +8750,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
             <PropertyRef Name="SINGLE_SEMESTER" />
             <PropertyRef Name="NO_CLASS" />
@@ -8774,6 +8781,7 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="TEACHER_TYPE_ID" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="SINGLE_SEMESTER" Type="int" Nullable="false" />
           <Property Name="NO_CLASS" Type="int" Nullable="false" />
@@ -12153,7 +12161,9 @@
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_TYPE_ID] AS [STIPENDS_TYPE_ID], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_TYPE] AS [STIPENDS_TYPE], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_METHOD_ID] AS [STIPENDS_METHOD_ID], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_METHOD] AS [STIPENDS_METHOD], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PARTICIPANTS] AS [PARTICIPANTS], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[AMOUNT_RECEIVED] AS [AMOUNT_RECEIVED], 
@@ -13565,6 +13575,7 @@
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[TEACHER_TYPE_ID] AS [TEACHER_TYPE_ID], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[TEACHER_TYPE] AS [TEACHER_TYPE], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[ADJUNCT_TEACHER] AS [ADJUNCT_TEACHER], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW].[RENEW] AS [RENEW], 
@@ -13585,6 +13596,7 @@
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[TEACHER_TYPE_ID] AS [TEACHER_TYPE_ID], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[TEACHER_TYPE] AS [TEACHER_TYPE], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[SINGLE_SEMESTER] AS [SINGLE_SEMESTER], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[NO_CLASS] AS [NO_CLASS], 
@@ -25572,7 +25584,9 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="STIPENDS_TYPE_ID" />
             <PropertyRef Name="STIPENDS_TYPE" />
+            <PropertyRef Name="STIPENDS_METHOD_ID" />
             <PropertyRef Name="STIPENDS_METHOD" />
             <PropertyRef Name="PARTICIPANTS" />
             <PropertyRef Name="AMOUNT_RECEIVED" />
@@ -25586,7 +25600,9 @@
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="STIPENDS_TYPE_ID" Type="String" Nullable="false" MaxLength="14" FixedLength="false" Unicode="false" />
           <Property Name="STIPENDS_TYPE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="STIPENDS_METHOD_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="STIPENDS_METHOD" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
           <Property Name="PARTICIPANTS" Type="Int32" Nullable="false" />
           <Property Name="AMOUNT_RECEIVED" Type="Int32" Nullable="false" />
@@ -25603,6 +25619,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
             <PropertyRef Name="ADJUNCT_TEACHER" />
             <PropertyRef Name="RENEW" />
@@ -25619,6 +25636,7 @@
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="ADJUNCT_TEACHER" Type="Int32" Nullable="false" />
           <Property Name="RENEW" Type="Int32" Nullable="false" />
@@ -25638,6 +25656,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
             <PropertyRef Name="SINGLE_SEMESTER" />
             <PropertyRef Name="NO_CLASS" />
@@ -25668,6 +25687,7 @@
           <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="SINGLE_SEMESTER" Type="Int32" Nullable="false" />
           <Property Name="NO_CLASS" Type="Int32" Nullable="false" />
@@ -34516,7 +34536,9 @@
                 <ScalarProperty Name="AMOUNT_RECEIVED" ColumnName="AMOUNT_RECEIVED" />
                 <ScalarProperty Name="PARTICIPANTS" ColumnName="PARTICIPANTS" />
                 <ScalarProperty Name="STIPENDS_METHOD" ColumnName="STIPENDS_METHOD" />
+                <ScalarProperty Name="STIPENDS_METHOD_ID" ColumnName="STIPENDS_METHOD_ID" />
                 <ScalarProperty Name="STIPENDS_TYPE" ColumnName="STIPENDS_TYPE" />
+                <ScalarProperty Name="STIPENDS_TYPE_ID" ColumnName="STIPENDS_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
@@ -34538,6 +34560,7 @@
                 <ScalarProperty Name="RENEW" ColumnName="RENEW" />
                 <ScalarProperty Name="ADJUNCT_TEACHER" ColumnName="ADJUNCT_TEACHER" />
                 <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="TEACHER_TYPE_ID" ColumnName="TEACHER_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
@@ -34572,6 +34595,7 @@
                 <ScalarProperty Name="NO_CLASS" ColumnName="NO_CLASS" />
                 <ScalarProperty Name="SINGLE_SEMESTER" ColumnName="SINGLE_SEMESTER" />
                 <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="TEACHER_TYPE_ID" ColumnName="TEACHER_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />

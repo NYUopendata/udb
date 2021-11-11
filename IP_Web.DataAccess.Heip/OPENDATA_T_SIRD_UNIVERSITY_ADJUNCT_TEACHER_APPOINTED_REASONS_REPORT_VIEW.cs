@@ -21,6 +21,7 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
+        public string TEACHER_TYPE_ID { get; set; }
         public string TEACHER_TYPE { get; set; }
         public int ADJUNCT_TEACHER { get; set; }
         public int RENEW { get; set; }
