@@ -29,7 +29,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                  .AddSubDefinition(11,DefinitionNodeType.Sub,"3.	附服務負擔型：係指學校提供獎助學金予學生，且要求領取獎助金者得參與校內服務學習活動據以回饋，屬附負擔給付性質。")
                 ,
                      new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"參與人數：","係依助學金類別及助學方式等類別呈現之人數。"),
-                      new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"每位學生月平均之領取金額與服務(工作)時數：","每位學生月平均【領取金額】、【服務(工作)時數】等資料，其說明如下：")
+                      new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"每位學生月平均之領取金額與服務(工作)時數：","")
+                 .AddSubDefinition(6,DefinitionNodeType.Sub,"每位學生月平均【領取金額】、【服務(工作)時數】等資料，其說明如下：")
                  .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	月平均領取金額：「勞僱型、附服務負擔型」之每月平均領取金額，以每位學生實際領取金額（不包括學生負擔勞健保費用、雇主負擔金額等）/工作月數之平均值。")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2.	月平均服務(工作)時數：工讀助學金及生活助學金之「勞僱型、附服務負擔型」之每位學生月平均服務(工作)時數，其月平均時數以各類別之總工作時數/總工作月數計算。"),
                 new OpenDataDefinition().BuildRootNode(11 , DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「校21. 學校執行「工讀及生活」助學金情形」、【教育部技職司技專校院校務資料庫】之「表7-9學校執行「工讀及生活」助學金情形」產出，並由【教育部高教司】、【教育部技職司】彙整提供，並以每年10月統計前一學年度資料。"),
