@@ -97,7 +97,7 @@ namespace ImportExcel.OpenData.Student
             {
                 DataRow dr = insertDataTable.NewRow();
                 dr["ACADEMIC_YEAR"] = data.Year.Value;
-                dr["UNIVERSITY_KEY"] = data.University;
+                dr["UNIVERSITY_KEY"] = data.University.Key;
                 dr["COLLEGE_NAME"] = data.Unit.College;
                 dr["ISCED_ID"] = data.Unit.ISCED;
                 dr["DEPARTMENT_NAME"] = data.Unit.Name;
@@ -192,7 +192,7 @@ namespace ImportExcel.OpenData.Student
             }
             requirementList.Validate();
             requirementList.CreateExcelFile();
-            //Execute(requirementList.Rows);
+            Execute(requirementList.Rows);
             return true;
         }
 

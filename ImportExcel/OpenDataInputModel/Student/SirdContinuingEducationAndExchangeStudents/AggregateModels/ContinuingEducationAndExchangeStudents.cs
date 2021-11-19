@@ -67,5 +67,27 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             AddError(Male.Validate());
             AddError(Female.Validate());
         }
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Period.Year.Value;
+            yield return Period.Semester;
+            yield return University.Id;
+            yield return University.Name;
+            yield return Unit.College;
+            yield return Unit.Department.ISCED;
+            yield return Unit.Department.Name;
+            yield return EducationSystem.Id;
+            yield return EducationSystem.Name;
+            yield return Nation.Id;
+            yield return Nation.Name;
+            yield return Organize.ChineseName;
+            yield return Organize.EnglishName;
+            yield return Category.Id;
+            yield return Category.Name;
+            yield return LearnChinese.Value;
+            yield return Male.Value;
+            yield return Female.Value;
+        }
     }
 }

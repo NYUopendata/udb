@@ -276,8 +276,49 @@
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\StudyProgramingSituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
+    <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.Designer.cs">
+      <DependentUpon>FrmSirdStudyProgramingSituation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmFullTimeTeacherArrears.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmFullTimeTeacherArrears.Designer.cs">
+      <DependentUpon>FrmFullTimeTeacherArrears.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.Designer.cs">
+      <DependentUpon>FrmSirdPartTimeTeacherHourlyFare.cs</DependentUpon>
+    </Compile>
     <Compile Include="Queries\EduSystemQuerySerivce.cs" />
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
+    <Compile Include="Queries\ErrorExport\AbstractErrorItem.cs" />
+    <Compile Include="Queries\ErrorExport\AdminManagerInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportDepartment.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportEduSystem.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportManager.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportTeacher.cs" />
+    <Compile Include="Queries\ErrorExport\CollegeNotHaveManager.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentTeacherInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentManagerInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentNotHaveManager.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentWebAddress.cs" />
+    <Compile Include="Queries\ErrorExport\EduSystemInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\ErrorUniversityViewModel.cs" />
+    <Compile Include="Queries\ErrorExport\ExpertiseErrorViewModel.cs" />
+    <Compile Include="Queries\ErrorExport\IErrorExport.cs" />
+    <Compile Include="Queries\ErrorExport\UnitInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\UnitTeacherInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\UnitWebAddressError.cs" />
+    <Compile Include="Queries\ErrorExport\UniversityWebAddressError.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />
@@ -878,7 +919,9 @@
     </Compile>
     <Compile Include="Queries.cs" />
     <Compile Include="Queries\PeriodQuerySerivce.cs" />
+    <Compile Include="Queries\ErrorExport\UlistErrorQueries.cs" />
     <Compile Include="Queries\UniversityQuerySerivce.cs" />
+    <Compile Include="Queries\UserQueries.cs" />
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
     <Compile Include="StatService\FrmStatISCED_FService.cs">
       <SubType>Form</SubType>
@@ -1587,6 +1630,18 @@
     </Compile>
     <Compile Include="StatExternalInputModel\StatISCED_F.cs" />
     <Compile Include="StudentTable.cs" />
+    <Compile Include="Ulist\FrmUlistErrorExport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmUlistErrorExport.Designer.cs">
+      <DependentUpon>FrmUlistErrorExport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ulist\FrmWebAddressError.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmWebAddressError.Designer.cs">
+      <DependentUpon>FrmWebAddressError.cs</DependentUpon>
+    </Compile>
     <Compile Include="Ulist\UlistDataTable.cs" />
     <Compile Include="Univerty.cs" />
     <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />

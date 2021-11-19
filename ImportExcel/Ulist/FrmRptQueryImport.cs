@@ -168,7 +168,7 @@ namespace ImportExcel
                 switch (SheetName)
                 {
                     case "學校":
-                        ulist.AddUniversity(headers, values);
+                        //ulist.AddUniversity(headers, values);
                         AddUniversity(dataRow, headerRow);
                         break;
 
@@ -823,6 +823,7 @@ namespace ImportExcel
             objTeacher.AGENT_NAME = AgentName == string.Empty ? "無" : AgentName;
 
             bool Teacher_Not_Find = false;
+            string errorMessage = string.Empty;
             if (Unit.Equals("Department"))
             {
                 if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
@@ -837,6 +838,7 @@ namespace ImportExcel
                             {
                                 UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
                                 Teacher_Not_Find = true;
+                                errorMessage = "學系資料無此學系";
                             }
                         }
                     }
@@ -858,6 +860,7 @@ namespace ImportExcel
                         {
                             UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
                             Teacher_Not_Find = true;
+                            errorMessage = "學系資料無此學院";
                         }
                     }
                 }

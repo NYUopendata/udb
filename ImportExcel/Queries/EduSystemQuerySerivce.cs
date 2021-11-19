@@ -51,11 +51,11 @@ namespace ImportExcel.Queries
         private void Initial()
         {
             _eduSystemList = new List<EduSystemViewModel>();
-            string SQL = $@"SELECT SYSTEM_DET_KEY as key,SCHOOL_SYSTEM as id,SYSTEM_NAME as name FROM SYS_SYSTEM_DET SD";
+            string SQL = $@"SELECT SYSTEM_DET_KEY as sys_key,SCHOOL_SYSTEM as id,SYSTEM_NAME as name FROM SYS_SYSTEM_DET SD";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             foreach (DataRow dr in dt.Rows)
             {
-                _eduSystemList.Add(new EduSystemViewModel(dr["key"].ToString(), dr["id"].ToString(), dr["name"].ToString()));
+                _eduSystemList.Add(new EduSystemViewModel(dr["sys_key"].ToString(), dr["id"].ToString(), dr["name"].ToString()));
             }
         }
 

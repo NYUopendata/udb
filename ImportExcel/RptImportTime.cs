@@ -376,6 +376,16 @@ namespace ImportExcel
                     SirdRegularTeacherPromotionStatistics.ProcessSummary();
                     break;
 
+                case "SirdPartTimeTeacherHourlyFare":
+                    FrmSirdPartTimeTeacherHourlyFare SirdPartTimeTeacherHourlyFare = new FrmSirdPartTimeTeacherHourlyFare();
+                    SirdPartTimeTeacherHourlyFare.ProcessSummary();
+                    break;
+
+                case "SirdFullTimeTeacherArrears":
+                    FrmFullTimeTeacherArrears SirdFullTimeTeacherArrears = new FrmFullTimeTeacherArrears();
+                    SirdFullTimeTeacherArrears.ProcessSummary();
+                    break;
+
                 case "SirdDirectorAndSupervisorList":
                     FrmSirdDirectorAndSupervisorList SirdDirectorAndSupervisorList = new FrmSirdDirectorAndSupervisorList();
                     SirdDirectorAndSupervisorList.ProcessSummary();
@@ -420,6 +430,10 @@ namespace ImportExcel
                     FrmSirdGraudatedMasterAndDoctorateThesis SirdGraudatedMasterAndDoctorateThesis = new FrmSirdGraudatedMasterAndDoctorateThesis();
                     SirdGraudatedMasterAndDoctorateThesis.ProcessSummary();
                     break;
+                case "SirdStudyProgramingSituation":
+                    FrmSirdStudyProgramingSituation SirdStudyProgramingSituation = new FrmSirdStudyProgramingSituation();
+                    SirdStudyProgramingSituation.ProcessSummary();
+                    break;
 
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
@@ -449,6 +463,15 @@ namespace ImportExcel
                 case "MoeLectureInfo":
                     FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo();
                     MoeLectureInfo.ProcessSummary();
+                    break;
+
+                case "UlistErrorExport":
+                    FrmUlistErrorExport UlistErrorExport = new FrmUlistErrorExport();
+                    UlistErrorExport.ProcessSummary();
+                    break;
+                case "UlistWebAddressExport":
+                    FrmWebAddressError WebAddressError = new FrmWebAddressError();
+                    WebAddressError.ProcessSummary();
                     break;
 
                 case "MOE_TUITION_REMISSION":

@@ -53,7 +53,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 Period.FromString(dto.Year, dto.Semester, _periodQuery),
                 UniversityInfo.FromString(dto.UniversityId, _universityQuery),
                 AcademicUnit.FromString(dto.College, dto.DepartmentId, dto.DepartmentName),
-                EduSystem.FromId(dto.EducationSystemId, _eduSystemQuery),
+                string.IsNullOrEmpty(dto.EducationSystemId)==true? EduSystem.FromName(dto.EducationSystemName, _eduSystemQuery) : EduSystem.FromId(dto.EducationSystemId, _eduSystemQuery),
                 Nation.FromString(dto.NationId,dto.NationName),
                 CooperationOrganize.FromString(dto.OrganizeChineseName, dto.OrganizeEnglishName),
                 ExchangeCategory.FromString(dto.Category),

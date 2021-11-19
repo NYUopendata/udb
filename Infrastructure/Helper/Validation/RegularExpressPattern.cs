@@ -14,9 +14,9 @@ namespace Infrastructure.Helper.Validation
 
         public const string DateTimeNumberFormat = @"^\d{5}$";
 
-        public const string AdDateTimeFormat = @"^((19|20)?[0-9]{2}[- \/.](0?[1-9]|1[012])[- \/.](0?[1-9]|[12][0-9]|3[01]))*$";
+        public const string AdDateTimeFormat = @"(?<year>(^(19|20)?[0-9]{2}))[- \/.](?<month>(0?[1-9]|1[012]))[- \/.](?<date>(0?[1-9]|[12][0-9]|3[01]))*$";
 
-        public const string ROCDateTimeFormat = @"(^1[0-9]{2}|^9[0-9])[.|\/|-]?(1[0-2]|0[1-9]{1,2})[.|\/|-]?(0[0-9]{1}|[12][0-9]|3[01])";
+        public const string ROCDateTimeFormat = @"(?<year>^1[0-9]{2}|^9[0-9]|^8[0-9])[.|\/|-]?(?<month>1[0-2]|0?[1-9]{1,2})[.|\/|-]?(?<date>0?[0-9]{1}|[12][0-9]|3[01])";
 
         public const string ROCTelecomEncodeFormat = @"(^02)([0-9]{8})|^03[0-9]{7}|^037[0-9]{6}|(^042|^043)[0-9]{7}|(^047|^048)[0-9]{6}|(^049)([0-9]{7})|(^05)([0-9]{7})|(^06)([0-9]{7})|(^07)([0-9]{7})|(^089)([0-9]{6})|(^08)([0-9]{7})|(^082)([0-9]{6})";
 

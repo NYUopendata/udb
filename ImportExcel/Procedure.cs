@@ -127,6 +127,11 @@ namespace ImportExcel
                     /// 畢業碩、博士學位論文資料
                     /// </summary>
                     public const string SirdGraudatedMasterAndDoctorateThesis = "SirdGraudatedMasterAndDoctorateThesis";
+
+                    /// <summary>
+                    /// 學生修讀程式設計課程情形
+                    /// </summary>
+                    public const string SirdStudyProgramingSituation = "SirdStudyProgramingSituation";
                 }
 
                 public struct StuDB
@@ -178,6 +183,16 @@ namespace ImportExcel
                     /// 專任教師升等通過人數及其通過比率
                     /// </summary>
                     public const string SirdRegularTeacherPromotionStatistics = "SirdRegularTeacherPromotionStatistics";
+
+                    /// <summary>
+                    /// 私立學校兼任教師鐘點費
+                    /// </summary>
+                    public const string SirdPartTimeTeacherHourlyFare = "SirdPartTimeTeacherHourlyFare";
+
+                    /// <summary>
+                    /// 專任教師積欠薪資情形
+                    /// </summary>
+                    public const string SirdFullTimeTeacherArrears = "SirdFullTimeTeacherArrears";
                 }
 
                 public struct Stat
@@ -797,6 +812,9 @@ namespace ImportExcel
         public const string Query_TeacherImport = "QTI";
         public const string Query_TeacherImportExpertiseDifferent = "QTIED";
         public const string SYS_B_POSTAL_CODE = "SYS_B_POSTAL_CODE";
+
+        public const string UlistErrorExport = "UlistErrorExport";
+        public const string UlistWebAddressExport = "UlistWebAddressExport";
 
         #endregion 一覽表
     }

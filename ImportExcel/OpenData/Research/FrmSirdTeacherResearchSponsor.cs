@@ -125,10 +125,6 @@ namespace ImportExcel.OpenData
                 #region Cell填值
                 fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.ToString()).ToArray());
                 #endregion Cell填值
-               
-                //if (objRequirement.SponsorList.Any(x => x.DOLLAR < 0))
-                //    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學系代碼：{objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},計畫名稱：{objRequirement.PROJECT_NAME},金額負數");
-                
                 //requirementList.Add(objRequirement);
             }
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
@@ -155,6 +151,9 @@ namespace ImportExcel.OpenData
             foreach (var data in dataList)
             {
                 DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
+                if (data.Sponsors.Any(x => x.Dollar < 0))
+                    Console.WriteLine($"學校代碼：{data.UniversityId},學校名稱：{data.UniversityName},學系代碼：{data.DepartmentName},學系名稱：{data.DepartmentName},計畫名稱：{data.ProjectName},金額負數");
+
                 foreach (var item in data.Sponsors)
                 {
                     DataRow dr = insertDataTable.NewRow();

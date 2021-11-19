@@ -31,6 +31,8 @@
             this.btnExit = new System.Windows.Forms.Button();
             this.button44 = new System.Windows.Forms.Button();
             this.tabPage9 = new System.Windows.Forms.TabPage();
+            this.button146 = new System.Windows.Forms.Button();
+            this.button145 = new System.Windows.Forms.Button();
             this.button113 = new System.Windows.Forms.Button();
             this.button87 = new System.Windows.Forms.Button();
             this.button46 = new System.Windows.Forms.Button();
@@ -176,6 +178,10 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button144 = new System.Windows.Forms.Button();
+            this.button143 = new System.Windows.Forms.Button();
+            this.button142 = new System.Windows.Forms.Button();
+            this.button141 = new System.Windows.Forms.Button();
             this.button137 = new System.Windows.Forms.Button();
             this.button136 = new System.Windows.Forms.Button();
             this.button135 = new System.Windows.Forms.Button();
@@ -251,7 +257,6 @@
             this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button141 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -294,6 +299,8 @@
             // 
             // tabPage9
             // 
+            this.tabPage9.Controls.Add(this.button146);
+            this.tabPage9.Controls.Add(this.button145);
             this.tabPage9.Controls.Add(this.button113);
             this.tabPage9.Controls.Add(this.button87);
             this.tabPage9.Controls.Add(this.button46);
@@ -308,6 +315,26 @@
             this.tabPage9.TabIndex = 8;
             this.tabPage9.Text = "一覽表";
             this.tabPage9.UseVisualStyleBackColor = true;
+            // 
+            // button146
+            // 
+            this.button146.Location = new System.Drawing.Point(0, 423);
+            this.button146.Name = "button146";
+            this.button146.Size = new System.Drawing.Size(176, 54);
+            this.button146.TabIndex = 35;
+            this.button146.Text = "產出網址錯誤報告(以學校區分)";
+            this.button146.UseVisualStyleBackColor = true;
+            this.button146.Click += new System.EventHandler(this.button146_Click);
+            // 
+            // button145
+            // 
+            this.button145.Location = new System.Drawing.Point(3, 363);
+            this.button145.Name = "button145";
+            this.button145.Size = new System.Drawing.Size(176, 54);
+            this.button145.TabIndex = 34;
+            this.button145.Text = "產出錯誤報告(含網址錯誤)-以學校區分";
+            this.button145.UseVisualStyleBackColor = true;
+            this.button145.Click += new System.EventHandler(this.button145_Click);
             // 
             // button113
             // 
@@ -1877,6 +1904,9 @@
             // 
             // tabPage13
             // 
+            this.tabPage13.Controls.Add(this.button144);
+            this.tabPage13.Controls.Add(this.button143);
+            this.tabPage13.Controls.Add(this.button142);
             this.tabPage13.Controls.Add(this.button141);
             this.tabPage13.Controls.Add(this.button137);
             this.tabPage13.Controls.Add(this.button136);
@@ -1916,6 +1946,52 @@
             this.tabPage13.TabIndex = 12;
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
+            // 
+            // button144
+            // 
+            this.button144.BackColor = System.Drawing.Color.Transparent;
+            this.button144.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button144.Location = new System.Drawing.Point(236, 562);
+            this.button144.Name = "button144";
+            this.button144.Size = new System.Drawing.Size(230, 50);
+            this.button144.TabIndex = 100;
+            this.button144.Text = "學生修讀程式設計課程情形";
+            this.button144.UseVisualStyleBackColor = false;
+            this.button144.Click += new System.EventHandler(this.button144_Click);
+            // 
+            // button143
+            // 
+            this.button143.BackColor = System.Drawing.Color.Transparent;
+            this.button143.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button143.Location = new System.Drawing.Point(233, 227);
+            this.button143.Name = "button143";
+            this.button143.Size = new System.Drawing.Size(227, 50);
+            this.button143.TabIndex = 99;
+            this.button143.Text = "私立學校專任教師積欠薪資情形";
+            this.button143.UseVisualStyleBackColor = false;
+            this.button143.Click += new System.EventHandler(this.button143_Click);
+            // 
+            // button142
+            // 
+            this.button142.BackColor = System.Drawing.Color.Transparent;
+            this.button142.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.button142.Location = new System.Drawing.Point(236, 171);
+            this.button142.Name = "button142";
+            this.button142.Size = new System.Drawing.Size(227, 50);
+            this.button142.TabIndex = 98;
+            this.button142.Text = "教13.私立學校兼任教師鐘點費";
+            this.button142.UseVisualStyleBackColor = false;
+            this.button142.Click += new System.EventHandler(this.button142_Click);
+            // 
+            // button141
+            // 
+            this.button141.Location = new System.Drawing.Point(3, 562);
+            this.button141.Name = "button141";
+            this.button141.Size = new System.Drawing.Size(227, 50);
+            this.button141.TabIndex = 97;
+            this.button141.Text = "109新增畢業碩、博士學位論文資料-以「系(所)」統計";
+            this.button141.UseVisualStyleBackColor = true;
+            this.button141.Click += new System.EventHandler(this.button141_Click);
             // 
             // button137
             // 
@@ -2738,16 +2814,6 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button141
-            // 
-            this.button141.Location = new System.Drawing.Point(3, 562);
-            this.button141.Name = "button141";
-            this.button141.Size = new System.Drawing.Size(227, 50);
-            this.button141.TabIndex = 97;
-            this.button141.Text = "109新增畢業碩、博士學位論文資料-以「系(所)」統計";
-            this.button141.UseVisualStyleBackColor = true;
-            this.button141.Click += new System.EventHandler(this.button141_Click);
-            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -3004,5 +3070,10 @@
         private System.Windows.Forms.Button button139;
         private System.Windows.Forms.Button button140;
         private System.Windows.Forms.Button button141;
+        private System.Windows.Forms.Button button142;
+        private System.Windows.Forms.Button button143;
+        private System.Windows.Forms.Button button144;
+        private System.Windows.Forms.Button button145;
+        private System.Windows.Forms.Button button146;
     }
 }
