@@ -15,28 +15,29 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public int SEMESTER { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string PREPAREDBY { get; set; }
+        public string OFFICIAL_POST_ID { get; set; }
+        public string OFFICIAL_POST { get; set; }
         public string DEGREE { get; set; }
+        public string DEGREE_NAME { get; set; }
         public Nullable<int> TOTAL { get; set; }
-        public int PROFESSOR { get; set; }
-        public int ASSOCIATE_PROFESSOR { get; set; }
-        public int ASSISTANT_PROFESSOR { get; set; }
-        public int LECTURER { get; set; }
-        public int PROJECT_PROFESSOR { get; set; }
-        public int PROJECT_ASSOCIATE_PROFESSOR { get; set; }
-        public int PROJECT_ASSISTANT_PROFESSOR { get; set; }
-        public int PROJECT_LECTURER { get; set; }
-        public int TECHNOLOGY_PROFESSOR { get; set; }
-        public int TECHNOLOGY_ASSOCIATE_PROFESSOR { get; set; }
-        public int TECHNOLOGY_ASSISTANT_PROFESSOR { get; set; }
-        public int TECHNOLOGY_LECTURER { get; set; }
+        public Nullable<int> PROFESSOR { get; set; }
+        public Nullable<int> ASSOCIATE_PROFESSOR { get; set; }
+        public Nullable<int> asASSISTANT_PROFESSOR { get; set; }
+        public Nullable<int> LECTURER { get; set; }
+        public Nullable<int> PROJECT_PROFESSOR { get; set; }
+        public Nullable<int> PROJECT_ASSOCIATE_PROFESSOR { get; set; }
+        public Nullable<int> PROJECT_ASSISTANT_PROFESSOR { get; set; }
+        public Nullable<int> PROJECT_LECTURER { get; set; }
+        public Nullable<int> TECHNOLOGY_PROFESSOR { get; set; }
+        public Nullable<int> TECHNOLOGY_ASSOCIATE_PROFESSOR { get; set; }
+        public Nullable<int> TECHNOLOGY_ASSISTANT_PROFESSOR { get; set; }
+        public Nullable<int> TECHNOLOGY_LECTURER { get; set; }
         public Nullable<int> OTHER { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

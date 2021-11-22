@@ -867,9 +867,51 @@
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_110_PRODUCTION.dbo.SIRD_TEACHER_STATISTICS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="SIRD_TEACHER_STATISTICS">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
           </Key>
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="TEACHER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -1199,9 +1241,29 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="FOREIGN_REGISTER_COUNT" Type="int" />
         </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_110_PRODUCTION.dbo.STAT_TEACHER_STATISTICS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STAT_TEACHER_STATISTICS">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
           </Key>
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="STAT_TEACHER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -9037,52 +9099,40 @@
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
             <PropertyRef Name="BUILD_TYPE_ID" />
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_ID" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
             <PropertyRef Name="AGE" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="SEMESTER" Type="int" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="PREPAREDBY" Type="varchar" MaxLength="8" Nullable="false" />
-          <Property Name="AGE" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="OFFICIAL_POST_ID" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="OFFICIAL_POST" Type="varchar" MaxLength="6" />
+          <Property Name="AGE" Type="int" Nullable="false" />
+          <Property Name="AGE_NAME" Type="varchar" MaxLength="14" />
           <Property Name="TOTAL" Type="int" />
-          <Property Name="PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="LECTURER" Type="int" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="int" Nullable="false" />
+          <Property Name="PROFESSOR" Type="int" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="LECTURER" Type="int" />
+          <Property Name="PROJECT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_LECTURER" Type="int" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="int" />
           <Property Name="OTHER" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -9092,52 +9142,41 @@
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
             <PropertyRef Name="BUILD_TYPE_ID" />
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_ID" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
             <PropertyRef Name="DEGREE" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
+            <PropertyRef Name="DEGREE_NAME" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
-          <Property Name="SEMESTER" Type="int" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="PREPAREDBY" Type="varchar" MaxLength="8" Nullable="false" />
-          <Property Name="DEGREE" Type="varchar" MaxLength="6" Nullable="false" />
+          <Property Name="OFFICIAL_POST_ID" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="OFFICIAL_POST" Type="varchar" MaxLength="6" />
+          <Property Name="DEGREE" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="DEGREE_NAME" Type="varchar" MaxLength="6" Nullable="false" />
           <Property Name="TOTAL" Type="int" />
-          <Property Name="PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="LECTURER" Type="int" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="int" Nullable="false" />
+          <Property Name="PROFESSOR" Type="int" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="LECTURER" Type="int" />
+          <Property Name="PROJECT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_LECTURER" Type="int" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="int" />
           <Property Name="OTHER" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -9152,19 +9191,7 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_ID" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -9175,20 +9202,21 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="PREPAREDBY" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="OFFICIAL_POST_ID" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="OFFICIAL_POST" Type="varchar" MaxLength="6" />
           <Property Name="TOTAL" Type="int" />
-          <Property Name="PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="LECTURER" Type="int" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="int" Nullable="false" />
+          <Property Name="PROFESSOR" Type="int" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="LECTURER" Type="int" />
+          <Property Name="PROJECT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="PROJECT_LECTURER" Type="int" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="int" />
           <Property Name="OTHER" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -10865,7 +10893,6 @@
           <EntitySet Name="SIRD_INTELLECTUAL_PROPERTY_STATISTICS" EntityType="Self.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS" EntityType="Self.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SIRD_STUDY_SITUATION_STATISTICS" EntityType="Self.SIRD_STUDY_SITUATION_STATISTICS" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="SIRD_TEACHER_STATISTICS" EntityType="Self.SIRD_TEACHER_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SSYS_COMBOBOX_LIST" EntityType="Self.SSYS_COMBOBOX_LIST" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SSYS_COMBOBOX_LIST_TYPE" EntityType="Self.SSYS_COMBOBOX_LIST_TYPE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SSYS_COMBOBOX_LIST_TYPE_LOG" EntityType="Self.SSYS_COMBOBOX_LIST_TYPE_LOG" Schema="dbo" store:Type="Tables" />
@@ -10878,7 +10905,6 @@
           <EntitySet Name="STAT_STUDENT_STATISTICS" EntityType="Self.STAT_STUDENT_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STAT_SUSPEND_STUDENT_STATISTICS" EntityType="Self.STAT_SUSPEND_STUDENT_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STAT_SYSTEM_REGISTRATION_RATE_STATISTICS" EntityType="Self.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="STAT_TEACHER_STATISTICS" EntityType="Self.STAT_TEACHER_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS" EntityType="Self.STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS" EntityType="Self.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS" EntityType="Self.STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS" Schema="dbo" store:Type="Tables" />
@@ -11113,6 +11139,79 @@
     [SCHOOLACTIVE].[展演活動開始日期] AS [展演活動開始日期], 
     [SCHOOLACTIVE].[展演活動結束日期] AS [展演活動結束日期]
     FROM [dbo].[SCHOOLACTIVE] AS [SCHOOLACTIVE]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="SIRD_TEACHER_STATISTICS" EntityType="Self.SIRD_TEACHER_STATISTICS" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [SIRD_TEACHER_STATISTICS].[RPT_SEQ] AS [RPT_SEQ], 
+    [SIRD_TEACHER_STATISTICS].[TEACHER_KEY] AS [TEACHER_KEY], 
+    [SIRD_TEACHER_STATISTICS].[TEACHER_SERIAL_KEY] AS [TEACHER_SERIAL_KEY], 
+    [SIRD_TEACHER_STATISTICS].[RPT_MST_KEY] AS [RPT_MST_KEY], 
+    [SIRD_TEACHER_STATISTICS].[DATA_SOURCE] AS [DATA_SOURCE], 
+    [SIRD_TEACHER_STATISTICS].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [SIRD_TEACHER_STATISTICS].[EXTERNAL_TEACHER_ID] AS [EXTERNAL_TEACHER_ID], 
+    [SIRD_TEACHER_STATISTICS].[NAME] AS [NAME], 
+    [SIRD_TEACHER_STATISTICS].[GENDER] AS [GENDER], 
+    [SIRD_TEACHER_STATISTICS].[BIRTH_DATE] AS [BIRTH_DATE], 
+    [SIRD_TEACHER_STATISTICS].[NATION] AS [NATION], 
+    [SIRD_TEACHER_STATISTICS].[POSITION] AS [POSITION], 
+    [SIRD_TEACHER_STATISTICS].[ISCED_ID] AS [ISCED_ID], 
+    [SIRD_TEACHER_STATISTICS].[EXTERNAL_DEPARTMENT_ID] AS [EXTERNAL_DEPARTMENT_ID], 
+    [SIRD_TEACHER_STATISTICS].[HOST_HIRES_ID] AS [HOST_HIRES_ID], 
+    [SIRD_TEACHER_STATISTICS].[HOST_HIRES] AS [HOST_HIRES], 
+    [SIRD_TEACHER_STATISTICS].[GATHERS_HIRES_ID] AS [GATHERS_HIRES_ID], 
+    [SIRD_TEACHER_STATISTICS].[GATHERS_HIRES] AS [GATHERS_HIRES], 
+    [SIRD_TEACHER_STATISTICS].[TEACHER_KIND] AS [TEACHER_KIND], 
+    [SIRD_TEACHER_STATISTICS].[SUBJECT_CLASSIFICATION] AS [SUBJECT_CLASSIFICATION], 
+    [SIRD_TEACHER_STATISTICS].[CONTRACT_RANK] AS [CONTRACT_RANK], 
+    [SIRD_TEACHER_STATISTICS].[CONTRACT_ID] AS [CONTRACT_ID], 
+    [SIRD_TEACHER_STATISTICS].[EDU_RANK] AS [EDU_RANK], 
+    [SIRD_TEACHER_STATISTICS].[IN_OUT] AS [IN_OUT], 
+    [SIRD_TEACHER_STATISTICS].[TEMPORARILY] AS [TEMPORARILY], 
+    [SIRD_TEACHER_STATISTICS].[HIGHEST_BACKGROUND] AS [HIGHEST_BACKGROUND], 
+    [SIRD_TEACHER_STATISTICS].[HIGHEST_DEPARTMENT] AS [HIGHEST_DEPARTMENT], 
+    [SIRD_TEACHER_STATISTICS].[HIGHEST_DEGREE] AS [HIGHEST_DEGREE], 
+    [SIRD_TEACHER_STATISTICS].[CLASS_HOUR] AS [CLASS_HOUR], 
+    [SIRD_TEACHER_STATISTICS].[ELASTICITY_PAY] AS [ELASTICITY_PAY], 
+    [SIRD_TEACHER_STATISTICS].[STATUS] AS [STATUS], 
+    [SIRD_TEACHER_STATISTICS].[ADJUNT_TEACHER_APPOINTMENT_STATUS] AS [ADJUNT_TEACHER_APPOINTMENT_STATUS], 
+    [SIRD_TEACHER_STATISTICS].[LANGUAGE_OF_TEACHING] AS [LANGUAGE_OF_TEACHING], 
+    [SIRD_TEACHER_STATISTICS].[QUALIFY] AS [QUALIFY], 
+    [SIRD_TEACHER_STATISTICS].[IS_BOOK] AS [IS_BOOK], 
+    [SIRD_TEACHER_STATISTICS].[IS_MANAGER] AS [IS_MANAGER], 
+    [SIRD_TEACHER_STATISTICS].[ONLY_TEACHING_DCE] AS [ONLY_TEACHING_DCE], 
+    [SIRD_TEACHER_STATISTICS].[FIRST_FULL_A] AS [FIRST_FULL_A], 
+    [SIRD_TEACHER_STATISTICS].[HAVE_PERMANENT_JOB] AS [HAVE_PERMANENT_JOB], 
+    [SIRD_TEACHER_STATISTICS].[IS_NATIVE] AS [IS_NATIVE], 
+    [SIRD_TEACHER_STATISTICS].[HAVE_DATA] AS [HAVE_DATA], 
+    [SIRD_TEACHER_STATISTICS].[ACTIVE] AS [ACTIVE], 
+    [SIRD_TEACHER_STATISTICS].[TRX_DATE] AS [TRX_DATE], 
+    [SIRD_TEACHER_STATISTICS].[TRX_USER_KEY] AS [TRX_USER_KEY], 
+    [SIRD_TEACHER_STATISTICS].[TRX_USER_SERIAL_KEY] AS [TRX_USER_SERIAL_KEY]
+    FROM [dbo].[SIRD_TEACHER_STATISTICS] AS [SIRD_TEACHER_STATISTICS]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="STAT_TEACHER_STATISTICS" EntityType="Self.STAT_TEACHER_STATISTICS" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [STAT_TEACHER_STATISTICS].[RPT_SEQ] AS [RPT_SEQ], 
+    [STAT_TEACHER_STATISTICS].[STAT_TEACHER_KEY] AS [STAT_TEACHER_KEY], 
+    [STAT_TEACHER_STATISTICS].[STAT_TEACHER_SERIAL_KEY] AS [STAT_TEACHER_SERIAL_KEY], 
+    [STAT_TEACHER_STATISTICS].[RPT_MST_KEY] AS [RPT_MST_KEY], 
+    [STAT_TEACHER_STATISTICS].[DATA_SOURCE] AS [DATA_SOURCE], 
+    [STAT_TEACHER_STATISTICS].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [STAT_TEACHER_STATISTICS].[DEPARTMENT_ID] AS [DEPARTMENT_ID], 
+    [STAT_TEACHER_STATISTICS].[DEPARTMENT_NAME] AS [DEPARTMENT_NAME], 
+    [STAT_TEACHER_STATISTICS].[DNS] AS [DNS], 
+    [STAT_TEACHER_STATISTICS].[REGULAR] AS [REGULAR], 
+    [STAT_TEACHER_STATISTICS].[COUNTY_ID] AS [COUNTY_ID], 
+    [STAT_TEACHER_STATISTICS].[CONTRACT_RANK] AS [CONTRACT_RANK], 
+    [STAT_TEACHER_STATISTICS].[GENDER] AS [GENDER], 
+    [STAT_TEACHER_STATISTICS].[COUNT] AS [COUNT], 
+    [STAT_TEACHER_STATISTICS].[HAVE_DATA] AS [HAVE_DATA], 
+    [STAT_TEACHER_STATISTICS].[ACTIVE] AS [ACTIVE], 
+    [STAT_TEACHER_STATISTICS].[TRX_DATE] AS [TRX_DATE], 
+    [STAT_TEACHER_STATISTICS].[TRX_USER_KEY] AS [TRX_USER_KEY], 
+    [STAT_TEACHER_STATISTICS].[TRX_USER_SERIAL_KEY] AS [TRX_USER_SERIAL_KEY], 
+    [STAT_TEACHER_STATISTICS].[OFFICIAL_POST] AS [OFFICIAL_POST]
+    FROM [dbo].[STAT_TEACHER_STATISTICS] AS [STAT_TEACHER_STATISTICS]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="SYS_RPT_INDEX" EntityType="Self.SYS_RPT_INDEX" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -13753,19 +13852,20 @@
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" EntityType="Self.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[SEMESTER] AS [SEMESTER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PREPAREDBY] AS [PREPAREDBY], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[OFFICIAL_POST_ID] AS [OFFICIAL_POST_ID], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[OFFICIAL_POST] AS [OFFICIAL_POST], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[AGE] AS [AGE], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[AGE_NAME] AS [AGE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -13783,19 +13883,20 @@
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="Self.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[YEAR] AS [YEAR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[SEMESTER] AS [SEMESTER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PREPAREDBY] AS [PREPAREDBY], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[OFFICIAL_POST_ID] AS [OFFICIAL_POST_ID], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[OFFICIAL_POST] AS [OFFICIAL_POST], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[DEGREE] AS [DEGREE], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[DEGREE_NAME] AS [DEGREE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -13819,11 +13920,12 @@
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PREPAREDBY] AS [PREPAREDBY], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[OFFICIAL_POST_ID] AS [OFFICIAL_POST_ID], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[OFFICIAL_POST] AS [OFFICIAL_POST], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -20991,9 +21093,6 @@
           <EntitySet Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" />
           <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
-          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" />
@@ -21001,6 +21100,9 @@
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -25257,161 +25359,6 @@
           <Property Name="EVENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="HOST_IP" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
-            <PropertyRef Name="AGE" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="PREPAREDBY" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="AGE" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="TOTAL" Type="Int32" />
-          <Property Name="PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="OTHER" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
-            <PropertyRef Name="DEGREE" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="PREPAREDBY" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="DEGREE" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
-          <Property Name="TOTAL" Type="Int32" />
-          <Property Name="PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="OTHER" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="PREPAREDBY" />
-            <PropertyRef Name="PROFESSOR" />
-            <PropertyRef Name="ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="PROJECT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="PROJECT_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="PROJECT_LECTURER" />
-            <PropertyRef Name="TECHNOLOGY_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-            <PropertyRef Name="TECHNOLOGY_LECTURER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="PREPAREDBY" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="TOTAL" Type="Int32" />
-          <Property Name="PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="PROJECT_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
-          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" Nullable="false" />
-          <Property Name="OTHER" Type="Int32" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -25707,6 +25654,127 @@
           <Property Name="NOT_RENEW" Type="Int32" Nullable="false" />
           <Property Name="DIE" Type="Int32" Nullable="false" />
           <Property Name="OTHER" Type="Int32" Nullable="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
+            <PropertyRef Name="AGE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICIAL_POST_ID" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="OFFICIAL_POST" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="AGE" Type="Int32" Nullable="false" />
+          <Property Name="AGE_NAME" Type="String" MaxLength="14" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL" Type="Int32" />
+          <Property Name="PROFESSOR" Type="Int32" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="LECTURER" Type="Int32" />
+          <Property Name="PROJECT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_LECTURER" Type="Int32" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
+            <PropertyRef Name="DEGREE" />
+            <PropertyRef Name="DEGREE_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICIAL_POST_ID" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="OFFICIAL_POST" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="DEGREE" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="DEGREE_NAME" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL" Type="Int32" />
+          <Property Name="PROFESSOR" Type="Int32" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="LECTURER" Type="Int32" />
+          <Property Name="PROJECT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_LECTURER" Type="Int32" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="OFFICIAL_POST_ID" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="OFFICIAL_POST_ID" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="OFFICIAL_POST" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="TOTAL" Type="Int32" />
+          <Property Name="PROFESSOR" Type="Int32" />
+          <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="LECTURER" Type="Int32" />
+          <Property Name="PROJECT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="PROJECT_LECTURER" Type="Int32" />
+          <Property Name="TECHNOLOGY_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="TECHNOLOGY_LECTURER" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -34333,100 +34401,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
-                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
-                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
-                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
-                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
-                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
-                <ScalarProperty Name="AGE" ColumnName="AGE" />
-                <ScalarProperty Name="PREPAREDBY" ColumnName="PREPAREDBY" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
-                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
-                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
-                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
-                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
-                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
-                <ScalarProperty Name="DEGREE" ColumnName="DEGREE" />
-                <ScalarProperty Name="PREPAREDBY" ColumnName="PREPAREDBY" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
-                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
-                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
-                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
-                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
-                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
-                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
-                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
-                <ScalarProperty Name="PREPAREDBY" ColumnName="PREPAREDBY" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW">
@@ -34603,6 +34577,103 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
+                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
+                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
+                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
+                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="AGE_NAME" ColumnName="AGE_NAME" />
+                <ScalarProperty Name="AGE" ColumnName="AGE" />
+                <ScalarProperty Name="OFFICIAL_POST" ColumnName="OFFICIAL_POST" />
+                <ScalarProperty Name="OFFICIAL_POST_ID" ColumnName="OFFICIAL_POST_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
+                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
+                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
+                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
+                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="DEGREE_NAME" ColumnName="DEGREE_NAME" />
+                <ScalarProperty Name="DEGREE" ColumnName="DEGREE" />
+                <ScalarProperty Name="OFFICIAL_POST" ColumnName="OFFICIAL_POST" />
+                <ScalarProperty Name="OFFICIAL_POST_ID" ColumnName="OFFICIAL_POST_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="TECHNOLOGY_LECTURER" ColumnName="TECHNOLOGY_LECTURER" />
+                <ScalarProperty Name="TECHNOLOGY_ASSISTANT_PROFESSOR" ColumnName="TECHNOLOGY_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_ASSOCIATE_PROFESSOR" ColumnName="TECHNOLOGY_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="TECHNOLOGY_PROFESSOR" ColumnName="TECHNOLOGY_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_LECTURER" ColumnName="PROJECT_LECTURER" />
+                <ScalarProperty Name="PROJECT_ASSISTANT_PROFESSOR" ColumnName="PROJECT_ASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
+                <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
+                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
+                <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
+                <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
+                <ScalarProperty Name="OFFICIAL_POST" ColumnName="OFFICIAL_POST" />
+                <ScalarProperty Name="OFFICIAL_POST_ID" ColumnName="OFFICIAL_POST_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>

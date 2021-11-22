@@ -30,10 +30,14 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
+        [Display(Name = "編制內外代碼")]
+        public string OFFICIAL_POST_ID { get; set; }
         [Display(Name = "編制內外")]
-        public string PREPAREDBY { get; set; }
+        public string OFFICIAL_POST { get; set; }
+        [Display(Name = "年齡組別代碼")]
+        public string AGE { get; set; }  
         [Display(Name = "年齡組別")]
-        public string AGE { get; set; }
+        public string AGE_NAME { get; set; }
 
         [Display(Name = "總計")]
         public int TOTAL { get; set; }

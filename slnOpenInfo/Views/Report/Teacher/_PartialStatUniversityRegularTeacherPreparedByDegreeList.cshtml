@@ -79,7 +79,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.PREPAREDBY)
+                        @Html.DisplayNameFor(model => model.Entity.OFFICIAL_POST)
                     </th>
                     <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.DEGREE)
@@ -161,10 +161,10 @@
                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                 </td>
                 <td headers="@sWCAG_UniversityName" class="text-left">
-                    @Html.DisplayFor(modelItem => item.PREPAREDBY)
+                    @Html.DisplayFor(modelItem => item.OFFICIAL_POST)
                 </td>
                 <td headers="@sWCAG_UniversityName" class="text-left">
-                    @Html.DisplayFor(modelItem => item.DEGREE)
+                    @Html.DisplayFor(modelItem => item.DEGREE_NAME)
                 </td>
                 <td headers="@sWCAG_Full @sWCAG_FullTeacher @sWCAG_FullTeacherTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.TOTAL)
