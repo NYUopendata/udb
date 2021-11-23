@@ -45,6 +45,7 @@ namespace OpenData.Controllers.Report.Student
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.monthList = SystemComboBoxList.GetMonthList();
 
             FormModel.Entity = new SirdUniversityAdjunctAssistantPaymentAmountViewModel();
             if (InitialResult.InnerResults.Count == 0)

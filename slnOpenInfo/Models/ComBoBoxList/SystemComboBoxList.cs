@@ -142,5 +142,17 @@ namespace OpenData.Models.ComBoBoxList
 
             return new SelectList(query, "Key", "Value");
         }
+        public static SelectList GetMonthList()
+        {
+            var query = new Dictionary<int, string>()
+            {
+                { 1, "1個月" },{ 2, "2個月" },{ 3, "3個月" },
+                { 4, "4個月" },{ 5, "5個月" },{ 6, "7個月" },
+                { 8, "8個月" },{ 9, "9個月" },{ 10, "10個月" },
+                { 11, "11個月" },{ 12, "12個月內" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
     }
 }

@@ -30,6 +30,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
+        [Display(Name = "工作月數代碼")]
+        public int MONTH_NUMBER { get; set; }
+
         [Display(Name = "工作月數")]
         public string MONTH { get; set; }
 

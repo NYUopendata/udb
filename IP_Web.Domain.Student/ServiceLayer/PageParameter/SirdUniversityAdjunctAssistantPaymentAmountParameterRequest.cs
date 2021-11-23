@@ -22,6 +22,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.PageParameter
         public string[] EduSystem { get; set; }
         public string UniversityId { get; set; }
 
-        public string[] AreaNation { get; set; }
+        public int[] MonthList { get; set; }
     }
 }

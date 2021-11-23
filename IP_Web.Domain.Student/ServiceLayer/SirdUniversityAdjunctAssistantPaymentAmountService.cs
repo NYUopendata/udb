@@ -74,9 +74,12 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));           
-            
-             
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+                if (parameters.MonthList != null && parameters.MonthList.Length > 0)
+                    AddCondition(x => parameters.MonthList.Contains(x.MONTH_NUMBER));
+
+
+
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
