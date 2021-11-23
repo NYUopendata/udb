@@ -24,24 +24,24 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public string TEACHER_TYPE_ID { get; set; }
         public string TEACHER_TYPE { get; set; }
-        public int SINGLE_SEMESTER { get; set; }
-        public int NO_CLASS { get; set; }
-        public int CLASS_NOT_MATCH { get; set; }
-        public int REGULAR_TEACHER_TEACH { get; set; }
-        public int ADJUNCT_TEACHER_TEACH { get; set; }
-        public int TRANSFER_REGULAR_TEACHER { get; set; }
-        public int TRANSFER_OTHER_POST { get; set; }
-        public int UNWILLING { get; set; }
-        public int POOR_SATISFACTION { get; set; }
-        public int NOT_ENOUGH { get; set; }
-        public int TRANSFER_OTHER_UNIT { get; set; }
-        public int NOT_AGREE_TEACH { get; set; }
-        public int NOT_ARRANGE_TIME { get; set; }
-        public int HEALTH { get; set; }
-        public int CAREER_PLANNING { get; set; }
-        public int NOT_RENEW { get; set; }
-        public int DIE { get; set; }
-        public int OTHER { get; set; }
+        public Nullable<int> SINGLE_SEMESTER { get; set; }
+        public Nullable<int> NO_CLASS { get; set; }
+        public Nullable<int> CLASS_NOT_MATCH { get; set; }
+        public Nullable<int> REGULAR_TEACHER_TEACH { get; set; }
+        public Nullable<int> ADJUNCT_TEACHER_TEACH { get; set; }
+        public Nullable<int> TRANSFER_REGULAR_TEACHER { get; set; }
+        public Nullable<int> TRANSFER_OTHER_POST { get; set; }
+        public Nullable<int> UNWILLING { get; set; }
+        public Nullable<int> POOR_SATISFACTION { get; set; }
+        public Nullable<int> NOT_ENOUGH { get; set; }
+        public Nullable<int> TRANSFER_OTHER_UNIT { get; set; }
+        public Nullable<int> NOT_AGREE_TEACH { get; set; }
+        public Nullable<int> NOT_ARRANGE_TIME { get; set; }
+        public Nullable<int> HEALTH { get; set; }
+        public Nullable<int> CAREER_PLANNING { get; set; }
+        public Nullable<int> NOT_RENEW { get; set; }
+        public Nullable<int> DEATH { get; set; }
+        public Nullable<int> OTHER { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

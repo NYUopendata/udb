@@ -21,19 +21,20 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
+        public Nullable<int> MONTH_NUMBER { get; set; }
         public string MONTH { get; set; }
-        public int AWARD_COLLAR_3K { get; set; }
-        public int AWARD_COLLAR_6K { get; set; }
-        public int AWARD_COLLAR_9K { get; set; }
-        public int AWARD_COLLAR_9K_A_HALF { get; set; }
-        public int AWARD_COLLAR_BASE_A_HALF { get; set; }
-        public int AWARD_COLLAR_BASE { get; set; }
-        public int LABOR_COLLAR_3K { get; set; }
-        public int LABOR_COLLAR_6K { get; set; }
-        public int LABOR_COLLAR_9K { get; set; }
-        public int LABOR_COLLAR_9K_A_HALF { get; set; }
-        public int LABOR_COLLAR_BASE_A_HALF { get; set; }
-        public int LABOR_COLLAR_BASE { get; set; }
+        public Nullable<int> AWARD_COLLAR_3K { get; set; }
+        public Nullable<int> AWARD_COLLAR_6K { get; set; }
+        public Nullable<int> AWARD_COLLAR_9K { get; set; }
+        public Nullable<int> AWARD_COLLAR_9K_A_HALF { get; set; }
+        public Nullable<int> AWARD_COLLAR_BASE_A_HALF { get; set; }
+        public Nullable<int> AWARD_COLLAR_BASE { get; set; }
+        public Nullable<int> LABOR_COLLAR_3K { get; set; }
+        public Nullable<int> LABOR_COLLAR_6K { get; set; }
+        public Nullable<int> LABOR_COLLAR_9K { get; set; }
+        public Nullable<int> LABOR_COLLAR_9K_A_HALF { get; set; }
+        public Nullable<int> LABOR_COLLAR_BASE_A_HALF { get; set; }
+        public Nullable<int> LABOR_COLLAR_BASE { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

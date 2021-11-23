@@ -21,12 +21,10 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string STIPENDS_TYPE_ID { get; set; }
+        public string STIPENDS_CATEGORY { get; set; }
         public string STIPENDS_TYPE { get; set; }
-        public string STIPENDS_METHOD_ID { get; set; }
-        public string STIPENDS_METHOD { get; set; }
         public int PARTICIPANTS { get; set; }
-        public int AMOUNT_RECEIVED { get; set; }
+        public decimal AMOUNT_RECEIVED { get; set; }
         public Nullable<decimal> HOUR { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

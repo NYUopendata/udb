@@ -6429,18 +6429,6 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="MONTH" />
-            <PropertyRef Name="AWARD_COLLAR_3K" />
-            <PropertyRef Name="AWARD_COLLAR_6K" />
-            <PropertyRef Name="AWARD_COLLAR_9K" />
-            <PropertyRef Name="AWARD_COLLAR_9K_A_HALF" />
-            <PropertyRef Name="AWARD_COLLAR_BASE_A_HALF" />
-            <PropertyRef Name="AWARD_COLLAR_BASE" />
-            <PropertyRef Name="LABOR_COLLAR_3K" />
-            <PropertyRef Name="LABOR_COLLAR_6K" />
-            <PropertyRef Name="LABOR_COLLAR_9K" />
-            <PropertyRef Name="LABOR_COLLAR_9K_A_HALF" />
-            <PropertyRef Name="LABOR_COLLAR_BASE_A_HALF" />
-            <PropertyRef Name="LABOR_COLLAR_BASE" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -6451,19 +6439,20 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="MONTH" Type="varchar" MaxLength="8" Nullable="false" />
-          <Property Name="AWARD_COLLAR_3K" Type="int" Nullable="false" />
-          <Property Name="AWARD_COLLAR_6K" Type="int" Nullable="false" />
-          <Property Name="AWARD_COLLAR_9K" Type="int" Nullable="false" />
-          <Property Name="AWARD_COLLAR_9K_A_HALF" Type="int" Nullable="false" />
-          <Property Name="AWARD_COLLAR_BASE_A_HALF" Type="int" Nullable="false" />
-          <Property Name="AWARD_COLLAR_BASE" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_3K" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_6K" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_9K" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_9K_A_HALF" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_BASE_A_HALF" Type="int" Nullable="false" />
-          <Property Name="LABOR_COLLAR_BASE" Type="int" Nullable="false" />
+          <Property Name="MONTH_NUMBER" Type="int" />
+          <Property Name="MONTH" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="AWARD_COLLAR_3K" Type="int" />
+          <Property Name="AWARD_COLLAR_6K" Type="int" />
+          <Property Name="AWARD_COLLAR_9K" Type="int" />
+          <Property Name="AWARD_COLLAR_9K_A_HALF" Type="int" />
+          <Property Name="AWARD_COLLAR_BASE_A_HALF" Type="int" />
+          <Property Name="AWARD_COLLAR_BASE" Type="int" />
+          <Property Name="LABOR_COLLAR_3K" Type="int" />
+          <Property Name="LABOR_COLLAR_6K" Type="int" />
+          <Property Name="LABOR_COLLAR_9K" Type="int" />
+          <Property Name="LABOR_COLLAR_9K_A_HALF" Type="int" />
+          <Property Name="LABOR_COLLAR_BASE_A_HALF" Type="int" />
+          <Property Name="LABOR_COLLAR_BASE" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -6478,10 +6467,10 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="AWARD_STUDENTS" />
-            <PropertyRef Name="LABOR_STUDENTS" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="AWARD_STUDENTS" />
+            <PropertyRef Name="LABOR_STUDENTS" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -6579,10 +6568,8 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="STIPENDS_TYPE_ID" />
+            <PropertyRef Name="STIPENDS_CATEGORY" />
             <PropertyRef Name="STIPENDS_TYPE" />
-            <PropertyRef Name="STIPENDS_METHOD_ID" />
-            <PropertyRef Name="STIPENDS_METHOD" />
             <PropertyRef Name="PARTICIPANTS" />
             <PropertyRef Name="AMOUNT_RECEIVED" />
             <PropertyRef Name="ACTIVE" />
@@ -6595,12 +6582,10 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="STIPENDS_TYPE_ID" Type="varchar" MaxLength="14" Nullable="false" />
-          <Property Name="STIPENDS_TYPE" Type="varchar" MaxLength="10" Nullable="false" />
-          <Property Name="STIPENDS_METHOD_ID" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="STIPENDS_METHOD" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="STIPENDS_CATEGORY" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="STIPENDS_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="PARTICIPANTS" Type="int" Nullable="false" />
-          <Property Name="AMOUNT_RECEIVED" Type="int" Nullable="false" />
+          <Property Name="AMOUNT_RECEIVED" Type="decimal" Precision="10" Scale="0" Nullable="false" />
           <Property Name="HOUR" Type="decimal" Precision="18" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -8775,13 +8760,13 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ADJUNCT_TEACHER" />
             <PropertyRef Name="RENEW" />
             <PropertyRef Name="NEW" />
             <PropertyRef Name="TOTAL" />
             <PropertyRef Name="NOT_RENEW" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -8791,7 +8776,7 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="TEACHER_TYPE_ID" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="16" Nullable="false" />
           <Property Name="ADJUNCT_TEACHER" Type="int" Nullable="false" />
           <Property Name="RENEW" Type="int" Nullable="false" />
           <Property Name="NEW" Type="int" Nullable="false" />
@@ -8814,24 +8799,6 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="TEACHER_TYPE_ID" />
             <PropertyRef Name="TEACHER_TYPE" />
-            <PropertyRef Name="SINGLE_SEMESTER" />
-            <PropertyRef Name="NO_CLASS" />
-            <PropertyRef Name="CLASS_NOT_MATCH" />
-            <PropertyRef Name="REGULAR_TEACHER_TEACH" />
-            <PropertyRef Name="ADJUNCT_TEACHER_TEACH" />
-            <PropertyRef Name="TRANSFER_REGULAR_TEACHER" />
-            <PropertyRef Name="TRANSFER_OTHER_POST" />
-            <PropertyRef Name="UNWILLING" />
-            <PropertyRef Name="POOR_SATISFACTION" />
-            <PropertyRef Name="NOT_ENOUGH" />
-            <PropertyRef Name="TRANSFER_OTHER_UNIT" />
-            <PropertyRef Name="NOT_AGREE_TEACH" />
-            <PropertyRef Name="NOT_ARRANGE_TIME" />
-            <PropertyRef Name="HEALTH" />
-            <PropertyRef Name="CAREER_PLANNING" />
-            <PropertyRef Name="NOT_RENEW" />
-            <PropertyRef Name="DIE" />
-            <PropertyRef Name="OTHER" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -8844,25 +8811,25 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="TEACHER_TYPE_ID" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="SINGLE_SEMESTER" Type="int" Nullable="false" />
-          <Property Name="NO_CLASS" Type="int" Nullable="false" />
-          <Property Name="CLASS_NOT_MATCH" Type="int" Nullable="false" />
-          <Property Name="REGULAR_TEACHER_TEACH" Type="int" Nullable="false" />
-          <Property Name="ADJUNCT_TEACHER_TEACH" Type="int" Nullable="false" />
-          <Property Name="TRANSFER_REGULAR_TEACHER" Type="int" Nullable="false" />
-          <Property Name="TRANSFER_OTHER_POST" Type="int" Nullable="false" />
-          <Property Name="UNWILLING" Type="int" Nullable="false" />
-          <Property Name="POOR_SATISFACTION" Type="int" Nullable="false" />
-          <Property Name="NOT_ENOUGH" Type="int" Nullable="false" />
-          <Property Name="TRANSFER_OTHER_UNIT" Type="int" Nullable="false" />
-          <Property Name="NOT_AGREE_TEACH" Type="int" Nullable="false" />
-          <Property Name="NOT_ARRANGE_TIME" Type="int" Nullable="false" />
-          <Property Name="HEALTH" Type="int" Nullable="false" />
-          <Property Name="CAREER_PLANNING" Type="int" Nullable="false" />
-          <Property Name="NOT_RENEW" Type="int" Nullable="false" />
-          <Property Name="DIE" Type="int" Nullable="false" />
-          <Property Name="OTHER" Type="int" Nullable="false" />
+          <Property Name="TEACHER_TYPE" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="SINGLE_SEMESTER" Type="int" />
+          <Property Name="NO_CLASS" Type="int" />
+          <Property Name="CLASS_NOT_MATCH" Type="int" />
+          <Property Name="REGULAR_TEACHER_TEACH" Type="int" />
+          <Property Name="ADJUNCT_TEACHER_TEACH" Type="int" />
+          <Property Name="TRANSFER_REGULAR_TEACHER" Type="int" />
+          <Property Name="TRANSFER_OTHER_POST" Type="int" />
+          <Property Name="UNWILLING" Type="int" />
+          <Property Name="POOR_SATISFACTION" Type="int" />
+          <Property Name="NOT_ENOUGH" Type="int" />
+          <Property Name="TRANSFER_OTHER_UNIT" Type="int" />
+          <Property Name="NOT_AGREE_TEACH" Type="int" />
+          <Property Name="NOT_ARRANGE_TIME" Type="int" />
+          <Property Name="HEALTH" Type="int" />
+          <Property Name="CAREER_PLANNING" Type="int" />
+          <Property Name="NOT_RENEW" Type="int" />
+          <Property Name="DEATH" Type="int" />
+          <Property Name="OTHER" Type="int" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -12170,6 +12137,7 @@
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[MONTH_NUMBER] AS [MONTH_NUMBER], 
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[MONTH] AS [MONTH], 
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[AWARD_COLLAR_3K] AS [AWARD_COLLAR_3K], 
     [OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW].[AWARD_COLLAR_6K] AS [AWARD_COLLAR_6K], 
@@ -12260,10 +12228,8 @@
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_TYPE_ID] AS [STIPENDS_TYPE_ID], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_CATEGORY] AS [STIPENDS_CATEGORY], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_TYPE] AS [STIPENDS_TYPE], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_METHOD_ID] AS [STIPENDS_METHOD_ID], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_METHOD] AS [STIPENDS_METHOD], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PARTICIPANTS] AS [PARTICIPANTS], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[AMOUNT_RECEIVED] AS [AMOUNT_RECEIVED], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[HOUR] AS [HOUR], 
@@ -13713,7 +13679,7 @@
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[HEALTH] AS [HEALTH], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[CAREER_PLANNING] AS [CAREER_PLANNING], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[NOT_RENEW] AS [NOT_RENEW], 
-    [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[DIE] AS [DIE], 
+    [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[DEATH] AS [DEATH], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[OTHER] AS [OTHER], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -21095,14 +21061,14 @@
           <EntitySet Name="SYS_DOWNLOAD_LOG" EntityType="HEIPModel.SYS_DOWNLOAD_LOG" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -25448,54 +25414,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="MONTH" />
-            <PropertyRef Name="AWARD_COLLAR_3K" />
-            <PropertyRef Name="AWARD_COLLAR_6K" />
-            <PropertyRef Name="AWARD_COLLAR_9K" />
-            <PropertyRef Name="AWARD_COLLAR_9K_A_HALF" />
-            <PropertyRef Name="AWARD_COLLAR_BASE_A_HALF" />
-            <PropertyRef Name="AWARD_COLLAR_BASE" />
-            <PropertyRef Name="LABOR_COLLAR_3K" />
-            <PropertyRef Name="LABOR_COLLAR_6K" />
-            <PropertyRef Name="LABOR_COLLAR_9K" />
-            <PropertyRef Name="LABOR_COLLAR_9K_A_HALF" />
-            <PropertyRef Name="LABOR_COLLAR_BASE_A_HALF" />
-            <PropertyRef Name="LABOR_COLLAR_BASE" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="MONTH" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="AWARD_COLLAR_3K" Type="Int32" Nullable="false" />
-          <Property Name="AWARD_COLLAR_6K" Type="Int32" Nullable="false" />
-          <Property Name="AWARD_COLLAR_9K" Type="Int32" Nullable="false" />
-          <Property Name="AWARD_COLLAR_9K_A_HALF" Type="Int32" Nullable="false" />
-          <Property Name="AWARD_COLLAR_BASE_A_HALF" Type="Int32" Nullable="false" />
-          <Property Name="AWARD_COLLAR_BASE" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_3K" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_6K" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_9K" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_9K_A_HALF" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_BASE_A_HALF" Type="Int32" Nullable="false" />
-          <Property Name="LABOR_COLLAR_BASE" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -25519,41 +25437,6 @@
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
           <Property Name="AWARD_STUDENTS" Type="Int32" Nullable="false" />
           <Property Name="LABOR_STUDENTS" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="STIPENDS_TYPE_ID" />
-            <PropertyRef Name="STIPENDS_TYPE" />
-            <PropertyRef Name="STIPENDS_METHOD_ID" />
-            <PropertyRef Name="STIPENDS_METHOD" />
-            <PropertyRef Name="PARTICIPANTS" />
-            <PropertyRef Name="AMOUNT_RECEIVED" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="STIPENDS_TYPE_ID" Type="String" Nullable="false" MaxLength="14" FixedLength="false" Unicode="false" />
-          <Property Name="STIPENDS_TYPE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="STIPENDS_METHOD_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="STIPENDS_METHOD" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="PARTICIPANTS" Type="Int32" Nullable="false" />
-          <Property Name="AMOUNT_RECEIVED" Type="Int32" Nullable="false" />
-          <Property Name="HOUR" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -25584,76 +25467,12 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
           <Property Name="TEACHER_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
           <Property Name="ADJUNCT_TEACHER" Type="Int32" Nullable="false" />
           <Property Name="RENEW" Type="Int32" Nullable="false" />
           <Property Name="NEW" Type="Int32" Nullable="false" />
           <Property Name="TOTAL" Type="Int32" Nullable="false" />
           <Property Name="NOT_RENEW" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="TEACHER_TYPE_ID" />
-            <PropertyRef Name="TEACHER_TYPE" />
-            <PropertyRef Name="SINGLE_SEMESTER" />
-            <PropertyRef Name="NO_CLASS" />
-            <PropertyRef Name="CLASS_NOT_MATCH" />
-            <PropertyRef Name="REGULAR_TEACHER_TEACH" />
-            <PropertyRef Name="ADJUNCT_TEACHER_TEACH" />
-            <PropertyRef Name="TRANSFER_REGULAR_TEACHER" />
-            <PropertyRef Name="TRANSFER_OTHER_POST" />
-            <PropertyRef Name="UNWILLING" />
-            <PropertyRef Name="POOR_SATISFACTION" />
-            <PropertyRef Name="NOT_ENOUGH" />
-            <PropertyRef Name="TRANSFER_OTHER_UNIT" />
-            <PropertyRef Name="NOT_AGREE_TEACH" />
-            <PropertyRef Name="NOT_ARRANGE_TIME" />
-            <PropertyRef Name="HEALTH" />
-            <PropertyRef Name="CAREER_PLANNING" />
-            <PropertyRef Name="NOT_RENEW" />
-            <PropertyRef Name="DIE" />
-            <PropertyRef Name="OTHER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="TEACHER_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="SINGLE_SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="NO_CLASS" Type="Int32" Nullable="false" />
-          <Property Name="CLASS_NOT_MATCH" Type="Int32" Nullable="false" />
-          <Property Name="REGULAR_TEACHER_TEACH" Type="Int32" Nullable="false" />
-          <Property Name="ADJUNCT_TEACHER_TEACH" Type="Int32" Nullable="false" />
-          <Property Name="TRANSFER_REGULAR_TEACHER" Type="Int32" Nullable="false" />
-          <Property Name="TRANSFER_OTHER_POST" Type="Int32" Nullable="false" />
-          <Property Name="UNWILLING" Type="Int32" Nullable="false" />
-          <Property Name="POOR_SATISFACTION" Type="Int32" Nullable="false" />
-          <Property Name="NOT_ENOUGH" Type="Int32" Nullable="false" />
-          <Property Name="TRANSFER_OTHER_UNIT" Type="Int32" Nullable="false" />
-          <Property Name="NOT_AGREE_TEACH" Type="Int32" Nullable="false" />
-          <Property Name="NOT_ARRANGE_TIME" Type="Int32" Nullable="false" />
-          <Property Name="HEALTH" Type="Int32" Nullable="false" />
-          <Property Name="CAREER_PLANNING" Type="Int32" Nullable="false" />
-          <Property Name="NOT_RENEW" Type="Int32" Nullable="false" />
-          <Property Name="DIE" Type="Int32" Nullable="false" />
-          <Property Name="OTHER" Type="Int32" Nullable="false" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -25775,6 +25594,120 @@
           <Property Name="TECHNOLOGY_ASSISTANT_PROFESSOR" Type="Int32" />
           <Property Name="TECHNOLOGY_LECTURER" Type="Int32" />
           <Property Name="OTHER" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="TEACHER_TYPE_ID" />
+            <PropertyRef Name="TEACHER_TYPE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHER_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TEACHER_TYPE" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="SINGLE_SEMESTER" Type="Int32" />
+          <Property Name="NO_CLASS" Type="Int32" />
+          <Property Name="CLASS_NOT_MATCH" Type="Int32" />
+          <Property Name="REGULAR_TEACHER_TEACH" Type="Int32" />
+          <Property Name="ADJUNCT_TEACHER_TEACH" Type="Int32" />
+          <Property Name="TRANSFER_REGULAR_TEACHER" Type="Int32" />
+          <Property Name="TRANSFER_OTHER_POST" Type="Int32" />
+          <Property Name="UNWILLING" Type="Int32" />
+          <Property Name="POOR_SATISFACTION" Type="Int32" />
+          <Property Name="NOT_ENOUGH" Type="Int32" />
+          <Property Name="TRANSFER_OTHER_UNIT" Type="Int32" />
+          <Property Name="NOT_AGREE_TEACH" Type="Int32" />
+          <Property Name="NOT_ARRANGE_TIME" Type="Int32" />
+          <Property Name="HEALTH" Type="Int32" />
+          <Property Name="CAREER_PLANNING" Type="Int32" />
+          <Property Name="NOT_RENEW" Type="Int32" />
+          <Property Name="DEATH" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="STIPENDS_CATEGORY" />
+            <PropertyRef Name="STIPENDS_TYPE" />
+            <PropertyRef Name="PARTICIPANTS" />
+            <PropertyRef Name="AMOUNT_RECEIVED" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="STIPENDS_CATEGORY" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="STIPENDS_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="PARTICIPANTS" Type="Int32" Nullable="false" />
+          <Property Name="AMOUNT_RECEIVED" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
+          <Property Name="HOUR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="MONTH" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="MONTH_NUMBER" Type="Int32" />
+          <Property Name="MONTH" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AWARD_COLLAR_3K" Type="Int32" />
+          <Property Name="AWARD_COLLAR_6K" Type="Int32" />
+          <Property Name="AWARD_COLLAR_9K" Type="Int32" />
+          <Property Name="AWARD_COLLAR_9K_A_HALF" Type="Int32" />
+          <Property Name="AWARD_COLLAR_BASE_A_HALF" Type="Int32" />
+          <Property Name="AWARD_COLLAR_BASE" Type="Int32" />
+          <Property Name="LABOR_COLLAR_3K" Type="Int32" />
+          <Property Name="LABOR_COLLAR_6K" Type="Int32" />
+          <Property Name="LABOR_COLLAR_9K" Type="Int32" />
+          <Property Name="LABOR_COLLAR_9K_A_HALF" Type="Int32" />
+          <Property Name="LABOR_COLLAR_BASE_A_HALF" Type="Int32" />
+          <Property Name="LABOR_COLLAR_BASE" Type="Int32" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -34456,34 +34389,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="LABOR_COLLAR_BASE" ColumnName="LABOR_COLLAR_BASE" />
-                <ScalarProperty Name="LABOR_COLLAR_BASE_A_HALF" ColumnName="LABOR_COLLAR_BASE_A_HALF" />
-                <ScalarProperty Name="LABOR_COLLAR_9K_A_HALF" ColumnName="LABOR_COLLAR_9K_A_HALF" />
-                <ScalarProperty Name="LABOR_COLLAR_9K" ColumnName="LABOR_COLLAR_9K" />
-                <ScalarProperty Name="LABOR_COLLAR_6K" ColumnName="LABOR_COLLAR_6K" />
-                <ScalarProperty Name="LABOR_COLLAR_3K" ColumnName="LABOR_COLLAR_3K" />
-                <ScalarProperty Name="AWARD_COLLAR_BASE" ColumnName="AWARD_COLLAR_BASE" />
-                <ScalarProperty Name="AWARD_COLLAR_BASE_A_HALF" ColumnName="AWARD_COLLAR_BASE_A_HALF" />
-                <ScalarProperty Name="AWARD_COLLAR_9K_A_HALF" ColumnName="AWARD_COLLAR_9K_A_HALF" />
-                <ScalarProperty Name="AWARD_COLLAR_9K" ColumnName="AWARD_COLLAR_9K" />
-                <ScalarProperty Name="AWARD_COLLAR_6K" ColumnName="AWARD_COLLAR_6K" />
-                <ScalarProperty Name="AWARD_COLLAR_3K" ColumnName="AWARD_COLLAR_3K" />
-                <ScalarProperty Name="MONTH" ColumnName="MONTH" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW">
@@ -34491,28 +34396,6 @@
                 <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
                 <ScalarProperty Name="LABOR_STUDENTS" ColumnName="LABOR_STUDENTS" />
                 <ScalarProperty Name="AWARD_STUDENTS" ColumnName="AWARD_STUDENTS" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="HOUR" ColumnName="HOUR" />
-                <ScalarProperty Name="AMOUNT_RECEIVED" ColumnName="AMOUNT_RECEIVED" />
-                <ScalarProperty Name="PARTICIPANTS" ColumnName="PARTICIPANTS" />
-                <ScalarProperty Name="STIPENDS_METHOD" ColumnName="STIPENDS_METHOD" />
-                <ScalarProperty Name="STIPENDS_METHOD_ID" ColumnName="STIPENDS_METHOD_ID" />
-                <ScalarProperty Name="STIPENDS_TYPE" ColumnName="STIPENDS_TYPE" />
-                <ScalarProperty Name="STIPENDS_TYPE_ID" ColumnName="STIPENDS_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
@@ -34541,42 +34424,6 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
-                <ScalarProperty Name="DIE" ColumnName="DIE" />
-                <ScalarProperty Name="NOT_RENEW" ColumnName="NOT_RENEW" />
-                <ScalarProperty Name="CAREER_PLANNING" ColumnName="CAREER_PLANNING" />
-                <ScalarProperty Name="HEALTH" ColumnName="HEALTH" />
-                <ScalarProperty Name="NOT_ARRANGE_TIME" ColumnName="NOT_ARRANGE_TIME" />
-                <ScalarProperty Name="NOT_AGREE_TEACH" ColumnName="NOT_AGREE_TEACH" />
-                <ScalarProperty Name="TRANSFER_OTHER_UNIT" ColumnName="TRANSFER_OTHER_UNIT" />
-                <ScalarProperty Name="NOT_ENOUGH" ColumnName="NOT_ENOUGH" />
-                <ScalarProperty Name="POOR_SATISFACTION" ColumnName="POOR_SATISFACTION" />
-                <ScalarProperty Name="UNWILLING" ColumnName="UNWILLING" />
-                <ScalarProperty Name="TRANSFER_OTHER_POST" ColumnName="TRANSFER_OTHER_POST" />
-                <ScalarProperty Name="TRANSFER_REGULAR_TEACHER" ColumnName="TRANSFER_REGULAR_TEACHER" />
-                <ScalarProperty Name="ADJUNCT_TEACHER_TEACH" ColumnName="ADJUNCT_TEACHER_TEACH" />
-                <ScalarProperty Name="REGULAR_TEACHER_TEACH" ColumnName="REGULAR_TEACHER_TEACH" />
-                <ScalarProperty Name="CLASS_NOT_MATCH" ColumnName="CLASS_NOT_MATCH" />
-                <ScalarProperty Name="NO_CLASS" ColumnName="NO_CLASS" />
-                <ScalarProperty Name="SINGLE_SEMESTER" ColumnName="SINGLE_SEMESTER" />
-                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
-                <ScalarProperty Name="TEACHER_TYPE_ID" ColumnName="TEACHER_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -34674,6 +34521,91 @@
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="DEATH" ColumnName="DEATH" />
+                <ScalarProperty Name="NOT_RENEW" ColumnName="NOT_RENEW" />
+                <ScalarProperty Name="CAREER_PLANNING" ColumnName="CAREER_PLANNING" />
+                <ScalarProperty Name="HEALTH" ColumnName="HEALTH" />
+                <ScalarProperty Name="NOT_ARRANGE_TIME" ColumnName="NOT_ARRANGE_TIME" />
+                <ScalarProperty Name="NOT_AGREE_TEACH" ColumnName="NOT_AGREE_TEACH" />
+                <ScalarProperty Name="TRANSFER_OTHER_UNIT" ColumnName="TRANSFER_OTHER_UNIT" />
+                <ScalarProperty Name="NOT_ENOUGH" ColumnName="NOT_ENOUGH" />
+                <ScalarProperty Name="POOR_SATISFACTION" ColumnName="POOR_SATISFACTION" />
+                <ScalarProperty Name="UNWILLING" ColumnName="UNWILLING" />
+                <ScalarProperty Name="TRANSFER_OTHER_POST" ColumnName="TRANSFER_OTHER_POST" />
+                <ScalarProperty Name="TRANSFER_REGULAR_TEACHER" ColumnName="TRANSFER_REGULAR_TEACHER" />
+                <ScalarProperty Name="ADJUNCT_TEACHER_TEACH" ColumnName="ADJUNCT_TEACHER_TEACH" />
+                <ScalarProperty Name="REGULAR_TEACHER_TEACH" ColumnName="REGULAR_TEACHER_TEACH" />
+                <ScalarProperty Name="CLASS_NOT_MATCH" ColumnName="CLASS_NOT_MATCH" />
+                <ScalarProperty Name="NO_CLASS" ColumnName="NO_CLASS" />
+                <ScalarProperty Name="SINGLE_SEMESTER" ColumnName="SINGLE_SEMESTER" />
+                <ScalarProperty Name="TEACHER_TYPE" ColumnName="TEACHER_TYPE" />
+                <ScalarProperty Name="TEACHER_TYPE_ID" ColumnName="TEACHER_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="HOUR" ColumnName="HOUR" />
+                <ScalarProperty Name="AMOUNT_RECEIVED" ColumnName="AMOUNT_RECEIVED" />
+                <ScalarProperty Name="PARTICIPANTS" ColumnName="PARTICIPANTS" />
+                <ScalarProperty Name="STIPENDS_TYPE" ColumnName="STIPENDS_TYPE" />
+                <ScalarProperty Name="STIPENDS_CATEGORY" ColumnName="STIPENDS_CATEGORY" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="LABOR_COLLAR_BASE" ColumnName="LABOR_COLLAR_BASE" />
+                <ScalarProperty Name="LABOR_COLLAR_BASE_A_HALF" ColumnName="LABOR_COLLAR_BASE_A_HALF" />
+                <ScalarProperty Name="LABOR_COLLAR_9K_A_HALF" ColumnName="LABOR_COLLAR_9K_A_HALF" />
+                <ScalarProperty Name="LABOR_COLLAR_9K" ColumnName="LABOR_COLLAR_9K" />
+                <ScalarProperty Name="LABOR_COLLAR_6K" ColumnName="LABOR_COLLAR_6K" />
+                <ScalarProperty Name="LABOR_COLLAR_3K" ColumnName="LABOR_COLLAR_3K" />
+                <ScalarProperty Name="AWARD_COLLAR_BASE" ColumnName="AWARD_COLLAR_BASE" />
+                <ScalarProperty Name="AWARD_COLLAR_BASE_A_HALF" ColumnName="AWARD_COLLAR_BASE_A_HALF" />
+                <ScalarProperty Name="AWARD_COLLAR_9K_A_HALF" ColumnName="AWARD_COLLAR_9K_A_HALF" />
+                <ScalarProperty Name="AWARD_COLLAR_9K" ColumnName="AWARD_COLLAR_9K" />
+                <ScalarProperty Name="AWARD_COLLAR_6K" ColumnName="AWARD_COLLAR_6K" />
+                <ScalarProperty Name="AWARD_COLLAR_3K" ColumnName="AWARD_COLLAR_3K" />
+                <ScalarProperty Name="MONTH" ColumnName="MONTH" />
+                <ScalarProperty Name="MONTH_NUMBER" ColumnName="MONTH_NUMBER" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
             </EntityTypeMapping>
