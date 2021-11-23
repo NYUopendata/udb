@@ -53,14 +53,14 @@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlEduSystem">助學金類別：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlStipendsType", ViewBag.StipendsTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+                @Html.DropDownList("ddlstipendsCategory", ViewBag.StipendsCategoryList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlEduSystem">助學方式：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlStipendsMethod", ViewBag.StipendsMethodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
+                @Html.DropDownList("ddlStipendsType", ViewBag.StipendsTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
@@ -153,7 +153,7 @@
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var stipendsType = $('#ddlStipendsType').selectpicker('val');
-        var stipendsMethod = $('#ddlStipendsMethod').selectpicker('val');
+        var stipendsCategory = $('#ddlstipendsCategory').selectpicker('val');
 
   
         var pageSize = $("#PageSize").val();
@@ -162,8 +162,9 @@
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
+            , StipendsMCategory: stipendsCategory
             , StipendsType: stipendsType
-            , StipendsMethod: stipendsMethod
+        
             , PageSize: pageSize
             , PageNumber: pagenumber
         });

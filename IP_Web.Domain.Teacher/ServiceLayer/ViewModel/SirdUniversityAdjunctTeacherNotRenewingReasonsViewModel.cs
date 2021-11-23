@@ -105,7 +105,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "死亡")]
-        public int DIE { get; set; }
+        public int DEATH { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "其他因素")]
