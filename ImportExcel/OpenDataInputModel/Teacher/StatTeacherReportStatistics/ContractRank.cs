@@ -25,15 +25,10 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
 
         private static string TransferToId(string value)
         {
-            //教授：PROF
-            //副教授：AP
-            //助理教授：ASST_PROF
-            //講師：INSTRUCTOR
-
             switch (value)
             {
                 case "教授":
-                    return "C";
+                    return "Prof";
                 case "副教授":
                     return "AP";
                 case "助理教授":

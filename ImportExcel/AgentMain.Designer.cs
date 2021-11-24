@@ -176,6 +176,7 @@
             this.button63 = new System.Windows.Forms.Button();
             this.button62 = new System.Windows.Forms.Button();
             this.tabPage13 = new System.Windows.Forms.TabPage();
+            this.button141 = new System.Windows.Forms.Button();
             this.button137 = new System.Windows.Forms.Button();
             this.button136 = new System.Windows.Forms.Button();
             this.button135 = new System.Windows.Forms.Button();
@@ -251,7 +252,7 @@
             this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button141 = new System.Windows.Forms.Button();
+            this.button142 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -1917,6 +1918,16 @@
             this.tabPage13.Text = "資訊公開高教技專";
             this.tabPage13.UseVisualStyleBackColor = true;
             // 
+            // button141
+            // 
+            this.button141.Location = new System.Drawing.Point(3, 562);
+            this.button141.Name = "button141";
+            this.button141.Size = new System.Drawing.Size(227, 50);
+            this.button141.TabIndex = 97;
+            this.button141.Text = "109新增畢業碩、博士學位論文資料-以「系(所)」統計";
+            this.button141.UseVisualStyleBackColor = true;
+            this.button141.Click += new System.EventHandler(this.button141_Click);
+            // 
             // button137
             // 
             this.button137.Location = new System.Drawing.Point(932, 3);
@@ -2266,6 +2277,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button142);
             this.tabPage14.Controls.Add(this.button133);
             this.tabPage14.Controls.Add(this.button115);
             this.tabPage14.Controls.Add(this.button118);
@@ -2738,15 +2750,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button141
+            // button142
             // 
-            this.button141.Location = new System.Drawing.Point(3, 562);
-            this.button141.Name = "button141";
-            this.button141.Size = new System.Drawing.Size(227, 50);
-            this.button141.TabIndex = 97;
-            this.button141.Text = "109新增畢業碩、博士學位論文資料-以「系(所)」統計";
-            this.button141.UseVisualStyleBackColor = true;
-            this.button141.Click += new System.EventHandler(this.button141_Click);
+            this.button142.Location = new System.Drawing.Point(236, 507);
+            this.button142.Name = "button142";
+            this.button142.Size = new System.Drawing.Size(227, 50);
+            this.button142.TabIndex = 86;
+            this.button142.Text = "大專校院校別專兼任教師數(整合)";
+            this.button142.UseVisualStyleBackColor = true;
+            this.button142.Click += new System.EventHandler(this.button142_Click);
             // 
             // AgentMain
             // 
@@ -3004,5 +3016,6 @@
         private System.Windows.Forms.Button button139;
         private System.Windows.Forms.Button button140;
         private System.Windows.Forms.Button button141;
+        private System.Windows.Forms.Button button142;
     }
 }

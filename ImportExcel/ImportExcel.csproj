@@ -286,6 +286,12 @@
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Number.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\TeacherType.cs" />
+    <Compile Include="OpenData\Teacher\FrmStatTeacherIntegation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatTeacherIntegation.Designer.cs">
+      <DependentUpon>FrmStatTeacherIntegation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Queries\EduSystemQuerySerivce.cs" />
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />

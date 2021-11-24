@@ -62,6 +62,8 @@ namespace ImportExcel
                     public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
 
                     public const string StatStudentRetentionRateStatistics = "StatStudentRetentionRateStatistics";
+
+
                 }
 
                 public struct HedbAndTvedb
@@ -208,6 +210,11 @@ namespace ImportExcel
                     public const string StatUniversityTeacherType = "StatUniversityTeacherType";
 
                     public const string StatUniversityTeacherStudentRatio = "StatUniversityTeacherStudentRatio";
+
+                    /// <summary>
+                    /// 專、兼任教師新版整合
+                    /// </summary>
+                    public const string StatTeacherIntegation = "StatTeacherIntegation";
                 }
 
                 public struct Moe

@@ -47,7 +47,7 @@ namespace StatTeacherReport.UnitTests.Aggregate
             var gender = Gender.FromValue("男");
             var count = Number.Create(Count.Parse("10"));
 
-            var entity = StatTeacherDetailReport.CreateNew(rowIndex
+            var entity = StatTeacherIntegationReport.CreateNew(rowIndex
                 , period, university, department,regular,
                 nation, organ, age, education, teacherType, rank,
                 gender, count);
