@@ -275,12 +275,19 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\MoePartTimeStudentAssistant.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\StudyProgramingSituation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.Designer.cs">
+      <DependentUpon>FrmMoePartTimeStudentAssistant.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.cs">
       <SubType>Form</SubType>
     </Compile>
