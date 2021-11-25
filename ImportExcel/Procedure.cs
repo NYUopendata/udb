@@ -139,6 +139,8 @@ namespace ImportExcel
                 public struct Moe
                 {
                     public const string  MoePartTimeStudentAssistant = "MoePartTimeStudentAssistant";
+
+                    public const string MoePartTimeStudentAssistantImplementation = "MoePartTimeStudentAssistantImplementation";
                 }
 
                 public struct StuDB

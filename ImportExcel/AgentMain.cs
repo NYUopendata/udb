@@ -1105,5 +1105,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistant);
         }
+
+        private void button151_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistantImplementation);
+        }
     }
 }

@@ -442,6 +442,10 @@ namespace ImportExcel
                     FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
                     MoePartTimeStudentAssistant.ProcessSummary();
                     break;
+                case "MoePartTimeStudentAssistantImplementation":
+                    FrmMoePartTimeStudentAssistantImplementation MoePartTimeStudentAssistantImplementation = new FrmMoePartTimeStudentAssistantImplementation();
+                    MoePartTimeStudentAssistantImplementation.ProcessSummary();
+                    break;
 
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
