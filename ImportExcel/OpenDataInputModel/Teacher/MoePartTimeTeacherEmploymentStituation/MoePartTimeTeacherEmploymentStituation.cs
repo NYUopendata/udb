@@ -12,6 +12,8 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoePartTimeTeacherEmploymentSti
     public class MoePartTimeTeacherEmploymentStituation
     {
         public string DataSource { get; set; }
+
+        public string PeriodKey { get; set; }
         public string Year { get; set; }
         public string Semester { get; set; }
         public string UniversityId { get; set; }

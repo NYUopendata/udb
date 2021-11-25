@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Teacher.MoePartTimeTeacherEmploymentStituation;
+using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -68,7 +69,42 @@ namespace ImportExcel.OpenData.Teacher
 
         public void Execute(IEnumerable<MoePartTimeTeacherEmploymentStituation> dataList)
         {
-            throw new NotImplementedException();
+            var periods = dataList.Select(x => new { Year = x.Year, Semester = x.Semester }).Distinct().ToList();
+            foreach (var period in periods)
+            {
+                string Mstkey = Public.GetRptMstKey(period.Year.ToString(), period.Semester);
+                dataList.Where(x => x.Year.Equals(period.Year) && x.Semester.Equals(period.Semester)).ToList().ForEach(x => x.PeriodKey = Mstkey);
+            }
+            dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Sum(x => x.Rows.Count()));
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "MOE_PART_TIME_TEACHER_EMPLOYMENT_SITUATION";
+            int i = 0;
+            foreach (var data in dataList)
+            {
+                foreach (var dataItem in data.Rows)
+                {
+                    DataRow dr = insertDataTable.NewRow();
+                    dr["EMPLOYMENT_SITUATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    dr["EMPLOYMENT_SITUATION_SERIAL_KEY"] = 1;
+                    dr["PERIOD_KEY"] = data.PeriodKey;
+                    dr["DATA_SOURCE"] = data.DataSource;
+                    dr["UNIVERSITY_KEY"] = data.UniversityKey;
+                    dr["HAS_MAIN_JOB"] = data.HasMainJob;
+                    dr["EMPLOYMENT_TYPE"] = dataItem.Situation;
+                    dr["REASON"] = dataItem.Reason;
+                    dr["COUNT"] = dataItem.Count;
+                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                    dr["TRX_USER_KEY"] = "Robot";
+                    dr["TRX_USER_SERIAL_KEY"] = 1;
+                    insertDataTable.Rows.Add(dr);
+                    i++;
+                }
+            }
+            string Error = string.Empty;
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
         public bool Initial()
