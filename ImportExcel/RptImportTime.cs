@@ -438,6 +438,10 @@ namespace ImportExcel
                     FrmSirdStudyProgramingSituation SirdStudyProgramingSituation = new FrmSirdStudyProgramingSituation();
                     SirdStudyProgramingSituation.ProcessSummary();
                     break;
+                case "MoePartTimeStudentAssistant":
+                    FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
+                    MoePartTimeStudentAssistant.ProcessSummary();
+                    break;
 
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();

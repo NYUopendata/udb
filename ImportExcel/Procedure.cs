@@ -136,6 +136,11 @@ namespace ImportExcel
                     public const string SirdStudyProgramingSituation = "SirdStudyProgramingSituation";
                 }
 
+                public struct Moe
+                {
+                    public const string  MoePartTimeStudentAssistant = "MoePartTimeStudentAssistant";
+                }
+
                 public struct StuDB
                 {
                     public const string StatStudentRetentionRate = "StatStudentRetentionRate";
@@ -144,6 +149,8 @@ namespace ImportExcel
 
                     public const string StudbFllowUpOfDropOutStudent = "StudbFllowUpOfDropOutStudent";
                     public const string StudbStudentStatistics = "StudbStudentStatistics";
+
+                  
                 }
             }
 
