@@ -94,8 +94,8 @@ namespace ImportExcel.OpenData.Teacher
                 dr["DepartmentName"] = data.DepartmentName;
                 dr["Name"] = data.Name;
                 dr["HasBackPay"] = data.HasBackPay;
-                dr["Date"] = data.Date;
-                dr["Reason"] = data.Reason;
+                dr["Date"] =string.IsNullOrEmpty( data.Date)==true?"-": data.Date;
+                dr["Reason"] = string.IsNullOrEmpty(data.Reason) == true ? "-" : data.Reason ;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();

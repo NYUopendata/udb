@@ -35,6 +35,7 @@ namespace ImportExcel.OpenData
         private IFileMapping<TeacherResearchSponsor> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
+        private string ErrorPath;
         public FrmSirdTeacherResearchSponsor()
         {
             InitializeComponent();
@@ -82,6 +83,9 @@ namespace ImportExcel.OpenData
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 FileName = openFileDialog.FileName;
+                ErrorPath = Path.Combine(Path.GetDirectoryName(FileName), "問題");
+                if (!Directory.Exists(ErrorPath))
+                    Directory.CreateDirectory(ErrorPath);
                 Initial();
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
@@ -134,7 +138,7 @@ namespace ImportExcel.OpenData
 
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
-            Execute(report.DataList);
+            //Execute(report.DataList);
             return true;
         }
 
