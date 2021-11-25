@@ -257,6 +257,7 @@
             this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
+            this.button142 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -2342,6 +2343,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button142);
             this.tabPage14.Controls.Add(this.button133);
             this.tabPage14.Controls.Add(this.button115);
             this.tabPage14.Controls.Add(this.button118);
@@ -2813,6 +2815,16 @@
             this.button131.Text = "學士班以下就學穩定率-以「校(含學制班別)」統計-以「校」統計";
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
+            // 
+            // button142
+            // 
+            this.button142.Location = new System.Drawing.Point(236, 507);
+            this.button142.Name = "button142";
+            this.button142.Size = new System.Drawing.Size(227, 50);
+            this.button142.TabIndex = 86;
+            this.button142.Text = "大專校院校別專兼任教師數(整合)";
+            this.button142.UseVisualStyleBackColor = true;
+            this.button142.Click += new System.EventHandler(this.button142_Click);
             // 
             // AgentMain
             // 

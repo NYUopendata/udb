@@ -1089,6 +1089,7 @@ namespace ImportExcel
         private void button146_Click(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.UlistWebAddressExport);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatTeacherIntegation);
         }
     }
 }
