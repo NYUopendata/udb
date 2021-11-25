@@ -15,6 +15,9 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant
         public string UniversityKey { get; set; }
         public IEnumerable<AssistantDetail> Rows => _rows.AsReadOnly();
         public IEnumerable<AssitantImplementation> ImplementationList => _implementations.AsReadOnly();
+        public IEnumerable<AvgSalary> AvgSalaries => _avgSalaries.AsReadOnly();
+
+        private List<AvgSalary> _avgSalaries;
 
         private List<AssitantImplementation> _implementations;
 
@@ -24,10 +27,13 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant
         {
             _rows = new List<AssistantDetail>();
             _implementations = new List<AssitantImplementation>();
+            _avgSalaries = new List<AvgSalary>();
         }
         public void AddEmploymentStituation(string assistantType, int count) => _rows.Add(AssistantDetail.FormValue(assistantType, count));
 
         public void AddImplementation(AssitantImplementation impl) => _implementations.Add(impl);
+
+        public void AddAvgSalary(AvgSalary salary) => _avgSalaries.Add(salary);
     }
 
     public class AssistantDetail
@@ -64,5 +70,39 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant
         public void UpdateNT(decimal money) => NT = money;
         public void UpdateHour(decimal hour) => Hour = hour;
         public static AssitantImplementation CreateNew() => new AssitantImplementation();
+    }
+
+    public sealed class Salary
+    {
+        public string AssistantType { get; set; }
+        public string SalaryType { get; set; }
+        public int Count { get; set; }
+
+        public Salary(string type, string salary, int count)
+        {
+            AssistantType = type;
+            SalaryType = salary;
+            Count = count;
+        }
+
+        public static Salary FromValue(string type, string salary, int count) => new Salary(type, salary, count);
+    }
+
+    public class AvgSalary
+    {
+        public string WorkingMonth { get; set; }
+
+        public IEnumerable<Salary> Salaries => _salaries.AsReadOnly();
+
+        private List<Salary> _salaries;
+
+        public AvgSalary()
+        {
+            _salaries = new List<Salary>();
+        }
+        public void UpdateWorkingMonth(string month) => WorkingMonth = month;
+
+        public void AddSalary(Salary salary) => _salaries.Add(salary);
+
     }
 }

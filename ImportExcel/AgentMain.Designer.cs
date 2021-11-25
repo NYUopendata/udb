@@ -215,6 +215,7 @@
             this.button65 = new System.Windows.Forms.Button();
             this.button64 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button151 = new System.Windows.Forms.Button();
             this.button150 = new System.Windows.Forms.Button();
             this.button149 = new System.Windows.Forms.Button();
             this.button148 = new System.Windows.Forms.Button();
@@ -260,7 +261,7 @@
             this.button139 = new System.Windows.Forms.Button();
             this.button138 = new System.Windows.Forms.Button();
             this.button131 = new System.Windows.Forms.Button();
-            this.button151 = new System.Windows.Forms.Button();
+            this.button152 = new System.Windows.Forms.Button();
             this.tabPage9.SuspendLayout();
             this.tabPage8.SuspendLayout();
             this.tabPage7.SuspendLayout();
@@ -2346,6 +2347,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button152);
             this.tabPage14.Controls.Add(this.button151);
             this.tabPage14.Controls.Add(this.button150);
             this.tabPage14.Controls.Add(this.button149);
@@ -2381,6 +2383,16 @@
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button151
+            // 
+            this.button151.Location = new System.Drawing.Point(915, 339);
+            this.button151.Name = "button151";
+            this.button151.Size = new System.Drawing.Size(227, 50);
+            this.button151.TabIndex = 89;
+            this.button151.Text = "學校執行工讀及生活助學金情形";
+            this.button151.UseVisualStyleBackColor = true;
+            this.button151.Click += new System.EventHandler(this.button151_Click);
             // 
             // button150
             // 
@@ -2852,15 +2864,15 @@
             this.button131.UseVisualStyleBackColor = true;
             this.button131.Click += new System.EventHandler(this.button131_Click_1);
             // 
-            // button151
+            // button152
             // 
-            this.button151.Location = new System.Drawing.Point(915, 339);
-            this.button151.Name = "button151";
-            this.button151.Size = new System.Drawing.Size(227, 50);
-            this.button151.TabIndex = 89;
-            this.button151.Text = "學校執行工讀及生活助學金情形";
-            this.button151.UseVisualStyleBackColor = true;
-            this.button151.Click += new System.EventHandler(this.button151_Click);
+            this.button152.Location = new System.Drawing.Point(912, 395);
+            this.button152.Name = "button152";
+            this.button152.Size = new System.Drawing.Size(227, 50);
+            this.button152.TabIndex = 90;
+            this.button152.Text = "兼任助理平均每月支給金額人數統計表";
+            this.button152.UseVisualStyleBackColor = true;
+            this.button152.Click += new System.EventHandler(this.button152_Click);
             // 
             // AgentMain
             // 
@@ -3128,5 +3140,6 @@
         private System.Windows.Forms.Button button149;
         private System.Windows.Forms.Button button150;
         private System.Windows.Forms.Button button151;
+        private System.Windows.Forms.Button button152;
     }
 }

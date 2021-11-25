@@ -288,6 +288,12 @@
     <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.Designer.cs">
       <DependentUpon>FrmMoePartTimeStudentAssistant.cs</DependentUpon>
     </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantAvgSalary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantAvgSalary.Designer.cs">
+      <DependentUpon>FrmMoePartTimeStudentAssistantAvgSalary.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantImplementation.cs">
       <SubType>Form</SubType>
     </Compile>
