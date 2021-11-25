@@ -350,6 +350,10 @@ namespace ImportExcel
                     FrmSirdUniversityUnqualifiedAcadDirector SirdUniversityUnqualifiedAcadDirector = new FrmSirdUniversityUnqualifiedAcadDirector();
                     SirdUniversityUnqualifiedAcadDirector.ProcessSummary();
                     break;
+                case "MoePartTimeTeacherEmploymentSituation":
+                    FrmMoePartTimeTeacherEmploymentSituation MoePartTimeTeacherEmploymentSituation = new FrmMoePartTimeTeacherEmploymentSituation();
+                    MoePartTimeTeacherEmploymentSituation.ProcessSummary();
+                    break;
 
                 case "SirdUniversityRegularResearchers":
                     FrmSirdUniversityRegularResearchers SirdUniversityRegularResearchers = new FrmSirdUniversityRegularResearchers();

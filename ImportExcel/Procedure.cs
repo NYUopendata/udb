@@ -242,6 +242,8 @@ namespace ImportExcel
                     /// 學校學術主管不符合聘任資格統計表
                     /// </summary>
                     public const string SirdUniversityUnqualifiedAcadDirector = "SirdUniversityUnqualifiedAcadDirector";
+
+                    public const string MoePartTimeTeacherEmploymentSituation = "MoePartTimeTeacherEmploymentSituation";
                 }
             }
 

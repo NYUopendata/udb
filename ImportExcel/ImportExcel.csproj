@@ -278,6 +278,7 @@
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\StudyProgramingSituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
     <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.cs">
@@ -291,6 +292,12 @@
     </Compile>
     <Compile Include="OpenData\Teacher\FrmFullTimeTeacherArrears.Designer.cs">
       <DependentUpon>FrmFullTimeTeacherArrears.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmMoePartTimeTeacherEmploymentSituation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmMoePartTimeTeacherEmploymentSituation.Designer.cs">
+      <DependentUpon>FrmMoePartTimeTeacherEmploymentSituation.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.cs">
       <SubType>Form</SubType>
