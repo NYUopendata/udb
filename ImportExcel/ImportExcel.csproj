@@ -297,6 +297,7 @@
     </Compile>
     <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.Designer.cs">
       <DependentUpon>FrmSirdPartTimeTeacherHourlyFare.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AgeGroup.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AppService\StatTeacherAppService.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\ContractRank.cs" />

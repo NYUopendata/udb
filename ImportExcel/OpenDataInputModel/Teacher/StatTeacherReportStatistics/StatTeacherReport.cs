@@ -58,5 +58,10 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
             AddError(Gender.Validate());
             AddError(Count.Validate());
         }
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
