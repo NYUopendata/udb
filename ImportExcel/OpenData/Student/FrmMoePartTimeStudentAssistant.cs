@@ -1,5 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.AggregateModel;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Command;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -48,34 +50,37 @@ namespace ImportExcel.OpenData.Student
 
         public void Execute(IEnumerable<MoePartTimeStudentAssistant> dataList)
         {
-            dataList.ToList().ForEach(x => x.DataSource = DataSource);
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count()*2);
-            DataTable insertDataTable = Data();
-            insertDataTable.TableName = "MOE_PART_TIME_STUDENT_ASSISTANT";
-            int i = 0;
-            foreach (var data in dataList)
-            {
-                foreach(var detail in data.Rows)
-                {
-                    DataRow dr = insertDataTable.NewRow();
-                    dr["STUDENT_ASSISTANT_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    dr["STUDENT_ASSISTANT_SERIAL_KEY"] = 1;
-                    dr["YEAR"] = data.Year;
-                    dr["DATA_SOURCE"] = data.DataSource;
-                    dr["UNIVERSITY_KEY"] = data.UniversityKey;
-                    dr["ASSISTANT_TYPE"] = detail.AssistantType;
-                    dr["COUNT"] = detail.Count;
-                    dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = Public.YN.N.ToString();
-                    dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                    dr["TRX_USER_KEY"] = "Robot";
-                    dr["TRX_USER_SERIAL_KEY"] = 1;
-                    insertDataTable.Rows.Add(dr);
-                    i++;
-                }
-            }
-            string Error = string.Empty;
-            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            BatchMoePartTimeStudentAssistantCommand batchInsertcommand = new BatchMoePartTimeStudentAssistantCommand(IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * 2), DataSource, dataList);
+            BatchMoePartTimeStudentAssistantCommandHandler batchInsert = new BatchMoePartTimeStudentAssistantCommandHandler(Agent_Conn.ActiveucClient);
+            batchInsert.Handle(batchInsertcommand);
+            //dataList.ToList().ForEach(x => x.DataSource = DataSource);
+            //string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count()*2);
+            //DataTable insertDataTable = Data();
+            //insertDataTable.TableName = "MOE_PART_TIME_STUDENT_ASSISTANT";
+            //int i = 0;
+            //foreach (var data in dataList)
+            //{
+            //    foreach(var detail in data.Rows)
+            //    {
+            //        DataRow dr = insertDataTable.NewRow();
+            //        dr["STUDENT_ASSISTANT_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+            //        dr["STUDENT_ASSISTANT_SERIAL_KEY"] = 1;
+            //        dr["YEAR"] = data.Year;
+            //        dr["DATA_SOURCE"] = data.DataSource;
+            //        dr["UNIVERSITY_KEY"] = data.UniversityKey;
+            //        dr["ASSISTANT_TYPE"] = detail.AssistantType;
+            //        dr["COUNT"] = detail.Count;
+            //        dr["HAVE_DATA"] = Public.YN.Y.ToString();
+            //        dr["ACTIVE"] = Public.YN.N.ToString();
+            //        dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+            //        dr["TRX_USER_KEY"] = "Robot";
+            //        dr["TRX_USER_SERIAL_KEY"] = 1;
+            //        insertDataTable.Rows.Add(dr);
+            //        i++;
+            //    }
+            //}
+            //string Error = string.Empty;
+            //Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
 
         public bool Initial()
@@ -83,25 +88,25 @@ namespace ImportExcel.OpenData.Student
             throw new NotImplementedException();
         }
 
-        public DataTable Data()
-        {
-            DataTable obj = new DataTable();
-            DataColumn dc = obj.Columns.Add("RptSeq", typeof(int));
-            dc.AutoIncrement = true;
-            obj.Columns.Add("STUDENT_ASSISTANT_KEY");
-            obj.Columns.Add("STUDENT_ASSISTANT_SERIAL_KEY", typeof(int));
-            obj.Columns.Add("YEAR");
-            obj.Columns.Add("DATA_SOURCE");
-            obj.Columns.Add("UNIVERSITY_KEY");
-            obj.Columns.Add("ASSISTANT_TYPE");
-            obj.Columns.Add("COUNT", typeof(int));
-            obj.Columns.Add("HAVE_DATA");
-            obj.Columns.Add("ACTIVE");
-            obj.Columns.Add("TRX_DATE");
-            obj.Columns.Add("TRX_USER_KEY");
-            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
-            return obj;
-        }
+        //public DataTable Data()
+        //{
+        //    DataTable obj = new DataTable();
+        //    DataColumn dc = obj.Columns.Add("RptSeq", typeof(int));
+        //    dc.AutoIncrement = true;
+        //    obj.Columns.Add("STUDENT_ASSISTANT_KEY");
+        //    obj.Columns.Add("STUDENT_ASSISTANT_SERIAL_KEY", typeof(int));
+        //    obj.Columns.Add("YEAR");
+        //    obj.Columns.Add("DATA_SOURCE");
+        //    obj.Columns.Add("UNIVERSITY_KEY");
+        //    obj.Columns.Add("ASSISTANT_TYPE");
+        //    obj.Columns.Add("COUNT", typeof(int));
+        //    obj.Columns.Add("HAVE_DATA");
+        //    obj.Columns.Add("ACTIVE");
+        //    obj.Columns.Add("TRX_DATE");
+        //    obj.Columns.Add("TRX_USER_KEY");
+        //    obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+        //    return obj;
+        //}
 
         public bool ProcessSummary()
         {
@@ -149,7 +154,8 @@ namespace ImportExcel.OpenData.Student
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<MoePartTimeStudentAssistant> requirementList = new List<MoePartTimeStudentAssistant>();
+            MoePartTimeStudentAssistantReport moePartTimeStudentAssistantReport = new MoePartTimeStudentAssistantReport();
+            CreateMoePartTimeStudentAssistantCommandHandler handler = new CreateMoePartTimeStudentAssistantCommandHandler(moePartTimeStudentAssistantReport);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;
@@ -159,7 +165,7 @@ namespace ImportExcel.OpenData.Student
 
                 #region Cell填值
 
-                MoePartTimeStudentAssistant objRequirement = new MoePartTimeStudentAssistant();
+                CreateMoePartTimeStudentAssistantCommand command = new CreateMoePartTimeStudentAssistantCommand();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -167,28 +173,27 @@ namespace ImportExcel.OpenData.Student
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string headerValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
                     if (headerValue.Equals("學年度"))
-                        objRequirement.Year = cellValue;
+                        command.Year = cellValue;
                     if (headerValue.Equals("學校代碼"))
                     {
-                        objRequirement.UniversityId = cellValue;
-                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                        command.UniversityId = cellValue;
+                        command.UniversityKey = Public.GetUniversityKey(command.UniversityId);
                     }
                     if (headerValue.Equals("學校名稱"))
-                        objRequirement.UniversityName = cellValue;
+                        command.UniversityName = cellValue;
                     if (headerValue.Equals("獎助生人數"))
                     {
-                        objRequirement.AddEmploymentStituation("AWARD", int.Parse(cellValue.Trim()));
+                        command.Award = cellValue;
                     }
                     if (headerValue.Equals("勞僱型學生兼任助理人數"))
                     {
-                        objRequirement.AddEmploymentStituation("LABOR", int.Parse(cellValue.Trim()));
+                        command.Labor = cellValue;
                     }
                 }
-
                 #endregion Cell填值
-                requirementList.Add(objRequirement);
+                handler.Handle(command);
             }
-            Execute(requirementList);
+            Execute(moePartTimeStudentAssistantReport.Datas);
             return true;
         }
     }

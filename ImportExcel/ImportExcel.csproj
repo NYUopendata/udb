@@ -275,7 +275,16 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
-    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\MoePartTimeStudentAssistant.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\AggregateModel\MoePartTimeStudentAssistantReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Dto\MoePartTimeStudentAssistantDto.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantDetail.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantImplementation.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\MoePartTimeStudentAssistant.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\StudyProgramingSituation.cs" />
