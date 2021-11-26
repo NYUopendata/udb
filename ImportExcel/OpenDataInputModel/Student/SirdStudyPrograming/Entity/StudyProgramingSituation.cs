@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.Entity;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,29 +33,21 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming
 
         public string EduSystemId { get; set; }
 
-        public IEnumerable<DataItem> Rows => _rows.AsReadOnly();
+        public IEnumerable<DataItem> DataItems => _dataItems.AsReadOnly();
 
-        private List<DataItem> _rows;
+        private List<DataItem> _dataItems;
 
         public StudyProgramingSituation()
         {
-            _rows = new List<DataItem>();
-        }
-        public void AddDataItem(string dataType, int count) => _rows.Add(DataItem.FromValue(dataType, count));
-    }
-
-    public class DataItem
-    {
-        public string DataType { get; set; }
-
-        public int Count { get; set; }
-
-        internal DataItem(string dataType,int count)
-        {
-            DataType = dataType;
-            Count = count;
+            _dataItems = new List<DataItem>();
         }
 
-        public static DataItem FromValue(string dataType, int count) => new DataItem(dataType, count);
+        public void AddNormalStudent(int count)=> _dataItems.Add(DataItem.FromValue("Total", count));
+
+        public void AddProgramingStudent(int count) => _dataItems.Add(DataItem.FromValue("Programing", count));
+
+        public void AddDigitalTechnologyStudent(int count) => _dataItems.Add(DataItem.FromValue("Micro", count));
     }
+
+
 }

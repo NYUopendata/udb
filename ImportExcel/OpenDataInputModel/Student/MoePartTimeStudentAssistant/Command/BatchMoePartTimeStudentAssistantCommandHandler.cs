@@ -1,4 +1,5 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using ImportExcel.OpenDataInputModel.Shared.Command;
+using IP_Web.DataAccess.IP;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Command
 {
-    public class BatchMoePartTimeStudentAssistantCommandHandler : ICommandHandler<BatchMoePartTimeStudentAssistantCommand>
+    public class BatchMoePartTimeStudentAssistantCommandHandler : IEventHandler<BatchMoePartTimeStudentAssistantCommand>
     {
         private Agent_Conn _agentRepository;
         public BatchMoePartTimeStudentAssistantCommandHandler(Agent_Conn agentRepository)

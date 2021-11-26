@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.AggregateModel;
+﻿using ImportExcel.OpenDataInputModel.Shared.Command;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.AggregateModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,11 +8,8 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Command
 {
-    public interface ICommandHandler<in T>
-    {
-        void Handle(T request);
-    }
-    public class CreateMoePartTimeStudentAssistantCommandHandler:ICommandHandler<CreateMoePartTimeStudentAssistantCommand>
+    
+    public class CreateMoePartTimeStudentAssistantCommandHandler:IEventHandler<CreateMoePartTimeStudentAssistantCommand>
     {
         private MoePartTimeStudentAssistantReport _report;
         public CreateMoePartTimeStudentAssistantCommandHandler(MoePartTimeStudentAssistantReport report)

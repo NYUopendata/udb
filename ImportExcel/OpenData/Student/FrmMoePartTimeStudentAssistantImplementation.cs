@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Entity;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -164,7 +165,7 @@ namespace ImportExcel.OpenData.Student
                 #region Cell填值
 
                 MoePartTimeStudentAssistant objRequirement = new MoePartTimeStudentAssistant();
-                AssitantImplementation impl =AssitantImplementation.CreateNew();
+                AssistantImplementation impl =AssistantImplementation.CreateNew();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)

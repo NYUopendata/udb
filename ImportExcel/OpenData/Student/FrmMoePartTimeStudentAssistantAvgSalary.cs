@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Entity;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
