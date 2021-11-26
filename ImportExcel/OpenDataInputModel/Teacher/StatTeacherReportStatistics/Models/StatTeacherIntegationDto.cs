@@ -10,7 +10,6 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.Mod
     {
         public int RowIndex { get; private set; }
         public string Year { get; private set; }
-
         public string UniversityId { get; private set; }
         public string UniversityName { get; private set; }
         public string DepartmentId { get; private set; }
@@ -32,6 +31,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.Mod
 
         public void UpdateYear(string year) => Year = year;
         public void UpdateUniversityId(string id) => UniversityId = id;
+        public void UpdateUniversityName(string name) => UniversityName = name;
         public void UpdateDepartmentId(string id) => DepartmentId = id;
         public void UpdateDepartmentName(string name) => DepartmentName = name;
         public void UpdateRegRegular(string name) => Regular = name;

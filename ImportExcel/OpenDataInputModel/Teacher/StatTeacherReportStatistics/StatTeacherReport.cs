@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
 {
-    public class StatTeacherIntegationReport : ReportRow
+    public class StatTeacherIntegation : ReportRow
     {
         public Period Period { get; private set; }
         public UniversityInfo University { get; private set; }
@@ -23,11 +23,11 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public ContractRank Rank { get; private set; }
         public Gender Gender { get; private set; }
         public Number Count { get; private set; }
-        public StatTeacherIntegationReport(int index) : base(index)
+        public StatTeacherIntegation(int index) : base(index)
         {
         }
-        public static StatTeacherIntegationReport CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,Regular regular, Nation nation, Organization organ, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
-            => new StatTeacherIntegationReport(rowIndex)
+        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,Regular regular, Nation nation, Organization organ, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
+            => new StatTeacherIntegation(rowIndex)
             {
                 Period=period,
                 University=university,

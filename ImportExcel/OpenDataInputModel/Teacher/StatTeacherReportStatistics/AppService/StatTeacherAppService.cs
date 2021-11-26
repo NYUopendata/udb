@@ -14,9 +14,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
 {
     public class StatTeacherAppService
     {
-        public IEnumerable<StatTeacherIntegationReport> Rows => _rows.AsReadOnly();
+        public IEnumerable<StatTeacherIntegation> StatTeacherIntegations => _statTeacherIntegations.AsReadOnly();
 
-        private readonly List<StatTeacherIntegationReport> _rows;
+        private readonly List<StatTeacherIntegation> _statTeacherIntegations;
 
         public string Approved { get; private set; }
 
@@ -28,10 +28,11 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
         {
             _periodQuery = new PeriodQuerySerivce();
             _universityQuery = new UniversityQuerySerivce();
+            _statTeacherIntegations = new List<StatTeacherIntegation>();
         }
 
-        public void AddRow(StatTeacherIntegationDto dto)
-            => _rows.Add(StatTeacherIntegationReport.CreateNew(dto.RowIndex,
+        public void AddStatTeacherIntegation(StatTeacherIntegationDto dto)
+            => _statTeacherIntegations.Add(StatTeacherIntegation.CreateNew(dto.RowIndex,
                 Period.FromString(dto.Year,"1", _periodQuery),
                 UniversityInfo.FromString(dto.UniversityId, _universityQuery),
                 AcademicDepartment.FromString(dto.DepartmentId, dto.DepartmentName),
