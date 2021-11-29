@@ -23,10 +23,12 @@ namespace ExportExcel.Stage
         private string path { get; set; }
         private string outPath { get; set; }
         private string unitKey;
+        private bool check { get; set; }
         public FirstStage()
         {
             path = ConfigurationSettings.AppSettings["ExportPath"];
             outPath = path + $@"\Zip\";
+            check = false;
         }
 
         /* 第一階段檢核清單-表冊名稱
@@ -36,6 +38,7 @@ namespace ExportExcel.Stage
           學2-2.畢業生數-以「校(含學制班別)」統計	StatUniversityGraduateStudent
           學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)	SirdCollegeGrandPeople
           學2-4.畢業碩、博士學位論文資料-以「系(所)」統計(每年10月)	"SirdGraudatedMasterAndDoctorateThesis
+         *學2-5.畢業碩、博士學位論文資料-以「校(含學制班別)」統計(每年10月)SirdUniversityGraudatedMasterAndDoctorateThesis
           學3-1.境外學位生數及其在學比率-以「系(所)」統計	StatOutlandStudent
           學3-2.外國學生數及其在學比率-以「系(所)」統計	StatForeignStudent
           學3-3.僑生、港澳生數及其在學比率-以「系(所)」統計	StatStudentOverseasHK
@@ -59,6 +62,9 @@ namespace ExportExcel.Stage
           -------------------------------------------------------------------------------------------------------------
           教1-1.專任教師數-以「系(所)」統計	StatRegularTeacher
           教1-2.專任教師數-以「校」統計	StatUniversityRegularTeacher
+         *教1-3.專任教師數-以「校(編制內外)」統計(每年10月)StatUniversityRegularTeacherPreparedByTotal
+         *教1-4.專任教師數-以「校(編制內外、年齡組別)」統計(每年10月)StatUniversityRegularTeacherPreparedByAge
+         *教1-5.專任教師數-以「校(編制內外、學位別)」統計(每年10月)StatUniversityRegularTeacherPreparedByDegree
           教2-1.兼任教師數-以「系(所)」統計	StatPartTimeTeacher
           教2-2.兼任教師數-以「校」統計	StatUniversityPartTimeTeacher
           教3-1.外籍專任教師數-以「系(所)」統計	StatForeignTeacher
@@ -71,7 +77,8 @@ namespace ExportExcel.Stage
           教10.公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表-以「校」統計(每年10月)	MoeUniversityOutsideRegularTeacherPayAndRate
           教11. 編制外專任教師數及其比率-以「校」統計	SirdUniversityOutsideTeacherAndRate
           教12. 學校學術主管不符合聘任資格統計表-以「校」統計	SirdUniversityUnqualifiedAcadDirector
-          -------------------------------------------------------------------------------------------------------------
+         *教13.私立學校兼任教師鐘點費-以「校」統計(每年10月)  StatUniversityPartTimeTeacherHourlyFee
+        -------------------------------------------------------------------------------------------------------------
 
           研1.學校承接各單位資助「各類計畫經費」及其每師平均承接金額-以「校」統計	SirdIndustryCooperativeResearchProjectRatio
           研2.學校承接各單位資助「產學合作」計畫經費及其每師平均承接金額-以「校」統計	SirdIndustryCooperativeResearchProject
@@ -89,6 +96,29 @@ namespace ExportExcel.Stage
           */
 
         public List<string> FirstStageReportList()
+        {
+            //check=true;
+            if (check)
+                return ChekList();
+            else
+                return FirstStageReportList110();
+        }
+
+        public List<string> ChekList()
+        {
+            //驗表匯出
+            List<string> ReportList = new List<string>()
+            {
+                "StatUniversityRegularTeacherPreparedByAge",
+                "StatUniversityRegularTeacherPreparedByTotal",
+                "StatUniversityRegularTeacherPreparedByDegree",
+                "StatUniversityPartTimeTeacherHourlyFee",
+            };
+
+            return ReportList;
+        }
+
+        public List<string> FirstStageReportList110()
         {
             //List<string> ReportList = new List<string>() { "SirdContinuingEducationAndExchangeStudent108", "SirdUniversityGraudatedMasterAndDoctorateThesis" };
             List<string> ReportList = new List<string>() {
@@ -135,6 +165,11 @@ namespace ExportExcel.Stage
             "MoeUniversityOutsideRegularTeacherPayAndRate",
             "SirdUniversityOutsideTeacherAndRate",
             "SirdUniversityUnqualifiedAcadDirector",
+
+            //"StatUniversityRegularTeacherPreparedByAge",
+            //"StatUniversityRegularTeacherPreparedByTotal",
+            //"StatUniversityRegularTeacherPreparedByDegree",
+            //"StatUniversityPartTimeTeacherHourlyFee",
 
             //研究
             "SirdIndustryCooperativeResearchProjectRatio",

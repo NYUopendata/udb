@@ -173,10 +173,15 @@ namespace ImportExcel.OpenData.SystemSetting
                     }
                     if (HeaderValue == "電話")
                     {
-                        string[] phonelegths = cellValue.ToString().Split('轉');
-                        objRequirement.TELEPHONE = phonelegths[0].ToString();
-                        if (phonelegths.Length > 1)
-                            objRequirement.EXTENSION = phonelegths[1].ToString();
+                        PhoneNumber phone = new PhoneNumber();
+                        if (cellValue.Contains("#"))
+                            phone = SplitPhoneToArray(cellValue.ToString(),'#');
+                        else if (cellValue.Contains("轉"))
+                            phone = SplitPhoneToArray(cellValue.ToString(), '轉');
+                        else
+                            phone = SplitPhoneToArray(cellValue.ToString()+" ",' ');
+                        objRequirement.TELEPHONE = phone.Phone;
+                        objRequirement.EXTENSION = phone.Extension;
 
                         continue;
                     }
@@ -195,6 +200,23 @@ namespace ImportExcel.OpenData.SystemSetting
             Console.WriteLine("耗時共: " + (s.ElapsedMilliseconds).ToString() + "毫秒");
             Execute(requirementList);
             return true;
+        }
+        private struct PhoneNumber
+        {
+            public string Phone { get;private set; }
+            public string Extension { get;private  set; }
+
+            internal PhoneNumber(string phone,string extension) 
+            {
+                Phone = phone;
+                Extension = extension;
+            }
+            public static PhoneNumber FromValue(string phone, string extension) => new PhoneNumber(phone, extension);
+        }
+        private PhoneNumber SplitPhoneToArray(string value, char separate)
+        {
+            string[] phonelegths=value.ToString().Split(separate);
+            return PhoneNumber.FromValue(phonelegths[0].ToString(), phonelegths[1]?.ToString().Trim());
         }
     }
 }

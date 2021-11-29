@@ -159,7 +159,7 @@ namespace ImportExcel.OpenData
                     {
                         objRequirement.DEPARTMENT_ID = cellValue.ToString();
                     }
-                    if (HeaderValue.Trim() == "學系代碼(新制統計處代碼)")
+                    if (HeaderValue.Trim() == "學系代碼")
                     {
                         objRequirement.ISCED_ID = cellValue.ToString();
                     }
@@ -187,6 +187,12 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
+
+                if (string.IsNullOrEmpty(objRequirement.UNIVERSITY_KEY))
+                {
+                    Console.WriteLine(string.Format("學校代碼：{0}；學校識別碼：{1}", objRequirement.UNIVERSITY_ID, "空白"));
+                    objRequirement.ISCED_ID = "-";
+                }
 
                 if (string.IsNullOrEmpty(objRequirement.ISCED_ID))
                 {

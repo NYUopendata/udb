@@ -171,10 +171,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 if (result.Success.Equals(false))
                     return PartialView("_MessageBox", result);
             }
-            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(109, previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName, "109年12月18日(五)下午16時", previewList);
+            var universityName = previewList.FirstOrDefault().AuditResult.Count == 0 ? "" : previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName;
+            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(110, universityName, "110年12月20日(一)下午16時", previewList);
             return View("_QaOpenDataStatFormPreview", auditResultViewModel);
         }
 
+        [HttpPost]
         public ActionResult Close(FormDataRequest Parameter)
         {
             QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY==Parameter.PrimaryKey);

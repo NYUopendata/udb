@@ -350,6 +350,10 @@ namespace ImportExcel
                     FrmSirdUniversityUnqualifiedAcadDirector SirdUniversityUnqualifiedAcadDirector = new FrmSirdUniversityUnqualifiedAcadDirector();
                     SirdUniversityUnqualifiedAcadDirector.ProcessSummary();
                     break;
+                case "MoePartTimeTeacherEmploymentSituation":
+                    FrmMoePartTimeTeacherEmploymentSituation MoePartTimeTeacherEmploymentSituation = new FrmMoePartTimeTeacherEmploymentSituation();
+                    MoePartTimeTeacherEmploymentSituation.ProcessSummary();
+                    break;
 
                 case "SirdUniversityRegularResearchers":
                     FrmSirdUniversityRegularResearchers SirdUniversityRegularResearchers = new FrmSirdUniversityRegularResearchers();
@@ -374,6 +378,16 @@ namespace ImportExcel
                 case "SirdRegularTeacherPromotionStatistics":
                     FrmSirdRegularTeacherPromotionStatistics SirdRegularTeacherPromotionStatistics = new FrmSirdRegularTeacherPromotionStatistics();
                     SirdRegularTeacherPromotionStatistics.ProcessSummary();
+                    break;
+
+                case "SirdPartTimeTeacherHourlyFare":
+                    FrmSirdPartTimeTeacherHourlyFare SirdPartTimeTeacherHourlyFare = new FrmSirdPartTimeTeacherHourlyFare();
+                    SirdPartTimeTeacherHourlyFare.ProcessSummary();
+                    break;
+
+                case "SirdFullTimeTeacherArrears":
+                    FrmFullTimeTeacherArrears SirdFullTimeTeacherArrears = new FrmFullTimeTeacherArrears();
+                    SirdFullTimeTeacherArrears.ProcessSummary();
                     break;
 
                 case "SirdDirectorAndSupervisorList":
@@ -420,6 +434,23 @@ namespace ImportExcel
                     FrmSirdGraudatedMasterAndDoctorateThesis SirdGraudatedMasterAndDoctorateThesis = new FrmSirdGraudatedMasterAndDoctorateThesis();
                     SirdGraudatedMasterAndDoctorateThesis.ProcessSummary();
                     break;
+                case "SirdStudyProgramingSituation":
+                    FrmSirdStudyProgramingSituation SirdStudyProgramingSituation = new FrmSirdStudyProgramingSituation();
+                    SirdStudyProgramingSituation.ProcessSummary();
+                    break;
+                case "MoePartTimeStudentAssistant":
+                    FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
+                    MoePartTimeStudentAssistant.ProcessSummary();
+                    break;
+                case "MoePartTimeStudentAssistantImplementation":
+                    FrmMoePartTimeStudentAssistantImplementation MoePartTimeStudentAssistantImplementation = new FrmMoePartTimeStudentAssistantImplementation();
+                    MoePartTimeStudentAssistantImplementation.ProcessSummary();
+                    break;
+
+                case "MoePartTimeStudentAssistantAvgSalary":
+                    FrmMoePartTimeStudentAssistantAvgSalary MoePartTimeStudentAssistantAvgSalary = new FrmMoePartTimeStudentAssistantAvgSalary();
+                    MoePartTimeStudentAssistantAvgSalary.ProcessSummary();
+                    break;
 
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
@@ -449,6 +480,15 @@ namespace ImportExcel
                 case "MoeLectureInfo":
                     FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo();
                     MoeLectureInfo.ProcessSummary();
+                    break;
+
+                case "UlistErrorExport":
+                    FrmUlistErrorExport UlistErrorExport = new FrmUlistErrorExport();
+                    UlistErrorExport.ProcessSummary();
+                    break;
+                case "UlistWebAddressExport":
+                    FrmWebAddressError WebAddressError = new FrmWebAddressError();
+                    WebAddressError.ProcessSummary();
                     break;
 
                 case "MOE_TUITION_REMISSION":

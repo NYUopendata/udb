@@ -35,6 +35,7 @@ namespace ImportExcel.OpenData
         private IFileMapping<TeacherResearchSponsor> fileColumnMapping;
         private bool IsTest = false;
         private Stopwatch timer;
+        private string ErrorPath;
         public FrmSirdTeacherResearchSponsor()
         {
             InitializeComponent();
@@ -82,6 +83,9 @@ namespace ImportExcel.OpenData
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 FileName = openFileDialog.FileName;
+                ErrorPath = Path.Combine(Path.GetDirectoryName(FileName), "問題");
+                if (!Directory.Exists(ErrorPath))
+                    Directory.CreateDirectory(ErrorPath);
                 Initial();
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
@@ -125,10 +129,6 @@ namespace ImportExcel.OpenData
                 #region Cell填值
                 fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.ToString()).ToArray());
                 #endregion Cell填值
-               
-                //if (objRequirement.SponsorList.Any(x => x.DOLLAR < 0))
-                //    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學系代碼：{objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},計畫名稱：{objRequirement.PROJECT_NAME},金額負數");
-                
                 //requirementList.Add(objRequirement);
             }
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
@@ -138,7 +138,7 @@ namespace ImportExcel.OpenData
 
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
-            Execute(report.DataList);
+            //Execute(report.DataList);
             return true;
         }
 
@@ -155,6 +155,9 @@ namespace ImportExcel.OpenData
             foreach (var data in dataList)
             {
                 DataRow[] drKey = univeristyData.Select($"UNIVERSITY_ID = '{data.UniversityId}'");
+                if (data.Sponsors.Any(x => x.Dollar < 0))
+                    Console.WriteLine($"學校代碼：{data.UniversityId},學校名稱：{data.UniversityName},學系代碼：{data.DepartmentName},學系名稱：{data.DepartmentName},計畫名稱：{data.ProjectName},金額負數");
+
                 foreach (var item in data.Sponsors)
                 {
                     DataRow dr = insertDataTable.NewRow();

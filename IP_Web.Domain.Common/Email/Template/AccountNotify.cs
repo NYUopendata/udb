@@ -87,7 +87,7 @@ namespace IP_Web.Domain.Common.Email.Template
 </body>
 </html>";
 
-        public string DownloadFile { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public string DownloadFile { get; set; }
 
         public string Email => _view.Email;
 

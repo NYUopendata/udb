@@ -1,0 +1,249 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<StatUniversityRegularTeacherPreparedByDegreeViewModel>
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section FilterDownLoadContent
+{
+
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_PREPAREDBY = "PREPAREDBY";
+    string sWCAG_TOTAL = "TOTAL";
+    string sWCAG_Full = "full";
+    string sWCAG_FullTeacher = sWCAG_Full + "Teacher";
+    string sWCAG_FullTeacherTotal = sWCAG_FullTeacher + "Total";
+    string sWCAG_FullTeacherMale = sWCAG_FullTeacher + "Male";
+    string sWCAG_FullTeacherFemale = sWCAG_FullTeacher + "Female";
+    string sWCAG_FullProf = sWCAG_Full + "Prof";
+    string sWCAG_FullProfMale = sWCAG_FullProf + "Male";
+    string sWCAG_FullProfFemale = sWCAG_FullProf + "Female";
+    string sWCAG_FullAP = sWCAG_Full + "AP";
+    string sWCAG_FullAPMale = sWCAG_FullAP + "Male";
+    string sWCAG_FullAPFemale = sWCAG_FullAP + "Female";
+    string sWCAG_FullAsstProf = sWCAG_Full + "AsstProf";
+    string sWCAG_FullAsstProfMale = sWCAG_FullAsstProf + "Male";
+    string sWCAG_FullAsstProfFemale = sWCAG_FullAsstProf + "Female";
+    string sWCAG_FullLecturer = sWCAG_Full + "Lecturer";
+    string sWCAG_FullLecturerMale = sWCAG_FullLecturer + "Male";
+    string sWCAG_FullLecturerFemale = sWCAG_FullLecturer + "Female";
+    string sWCAG_FullOthers = sWCAG_Full + "Others";
+    string sWCAG_FullOthersMale = sWCAG_FullOthers + "Male";
+    string sWCAG_FullOthersFemale = sWCAG_FullOthers + "Female";
+
+    string sWCAG_OverAsstProf = "overAsstProf";
+    string sWCAG_OverAsstProfTotal = sWCAG_OverAsstProf + "Total";
+    string sWCAG_OverAsstProfMale = sWCAG_OverAsstProf + "Male";
+    string sWCAG_OverAsstProfFemale = sWCAG_OverAsstProf + "Female";
+
+    string sWCAG_OverLecturer = "overLecturer";
+    string sWCAG_OverLecturerTotal = sWCAG_OverLecturer + "Total";
+    string sWCAG_OverLecturerMale = sWCAG_OverLecturer + "Male";
+    string sWCAG_OverLecturerFemale = sWCAG_OverLecturer + "Female";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OFFICIAL_POST)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DEGREE)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.TOTAL)
+                    </th>
+                    <th id="@sWCAG_Full" class="text-center " colspan="13" style="vertical-align:middle">
+                        專任教師數
+                    </th>
+                </tr>
+                <tr>
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                        一般教師
+                    </th>
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                        專案教學人員
+                    </th>
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                        專業技術人員及教師
+                    </th>
+                    <th id="@sWCAG_OverAsstProf" class="text-center " rowspan="2" style="vertical-align:middle">
+                        其他教師
+                    </th>
+
+                </tr>
+                <tr>
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
+                        助理<br />
+                        教授
+                    </th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
+                        助理<br />
+                        教授
+                    </th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+
+
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
+                        助理<br />
+                        教授
+                    </th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" colspan="20">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+            <tr role="row">
+                <td headers="@sWCAG_Year" class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td headers="@sWCAG_BuildType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.OFFICIAL_POST)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.DEGREE_NAME)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullTeacher @sWCAG_FullTeacherTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.TOTAL)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullTeacher @sWCAG_FullTeacherMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullTeacher @sWCAG_FullTeacherFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.ASSOCIATE_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullProf @sWCAG_FullProfMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.ASSISTANT_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullProf @sWCAG_FullProfFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.LECTURER)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullAP @sWCAG_FullAPMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullAP @sWCAG_FullAPFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_ASSOCIATE_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullAsstProf @sWCAG_FullAsstProfMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_ASSISTANT_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullAsstProf @sWCAG_FullAsstProfFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_LECTURER)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullLecturer @sWCAG_FullLecturerMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNOLOGY_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullLecturer @sWCAG_FullLecturerFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNOLOGY_ASSOCIATE_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullOthers @sWCAG_FullOthersMale" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNOLOGY_ASSISTANT_PROFESSOR)
+                </td>
+                <td headers="@sWCAG_Full @sWCAG_FullOthers @sWCAG_FullOthersFemale" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNOLOGY_LECTURER)
+                </td>
+                <td headers="@sWCAG_OverAsstProf @sWCAG_OverAsstProfTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.OTHER)
+                </td>
+
+            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section DefinitionContent
+{
+}
+@section ScriptContent
+{
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-unified-export-file-1.0.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery.fileDownload.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/shCore.js"></script>
+    <script type="text/javascript">
+
+        function ExportData() {
+            $.fileDownload($(this).prop('@Url.Action("Export", Model.ControllerName, new { FileType = "xlsx", Parameter = Model.FilterParameters })'), {
+                successCallback: function (url) {
+                    alert('success');
+                },
+                failCallback: function (responseHtml, url) {
+                    alert('fail');
+                }
+            });
+        }
+    </script>
+}
