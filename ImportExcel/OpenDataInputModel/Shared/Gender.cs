@@ -31,7 +31,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 case "女":
                     return "Female";
                 default:
-                    return string.Empty;
+                    return value;
             }
         }
 

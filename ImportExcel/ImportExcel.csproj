@@ -283,9 +283,11 @@
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\BatchInsertDelayGraduationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\CreateDelayGraduationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayFactor.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayGraduation.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\Identity.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\AggregateModel\MoePartTimeStudentAssistantReport.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
