@@ -42,7 +42,8 @@ namespace ImportExcel.Tool
                 var values = (entity.Data as ValueObject).GetAtomicValues();
                 foreach (var value in values)
                 {
-                    ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value.ToString());
+
+                    ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value==null?" ":value.ToString());
                     dataColumnIndex++;
                 }
                 string message = entity.Errors.Select(x => x.Message).Aggregate((current, next) => $"{current}，{next}");

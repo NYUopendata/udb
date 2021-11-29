@@ -1065,5 +1065,55 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdGraudatedMasterAndDoctorateThesis);
         }
+
+        private void button142_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdPartTimeTeacherHourlyFare);
+        }
+
+        private void button143_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.HedbAndTvedb.SirdFullTimeTeacherArrears);
+        }
+
+        private void button144_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.HedbAndTvedb.SirdStudyProgramingSituation);
+        }
+
+        private void button145_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.UlistErrorExport);
+        }
+
+        private void button146_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.UlistWebAddressExport);
+        }
+
+        private void button148_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatTeacherIntegation);
+        }
+
+        private void button149_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.MoePartTimeTeacherEmploymentSituation);
+        }
+
+        private void button150_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistant);
+        }
+
+        private void button151_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistantImplementation);
+        }
+
+        private void button152_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistantAvgSalary);
+        }
     }
 }

@@ -58,20 +58,50 @@ namespace ImportExcel.OpenData
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * 4);
+            DataTable insertDataTable = Data();
+            insertDataTable.TableName = "SIRD_STUDY_SITUATION_STATISTICS";
             int i = 0;
             foreach (var data in dataList)
             {
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "INTERSCHOLASTIC", data.INTERSCHOLASTIC_COUNT));
+                DataRow interscholasticRow = insertDataTable.NewRow();
+                insertDataTable.Rows.Add(CreateRow(interscholasticRow, data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "INTERSCHOLASTIC", data.INTERSCHOLASTIC_COUNT));
                 i++;
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "MINOR", data.MINOR_COUNT));
+                DataRow minorRow = insertDataTable.NewRow();
+                insertDataTable.Rows.Add(CreateRow(minorRow, data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "MINOR", data.MINOR_COUNT));
                 i++;
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "DOUBLE_MAJOR", data.DOUBLE_MAJOR_COUNT));
+                DataRow doubleMajorRow = insertDataTable.NewRow();
+                insertDataTable.Rows.Add(CreateRow(doubleMajorRow, data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "DOUBLE_MAJOR", data.DOUBLE_MAJOR_COUNT));
                 i++;
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "COURES", data.COURES_COUNT));
+                DataRow couresRow = insertDataTable.NewRow();
+                insertDataTable.Rows.Add(CreateRow(couresRow, data, key[i].Replace('[', ' ').Replace(']', ' ').Trim(), "COURES", data.COURES_COUNT));
                 i++;
             }
             string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
+        }
+
+        public DataRow CreateRow(DataRow dr,SIRD_STUDY_SITUATION_STATISTICS data,string key,string studyKind,int count)
+        {
+            dr["STUDY_SITUATION_KEY"] = key;
+            dr["STUDY_SITUATION_SERIAL_KEY"] = 1;
+            dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
+            dr["DATA_SOURCE"] = data.DATA_SOURCE;
+            dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+            dr["ISCED_ID"] = data.ISCED_ID;
+            dr["EXTERNAL_DEPARTMENT_ID"] = string.IsNullOrEmpty(data.EXTERNAL_DEPARTMENT_ID) ? "-" : data.EXTERNAL_DEPARTMENT_ID;
+            dr["DEPARTMENT_ID"] = string.IsNullOrEmpty(data.DEPARTMENT_ID) ? "-" : data.DEPARTMENT_ID; ;
+            dr["DEPARTMENT_NAME"] = string.IsNullOrEmpty(data.DEPARTMENT_NAME) ? "-" : data.DEPARTMENT_NAME;
+            dr["SYSTEM_ID"] = string.IsNullOrEmpty(data.SYSTEM_ID) ? "-" : data.SYSTEM_ID;
+            dr["STUDEY_KIND"] = studyKind;
+            dr["GENDER"] = data.GENDER;
+            dr["COUNT"] = count;
+            dr["HAVE_DATA"] = Public.YN.Y.ToString();
+            dr["ACTIVE"] = Public.YN.N.ToString();
+            dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+            dr["TRX_USER_KEY"] = "Robot";
+            dr["TRX_USER_SERIAL_KEY"] = 1;
+            return dr;
         }
 
         public string CreateSql(SIRD_STUDY_SITUATION_STATISTICS obj, string key, string Type, int Count)
@@ -254,6 +284,32 @@ key
             }
             Execute(requirementList);
             return true;
+        }
+
+        public DataTable Data()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("STUDY_SITUATION_KEY");
+            obj.Columns.Add("STUDY_SITUATION_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("ISCED_ID");
+            obj.Columns.Add("EXTERNAL_DEPARTMENT_ID");
+            obj.Columns.Add("DEPARTMENT_ID");
+            obj.Columns.Add("DEPARTMENT_NAME");
+            obj.Columns.Add("SYSTEM_ID");
+            obj.Columns.Add("STUDEY_KIND");
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("COUNT", typeof(int));
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            return obj;
         }
     }
 }

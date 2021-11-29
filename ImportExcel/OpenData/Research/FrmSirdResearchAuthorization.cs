@@ -40,6 +40,7 @@ namespace ImportExcel.OpenData
         private Stopwatch timer;
         private ResearchAuthorizationReport report;
         private IFileMapping<ResearchAuthorization> fileColumnMapping;
+        private const string TABLE_NAME = "SIRD_RESEARCH_AUTHORIZATION_STATISTICS";
 
         public FrmSirdResearchAuthorization()
         {
@@ -152,7 +153,7 @@ namespace ImportExcel.OpenData
             int i = 0;
 
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "SIRD_RESEARCH_AUTHORIZATION_STATISTICS";
+            insertDataTable.TableName = TABLE_NAME;
             DataTable univeristyData = Public.GetUniversity();
             foreach (var data in dataList)
             {
@@ -178,6 +179,7 @@ namespace ImportExcel.OpenData
                 }
             }
             Console.WriteLine($"data finish insert  {timer.ElapsedMilliseconds}ms");
+            Console.WriteLine($"table name  {TABLE_NAME}");
             string Error = string.Empty;
             if (!IsTest)
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);

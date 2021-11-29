@@ -18,9 +18,9 @@
                     :::
                 </a>
                 網站尋覽列：
-                <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+                <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Notice", "Home")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+                <a href="@Url.Action("Notice", "Home")" title="訊息公告"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
             </div>
 
             <ul class="NoticeItem">
@@ -36,7 +36,7 @@
 
                     <li>
                         <i class="fa fa-link" aria-hidden="true"></i>
-                        <a href="@sHyperLink" aria-hidden="true">
+                        <a href="@sHyperLink" aria-hidden="true" title=@sTitle.Replace(" ", "")>
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
                             @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)
                             {

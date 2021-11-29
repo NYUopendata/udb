@@ -6,13 +6,11 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.School
 {
-    public class SirdDirectorAndSupervisorList
+    public class DirectorAndSupervisor:ValueObject
     {
         public string DataSource { get; set; }
 
         public string Year { get; set; }
-
-        public string Semester { get; set; }
 
         public string UniversityId { get; set; }
 
@@ -21,8 +19,6 @@ namespace ImportExcel.OpenDataInputModel.School
         public string UniversityKey { get; set; }
 
         public string CorporateName { get; set; }
-
-        public string Status { get; set; }
 
         public string JobTitle { get; set; }
 
@@ -35,5 +31,21 @@ namespace ImportExcel.OpenDataInputModel.School
         public string BeginDate { get; set; }
 
         public string EndDate { get; set; }
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return DataSource ;
+            yield return Year ;
+            yield return UniversityId ;
+            yield return UniversityName;
+            yield return UniversityKey ;
+            yield return CorporateName ;
+            yield return JobTitle ;
+            yield return Gender ;
+            yield return Name ;
+            yield return Period ;
+            yield return BeginDate ;
+            yield return EndDate ;
+        }
     }
 }

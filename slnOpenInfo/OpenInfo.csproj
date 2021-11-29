@@ -2115,7 +2115,6 @@
     </Content>
     <Content Include="Views\Shared\_Layout_Login.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\AdminLayout.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
     <Content Include="bower_components\Ionicons\.bower.json" />
     <Content Include="bower_components\Ionicons\bower.json" />
@@ -2294,7 +2293,6 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultEdit.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultDelete.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_MessageBox.cshtml" />
-    <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public abstract class ReportRow
+    public abstract class ReportRow:ValueObject
     {
         public int RowIndex { get; private set; }
 

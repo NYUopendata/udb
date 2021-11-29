@@ -38,8 +38,10 @@ namespace ImportExcel
 
         public bool ProcessSummary()
         {
-            string[] readyPrarmeter = { "FIRST", "109", "2", "Teacher", "('Tech')" };
-            string[] verifyPrarmeter = { "SECOND", "108", "2", "Teacher", "('Tech')" };
+            string hedb = "('Reg','Rel','Air')";
+            string tvedb = "('Tech')";
+            string[] readyPrarmeter = { "FIRST", "110", "2", "Teacher", tvedb };
+            string[] verifyPrarmeter = { "SECOND", "109", "2", "Teacher", tvedb };
             string readyToGoCheckingUniTeacherExpertise = string.Format(@"
 SELECT P.PERIOD_KEY,P.YEAR,P.SEMESTER,U.UNIVERSITY_KEY,U.UNIVERSITY_ID,U.UNIVERSITY_NAME,ORGAN AS 'UNIT',T.TEACHER_KEY,T.TEACHER_NAME,T.EXPERTISE
 FROM SYS_B_TEACHER T
@@ -124,12 +126,12 @@ WHERE A.EXPERTISE != B.EXPERTISE OR  B.EXPERTISE IS NULL", readyToGoCheckingDepT
             SqlExecute(InsertDepTeacherData, "SYS_B_TEACHER");
 
             string dataSource = "TVEDB";
-            string trxDate = "2020/11/03 12:00:00";
-            string stage = "SECOND";
-            string Year = "108";
+            string trxDate = "2021/11/03 12:00:00";
+            string stage = "First";
+            string Year = "110";
             string Semester = "2";
             string teacherType = "Teacher";
-            string universityType = "('Tech')";
+            string universityType = "('Reg','Rel','Air')";
             string ErrorTeacherSql = string.Format($@"SELECT DISTINCT
 A.PERIOD_KEY,A.YEAR,A.SEMESTER,A.UNIVERSITY_KEY,A.UNIVERSITY_NAME,A.UNIT,A.TEACHER_KEY,A.TEACHER_NAME,A.EXPERTISE,B.EXPERTISE AS HIS_EXPERTISE
 FROM (
