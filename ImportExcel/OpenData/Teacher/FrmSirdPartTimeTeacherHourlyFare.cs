@@ -250,15 +250,15 @@ namespace ImportExcel.OpenData.Teacher
                         else
                             dateValue = cellValue.ToString();
                         string periodYear, periodMonth, periodDay = string.Empty;
-                        if (!string.IsNullOrEmpty(cellValue.ToString()) && Regex.IsMatch(cellValue, RegularExpressPattern.DateTimeNumberFormat))
+                        if (!string.IsNullOrEmpty(dateValue.ToString()) && Regex.IsMatch(dateValue, RegularExpressPattern.DateTimeNumberFormat))
                         {
-                            DateTime BeginDate = DateTime.FromOADate(double.Parse(cellValue.ToString()));
+                            DateTime BeginDate = DateTime.FromOADate(double.Parse(dateValue.ToString()));
                             objRequirement.Date = BeginDate.ToString("yyyy/MM/dd");
                         }
-                        if (Regex.IsMatch(cellValue, RegularExpressPattern.AdDateTimeFormat))
-                            objRequirement.Date = cellValue;
+                        if (Regex.IsMatch(dateValue, RegularExpressPattern.AdDateTimeFormat))
+                            objRequirement.Date = dateValue;
                         Regex regex = new Regex(RegularExpressPattern.ROCDateTimeFormat, RegexOptions.IgnoreCase);
-                        MatchCollection matches = regex.Matches(cellValue);
+                        MatchCollection matches = regex.Matches(dateValue);
                         if(matches.Count>0)
                         {
                             foreach (Match match in matches)
