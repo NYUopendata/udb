@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
+namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class Gender : ValueObject
     {
@@ -31,7 +31,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
                 case "女":
                     return "Female";
                 default:
-                    return string.Empty;
+                    return value;
             }
         }
 
