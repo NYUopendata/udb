@@ -282,6 +282,10 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\CreateDelayGraduationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayFactor.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayGraduation.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\AggregateModel\MoePartTimeStudentAssistantReport.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
@@ -351,7 +355,7 @@
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AppService\StatTeacherAppService.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\ContractRank.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Education.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Gender.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Gender.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Models\StatTeacherIntegationDto.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Regular.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
