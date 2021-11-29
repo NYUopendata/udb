@@ -30,7 +30,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.Command
             entity.DepartmentId = request.DepartmentId;
             entity.DepartmentName = request.DepartmentName;
             if (!string.IsNullOrEmpty(request.EduSystemId))
-                entity.EduSystemId = request.EduSystemId;
+                entity.EduSystemId = _eduSystem.FindById(request.EduSystemId).Key;
             else
                 entity.EduSystemId = _eduSystem.FindByName(request.EduSystemName).Key;
             entity.AddNormalStudent(int.Parse(request.NormalStudent));
