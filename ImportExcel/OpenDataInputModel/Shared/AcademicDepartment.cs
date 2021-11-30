@@ -13,7 +13,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
         protected AcademicDepartment() { }
         internal AcademicDepartment(string isced,string name)
         {
-            ISCED = isced;
+            ISCED = string.IsNullOrEmpty(isced) ? "N/A" : isced; ;
             Name = name;
         }
 

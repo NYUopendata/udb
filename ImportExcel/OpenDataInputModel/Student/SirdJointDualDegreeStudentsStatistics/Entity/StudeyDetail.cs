@@ -1,0 +1,64 @@
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStatistics.Entity
+{
+    public enum StudyType
+    {
+        None, Native, Opposite, NativeEarned, OppositeEarned
+    }
+
+    public class StudeyDetail : ValueObject
+    {
+        public Gender Gender { get; private set; }
+        public Count NativeCount { get; private set; }
+        public Count OppositeCount { get; private set; }
+        public Count NativeEarnedCount { get; private set; }
+        public Count OppositeEarnedCount { get; private set; }
+
+        internal StudeyDetail(string name, int native,int opposite,int nativeEarned,int oppositeEarned)
+        {
+            if (name.Contains("男"))
+                Gender = Gender.Male();
+            else
+                Gender = Gender.Female();
+            NativeCount = Count.Parse(native);
+            OppositeCount = Count.Parse(opposite);
+            NativeEarnedCount = Count.Parse(nativeEarned);
+            OppositeEarnedCount = Count.Parse(oppositeEarned);
+        }
+
+        private StudyType SwitchValue(string name)
+        {
+            foreach (string type in Types.Keys)
+            {
+                if (name.Contains(type))
+                    return Types[type];
+            }
+            return StudyType.None;
+        }
+
+        public static StudeyDetail FromValue(string name, int native, int opposite, int nativeEarned, int oppositeEarned) => new StudeyDetail(name, native, opposite, nativeEarned, oppositeEarned);
+
+        public static Dictionary<string, StudyType> Types => new Dictionary<string, StudyType>()
+        {
+            {"修讀學生數本國學生",StudyType.Native},
+            {"修讀學生數對方學校學生",StudyType.Opposite},
+            {"已取得學位之累計學生數本國學生",StudyType.NativeEarned},
+            {"已取得學位之累計學生數對方學校學生",StudyType.OppositeEarned},
+        };
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Gender;
+            yield return NativeCount;
+            yield return OppositeCount;
+            yield return NativeEarnedCount;
+            yield return OppositeEarnedCount;
+        }
+    }
+}

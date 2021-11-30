@@ -22,6 +22,10 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Gender FromValue(string value) => new Gender(TransferToId(value), value);
 
+        public static Gender Male() => new Gender("Male", "男");
+
+        public static Gender Female() => new Gender("Female", "女");
+
         private static string TransferToId(string value)
         {
             switch(value)

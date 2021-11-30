@@ -22,9 +22,14 @@ namespace ImportExcel
         private string strFormName = "";                //畫面名稱
         private Dictionary<string, string> DynamicArgList;
         private Agent_Conn AC = new Agent_Conn();
-
+        private IUniversityQueryService _university;
+        private IEduSystemQueryService _eduSystem;
+        private IPeriodQueryService _period;
         public RptImportTime()
         {
+            _university = new UniversityQuerySerivce();
+            _eduSystem = new EduSystemQuerySerivce();
+            _period = new PeriodQuerySerivce();
             InitializeComponent();
         }
 
@@ -148,12 +153,7 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS":
-                    FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics(_university, _eduSystem, _period, AC);
                     SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.ProcessSummary();
                     break;
 
@@ -178,11 +178,7 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_DELAY_GRADUATION_STATISTICS":
-                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation(new UniversityQuerySerivce()
-                        , new EduSystemQuerySerivce()
-                        , new PeriodQuerySerivce()
-                        , AC);
-
+                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation(_university, _eduSystem, _period, AC);
                     SirdDelayGraduation.ProcessSummary();
                     break;
 

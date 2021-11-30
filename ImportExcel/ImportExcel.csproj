@@ -289,6 +289,11 @@
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayFactor.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayGraduation.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\Identity.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\AggregateModel\JointDualDegreeStudentsReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\BatchInsertJointDualDegreeStudentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\CreateJointDualDegreeStudentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\CreateJointDualDegreeStudentCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\StudeyDetail.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\AggregateModel\MoePartTimeStudentAssistantReport.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
@@ -301,6 +306,9 @@
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\MoePartTimeStudentAssistant.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\AcademicDegree.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\CooperationUnit.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\JointDualDegreeStudent.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\AggregateModel\StudyProgramingSituationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\BatchInsertStudyProgramingSituationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\CreateStudyProgramingSituationCommand.cs" />
