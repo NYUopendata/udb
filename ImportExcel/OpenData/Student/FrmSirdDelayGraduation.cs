@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Student.DelayGraduation;
 using ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel;
 using ImportExcel.OpenDataInputModel.Student.DelayGraduation.Command;
 using ImportExcel.OpenDataInputModel.Student.DelayGraduation.Entity;
@@ -18,39 +19,37 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdDelayGraduation : BaseForm, InputDataAction<SIRD_DELAY_GRADUATION_STATISTICS>
+    public partial class FrmSirdDelayGraduation : BaseForm, InputDataAction<DelayGraduation>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
-        public string strStatus = string.Empty;
-        public string UniName = string.Empty;
-        public string TempUniName = string.Empty;
-        private string FileName = string.Empty;
-        public string DataSource = string.Empty;
-        public string Regular = string.Empty;
-        public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        DelayGraduationReport _report;
 
-        public FrmSirdDelayGraduation()
+        public FrmSirdDelayGraduation(IUniversityQueryService university,
+            IEduSystemQueryService eduSystem,
+            IPeriodQueryService period,
+            Agent_Conn agent)
         {
+            _report = DelayGraduationReport.CreateNew(
+               university
+               , eduSystem
+               , period
+               , agent);
             InitializeComponent();
         }
 
-        public FrmSirdDelayGraduation(string strGet)
+        public FrmSirdDelayGraduation(string strGet, IUniversityQueryService university,
+            IEduSystemQueryService eduSystem,
+            IPeriodQueryService period,
+            Agent_Conn agent) :this(university
+               , eduSystem
+               , period, agent)
         {
-            InitializeComponent();
             this.strAuto = strGet;
         }
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
             return true;
         }
 
@@ -75,8 +74,8 @@ namespace ImportExcel.OpenData
                     return false;
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
-                FileName = openFileDialog.FileName;
-                Initial();
+                var FileName = openFileDialog.FileName;
+                _report.SetDataSource(FileName).SetTrxDate(IPEntities.GetSysDateTime());
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -103,18 +102,8 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            var report = DelayGraduationReport.CreateNew(
-                new UniversityQuerySerivce()
-                , new EduSystemQuerySerivce()
-                , new PeriodQuerySerivce()
-                ,Agent_Conn.ActiveucClient
-                , DataSource
-                , ""
-                , IPEntities.GetSysDateTime());
-
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -172,57 +161,15 @@ namespace ImportExcel.OpenData
                 }
                 #endregion Cell填值
 
-                report.AddDataRow(create);
+                _report.AddDataRow(create);
             }
-            var keys = IPEntities.GetsysKey("SEQ_RPT", report.Rows.Count() * DelayFactor.Capacity);
-            report.BatchInsert(keys);
+            var keys = IPEntities.GetsysKey("SEQ_RPT", _report.Rows.Count() * DelayFactor.Capacity);
+            _report.BatchInsert(keys);
             return true;
         }
 
-        public void Execute(IEnumerable<SIRD_DELAY_GRADUATION_STATISTICS> dataList)
+        public void Execute(IEnumerable<DelayGraduation> dataList)
         {
-            //string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            //dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
-            //dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            //int dataRowCount = dataList.FirstOrDefault().FactorList.Count();
-            //List<string> lstsql = new List<string>();
-            //string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
-            //int i = 0;
-            //DataTable insertDataTable = Data();
-            //insertDataTable.TableName = "SIRD_DELAY_GRADUATION_STATISTICS";
-            //foreach (var data in dataList)
-            //{
-            //    foreach (var item in data.FactorList)
-            //    {
-            //        DataRow dr = insertDataTable.NewRow();
-            //        dr["DELAY_GRADUATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-            //        dr["DELAY_GRADUATION_SERIAL_KEY"] = 1;
-            //        dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
-            //        dr["DATA_SOURCE"] = data.DATA_SOURCE;
-            //        dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-            //        dr["COLLAGE_NAME"] = data.COLLAGE_NAME;
-            //        dr["DEPARTMENT_ID"] = data.DEPARTMENT_ID;
-            //        dr["ISCED_ID"] = data.ISCED_ID;
-            //        dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
-            //        dr["SYSTEM_ID"] = data.SYSTEM_ID;
-            //        dr["GENDER"] = data.GENDER;
-            //        dr["STATUS"] = data.STATUS;
-            //        dr["DELAY_TIME"] = data.DELAY_TIME;
-            //        dr["FACTOR"] = item.FACTOR;
-            //        dr["COUNT"] = item.COUNT;
-            //        dr["HAVE_DATA"] = Public.YN.Y.ToString();
-            //        dr["ACTIVE"] = Public.YN.N.ToString();
-            //        dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-            //        dr["TRX_USER_KEY"] = "Robot";
-            //        dr["TRX_USER_SERIAL_KEY"] = 1;
-            //        insertDataTable.Rows.Add(dr);
-            //        i++;
-            //    }
-            //}
-            //string Error = string.Empty;
-            //Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
         }
-
-        
     }
 }
