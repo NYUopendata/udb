@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Student.DelayGraduation.Command;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Student.DelayGraduation.Command;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ namespace ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel
     public class DelayGraduationReport
     {
         public string Period { get; set; }
-        public string DataSource { get; set; }
+        public DataSource DataSource { get; set; }
         public string ImportType { get; set; }
         public string ReportState { get; set; }
         public string ApprovedBy { get; set; }
@@ -23,7 +24,7 @@ namespace ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel
         private IEduSystemQueryService _eduSystem;
         private IPeriodQueryService _period;
         private Agent_Conn _agent;
-        public  DelayGraduationReport(IUniversityQueryService university,
+        internal DelayGraduationReport(IUniversityQueryService university,
             IEduSystemQueryService eduSystem,
             IPeriodQueryService period,
             Agent_Conn agent)
@@ -35,26 +36,29 @@ namespace ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel
             _agent = agent;
         }
 
-        internal DelayGraduationReport(IUniversityQueryService university,
-            IEduSystemQueryService eduSystem,
-            IPeriodQueryService period,
-            Agent_Conn agent,
-            string dataSource,string importType,string trxDate
-            ):this(university,eduSystem,period, agent)
-        {
-            DataSource = dataSource;
-            ImportType = importType;
-            TrxDate = trxDate;
-        }
-
         public static DelayGraduationReport CreateNew (IUniversityQueryService university,
             IEduSystemQueryService eduSystem,
             IPeriodQueryService period,
-            Agent_Conn agent,
-            string dataSource,
-            string importType,
-            string trxDate
-            ) => new DelayGraduationReport(university, eduSystem, period, agent, dataSource,importType,trxDate);
+            Agent_Conn agent
+            ) => new DelayGraduationReport(university, eduSystem, period, agent);
+
+        public  DelayGraduationReport SetDataSource(string dataSource)
+        {
+            DataSource = DataSource.FromValue(dataSource);
+            return this;
+        }
+
+        public DelayGraduationReport SetImportType(string importType)
+        {
+            ImportType = importType;
+            return this;
+        }
+
+        public DelayGraduationReport SetTrxDate(string trxDate)
+        {
+            TrxDate = trxDate;
+            return this;
+        }
 
         public void AddDataRow(CreateDelayGraduationCommand command)
         {
@@ -70,7 +74,7 @@ namespace ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel
             {
                 Keys=keys,
                 Rows=this.Rows,
-                DataSource=this.DataSource,
+                DataSource=this.DataSource.Id,
                 TrxDate=this.TrxDate
             });
         }

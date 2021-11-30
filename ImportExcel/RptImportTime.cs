@@ -6,6 +6,7 @@ using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
 using ImportExcel.OpenData.SystemSetting;
 using ImportExcel.OpenData.Teacher;
+using ImportExcel.Queries;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
 using System;
@@ -177,12 +178,11 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_DELAY_GRADUATION_STATISTICS":
-                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation(new UniversityQuerySerivce()
+                        , new EduSystemQuerySerivce()
+                        , new PeriodQuerySerivce()
+                        , AC);
+
                     SirdDelayGraduation.ProcessSummary();
                     break;
 

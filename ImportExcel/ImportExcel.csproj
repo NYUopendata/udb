@@ -277,6 +277,7 @@
     <Compile Include="OpenDataInputModel\Shared\Command\IEventHandler.cs" />
     <Compile Include="OpenDataInputModel\Shared\Count.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Date.cs" />
+    <Compile Include="OpenDataInputModel\Shared\DataSource.cs" />
     <Compile Include="OpenDataInputModel\Shared\ErrorRow.cs" />
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
@@ -419,7 +420,6 @@
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentCounselingAndGuidance.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
     <Compile Include="OpenDataInputModel\Student\StatStudentRetentionRate.cs" />
