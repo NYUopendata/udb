@@ -838,7 +838,6 @@
     <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_STUDY_SITUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.cs">
