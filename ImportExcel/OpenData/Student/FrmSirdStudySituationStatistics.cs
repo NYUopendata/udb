@@ -78,7 +78,6 @@ namespace ImportExcel.OpenData
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
         public DataRow CreateRow(DataRow dr,SIRD_STUDY_SITUATION_STATISTICS data,string key,string studyKind,int count)
@@ -102,48 +101,6 @@ namespace ImportExcel.OpenData
             dr["TRX_USER_KEY"] = "Robot";
             dr["TRX_USER_SERIAL_KEY"] = 1;
             return dr;
-        }
-
-        public string CreateSql(SIRD_STUDY_SITUATION_STATISTICS obj, string key, string Type, int Count)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO SIRD_STUDY_SITUATION_STATISTICS
-(
-STUDY_SITUATION_KEY
-,STUDY_SITUATION_SERIAL_KEY
-,RPT_MST_KEY
-,DATA_SOURCE
-,UNIVERSITY_KEY
-,ISCED_ID
-,EXTERNAL_DEPARTMENT_ID
-,DEPARTMENT_ID
-,DEPARTMENT_NAME
-,SYSTEM_ID
-,STUDEY_KIND
-,GENDER
-,COUNT
-,HAVE_DATA
-,ACTIVE
-,TRX_DATE
-,TRX_USER_KEY
-,TRX_USER_SERIAL_KEY)
-VALUES
-('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.ISCED_ID
-, obj.EXTERNAL_DEPARTMENT_ID
-, obj.DEPARTMENT_ID
-, obj.DEPARTMENT_NAME
-, obj.SYSTEM_ID
-, Type
-, obj.GENDER
-, Count
-, 'Y'
-, Public.YN.N.ToString(), DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
         }
 
         public bool Initial()
