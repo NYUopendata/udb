@@ -22,6 +22,51 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
         }
 
         public static ContractRank FromValue(string value) => new ContractRank(TransferToId(value),value);
+        /// <summary>
+        /// 教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateProF() => new ContractRank("Prof", "教授");
+        /// <summary>
+        /// 副教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateAP() => new ContractRank("AP", "副教授");
+        /// <summary>
+        /// 助理教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateAsstProf() => new ContractRank("Asst Prof", "助理教授");
+        /// <summary>
+        /// 講師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateInstructor() => new ContractRank("Instructor", "講師");
+        /// <summary>
+        /// 教官
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateMilitaryInstructor() => new ContractRank("Military Instructor", "教官");
+        /// <summary>
+        /// 護理教師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateNursingTeacher() => new ContractRank("Nursing Teacher", "護理教師");
+        /// <summary>
+        /// 護理臨床指導教師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateClinicalPreceptors() => new ContractRank("Clinical Preceptors", "護理臨床指導教師");
+        /// <summary>
+        /// 運動教練
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateCoach() => new ContractRank("Coach", "運動教練");
+        /// <summary>
+        /// 助教
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateTeachingAssistant() => new ContractRank("Teaching Assistant", "助教");
 
         private static string TransferToId(string value)
         {
