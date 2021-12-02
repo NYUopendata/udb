@@ -20,6 +20,10 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 Id = "TVEDB";
             if (value.Contains("統計處"))
                 Id = "STAT";
+            if (value.Contains("會計處"))
+                Id = "ACCOUNTING";
+            if (value.Contains("教育部"))
+                Id = "MOE";
         }
 
         public static DataSource FromValue(string value) => new DataSource(value);
