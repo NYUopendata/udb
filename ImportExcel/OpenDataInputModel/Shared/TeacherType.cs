@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
+namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class TeacherType:ValueObject
     {
