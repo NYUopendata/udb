@@ -168,12 +168,7 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_STUDY_SITUATION_STATISTICS":
-                    FrmSirdStudySituationStatistics SIRD_STUDY_SITUATION_STATISTICS = new FrmSirdStudySituationStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdStudySituationStatistics SIRD_STUDY_SITUATION_STATISTICS = new FrmSirdStudySituationStatistics(_university, _eduSystem, _period, AC);
                     SIRD_STUDY_SITUATION_STATISTICS.ProcessSummary();
                     break;
 

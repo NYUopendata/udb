@@ -272,6 +272,7 @@
     <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
+    <Compile Include="OpenDataInputModel\Shared\AbstractReport.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicDepartment.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicYear.cs" />
     <Compile Include="OpenDataInputModel\Shared\Command\IEventHandler.cs" />
@@ -317,6 +318,13 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Entity\DataItem.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Entity\StudyProgramingSituation.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\JobTitle.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\AggregateModel\StudySituationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\BatchInsertStudySituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\CreateStudySituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\Situation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\StudySituation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Service\StudySituationAppService.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
@@ -2135,7 +2143,9 @@
       <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>
