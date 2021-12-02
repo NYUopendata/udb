@@ -454,7 +454,7 @@ namespace ImportExcel
                     break;
 
                 case "MoeNonRegularTeacherAvgSalary":
-                    FrmMoeNonRegularTeacherAvgSalary MoeNonRegularTeacherAvgSalary = new FrmMoeNonRegularTeacherAvgSalary();
+                    FrmMoeNonRegularTeacherAvgSalary MoeNonRegularTeacherAvgSalary = new FrmMoeNonRegularTeacherAvgSalary(_university,AC);
                     MoeNonRegularTeacherAvgSalary.ProcessSummary();
                     break;
 

@@ -318,6 +318,11 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Entity\StudyProgramingSituation.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\JobTitle.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\AvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\MoeTeacherAvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
     <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.cs">
@@ -364,14 +369,14 @@
     </Compile>
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AgeGroup.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AppService\StatTeacherAppService.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\ContractRank.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ContractRank.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Education.cs" />
     <Compile Include="OpenDataInputModel\Shared\Gender.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Models\StatTeacherIntegationDto.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Regular.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Number.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\TeacherType.cs" />
+    <Compile Include="OpenDataInputModel\Shared\TeacherType.cs" />
     <Compile Include="OpenData\Teacher\FrmStatTeacherIntegation.cs">
       <SubType>Form</SubType>
     </Compile>
