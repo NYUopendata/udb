@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
+namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class Regular : ValueObject
     {
@@ -32,7 +32,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics
                 case "兼任":
                     return "Part";
                 default:
-                    return string.Empty;
+                    return value;
             }
         }
 
