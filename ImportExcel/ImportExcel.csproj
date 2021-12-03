@@ -331,6 +331,13 @@
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\AvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\MoeTeacherAvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\AggregateModel\EmploymentCounselorReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\BatchInsertRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\CreateRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Entity\EmploymentCounselor.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Service\EmploymentCounselorAppService.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Validation\EmploymentCounselorValidation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
     <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.cs">
@@ -381,7 +388,7 @@
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Education.cs" />
     <Compile Include="OpenDataInputModel\Shared\Gender.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Models\StatTeacherIntegationDto.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Regular.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Regular.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Number.cs" />
     <Compile Include="OpenDataInputModel\Shared\TeacherType.cs" />
@@ -850,7 +857,6 @@
     <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_STUDY_SITUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.cs">
       <SubType>Form</SubType>
@@ -2145,6 +2151,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
+    <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

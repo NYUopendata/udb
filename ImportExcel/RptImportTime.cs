@@ -198,12 +198,8 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_EMPLOYMENT_COUNSELOR":
-                    FrmSirdEmployMentCounselor SIRD_EMPLOYMENT_COUNSELOR = new FrmSirdEmployMentCounselor
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdEmployMentCounselor SIRD_EMPLOYMENT_COUNSELOR
+                        = new FrmSirdEmployMentCounselor(_university, _period, AC);
                     SIRD_EMPLOYMENT_COUNSELOR.ProcessSummary();
                     break;
 

@@ -1,6 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Student.SirdStudySituation.AggregateModel;
 using ImportExcel.OpenDataInputModel.Student.SirdStudySituation.Command;
-using ImportExcel.OpenDataInputModel.Student.SirdStudySituation.DomainEvent;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;

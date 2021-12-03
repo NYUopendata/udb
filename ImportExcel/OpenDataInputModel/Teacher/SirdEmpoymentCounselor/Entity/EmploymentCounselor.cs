@@ -1,0 +1,51 @@
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Student.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
+{
+    public class EmploymentCounselor:ValueObject
+    {
+        public Period Period { get; private set; }
+        public UniversityInfo University { get; private set; }
+        public Regular Regular { get;private set; }
+
+        public YesOrNo HaveLicense { get; private set; }
+        public Count Counselist { get; private set; }
+        public Count EmploymentCounselist { get; private set; }
+
+        protected EmploymentCounselor()
+        {
+
+        }
+
+        internal EmploymentCounselor(Period period,UniversityInfo university,Regular regular,YesOrNo haveLicense,Count counselist,Count employmentCounselist)
+        {
+            Period = period;
+            University = university;
+            Regular = regular;
+            HaveLicense = haveLicense;
+            Counselist = counselist;
+            EmploymentCounselist = employmentCounselist;
+        }
+
+        public static EmploymentCounselor CreateNew(Period period, UniversityInfo university, Regular regular, YesOrNo haveLicense, Count counselist, Count employmentCounselist)
+            => new EmploymentCounselor(period, university, regular, haveLicense, counselist, employmentCounselist);
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Period.Year;
+            yield return Period.Semester;
+            yield return University.Id;
+            yield return University.Name;
+            yield return Regular.Value;
+            yield return HaveLicense.Value;
+            yield return Counselist.Value;
+            yield return EmploymentCounselist.Value;
+        }
+    }
+}

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Student.Shared
+namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class UniversityInfo
     {

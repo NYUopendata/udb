@@ -1,5 +1,8 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Command;
+using ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Service;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -18,24 +21,26 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdEmployMentCounselor : BaseForm, InputDataAction<SIRD_EMPLOYMENT_COUNSELOR>
+    public partial class FrmSirdEmployMentCounselor : BaseForm, InputDataAction<EmploymentCounselorAppService>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
-        public string strStatus = string.Empty;
-        public string UniName = string.Empty;
-        public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
-        public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        private EmploymentCounselorAppService _service;
 
-        public FrmSirdEmployMentCounselor()
+        public FrmSirdEmployMentCounselor(IUniversityQueryService university
+            , IPeriodQueryService period
+            , Agent_Conn agentRepository)
         {
+            _service = new EmploymentCounselorAppService(university
+             , period
+             , agentRepository);
             InitializeComponent();
         }
 
-        public FrmSirdEmployMentCounselor(string strGet)
+        public FrmSirdEmployMentCounselor(string strGet
+            ,IUniversityQueryService university
+            ,IPeriodQueryService period
+            ,Agent_Conn agent) : this(university, period, agent)
         {
             InitializeComponent();
             this.strAuto = strGet;
@@ -67,10 +72,8 @@ namespace ImportExcel.OpenData
                     return false;
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
-                if (openFileDialog.FileName.Contains("高教"))
-                    DataSource = "HEDB";
-                if (openFileDialog.FileName.Contains("技專"))
-                    DataSource = "TVEDB";
+                var FileName = openFileDialog.FileName;
+                _service.CreateReport(new CreateReportCommand(FileName, IPEntities.GetSysDateTime()));
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -92,59 +95,8 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public string CreateSql(SIRD_EMPLOYMENT_COUNSELOR obj, string key)
+        public void Execute(IEnumerable<EmploymentCounselorAppService> dataList)
         {
-            string ExecuteSql = string.Format(@"INSERT INTO SIRD_EMPLOYMENT_COUNSELOR
-(
-EMPLOYMENT_COUNSELOR_KEY
-,EMPLOYMENT_COUNSELOR_SERIAL_KEY
-,RPT_MST_KEY
-,DATA_SOURCE
-,UNIVERSITY_KEY
-,SERVICE_KIND
-,HAVE_LICENSE
-,COUNSELOR
-,EMPLOYMENT_COUNSELOR
-,HAVE_DATA
-,ACTIVE
-,TRX_DATE
-,TRX_USER_KEY
-,TRX_USER_SERIAL_KEY)
-VALUES
-('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}','{11}','{12}','{13}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.SERVICE_KIND
-, obj.HAVE_LICENSE
-, obj.COUNSELOR
-, obj.EMPLOYMENT_COUNSELOR
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-            return ExecuteSql;
-        }
-
-        public void Execute(IEnumerable<SIRD_EMPLOYMENT_COUNSELOR> dataList)
-        {
-            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
-            foreach (var period in periods)
-            {
-                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
-                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
-            }
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
-            int i = 0;
-            foreach (var data in dataList)
-            {
-                lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
-                i++;
-            }
-            string Error = string.Empty;
-            Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
         public bool StudentImport(ISheet Sheet)
@@ -152,10 +104,8 @@ key
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_EMPLOYMENT_COUNSELOR> requirementList = new List<SIRD_EMPLOYMENT_COUNSELOR>();
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -163,99 +113,35 @@ key
 
                 #region Cell填值
 
-                SIRD_EMPLOYMENT_COUNSELOR objRequirement = new SIRD_EMPLOYMENT_COUNSELOR();
+                CreateRowCommand create = new CreateRowCommand();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
-                        objRequirement.YEAR = cellValue;
+                        create.Year = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學期"))
-                    {
-                        switch (cellValue)
-                        {
-                            case "上":
-                                objRequirement.SEMESTER = "1";
-                                break;
-
-                            case "下":
-                                objRequirement.SEMESTER = "2";
-                                break;
-
-                            default:
-                                objRequirement.SEMESTER = cellValue;
-                                break;
-                        }
-                    }
+                        create.Semester = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
-                    {
-                        objRequirement.UNIVERSITY_ID = cellValue;
-                        objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
-                    }
+                        create.UniversityId = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校名稱"))
-                        objRequirement.UniversityName = cellValue;
+                        create.UniversityName = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專兼任"))
-                    {
-                        switch (cellValue.Trim())
-                        {
-                            case "專任":
-                                objRequirement.SERVICE_KIND = Public.RegularTeacher.Full.ToString();
-                                break;
-
-                            case "兼任":
-                                objRequirement.SERVICE_KIND = Public.RegularTeacher.Part.ToString();
-                                break;
-
-                            default:
-                                objRequirement.SERVICE_KIND = cellValue.Trim();
-                                break;
-                        }
-                    }
+                        create.ServiceKind= cellValue.Trim();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("是否具有專業證照"))
-                    {
-                        switch (cellValue.Trim())
-                        {
-                            case "是":
-                                objRequirement.HAVE_LICENSE = Public.YN.Y.ToString();
-                                break;
-
-                            case "否":
-                                objRequirement.HAVE_LICENSE = Public.YN.N.ToString();
-                                break;
-
-                            default:
-                                objRequirement.HAVE_LICENSE = cellValue.Trim();
-                                break;
-                        }
-                    }
-
+                        create.HaveLicense = cellValue.Trim();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("輔導人員數"))
-                    {
-                        int.TryParse(cellValue.Trim(), out int count);
-                        objRequirement.COUNSELOR = count;
-                    }
+                        create.Counselor=cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("就業輔導人員數"))
-                    {
-                        int.TryParse(cellValue.Trim(), out int count);
-                        objRequirement.EMPLOYMENT_COUNSELOR = count;
-                    }
+                        create.EmploymentCounselor = cellValue;
                 }
 
                 #endregion Cell填值
-                if(objRequirement.COUNSELOR<0 || objRequirement.EMPLOYMENT_COUNSELOR<0)
-                {
-                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR},錯誤原因：人數<0");
-                }
-                if(requirementList.Any(x=>x.YEAR==objRequirement.YEAR 
-                && x.SEMESTER==objRequirement.SEMESTER
-                && x.UNIVERSITY_ID==objRequirement.UNIVERSITY_ID && x.SERVICE_KIND==objRequirement.SERVICE_KIND && x.HAVE_LICENSE==objRequirement.HAVE_LICENSE))
-                {
-                    Console.WriteLine($"學年度：{objRequirement.YEAR},學期：{objRequirement.SEMESTER},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},專兼任：{objRequirement.SERVICE_KIND},是否具有專業證照：{objRequirement.HAVE_LICENSE},輔導人員：{objRequirement.COUNSELOR},就業輔導人員數：{objRequirement.EMPLOYMENT_COUNSELOR},錯誤原因：資料列重覆");
-                }
-                requirementList.Add(objRequirement);
+                _service.AddRow(create);
             }
-            Execute(requirementList);
+            var keys = IPEntities.GetsysKey("SEQ_RPT", _service.RowCount.Value);
+            _service.BatchInsert(keys);
             return true;
         }
     }
