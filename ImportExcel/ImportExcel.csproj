@@ -286,6 +286,7 @@
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
     <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
+    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\BatchInsertDelayGraduationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\CreateDelayGraduationCommand.cs" />
@@ -409,7 +410,6 @@
       <DependentUpon>FrmStatTeacherIntegation.cs</DependentUpon>
     </Compile>
     <Compile Include="Queries\EduSystemQuerySerivce.cs" />
-    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="Queries\ErrorExport\AbstractErrorItem.cs" />
     <Compile Include="Queries\ErrorExport\AdminManagerInfoError.cs" />
     <Compile Include="Queries\ErrorExport\CanNotImportDepartment.cs" />
@@ -431,7 +431,6 @@
     <Compile Include="Queries\ErrorExport\UnitWebAddressError.cs" />
     <Compile Include="Queries\ErrorExport\UniversityWebAddressError.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />
-    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="Queries\HistoryQueryService.cs" />
     <Compile Include="Queries\NationQueryService.cs" />
     <Compile Include="OpenDataInputModel\Shared\Period.cs" />
