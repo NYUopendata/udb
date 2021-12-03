@@ -113,30 +113,30 @@ WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
 
         public static StatEduSystem GetStatSchoolSystembyID(string Detid)
         {
-            StatEduSystem eduSystem = new StatEduSystem();
             string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
 WHERE  SD.SCHOOL_SYSTEM='{0}'", Detid);
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             if (dt.Rows.Count > 0)
             {
-                eduSystem.Dns = dt.Rows[0]["DNS"].ToString().Trim();
-                eduSystem.Level = dt.Rows[0]["LV"].ToString().Trim();
+                return StatEduSystem.FromString(
+                   dt.Rows[0]["DNS"].ToString().Trim()
+                   , dt.Rows[0]["LV"].ToString().Trim());
             }
-            return eduSystem;
+            return null;
         }
 
         public static StatEduSystem GetStatSchoolSystembyName(string DetName)
         {
-            StatEduSystem eduSystem = new StatEduSystem();
             string SQL = string.Format(@"SELECT * FROM SYS_SYSTEM_DET SD
 WHERE  SD.SYSTEM_NAME='{0}'", DetName);
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
             if (dt.Rows.Count > 0)
             {
-                eduSystem.Dns = dt.Rows[0]["DNS"].ToString().Trim();
-                eduSystem.Level = dt.Rows[0]["LV"].ToString().Trim();
+                return StatEduSystem.FromString(
+                    dt.Rows[0]["DNS"].ToString().Trim()
+                    , dt.Rows[0]["LV"].ToString().Trim());
             }
-            return eduSystem;
+            return null;
         }
 
         public static string GetSchoolSystembyDataBaseCode(string DataBaseCode)

@@ -504,12 +504,7 @@ namespace ImportExcel
                     break;
 
                 case "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS":
-                    FrmStatDepartmentRegistrationRateStatistics StatDepartmentRegistrationRateStatistics = new FrmStatDepartmentRegistrationRateStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatDepartmentRegistrationRateStatistics StatDepartmentRegistrationRateStatistics = new FrmStatDepartmentRegistrationRateStatistics(_university, _period, AC);
                     StatDepartmentRegistrationRateStatistics.ProcessSummary();
                     break;
 

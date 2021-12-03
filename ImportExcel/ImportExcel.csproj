@@ -279,6 +279,8 @@
     <Compile Include="OpenDataInputModel\Shared\Count.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Date.cs" />
     <Compile Include="OpenDataInputModel\Shared\DataSource.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Percent.cs" />
+    <Compile Include="OpenDataInputModel\Shared\StatEduSystem.cs" />
     <Compile Include="OpenDataInputModel\Shared\ErrorRow.cs" />
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
@@ -290,6 +292,14 @@
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayFactor.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayGraduation.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\Identity.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\AggregateModel\DepartmentRegistrationRateReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\AppService\DepartmentRegistrationRateAppService.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\BatchInsertRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\CreateRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Entity\DepartmentRegistrationRate.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Entity\Features.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Validation\DepartmentRegistrationRateValidation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\AggregateModel\JointDualDegreeStudentsReport.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\BatchInsertJointDualDegreeStudentCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\CreateJointDualDegreeStudentCommand.cs" />
@@ -856,7 +866,6 @@
     <Compile Include="OpenDataInputModel\School\SIRD_ACCOMMODATION_STATUS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.cs">
       <SubType>Form</SubType>
@@ -2150,6 +2159,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />
   </ItemGroup>
