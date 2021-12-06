@@ -37,7 +37,9 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
                 : EduSystem.FromId(request.EduSystemId, _eduSystem))
                 .SetNation(Nation.FromString(request.NationId, request.NationName))
                 .SetCooperationUnit(CooperationUnit.FromValue(request.CooperationChtName, request.CopperationEngName))
-                .SetDegree(AcademicDegree.FromId(request.DegreeId))
+                .SetDegree(string.IsNullOrEmpty(request.DegreeId) == true ?
+                AcademicDegree.FromValue(request.DegreeName)
+                : AcademicDegree.FromId(request.DegreeId))
                 .AddStudyDetail(nameof(request.MaleOfNativeStudent)
                 , Count.Parse(request.MaleOfNativeStudent)
                 , Count.Parse(request.MaleOfOppositeStudent)
