@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStatistics.Entity
@@ -22,7 +23,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
 
         internal StudeyDetail(string name, int native,int opposite,int nativeEarned,int oppositeEarned)
         {
-            if (name.Contains("男"))
+            if (Regex.IsMatch(name, @"^Male*"))
                 Gender = Gender.Male();
             else
                 Gender = Gender.Female();
