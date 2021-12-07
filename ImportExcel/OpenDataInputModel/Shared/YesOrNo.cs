@@ -13,7 +13,18 @@ namespace ImportExcel.OpenDataInputModel.Shared
         protected YesOrNo() { }
         internal YesOrNo(string value)
         {
-            Value = value;
+            switch(value)
+            {
+                case "是":
+                    Value = "Y";
+                    break;
+                case "否":
+                    Value = "N";
+                    break;
+                default:
+                    Value = value;
+                    break;
+            }
         }
 
         public static YesOrNo NoValue() => new YesOrNo("-");
@@ -23,7 +34,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public IEnumerable<ValidationResult> Validate()
         {
             var result = new List<ValidationResult>();
-            string pattern = "^([YNyn-])$";
+            string pattern = "^([YNyn是否-])$";
             if (!Regex.IsMatch(Value,pattern))
                 result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "預設值為-，或值必須是Y 或 N"));
             return result;
