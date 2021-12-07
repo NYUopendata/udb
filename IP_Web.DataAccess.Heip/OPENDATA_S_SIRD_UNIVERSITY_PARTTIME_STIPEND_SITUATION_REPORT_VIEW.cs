@@ -20,12 +20,21 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
-        public string UNIVERSITY_NAME { get; set; }
-        public string STIPENDS_CATEGORY { get; set; }
-        public string STIPENDS_TYPE { get; set; }
-        public int PARTICIPANTS { get; set; }
-        public decimal AMOUNT_RECEIVED { get; set; }
-        public Nullable<decimal> HOUR { get; set; }
+        public string PART_TIME_LEARN_COUNT { get; set; }
+        public Nullable<decimal> PART_TIME_LEARN_NT { get; set; }
+        public Nullable<decimal> PART_TIME_LEARN_HOUR { get; set; }
+        public Nullable<int> PART_TIME_LABOR_COUNT { get; set; }
+        public Nullable<decimal> PART_TIME_LABOR_NT { get; set; }
+        public Nullable<decimal> PART_TIME_LABOR_HOUR { get; set; }
+        public Nullable<int> PART_TIME_APPEND_COUNT { get; set; }
+        public Nullable<decimal> PART_TIME_APPEND_NT { get; set; }
+        public Nullable<decimal> PART_TIME_APPEND_HOUR { get; set; }
+        public Nullable<int> LIFE_LEARN_COUNT { get; set; }
+        public Nullable<decimal> LIFE_LEARN_NT { get; set; }
+        public Nullable<decimal> LIFE_LEARN_HOUR { get; set; }
+        public Nullable<int> LIFE_APPEND_COUNT { get; set; }
+        public Nullable<decimal> LIFE_APPEND_NT { get; set; }
+        public Nullable<decimal> LIFE_APPEND_HOUR { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

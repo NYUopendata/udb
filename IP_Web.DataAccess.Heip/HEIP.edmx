@@ -4934,28 +4934,6 @@
           <Property Name="BASE_DATA_CODE" Type="char" MaxLength="4" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_110_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="TEST">
-          <Key>
-            <PropertyRef Name="A" />
-            <PropertyRef Name="B" />
-            <PropertyRef Name="C" />
-            <PropertyRef Name="D" />
-            <PropertyRef Name="E" />
-            <PropertyRef Name="F" />
-            <PropertyRef Name="G" />
-            <PropertyRef Name="H" />
-          </Key>
-          <Property Name="A" Type="int" Nullable="false" />
-          <Property Name="B" Type="int" Nullable="false" />
-          <Property Name="C" Type="nvarchar" MaxLength="4" Nullable="false" />
-          <Property Name="D" Type="nvarchar" MaxLength="250" Nullable="false" />
-          <Property Name="E" Type="nvarchar" MaxLength="4" Nullable="false" />
-          <Property Name="F" Type="nvarchar" MaxLength="1" Nullable="false" />
-          <Property Name="G" Type="int" Nullable="false" />
-          <Property Name="H" Type="int" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_110_PRODUCTION.dbo.EXAM_ForChart3_2' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="EXAM_ForChart3_2">
           <Key>
@@ -6567,11 +6545,7 @@
             <PropertyRef Name="UNIVERSITY_TYPE_ID" />
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="STIPENDS_CATEGORY" />
-            <PropertyRef Name="STIPENDS_TYPE" />
-            <PropertyRef Name="PARTICIPANTS" />
-            <PropertyRef Name="AMOUNT_RECEIVED" />
+            <PropertyRef Name="PART_TIME_LEARN_COUNT" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -6581,12 +6555,21 @@
           <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="STIPENDS_CATEGORY" Type="nvarchar" MaxLength="20" Nullable="false" />
-          <Property Name="STIPENDS_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
-          <Property Name="PARTICIPANTS" Type="int" Nullable="false" />
-          <Property Name="AMOUNT_RECEIVED" Type="decimal" Precision="10" Scale="0" Nullable="false" />
-          <Property Name="HOUR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PART_TIME_LEARN_COUNT" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="PART_TIME_LEARN_NT" Type="decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_LEARN_HOUR" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="PART_TIME_LABOR_COUNT" Type="int" />
+          <Property Name="PART_TIME_LABOR_NT" Type="decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_LABOR_HOUR" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="PART_TIME_APPEND_COUNT" Type="int" />
+          <Property Name="PART_TIME_APPEND_NT" Type="decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_APPEND_HOUR" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="LIFE_LEARN_COUNT" Type="int" />
+          <Property Name="LIFE_LEARN_NT" Type="decimal" Precision="38" Scale="0" />
+          <Property Name="LIFE_LEARN_HOUR" Type="decimal" Precision="38" Scale="2" />
+          <Property Name="LIFE_APPEND_COUNT" Type="int" />
+          <Property Name="LIFE_APPEND_NT" Type="decimal" Precision="38" Scale="0" />
+          <Property Name="LIFE_APPEND_HOUR" Type="decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
@@ -9037,12 +9020,12 @@
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="TEACH_TYPE" />
             <PropertyRef Name="DATE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="PROFESSOR" />
             <PropertyRef Name="ASSOCIATE_PROFESSOR" />
             <PropertyRef Name="ASSISTANT_PROFESSOR" />
             <PropertyRef Name="LECTURER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="SEMESTER" Type="int" Nullable="false" />
@@ -9052,8 +9035,8 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="TEACH_TYPE" Type="varchar" MaxLength="8" Nullable="false" />
-          <Property Name="DATE" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="TEACH_TYPE" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="DATE" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="PROFESSOR" Type="int" Nullable="false" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="int" Nullable="false" />
           <Property Name="ASSISTANT_PROFESSOR" Type="int" Nullable="false" />
@@ -11208,18 +11191,6 @@
     [SYS_RPT_T1_OLD_SUM_VIEW].[D_4_COUNT] AS [D_4_COUNT]
     FROM [dbo].[SYS_RPT_T1_OLD_SUM_VIEW] AS [SYS_RPT_T1_OLD_SUM_VIEW]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="TEST" EntityType="Self.TEST" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [TEST].[A] AS [A], 
-    [TEST].[B] AS [B], 
-    [TEST].[C] AS [C], 
-    [TEST].[D] AS [D], 
-    [TEST].[E] AS [E], 
-    [TEST].[F] AS [F], 
-    [TEST].[G] AS [G], 
-    [TEST].[H] AS [H]
-    FROM [dbo].[TEST] AS [TEST]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="EXAM_ForChart3_2" EntityType="Self.EXAM_ForChart3_2" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [EXAM_ForChart3_2].[YEAR] AS [YEAR], 
@@ -12227,12 +12198,21 @@
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_CATEGORY] AS [STIPENDS_CATEGORY], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[STIPENDS_TYPE] AS [STIPENDS_TYPE], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PARTICIPANTS] AS [PARTICIPANTS], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[AMOUNT_RECEIVED] AS [AMOUNT_RECEIVED], 
-    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[HOUR] AS [HOUR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LEARN_COUNT] AS [PART_TIME_LEARN_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LEARN_NT] AS [PART_TIME_LEARN_NT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LEARN_HOUR] AS [PART_TIME_LEARN_HOUR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LABOR_COUNT] AS [PART_TIME_LABOR_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LABOR_NT] AS [PART_TIME_LABOR_NT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_LABOR_HOUR] AS [PART_TIME_LABOR_HOUR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_APPEND_COUNT] AS [PART_TIME_APPEND_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_APPEND_NT] AS [PART_TIME_APPEND_NT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[PART_TIME_APPEND_HOUR] AS [PART_TIME_APPEND_HOUR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_LEARN_COUNT] AS [LIFE_LEARN_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_LEARN_NT] AS [LIFE_LEARN_NT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_LEARN_HOUR] AS [LIFE_LEARN_HOUR], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_APPEND_COUNT] AS [LIFE_APPEND_COUNT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_APPEND_NT] AS [LIFE_APPEND_NT], 
+    [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[LIFE_APPEND_HOUR] AS [LIFE_APPEND_HOUR], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW] AS [OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW]</DefiningQuery>
@@ -21067,8 +21047,8 @@
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" />
         </EntityContainer>
         <EntityType Name="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT">
           <Key>
@@ -25351,8 +25331,8 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="TEACH_TYPE" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="DATE" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="TEACH_TYPE" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="DATE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="PROFESSOR" Type="Int32" Nullable="false" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" Nullable="false" />
           <Property Name="ASSISTANT_PROFESSOR" Type="Int32" Nullable="false" />
@@ -25643,37 +25623,6 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="STIPENDS_CATEGORY" />
-            <PropertyRef Name="STIPENDS_TYPE" />
-            <PropertyRef Name="PARTICIPANTS" />
-            <PropertyRef Name="AMOUNT_RECEIVED" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="STIPENDS_CATEGORY" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="STIPENDS_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="PARTICIPANTS" Type="Int32" Nullable="false" />
-          <Property Name="AMOUNT_RECEIVED" Type="Decimal" Nullable="false" Precision="10" Scale="0" />
-          <Property Name="HOUR" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -25708,6 +25657,42 @@
           <Property Name="LABOR_COLLAR_9K_A_HALF" Type="Int32" />
           <Property Name="LABOR_COLLAR_BASE_A_HALF" Type="Int32" />
           <Property Name="LABOR_COLLAR_BASE" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="PART_TIME_LEARN_COUNT" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="PART_TIME_LEARN_COUNT" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="PART_TIME_LEARN_NT" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_LEARN_HOUR" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="PART_TIME_LABOR_COUNT" Type="Int32" />
+          <Property Name="PART_TIME_LABOR_NT" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_LABOR_HOUR" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="PART_TIME_APPEND_COUNT" Type="Int32" />
+          <Property Name="PART_TIME_APPEND_NT" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="PART_TIME_APPEND_HOUR" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="LIFE_LEARN_COUNT" Type="Int32" />
+          <Property Name="LIFE_LEARN_NT" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="LIFE_LEARN_HOUR" Type="Decimal" Precision="38" Scale="2" />
+          <Property Name="LIFE_APPEND_COUNT" Type="Int32" />
+          <Property Name="LIFE_APPEND_NT" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="LIFE_APPEND_HOUR" Type="Decimal" Precision="38" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
@@ -30254,20 +30239,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TEST">
-            <EntityTypeMapping TypeName="HEIPModel.TEST">
-              <MappingFragment StoreEntitySet="TEST">
-                <ScalarProperty Name="A" ColumnName="A" />
-                <ScalarProperty Name="B" ColumnName="B" />
-                <ScalarProperty Name="C" ColumnName="C" />
-                <ScalarProperty Name="D" ColumnName="D" />
-                <ScalarProperty Name="E" ColumnName="E" />
-                <ScalarProperty Name="F" ColumnName="F" />
-                <ScalarProperty Name="G" ColumnName="G" />
-                <ScalarProperty Name="H" ColumnName="H" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="EXAM_ForChart3_2">
             <EntityTypeMapping TypeName="HEIPModel.EXAM_ForChart3_2">
               <MappingFragment StoreEntitySet="EXAM_ForChart3_2">
@@ -34561,26 +34532,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="HOUR" ColumnName="HOUR" />
-                <ScalarProperty Name="AMOUNT_RECEIVED" ColumnName="AMOUNT_RECEIVED" />
-                <ScalarProperty Name="PARTICIPANTS" ColumnName="PARTICIPANTS" />
-                <ScalarProperty Name="STIPENDS_TYPE" ColumnName="STIPENDS_TYPE" />
-                <ScalarProperty Name="STIPENDS_CATEGORY" ColumnName="STIPENDS_CATEGORY" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
@@ -34601,6 +34552,35 @@
                 <ScalarProperty Name="MONTH" ColumnName="MONTH" />
                 <ScalarProperty Name="MONTH_NUMBER" ColumnName="MONTH_NUMBER" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="LIFE_APPEND_HOUR" ColumnName="LIFE_APPEND_HOUR" />
+                <ScalarProperty Name="LIFE_APPEND_NT" ColumnName="LIFE_APPEND_NT" />
+                <ScalarProperty Name="LIFE_APPEND_COUNT" ColumnName="LIFE_APPEND_COUNT" />
+                <ScalarProperty Name="LIFE_LEARN_HOUR" ColumnName="LIFE_LEARN_HOUR" />
+                <ScalarProperty Name="LIFE_LEARN_NT" ColumnName="LIFE_LEARN_NT" />
+                <ScalarProperty Name="LIFE_LEARN_COUNT" ColumnName="LIFE_LEARN_COUNT" />
+                <ScalarProperty Name="PART_TIME_APPEND_HOUR" ColumnName="PART_TIME_APPEND_HOUR" />
+                <ScalarProperty Name="PART_TIME_APPEND_NT" ColumnName="PART_TIME_APPEND_NT" />
+                <ScalarProperty Name="PART_TIME_APPEND_COUNT" ColumnName="PART_TIME_APPEND_COUNT" />
+                <ScalarProperty Name="PART_TIME_LABOR_HOUR" ColumnName="PART_TIME_LABOR_HOUR" />
+                <ScalarProperty Name="PART_TIME_LABOR_NT" ColumnName="PART_TIME_LABOR_NT" />
+                <ScalarProperty Name="PART_TIME_LABOR_COUNT" ColumnName="PART_TIME_LABOR_COUNT" />
+                <ScalarProperty Name="PART_TIME_LEARN_HOUR" ColumnName="PART_TIME_LEARN_HOUR" />
+                <ScalarProperty Name="PART_TIME_LEARN_NT" ColumnName="PART_TIME_LEARN_NT" />
+                <ScalarProperty Name="PART_TIME_LEARN_COUNT" ColumnName="PART_TIME_LEARN_COUNT" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
