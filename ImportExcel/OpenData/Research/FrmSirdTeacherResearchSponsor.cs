@@ -138,7 +138,7 @@ namespace ImportExcel.OpenData
 
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");
-            //Execute(report.DataList);
+            Execute(report.DataList);
             return true;
         }
 
