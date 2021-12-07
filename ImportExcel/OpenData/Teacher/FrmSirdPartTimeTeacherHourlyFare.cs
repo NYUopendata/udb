@@ -249,28 +249,10 @@ namespace ImportExcel.OpenData.Teacher
                             dateValue = cellValue.Split('(')[0];
                         else
                             dateValue = cellValue.ToString();
-                        string periodYear, periodMonth, periodDay = string.Empty;
-                        if (!string.IsNullOrEmpty(dateValue.ToString()) && Regex.IsMatch(dateValue, RegularExpressPattern.DateTimeNumberFormat))
-                        {
-                            DateTime BeginDate = DateTime.FromOADate(double.Parse(dateValue.ToString()));
-                            objRequirement.Date = BeginDate.ToString("yyyy/MM/dd");
-                        }
-                        if (Regex.IsMatch(dateValue, RegularExpressPattern.AdDateTimeFormat))
+                        if (MatchAd(dateValue))
+                            objRequirement.Date = TransferDate(dateValue, YearType.ROC, false);
+                        if (MatchROC(dateValue))
                             objRequirement.Date = dateValue;
-                        Regex regex = new Regex(RegularExpressPattern.ROCDateTimeFormat, RegexOptions.IgnoreCase);
-                        MatchCollection matches = regex.Matches(dateValue);
-                        if(matches.Count>0)
-                        {
-                            foreach (Match match in matches)
-                            {
-                                if (!match.Success) { continue; }
-                                periodYear = (int.Parse(match.Groups["year"].ToString()) + 1911).ToString();
-                                periodMonth = match.Groups["month"].Value;
-                                periodDay = match.Groups["date"].Value;
-                                objRequirement.Date = $"{periodYear}/{periodMonth}/{periodDay}";
-                            }
-                        }
-                        //objRequirement.Date = cellValue.Trim();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教授"))
                     {
@@ -299,6 +281,48 @@ namespace ImportExcel.OpenData.Teacher
             }
             Execute(requirementList);
             return true;
+        }
+        private bool MatchROC(string date)
+            =>Regex.IsMatch(date,RegularExpressPattern.ROCDateTimeFormat);
+        private bool MatchAd(string date)
+            => Regex.IsMatch(date, RegularExpressPattern.AdDateTimeFormat);
+        private enum YearType
+        {
+            None,ROC,AD
+        }
+
+        private string TransferDate(string date,YearType type,bool transfer)
+        {
+            string periodYear, periodMonth, periodDay, adDate = string.Empty;
+            Regex regex = new Regex(RegularExpressPattern.AdDateTimeFormat, RegexOptions.IgnoreCase);
+            MatchCollection matches = regex.Matches(date);
+            if (!transfer)
+                return date;
+            if (matches.Count > 0)
+            {
+                foreach (Match match in matches)
+                {
+                    if (!match.Success) { continue; }
+                    periodYear = TransferYear(match.Groups["year"].ToString(),type).ToString();
+                    periodMonth = match.Groups["month"].Value;
+                    periodDay = match.Groups["date"].Value;
+                    adDate = $"{periodYear}/{periodMonth}/{periodDay}";
+                }
+            }
+            return adDate;
+        }
+
+        private string TransferYear(string year,YearType type)
+        {
+            switch(type)
+            {
+                case YearType.ROC:
+                    return (int.Parse(year) + 1911).ToString();
+                case YearType.AD:
+                    return (int.Parse(year) + 1911).ToString();
+                default:
+                    return year;
+            }
         }
     }
 }
