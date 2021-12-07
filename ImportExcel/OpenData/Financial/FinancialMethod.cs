@@ -33,7 +33,7 @@ namespace ImportExcel.OpenData.Financial
         public static decimal CalculateIncomePercent(decimal number)
         {
             string havetoTime100 = @"^0[.]\d+";
-            string doNotTimes100 = @"\d{1,3}[.]\d+";
+            string doNotTimes100 = @"^(?!^0)\d{1,3}?\.\d+";
             decimal result = 0;
             if (Regex.IsMatch(number.ToString(), havetoTime100))
                 result = TransferToPercent(number, true);
