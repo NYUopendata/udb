@@ -30,24 +30,40 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
-        [Display(Name = "助學金類別代碼")]
-        public string STIPENDS_TYPE_ID { get; set; }
-        [Display(Name = "助學金類別")]
-        public string STIPENDS_TYPE { get; set; }
+        [Display(Name = "人數")]
+        public int PART_TIME_LEARN_COUNT { get; set; }
+        [Display(Name = "金額")]
+        public int PART_TIME_LEARN_NT { get; set; }
+        [Display(Name = "時數")]
+        public decimal PART_TIME_LEARN_HOUR { get; set; }
 
-        [Display(Name = "助學方式代碼")]
-        public string STIPENDS_METHOD_ID { get; set; }
-        [Display(Name = "助學方式")]
-        public string STIPENDS_METHOD { get; set; }
+        [Display(Name = "人數")]
+        public int PART_TIME_LABOR_COUNT { get; set; }
+        [Display(Name = "金額")]
+        public int PART_TIME_LABOR_NT { get; set; }
+        [Display(Name = "時數")]
+        public decimal PART_TIME_LABOR_HOUR { get; set; }
 
-        [Display(Name = "參與人數")]
-        public int PARTICIPANTS { get; set; }
-        [Display(Name = "領取金額(單位：元)")]
-        public int AMOUNT_RECEIVED { get; set; }
-          
-        [Display(Name = "服務(工作)時數")]
-        public decimal HOUR { get; set; }
-     
+        [Display(Name = "人數")]
+        public int PART_TIME_APPEND_COUNT { get; set; }
+        [Display(Name = "金額")]
+        public int PART_TIME_APPEND_NT { get; set; }
+        [Display(Name = "時數")]
+        public decimal PART_TIME_APPEND_HOUR { get; set; }
+
+        [Display(Name = "人數")]
+        public int LIFE_LEARN_COUNT { get; set; }
+        [Display(Name = "金額")]
+        public int LIFE_LEARN_NT { get; set; }
+        [Display(Name = "時數")]
+        public decimal LIFE_LEARN_HOUR { get; set; }
+
+        [Display(Name = "人數")]
+        public int LIFE_APPEND_COUNT { get; set; }
+        [Display(Name = "金額")]
+        public int LIFE_APPEND_NT { get; set; }
+        [Display(Name = "時數")]
+        public decimal LIFE_APPEND_HOUR { get; set; }
 
         public override bool UseGenerateValues => true;
 

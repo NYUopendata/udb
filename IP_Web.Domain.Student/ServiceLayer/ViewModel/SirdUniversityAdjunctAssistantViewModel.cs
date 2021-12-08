@@ -30,10 +30,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
-        [Display(Name = "獎助生人數")]
+        [Display(Name = "獎助生人數(含研究獎助生、附服務負擔助學生)")]
         public int AWARD_STUDENTS { get; set; }
 
-        [Display(Name = "勞僱型學生兼任助理人數")]
+        [Display(Name = "勞僱型學生兼任助理人數(含研究助理、教學助理、工讀生)")]
         public int LABOR_STUDENTS { get; set; }
 
         public override bool UseGenerateValues => true;
