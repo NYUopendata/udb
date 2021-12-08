@@ -24,10 +24,10 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public string TEACH_TYPE { get; set; }
         public string DATE { get; set; }
-        public int PROFESSOR { get; set; }
-        public int ASSOCIATE_PROFESSOR { get; set; }
-        public int ASSISTANT_PROFESSOR { get; set; }
-        public int LECTURER { get; set; }
+        public Nullable<int> PROFESSOR { get; set; }
+        public Nullable<int> ASSOCIATE_PROFESSOR { get; set; }
+        public Nullable<int> ASSISTANT_PROFESSOR { get; set; }
+        public Nullable<int> LECTURER { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

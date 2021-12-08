@@ -47,34 +47,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ACCOUNTING_BALANCE_SHEET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ACCOUNTING_CASH_FLOWS_STATEMENT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ACCOUNTING_TUITIONS_FEES_INCOME.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="ACCOUNTING_WEB_ADDRESS.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="ACCOUNTING_WEB_ADDRESS_LOG.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CITY_TRANSFER.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ENGLISH_REQUIREMENT_FOR_GRADUATION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="EXAM_ForChart3_2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="FIVE_STATE_ForChart.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="HEDB_DEPARTMENT_TRANSFER.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="HEIP.Context.cs">
@@ -98,12 +74,6 @@
       <DependentUpon>HEIP.edmx</DependentUpon>
     </Compile>
     <Compile Include="HeipEntities.cs" />
-    <Compile Include="JOB4_ForChart10.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="NORMAL_INDEX_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -146,7 +116,7 @@
     <Compile Include="OPENDATA_AREA_NATION__REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_AREA_SCHOOL_REPORT_VIEW.cs">
+    <Compile Include="OPENDATA_B_AREA_AND_NATION.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_B_AREA_SCHOOL.cs">
@@ -224,7 +194,13 @@
     <Compile Include="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW.cs">
@@ -249,6 +225,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW.cs">
@@ -323,6 +302,9 @@
     <Compile Include="OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -365,6 +347,9 @@
     <Compile Include="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -375,6 +360,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_S_STAT_STUDENT_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW.cs">
@@ -401,6 +389,9 @@
     <Compile Include="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -414,6 +405,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
@@ -473,710 +467,17 @@
     <Compile Include="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="PARTICIPATE_COMPETITION_RESULT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PARTICIPATE_INTERNATIONAL_CONFERENCE_RESULT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PARTICIPATE_THESIS_RESULT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="REG_S1_20141128.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ResearchType_ForChartResearch1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ResearchType_ForChartResearch2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ResearchType_ForChartResearch4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ResearchType_ForChartResearch5.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ResearchType_ForChartResearch6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RPT_FOREIGN_LANGUAGE_RESOURCE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RPT_STUDY_FOREIGN_LANGUAGE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBRD_UNIVERSITY_MTL.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBRD_UNIVERSITY_MTL_LOG.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_AVG_MONTHLY_EXPENSES_OF_ASSISTANT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_COMPULSORY_COURSE_CREDITS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_COURSES_TAUGHT_IN_ENGLISH.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_DEPARTMENT_REQUIREMENT_FOR_GRADUATION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_FOREIGN_LANGUAGE_TEACHER_AND_STUDENT_STATISTIC.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_GENDER_EQUITY_EDUCATION_COMMITTEE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_GRADUATE_CREDIT_STRUCTURE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_MONTHLY_OF_QUOTAS_FOR_SPECIAL_PERSONNEL.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_PART_TIME_ASSISTANT_AND_EXPENDITURE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_PART_TIME_ASSISTANT_EXPENDITURE_SOURCE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_PART_TIME_ASSISTANT_INSURANCE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_REQUIREMENT_FOR_GRADUATION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_STIPEND_IMPLEMENTATION_EFFECT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_STUDENT_PARTICIPATE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SBR_UNIVERSITY_FUNDS_MANAGEMENT_COMMITTEE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SCHOOLACTIVE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_ACCOMMODATION_STATUS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_ASSISTANCES_FOR_STUDENT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_EMPLOYMENT_COUNSELOR.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_INTELLECTUAL_PROPERTY_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_STUDY_SITUATION_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SIRD_TEACHER_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SSYS_COMBOBOX_LIST.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SSYS_COMBOBOX_LIST_TYPE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SSYS_COMBOBOX_LIST_TYPE_LOG.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_ACCOMMODATION_STATUS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_DROP_OUT_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_FOREIGN_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_ISCED.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_ISCED_MTL.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_SUSPEND_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_SYSTEM_REGISTRATION_RATE_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_TEACHER_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STAT_UNIVERSITY_TEACHER_STATISTICS.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT10_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT11_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT15_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT16_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT17_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT18_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT19_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT1_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT20_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT21_Detail_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT2_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT4_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT5_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT6_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT8_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="STUDENT9_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_AREA_GROUP.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_COLLEGE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_COLLEGE_GROUP.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_COL_TEA.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_DEPARTMENT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_DEP_DEP.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_DEP_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_DEP_TEA.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_TEACHER.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="SYS_B_UNIVERSITY.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_UNIVERSITY_AREA.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_UNIVERSITY_DETAIL.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_UNIVERSITY_HISTORY.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_B_UNI_TEA.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_CHART_RESEARCH6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_DEP_CODE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_DEP_CODE_DET.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="SYS_DOWNLOAD_LOG.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="SYS_FACTOR.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="SYS_HEIP_EDU_SYSTEM.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="SYS_NATION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_NOTICE_BORAD.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_OPENINFO_NOTICE_BOARD.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_ABORIGINAL_STUDENT_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_EMPLOYMENT_COUNSELOR.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FILE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL4_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL5.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL7.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FINANCIAL8.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FOREIGN_STUDENT_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FOREIGN_STUDENT_STAT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_FUNCTION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_GRADUATE_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_GRADUATE_STAT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_GROUP_FILE.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_INDEX.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_JOB1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_JOB2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_JOB3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_JOB4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_MST.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH10.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH11.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH12.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH13.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH14.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH15.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH16.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH17.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH18.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH19.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH20.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH5.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH7.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH8.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH9.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH_AUTHORIZATION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH_SEMINAR_DETIAL.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_RESEARCH_SEMINAR_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S10_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S11_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S12_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S13_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S14_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S15_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S16_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S17_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S18_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S19_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S1_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S20_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S21_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S22_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S2_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S3_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S4_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S5_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S7_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S8_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_S9_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL10.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL1_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL5.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL7.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL8.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_SCHOOL9.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT10.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT11.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT12.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT13.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT14.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT15.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT17.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT18.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT19.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT20.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT21.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT21_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT5.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT5_1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT5_ForChart11.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT6.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT6_2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT7.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT7_1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT8.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT8_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT9.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT_FIELDWORK_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_STUDENT_IDENTITY_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_AGE_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_OLD_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_SECONDMENT_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_TEACH_HOUR_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T1_TYPE_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T2_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_T3_SUM_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_TEACHER1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_TEACHER2.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_TEACHER3.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_TEACHER4.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_TEACHER_RESEARCH_SPONSOR.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_UNIVERSITY.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_UNIVERSITY_DEPARTMENT_STAT.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_UNIVERSITY_HISTORY.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_USER.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_USER_FUN.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_USER_GROUP.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_USER_GROUP_FUNCTION.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_USER_USER_GROUP.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_RPT_WORK_STATUS_SUM.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
     <Compile Include="SYS_SEQ.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SYS_SYSTEM_DET.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TEACHER1_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TECH_INDEX_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TEST.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TEST1.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TOTAL_INDEX_VIEW.cs">
-      <DependentUpon>HEIP.tt</DependentUpon>
-    </Compile>
-    <Compile Include="UNIVERSITY_HISTORY_LIST.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
   </ItemGroup>

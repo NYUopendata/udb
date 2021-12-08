@@ -21,8 +21,8 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public int AWARD_STUDENTS { get; set; }
-        public int LABOR_STUDENTS { get; set; }
+        public Nullable<int> AWARD_STUDENTS { get; set; }
+        public Nullable<int> LABOR_STUDENTS { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }

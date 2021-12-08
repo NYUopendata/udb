@@ -23,11 +23,11 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public string TEACHER_TYPE_ID { get; set; }
         public string TEACHER_TYPE { get; set; }
-        public int ADJUNCT_TEACHER { get; set; }
-        public int RENEW { get; set; }
-        public int NEW { get; set; }
-        public int TOTAL { get; set; }
-        public int NOT_RENEW { get; set; }
+        public Nullable<int> ADJUNCT_TEACHER { get; set; }
+        public Nullable<int> RENEW { get; set; }
+        public Nullable<int> NEW { get; set; }
+        public Nullable<int> TOTAL { get; set; }
+        public Nullable<int> NOT_RENEW { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
