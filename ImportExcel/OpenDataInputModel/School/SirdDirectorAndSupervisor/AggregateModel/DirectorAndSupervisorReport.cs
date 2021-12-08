@@ -44,7 +44,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Aggreg
             var entity = create.Handle(command);
             DirectorAndSupervisorValidation validation = new DirectorAndSupervisorValidation(entity);
             validation.Validate();
-            if(entity.JobTitle== "Chairman" || entity.JobTitle== "Director" || entity.JobTitle == "Controller")
+            if(entity.JobTitle== "Chairman" || entity.JobTitle== "Director" || entity.JobTitle == "Controller" || entity.JobTitle == "PublicController")
                 _rows.Add(entity);
         }
 
