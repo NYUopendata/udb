@@ -42,14 +42,46 @@ namespace ImportExcel
             }
         }
 
+        private class CreateTeacherInfoCommand
+        {
+            public string DataSource { get; set; }
+            public OperationStage Stage { get; set; }
+            public string Year { get; set; }
+
+            public CreateTeacherInfoCommand()
+            {
+
+            }
+
+            public CreateTeacherInfoCommand(string dataSource, OperationStage stage,string year)
+            {
+                DataSource = dataSource;
+                Stage = stage;
+                Year=year;
+            }
+        }
+
+        private enum OperationStage
+        {
+            First,Second
+        }
+
         public bool ProcessSummary()
         {
-            string HEDB = "('Reg','Rel','Air')";
-            string TVEDB = "('Tech')";
-            string MIL = "('Mil')";
-            string UniversityType = TVEDB;
-            string operationStage = "FIRST";
-            int Year = 110;
+            List<CreateTeacherInfoCommand> cmds = new List<CreateTeacherInfoCommand>()
+            {
+                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"110")
+                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"110")
+            };
+            foreach(var cmd in cmds)
+            {
+                Import(cmd.DataSource, cmd.Stage, cmd.Year);
+            }
+            return true;
+        }
+
+        private void Import(string dataSource,OperationStage stage,string year)
+        {
             string SQL = string.Format(@"SELECT * FROM (
             SELECT DISTINCT
            RM.YEAR,
@@ -162,7 +194,7 @@ AND SL3.ACTIVE = 'Y'
 AND U.UNIVERSITY_TYPE IN {1} AND RM.YEAR={0} AND U.IMPORT_TYPE='{2}'
 ) A
 ORDER BY
-UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, TRANSFER, RANKNO, TEACHER_NAME", Year, UniversityType, operationStage);
+UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, TRANSFER, RANKNO, TEACHER_NAME", year, dataSource, stage.ToString());
 
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
 
@@ -221,7 +253,6 @@ UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, 
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
-            return true;
         }
 
         public bool StudentImport(ISheet Sheet, ref DataTable dt)
