@@ -32,8 +32,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                  .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	勞僱型：係指學校提供獎助金予學生，且提供具對價之工作服務時數。")
                  .AddSubDefinition(11,DefinitionNodeType.Sub,"3.	附服務負擔型：係指學校提供獎助學金予學生，且要求得參與校內服務學習活動據以回饋，屬附負擔給付性質。")
                 ,
-                     new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"工讀及生活助學金情形-參與人數：","係依學生在各類助學方式「純助學型、勞僱型、附服務負擔型」中，僅以1種助學方式呈現；若同1學生同時參與「工讀助學金之純助學型」及「生活助學金之附服務負擔型」等2類，則依助學金類別及助學方式分列其人數。例如：A校共6位學生參與「工讀助學金之純助學型」，其中4位又參與「生活助學金之附服務負擔型」，故A校按「助學金類別」分別統計為【工讀助學金之純助學型6人；生活助學金之附服務負擔型4人】。"),
-                      new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"工讀及生活助學金情形-每位學生月平均之領取金額與工作服務時數","")
+                     new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"工讀及生活助學金情形-參與人數：","")
+                   .AddSubDefinition(6,DefinitionNodeType.Sub,"係依學生在各類助學方式「純助學型、勞僱型、附服務負擔型」中，僅以1種助學方式呈現；若同1學生同時參與「工讀助學金之純助學型」及「生活助學金之附服務負擔型」等2類，則依助學金類別及助學方式分列其人數。")
+                   .AddSubDefinition(6,DefinitionNodeType.Sub,"例如：A校共6位學生參與「工讀助學金之純助學型」，其中4位又參與「生活助學金之附服務負擔型」，故A校按「助學金類別」分別統計為【工讀助學金之純助學型6人；生活助學金之附服務負擔型4人】。")
+                   ,
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"工讀及生活助學金情形-每位學生月平均之領取金額與工作服務時數","")
                  .AddSubDefinition(6,DefinitionNodeType.Sub,"1.	月平均領取金額：「勞僱型、附服務負擔型」之每月平均領取金額，以學生實際領取金額(不包括學生負擔勞健保費用、雇主負擔金額等)/工作月數之平均值呈現。「純助學型」以學生領取助學金額/學年(學期)月數(學年以12個月計算，學期以6個月計算) 計入。")
                  .AddSubDefinition(6,DefinitionNodeType.Sub,"2.	月平均工作服務時數：「勞僱型、附服務負擔型」之月平均服務(工作)時數，以學生各類別之總工作時數/總工作月數呈現、四捨五入以「整數」計入。"),
                
