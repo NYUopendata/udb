@@ -42,16 +42,16 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
             obj.Columns.Add("DNS");
             obj.Columns.Add("FEATURES");
             obj.Columns.Add("WEB_SITE");
-            obj.Columns.Add("NEW_STUDENT_ALLOWED_COUNT");
-            obj.Columns.Add("KEEP_QUALIFICATION_COUNT");
-            obj.Columns.Add("FOREIGN_REGISTER_COUNT");
-            obj.Columns.Add("REGISTER_COUNT");
-            obj.Columns.Add("REGISTER_PERCENT");
+            obj.Columns.Add("NEW_STUDENT_ALLOWED_COUNT", typeof(int));
+            obj.Columns.Add("KEEP_QUALIFICATION_COUNT", typeof(int));
+            obj.Columns.Add("REGISTER_COUNT", typeof(int));
+            obj.Columns.Add("REGISTER_PERCENT", typeof(decimal));
             obj.Columns.Add("HAVE_DATA");
             obj.Columns.Add("ACTIVE");
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("FOREIGN_REGISTER_COUNT", typeof(int));
             return obj;
         }
         public void Handle(BatchInsertRowCommand request)
