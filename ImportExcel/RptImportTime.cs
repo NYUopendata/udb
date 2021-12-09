@@ -484,22 +484,12 @@ namespace ImportExcel
                     break;
 
                 case "STAT_STUDENT_STATISTICS":
-                    FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics(_university);
                     STAT_STUDENT_STATISTICS.ProcessSummary();
                     break;
 
                 case "STAT_FOREIGN_STUDENT_STATISTICS":
-                    FrmStatForeignStudentStatistics STAT_FOREIGN_STUDENT_STATISTICS = new FrmStatForeignStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatForeignStudentStatistics STAT_FOREIGN_STUDENT_STATISTICS = new FrmStatForeignStudentStatistics(_university);
                     STAT_FOREIGN_STUDENT_STATISTICS.ProcessSummary();
                     break;
 
@@ -549,22 +539,12 @@ namespace ImportExcel
                     break;
 
                 case "STAT_DROP_OUT_STUDENT_STATISTICS":
-                    OpenData.FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new OpenData.FrmStatDropOutStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    OpenData.FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new OpenData.FrmStatDropOutStudentStatistics(_university);
                     StatDropOutStudentStatistics.ProcessSummary();
                     break;
 
                 case "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS":
-                    FrmStatUniversityDropOutStudentStatistics StatUniversityDropOutStudentStatistics = new FrmStatUniversityDropOutStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatUniversityDropOutStudentStatistics StatUniversityDropOutStudentStatistics = new FrmStatUniversityDropOutStudentStatistics(_university);
                     StatUniversityDropOutStudentStatistics.ProcessSummary();
                     break;
 
