@@ -22,6 +22,8 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
         public string Level { get;  set; }
         public string Comment { get;  set; }
         public string Url { get;  set; }
+
+        public string Published { get; set; }
         public string AllowedStudent { get; set; }
         public string KeepQualification { get; set; }
         public string ForeignRegister { get; set; }
