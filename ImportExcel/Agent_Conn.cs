@@ -473,6 +473,11 @@ namespace ImportExcel
             }
             catch (SqlException ex)
             {
+                dbConnection.Close();
+            }
+            finally
+            {
+                dbConnection.Close();
             }
         }
 
