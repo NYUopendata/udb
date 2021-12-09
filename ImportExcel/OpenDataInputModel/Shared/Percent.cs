@@ -16,14 +16,26 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Value = value;
         }
         public static Percent Parse(decimal value) => new Percent(value);
-
-        public const string PercentPattern = @"^\d{1,3}(\.\d*)?$";
+        public const string HavetoTime100PercentPattern = @"^[01]{1}$";
+        public const string DoNotTimes100PercentPattern = @"^(?!^[0]{1}|^[1-9](\.\d)?$)\d{1,3}(\.\d+)?";
         public static Percent Parse(string value)
         {
-            if (!Regex.IsMatch(value, PercentPattern))
+            var doNotTimes100 = Regex.IsMatch(value, DoNotTimes100PercentPattern);
+            var havetoTime100 = Regex.IsMatch(value, HavetoTime100PercentPattern);
+            if (doNotTimes100 && havetoTime100)
                 throw new ArgumentException(nameof(value), "Count cannot transfer to decimal");
-            return new Percent(decimal.Parse(value));
+            try
+            {
+                return new Percent(TransferToPercent(decimal.Parse(value), havetoTime100));
+            }
+           catch(ArgumentException ex)
+            {
+                return null;
+            }
         }
+
+        private static decimal TransferToPercent(decimal number, bool haveTimes = false)
+            =>Math.Round(haveTimes ? number * 100 : number, 2, MidpointRounding.AwayFromZero);
 
         public static implicit operator decimal(Percent percent) => percent.Value;
 
