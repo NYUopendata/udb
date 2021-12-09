@@ -206,7 +206,7 @@ namespace ImportExcel.OpenData
                 dr["FOREIGN_REGISTER_COUNT"] = data.FOREIGN_REGISTER_COUNT;
                 dr["REGISTER_PERCENT"] = data.REGISTER_PERCENT;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                dr["ACTIVE"] = "-";
+                dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                 dr["TRX_USER_KEY"] = "Robot";
                 dr["TRX_USER_SERIAL_KEY"] = 1;

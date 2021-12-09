@@ -189,7 +189,7 @@ namespace ImportExcel.OpenData
             ('{key}','{1}','{obj.RPT_MST_KEY}','{ obj.DATA_SOURCE}'
             ,'{obj.UNIVERSITY_KEY}',N'{obj.FEATURES}',N'{obj.NEW_STUDENT_ALLOWED_COUNT}','{obj.KEEP_QUALIFICATION_COUNT}'
 ,'{obj.REGISTER_COUNT}','{obj.FOREIGN_REGISTER_COUNT}'
-            ,'{ obj.REGISTER_PERCENT}',N'{'Y'}','{'-'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}','{"Robot"}','{ 1}')";
+            ,'{ obj.REGISTER_PERCENT}',N'{'Y'}','{'N'}','{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}','{"Robot"}','{ 1}')";
             return ExecuteSql;
         }
 
