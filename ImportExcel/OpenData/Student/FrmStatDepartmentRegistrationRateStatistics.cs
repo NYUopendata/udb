@@ -140,6 +140,8 @@ namespace ImportExcel.OpenData
                         create.Comment = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'","''");
                     if (HeaderValue.Trim() == "招生特色說明資訊網")
                         create.Url = cellValue.ToString();
+                    if (HeaderValue.Trim() == "是否公布註冊率(1:公布 2:不公布)")
+                        create.Published = cellValue.ToString();
                     if (HeaderValue.Trim() == "核定總量招生名額")
                         create.AllowedStudent= cellValue.ToString();
                     if (HeaderValue.Trim() == "新生保留入學資格人數")
@@ -153,7 +155,8 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-                _service.AddRow(create);
+                if(create.Published=="1")
+                    _service.AddRow(create);
             }
             var keys = IPEntities.GetsysKey("SEQ_RPT", _service.RowCount.Value);
             _service.BatchInsert(keys);
