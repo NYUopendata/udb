@@ -1,4 +1,4 @@
-﻿using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
