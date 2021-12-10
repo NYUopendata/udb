@@ -4499,7 +4499,7 @@
           <Property Name="TOTAL" Type="int" />
           <Property Name="PROFESSOR" Type="int" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="int" />
           <Property Name="LECTURER" Type="int" />
           <Property Name="PROJECT_PROFESSOR" Type="int" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
@@ -4543,7 +4543,7 @@
           <Property Name="TOTAL" Type="int" />
           <Property Name="PROFESSOR" Type="int" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="int" />
           <Property Name="LECTURER" Type="int" />
           <Property Name="PROJECT_PROFESSOR" Type="int" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
@@ -4583,7 +4583,7 @@
           <Property Name="TOTAL" Type="int" />
           <Property Name="PROFESSOR" Type="int" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="int" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="int" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="int" />
           <Property Name="LECTURER" Type="int" />
           <Property Name="PROJECT_PROFESSOR" Type="int" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="int" />
@@ -7826,7 +7826,7 @@
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -7857,7 +7857,7 @@
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -7886,7 +7886,7 @@
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[TOTAL] AS [TOTAL], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROFESSOR] AS [PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[ASSOCIATE_PROFESSOR] AS [ASSOCIATE_PROFESSOR], 
-    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[asASSISTANT_PROFESSOR] AS [asASSISTANT_PROFESSOR], 
+    [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[ASSISTANT_PROFESSOR] AS [ASSISTANT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[LECTURER] AS [LECTURER], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROJECT_PROFESSOR] AS [PROJECT_PROFESSOR], 
     [OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW].[PROJECT_ASSOCIATE_PROFESSOR] AS [PROJECT_ASSOCIATE_PROFESSOR], 
@@ -12957,7 +12957,7 @@
           <Property Name="TOTAL" Type="Int32" />
           <Property Name="PROFESSOR" Type="Int32" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" />
           <Property Name="LECTURER" Type="Int32" />
           <Property Name="PROJECT_PROFESSOR" Type="Int32" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
@@ -12999,7 +12999,7 @@
           <Property Name="TOTAL" Type="Int32" />
           <Property Name="PROFESSOR" Type="Int32" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" />
           <Property Name="LECTURER" Type="Int32" />
           <Property Name="PROJECT_PROFESSOR" Type="Int32" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
@@ -13037,7 +13037,7 @@
           <Property Name="TOTAL" Type="Int32" />
           <Property Name="PROFESSOR" Type="Int32" />
           <Property Name="ASSOCIATE_PROFESSOR" Type="Int32" />
-          <Property Name="asASSISTANT_PROFESSOR" Type="Int32" />
+          <Property Name="ASSISTANT_PROFESSOR" Type="Int32" />
           <Property Name="LECTURER" Type="Int32" />
           <Property Name="PROJECT_PROFESSOR" Type="Int32" />
           <Property Name="PROJECT_ASSOCIATE_PROFESSOR" Type="Int32" />
@@ -16474,7 +16474,7 @@
                 <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
                 <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
                 <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
                 <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
@@ -16507,7 +16507,7 @@
                 <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
                 <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
                 <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
                 <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />
@@ -16540,7 +16540,7 @@
                 <ScalarProperty Name="PROJECT_ASSOCIATE_PROFESSOR" ColumnName="PROJECT_ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROJECT_PROFESSOR" ColumnName="PROJECT_PROFESSOR" />
                 <ScalarProperty Name="LECTURER" ColumnName="LECTURER" />
-                <ScalarProperty Name="asASSISTANT_PROFESSOR" ColumnName="asASSISTANT_PROFESSOR" />
+                <ScalarProperty Name="ASSISTANT_PROFESSOR" ColumnName="ASSISTANT_PROFESSOR" />
                 <ScalarProperty Name="ASSOCIATE_PROFESSOR" ColumnName="ASSOCIATE_PROFESSOR" />
                 <ScalarProperty Name="PROFESSOR" ColumnName="PROFESSOR" />
                 <ScalarProperty Name="TOTAL" ColumnName="TOTAL" />

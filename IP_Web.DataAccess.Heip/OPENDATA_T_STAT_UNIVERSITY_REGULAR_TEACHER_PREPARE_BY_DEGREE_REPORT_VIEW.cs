@@ -28,7 +28,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> TOTAL { get; set; }
         public Nullable<int> PROFESSOR { get; set; }
         public Nullable<int> ASSOCIATE_PROFESSOR { get; set; }
-        public Nullable<int> asASSISTANT_PROFESSOR { get; set; }
+        public Nullable<int> ASSISTANT_PROFESSOR { get; set; }
         public Nullable<int> LECTURER { get; set; }
         public Nullable<int> PROJECT_PROFESSOR { get; set; }
         public Nullable<int> PROJECT_ASSOCIATE_PROFESSOR { get; set; }
