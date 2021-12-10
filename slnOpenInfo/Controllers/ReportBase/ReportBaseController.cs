@@ -239,7 +239,17 @@ namespace OpenData.Controllers.ReportBase
             using (var memoryStream = new MemoryStream())
             {
                 IP_Web.Domain.Report.GenerateExcel<TViewModel> exportData = new IP_Web.Domain.Report.GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
-                ExcelFile ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType,ReportExport.MoneyUnit);
+                ExcelFile ExportFile=new ExcelFile();
+                try
+                {
+                    ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType, ReportExport.MoneyUnit);
+                }
+                catch(Exception ex)
+                {
+                    var error = ex.Message;
+                }
+               
+               
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();
