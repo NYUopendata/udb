@@ -496,11 +496,11 @@ namespace ImportExcel.OpenData
             //畢業港澳男	畢業港澳女
             if (headerValue.Trim() == "畢業港澳男")
             {
-                objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = StudentStatus, GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
+                objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "G", GENDER = Public.Gender.Male.ToString(), COUNT = int.Parse(cellValue) });
             }
             if (headerValue.Trim() == "畢業港澳女")
             {
-                objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = StudentStatus, GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
+                objRequirement.DetialStudentList.Add(new StatStudent { STUDENT_STATUS = "Hk", GRADE = "G", GENDER = Public.Gender.Female.ToString(), COUNT = int.Parse(cellValue) });
             }
 
             if (headerValue.Trim() == "陸生")
