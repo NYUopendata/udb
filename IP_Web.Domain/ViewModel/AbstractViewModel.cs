@@ -38,7 +38,10 @@ namespace IP_Web.Domain.ViewModel
             var parameter = Expression.Parameter(item.GetType(), "x");
             var member = Expression.PropertyOrField(parameter, propertyName);
             var propertyInfo = member.Member as PropertyInfo;
-            return propertyInfo.GetValue(item, null).ToString();
+            if (propertyInfo.GetValue(item, null) != null)
+                return propertyInfo.GetValue(item, null).ToString();
+            else
+                return "";
         }
     }
 }
