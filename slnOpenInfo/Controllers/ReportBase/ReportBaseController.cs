@@ -24,6 +24,7 @@ using Infrastructure.Helper.Result.Interface;
 using System.Text;
 using System.Diagnostics;
 using IP_Web.Domain.ViewModel;
+using IP_Web.Domain.Report;
 
 namespace OpenData.Controllers.ReportBase
 {
