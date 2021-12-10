@@ -1115,5 +1115,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Student.Moe.MoePartTimeStudentAssistantAvgSalary);
         }
+
+        private void button153_Click(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.System.UniversityContactNotification);
+        }
     }
 }

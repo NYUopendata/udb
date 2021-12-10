@@ -10,6 +10,7 @@ namespace ImportExcel
             public struct System
             {
                 public const string UniversityUserUpdate = "UniversityUserUpdate";
+                public const string UniversityContactNotification = "UniversityContactNotification";
             }
 
             public struct Student
