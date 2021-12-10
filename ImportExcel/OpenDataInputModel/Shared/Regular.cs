@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
@@ -21,7 +22,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Value = value;
         }
 
+        public static Regular NoRegular() => new Regular();
+
         public static Regular FromString(string value) => new Regular(TransferToId(value), value);
+
+        public const string RegularPattern = "專任|兼任|(?i)Full|(?i)Part";
 
         private static string TransferToId(string value)
         {
@@ -41,7 +46,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
                 result.Add(ValidationResult.CreateNew(nameof(Regular), "專兼任不可為空"));
-            if (!string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(Id))
+            if(!Regex.IsMatch(Value,RegularPattern))
                 result.Add(ValidationResult.CreateNew(nameof(Regular), "專兼任無法轉換為正確代碼"));
             return result;
         }

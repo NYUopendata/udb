@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
+namespace Infrastructure.Shared.Primitive
 {
     public class YesOrNo_Spec
     {
@@ -17,18 +17,20 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
 
         [Theory]
         [Trait("yn","new")]
-        [InlineData("y")]
-        [InlineData("n")]
-        [InlineData("Y")]
-        [InlineData("N")]
-        public void Test_new_yn(string value)
+        [InlineData("y","Y")]
+        [InlineData("n","N")]
+        [InlineData("Y","Y")]
+        [InlineData("N","N")]
+        [InlineData("是","Y")]
+        [InlineData("否","N")]
+        public void Test_new_yn(string value,string expected)
         {
             var yn = YesOrNo.FromString(value);
             var errors=yn.Validate();
 
             Assert.NotNull(yn);
             Assert.True(errors.Count() == 0);
-            Assert.Equal(value, yn.Value);
+            Assert.Equal(expected, yn.Value);
         }
 
         [Fact]
@@ -45,7 +47,7 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
         [Trait("yn","validate")]
         public void Test_validate_when_yn_error()
         {
-            var yn = YesOrNo.FromString("是");
+            var yn = YesOrNo.FromString("無");
 
             var errors = yn.Validate();
 

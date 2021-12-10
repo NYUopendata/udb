@@ -1,5 +1,5 @@
-﻿using ContinuingEducationAndExchangeStudents.UnitTests.Fake;
-using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using Infrastructure.Shared.Fake;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
+namespace Infrastructure.Shared.Primitive
 {
     public class Nation_Spec
     {

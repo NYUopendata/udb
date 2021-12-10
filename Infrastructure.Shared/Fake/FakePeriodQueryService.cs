@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ContinuingEducationAndExchangeStudents.UnitTests.Fake
+namespace Infrastructure.Shared.Fake
 {
     public class FakePeriodQueryService : IPeriodQueryService
     {

@@ -1,6 +1,6 @@
-﻿using ContinuingEducationAndExchangeStudents.UnitTests.Fake;
-using ImportExcel.OpenDataInputModel.Student.Shared;
+﻿using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.Queries;
+using Infrastructure.Shared.Fake;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
+namespace Infrastructure.Shared.Primitive
 {
     public class EduSystem_Spec
     {

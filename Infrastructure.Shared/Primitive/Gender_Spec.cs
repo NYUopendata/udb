@@ -7,18 +7,41 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace StatTeacherReport.UnitTests.Primitive
+namespace Infrastructure.Shared.Primitive
 {
     public class Gender_Spec
     {
         [Theory]
         [InlineData("男","Male")]
         [InlineData("女","Female")]
+        [InlineData("Male", "Male")]
+        [InlineData("Female", "Female")]
+        [InlineData("F", "Female")]
+        [InlineData("M", "Male")]
         public void test_new_gender(string value,string id)
         {
             var gender = Gender.FromValue(value);
 
             Assert.Equal(id, gender.Id);
+            Assert.Equal(value, gender.Value);
+        }
+
+        [Fact]
+        public void test_gender_when_create_male()
+        {
+            var male = Gender.Male();
+
+            Assert.Equal("男", male.Value);
+            Assert.Equal("male", male.Id.ToLower());
+        }
+
+        [Fact]
+        public void test_gender_when_create_female()
+        {
+            var female = Gender.Female();
+
+            Assert.Equal("女", female.Value);
+            Assert.Equal("female", female.Id.ToLower());
         }
 
         [Fact]

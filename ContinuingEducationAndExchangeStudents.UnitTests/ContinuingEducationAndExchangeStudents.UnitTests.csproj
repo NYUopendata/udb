@@ -43,20 +43,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AggregateModel\ContinuingEducationAndExchangeStudents_Spec.cs" />
-    <Compile Include="Fake\FakeEduSystemQueryService.cs" />
-    <Compile Include="Fake\FakeNationQueryService.cs" />
-    <Compile Include="Fake\FakePeriodQueryService.cs" />
-    <Compile Include="Fake\FakeUniversityQueryService.cs" />
     <Compile Include="Primitive\AcademicUnit_Spec.cs" />
     <Compile Include="Primitive\CooperationOrganize_Spec.cs" />
-    <Compile Include="Primitive\EduSystem_Spec.cs" />
     <Compile Include="Primitive\ExchangeCategory_Spec.cs" />
     <Compile Include="Primitive\Female_Spec.cs" />
     <Compile Include="Primitive\Male_Spec.cs" />
-    <Compile Include="Primitive\Nation_Spec.cs" />
-    <Compile Include="Primitive\Period_Spec.cs" />
-    <Compile Include="Primitive\UniversityInfo_Spec.cs" />
-    <Compile Include="Primitive\YesOrNo_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -81,7 +72,9 @@
       <Name>ImportExcel</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Fake\" />
+  </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

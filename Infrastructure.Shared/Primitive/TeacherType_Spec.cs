@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace StatTeacherReport.UnitTests.Primitive
+namespace Infrastructure.Shared.Primitive
 {
     public class TeacherType_Spec
     {

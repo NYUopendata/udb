@@ -22,7 +22,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
                     Value = "N";
                     break;
                 default:
-                    Value = value;
+                    Value = value.ToUpper();
                     break;
             }
         }

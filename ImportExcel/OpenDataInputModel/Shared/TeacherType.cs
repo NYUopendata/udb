@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
@@ -21,6 +22,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
         }
 
         public static TeacherType FromValue(string value) => new TeacherType(value,TransferToId(value));
+
+        public  const string TeacherTypePattern= "(?i)normal|(?i)Technical|(?i)Project|(?i)TechnicalTeacher|(?i)Other|一般教師|專業技術人員|專案教學人員|專業技術教師|其他教師";
 
         private static string TransferToId(string value)
         {
@@ -53,7 +56,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
                 result.Add(ValidationResult.CreateNew(nameof(TeacherType), "教師類別不可為空"));
-            if (!string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(Id))
+            if(!Regex.IsMatch(Value,TeacherTypePattern))
                 result.Add(ValidationResult.CreateNew(nameof(TeacherType), "教師類別無法轉換為正確代碼"));
             return result;
         }

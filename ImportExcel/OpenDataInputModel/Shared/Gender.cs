@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
@@ -26,14 +27,20 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Gender Female() => new Gender("Female", "女");
 
+        public const string GenderPattern = "男|女|(?i)male|(?i)female|(?i)f|(?i)m";
+
         private static string TransferToId(string value)
         {
-            switch(value)
+            switch(value.ToLower())
             {
                 case "男":
                     return "Male";
                 case "女":
                     return "Female";
+                case "f":
+                    return "Female";
+                case "m":
+                    return "Male";
                 default:
                     return value;
             }
@@ -44,7 +51,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
                 result.Add(ValidationResult.CreateNew(nameof(Gender), "性別不可為空"));
-            if (!string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(Id))
+            if(!Regex.IsMatch(Value,GenderPattern))
                 result.Add(ValidationResult.CreateNew(nameof(Gender), "性別無法轉換為正確代碼"));
             return result;
         }

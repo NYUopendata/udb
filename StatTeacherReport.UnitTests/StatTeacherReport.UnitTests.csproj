@@ -50,9 +50,7 @@
     <Compile Include="Primitive\AgeGroup_Spec.cs" />
     <Compile Include="Primitive\ContractRank_Spec.cs" />
     <Compile Include="Primitive\Education_Spec.cs" />
-    <Compile Include="Primitive\Gender_Spec.cs" />
     <Compile Include="Primitive\Percent_Spec.cs" />
-    <Compile Include="Primitive\TeacherType_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
