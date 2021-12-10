@@ -120,9 +120,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="5.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="10.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="15.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="38.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="22.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="29.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="34.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="39.75" />
@@ -142,6 +139,9 @@
         <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS_LOG" Width="1.5" PointX="41.375" PointY="28.75" />
         <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY" Width="1.5" PointX="41.375" PointY="33.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_AREA_NATION__REPORT_VIEW" Width="1.5" PointX="41.375" PointY="38.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" Width="1.5" PointX="21.375" PointY="38.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" Width="1.5" PointX="41.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" Width="1.5" PointX="23.375" PointY="42.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
