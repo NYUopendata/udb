@@ -558,6 +558,11 @@ namespace ImportExcel
                     StatUniversityTeacherStatistics.ProcessSummary();
                     break;
 
+                case "StatTeacherIntegation":
+                    FrmStatTeacherIntegation frmStatTeacherIntegation = new FrmStatTeacherIntegation();
+                    frmStatTeacherIntegation.ProcessSummary();
+                    break;
+
                 case "STAT_TEACHER_STATISTICS":
                     FrmStatTeacherStatistics StatTeacherStatistics = new FrmStatTeacherStatistics
                     {

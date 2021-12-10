@@ -34,7 +34,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.Mod
         public void UpdateUniversityName(string name) => UniversityName = name;
         public void UpdateDepartmentId(string id) => DepartmentId = id;
         public void UpdateDepartmentName(string name) => DepartmentName = name;
-        public void UpdateRegRegular(string name) => Regular = name;
+        public void UpdateRegular(string name) => Regular = name;
         public void UpdateOrganization(string name) => Organization = name;
         public void UpdateNationId(string id) => Nation = id;
         public void UpdateNationName(string name) => NationName = name;

@@ -74,7 +74,7 @@ namespace ImportExcel.OpenData.Teacher
                 dr["TEACHER_KIND"] = data.TeacherType.Id;
                 dr["CONTRACT_RANK"] = data.Rank.Id;
                 dr["GENDER"] = data.Gender.Id;
-                dr["COUNT"] = data.Count;
+                dr["COUNT"] = data.Count.Value;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -202,10 +202,11 @@ namespace ImportExcel.OpenData.Teacher
                     {
                         dto.UpdateDepartmentId(cellValue.Trim());
                     }
-                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("科系名稱"))
-                    {
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("系所名稱"))
                         dto.UpdateDepartmentName(cellValue.Trim());
-                    }
+
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專兼任"))
+                        dto.UpdateRegular(cellValue.Trim());
 
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("國籍代碼"))
                     {
@@ -237,7 +238,7 @@ namespace ImportExcel.OpenData.Teacher
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("人數"))
                     {
-                        dto.UpdateGender(cellValue);
+                        dto.UpdateCount(cellValue);
                     }
                 }
                 service.AddStatTeacherIntegation(dto);

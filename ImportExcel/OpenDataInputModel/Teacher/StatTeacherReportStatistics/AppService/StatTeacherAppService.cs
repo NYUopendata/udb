@@ -41,7 +41,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
                 Organization.FromValue(dto.Organization),
                 AgeGroup.FromValue(dto.Age),
                 Education.FromValue(dto.Education),
-                TeacherType.FromValue(dto.Education),
+                TeacherType.FromValue(dto.TeacherKind),
                 ContractRank.FromValue(dto.ContrackRank),
                 Gender.FromValue(dto.Gender),
                 Number.Create(Count.Parse(dto.Count))
