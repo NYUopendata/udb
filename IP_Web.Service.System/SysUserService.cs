@@ -143,7 +143,7 @@ namespace IP_Web.Service.System
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL.Trim(),
             });
-            PasswordNotify.ExpirationDate = "109年12月10日至109年12月18日下午16時";
+            PasswordNotify.ExpirationDate = "110年12月13日至110年12月20日下午16時";
             return PasswordNotify;
         }
 
@@ -257,7 +257,21 @@ namespace IP_Web.Service.System
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser);
+        }
 
+        public IResult PermissionReset(string UserId,string ip,string hostName)
+        {
+            Result InfoList = new Result();
+            SysUserViewModel objUser = GetSingle(x => x.USER_ID.Equals(UserId));
+            objUser.USER_SERIAL_KEY = objUser.USER_SERIAL_KEY + 1;
+            if (objUser.ACTIVE == "Y")
+                objUser.ACTIVE = "N";
+            else
+                objUser.ACTIVE = "Y";
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = ip;
+            objUser.LOCAL_HOST_NAME = hostName;
+            return base.Update(objUser);
         }
 
         public bool UpdateErrorTimes(string userId)

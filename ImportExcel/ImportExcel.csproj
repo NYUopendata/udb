@@ -1023,6 +1023,7 @@
       <DependentUpon>FrmStatUniversityTeacherType.cs</DependentUpon>
     </Compile>
     <Compile Include="Queries.cs" />
+    <Compile Include="Queries\OpenData\UniversityContactQueryService.cs" />
     <Compile Include="Queries\PeriodQuerySerivce.cs" />
     <Compile Include="Queries\ErrorExport\UlistErrorQueries.cs" />
     <Compile Include="Queries\UniversityQuerySerivce.cs" />
@@ -1065,6 +1066,12 @@
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
+    <Compile Include="Ulist\FrmOpendataUserNotification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmOpendataUserNotification.Designer.cs">
+      <DependentUpon>FrmOpendataUserNotification.cs</DependentUpon>
+    </Compile>
     <Compile Include="Ulist\FrmPostalCode.cs">
       <SubType>Form</SubType>
     </Compile>
