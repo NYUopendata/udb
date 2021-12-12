@@ -97,6 +97,7 @@
     <Compile Include="Report\Teacher.cs" />
     <Compile Include="Report\Student.cs" />
     <Compile Include="Stage\FirstStage.cs" />
+    <Compile Include="Stage\StageList.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

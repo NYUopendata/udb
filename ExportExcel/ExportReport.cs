@@ -28,6 +28,7 @@ using System.Configuration;
 using System.IO.Compression;
 using System.Threading;
 using ExportExcel.ExcelObject;
+using ExportExcel.Stage;
 
 namespace ExportExcel
 {
@@ -116,34 +117,36 @@ namespace ExportExcel
             student.unit = unit;
             student.folder = folder;
             writeLog.Log($"StudentReport ,{folder} Start Export...", path);
-            student.StatStudent();
-            student.StatUniversityStudent();
-            student.StatGraduateStudent();
-            student.StatUniversityGraduateStudent();
-            student.StatStudentOverseasHK();
-            student.StatStudentChina();
-            student.SirdProlongedStudyStudent();
-            student.SirdStudySituationInterscholastic();
-            student.SirdStudySituationMinor();
-            student.SirdStudySituationDoubleMajor();
-            student.StatDepartmentRegistrationRate();
-            student.StatSystemRegistrationRate();
-            student.StatUniversityRegistrationRate();
-            student.StatDropOutStudent();
-            student.StatSuspendStudent();
-            student.StatUniversityDropOutStudent();
-            student.SirdUniversityParticipation();
-            student.StudbUniversityStudentSchoolAttendanceRate();
-            student.SirdCollegeGrandPeople();
-            student.StatForeignStudentGroupByIdentity();
-            student.StatOutlandStudent();
-            student.StatForeignStudent();
-            student.StatForeignGraduateStudent108();
-            student.StatUniversityForeignGraduateStudent108();
-            student.SirdJointDualDegreeStudent108();
-            student.SirdJointDualTransnationalDegree108();
-            student.SirdJointDualDegreeCase108();
-            student.StatUniversitySuspendStudent();
+                        
+            student.ListExport(StageList.FirstStage, isAll);     
+            //student.StatStudent();
+            //student.StatUniversityStudent();
+            //student.StatGraduateStudent();
+            //student.StatUniversityGraduateStudent();
+            //student.StatStudentOverseasHK();
+            //student.StatStudentChina();
+            //student.SirdProlongedStudyStudent();
+            //student.SirdStudySituationInterscholastic();
+            //student.SirdStudySituationMinor();
+            //student.SirdStudySituationDoubleMajor();
+            //student.StatDepartmentRegistrationRate();
+            //student.StatSystemRegistrationRate();
+            //student.StatUniversityRegistrationRate();
+            //student.StatDropOutStudent();
+            //student.StatSuspendStudent();
+            //student.StatUniversityDropOutStudent();
+            //student.SirdUniversityParticipation();
+            //student.StudbUniversityStudentSchoolAttendanceRate();
+            //student.SirdCollegeGrandPeople();
+            //student.StatForeignStudentGroupByIdentity();
+            //student.StatOutlandStudent();
+            //student.StatForeignStudent();
+            //student.StatForeignGraduateStudent108();
+            //student.StatUniversityForeignGraduateStudent108();
+            //student.SirdJointDualDegreeStudent108();
+            //student.SirdJointDualTransnationalDegree108();
+            //student.SirdJointDualDegreeCase108();
+            //student.StatUniversitySuspendStudent();
 
 
             //Task StatStudentTask=Task.Run(()=> student.StatStudent());
@@ -182,23 +185,24 @@ namespace ExportExcel
             teacher.unit = unit;
             teacher.folder = folder;
             writeLog.Log($"TeacherReport ,{folder} Start Export...", path);
-         
-            teacher.StatRegularTeacher();
-            teacher.StatUniversityRegularTeacher();
-            teacher.StatPartTimeTeacher();
-            teacher.StatUniversityPartTimeTeacher();
-            teacher.StatForeignTeacher();
-            teacher.SirdRegularTeacherClassHour();
-            teacher.StatForeignTeacherUniversity();
-            teacher.SirdUniversityRegularTeacherClassHour();
-            teacher.StatUniversityTeacherStudentRatio();
-            teacher.StatUniversityRegularTeacherYearRatio();
-            teacher.SirdEmplotmentCounselor();
-            teacher.SirdUniversityFullTeacherLvUpAndRate();
-            teacher.SirdUniversityOutsideTeacherAndRate();
-            teacher.MoePrivateUniversityInsideRegularTeacherPayAndRate();
-            teacher.MoeUniversityOutsideRegularTeacherPayAndRate();
-            teacher.SirdUniversityUnqualifiedAcadDirector();
+
+            teacher.ListExport(StageList.FirstStage, isAll);
+            //teacher.StatRegularTeacher();
+            //teacher.StatUniversityRegularTeacher();
+            //teacher.StatPartTimeTeacher();
+            //teacher.StatUniversityPartTimeTeacher();
+            //teacher.StatForeignTeacher();
+            //teacher.SirdRegularTeacherClassHour();
+            //teacher.StatForeignTeacherUniversity();
+            //teacher.SirdUniversityRegularTeacherClassHour();
+            //teacher.StatUniversityTeacherStudentRatio();
+            //teacher.StatUniversityRegularTeacherYearRatio();
+            //teacher.SirdEmplotmentCounselor();
+            //teacher.SirdUniversityFullTeacherLvUpAndRate();
+            //teacher.SirdUniversityOutsideTeacherAndRate();
+            //teacher.MoePrivateUniversityInsideRegularTeacherPayAndRate();
+            //teacher.MoeUniversityOutsideRegularTeacherPayAndRate();
+            //teacher.SirdUniversityUnqualifiedAcadDirector();
         }
   
         public void SchoolReport(bool isAll)
@@ -208,22 +212,23 @@ namespace ExportExcel
             school.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
 
-            school.SirdTuitionTollCollege();
-            school.SirdRequiredElectiveSubjectEarn();
-            school.SirdGraduateEarn();
-            school.StatLibary();
-            school.StatLibaryBookInforMationFunding();
-            school.StatSchoolBuildingsAndArea();
-            school.StatStudentDormitory();
-            school.StatAccommodationStatus();
-            school.SirdAssistancesForStudent();
-            school.SirdAssistancesForStudentResource();
-            school.MoeTuitionsFeesWavier();
-            school.SirdSchoolFeesChargesStandards();
-            school.SirdCoursesAndRatio();
-            school.SirdDirectorAndSupervisorList();
-            school.SirdIRWebsiteList();
-            school.SirdSchoolEstablishForeighnLanguageTeaching();
+            school.ListExport(StageList.FirstStage, isAll);
+            //school.SirdTuitionTollCollege();
+            //school.SirdRequiredElectiveSubjectEarn();
+            //school.SirdGraduateEarn();
+            //school.StatLibary();
+            //school.StatLibaryBookInforMationFunding();
+            //school.StatSchoolBuildingsAndArea();
+            //school.StatStudentDormitory();
+            //school.StatAccommodationStatus();
+            //school.SirdAssistancesForStudent();
+            //school.SirdAssistancesForStudentResource();
+            //school.MoeTuitionsFeesWavier();
+            //school.SirdSchoolFeesChargesStandards();
+            //school.SirdCoursesAndRatio();
+            //school.SirdDirectorAndSupervisorList();
+            //school.SirdIRWebsiteList();
+            //school.SirdSchoolEstablishForeighnLanguageTeaching();
         }
 
         public void Research(bool isAll)
@@ -232,11 +237,13 @@ namespace ExportExcel
             research.unit = unit;
             research.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
-            research.SirdIndustryCooperativeResearchProjectRatio();
-            research.SirdIndustryCooperativeResearchProject();
-            research.SirdPatentAndAuthorizedCountRatio();
-            research.SirdIntellectualPropertyUse();
-            research.SirdRegularTeacherSurveyProjectFunds();
+
+            research.ListExport(StageList.FirstStage, isAll);
+            //research.SirdIndustryCooperativeResearchProjectRatio();
+            //research.SirdIndustryCooperativeResearchProject();
+            //research.SirdPatentAndAuthorizedCountRatio();
+            //research.SirdIntellectualPropertyUse();
+            //research.SirdRegularTeacherSurveyProjectFunds();
         }
 
         public void Finance(bool isAll)
@@ -245,23 +252,25 @@ namespace ExportExcel
             finance.unit = unit;
             finance.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
-            finance.AccountingCashFlowsStatement();
-            finance.AccountingTuitionsFeesIncome();
-            finance.AccountingBalanceSheet();
-            finance.AccountingFinanceUrl();
-            finance.AccountingPublicFinanceRatio();
-            finance.AccountingPublicFinancialStatusFollowUp();
-            finance.AccountingPrivateCashFlowsStatement();
-            finance.AccountingPrivateTuitionsFeesIncome();
-            finance.AccountingPrivateBalanceSheet();
-            finance.AccountingPrivateFinanceUrl();
-            finance.AccountingPrivateFinanceRatio();
-            finance.AccountingPrivateIncome();
-            finance.AccountingPrivateCurrentExpenditure();
-            finance.AccountingPrivateCapitalExpenditures();
-            finance.AccountingPrivateFinancialStatusFollowUp();
-            finance.AccountingPrivateBalanceOfPayments();
-            finance.AccountingPrivateFinanceRatioAndMonitoringIndicator();
+
+            finance.ListExport(StageList.FirstStage, isAll);
+            //finance.AccountingCashFlowsStatement();
+            //finance.AccountingTuitionsFeesIncome();
+            //finance.AccountingBalanceSheet();
+            //finance.AccountingFinanceUrl();
+            //finance.AccountingPublicFinanceRatio();
+            //finance.AccountingPublicFinancialStatusFollowUp();
+            //finance.AccountingPrivateCashFlowsStatement();
+            //finance.AccountingPrivateTuitionsFeesIncome();
+            //finance.AccountingPrivateBalanceSheet();
+            //finance.AccountingPrivateFinanceUrl();
+            //finance.AccountingPrivateFinanceRatio();
+            //finance.AccountingPrivateIncome();
+            //finance.AccountingPrivateCurrentExpenditure();
+            //finance.AccountingPrivateCapitalExpenditures();
+            //finance.AccountingPrivateFinancialStatusFollowUp();
+            //finance.AccountingPrivateBalanceOfPayments();
+            //finance.AccountingPrivateFinanceRatioAndMonitoringIndicator();
         }
     }
 
