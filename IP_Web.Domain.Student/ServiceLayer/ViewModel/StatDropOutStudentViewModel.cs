@@ -59,7 +59,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 退學人數-因學業成績
 		/// </summary>
-		[Display(Name = "因學業成績")]
+		[Display(Name = "因成績不佳或曠課時數過多")]
 		public int D_9_COUNT { get; set; }
 		/// <summary>
 		/// 退學人數-因操行成績
