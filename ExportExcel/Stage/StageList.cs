@@ -156,6 +156,7 @@ namespace ExportExcel.Stage
             ReportList.Remove("AccountingPrivateCashFlowsStatement");
             ReportList.Remove("AccountingPrivateTuitionsFeesIncome");
             ReportList.Remove("AccountingPrivateBalanceSheet");
+            ReportList.Remove("StatUniversityPartTimeTeacherHourlyFee");
             return ReportList;
         }
 
