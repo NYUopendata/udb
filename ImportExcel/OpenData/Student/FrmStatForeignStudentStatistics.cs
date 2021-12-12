@@ -138,7 +138,8 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-
+                if (string.IsNullOrEmpty(objRequirement.NATION))
+                    objRequirement.NATION = "-";
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
