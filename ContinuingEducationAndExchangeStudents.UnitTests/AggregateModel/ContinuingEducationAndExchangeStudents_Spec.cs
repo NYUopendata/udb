@@ -1,8 +1,8 @@
-﻿using ContinuingEducationAndExchangeStudents.UnitTests.Fake;
-using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Queries;
+using StatTeacherReport.UnitTests.Fake;
 using System;
 using System.Collections.Generic;
 using System.Linq;
