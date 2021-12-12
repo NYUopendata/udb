@@ -97,11 +97,11 @@ namespace ExportExcel.Stage
 
         public List<string> FirstStageReportList()
         {
-            //check=true;
+            check=true;
             if (check)
                 return ChekList();
             else
-                return StageList.FirstStage;
+                return FirstStageReportList110();
         }
 
         public List<string> ChekList()
@@ -207,7 +207,12 @@ namespace ExportExcel.Stage
             var ReportList = FirstStageReportList();
             ReportList.Remove("AccountingCashFlowsStatement");
             ReportList.Remove("AccountingTuitionsFeesIncome");
-            ReportList.Remove("AccountingBalanceSheet");           
+            ReportList.Remove("AccountingBalanceSheet");
+            foreach (var item in ReportList)
+            {
+                Console.WriteLine(item);
+            }
+            
             return ReportList;
         }
 
@@ -253,9 +258,9 @@ namespace ExportExcel.Stage
             var school = new School(false);
             var finance = new Finance(false);
 
-            var FirstStageReportList = StageList.FirstStagePublicReport;
+            var FirstStageReportList = FirstStagePublicReportList();
             if (BuildType.Equals("Private"))
-                FirstStageReportList = StageList.FirstStagePrivateReport;
+                FirstStageReportList = FirstStagePrivateReportList();
 
             writeLog.Log("第一階段表冊匯出...", path);
             writeLog.Log("學生類...",path);
