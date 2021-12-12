@@ -49,13 +49,13 @@ namespace OpenData
             container.RegisterSingleton<IEduSystemService, EduSystemService>();
             container.RegisterSingleton<IUniversitybyEduSystemService, UniversitybyEduSystemService>();
             container.RegisterSingleton<IUniversitybyISCEDService, UniversitybyISCEDService>();
-            container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportDisplayFormService, ReportDisplayFormService>(TypeLifetime.Scoped);
+            container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Transient);
+            container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Transient);
+            container.RegisterType<IReportDisplayFormService, ReportDisplayFormService>(TypeLifetime.Transient);
             container.RegisterType<IReportDisplayForm, ReportDisplayForm>(TypeLifetime.Transient);
             
-            container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Scoped);
-            container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Scoped);
+            container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Transient);
+            container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Transient);
 
             
 
@@ -77,38 +77,38 @@ namespace OpenData
             container.RegisterType<ISysSystemDetailService, SysSystemDetailService>();
             container.RegisterType<IUniversityMtlService, UniversityMtlService>();
 
-            container.RegisterType<ISysComboBoxTypeService, SysComboBoxTypeService>(TypeLifetime.Scoped);
-            container.RegisterType<ISysComboBoxListService, SysComboBoxListService>(TypeLifetime.Scoped);
-            container.RegisterType<IQcTExpertiseErrorService, QcTExpertiseErrorService>(TypeLifetime.Scoped);
-            container.RegisterType<IQcTeacherExpertiseService, QcTeacherExpertiseService>(TypeLifetime.Scoped);
+            container.RegisterType<ISysComboBoxTypeService, SysComboBoxTypeService>(TypeLifetime.Transient);
+            container.RegisterType<ISysComboBoxListService, SysComboBoxListService>(TypeLifetime.Transient);
+            container.RegisterType<IQcTExpertiseErrorService, QcTExpertiseErrorService>(TypeLifetime.Transient);
+            container.RegisterType<IQcTeacherExpertiseService, QcTeacherExpertiseService>(TypeLifetime.Transient);
 
-            container.RegisterType<IReportDisplayContactService, ReportDisplayContactService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportGroupService, RptGeoupService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportImportService, ReportImportService>(TypeLifetime.Scoped);
-            container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Scoped);
+            container.RegisterType<IReportDisplayContactService, ReportDisplayContactService>(TypeLifetime.Transient);
+            container.RegisterType<IReportDisplayService, ReportDisplayService>(TypeLifetime.Transient);
+            container.RegisterType<IReportGroupService, RptGeoupService>(TypeLifetime.Transient);
+            container.RegisterType<IReportImportService, ReportImportService>(TypeLifetime.Transient);
+            container.RegisterType<IReportOperatorService, ReportOperatorService>(TypeLifetime.Transient);
 
-            container.RegisterType<IQaOpenDataStatAuditForm, QaOpenDataStatAuditForm>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataStatFormLog, QaOpenDataStatFormLog>(TypeLifetime.Scoped);
-            container.RegisterType<ISysFileService, SysFileService>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataStatFormAuditService, QaOpenDataStatFormAuditService>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataCurrentStatus, QaOpenDataCurrentStatus>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataStatAuditForm, QaOpenDataStatAuditForm>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataStatFormLog, QaOpenDataStatFormLog>(TypeLifetime.Transient);
+            container.RegisterType<ISysFileService, SysFileService>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataStatFormAuditService, QaOpenDataStatFormAuditService>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataCurrentStatus, QaOpenDataCurrentStatus>(TypeLifetime.Transient);
             
-            container.RegisterType<IQaOpenDataCurrentStatusService, QaOpenDataCurrentStatusService>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataStatAuditResult, QaOpenDataStatAuditResult>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataStatAuditResultLog, QaOpenDataStatAuditResultLog>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpenDataStatAuditResultService, QaOpenDataStatAuditResultService>(TypeLifetime.Scoped);
-            container.RegisterType<IQaOpendataStatAuditSignatureService, QaOpendataStatAuditSignatureService>(TypeLifetime.Scoped);
+            container.RegisterType<IQaOpenDataCurrentStatusService, QaOpenDataCurrentStatusService>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataStatAuditResult, QaOpenDataStatAuditResult>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataStatAuditResultLog, QaOpenDataStatAuditResultLog>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpenDataStatAuditResultService, QaOpenDataStatAuditResultService>(TypeLifetime.Transient);
+            container.RegisterType<IQaOpendataStatAuditSignatureService, QaOpendataStatAuditSignatureService>(TypeLifetime.Transient);
 
-            container.RegisterType<IAccountingWebService, AccountingWebService>(TypeLifetime.Scoped);
+            container.RegisterType<IAccountingWebService, AccountingWebService>(TypeLifetime.Transient);
 
             //container.RegisterType(typeof(IService<>), typeof(ServiceBase<QaOpenDataCurrentStatusViewModel, QA_OPENDATA_STAT_FORM_CURRENT_STATUS, QaOpenDataCurrentStatus>), TypeLifetime.Scoped);
 
             #endregion ���x
 
-            container.RegisterType(typeof(IReadOnlyAppService<>), typeof(ReadOnlyAppReportService<>), TypeLifetime.Scoped);
-            container.RegisterType(typeof(IStatCardAppService<>), typeof(StatCardAppService<>), TypeLifetime.Scoped);
-            container.RegisterType(typeof(IReadOnlyReportService<>), typeof(ReadOnlyReportService<>), TypeLifetime.Scoped);
+            container.RegisterType(typeof(IReadOnlyAppService<>), typeof(ReadOnlyAppReportService<>), TypeLifetime.Transient);
+            container.RegisterType(typeof(IStatCardAppService<>), typeof(StatCardAppService<>), TypeLifetime.Transient);
+            container.RegisterType(typeof(IReadOnlyReportService<>), typeof(ReadOnlyReportService<>), TypeLifetime.Transient);
 
             StudentServiceConfig.RegisterService(container);
             TeacherServiceConfig.RegisterService(container);

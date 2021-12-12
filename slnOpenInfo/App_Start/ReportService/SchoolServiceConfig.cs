@@ -20,112 +20,112 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
-            container.RegisterType<IReadOnlyReportModel<SirdSchoolFeesChargesStandardsViewModel>, ReadOnlyReportModel<SirdSchoolFeesChargesStandardsViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdSchoolFeesChargesStandardsViewModel>, ReadOnlyReportModel<SirdSchoolFeesChargesStandardsViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdSchoolFeesChargesStandards, SirdSchoolFeesChargesStandards>();
             container.RegisterType<ISirdSchoolFeesChargesStandardsService, SirdSchoolFeesChargesStandardsService>();
             container.RegisterType<SirdSchoolFeesChargesStandardsDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdSchoolFeesChargesStandardsViewModel>), typeof(ReadOnlyAppReportService<SirdSchoolFeesChargesStandardsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdSchoolFeesChargesStandardsViewModel>), typeof(SirdSchoolFeesChargesStandardsService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdTuitionTollCollegeViewModel>, ReadOnlyReportModel<SirdTuitionTollCollegeViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdTuitionTollCollegeViewModel>, ReadOnlyReportModel<SirdTuitionTollCollegeViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdTuitionTollCollege, SirdTuitionTollCollege>();
             container.RegisterType<ISirdTuitionTollCollegeService, SirdTuitionTollCollegeService>();
             container.RegisterType<SirdTuitionTollCollegeDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdTuitionTollCollegeViewModel>), typeof(ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdTuitionTollCollegeViewModel>), typeof(SirdTuitionTollCollegeService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>, ReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>, ReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdRequiredElectiveSubjectEarn, SirdRequiredElectiveSubjectEarn>();
             container.RegisterType<ISirdRequiredElectiveSubjectEarnService, SirdRequiredElectiveSubjectEarnService>();
             container.RegisterType<SirdRequiredElectiveSubjectEarnDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(ReadOnlyAppReportService<SirdRequiredElectiveSubjectEarnViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRequiredElectiveSubjectEarnViewModel>), typeof(SirdRequiredElectiveSubjectEarnService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdGraduateEarnViewModel>, ReadOnlyReportModel<SirdGraduateEarnViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdGraduateEarnViewModel>, ReadOnlyReportModel<SirdGraduateEarnViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdGraduateEarn, SirdGraduateEarn>();
             container.RegisterType<ISirdGraduateEarnService, SirdGraduateEarnService>();
             container.RegisterType<SirdGraduateEarnDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdGraduateEarnViewModel>), typeof(ReadOnlyAppReportService<SirdGraduateEarnViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdGraduateEarnViewModel>), typeof(SirdGraduateEarnService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdCoursesAndRatioViewModel>, ReadOnlyReportModel<SirdCoursesAndRatioViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdCoursesAndRatioViewModel>, ReadOnlyReportModel<SirdCoursesAndRatioViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdCoursesAndRatio, SirdCoursesAndRatio>();
             container.RegisterType<ISirdCoursesAndRatioService, SirdCoursesAndRatioService>();
             container.RegisterType<SirdCoursesAndRatioDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdCoursesAndRatioViewModel>), typeof(ReadOnlyAppReportService<SirdCoursesAndRatioViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdCoursesAndRatioViewModel>), typeof(SirdCoursesAndRatioService));
 
-            container.RegisterType<IReadOnlyReportModel<StatLibaryViewModel>, ReadOnlyReportModel<StatLibaryViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<StatLibaryViewModel>, ReadOnlyReportModel<StatLibaryViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IStatLibary, StatLibary>();
             container.RegisterType<IStatLibaryService, StatLibaryService>();
             container.RegisterType<StatLibaryDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatLibaryViewModel>), typeof(ReadOnlyAppReportService<StatLibaryViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatLibaryViewModel>), typeof(StatLibaryService));
 
-            container.RegisterType<IReadOnlyReportModel<StatLibaryBookInforMationFundingViewModel>, ReadOnlyReportModel<StatLibaryBookInforMationFundingViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<StatLibaryBookInforMationFundingViewModel>, ReadOnlyReportModel<StatLibaryBookInforMationFundingViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IStatLibaryBookInforMationFunding, StatLibaryBookInforMationFunding>();
             container.RegisterType<IStatLibaryBookInforMationFundingService, StatLibaryBookInforMationFundingService>();
             container.RegisterType<StatLibaryBookInforMationFundingDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatLibaryBookInforMationFundingViewModel>), typeof(ReadOnlyAppReportService<StatLibaryBookInforMationFundingViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatLibaryBookInforMationFundingViewModel>), typeof(StatLibaryBookInforMationFundingService));
 
-            container.RegisterType<IReadOnlyReportModel<StatSchoolBuildingsAndAreaViewModel>, ReadOnlyReportModel<StatSchoolBuildingsAndAreaViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<StatSchoolBuildingsAndAreaViewModel>, ReadOnlyReportModel<StatSchoolBuildingsAndAreaViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IStatSchoolBuildingsAndArea, StatSchoolBuildingsAndArea>();
             container.RegisterType<IStatSchoolBuildingsAndAreaService, StatSchoolBuildingsAndAreaService>();
             container.RegisterType<StatSchoolBuildingsAndAreaDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatSchoolBuildingsAndAreaViewModel>), typeof(ReadOnlyAppReportService<StatSchoolBuildingsAndAreaViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatSchoolBuildingsAndAreaViewModel>), typeof(StatSchoolBuildingsAndAreaService));
 
-            container.RegisterType<IReadOnlyReportModel<StatStudentDormitoryViewModel>, ReadOnlyReportModel<StatStudentDormitoryViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<StatStudentDormitoryViewModel>, ReadOnlyReportModel<StatStudentDormitoryViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IStatStudentDormitory, StatStudentDormitory>();
             container.RegisterType<IStatStudentDormitoryService, StatStudentDormitoryService>();
             container.RegisterType<StatStudentDormitoryDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatStudentDormitoryViewModel>), typeof(ReadOnlyAppReportService<StatStudentDormitoryViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatStudentDormitoryViewModel>), typeof(StatStudentDormitoryService));
 
-            container.RegisterType<IReadOnlyReportModel<StatAccommodationStatusViewModel>, ReadOnlyReportModel<StatAccommodationStatusViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<StatAccommodationStatusViewModel>, ReadOnlyReportModel<StatAccommodationStatusViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IStatAccommodationStatus, StatAccommodationStatus>();
             container.RegisterType<IStatAccommodationStatusService, StatAccommodationStatusService>();
             container.RegisterType<StatAccommodationStatusDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<StatAccommodationStatusViewModel>), typeof(ReadOnlyAppReportService<StatAccommodationStatusViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<StatAccommodationStatusViewModel>), typeof(StatAccommodationStatusService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdAssistancesForStudentViewModel>, ReadOnlyReportModel<SirdAssistancesForStudentViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdAssistancesForStudentViewModel>, ReadOnlyReportModel<SirdAssistancesForStudentViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdAssistancesForStudentResource, SirdAssistancesForStudentResource>();
             container.RegisterType<ISirdAssistancesForStudentService, SirdAssistancesForStudentService>();
             container.RegisterType<SirdAssistancesForStudentResourceDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentViewModel>), typeof(SirdAssistancesForStudentService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdAssistancesForStudentResourceViewModel>, ReadOnlyReportModel<SirdAssistancesForStudentResourceViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdAssistancesForStudentResourceViewModel>, ReadOnlyReportModel<SirdAssistancesForStudentResourceViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdAssistancesForStudent, SirdAssistancesForStudent>();
             container.RegisterType<ISirdAssistancesForStudentResourceService, SirdAssistancesForStudentResourceService>();
             container.RegisterType<SirdAssistancesForStudentDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdAssistancesForStudentResourceViewModel>), typeof(ReadOnlyAppReportService<SirdAssistancesForStudentResourceViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdAssistancesForStudentResourceViewModel>), typeof(SirdAssistancesForStudentResourceService));
 
-            container.RegisterType<IReadOnlyReportModel<MoeTuitionsFeesWavierViewModel>, ReadOnlyReportModel<MoeTuitionsFeesWavierViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<MoeTuitionsFeesWavierViewModel>, ReadOnlyReportModel<MoeTuitionsFeesWavierViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IMoeTuitionsFeesWavier, MoeTuitionsFeesWavier>();
             container.RegisterType<IMoeTuitionsFeesWavierService, MoeTuitionsFeesWavierService>();
             container.RegisterType<MoeTuitionsFeesWavierDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<MoeTuitionsFeesWavierViewModel>), typeof(ReadOnlyAppReportService<MoeTuitionsFeesWavierViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<MoeTuitionsFeesWavierViewModel>), typeof(MoeTuitionsFeesWavierService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdDirectorAndSupervisorListViewModel>, ReadOnlyReportModel<SirdDirectorAndSupervisorListViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdDirectorAndSupervisorListViewModel>, ReadOnlyReportModel<SirdDirectorAndSupervisorListViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdDirectorAndSupervisorList, SirdDirectorAndSupervisorList>();
             container.RegisterType<ISirdDirectorAndSupervisorListService, SirdDirectorAndSupervisorListService>();
             container.RegisterType<SirdDirectorAndSupervisorListDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdDirectorAndSupervisorListViewModel>), typeof(ReadOnlyAppReportService<SirdDirectorAndSupervisorListViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdDirectorAndSupervisorListViewModel>), typeof(SirdDirectorAndSupervisorListService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdIRWebsiteListViewModel>, ReadOnlyReportModel<SirdIRWebsiteListViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdIRWebsiteListViewModel>, ReadOnlyReportModel<SirdIRWebsiteListViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdIRWebsiteList, SirdIRWebsiteList>();
             container.RegisterType<ISirdIRWebsiteListService, SirdIRWebsiteListService>();
             container.RegisterType<SirdIRWebsiteListDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdIRWebsiteListViewModel>), typeof(ReadOnlyAppReportService<SirdIRWebsiteListViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdIRWebsiteListViewModel>), typeof(SirdIRWebsiteListService));
 
-            container.RegisterType<IReadOnlyReportModel<SirdSchoolEstablishForeighnLanguageTeachingViewModel>, ReadOnlyReportModel<SirdSchoolEstablishForeighnLanguageTeachingViewModel>>(TypeLifetime.Scoped);
+            container.RegisterType<IReadOnlyReportModel<SirdSchoolEstablishForeighnLanguageTeachingViewModel>, ReadOnlyReportModel<SirdSchoolEstablishForeighnLanguageTeachingViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdSchoolEstablishForeighnLanguageTeaching, SirdSchoolEstablishForeighnLanguageTeaching>();
             container.RegisterType<ISirdSchoolEstablishForeighnLanguageTeachingService, SirdSchoolEstablishForeighnLanguageTeachingService>();
             container.RegisterType<SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection>();
