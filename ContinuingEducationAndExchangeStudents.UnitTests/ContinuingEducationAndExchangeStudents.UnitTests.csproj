@@ -71,6 +71,10 @@
       <Project>{693bf86d-6eb2-4681-b3bb-81bd24ecaa56}</Project>
       <Name>ImportExcel</Name>
     </ProjectReference>
+    <ProjectReference Include="..\StatTeacherReport.UnitTests\StatTeacherReport.UnitTests.csproj">
+      <Project>{E1B4068F-AB2C-4D57-9381-C09E9E7EB815}</Project>
+      <Name>StatTeacherReport.UnitTests</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Fake\" />
