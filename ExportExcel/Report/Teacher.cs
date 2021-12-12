@@ -644,7 +644,7 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.FilterExecuting("", false);
+            var FilterData = DataService.FilterExecuting("", IsAudit);
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
             if (isData)
