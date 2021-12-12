@@ -2070,7 +2070,6 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <Fakes Include="Fakes\IP_Web.Domain.fakes" />
     <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
