@@ -35,8 +35,10 @@ namespace ImportExcel.Ulist
 
             foreach(var user in lists)
             {
+                
                 userService.PermissionReset(user.Id,"auto","auto");
-                //userService.SendPasswordMail(user.Id);
+                //if(user.Id== "PrivateTest")
+                //    userService.SendPasswordMail(user.Id);
             }
             return true;
         }

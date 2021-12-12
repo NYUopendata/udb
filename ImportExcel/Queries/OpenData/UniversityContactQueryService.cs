@@ -62,7 +62,7 @@ namespace ImportExcel.Queries.OpenData
 ,m.UNIVERSITY_CHT_NAME
 from SBRD_UNIVERSITY_MTL m
 left join sys_b_user u on u.ORGAN_ID=m.STAT_UNIVERSITY_ID
-where UNIVERSITY_STATE ='Current'";
+where UNIVERSITY_STATE ='Current' and UNIVERSITY_TYPE !='air'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
