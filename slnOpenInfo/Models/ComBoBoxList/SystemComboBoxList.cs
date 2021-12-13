@@ -63,7 +63,7 @@ namespace OpenData.Models.ComBoBoxList
 				AreaNationList = query.ToList();
 				db.Dispose();
 			}
-			return new SelectList(AreaNationList, "Key", "Value");
+			return new SelectList(AreaNationList, "AREA_ID", "AREA_NAME");
 		}
 
         public static SelectList GetPreparedByList()
