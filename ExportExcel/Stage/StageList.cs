@@ -8,12 +8,33 @@ namespace ExportExcel.Stage
 {
     public static class StageList
     {
-       public static List<string> FirstStage=> FirstStage110List();
+       public static List<string> FirstStage=> FirstStageReportList();
         public static List<string> FirstStagePublicReport => FirstStagePublicReportList();
         public static List<string> FirstStagePrivateReport => FirstStagePrivateReportList();
 
+      
+        
+        public static List<string> FirstStageReportList()
+        {
+            var check = true;
+            if (check)
+                return ChekList();
+            else
+                return FirstStage110List();
+        }
 
-       private static List<string> FirstStage110List()
+        public static List<string> ChekList()
+        {
+            //驗表匯出
+            List<string> ReportList = new List<string>()
+            {
+                "StatUniversityRegularTeacherPreparedByDegree",
+            };
+
+            return ReportList;
+        }
+
+        private static List<string> FirstStage110List()
         {
             /* 第一階段檢核清單-表冊名稱
         學1-1.正式學籍在學學生人數-以「系(所)」統計	StatStudent

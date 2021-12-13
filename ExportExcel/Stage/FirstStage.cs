@@ -31,25 +31,7 @@ namespace ExportExcel.Stage
             check = false;
         }
        
-        public List<string> FirstStageReportList()
-        {
-           // check=true;
-            if (check)
-                return ChekList();
-            else
-                return StageList.FirstStage;
-        }
-
-        public List<string> ChekList()
-        {
-            //驗表匯出
-            List<string> ReportList = new List<string>()
-            {             
-                "StatUniversityPartTimeTeacherHourlyFee",
-            };
-
-            return ReportList;
-        }
+    
            
       
    
