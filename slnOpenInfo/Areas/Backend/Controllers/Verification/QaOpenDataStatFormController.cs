@@ -204,31 +204,61 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
         {
-            string fileName = $"{ user }.{fileType}";
-            string filePath = Server.MapPath($"~/Download/University/{ user }.{fileType}");
+            var UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+            var UniversityList = ContextManager.GetObjectSet(new SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+            var universityId = UserList.Where(x => x.USER_NAME.Equals(user)).Select(x => x.ORGAN_ID).FirstOrDefault();
+            var universityName = UniversityList.Where(y => y.STAT_UNIVERSITY_ID.Equals(universityId)).Select(x => x.UNIVERSITY_CHT_NAME).FirstOrDefault();
+
+            string fileName = $"{ universityName }.{fileType}";
+            string filePath = Server.MapPath($"~/Download/University/{ universityName }.{fileType}");
             string contentType = "application/zip, application/octet-stream";
             ViewData["fileName"] = $"{ user }.{ fileType}" ;
-
+      
             if (!user.Equals(User.Identity.Name))
             {
                 return Content("非法的下載，你只能下載該校檔案");
             }
-            try
-            {
-                if (fileType.Equals("xlsx"))
-                    contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                if (fileType.Equals("zip"))
-                    contentType = "application/zip, application/octet-stream";
 
-                Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            if (!universityId.Equals("N"))
+            {                
+                try
+                {
+                    if (fileType.Equals("xlsx"))
+                        contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                    if (fileType.Equals("zip"))
+                        contentType = "application/zip, application/octet-stream";
 
-                return File(stream, contentType, fileName);
+                    Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
 
+                    return File(stream, contentType, fileName);
+
+                }
+                catch (Exception)
+                {
+                    return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
+                }
             }
-            catch (Exception)
-            {
-                return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");              
-            }
+            else
+                return Content("查無ORGAN_ID學校對應ID,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
+
+
+
+            //try
+            //{
+            //    if (fileType.Equals("xlsx"))
+            //        contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+            //    if (fileType.Equals("zip"))
+            //        contentType = "application/zip, application/octet-stream";
+
+            //    Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+            //    return File(stream, contentType, fileName);
+
+            //}
+            //catch (Exception)
+            //{
+            //    return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");              
+            //}
         }
 
 
