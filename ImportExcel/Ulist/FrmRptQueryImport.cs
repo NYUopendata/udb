@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Ulist;
 using ImportExcel.Ulist.Contracts;
+using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.AppService;
 using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
@@ -180,7 +181,7 @@ namespace ImportExcel
                         break;
 
                     case "校區":
-                        AddUniverArea(dataRow, headerRow);
+                        AddArea(dataRow, headerRow);
                         break;
 
                     case "學院":
@@ -270,73 +271,26 @@ namespace ImportExcel
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
-        private void AddUniverArea(IRow datarow, IRow headerRow)
-        {
-            Univerty_Area Area = new Univerty_Area();
-
-            Area.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            Area.ID = GetCellValue(datarow, headerRow, "校庫校區唯一識別碼");
-            Area.Name = GetCellValue(datarow, headerRow, "校區名稱");
-            string strType = GetCellValue(datarow, headerRow, "校區分類");
-            switch (strType)
+        private void AddArea(IRow datarow, IRow headerRow)
+        =>app.AddArea(new AddAreaDto()
             {
-                case "本部":
-                    Area.Type = "0";
-                    break;
-
-                case "校本部":
-                    Area.Type = "0";
-                    break;
-
-                case "分部":
-                    Area.Type = "1";
-                    break;
-
-                case "分校":
-                    Area.Type = "1";
-                    break;
-
-                case "分部/分校":
-                    Area.Type = "1";
-                    break;
-
-                case "校外教學":
-                    Area.Type = "2";
-                    break;
-
-                case "校區":
-                    Area.Type = "3";
-                    break;
-            }
-            Area.THIRD_DISTRICT = GetCellValue(datarow, headerRow, "第三級行政區");
-            Area.Area_id = GetCellValue(datarow, headerRow, "郵遞區號");
-            Area.County = GetCellValue(datarow, headerRow, "縣市別代碼");
-            Area.County = Public.GetCountID(GetCellValue(datarow, headerRow, "縣市別名稱").Trim());
-            Area.Address = GetCellValue(datarow, headerRow, "地址");
-            Area.WebAddress = GetCellValue(datarow, headerRow, "網址");
-            Area.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber().Trim().Replace("'", "''");
-            Area.Phone = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash();
-            string strExtension = GetCellValue(datarow, headerRow, "分機號碼");
-            if(string.IsNullOrEmpty(strExtension))
-                Area.EXTENSION = "無";
-            else
-                Area.EXTENSION = strExtension.Replace("'", "''");
-            Area.Area_Fax = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber().Trim().Replace("'", "''");
-            Area.Fax = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash();
-            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
-            if(!faxExtension.Contains("無"))
-                Area.Fax = $"{Area.Fax }#{faxExtension}"; 
-            Area.Col_of_Leeter = GetCellValue(datarow, headerRow, "公函發送地");
-
-            if (string.IsNullOrEmpty(Area.ID))
-                Area.ID = Guid.NewGuid().ToString();
-            if (app.UniversityList.Any(u => u.Value.CUSTOMIEZ_UNIVERSITY_ID.Equals(Area.CUSTOMIEZ_UNIVERSITY_ID)))
-                app.UniversityList[Area.CUSTOMIEZ_UNIVERSITY_ID].AddUnivertyArea(Area.ID, Area);
-            else
-            {
-                Console.Write(string.Format("UNIVERSITY_ID:{0};AREA_ID:{1};AREA_NAME:{2}", Area.CUSTOMIEZ_UNIVERSITY_ID, Area.Area_id, Area.Name));
-            }
-        }
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                ,AreaId = GetCellValue(datarow, headerRow, "校庫校區唯一識別碼")
+                ,AreaName = GetCellValue(datarow, headerRow, "校區名稱")
+                ,AreaType = GetCellValue(datarow, headerRow, "校區分類")
+                ,ThirdDistrict= GetCellValue(datarow, headerRow, "第三級行政區")
+                ,PostCode= GetCellValue(datarow, headerRow, "郵遞區號")
+                ,CountyId= GetCellValue(datarow, headerRow, "縣市別代碼")
+                ,CountyName= GetCellValue(datarow, headerRow, "縣市別名稱")
+                ,Address= GetCellValue(datarow, headerRow, "地址")
+                ,AreaPhoneNumber = GetCellValue(datarow, headerRow, "電話區碼").GetNumber().Trim().Replace("'", "''")
+                ,PhoneNumber = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash()
+                ,PhoneExtension=GetCellValue(datarow, headerRow, "分機號碼")
+                ,AreaFaxNumber= GetCellValue(datarow, headerRow, "傳真區碼").GetNumber().Trim().Replace("'", "''")
+                ,FaxNumber= GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash()
+                ,FaxExtension= GetCellValue(datarow, headerRow, "傳真分機")
+                ,LetterDeliveredTo= GetCellValue(datarow, headerRow, "公函發送地")
+            });
 
         /// <summary>
         /// 新增學院
@@ -1076,12 +1030,12 @@ namespace ImportExcel
             drnew["UNIVERSITY_TYPE"] = Area.Type;
             drnew["ADDRESS_NUMBER"] = Area.Area_id;
             drnew["ADDRESS"] = Area.Address;
-            drnew["AREA_PHONE_NUMBER"] = Area.Area_Phone;
-            drnew["PHONE"] = Area.Phone;
+            drnew["AREA_PHONE_NUMBER"] = Area.Phone.AreaNumber;
+            drnew["PHONE"] = Area.Phone.Number;
             drnew["WEB_ADDRESS"] = Area.WebAddress;
             drnew["AREA_FAX_NUMBER"] = Area.Area_Fax;
             drnew["FAX"] = Area.Fax;
-            drnew["EXTENSION"] = Area.EXTENSION;
+            drnew["EXTENSION"] = Area.Phone.Extension;
             drnew["COUNTY_ID"] = Area.County;
             drnew["COL_OF_LEETER"] = Area.Col_of_Leeter;
             drnew["ACTIVE"] = Public.YN.N.ToString();
@@ -1589,7 +1543,7 @@ namespace ImportExcel
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_AREA_ID", "郵遞區號錯誤");
 
                         ///校區電話格式錯誤
-                        if (!CheckPhoneNumber(objArea.Area_Phone, objArea.Phone))
+                        if (!CheckPhoneNumber(objArea.Phone.AreaNumber, objArea.Phone.Number))
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤");
 
                         ///校區傳真格式錯誤
@@ -2008,15 +1962,15 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
 
         private void CheckArea(Univerty_Area Area)
         {
-            string UNIVERSITY_KEY = Public.GetUniversityKeybyCustomiezUniversityId(Area.CUSTOMIEZ_UNIVERSITY_ID);
+            string UNIVERSITY_KEY = Public.GetUniversityKeybyCustomiezUniversityId(Area.ExternalId);
             string Sql = string.Format(@"SELECT * FROM SYS_B_UNIVERSITY_AREA WHERE UNIVERSITY_KEY='{0}' AND AREA_NAME='{1}' AND ADDRESS='{2}'"
                 , UNIVERSITY_KEY, Area.Name, Area.Address);
             DataTable Dt = Agent_Conn.ActiveucClient.GetDataReader(Sql, "SYS_B_UNIVERSITY_AREA");
             if (Dt.Rows.Count > 0)
             {
-                if (Area.Area_Phone != Dt.Rows[0]["AREA_PHONE_NUMBER"].ToString() || Area.Phone != Dt.Rows[0]["PHONE"].ToString()
+                if (Area.Phone.AreaNumber != Dt.Rows[0]["AREA_PHONE_NUMBER"].ToString() || Area.Phone.Number != Dt.Rows[0]["PHONE"].ToString()
                     || Area.Area_Fax != Dt.Rows[0]["AREA_FAX_NUMBER"].ToString() || Area.Fax != Dt.Rows[0]["FAX"].ToString()
-                    || Area.EXTENSION != Dt.Rows[0]["EXTENSION"].ToString())
+                    || Area.Phone.Extension != Dt.Rows[0]["EXTENSION"].ToString())
                 {
                 }
             }
@@ -2035,8 +1989,8 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
   ,'{2}','{3}','{4}'
   ,'{5}',N'{6}','{7}','{8}'
   ,'{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}')", Key, 1, UNIVERSITY_KEY, Area.Name, Area.Type
-                             , Area.Area_id, Area.Address, Area.Phone, Area.WebAddress, Area.County, Area.Fax
-                             , 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, Area.Area_Phone, Area.Area_Fax, Area.EXTENSION);
+                             , Area.Area_id, Area.Address, Area.Phone.Number, Area.WebAddress, Area.County, Area.Fax
+                             , 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, Area.Phone.AreaNumber, Area.Area_Fax, Area.Phone.Extension);
 
                 Agent_Conn.ActiveucClient.SQLExec(InsertSql, 1, out ErrorMsg);
             }
@@ -2110,7 +2064,7 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料");
             }
 
-            var Area = UNI.UnivertyArea.Values.Where(x => x.Type == "0");
+            var Area = UNI.UnivertyArea.Values.Where(x => x.Type.Id == "0");
             if (Area == null)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");

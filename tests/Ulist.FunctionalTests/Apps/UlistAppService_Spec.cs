@@ -58,7 +58,7 @@ namespace Ulist.FunctionalTests.Apps
         }
 
         [Fact]
-        public void test_AddDetail_when_get_data_from_should_be_added()
+        public void test_AddDetail_when_get_data_from_file_should_be_added()
         {
             _app.AddUniversity(FakeUlistFile.GetUniversityRow());
             var detail = FakeUlistFile.GetUniversityDetailRow();
@@ -70,19 +70,70 @@ namespace Ulist.FunctionalTests.Apps
         }
 
         [Fact]
-        public void test_AddDetail_when_get_data_from_should_be_equql()
+        public void test_AddDetail_when_get_data_from_file_should_be_equal()
         {
             _app.AddUniversity(FakeUlistFile.GetUniversityRow());
-            var detail = FakeUlistFile.GetUniversityDetailRow();
-            var un = _app.UniversityList.Where(x => x.Key == detail.ExternalId).FirstOrDefault().Value;
+            var fakeDetail = FakeUlistFile.GetUniversityDetailRow();
+            var actualDetails = _app.UniversityList
+                .Where(x => x.Key == fakeDetail.ExternalId)
+                .FirstOrDefault()
+                .Value
+                .Details;
 
-            _app.AddDetail(detail);
-            var det = un.Details.FirstOrDefault();
+            _app.AddDetail(fakeDetail);
+            var det = actualDetails.FirstOrDefault();
 
-            Assert.Equal(detail.StatId, det.UNIVERSITY_ID);
-            Assert.Equal(detail.MileStone, det.MODFIY_TYPE.Value);
-            Assert.Equal(detail.Date, det.DATE);
-            Assert.Equal(detail.Comment, det.COMMENT);
+            Assert.Equal(fakeDetail.StatId, det.UNIVERSITY_ID);
+            Assert.Equal(fakeDetail.MileStone, det.MODFIY_TYPE.Value);
+            Assert.Equal(fakeDetail.Date, det.DATE);
+            Assert.Equal(fakeDetail.Comment, det.COMMENT);
+        }
+
+        [Fact]
+        public void test_AddArea_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeArea = FakeUlistFile.GetAreaRow();
+            var areas = _app.UniversityList
+                .Where(x => x.Key == fakeArea.ExternalId)
+                .FirstOrDefault()
+                .Value
+                .UnivertyArea;
+
+            _app.AddArea(fakeArea);
+
+            Assert.True(areas.Count > 0);
+
+        }
+
+        [Fact]
+        public void test_AddArea_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeArea = FakeUlistFile.GetAreaRow();
+            var areas = _app.UniversityList
+               .Where(x => x.Key == fakeArea.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .UnivertyArea;
+
+            _app.AddArea(fakeArea);
+            var area = areas.FirstOrDefault().Value;
+
+            Assert.Equal(fakeArea.ExternalId, area.ExternalId);
+            Assert.Equal(fakeArea.AreaId, area.ID);
+            Assert.Equal(fakeArea.AreaName, area.Name);
+            Assert.Equal(fakeArea.AreaType, area.Type.Value);
+            Assert.Equal(fakeArea.ThirdDistrict, area.THIRD_DISTRICT);
+            Assert.Equal(fakeArea.PostCode, area.Area_id);
+            Assert.Equal(fakeArea.CountyId, area.County);
+            Assert.Equal(fakeArea.Address, area.Address);
+            Assert.Equal(fakeArea.AreaPhoneNumber, area.Phone.AreaNumber);
+            Assert.Equal(fakeArea.PhoneNumber, area.Phone.Number);
+            Assert.Equal(fakeArea.PhoneExtension, area.Phone.Extension);
+            Assert.Equal(fakeArea.AreaFaxNumber, area.Area_Fax);
+            Assert.Equal(fakeArea.AreaFax, area.Fax);
+            Assert.Equal(fakeArea.LetterDeliveredTo, area.Col_of_Leeter);
         }
     }
 }

@@ -1067,6 +1067,7 @@
     <Compile Include="Tool\ValidateTool.cs" />
     <Compile Include="UlistInputModel\AppService\IUlistAppService.cs" />
     <Compile Include="UlistInputModel\AppService\UlistAppService.cs" />
+    <Compile Include="UlistInputModel\AreaType.cs" />
     <Compile Include="UlistInputModel\Commands\AddLocationCommand.cs" />
     <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
     <Compile Include="UlistInputModel\Domain\Address.cs" />
@@ -1083,6 +1084,7 @@
     <Compile Include="UlistInputModel\MileStone.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="Ulist\Contracts\AddAreaDto.cs" />
     <Compile Include="Ulist\Contracts\AddDetailDto.cs" />
     <Compile Include="Ulist\Contracts\AddUniversityDto.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />

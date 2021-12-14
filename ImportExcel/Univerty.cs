@@ -1,4 +1,5 @@
 ﻿using ImportExcel.UlistInputModel;
+using ImportExcel.UlistInputModel.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -241,13 +242,7 @@ namespace ImportExcel
     {
         #region 校區欄位資料
 
-        private string _CUSTOMIEZ_UNIVERSITY_ID;
-
-        public string CUSTOMIEZ_UNIVERSITY_ID
-        {
-            get { return _CUSTOMIEZ_UNIVERSITY_ID; }
-            set { _CUSTOMIEZ_UNIVERSITY_ID = value; }
-        }
+        public string ExternalId { get; set; }
 
         private string _Area_key;
 
@@ -279,13 +274,7 @@ namespace ImportExcel
         /// <summary>
         /// 校區分類
         /// </summary>
-        private string _Type;
-
-        public string Type
-        {
-            get { return _Type; }
-            set { _Type = value; }
-        }
+        public AreaType Type { get; set; }
 
         private string _THIRD_DISTRICT;
 
@@ -328,27 +317,7 @@ namespace ImportExcel
             set { _Address = value; }
         }
 
-        /// <summary>
-        /// 電話區碼
-        /// </summary>
-        private string _Area_Phone;
-
-        public string Area_Phone
-        {
-            get { return _Area_Phone; }
-            set { _Area_Phone = value; }
-        }
-
-        /// <summary>
-        /// 電話
-        /// </summary>
-        private string _Phone;
-
-        public string Phone
-        {
-            get { return _Phone; }
-            set { _Phone = value; }
-        }
+        public Telecom  Phone { get; set; }
 
         /// <summary>
         /// 傳真區碼
@@ -370,17 +339,6 @@ namespace ImportExcel
         {
             get { return _Fax; }
             set { _Fax = value; }
-        }
-
-        /// <summary>
-        /// 分機
-        /// </summary>
-        private string _EXTENSION;
-
-        public string EXTENSION
-        {
-            get { return _EXTENSION; }
-            set { _EXTENSION = value; }
         }
 
         /// <summary>

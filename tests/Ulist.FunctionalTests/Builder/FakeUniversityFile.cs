@@ -9,7 +9,8 @@ namespace Ulist.FunctionalTests.Builder
 {
     public static class FakeUlistFile
     {
-        public static  AddUniversityDto GetUniversityRow() => new AddUniversityDto()
+        internal static  AddUniversityDto GetUniversityRow() 
+            => new AddUniversityDto()
             {
                 Year = "109"
                 ,ExternalId="0001"
@@ -22,7 +23,7 @@ namespace Ulist.FunctionalTests.Builder
                 ,History="簡史"
             };
 
-        public static AddDetailDto GetUniversityDetailRow()
+        internal static AddDetailDto GetUniversityDetailRow()
             => new AddDetailDto()
             {
                 ExternalId="0001"
@@ -30,6 +31,27 @@ namespace Ulist.FunctionalTests.Builder
                 ,MileStone="創校"
                 ,Date="1900/05"
                 ,Comment="補充說明"
+            };
+
+        internal static AddAreaDto GetAreaRow()
+            => new AddAreaDto()
+            {
+                ExternalId="0001"
+                ,UniversityName= "國立政治大學"
+                ,AreaId="1"
+                ,AreaType="校本部"
+                ,AreaName="校本部"
+                ,CountyId="臺北市"
+                ,ThirdDistrict="文山區"
+                ,PostCode="11605"
+                ,Address= "臺北市文山區指南路2段64號"
+                ,AreaPhoneNumber="02"
+                ,PhoneNumber= "2939-3091"
+                ,PhoneExtension= "無分機號碼"
+                ,AreaFaxNumber= "02"
+                ,AreaFax= "2937-9611"
+                ,FaxExtension= "無分機號碼"
+                ,LetterDeliveredTo="Y"
             };
     }
 }

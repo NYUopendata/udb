@@ -14,5 +14,6 @@ namespace ImportExcel.UlistInputModel.AppService
 
         void AddUniversity(AddUniversityDto university);
         void AddDetail(AddDetailDto detail);
+        void AddArea(AddAreaDto area);
     }
 }

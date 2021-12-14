@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ImportExcel.UlistInputModel.Domain;
 
 namespace ImportExcel.UlistInputModel.AppService
 {
@@ -71,11 +72,34 @@ namespace ImportExcel.UlistInputModel.AppService
                     else
                         det.DATE = detail.Date;
                 }
-
                 UniversityList[detail.ExternalId]
                     .Details
                     .Add(det);
             }
+        }
+
+        public void AddArea(AddAreaDto area)
+        {
+            if (UniversityList.Any(u => u.Value.CUSTOMIEZ_UNIVERSITY_ID.Equals(area.ExternalId)))
+            {
+                var newArea = new Univerty_Area()
+                {
+                    ExternalId = area.ExternalId
+                    , ID = string.IsNullOrEmpty(area.AreaId)? Guid.NewGuid().ToString() : area.AreaId
+                    , Name = area.AreaName
+                    , Type = AreaType.FromString(area.AreaType)
+                    , THIRD_DISTRICT = area.ThirdDistrict
+                    , Area_id = area.PostCode
+                    ,County=area.CountyId
+                    ,Address=area.Address
+                    ,Phone=Telecom.FromString(area.AreaPhoneNumber,area.PhoneNumber,area.PhoneExtension)
+                    ,Area_Fax=area.AreaFaxNumber
+                    ,Fax=area.AreaFax
+                    ,Col_of_Leeter=area.LetterDeliveredTo
+                };
+                UniversityList[area.ExternalId].AddUnivertyArea(area.AreaId, newArea);
+            }
+                
         }
     }
 }
