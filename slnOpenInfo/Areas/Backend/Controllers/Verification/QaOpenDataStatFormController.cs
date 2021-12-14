@@ -20,6 +20,8 @@ using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using System.IO;
 using OpenData.ActionFilter;
+using IP_Web.Service.System.Interface;
+using IP_Web.Domain.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -27,20 +29,27 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     {
         private readonly IQaOpenDataStatFormAuditService _qaOpenDataStatFormAuditService;
         private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
+        private readonly ISysUserService _userService;
+        private readonly IUniversityMtlService _university ;
 
         public QaOpenDataStatFormController(
             IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService
             , IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
+            , ISysUserService userService
+            , IUniversityMtlService universityService
+
 
             ) : base(qaOpenDataStatFormAuditService)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
             _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
+            _userService = userService;
+            _university = universityService;
             FormModel.FormName = "資訊公開數據檢核作業";
             FormModel.ControllerName = "QaOpenDataStatForm";
             FormModel.DisplayForm = "_QaOpenDataStatFormList";
             FormModel.FilterForm = "_QaOpenDataStatFormFilter";
-            FormModel.RptType = string.Empty;
+            FormModel.RptType = string.Empty;           
         }
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";
@@ -50,6 +59,9 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public override string EditForm => "QaOpenDataStatFormEdit";
 
         public override bool IsDetialEditForm => false;
+
+        private List<SYS_B_USER>  UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+        private List<SBRD_UNIVERSITY_MTL> UniversityList = ContextManager.GetObjectSet(new SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).AsNoTracking().ToList();
 
         public override Result Initial(FormDataRequest Parameter)
         {
@@ -203,12 +215,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
-        {
-            var UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
-            var UniversityList = ContextManager.GetObjectSet(new SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).AsNoTracking().ToList();
-            var universityId = UserList.Where(x => x.USER_NAME.Equals(user)).Select(x => x.ORGAN_ID).FirstOrDefault();
-            var universityName = UniversityList.Where(y => y.STAT_UNIVERSITY_ID.Equals(universityId)).Select(x => x.UNIVERSITY_CHT_NAME).FirstOrDefault();
-
+        {       
+            //var universityId = UserList.Where(x => x.USER_NAME.Equals(user)).Select(x => x.ORGAN_ID).FirstOrDefault();
+           // var universityName = UniversityList.Where(y => y.STAT_UNIVERSITY_ID.Equals(universityId)).Select(x => x.UNIVERSITY_CHT_NAME).FirstOrDefault();
+            var universityId  =_userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
+            var universityName = _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME;
             string fileName = $"{ universityName }.{fileType}";
             string filePath = Server.MapPath($"~/Download/University/{ universityName }.{fileType}");
             string contentType = "application/zip, application/octet-stream";
