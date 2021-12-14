@@ -235,7 +235,7 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddUniversity(IRow datarow, IRow headerRow)
-            =>app.AddUniversity(new Ulists.V1.AddUniversity()
+            =>app.AddUniversity(new AddUniversityDto()
             {
                 Year = GetCellValue(datarow, headerRow, "學年度")
                 ,ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
@@ -255,63 +255,15 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void Details(IRow datarow, IRow headerRow)
-        {
-            Detail obj = new Detail();
-
-            string UniversityKey = string.Empty;
-            UniversityKey = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            obj.UNIVERSITY_ID = GetCellValue(datarow, headerRow, "學校代碼");
-
-            string strModify = GetCellValue(datarow, headerRow, "學校沿革");
-            switch (strModify)
-            {
-                case "創校":
-                    obj.MODFIY_TYPE = "Build";
-                    break;
-
-                case "改名":
-                    obj.MODFIY_TYPE = "Modify";
-                    break;
-
-                case "改制":
-                    obj.MODFIY_TYPE = "Reform";
-                    break;
-
-                case "改制科大":
-                    obj.MODFIY_TYPE = "Reform";
-                    obj.COMMENT = "改制科大";
-                    break;
-
-                case "校名變更":
-                    obj.MODFIY_TYPE = "Modify";
-                    obj.COMMENT = "校名變更";
-                    break;
-
-                case "改名科大":
-                    obj.MODFIY_TYPE = "Reform";
-                    obj.COMMENT = "改名科大";
-                    break;
-
-                default:
-                    obj.MODFIY_TYPE = strModify.Replace("'", "''");
-                    break;
-            }
-            string strDate = GetCellValue(datarow, headerRow, "年月");
-            if (!string.IsNullOrEmpty(strDate))
-            {
-                DateTime HistoryDate;
-                if (DateTime.TryParse(strDate, out HistoryDate))
-                    obj.DATE = HistoryDate.ToString("yyyy/MM/dd");
-                else
-                    obj.DATE = strDate;
-            }
-
-            string strComment = GetCellValue(datarow, headerRow, "備註");
-            obj.COMMENT = strComment.Length > 0 ? strComment : "-";
-
-            if (app.UniversityList.Any(x => x.Key.Equals(UniversityKey)))
-                app.UniversityList[UniversityKey].AddDetail(obj);
-        }
+            =>app.AddDetail(
+                new AddDetailDto()
+                {
+                    ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                    ,StatId= GetCellValue(datarow, headerRow, "學校代碼")
+                    ,MileStone= GetCellValue(datarow, headerRow, "學校沿革")
+                    ,Date= GetCellValue(datarow, headerRow, "年月")
+                    ,Comment= GetCellValue(datarow, headerRow, "備註")
+                });
 
         /// <summary>
         /// 新增校區
@@ -1557,7 +1509,7 @@ namespace ImportExcel
                     foreach (Detail uniDet in objuni.Details)
                     {
                         AddUniversityDetailRow(uniDet, UniversityKey, GetKey(DatakeyList));
-                        if (uniDet.MODFIY_TYPE == "Build")
+                        if (uniDet.MODFIY_TYPE.Id == "Build")
                             NonDate = true;
                     }
 
@@ -2148,7 +2100,7 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無任何沿革");
             }
 
-            if (!UNI.Details.Any(x => x.MODFIY_TYPE == "Build"))
+            if (!UNI.Details.Any(x => x.MODFIY_TYPE.Id == "Build"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
             }

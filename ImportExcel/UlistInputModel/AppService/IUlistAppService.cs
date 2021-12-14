@@ -12,6 +12,7 @@ namespace ImportExcel.UlistInputModel.AppService
         //IReadOnlyDictionary<string, Univerty> UniversityList { get; }
         Dictionary<string, Univerty> UniversityList { get; set; }
 
-        void AddUniversity(Ulists.V1.AddUniversity university);
+        void AddUniversity(AddUniversityDto university);
+        void AddDetail(AddDetailDto detail);
     }
 }

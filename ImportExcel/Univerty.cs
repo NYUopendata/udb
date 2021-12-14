@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.UlistInputModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -223,7 +224,7 @@ namespace ImportExcel
         /// <summary>
         /// 沿革
         /// </summary>
-        public string MODFIY_TYPE;
+        public MileStone MODFIY_TYPE;
 
         /// <summary>
         /// 年月

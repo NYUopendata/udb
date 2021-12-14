@@ -9,7 +9,7 @@ namespace Ulist.FunctionalTests.Builder
 {
     public static class FakeUlistFile
     {
-        public static  Ulists.V1.AddUniversity GetUniversityRow() => new Ulists.V1.AddUniversity()
+        public static  AddUniversityDto GetUniversityRow() => new AddUniversityDto()
             {
                 Year = "109"
                 ,ExternalId="0001"
@@ -21,5 +21,15 @@ namespace Ulist.FunctionalTests.Builder
                 ,Url= "http://www.nccu.edu.tw"
                 ,History="簡史"
             };
-}
+
+        public static AddDetailDto GetUniversityDetailRow()
+            => new AddDetailDto()
+            {
+                ExternalId="0001"
+                ,StatId="0001"
+                ,MileStone="創校"
+                ,Date="1900/05"
+                ,Comment="補充說明"
+            };
+    }
 }

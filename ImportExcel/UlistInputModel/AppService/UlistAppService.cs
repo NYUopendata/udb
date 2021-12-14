@@ -30,7 +30,7 @@ namespace ImportExcel.UlistInputModel.AppService
         public void AddUniversity(string[] headers,string[] values)
             =>UniversityInfoCommandList.CreateDataFormFile(headers, values);
 
-        public void AddUniversity(Ulists.V1.AddUniversity university)
+        public void AddUniversity(AddUniversityDto university)
         {
             var un = new Univerty();
             un.Year = university.Year;
@@ -50,6 +50,31 @@ namespace ImportExcel.UlistInputModel.AppService
             {
                 if (!UniversityList.Any(x => x.Key.Equals(university.ExternalId)))
                     UniversityList.Add(university.ExternalId, un);
+            }
+        }
+
+        public void AddDetail(AddDetailDto detail)
+        {
+            if(UniversityList.ContainsKey(detail.ExternalId))
+            {
+                var det = new Detail()
+                {
+                    UNIVERSITY_ID = detail.StatId
+                    ,MODFIY_TYPE=MileStone.FromString(detail.MileStone)
+                    ,COMMENT = detail.Comment
+                };
+                if (!string.IsNullOrEmpty(detail.Date))
+                {
+                    DateTime HistoryDate;
+                    if (DateTime.TryParse(detail.Date, out HistoryDate))
+                        det.DATE = HistoryDate.ToString("yyyy/MM");
+                    else
+                        det.DATE = detail.Date;
+                }
+
+                UniversityList[detail.ExternalId]
+                    .Details
+                    .Add(det);
             }
         }
     }
