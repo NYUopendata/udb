@@ -94,13 +94,7 @@ namespace ImportExcel
         /// <summary>
         /// 國私立
         /// </summary>
-        private BuildType _BuildType;
-
-        public BuildType BuildType
-        {
-            get { return _BuildType; }
-            set { _BuildType = value; }
-        }
+        public OpenDataInputModel.Shared.BuildType BuildType { get; set; }
 
         /// <summary>
         /// 體制
@@ -122,28 +116,6 @@ namespace ImportExcel
         {
             get { return _WebAddress; }
             set { _WebAddress = value; }
-        }
-
-        /// <summary>
-        /// 創校日期
-        /// </summary>
-        private string _BuildDate;
-
-        public string BuildDate
-        {
-            get { return _BuildDate; }
-            set { _BuildDate = value; }
-        }
-
-        /// <summary>
-        /// 改制日期
-        /// </summary>
-        private string _ReformDate;
-
-        public string ReformDate
-        {
-            get { return _ReformDate; }
-            set { _ReformDate = value; }
         }
 
         /// <summary>

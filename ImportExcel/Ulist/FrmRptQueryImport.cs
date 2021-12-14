@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Ulist;
+using ImportExcel.Ulist.Contracts;
 using ImportExcel.UlistInputModel.AppService;
 using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
@@ -35,10 +36,10 @@ namespace ImportExcel
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
-        private Dictionary<string, Univerty> UniversityList;
 
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        private readonly IUlistAppService app;
 
         private readonly ImmutableList<string> SHEET_NAMES =new [] { "表1、學校基本資料(1)", "表2、學校基本資料(2)", "表3、學校校區資料", "表4、學院 學群資料", "表5、學系所資料", "表6、一系多所資料", "表7、學制資料", "表8、校長、一級行政主管、一級學術主管及各類中心主管明細資料表", "表9、學院(學群)主管明細資料表"
                 , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToImmutableList();
@@ -50,6 +51,7 @@ namespace ImportExcel
 
         public FrmRptQueryImport()
         {
+            app = new UlistAppService();
             InitializeComponent();
         }
 
@@ -126,7 +128,7 @@ namespace ImportExcel
                 if (openFileDialog.FileName.Contains("第三次"))
                     IMPORT_TYPE = "THIRD";
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                //UniversityList = new Dictionary<string, Univerty>();
                 for (int i = 0; i < SHEET_NAMES.Count; i++)
                 {
                     if (i >= workbook.NumberOfSheets)
@@ -139,7 +141,7 @@ namespace ImportExcel
                     //TestMthod(ISheet);
                     StudentImport(ISheet, ref table);
                 }
-                ImportUniversity(UniversityList);
+                ImportUniversity(app.UniversityList);
 
                 workbook = null;
                 ISheet = null;
@@ -233,50 +235,19 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddUniversity(IRow datarow, IRow headerRow)
-        {
-            Univerty un = new Univerty();
-            //UniversityViewModel uni = new UniversityViewModel();
-
-            un.Year = GetCellValue(datarow, headerRow, "學年度");
-            un.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            un.Univerty_ID = GetCellValue(datarow, headerRow, "學校代碼");
-            un.Univerty_Name = GetCellValue(datarow, headerRow, "學校中文名稱");
-            un.Eng_Univerty_Name = GetCellValue(datarow, headerRow, "學校英文名稱");
-
-            string strBuildType = GetCellValue(datarow, headerRow, "國私立");
-            switch (strBuildType)
+            =>app.AddUniversity(new Ulists.V1.AddUniversity()
             {
-                case "Public":
-                    un.BuildType = BuildType.Public;
-                    break;
+                Year = GetCellValue(datarow, headerRow, "學年度")
+                ,ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                ,StatId = GetCellValue(datarow, headerRow, "學校代碼")
+                ,ChtName = GetCellValue(datarow, headerRow, "學校中文名稱")
+                ,EngName = GetCellValue(datarow, headerRow, "學校英文名稱")
+                ,BuildType = GetCellValue(datarow, headerRow, "國私立")
+                ,UniversityType = GetCellValue(datarow, headerRow, "學校類別")
+                ,Url = GetCellValue(datarow, headerRow, "學校網址")
+                ,History = GetCellValue(datarow, headerRow, "學校簡史")
+            });
 
-                case "Private":
-                    un.BuildType = BuildType.Private;
-                    break;
-
-                case "國立":
-                    un.BuildType = BuildType.Public;
-                    break;
-
-                case "私立":
-                    un.BuildType = BuildType.Private;
-                    break;
-            }
-            un.Uuniverty_Type = GetCellValue(datarow, headerRow, "學校類別");
-            string strWebAddress = GetCellValue(datarow, headerRow, "學校網址");
-            if (strWebAddress.Contains("http://") || strWebAddress.Contains("https://"))
-                un.WebAddress = strWebAddress;
-            else
-                un.WebAddress = string.Format(@"http://{0}", strWebAddress);
-
-            un.Comment = GetCellValue(datarow, headerRow, "學校簡史");
-
-            if (un.Univerty_ID != string.Empty)
-            {
-                if (!UniversityList.Any(x => x.Key.Equals(un.CUSTOMIEZ_UNIVERSITY_ID)))
-                    UniversityList.Add(un.CUSTOMIEZ_UNIVERSITY_ID, un);
-            }
-        }
 
         /// <summary>
         /// 新增沿革
@@ -338,8 +309,8 @@ namespace ImportExcel
             string strComment = GetCellValue(datarow, headerRow, "備註");
             obj.COMMENT = strComment.Length > 0 ? strComment : "-";
 
-            if (UniversityList.Any(x => x.Key.Equals(UniversityKey)))
-                UniversityList[UniversityKey].AddDetail(obj);
+            if (app.UniversityList.Any(x => x.Key.Equals(UniversityKey)))
+                app.UniversityList[UniversityKey].AddDetail(obj);
         }
 
         /// <summary>
@@ -407,8 +378,8 @@ namespace ImportExcel
 
             if (string.IsNullOrEmpty(Area.ID))
                 Area.ID = Guid.NewGuid().ToString();
-            if (UniversityList.Any(u => u.Value.CUSTOMIEZ_UNIVERSITY_ID.Equals(Area.CUSTOMIEZ_UNIVERSITY_ID)))
-                UniversityList[Area.CUSTOMIEZ_UNIVERSITY_ID].AddUnivertyArea(Area.ID, Area);
+            if (app.UniversityList.Any(u => u.Value.CUSTOMIEZ_UNIVERSITY_ID.Equals(Area.CUSTOMIEZ_UNIVERSITY_ID)))
+                app.UniversityList[Area.CUSTOMIEZ_UNIVERSITY_ID].AddUnivertyArea(Area.ID, Area);
             else
             {
                 Console.Write(string.Format("UNIVERSITY_ID:{0};AREA_ID:{1};AREA_NAME:{2}", Area.CUSTOMIEZ_UNIVERSITY_ID, Area.Area_id, Area.Name));
@@ -427,15 +398,15 @@ namespace ImportExcel
             objcollege.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
             objcollege.Name = GetCellValue(datarow, headerRow, "學院名稱");
 
-            if (UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
+            if (app.UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
             {
-                if (UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
+                if (app.UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
                 {
                     //objcollege.ErrorMessage = "重覆資料列";
                     //AddErrorCollegeRow(objcollege);
                 }
                 else
-                    UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
+                    app.UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
             }
             else
             {
@@ -523,11 +494,11 @@ namespace ImportExcel
                         objUnit.INDEPENDENT_RESEARCH = strIndependentResearch.Replace("'", "''").ToUpper();
                     break;
             }
-            if (UniversityList.Any(x => x.Key.Equals(objUnit.CUSTOMIEZ_UNIVERSITY_ID)))
+            if (app.UniversityList.Any(x => x.Key.Equals(objUnit.CUSTOMIEZ_UNIVERSITY_ID)))
             {
-                if (!UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Any(unit => unit.Key.Equals(objUnit.CUSTOMIEZ_UNIT_ID)))
+                if (!app.UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Any(unit => unit.Key.Equals(objUnit.CUSTOMIEZ_UNIT_ID)))
                 {
-                    UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Add(objUnit.CUSTOMIEZ_UNIT_ID, objUnit);
+                    app.UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Add(objUnit.CUSTOMIEZ_UNIT_ID, objUnit);
                 }
             }
         }
@@ -568,11 +539,11 @@ namespace ImportExcel
             else
                 objDep.EXTENSION = strExtension;
             bool IsAdded = false;
-            if (UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
+            if (app.UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
             {
-                if (!UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_DEPARTMENT_ID)))
+                if (!app.UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_DEPARTMENT_ID)))
                 {
-                    UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
+                    app.UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
                     IsAdded = true;
                 }
                 else
@@ -641,13 +612,13 @@ namespace ImportExcel
             bool SystemNotFind = false;
             if (!string.IsNullOrEmpty(objedu.CUSTOMIEZ_UNIVERSITY_ID))
             {
-                if (UniversityList.Any(x => x.Key.Equals(objedu.CUSTOMIEZ_UNIVERSITY_ID)))
+                if (app.UniversityList.Any(x => x.Key.Equals(objedu.CUSTOMIEZ_UNIVERSITY_ID)))
                 {
-                    if (UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objedu.CUSTOMIEZ_COLLEGE_ID)))
+                    if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objedu.CUSTOMIEZ_COLLEGE_ID)))
                     {
-                        if (UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objedu.CUSTOMIEZ_DEPARTMENT_ID)))
+                        if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objedu.CUSTOMIEZ_DEPARTMENT_ID)))
                         {
-                            if (UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID]
+                            if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID]
                         .SystemList.Any(system => system.System_id.Equals(objedu.System_id) && system.Class_Name.Equals(objedu.Class_Name)))
                             {
                                 objedu.Comment = "重複資料列";
@@ -656,7 +627,7 @@ namespace ImportExcel
                             }
                             else
                             {
-                                UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID].SystemList.Add(objedu);
+                                app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID].SystemList.Add(objedu);
                                 SystemNotFind = true;
                             }
                         }
@@ -829,15 +800,15 @@ namespace ImportExcel
             {
                 if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
                     objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
                 {
-                    if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
+                    if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
                     {
-                        if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
+                        if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
                         {
-                            if (!UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
+                            if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
                             {
-                                UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
+                                app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
                                 Teacher_Not_Find = true;
                                 errorMessage = "學系資料無此學系";
                             }
@@ -853,13 +824,13 @@ namespace ImportExcel
             {
                 if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
                     objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
                 {
-                    if (UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
+                    if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
                     {
-                        if (!UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
+                        if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
                         {
-                            UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
+                            app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
                             Teacher_Not_Find = true;
                             errorMessage = "學系資料無此學院";
                         }
@@ -874,11 +845,11 @@ namespace ImportExcel
             {
                 if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
                     objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
                 {
-                    if (!UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
+                    if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
                     {
-                        UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Add(objTeacher);
+                        app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Add(objTeacher);
                     }
                 }
                 else

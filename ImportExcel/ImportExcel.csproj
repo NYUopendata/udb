@@ -291,6 +291,7 @@
     <Compile Include="OpenDataInputModel\Shared\AbstractReport.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicDepartment.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicYear.cs" />
+    <Compile Include="OpenDataInputModel\Shared\BuildType.cs" />
     <Compile Include="OpenDataInputModel\Shared\Command\IEventHandler.cs" />
     <Compile Include="OpenDataInputModel\Shared\Count.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Date.cs" />
@@ -1064,6 +1065,7 @@
     <Compile Include="Tool\RegexHelper.cs" />
     <Compile Include="Tool\RegexPattern.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
+    <Compile Include="UlistInputModel\AppService\IUlistAppService.cs" />
     <Compile Include="UlistInputModel\AppService\UlistAppService.cs" />
     <Compile Include="UlistInputModel\Commands\AddLocationCommand.cs" />
     <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
@@ -1080,6 +1082,7 @@
     <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="Ulist\Contracts\Ulists.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
     <Compile Include="Ulist\FrmPostalCode.cs">
       <SubType>Form</SubType>
