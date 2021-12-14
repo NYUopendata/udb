@@ -13,6 +13,8 @@ namespace ImportExcel.UlistInputModel.AppService
     {
         public  IFileMapping<UniversityInfoCommand> UniversityInfoCommandList { get; private set; }
 
+        private 
+
         public UlistAppService()
         {
             UniversityInfoCommandList = new UniversityInfoMapping();
