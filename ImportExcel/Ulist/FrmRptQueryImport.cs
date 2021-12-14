@@ -42,8 +42,7 @@ namespace ImportExcel
         private ISheet ISheet;
         private readonly IUlistAppService app;
 
-        private readonly ImmutableList<string> SHEET_NAMES =new [] { "表1、學校基本資料(1)", "表2、學校基本資料(2)", "表3、學校校區資料", "表4、學院 學群資料", "表5、學系所資料", "表6、一系多所資料", "表7、學制資料", "表8、校長、一級行政主管、一級學術主管及各類中心主管明細資料表", "表9、學院(學群)主管明細資料表"
-                , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToImmutableList();
+        
 
         private string DATA_SOURCE = string.Empty;
         private string IMPORT_TYPE = string.Empty;
@@ -129,8 +128,8 @@ namespace ImportExcel
                 if (openFileDialog.FileName.Contains("第三次"))
                     IMPORT_TYPE = "THIRD";
                 workbook = new XSSFWorkbook(fs);
-                //UniversityList = new Dictionary<string, Univerty>();
-                for (int i = 0; i < SHEET_NAMES.Count; i++)
+
+                for (int i = 0; i < app.SHEET_NAMES.Count; i++)
                 {
                     if (i >= workbook.NumberOfSheets)
                         continue;
@@ -258,13 +257,13 @@ namespace ImportExcel
         private void Details(IRow datarow, IRow headerRow)
             =>app.AddDetail(
                 new AddDetailDto()
-                {
-                    ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
-                    ,StatId= GetCellValue(datarow, headerRow, "學校代碼")
-                    ,MileStone= GetCellValue(datarow, headerRow, "學校沿革")
-                    ,Date= GetCellValue(datarow, headerRow, "年月")
-                    ,Comment= GetCellValue(datarow, headerRow, "備註")
-                });
+                    {
+                        ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                        ,StatId= GetCellValue(datarow, headerRow, "學校代碼")
+                        ,MileStone= GetCellValue(datarow, headerRow, "學校沿革")
+                        ,Date= GetCellValue(datarow, headerRow, "年月")
+                        ,Comment= GetCellValue(datarow, headerRow, "備註")
+                    });
 
         /// <summary>
         /// 新增校區
@@ -299,25 +298,14 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void AddCollege(IRow datarow, IRow headerRow)
         {
-            College objcollege = new College();
-            objcollege.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            objcollege.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
-            objcollege.Name = GetCellValue(datarow, headerRow, "學院名稱");
-
-            if (app.UniversityList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_UNIVERSITY_ID)))
+            var newCol=new AddCollegeDto()
             {
-                if (app.UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(x => x.Key.Equals(objcollege.CUSTOMIEZ_COLLEGE_ID)))
-                {
-                    //objcollege.ErrorMessage = "重覆資料列";
-                    //AddErrorCollegeRow(objcollege);
-                }
-                else
-                    app.UniversityList[objcollege.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Add(objcollege.CUSTOMIEZ_COLLEGE_ID, objcollege);
-            }
-            else
-            {
-                AddErrorCollegeRow(objcollege);
-            }
+                ExternalId= GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                ,CollegeId= GetCellValue(datarow, headerRow, "校庫學院唯一識別碼")
+                ,CollegeName = GetCellValue(datarow, headerRow, "學院名稱")
+            };
+            if(!app.AddCollege(newCol))
+                AddErrorCollegeRow(newCol);
         }
 
         /// <summary>
@@ -1096,17 +1084,17 @@ namespace ImportExcel
 
         public DataTable InsertErrrorCollegeDataTable { get; set; }
 
-        public void AddErrorCollegeRow(College objCollege)
+        public void AddErrorCollegeRow(AddCollegeDto objCollege)
         {
             if (InsertErrrorCollegeDataTable is null)
                 InsertErrrorCollegeDataTable = UlistDataTable.ErrorCollege();
             DataRow drnew = InsertErrrorCollegeDataTable.NewRow();
-            drnew["COLLEGE_KEY"] = objCollege.CollegeKey;
+            //drnew["COLLEGE_KEY"] = objCollege.CollegeKey;
             drnew["COLLEGE_SERIAL_KEY"] = 1;
             drnew["DATA_SOURCE"] = DATA_SOURCE;
-            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objCollege.CUSTOMIEZ_UNIVERSITY_ID;
-            drnew["CUSTOMIEZ_COLLEGE_ID"] = objCollege.CUSTOMIEZ_COLLEGE_ID;
-            drnew["COLLEGE_NAME"] = objCollege.Name;
+            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objCollege.ExternalId;
+            drnew["CUSTOMIEZ_COLLEGE_ID"] = objCollege.CollegeId;
+            drnew["COLLEGE_NAME"] = objCollege.CollegeName;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";

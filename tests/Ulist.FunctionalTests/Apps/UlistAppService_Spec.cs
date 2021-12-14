@@ -135,5 +135,40 @@ namespace Ulist.FunctionalTests.Apps
             Assert.Equal(fakeArea.AreaFax, area.Fax);
             Assert.Equal(fakeArea.LetterDeliveredTo, area.Col_of_Leeter);
         }
+
+        [Fact]
+        public void tset_AddCollege_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeCollege = FakeUlistFile.GetCollegeRow();
+            var colleges = _app.UniversityList
+               .Where(x => x.Key == fakeCollege.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList;
+
+            _app.AddCollege(fakeCollege);
+
+            Assert.True(colleges.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddCollege_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeCollege = FakeUlistFile.GetCollegeRow();
+            var colleges = _app.UniversityList
+               .Where(x => x.Key == fakeCollege.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList;
+
+            _app.AddCollege(fakeCollege);
+            var college = colleges.FirstOrDefault().Value;
+
+            Assert.Equal(fakeCollege.ExternalId, college.CUSTOMIEZ_UNIVERSITY_ID);
+            Assert.Equal(fakeCollege.CollegeId, college.CUSTOMIEZ_COLLEGE_ID);
+            Assert.Equal(fakeCollege.CollegeName, college.Name);
+        }
     }
 }

@@ -53,5 +53,15 @@ namespace Ulist.FunctionalTests.Builder
                 ,FaxExtension= "無分機號碼"
                 ,LetterDeliveredTo="Y"
             };
+
+        internal static AddCollegeDto GetCollegeRow()
+            => new AddCollegeDto()
+            {
+                ExternalId = "0001"
+                ,StatId = "0001"
+                ,UniversityName = "國立政治大學"
+                ,CollegeId = "1"
+                ,CollegeName = "教育學院"
+            };
     }
 }

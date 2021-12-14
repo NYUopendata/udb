@@ -9,12 +9,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ImportExcel.UlistInputModel.Domain;
+using System.Collections.Immutable;
 
 namespace ImportExcel.UlistInputModel.AppService
 {
     
     public class UlistAppService: IUlistAppService
     {
+        public ImmutableList<string> SHEET_NAMES => new[] { "表1、學校基本資料(1)", "表2、學校基本資料(2)", "表3、學校校區資料", "表4、學院 學群資料", "表5、學系所資料", "表6、一系多所資料", "表7、學制資料", "表8、校長、一級行政主管、一級學術主管及各類中心主管明細資料表", "表9、學院(學群)主管明細資料表"
+                , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToImmutableList();
         public  IFileMapping<UniversityInfoCommand> UniversityInfoCommandList { get; private set; }
 
         public Dictionary<string, Univerty> UniversityList { get; set; }
@@ -100,6 +103,25 @@ namespace ImportExcel.UlistInputModel.AppService
                 UniversityList[area.ExternalId].AddUnivertyArea(area.AreaId, newArea);
             }
                 
+        }
+
+        public bool AddCollege(AddCollegeDto college)
+        {
+            if(UniversityList.ContainsKey(college.ExternalId))
+            {
+                if (!UniversityList[college.ExternalId].CollegeList.ContainsKey(college.CollegeId))
+                {
+                    var newCollege = new College()
+                    {
+                        CUSTOMIEZ_UNIVERSITY_ID = college.ExternalId
+                        ,CUSTOMIEZ_COLLEGE_ID = college.CollegeId
+                        ,Name = college.CollegeName
+                    };
+                    UniversityList[college.ExternalId].AddCollege(college.CollegeId, newCollege);
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
