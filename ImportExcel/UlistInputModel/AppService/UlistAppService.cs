@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using ImportExcel.UlistInputModel.Domain;
 using System.Collections.Immutable;
+using ImportExcel.OpenDataInputModel.Shared;
 
 namespace ImportExcel.UlistInputModel.AppService
 {
@@ -105,6 +106,9 @@ namespace ImportExcel.UlistInputModel.AppService
                 
         }
 
+        public bool InLists(string externalId)
+            => UniversityList.ContainsKey(externalId);
+
         public bool AddCollege(AddCollegeDto college)
         {
             if(UniversityList.ContainsKey(college.ExternalId))
@@ -122,6 +126,33 @@ namespace ImportExcel.UlistInputModel.AppService
                 }
             }
             return false;
+        }
+
+        public void AddUnit(AddUnitDto unit)
+        {
+            if(InLists(unit.ExternalId))
+            {
+                if (!UniversityList[unit.ExternalId].UnitList.Any(x => x.Key.Equals(unit.UnitId)))
+                {
+                    var newUnit = new Unit()
+                    {
+                        CUSTOMIEZ_UNIVERSITY_ID = unit.ExternalId,
+                        CUSTOMIEZ_UNIT_ID = unit.UnitId,
+                        Name=unit.Name,
+                        TYPE=UnitType.FromString( unit.UnitType),
+                        WEB_ADDRESS=unit.Url,
+                        AREA_PHONE=unit.AreaPhone,
+                        PHONE=unit.Phone,
+                        EXTENSION=unit.PhoneExtension,
+                        AREA_FAX=unit.AreaFax,
+                        FAX=unit.Fax,
+                        E_MAIL=unit.Email,
+                        INDEPENDENT_ENGAGE=YesOrNo.FromString( unit.IsInDependentEngage),
+                        INDEPENDENT_RESEARCH=YesOrNo.FromString( unit.IsIndependentResearch)
+                    };
+                    UniversityList[unit.ExternalId].UnitList.Add(unit.UnitId, newUnit);
+                }
+            }
         }
     }
 }

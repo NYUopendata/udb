@@ -170,5 +170,50 @@ namespace Ulist.FunctionalTests.Apps
             Assert.Equal(fakeCollege.CollegeId, college.CUSTOMIEZ_COLLEGE_ID);
             Assert.Equal(fakeCollege.CollegeName, college.Name);
         }
+
+        [Fact]
+        public void tset_AddUnit_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeUnit = FakeUlistFile.GetUnitRow();
+            var units = _app.UniversityList
+               .Where(x => x.Key == fakeUnit.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .UnitList;
+
+            _app.AddUnit(fakeUnit);
+
+            Assert.True(units.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddUnit_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeUnit = FakeUlistFile.GetUnitRow();
+            var units = _app.UniversityList
+               .Where(x => x.Key == fakeUnit.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .UnitList;
+
+            _app.AddUnit(fakeUnit);
+            var unit = units.FirstOrDefault().Value;
+
+            Assert.Equal(fakeUnit.ExternalId, unit.CUSTOMIEZ_UNIVERSITY_ID);
+            Assert.Equal(fakeUnit.UnitId, unit.CUSTOMIEZ_UNIT_ID);
+            Assert.Equal(fakeUnit.Name, unit.Name);
+            Assert.Equal(fakeUnit.UnitType, unit.TYPE.Value);
+            Assert.Equal(fakeUnit.Url, unit.WEB_ADDRESS);
+            Assert.Equal(fakeUnit.AreaPhone, unit.AREA_PHONE);
+            Assert.Equal(fakeUnit.Phone, unit.PHONE);
+            Assert.Equal(fakeUnit.PhoneExtension, unit.EXTENSION);
+            Assert.Equal(fakeUnit.AreaFax, unit.AREA_FAX);
+            Assert.Equal(fakeUnit.Fax, unit.FAX);
+            Assert.Equal(fakeUnit.Email, unit.E_MAIL);
+            Assert.Equal(fakeUnit.IsInDependentEngage, unit.INDEPENDENT_ENGAGE.Value);
+            Assert.Equal(fakeUnit.IsIndependentResearch, unit.INDEPENDENT_RESEARCH.Value);
+        }
     }
 }

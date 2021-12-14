@@ -314,88 +314,21 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddUnit(IRow datarow, IRow headerRow)
-        {
-            Unit objUnit = new Unit();
-            objUnit.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            objUnit.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "校庫單位唯一識別碼");
-            objUnit.Name = GetCellValue(datarow, headerRow, "單位名稱");
-            string strUnitType = GetCellValue(datarow, headerRow, "單位類型");
-            switch (strUnitType.Replace("'", "''"))
+            =>app.AddUnit(new AddUnitDto()
             {
-                case "一級學術單位":
-                    objUnit.TYPE = "Science";
-                    break;
-
-                case "一級行政單位":
-                    objUnit.TYPE = "Admin";
-                    break;
-
-                case "其他單位":
-                    objUnit.TYPE = "Other";
-                    break;
-
-                default:
-                    objUnit.TYPE = strUnitType.Replace("'", "''");
-                    break;
-            }
-            objUnit.WEB_ADDRESS = GetCellValue(datarow, headerRow, "網址");
-            objUnit.AREA_PHONE = GetCellValue(datarow, headerRow, "電話區碼").GetNumber();
-            objUnit.PHONE = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash();
-            string strExtension = GetCellValue(datarow, headerRow, "分機號碼");
-            if (string.IsNullOrEmpty(strExtension.Replace("'", "''")))
-                objUnit.EXTENSION = "無";
-            else
-                objUnit.EXTENSION = strExtension.Replace("'", "''");
-            objUnit.AREA_FAX = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber();
-            objUnit.FAX = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash();
-            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
-            if (!faxExtension.Contains("無"))
-                objUnit.FAX = $"{ objUnit.FAX }#{faxExtension}";
-            objUnit.E_MAIL = GetCellValue(datarow, headerRow, "電子郵件");
-            string strIndependentEngage = GetCellValue(datarow, headerRow, "是否獨立聘任教師");
-            switch (strIndependentEngage.Replace("'", "''"))
-            {
-                case "是":
-                    objUnit.INDEPENDENT_ENGAGE = "Y";
-                    break;
-
-                case "否":
-                    objUnit.INDEPENDENT_ENGAGE = "N";
-                    break;
-
-                default:
-                    if (string.IsNullOrEmpty(strIndependentEngage.Replace("'", "''")))
-                        objUnit.INDEPENDENT_ENGAGE = "無";
-                    else
-                        objUnit.INDEPENDENT_ENGAGE = strIndependentEngage.Replace("'", "''").ToUpper();
-                    break;
-            }
-            string strIndependentResearch = GetCellValue(datarow, headerRow, "是否有獨立研究成效者");
-            switch (strIndependentResearch.Replace("'", "''"))
-            {
-                case "是":
-                    objUnit.INDEPENDENT_RESEARCH = "Y";
-                    break;
-
-                case "否":
-                    objUnit.INDEPENDENT_RESEARCH = "N";
-                    break;
-
-                default:
-                    if (string.IsNullOrEmpty(strIndependentResearch.Replace("'", "''")))
-                        objUnit.INDEPENDENT_RESEARCH = "無";
-                    else
-                        objUnit.INDEPENDENT_RESEARCH = strIndependentResearch.Replace("'", "''").ToUpper();
-                    break;
-            }
-            if (app.UniversityList.Any(x => x.Key.Equals(objUnit.CUSTOMIEZ_UNIVERSITY_ID)))
-            {
-                if (!app.UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Any(unit => unit.Key.Equals(objUnit.CUSTOMIEZ_UNIT_ID)))
-                {
-                    app.UniversityList[objUnit.CUSTOMIEZ_UNIVERSITY_ID].UnitList.Add(objUnit.CUSTOMIEZ_UNIT_ID, objUnit);
-                }
-            }
-        }
+                ExternalId= GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
+                ,UnitId= GetCellValue(datarow, headerRow, "校庫單位唯一識別碼")
+                ,Name= GetCellValue(datarow, headerRow, "單位名稱")
+                ,UnitType= GetCellValue(datarow, headerRow, "單位類型")
+                ,AreaPhone= GetCellValue(datarow, headerRow, "電話區碼").GetNumber()
+                ,Phone= GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash()
+                ,PhoneExtension= GetCellValue(datarow, headerRow, "分機號碼")
+                ,AreaFax= GetCellValue(datarow, headerRow, "傳真區碼").GetNumber()
+                ,Fax= GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash()
+                ,Email= GetCellValue(datarow, headerRow, "電子郵件")
+                ,IsInDependentEngage= GetCellValue(datarow, headerRow, "是否獨立聘任教師")
+                ,IsIndependentResearch= GetCellValue(datarow, headerRow, "是否有獨立研究成效者")
+            });
 
         /// <summary>
         /// 學系所

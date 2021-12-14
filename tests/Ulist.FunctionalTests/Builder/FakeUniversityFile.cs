@@ -63,5 +63,25 @@ namespace Ulist.FunctionalTests.Builder
                 ,CollegeId = "1"
                 ,CollegeName = "教育學院"
             };
+
+        internal static AddUnitDto GetUnitRow()
+            => new AddUnitDto()
+            {
+                ExternalId="0001",
+                UniversityName= "國立政治大學",
+                UnitId="76",
+                Name= "教務處",
+                UnitType= "Admin",
+                AreaPhone= "02",
+                Phone= "2939-3091",
+                PhoneExtension= "62162",
+                AreaFax= "02",
+                Fax= "2939-4044",
+                FaxExtension= "無分機號碼",
+                Email= "mainshow@nccu.edu.tw",
+                Url= "https://aca.nccu.edu.tw/zh/",
+                IsInDependentEngage="N",
+                IsIndependentResearch="Y"
+            };
     }
 }

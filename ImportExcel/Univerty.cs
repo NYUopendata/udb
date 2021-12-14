@@ -1,4 +1,5 @@
-﻿using ImportExcel.UlistInputModel;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.Domain;
 using System;
 using System.Collections.Generic;
@@ -483,39 +484,12 @@ namespace ImportExcel
             get { return _Name; }
             set { _Name = value; }
         }
+        public UnitType TYPE { get; set; }
 
-        /// <summary>
-        /// 單位類型
-        /// </summary>
-        private string _TYPE;
+        public YesOrNo INDEPENDENT_ENGAGE { get; set; }
+        
 
-        public string TYPE
-        {
-            get { return _TYPE; }
-            set { _TYPE = value; }
-        }
-
-        /// <summary>
-        /// 獨立聘任
-        /// </summary>
-        private string _INDEPENDENT_ENGAGE;
-
-        public string INDEPENDENT_ENGAGE
-        {
-            get { return _INDEPENDENT_ENGAGE; }
-            set { _INDEPENDENT_ENGAGE = value; }
-        }
-
-        /// <summary>
-        /// 獨立研究
-        /// </summary>
-        private string _INDEPENDENT_RESEARCH;
-
-        public string INDEPENDENT_RESEARCH
-        {
-            get { return _INDEPENDENT_RESEARCH; }
-            set { _INDEPENDENT_RESEARCH = value; }
-        }
+        public YesOrNo INDEPENDENT_RESEARCH { get; set; }
 
         /// <summary>
         /// 電話區碼

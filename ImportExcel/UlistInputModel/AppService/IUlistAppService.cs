@@ -18,5 +18,6 @@ namespace ImportExcel.UlistInputModel.AppService
         void AddDetail(AddDetailDto detail);
         void AddArea(AddAreaDto area);
         bool AddCollege(AddCollegeDto college);
+        void AddUnit(AddUnitDto unit);
     }
 }

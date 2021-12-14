@@ -1084,9 +1084,11 @@
     <Compile Include="UlistInputModel\MileStone.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="UlistInputModel\UnitType.cs" />
     <Compile Include="Ulist\Contracts\AddAreaDto.cs" />
     <Compile Include="Ulist\Contracts\AddCollegeDto.cs" />
     <Compile Include="Ulist\Contracts\AddDetailDto.cs" />
+    <Compile Include="Ulist\Contracts\AddUnitDto.cs" />
     <Compile Include="Ulist\Contracts\AddUniversityDto.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
     <Compile Include="Ulist\FrmPostalCode.cs">
