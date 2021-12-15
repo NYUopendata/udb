@@ -184,7 +184,7 @@ namespace ImportExcel
                         break;
 
                     case "學系":
-                        AddDeppartment(dataRow, headerRow);
+                        AddDepartment(dataRow, headerRow);
                         break;
 
                     case "學制":
