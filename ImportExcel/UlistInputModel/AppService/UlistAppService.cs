@@ -154,5 +154,41 @@ namespace ImportExcel.UlistInputModel.AppService
                 }
             }
         }
+
+        public bool AddDepartment(AddDepartmentDto department)
+        {
+            
+            if (UniversityList.ContainsKey(department.ExternalId))
+            {
+                var un =UniversityList[department.ExternalId];
+                if(un.CollegeList.ContainsKey(department.CollegeId))
+                {
+                    var dep = un.CollegeList[department.CollegeId].DepartmentList;
+                    if (!dep.ContainsKey(department.ExternalDepartmentId))
+                    {
+                        var newDep = new Department()
+                        {
+                            CUSTOMIEZ_UNIVERSITY_ID = department.ExternalId,
+                            CUSTOMIEZ_COLLEGE_ID = department.CollegeId,
+                            CUSTOMIEZ_DEPARTMENT_ID = department.ExternalDepartmentId,
+                            Department_id = department.ISCEDId,
+                            Department_Name = department.DepartmentName,
+                            Email = department.Email,
+                            Area_Phone = department.AreaPhoneNumber,
+                            Phone = department.PhoneNumber,
+                            EXTENSION = department.PhoneExtension,
+                            Area_Fax = department.AreFax,
+                            Fax = department.Fax,
+                            Web_Address = department.Url
+                        };
+                        dep.Add(department.ExternalDepartmentId, newDep);
+                        return true;
+                    }
+                    else
+                        return false;
+                }
+            }
+            return false;
+        }
     }
 }

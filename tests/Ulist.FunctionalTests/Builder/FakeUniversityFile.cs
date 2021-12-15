@@ -60,7 +60,7 @@ namespace Ulist.FunctionalTests.Builder
                 ExternalId = "0001"
                 ,StatId = "0001"
                 ,UniversityName = "國立政治大學"
-                ,CollegeId = "1"
+                ,CollegeId = "9"
                 ,CollegeName = "教育學院"
             };
 
@@ -82,6 +82,28 @@ namespace Ulist.FunctionalTests.Builder
                 Url= "https://aca.nccu.edu.tw/zh/",
                 IsInDependentEngage="N",
                 IsIndependentResearch="Y"
+            };
+
+        internal static AddDepartmentDto GetDepartmentRow()
+            => new AddDepartmentDto()
+            {
+                Year="110",
+                ExternalId="0001",
+                StatId="0001",
+                UniversityName= "國立政治大學",
+                CollegeId="9",
+                CollegeName= "教育學院",
+                ExternalDepartmentId="71",
+                ISCEDId= "01111001",
+                DepartmentName= "教育學系",
+                Email= "nccuedu@nccu.edu.tw",
+                AreaPhoneNumber= "02",
+                PhoneNumber= "2939-3091",
+                PhoneExtension= "62331",
+                AreFax="02",
+                Fax= "2938-7717",
+                FaxExtension= "無分機號碼",
+                Url= "https://edu.nccu.edu.tw/"
             };
     }
 }

@@ -1087,6 +1087,7 @@
     <Compile Include="UlistInputModel\UnitType.cs" />
     <Compile Include="Ulist\Contracts\AddAreaDto.cs" />
     <Compile Include="Ulist\Contracts\AddCollegeDto.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentDto.cs" />
     <Compile Include="Ulist\Contracts\AddDetailDto.cs" />
     <Compile Include="Ulist\Contracts\AddUnitDto.cs" />
     <Compile Include="Ulist\Contracts\AddUniversityDto.cs" />

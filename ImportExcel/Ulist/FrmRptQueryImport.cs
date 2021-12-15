@@ -183,10 +183,6 @@ namespace ImportExcel
                         AddArea(dataRow, headerRow);
                         break;
 
-                    case "學院":
-                        AddCollege(dataRow, headerRow);
-                        break;
-
                     case "學系":
                         AddDeppartment(dataRow, headerRow);
                         break;
@@ -296,13 +292,13 @@ namespace ImportExcel
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
-        private void AddCollege(IRow datarow, IRow headerRow)
+        private void AddCollege(string externalId,string collegeId,string collegeName)
         {
             var newCol=new AddCollegeDto()
             {
-                ExternalId= GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
-                ,CollegeId= GetCellValue(datarow, headerRow, "校庫學院唯一識別碼")
-                ,CollegeName = GetCellValue(datarow, headerRow, "學院名稱")
+                ExternalId= externalId,
+                CollegeId= collegeId,
+                CollegeName = collegeName
             };
             if(!app.AddCollege(newCol))
                 AddErrorCollegeRow(newCol);
@@ -335,56 +331,38 @@ namespace ImportExcel
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
-        private void AddDeppartment(IRow datarow, IRow headerRow)
+        private void AddDepartment(IRow datarow, IRow headerRow)
         {
-            AddCollege(datarow, headerRow);
-            Department objDep = new Department();
-            objDep.Year = GetCellValue(datarow, headerRow, "學年度");
-            objDep.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            objDep.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
-            objDep.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
-            objDep.ISCED_ID = GetCellValue(datarow, headerRow, "學系代碼");
-            objDep.Department_id = GetCellValue(datarow, headerRow, "舊制學系代碼");
-            objDep.Department_Name = GetCellValue(datarow, headerRow, "學系名稱");
-            objDep.Web_Address = GetCellValue(datarow, headerRow, "學系網址");
-            objDep.Email = GetCellValue(datarow, headerRow, "電子郵件");
-            objDep.Area_Fax = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber();
-            string strFax = GetCellValue(datarow, headerRow, "傳真號碼");
-            if (!string.IsNullOrEmpty(strFax))
-                objDep.Fax = strFax.TransferPhoneAddDash();
-            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
-            if (!faxExtension.Contains("無"))
-                objDep.Fax = $"{objDep.Fax }#{faxExtension}";
-
-            objDep.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber();
-            string strPhone = GetCellValue(datarow, headerRow, "電話號碼");
-            if (!string.IsNullOrEmpty(strPhone))
-                objDep.Phone = strPhone.TransferPhoneAddDash();
-            string strExtension = GetCellValue(datarow, headerRow, "分機號碼");
-            if (string.IsNullOrEmpty(strExtension))
-                objDep.EXTENSION = "無";
-            else
-                objDep.EXTENSION = strExtension;
-            bool IsAdded = false;
-            if (app.UniversityList.Any(x => x.Key.Equals(objDep.CUSTOMIEZ_UNIVERSITY_ID)))
+            var department = new AddDepartmentDto()
             {
-                if (!app.UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(c => c.Key.Equals(objDep.CUSTOMIEZ_DEPARTMENT_ID)))
-                {
-                    app.UniversityList[objDep.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objDep.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Add(objDep.CUSTOMIEZ_DEPARTMENT_ID, objDep);
-                    IsAdded = true;
-                }
-                else
-                {
-                    objDep.ErrorMessage = "重覆資料列";
-                    AddErrorDepartmentRow(objDep);
-                    IsAdded = true;
-                }
-                    
-            }
-            if (!IsAdded)
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "學院名稱"),
+                ExternalDepartmentId = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼"),
+                ISCEDId = GetCellValue(datarow, headerRow, "學系代碼"),
+                DepartmentName = GetCellValue(datarow, headerRow, "學系名稱"),
+                Email = GetCellValue(datarow, headerRow, "電子郵件"),
+                Url = GetCellValue(datarow, headerRow, "學系網址"),
+                AreaPhoneNumber = GetCellValue(datarow, headerRow, "電話區碼").GetNumber(),
+                PhoneNumber = GetCellValue(datarow, headerRow, "電話號碼"),
+                PhoneExtension = GetCellValue(datarow, headerRow, "分機號碼"),
+                AreFax = GetCellValue(datarow, headerRow, "傳真區碼").GetNumber(),
+                Fax = GetCellValue(datarow, headerRow, "傳真號碼"),
+                FaxExtension = GetCellValue(datarow, headerRow, "傳真分機")
+            };
+            var newCol = new AddCollegeDto()
             {
-                AddErrorDepartmentRow(objDep);
-            }
+                ExternalId = department.ExternalId,
+                CollegeId = department.CollegeId,
+                CollegeName = department.CollegeName
+            };
+            if (!app.AddCollege(newCol))
+                AddErrorCollegeRow(newCol);
+                AddErrorDepartmentRow(department);
+            var isAdded=app.AddDepartment(department);
+            if (!isAdded)
+            AddErrorDepartmentRow(department);
         }
 
         /// <summary>
@@ -1095,26 +1073,26 @@ namespace ImportExcel
 
         public DataTable InsertDepartmentDataTable { get; set; }
 
-        public void AddErrorDepartmentRow(Department objDepartment)
+        public void AddErrorDepartmentRow(AddDepartmentDto objDepartment)
         {
             if (InsertErrorDepartmentDataTable is null)
                 InsertErrorDepartmentDataTable = UlistDataTable.ErrorDepartment();
             DataRow drnew = InsertErrorDepartmentDataTable.NewRow();
-            drnew["DEPARTMENT_KEY"] = objDepartment.DepartmentKey;
+            drnew["DEPARTMENT_KEY"] = string.Empty;
             drnew["DEPARTMENT_SERIAL_KEY"] = 1;
             drnew["DATA_SOURCE"] = DATA_SOURCE;
-            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objDepartment.CUSTOMIEZ_UNIVERSITY_ID;
-            drnew["CUSTOMIEZ_COLLEGE_ID"] = objDepartment.CUSTOMIEZ_COLLEGE_ID;
-            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objDepartment.CUSTOMIEZ_DEPARTMENT_ID;
-            drnew["DEPARTMENT_ID"] = objDepartment.ISCED_ID;
-            drnew["DEPARTMENT_NAME"] = objDepartment.Department_Name;
+            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objDepartment.ExternalId;
+            drnew["CUSTOMIEZ_COLLEGE_ID"] = objDepartment.CollegeId;
+            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objDepartment.ExternalDepartmentId;
+            drnew["DEPARTMENT_ID"] = objDepartment.ISCEDId;
+            drnew["DEPARTMENT_NAME"] = objDepartment.DepartmentName;
             drnew["E_MAIL"] = objDepartment.Email;
-            drnew["AREA_FAX_NUMBER"] = objDepartment.Area_Fax;
+            drnew["AREA_FAX_NUMBER"] = objDepartment.AreFax;
             drnew["FAX"] = objDepartment.Fax;
-            drnew["AREA_PHONE_NUMBER"] = objDepartment.Area_Phone;
-            drnew["PHONE"] = objDepartment.Phone;
-            drnew["EXTENSION"] = objDepartment.EXTENSION;
-            drnew["WEB_ADDRESS"] = objDepartment.Web_Address;
+            drnew["AREA_PHONE_NUMBER"] = objDepartment.AreaPhoneNumber;
+            drnew["PHONE"] = objDepartment.PhoneNumber;
+            drnew["EXTENSION"] = objDepartment.PhoneExtension;
+            drnew["WEB_ADDRESS"] = objDepartment.Url;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";

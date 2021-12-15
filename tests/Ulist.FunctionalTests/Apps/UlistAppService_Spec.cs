@@ -27,7 +27,7 @@ namespace Ulist.FunctionalTests.Apps
         }
 
         [Fact]
-        public void  tset_AddUniversity_when_get_data_from_file_should_be_added()
+        public void  test_AddUniversity_when_get_data_from_file_should_be_added()
         {
             
             var data = FakeUlistFile.GetUniversityRow();
@@ -137,7 +137,7 @@ namespace Ulist.FunctionalTests.Apps
         }
 
         [Fact]
-        public void tset_AddCollege_when_get_data_from_file_should_be_added()
+        public void test_AddCollege_when_get_data_from_file_should_be_added()
         {
             _app.AddUniversity(FakeUlistFile.GetUniversityRow());
             var fakeCollege = FakeUlistFile.GetCollegeRow();
@@ -214,6 +214,60 @@ namespace Ulist.FunctionalTests.Apps
             Assert.Equal(fakeUnit.Email, unit.E_MAIL);
             Assert.Equal(fakeUnit.IsInDependentEngage, unit.INDEPENDENT_ENGAGE.Value);
             Assert.Equal(fakeUnit.IsIndependentResearch, unit.INDEPENDENT_RESEARCH.Value);
+        }
+
+        [Fact]
+        public void test_AddDepartment_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            _app.AddCollege(FakeUlistFile.GetCollegeRow());
+            var fakeDepartment = FakeUlistFile.GetDepartmentRow();
+            var departments = _app.UniversityList
+               .Where(x => x.Key == fakeDepartment.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList
+               .Where(x=>x.Key==fakeDepartment.CollegeId)
+               .FirstOrDefault()
+               .Value
+               .DepartmentList;
+
+            _app.AddDepartment(fakeDepartment);
+
+            Assert.True(departments.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddDepartment_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            _app.AddCollege(FakeUlistFile.GetCollegeRow());
+            var fakeDepartment = FakeUlistFile.GetDepartmentRow();
+            var departments = _app.UniversityList
+               .Where(x => x.Key == fakeDepartment.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList
+               .Where(x => x.Key == fakeDepartment.CollegeId)
+               .FirstOrDefault()
+               .Value
+               .DepartmentList;
+
+            _app.AddDepartment(fakeDepartment);
+            var depment = departments.FirstOrDefault().Value;
+
+            Assert.Equal(fakeDepartment.ExternalId, depment.CUSTOMIEZ_UNIVERSITY_ID);
+            Assert.Equal(fakeDepartment.CollegeId, depment.CUSTOMIEZ_COLLEGE_ID);
+            Assert.Equal(fakeDepartment.ExternalDepartmentId, depment.CUSTOMIEZ_DEPARTMENT_ID);
+            Assert.Equal(fakeDepartment.ISCEDId, depment.Department_id);
+            Assert.Equal(fakeDepartment.DepartmentName, depment.Department_Name);
+            Assert.Equal(fakeDepartment.Email, depment.Email);
+            Assert.Equal(fakeDepartment.AreaPhoneNumber, depment.Area_Phone);
+            Assert.Equal(fakeDepartment.PhoneNumber, depment.Phone);
+            Assert.Equal(fakeDepartment.PhoneExtension, depment.EXTENSION);
+            Assert.Equal(fakeDepartment.AreFax, depment.Area_Fax);
+            Assert.Equal(fakeDepartment.Fax, depment.Fax);
+            Assert.Equal(fakeDepartment.Url, depment.Web_Address);
         }
     }
 }
