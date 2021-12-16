@@ -188,7 +188,7 @@ namespace ImportExcel
                         break;
 
                     case "學制":
-                        AddDeppartment_Det(dataRow, headerRow);
+                        AddEduSystem(dataRow, headerRow);
                         break;
 
                     case "系聘教師":
@@ -370,7 +370,7 @@ namespace ImportExcel
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
-        private void AddDeppartment_Det(IRow datarow, IRow headerRow)
+        private void AddEduSystem(IRow datarow, IRow headerRow)
         {
             var newEduSystem = new AddEduSystemDto()
             {
