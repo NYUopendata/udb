@@ -20,5 +20,6 @@ namespace ImportExcel.UlistInputModel.AppService
         bool AddCollege(AddCollegeDto college);
         void AddUnit(AddUnitDto unit);
         bool AddDepartment(AddDepartmentDto department);
+        bool AddEduSystem(AddEduSystemDto edusystem);
     }
 }

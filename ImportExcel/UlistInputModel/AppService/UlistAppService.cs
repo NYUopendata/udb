@@ -190,5 +190,44 @@ namespace ImportExcel.UlistInputModel.AppService
             }
             return false;
         }
+
+        public bool AddEduSystem(AddEduSystemDto edusystem)
+        {
+            if (UniversityList.ContainsKey(edusystem.ExternalId))
+            {
+                var un = UniversityList[edusystem.ExternalId];
+                if (un.CollegeList.ContainsKey(edusystem.CollegeId))
+                {
+                    var deps = un.CollegeList[edusystem.CollegeId].DepartmentList;
+                    if (deps.ContainsKey(edusystem.ExternalDepartmentId))
+                    {
+                        var systems = deps[edusystem.ExternalDepartmentId].SystemList;
+                        if(!systems.Any(x=>x.System_id.Equals(edusystem.EduSystemId)&&x.Class_Name.Equals(edusystem.ClassName)))
+                        {
+                            var system = new Educationalsystem()
+                            {
+                                CUSTOMIEZ_UNIVERSITY_ID=edusystem.ExternalId,
+                                UniversityName=edusystem.UniversityName,
+                                CUSTOMIEZ_COLLEGE_ID=edusystem.CollegeId,
+                                CollegeName=edusystem.CollegeName,
+                                CUSTOMIEZ_DEPARTMENT_ID=edusystem.ExternalDepartmentId,
+                                DepartmentName=edusystem.DepartmentName,
+                                System_id=edusystem.EduSystemId,
+                                System_Name=edusystem.EduSystemName,
+                                Class_Name=edusystem.ClassName,
+                                Required_Credit=decimal.Parse(edusystem.RequiredCredit),
+                                Required_Year=decimal.Parse(edusystem.RequiredYear),
+                                Max_Required_Year=decimal.Parse(edusystem.MaxRequiredYear),
+                                Stop=edusystem.Status,
+                                Comment=edusystem.Comment
+                            };
+                            systems.Add(system);
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
     }
 }

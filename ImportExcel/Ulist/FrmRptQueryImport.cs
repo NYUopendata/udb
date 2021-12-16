@@ -372,77 +372,29 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void AddDeppartment_Det(IRow datarow, IRow headerRow)
         {
-            Educationalsystem objedu = new Educationalsystem();
-            string School = string.Empty;
-            string Collegeid = string.Empty;
-            string Departmentid = string.Empty;
-            objedu.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            objedu.UniversityName= GetCellValue(datarow, headerRow, "學校名稱");
-            objedu.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
-            objedu.CollegeName = GetCellValue(datarow, headerRow, "學院名稱");
-            objedu.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
-            objedu.DepartmentName = GetCellValue(datarow, headerRow, "學系名稱");
-            if (DATA_SOURCE=="HEDB")
-                objedu.System_id = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼"));
-            else
-                objedu.System_id = Public.GetSchoolSystembyDataBaseCode(GetCellValue(datarow, headerRow, "資料來源學制代碼"));
-            objedu.Class_Name = GetCellValue(datarow, headerRow, "班別名稱");
-            objedu.System_Name = GetCellValue(datarow, headerRow, "學制名稱");
-            try
+            var newEduSystem = new AddEduSystemDto()
             {
-                objedu.Required_Credit = decimal.Parse(GetCellValue(datarow, headerRow, "畢業學分"));
-            }
-            catch (Exception ex)
-            {
-            }
-            objedu.Required_Year = decimal.Parse(GetCellValue(datarow, headerRow, "一般修業年限"));
-            objedu.Max_Required_Year = decimal.Parse(GetCellValue(datarow, headerRow, "最高修業年限"));
-            string strSystemStatus = GetCellValue(datarow, headerRow, "學制狀態");
-            switch (strSystemStatus)
-            {
-                case "正常":
-                    objedu.Stop = "Y";
-                    break;
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                UniversityName = GetCellValue(datarow, headerRow, "學校名稱"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "學院名稱"),
+                ExternalDepartmentId = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼"),
+                DepartmentName = GetCellValue(datarow, headerRow, "學系名稱"),
+                EduSystemId = Public.GetSchoolSystembyID(GetCellValue(datarow, headerRow, "學制代碼")),
+                EduSystemName = GetCellValue(datarow, headerRow, "學制名稱"),
+                ClassName = GetCellValue(datarow, headerRow, "班別名稱"),
+                RequiredCredit = GetCellValue(datarow, headerRow, "畢業學分"),
+                RequiredYear = GetCellValue(datarow, headerRow, "一般修業年限"),
+                MaxRequiredYear = GetCellValue(datarow, headerRow, "最高修業年限"),
+                Status = GetCellValue(datarow, headerRow, "學制狀態"),
+                Comment = GetCellValue(datarow, headerRow, "補充說明")
 
-                case "停招":
-                    objedu.Stop = "N";
-                    break;
-
-                default:
-                    objedu.Stop = strSystemStatus;
-                    break;
-            }
-            objedu.Comment = GetCellValue(datarow, headerRow, "補充說明");
-
-            bool SystemNotFind = false;
-            if (!string.IsNullOrEmpty(objedu.CUSTOMIEZ_UNIVERSITY_ID))
+            };
+            bool isAdded=app.AddEduSystem(newEduSystem);
+            if (!isAdded)
             {
-                if (app.UniversityList.Any(x => x.Key.Equals(objedu.CUSTOMIEZ_UNIVERSITY_ID)))
-                {
-                    if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objedu.CUSTOMIEZ_COLLEGE_ID)))
-                    {
-                        if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objedu.CUSTOMIEZ_DEPARTMENT_ID)))
-                        {
-                            if (app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID]
-                        .SystemList.Any(system => system.System_id.Equals(objedu.System_id) && system.Class_Name.Equals(objedu.Class_Name)))
-                            {
-                                objedu.Comment = "重複資料列";
-                                AddErrorSchoolSystemRow(objedu);
-                                SystemNotFind = true;
-                            }
-                            else
-                            {
-                                app.UniversityList[objedu.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objedu.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objedu.CUSTOMIEZ_DEPARTMENT_ID].SystemList.Add(objedu);
-                                SystemNotFind = true;
-                            }
-                        }
-                    }
-                }
-            }
-            if (!SystemNotFind)
-            {
-                objedu.Comment = "無法匯入資料列";
-                AddErrorSchoolSystemRow(objedu);
+                newEduSystem.Comment = "無法匯入資料列";
+                AddErrorSchoolSystemRow(newEduSystem);
             }
         }
 
@@ -1131,27 +1083,27 @@ namespace ImportExcel
 
         public DataTable InsertSchoolSystemDataTable { get; set; }
 
-        public void AddErrorSchoolSystemRow(Educationalsystem System)
+        public void AddErrorSchoolSystemRow(AddEduSystemDto System)
         {
             if (InsertErrorSchoolSystemDataTable is null)
                 InsertErrorSchoolSystemDataTable = UlistDataTable.ErrorSchoolSystem();
             DataRow drnew = InsertErrorSchoolSystemDataTable.NewRow();
-            drnew["DET_WRONG_KEY"] = System.SchoolSystemKey;
+            drnew["DET_WRONG_KEY"] = string.Empty;
             drnew["DET_WRONG_SERIAL_KEY"] = 1;
             drnew["DATA_SOURCE"] = DATA_SOURCE;
-            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = System.CUSTOMIEZ_UNIVERSITY_ID;
+            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = System.ExternalId;
             drnew["UniversityName"] = System.UniversityName;
-            drnew["CUSTOMIEZ_COLLEGE_ID"] = System.CUSTOMIEZ_COLLEGE_ID;
+            drnew["CUSTOMIEZ_COLLEGE_ID"] = System.CollegeId;
             drnew["CollegeName"] = System.CollegeName;
-            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = System.CUSTOMIEZ_DEPARTMENT_ID;
+            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = System.ExternalDepartmentId;
             drnew["DepartmentName"] = System.DepartmentName;
-            drnew["DEP_DET_ID"] = System.System_id;
-            drnew["DEP_CLASS_NAME"] = System.Class_Name;
-            drnew["DEP_DET_NAME"] = System.System_Name;
-            drnew["STATUS"] = System.Stop;
-            drnew["REQUIRED_CREDIT"] = System.Required_Credit;
-            drnew["MAX_REQUIRED_YEAR"] = System.Max_Required_Year;
-            drnew["REQUIRED_YEAR"] = System.Required_Year;
+            drnew["DEP_DET_ID"] = System.EduSystemId;
+            drnew["DEP_CLASS_NAME"] = System.ClassName;
+            drnew["DEP_DET_NAME"] = System.EduSystemName;
+            drnew["STATUS"] = System.Status;
+            drnew["REQUIRED_CREDIT"] = System.RequiredCredit;
+            drnew["MAX_REQUIRED_YEAR"] = System.MaxRequiredYear;
+            drnew["REQUIRED_YEAR"] = System.RequiredYear;
             drnew["COMMENT"] = System.Comment;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();

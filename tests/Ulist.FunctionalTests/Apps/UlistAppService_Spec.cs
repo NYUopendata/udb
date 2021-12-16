@@ -269,5 +269,64 @@ namespace Ulist.FunctionalTests.Apps
             Assert.Equal(fakeDepartment.Fax, depment.Fax);
             Assert.Equal(fakeDepartment.Url, depment.Web_Address);
         }
+
+        [Fact]
+        public void test_AddEduSystem_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            _app.AddCollege(FakeUlistFile.GetCollegeRow());
+            _app.AddDepartment(FakeUlistFile.GetDepartmentRow());
+            var fakeEdusystem = FakeUlistFile.GetEduSystemRow();
+            var eduSystems = _app.UniversityList
+               .Where(x => x.Key == fakeEdusystem.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList
+               .Where(x => x.Key == fakeEdusystem.CollegeId)
+               .FirstOrDefault()
+               .Value
+               .DepartmentList.Where(x=>x.Key==fakeEdusystem.ExternalDepartmentId)
+               .FirstOrDefault().Value.SystemList;
+
+            _app.AddEduSystem(fakeEdusystem);
+
+            Assert.True(eduSystems.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddEduSystem_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            _app.AddCollege(FakeUlistFile.GetCollegeRow());
+            _app.AddDepartment(FakeUlistFile.GetDepartmentRow());
+            var fakeEdusystem = FakeUlistFile.GetEduSystemRow();
+            var eduSystems = _app.UniversityList
+               .Where(x => x.Key == fakeEdusystem.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .CollegeList
+               .Where(x => x.Key == fakeEdusystem.CollegeId)
+               .FirstOrDefault()
+               .Value
+               .DepartmentList.Where(x => x.Key == fakeEdusystem.ExternalDepartmentId)
+               .FirstOrDefault().Value.SystemList;
+
+            _app.AddEduSystem(fakeEdusystem);
+            var system = eduSystems.FirstOrDefault();
+
+            Assert.Equal(fakeEdusystem.ExternalId, system.CUSTOMIEZ_UNIVERSITY_ID);
+            Assert.Equal(fakeEdusystem.UniversityName, system.UniversityName);
+            Assert.Equal(fakeEdusystem.CollegeId, system.CUSTOMIEZ_COLLEGE_ID);
+            Assert.Equal(fakeEdusystem.CollegeName, system.CollegeName);
+            Assert.Equal(fakeEdusystem.ExternalDepartmentId, system.CUSTOMIEZ_DEPARTMENT_ID);
+            Assert.Equal(fakeEdusystem.DepartmentName, system.DepartmentName);
+            Assert.Equal(fakeEdusystem.ClassName, system.Class_Name);
+            Assert.Equal(fakeEdusystem.EduSystemId, system.System_id);
+            Assert.Equal(fakeEdusystem.EduSystemName, system.System_Name);
+            Assert.Equal(fakeEdusystem.RequiredYear, system.Required_Year.ToString());
+            Assert.Equal(fakeEdusystem.MaxRequiredYear, system.Max_Required_Year.ToString());
+            Assert.Equal(fakeEdusystem.Status, system.Stop);
+            Assert.Equal(fakeEdusystem.Comment, system.Comment);
+        }
     }
 }

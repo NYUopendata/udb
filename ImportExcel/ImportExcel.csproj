@@ -1089,6 +1089,7 @@
     <Compile Include="Ulist\Contracts\AddCollegeDto.cs" />
     <Compile Include="Ulist\Contracts\AddDepartmentDto.cs" />
     <Compile Include="Ulist\Contracts\AddDetailDto.cs" />
+    <Compile Include="Ulist\Contracts\AddEduSystemDto.cs" />
     <Compile Include="Ulist\Contracts\AddUnitDto.cs" />
     <Compile Include="Ulist\Contracts\AddUniversityDto.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />

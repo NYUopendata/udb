@@ -105,5 +105,26 @@ namespace Ulist.FunctionalTests.Builder
                 FaxExtension= "無分機號碼",
                 Url= "https://edu.nccu.edu.tw/"
             };
+
+        internal static AddEduSystemDto GetEduSystemRow()
+            => new AddEduSystemDto()
+            {
+                Year="110",
+                ExternalId="0001",
+                UniversityName= "國立政治大學",
+                CollegeId="9",
+                CollegeName= "教育學院",
+                ExternalDepartmentId="71",
+                ISCEDId= "01111001",
+                DepartmentName= "教育學系",
+                ClassName="",
+                EduSystemId="RB1",
+                EduSystemName="學士班",
+                RequiredCredit="128",
+                RequiredYear="4",
+                MaxRequiredYear="8",
+                Status="Y",
+                Comment="說明"
+            };
     }
 }
