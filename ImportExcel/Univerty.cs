@@ -146,12 +146,9 @@ namespace ImportExcel
         /// <summary>
         /// 行政單位及其他學術單位
         /// </summary>
-        private Dictionary<string, Unit> _UnitList;
+        private List<Unit> _unitList;
 
-        public Dictionary<string, Unit> UnitList
-        {
-            get { return _UnitList; }
-        }
+        public IEnumerable<Unit> UnitList => _unitList.AsReadOnly();
 
         /// <summary>
         /// 學院
@@ -180,7 +177,7 @@ namespace ImportExcel
             _employeeList = new List<Teacher>();
             Details = new List<Detail>();
             _CollegeList = new Dictionary<string, College>();
-            _UnitList = new Dictionary<string, Unit>();
+            _unitList = new List<Unit>();
         }
 
         public void AddDetail(Detail obj)
@@ -199,9 +196,10 @@ namespace ImportExcel
             _CollegeList.Add(id, _College);
         }
 
-        public void AddUnit(string id, Unit _Unit)
+        public void AddUnit(Unit unit)
         {
-            _UnitList.Add(id, _Unit);
+            if(_unitList.Any(x=>x.CUSTOMIEZ_UNIT_ID==unit.CUSTOMIEZ_UNIT_ID)==false)
+            _unitList.Add(unit);
         }
     }
 

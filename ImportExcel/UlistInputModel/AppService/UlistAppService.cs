@@ -37,7 +37,7 @@ namespace ImportExcel.UlistInputModel.AppService
             => UniversityList.ContainsKey(externalId);
 
         public bool IsExistUnit(string externalId, string unitId)
-            => IsExistUniversity(externalId) && UniversityList[externalId].UnitList.ContainsKey(unitId);
+            => IsExistUniversity(externalId) && UniversityList[externalId].UnitList.Any(x=>x.CUSTOMIEZ_UNIT_ID==unitId);
 
         public bool IsExistCollege(string externalId, string collegeId)
             => IsExistUniversity(externalId) &&
@@ -175,7 +175,7 @@ namespace ImportExcel.UlistInputModel.AppService
                 INDEPENDENT_ENGAGE=YesOrNo.FromString( unit.IsInDependentEngage),
                 INDEPENDENT_RESEARCH=YesOrNo.FromString( unit.IsIndependentResearch)
             };
-            UniversityList[unit.ExternalId].UnitList.Add(unit.UnitId, newUnit);
+            UniversityList[unit.ExternalId].AddUnit(newUnit);
         }
 
         public bool AddDepartment(AddDepartmentCommand department)

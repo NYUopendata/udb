@@ -1154,7 +1154,7 @@ namespace ImportExcel
                 int UniversityCount = objList.Count;
                 int DetailCount = objList.Values.Sum(x => x.Details.Count);
                 int AreaCount = objList.Values.Sum(x => x.Locations.Count());
-                int UnitCount = objList.Values.Sum(x => x.UnitList.Count);
+                int UnitCount = objList.Values.Sum(x => x.UnitList.Count());
                 int UniversityTeacherCount = objList.Values.Sum(x => x.EmployeeList.Count()) * 2;
                 int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
 
@@ -1285,7 +1285,7 @@ namespace ImportExcel
 
                     #region 一級行政單位、一級學術單位及各類中心
 
-                    foreach (Unit objunit in objuni.UnitList.Values)
+                    foreach (Unit objunit in objuni.UnitList)
                     {
                         objunit.UnitKey = GetKey(DatakeyList);
                         string UnitKey = string.Empty;

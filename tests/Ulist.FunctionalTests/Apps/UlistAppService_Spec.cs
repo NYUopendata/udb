@@ -181,7 +181,7 @@ namespace Ulist.FunctionalTests.Apps
 
             _app.AddUnit(fakeUnit);
 
-            Assert.True(units.Count > 0);
+            Assert.True(units.Count() > 0);
         }
 
         [Fact]
@@ -196,7 +196,7 @@ namespace Ulist.FunctionalTests.Apps
                .UnitList;
 
             _app.AddUnit(fakeUnit);
-            var unit = units.FirstOrDefault().Value;
+            var unit = units.FirstOrDefault();
 
             Assert.Equal(fakeUnit.ExternalId, unit.CUSTOMIEZ_UNIVERSITY_ID);
             Assert.Equal(fakeUnit.UnitId, unit.CUSTOMIEZ_UNIT_ID);
