@@ -1156,13 +1156,13 @@ namespace ImportExcel
                 int AreaCount = objList.Values.Sum(x => x.Locations.Count());
                 int UnitCount = objList.Values.Sum(x => x.UnitList.Count());
                 int UniversityTeacherCount = objList.Values.Sum(x => x.EmployeeList.Count()) * 2;
-                int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
+                int CollegeCount = objList.Values.Sum(x => x.Colleges.Count());
 
-                int CollegeTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.TeacherList.Count)) * 2;
-                int DepartmentCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Count));
+                int CollegeTeacherCount = objList.Values.Sum(x => x.Colleges.Sum(c => c.Employees.Count())) * 2;
+                int DepartmentCount = objList.Values.Sum(x => x.Colleges.Sum(c => c.Departments.Count()));
                 int CollegeDepartmentRelation = CollegeCount * DepartmentCount;
-                int DepartmentTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.TeacherList.Count))) * 2;
-                int SchoolSystemCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.DepartmentList.Values.Sum(d => d.SystemList.Count)));
+                int DepartmentTeacherCount = objList.Values.Sum(x => x.Colleges.Sum(c => c.Departments.Sum(d => d.Employees.Count))) * 2;
+                int SchoolSystemCount = objList.Values.Sum(x => x.Colleges.Sum(c => c.Departments.Sum(d => d.SystemList.Count())));
 
                 int TotalDataCount = UniversityCount + DetailCount + AreaCount + UnitCount + UniversityTeacherCount + CollegeCount + CollegeTeacherCount + DepartmentCount + DepartmentTeacherCount + SchoolSystemCount + CollegeDepartmentRelation;
 
@@ -1313,11 +1313,11 @@ namespace ImportExcel
                     #region 學院與學系單位
 
                     ///學校無任何學院
-                    if (objuni.CollegeList.Count == 0)
+                    if (objuni.Colleges.Count() == 0)
                     {
                         AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_COLLEGE", "U_COLLEGE", "ERROR_COL", "學校無任何學院");
                     }
-                    foreach (College objcol in objuni.CollegeList.Values)
+                    foreach (College objcol in objuni.Colleges)
                     {
                         objcol.CollegeKey = GetKey(DatakeyList);
                         string colkey = string.Empty;
@@ -1325,7 +1325,7 @@ namespace ImportExcel
                         bool ColNonmanager = false;
                         #region 學院主管與學院聘任教師
 
-                        foreach (Teacher colTea in objcol.TeacherList)
+                        foreach (Teacher colTea in objcol.Employees)
                         {
                             colTea.Id = GetKey(DatakeyList);
                             string colTeakey = string.Empty;
@@ -1378,11 +1378,11 @@ namespace ImportExcel
                         }
 
                         ///學院無任何學系
-                        if (objcol.DepartmentList.Count == 0)
+                        if (objcol.Departments.Count() == 0)
                             AddErrorMessageRow(UniversityKey, objcol.CollegeKey, "SYS_B_COLLEGE_GROUP", "U_DEPARTMENT", "ERROR_COL_D", "學院無任何學系");
                         #region 學系
                         bool totalDepartmentIsNotRecruit = false;
-                        foreach (Department dep in objcol.DepartmentList.Values)
+                        foreach (Department dep in objcol.Departments)
                         {
                             #region 學系基本資料
                             dep.DepartmentKey = GetKey(DatakeyList);
@@ -1412,7 +1412,7 @@ namespace ImportExcel
                             #region 學系主管及教師
 
                             bool DepNonManager = true;
-                            foreach (Teacher tea in dep.TeacherList)
+                            foreach (Teacher tea in dep.Employees)
                             {
                                 tea.Id = GetKey(DatakeyList);
                                 string TeaKey = string.Empty;
@@ -1489,7 +1489,7 @@ namespace ImportExcel
                                 }
                             }
                             ///學系無任何學制
-                            if (dep.SystemList.Count == 0)
+                            if (dep.SystemList.Count() == 0)
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP", "學系無任何學制");
 
                             #endregion 學制

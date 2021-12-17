@@ -36,44 +36,12 @@ namespace ImportExcel.UlistInputModel.AppService
         public bool IsExistUniversity(string externalId)
             => UniversityList.ContainsKey(externalId);
 
-        public bool IsExistCollege(string externalId, string collegeId)
-            => IsExistUniversity(externalId) &&
-            UniversityList[externalId].CollegeList.ContainsKey(collegeId);
-
-        public bool IsExistDepartment(string externalId, string collegeId, string departmentId)
-            => IsExistCollege(externalId, collegeId) &&
-            UniversityList[externalId]
-                .CollegeList[collegeId]
-                .DepartmentList.ContainsKey(departmentId);
-
-        public bool IsExistEduSystem(string externalId, string collegeId, string departmentId, string systemId, string className)
-            => IsExistDepartment(externalId, collegeId, departmentId) &&
-            UniversityList[externalId]
-            .CollegeList[collegeId]
-            .DepartmentList[departmentId]
-            .SystemList
-            .Any(x => x.System_id == systemId && x.Class_Name == className);
-
         public bool IsExistAdminEmployee(string externalId, string teacherId)
             => IsExistUniversity(externalId) &&
                  UniversityList[externalId].EmployeeList.Any(x => x.Information.TeacherId == teacherId);
 
-        public bool IsExistCollegeEmployee(string externalId, string collegeId, string teacherId)
-            => IsExistCollege(externalId, collegeId) &&
-            UniversityList[externalId].CollegeList[collegeId].TeacherList.Any(x => x.Information.TeacherId == teacherId);
-
-        public bool IsExistDepartmentEmployee(string externalId, string collegeId,string departmentId, string teacherId)
-            => IsExistDepartment(externalId, collegeId,departmentId) &&
-            UniversityList[externalId].CollegeList[collegeId].DepartmentList[departmentId].TeacherList.Any(x => x.Information.TeacherId == teacherId);
-
         public Univerty GetUniversity(string externalId)
             => UniversityList[externalId];
-
-        public College GetCollege(string externalId, string colllegeId) 
-            => GetUniversity(externalId)?.CollegeList[colllegeId];
-
-        public Department GetDepartment(string externalId, string collegeId, string departmentId)
-            => GetCollege(externalId, collegeId)?.DepartmentList[departmentId];
 
         public void AddUniversity(AddUniversityCommand university)
         {
@@ -140,15 +108,13 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public bool AddCollege(AddCollegeCommand college)
         {
-            if (IsExistCollege(college.ExternalId, college.CollegeId))
-                return false;
             var newCollege = new College()
             {
                 CUSTOMIEZ_UNIVERSITY_ID = college.ExternalId
                 ,CUSTOMIEZ_COLLEGE_ID = college.CollegeId
                 ,Name = college.CollegeName
             };
-            UniversityList[college.ExternalId].AddCollege(college.CollegeId, newCollege);
+            UniversityList[college.ExternalId].AddCollege(newCollege);
             return true;
         }
 
@@ -175,10 +141,7 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public bool AddDepartment(AddDepartmentCommand department)
         {
-            if (IsExistDepartment(department.ExternalId, department.CollegeId, department.ExternalDepartmentId))
-                return false;
             var un =UniversityList[department.ExternalId];
-            var dep = un.CollegeList[department.CollegeId].DepartmentList;
             var newDep = new Department()
                         {
                             CUSTOMIEZ_UNIVERSITY_ID = department.ExternalId,
@@ -194,17 +157,13 @@ namespace ImportExcel.UlistInputModel.AppService
                             Fax = department.Fax,
                             Web_Address = department.Url
                         };
-            dep.Add(department.ExternalDepartmentId, newDep);
+            un.AddDepartment(newDep);
             return true;
         }
 
         public bool AddEduSystem(AddEduSystemCommand edusystem)
         {
-            if (IsExistEduSystem(edusystem.ExternalId, edusystem.CollegeId, edusystem.ExternalDepartmentId, edusystem.EduSystemId,edusystem.ClassName))
-                return false;
             var un = UniversityList[edusystem.ExternalId];
-            var deps = un.CollegeList[edusystem.CollegeId].DepartmentList;
-            var systems = deps[edusystem.ExternalDepartmentId].SystemList;
             var system = new Educationalsystem()
                             {
                                 CUSTOMIEZ_UNIVERSITY_ID=edusystem.ExternalId,
@@ -222,20 +181,9 @@ namespace ImportExcel.UlistInputModel.AppService
                                 Stop=edusystem.Status,
                                 Comment=edusystem.Comment
                             };
-            systems.Add(system);
+            un.AddEduSustem(system);
             return true;
         }
-        public void AddTeacher(string externalId, Teacher teacher)
-    => GetUniversity(externalId).AddTeacher(teacher);
-
-        public void AddTeacher(string externalId, string collegeId, Teacher teacher)
-            => GetCollege(externalId, collegeId)
-            .TeacherList
-            .Add(teacher);
-
-        public void AddTeacher(string externalId, string collegeId, string departmentId, Teacher teacher) => GetDepartment(externalId, collegeId, departmentId)
-            .TeacherList
-            .Add(teacher);
 
         public ErrorRow<Teacher> AddManager(AddAdminManagerCommand adminManager)
         {
@@ -257,10 +205,7 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = adminManager.ExternalId;
             teacher.UnitId = adminManager.UnitId;
             teacher.UnitName = adminManager.UnitName;
-            if (IsExistAdminEmployee(adminManager.ExternalId, adminManager.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-            AddTeacher(adminManager.ExternalId,teacher);
-            return ErrorRow<Teacher>.Done(teacher);
+            return UniversityList[adminManager.ExternalId].AddTeacher(Objective.Unit,teacher);
         }
 
         public ErrorRow<Teacher> AddTeacher(AddAdminTeacherCommand adminTeacher)
@@ -284,12 +229,7 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = adminTeacher.ExternalId;
             teacher.UnitId = adminTeacher.UnitId;
             teacher.UnitName = adminTeacher.UnitName;
-
-            if (IsExistAdminEmployee(adminTeacher.ExternalId, adminTeacher.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-
-            AddTeacher(adminTeacher.ExternalId, teacher);
-            return ErrorRow<Teacher>.Done(teacher);
+            return UniversityList[adminTeacher.ExternalId].AddTeacher(Objective.Unit, teacher);
         }
 
         public ErrorRow<Teacher> AddManager(AddCollegeManagerCommand collegeManager)
@@ -313,12 +253,7 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeId = collegeManager.CollegeId;
             teacher.CollegeName = collegeManager.CollegeName;
 
-            teacher.UpdateAgent(collegeManager.IsAgency, collegeManager.Agent);
-            if (IsExistCollegeEmployee(collegeManager.ExternalId, collegeManager.CollegeId, collegeManager.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-
-            AddTeacher(collegeManager.ExternalId, collegeManager.CollegeId,teacher);
-            return ErrorRow<Teacher>.Done(teacher);
+            return UniversityList[collegeManager.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
         public ErrorRow<Teacher> AddTeacher(AddCollegeTeacherCommand collegeTeacher)
@@ -342,11 +277,7 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeId = collegeTeacher.CollegeId;
             teacher.CollegeName = collegeTeacher.CollegeName;
 
-            if (IsExistCollegeEmployee(collegeTeacher.ExternalId, collegeTeacher.CollegeId, collegeTeacher.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-
-            AddTeacher(collegeTeacher.ExternalId, collegeTeacher.CollegeId, teacher);
-            return ErrorRow<Teacher>.Done(teacher); ;
+            return UniversityList[collegeTeacher.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
         public ErrorRow<Teacher> AddManager(AddDepartmentManagerCommand departmentManager)
@@ -372,10 +303,7 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalDepartmentId = departmentManager.ExternalDepartmentId;
             teacher.DepartmentName = departmentManager.DepartmentName;
 
-            if (IsExistDepartmentEmployee(departmentManager.ExternalId, departmentManager.CollegeId, departmentManager.ExternalDepartmentId, departmentManager.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-            AddTeacher(departmentManager.ExternalId, departmentManager.CollegeId, departmentManager.ExternalDepartmentId, teacher);
-            return ErrorRow<Teacher>.Done(teacher);
+            return UniversityList[departmentManager.ExternalId].AddTeacher(Objective.Department, teacher);
         }
 
         public ErrorRow<Teacher> AddTeacher(AddDepartmentTeacherCommand departmentTeacher)
@@ -400,11 +328,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeName = departmentTeacher.CollegeName;
             teacher.ExternalDepartmentId = departmentTeacher.ExternalDepartmentId;
             teacher.DepartmentName = departmentTeacher.DepartmentName;
-            if (IsExistDepartmentEmployee(departmentTeacher.ExternalId, departmentTeacher.CollegeId, departmentTeacher.ExternalDepartmentId, departmentTeacher.TeacherId))
-                return ErrorRow<Teacher>.CreateError(teacher);
-            
-            AddTeacher(departmentTeacher.ExternalId, departmentTeacher.CollegeId, departmentTeacher.ExternalDepartmentId, teacher);
-            return ErrorRow<Teacher>.Done(teacher);
+
+            return UniversityList[departmentTeacher.ExternalId].AddTeacher(Objective.Department, teacher);
         }
     }
 }

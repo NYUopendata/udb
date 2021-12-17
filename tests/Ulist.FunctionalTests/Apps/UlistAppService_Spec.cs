@@ -142,11 +142,11 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeCollege.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList;
+               .Colleges;
 
             _app.AddCollege(fakeCollege);
 
-            Assert.True(colleges.Count > 0);
+            Assert.True(colleges.Count() > 0);
         }
 
         [Fact]
@@ -158,10 +158,10 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeCollege.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList;
+               .Colleges;
 
             _app.AddCollege(fakeCollege);
-            var college = colleges.FirstOrDefault().Value;
+            var college = colleges.FirstOrDefault();
 
             Assert.Equal(fakeCollege.ExternalId, college.CUSTOMIEZ_UNIVERSITY_ID);
             Assert.Equal(fakeCollege.CollegeId, college.CUSTOMIEZ_COLLEGE_ID);
@@ -223,15 +223,14 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeDepartment.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList
-               .Where(x=>x.Key==fakeDepartment.CollegeId)
+               .Colleges
+               .Where(x=>x.CUSTOMIEZ_COLLEGE_ID==fakeDepartment.CollegeId)
                .FirstOrDefault()
-               .Value
-               .DepartmentList;
+               .Departments;
 
             _app.AddDepartment(fakeDepartment);
 
-            Assert.True(departments.Count > 0);
+            Assert.True(departments.Count() > 0);
         }
 
         [Fact]
@@ -244,14 +243,13 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeDepartment.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList
-               .Where(x => x.Key == fakeDepartment.CollegeId)
+               .Colleges
+               .Where(x => x.CUSTOMIEZ_COLLEGE_ID == fakeDepartment.CollegeId)
                .FirstOrDefault()
-               .Value
-               .DepartmentList;
+               .Departments;
 
             _app.AddDepartment(fakeDepartment);
-            var depment = departments.FirstOrDefault().Value;
+            var depment = departments.FirstOrDefault();
 
             Assert.Equal(fakeDepartment.ExternalId, depment.CUSTOMIEZ_UNIVERSITY_ID);
             Assert.Equal(fakeDepartment.CollegeId, depment.CUSTOMIEZ_COLLEGE_ID);
@@ -278,16 +276,16 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeEdusystem.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList
-               .Where(x => x.Key == fakeEdusystem.CollegeId)
+               .Colleges
+               .Where(x => x.CUSTOMIEZ_COLLEGE_ID== fakeEdusystem.CollegeId)
                .FirstOrDefault()
-               .Value
-               .DepartmentList.Where(x=>x.Key==fakeEdusystem.ExternalDepartmentId)
-               .FirstOrDefault().Value.SystemList;
+               .Departments.Where(x=>x.CUSTOMIEZ_DEPARTMENT_ID==fakeEdusystem.ExternalDepartmentId)
+               .FirstOrDefault()
+               .SystemList;
 
             _app.AddEduSystem(fakeEdusystem);
 
-            Assert.True(eduSystems.Count > 0);
+            Assert.True(eduSystems.Count() > 0);
         }
 
         [Fact]
@@ -301,12 +299,12 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeEdusystem.ExternalId)
                .FirstOrDefault()
                .Value
-               .CollegeList
-               .Where(x => x.Key == fakeEdusystem.CollegeId)
+               .Colleges
+               .Where(x => x.CUSTOMIEZ_COLLEGE_ID == fakeEdusystem.CollegeId)
                .FirstOrDefault()
-               .Value
-               .DepartmentList.Where(x => x.Key == fakeEdusystem.ExternalDepartmentId)
-               .FirstOrDefault().Value.SystemList;
+               .Departments.Where(x => x.CUSTOMIEZ_DEPARTMENT_ID == fakeEdusystem.ExternalDepartmentId)
+               .FirstOrDefault()
+               .SystemList;
 
             _app.AddEduSystem(fakeEdusystem);
             var system = eduSystems.FirstOrDefault();

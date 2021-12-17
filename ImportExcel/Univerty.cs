@@ -20,6 +20,11 @@ namespace ImportExcel
         副學士 = 3
     }
 
+    public enum Objective
+    {
+        None,Unit,College,Department
+    }
+
     /// <summary>
     /// 學校
     /// </summary>
@@ -153,12 +158,9 @@ namespace ImportExcel
         /// <summary>
         /// 學院
         /// </summary>
-        private Dictionary<string, College> _CollegeList;
+        private List<College> _colleges;
 
-        public Dictionary<string, College> CollegeList
-        {
-            get { return _CollegeList; }
-        }
+        public IEnumerable<College> Colleges => _colleges.AsReadOnly();
 
         /// <summary>
         /// 教師
@@ -166,17 +168,12 @@ namespace ImportExcel
         public IEnumerable<Teacher> EmployeeList=>_employeeList.AsReadOnly();
         private List<Teacher> _employeeList;
 
-        public void AddTeacher(Teacher _Teacher)
-        {
-            _employeeList.Add(_Teacher);
-        }
-
         public Univerty()
         {
             _locations = new List<Location>();
             _employeeList = new List<Teacher>();
             Details = new List<Detail>();
-            _CollegeList = new Dictionary<string, College>();
+            _colleges = new List<College>();
             _unitList = new List<Unit>();
         }
 
@@ -191,15 +188,71 @@ namespace ImportExcel
                 _locations.Add(area);
         }
 
-        public void AddCollege(string id, College _College)
+        public void AddCollege(College college)
         {
-            _CollegeList.Add(id, _College);
+            if(_colleges.Any(x=>x.CUSTOMIEZ_COLLEGE_ID==college.CUSTOMIEZ_COLLEGE_ID)==false)
+                _colleges.Add(college);
+        }
+
+        public void AddDepartment(Department department)
+        {
+            var college = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == department.CUSTOMIEZ_COLLEGE_ID).FirstOrDefault();
+            if (college != null)
+                college.AddDepartment(department);
+        }
+
+        public void AddEduSustem(Educationalsystem edu)
+        {
+            var department = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == edu.CUSTOMIEZ_COLLEGE_ID)
+              .FirstOrDefault()
+              .Departments.Where(x => x.CUSTOMIEZ_DEPARTMENT_ID == edu.CUSTOMIEZ_DEPARTMENT_ID)
+              .FirstOrDefault();
+            if(department!=null)
+            {
+                department.AddSystem(edu);
+            }
         }
 
         public void AddUnit(Unit unit)
         {
             if(_unitList.Any(x=>x.CUSTOMIEZ_UNIT_ID==unit.CUSTOMIEZ_UNIT_ID)==false)
             _unitList.Add(unit);
+        }
+
+        private ErrorRow<Teacher> AddAdminEmployee(Teacher teacher)
+        {
+            if (_employeeList.Any(x => x.Information.TeacherId == teacher.Information.TeacherId))
+                return ErrorRow<Teacher>.CreateError(teacher);
+            _employeeList.Add(teacher);
+            return ErrorRow<Teacher>.Done(teacher);
+        }
+
+        public ErrorRow<Teacher> AddCollegeEmployee(Teacher teacher)
+        {
+            var college=_colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == teacher.CollegeId).FirstOrDefault();
+            return college?.AddTeacher(teacher);
+        }
+
+        public ErrorRow<Teacher> AddDepartmentEmployee(Teacher teacher)
+        {
+            var college = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == teacher.CollegeId)
+                .FirstOrDefault();
+            return college.AddDepartmentTeacher(teacher);
+        }
+
+        public ErrorRow<Teacher> AddTeacher(Objective objective,Teacher teacher)
+        {
+            switch(objective)
+            {
+                case Objective.Unit:
+                    return AddAdminEmployee(teacher);
+                case Objective.College:
+                    return AddCollegeEmployee(teacher);
+                case Objective.Department:
+                    return AddDepartmentEmployee(teacher);
+                default:
+                    return null;
+            }
         }
     }
 
@@ -268,37 +321,41 @@ namespace ImportExcel
         /// <summary>
         /// 學系名單
         /// </summary>
-        private Dictionary<string, Department> _DepartmentList;
+        private List<Department> _departments;
 
-        public Dictionary<string, Department> DepartmentList
-        {
-            get { return _DepartmentList; }
-        }
+        public IEnumerable<Department> Departments => _departments.AsReadOnly();
 
         /// <summary>
         /// 教師名單
         /// </summary>
-        private List<Teacher> _TeacherList;
+        private List<Teacher> _employees;
 
-        public List<Teacher> TeacherList
-        {
-            get { return _TeacherList; }
-        }
+        public List<Teacher> Employees => _employees;
 
         public College()
         {
-            _DepartmentList = new Dictionary<string, Department>();
-            _TeacherList = new List<Teacher>();
+            _departments = new List<Department>();
+            _employees = new List<Teacher>();
         }
 
-        private void AddTeacher(Teacher _Teacher)
+        public ErrorRow<Teacher> AddTeacher(Teacher teacher)
         {
-            _TeacherList.Add(_Teacher);
+            if (_employees.Any(x => x.Information.TeacherId == teacher.Information.TeacherId))
+                return ErrorRow<Teacher>.CreateError(teacher);
+            _employees.Add(teacher);
+            return ErrorRow<Teacher>.Done(teacher);
         }
 
-        private void AddDepartment(string id, Department _Department)
+        public ErrorRow<Teacher> AddDepartmentTeacher(Teacher teacher)
         {
-            _DepartmentList.Add(id, _Department);
+            var department=_departments.Where(x => x.CUSTOMIEZ_DEPARTMENT_ID == teacher.ExternalDepartmentId).FirstOrDefault();
+            return department.AddTeacher(teacher);
+        }
+
+        public void AddDepartment(Department department)
+        {
+            if(_departments.Any(x=>x.CUSTOMIEZ_DEPARTMENT_ID==department.CUSTOMIEZ_DEPARTMENT_ID)==false)
+                _departments.Add(department);
         }
     }
 
@@ -450,8 +507,8 @@ namespace ImportExcel
     {
         public Department()
         {
-            _SystemList = new List<Educationalsystem>();
-            _TeacherList = new List<Teacher>();
+            _systemList = new List<Educationalsystem>();
+            _employees = new List<Teacher>();
             Realation = new Dictionary<string, string>();
         }
 
@@ -622,31 +679,30 @@ namespace ImportExcel
         /// <summary>
         /// 學制
         /// </summary>
-        private List<Educationalsystem> _SystemList;
+        private List<Educationalsystem> _systemList;
 
-        public List<Educationalsystem> SystemList
-        {
-            get { return _SystemList; }
-        }
+        public IEnumerable<Educationalsystem> SystemList=> _systemList.AsReadOnly(); 
 
         /// <summary>
         /// 教師
         /// </summary>
-        private List<Teacher> _TeacherList;
+        private List<Teacher> _employees;
 
-        public List<Teacher> TeacherList
+        public List<Teacher> Employees => _employees;
+
+        public ErrorRow<Teacher> AddTeacher(Teacher teacher)
         {
-            get { return _TeacherList; }
+            if (_employees.Any(x => x.Information.TeacherId == teacher.Information.TeacherId))
+                return ErrorRow<Teacher>.CreateError(teacher);
+            _employees.Add(teacher);
+            return ErrorRow<Teacher>.Done(teacher);
         }
 
-        private void AddTeacher(Teacher _Teacher)
+        public void AddSystem(Educationalsystem system)
         {
-            _TeacherList.Add(_Teacher);
-        }
-
-        private void AddSystem(Educationalsystem _System)
-        {
-            _SystemList.Add(_System);
+            if (_systemList.Any(x => x.CUSTOMIEZ_SYSTEM_ID == system.CUSTOMIEZ_SYSTEM_ID
+             && x.Class_Name==system.Class_Name)==false)
+                _systemList.Add(system);
         }
 
         private void AddSystem(string _System_id, string _System_Name, int _Required_Credit, int _Required_Year, int _TotalClass, Degree _Level)
@@ -660,7 +716,7 @@ namespace ImportExcel
                 TotalClass = _TotalClass,
                 Level = _Level
             };
-            _SystemList.Add(objSystem);
+            _systemList.Add(objSystem);
         }
     }
 
