@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using ImportExcel.UlistInputModel.Domain;
 using System.Collections.Immutable;
 using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.UlistInputModel.Domain.Entities;
 
 namespace ImportExcel.UlistInputModel.AppService
 {
@@ -127,22 +128,17 @@ namespace ImportExcel.UlistInputModel.AppService
         {
             if (!IsExistUniversity(area.ExternalId))
                 return;
-            var newArea = new Univerty_Area()
-            {
-                ExternalId = area.ExternalId
-                , ID = string.IsNullOrEmpty(area.AreaId)? Guid.NewGuid().ToString() : area.AreaId
-                , Name = area.AreaName
-                , Type = AreaType.FromString(area.AreaType)
-                , THIRD_DISTRICT = area.ThirdDistrict
-                , Area_id = area.PostCode
-                ,County=area.CountyId
-                ,Address=area.Address
-                ,Phone=Telecom.FromString(area.AreaPhoneNumber,area.PhoneNumber,area.PhoneExtension)
-                ,Area_Fax=area.AreaFaxNumber
-                ,Fax=area.AreaFax
-                ,Col_of_Leeter=area.LetterDeliveredTo
-            };
-            UniversityList[area.ExternalId].AddLocation(area.AreaId, newArea);
+
+            var newArea = Location.Create(
+                area.AreaId,
+                area.AreaName,
+                area.AreaType,
+                Address.FromString(area.CountyId,area.PostCode,area.ThirdDistrict,area.Address),
+                Telecom.FromString(area.AreaPhoneNumber,area.PhoneNumber,area.PhoneExtension),
+                Telecom.FromString(area.AreaFaxNumber,area.FaxNumber,area.FaxExtension),
+                area.LetterDeliveredTo
+                );
+            UniversityList[area.ExternalId].AddLocation(newArea);
         }
 
         public bool AddCollege(AddCollegeCommand college)

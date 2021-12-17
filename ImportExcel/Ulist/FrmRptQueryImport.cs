@@ -3,6 +3,7 @@ using ImportExcel.Ulist;
 using ImportExcel.Ulist.Contracts;
 using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.AppService;
+using ImportExcel.UlistInputModel.Domain.Entities;
 using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.ReportVerification;
@@ -743,31 +744,31 @@ namespace ImportExcel
 
         public DataTable InsertUniversityAreaDataTable { get; set; }
 
-        public void AddUniversityAreaRow(Univerty_Area Area, string UniversityKey)
+        public void AddUniversityAreaRow(Location Area, string UniversityKey)
         {
             if (InsertUniversityAreaDataTable is null)
                 InsertUniversityAreaDataTable = UlistDataTable.UniversityArea();
             DataRow drnew = InsertUniversityAreaDataTable.NewRow();
-            drnew["UNIVERSITY_AREA_KEY"] = Area.Area_key;
+            drnew["UNIVERSITY_AREA_KEY"] = Area.Id;
             drnew["UNIVERSITY_AREA_SERIAL_KEY"] = 1;
             drnew["UNIVERSITY_KEY"] = UniversityKey;
             drnew["AREA_NAME"] = Area.Name;
-            drnew["UNIVERSITY_TYPE"] = Area.Type;
-            drnew["ADDRESS_NUMBER"] = Area.Area_id;
-            drnew["ADDRESS"] = Area.Address;
+            drnew["UNIVERSITY_TYPE"] = Area.Category.Id;
+            drnew["ADDRESS_NUMBER"] = Area.Address.PostCode;
+            drnew["ADDRESS"] = Area.Address.Detail;
             drnew["AREA_PHONE_NUMBER"] = Area.Phone.AreaNumber;
             drnew["PHONE"] = Area.Phone.Number;
-            drnew["WEB_ADDRESS"] = Area.WebAddress;
-            drnew["AREA_FAX_NUMBER"] = Area.Area_Fax;
+            drnew["WEB_ADDRESS"] = "";
+            drnew["AREA_FAX_NUMBER"] = Area.Fax.AreaNumber;
             drnew["FAX"] = Area.Fax;
             drnew["EXTENSION"] = Area.Phone.Extension;
-            drnew["COUNTY_ID"] = Area.County;
-            drnew["COL_OF_LEETER"] = Area.Col_of_Leeter;
+            drnew["COUNTY_ID"] = Area.Address.City;
+            drnew["COL_OF_LEETER"] = Area.IsDelivered;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
             drnew["TRX_USER_SERIAL_KEY"] = 1;
-            drnew["THIRD_DISTRICT"] = Area.THIRD_DISTRICT;
+            drnew["THIRD_DISTRICT"] = Area.Address.Distinct;
             InsertUniversityAreaDataTable.Rows.Add(drnew);
         }
 
@@ -1257,27 +1258,27 @@ namespace ImportExcel
                     if (objuni.Locations.Count() == 0)
                         AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "學校無任何校區");
 
-                    foreach (Univerty_Area objArea in objuni.Locations)
+                    foreach (Location objArea in objuni.Locations)
                     {
-                        objArea.Area_key = GetKey(DatakeyList);
+                        objArea.Id = GetKey(DatakeyList);
                         string AreaKey = string.Empty;
 
                         AddUniversityAreaRow(objArea, UniversityKey);
                         ///郵遞區號錯誤
-                        if (string.IsNullOrEmpty(objArea.Area_id) || objArea.Area_id == "NULL")
-                            AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_AREA_ID", "郵遞區號錯誤");
+                        if (string.IsNullOrEmpty(objArea.Address.PostCode) || objArea.Address.PostCode == "NULL")
+                            AddErrorMessageRow(UniversityKey, objArea.Id, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_AREA_ID", "郵遞區號錯誤");
 
                         ///校區電話格式錯誤
                         if (!Contact.CheckNumber(objArea.Phone.AreaNumber, objArea.Phone.Number))
-                            AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤");
+                            AddErrorMessageRow(UniversityKey, objArea.Id, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤");
 
                         ///校區傳真格式錯誤
-                        if (!Contact.CheckNumber(objArea.Area_Fax, objArea.Fax.Contains("#") == true ? objArea.Fax.Split('#')[0]: objArea.Fax))
-                            AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_FAX", "校區傳真格式錯誤");
+                        if (Contact.CheckNumber(objArea.Fax.AreaNumber, objArea.Fax.Number)==false)
+                            AddErrorMessageRow(UniversityKey, objArea.Id, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_FAX", "校區傳真格式錯誤");
 
                         ///校區地址亂碼
-                        if (objArea.Address.Contains("?") || objArea.Name.Contains("&#"))
-                            AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_STRING", "校區地址亂碼");
+                        if (objArea.Address.Detail.Contains("?") || objArea.Name.Contains("&#"))
+                            AddErrorMessageRow(UniversityKey, objArea.Id, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_STRING", "校區地址亂碼");
                     }
 
                     #endregion 校區
@@ -1625,7 +1626,7 @@ namespace ImportExcel
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料");
             }
 
-            var Area = UNI.Locations.Where(x => x.Type.Id == "0");
+            var Area = UNI.Locations.Where(x => x.Category.Id == 0);
             if (Area == null)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");

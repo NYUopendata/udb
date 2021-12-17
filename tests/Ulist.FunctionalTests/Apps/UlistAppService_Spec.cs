@@ -118,20 +118,19 @@ namespace Ulist.FunctionalTests.Apps
             _app.AddArea(fakeArea);
             var area = areas.FirstOrDefault();
 
-            Assert.Equal(fakeArea.ExternalId, area.ExternalId);
-            Assert.Equal(fakeArea.AreaId, area.ID);
+            Assert.Equal(fakeArea.AreaId, area.ExternalId);
             Assert.Equal(fakeArea.AreaName, area.Name);
-            Assert.Equal(fakeArea.AreaType, area.Type.Value);
-            Assert.Equal(fakeArea.ThirdDistrict, area.THIRD_DISTRICT);
-            Assert.Equal(fakeArea.PostCode, area.Area_id);
-            Assert.Equal(fakeArea.CountyId, area.County);
-            Assert.Equal(fakeArea.Address, area.Address);
+            Assert.Equal(fakeArea.AreaType, area.Category.Value);
+            Assert.Equal(fakeArea.ThirdDistrict, area.Address.Distinct);
+            Assert.Equal(fakeArea.PostCode, area.Address.PostCode);
+            Assert.Equal(fakeArea.CountyId, area.Address.City);
+            Assert.Equal(fakeArea.Address, area.Address.Detail);
             Assert.Equal(fakeArea.AreaPhoneNumber, area.Phone.AreaNumber);
             Assert.Equal(fakeArea.PhoneNumber, area.Phone.Number);
             Assert.Equal(fakeArea.PhoneExtension, area.Phone.Extension);
-            Assert.Equal(fakeArea.AreaFaxNumber, area.Area_Fax);
-            Assert.Equal(fakeArea.AreaFax, area.Fax);
-            Assert.Equal(fakeArea.LetterDeliveredTo, area.Col_of_Leeter);
+            Assert.Equal(fakeArea.AreaFaxNumber, area.Fax.AreaNumber);
+            Assert.Equal(fakeArea.FaxNumber, area.Fax.Number);
+            Assert.Equal(fakeArea.LetterDeliveredTo, area.IsDelivered);
         }
 
         [Fact]

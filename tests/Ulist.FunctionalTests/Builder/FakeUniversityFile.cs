@@ -49,7 +49,7 @@ namespace Ulist.FunctionalTests.Builder
                 ,PhoneNumber= "2939-3091"
                 ,PhoneExtension= "無分機號碼"
                 ,AreaFaxNumber= "02"
-                ,AreaFax= "2937-9611"
+                ,FaxNumber= "2937-9611"
                 ,FaxExtension= "無分機號碼"
                 ,LetterDeliveredTo="Y"
             };

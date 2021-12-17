@@ -1,6 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.Domain;
+using ImportExcel.UlistInputModel.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -135,13 +136,13 @@ namespace ImportExcel
 
         public List<Detail> Details;
 
-        private List<Univerty_Area> _locations;
+       
 
         /// <summary>
         /// 校區
         /// </summary>
-        public IEnumerable<Univerty_Area> Locations=> _locations.AsReadOnly();
-
+        public IEnumerable<Location> Locations=> _locations.AsReadOnly();
+        private List<Location> _locations;
         /// <summary>
         /// 行政單位及其他學術單位
         /// </summary>
@@ -179,7 +180,7 @@ namespace ImportExcel
 
         public Univerty()
         {
-            _locations = new List<Univerty_Area>();
+            _locations = new List<Location>();
             _TeacherList = new List<Teacher>();
             Details = new List<Detail>();
             _CollegeList = new Dictionary<string, College>();
@@ -191,10 +192,10 @@ namespace ImportExcel
             Details.Add(obj);
         }
 
-        public void AddLocation(string id, Univerty_Area objArea)
+        public void AddLocation(Location area)
         {
-            if(_locations.Any(x=>x.ID==id)==false)
-                _locations.Add(objArea);
+            if(_locations.Any(x=>x.ExternalId==area.ExternalId)==false)
+                _locations.Add(area);
         }
 
         public void AddCollege(string id, College _College)
@@ -226,136 +227,6 @@ namespace ImportExcel
         /// 備註
         /// </summary>
         public string COMMENT;
-    }
-
-    public class Univerty_Area
-    {
-        #region 校區欄位資料
-
-        public string ExternalId { get; set; }
-
-        private string _Area_key;
-
-        public string Area_key
-        {
-            get { return _Area_key; }
-            set { _Area_key = value; }
-        }
-
-        private string _ID;
-
-        public string ID
-        {
-            get { return _ID; }
-            set { _ID = value; }
-        }
-
-        /// <summary>
-        /// 校區名稱
-        /// </summary>
-        private string _Name;
-
-        public string Name
-        {
-            get { return _Name; }
-            set { _Name = value; }
-        }
-
-        /// <summary>
-        /// 校區分類
-        /// </summary>
-        public AreaType Type { get; set; }
-
-        private string _THIRD_DISTRICT;
-
-        public string THIRD_DISTRICT
-        {
-            get { return _THIRD_DISTRICT; }
-            set { _THIRD_DISTRICT = value; }
-        }
-
-        /// <summary>
-        /// 郵遞區號
-        /// </summary>
-        private string _Area_id;
-
-        public string Area_id
-        {
-            get { return _Area_id; }
-            set { _Area_id = value; }
-        }
-
-        /// <summary>
-        /// 縣市別
-        /// </summary>
-        private string _County;
-
-        public string County
-        {
-            get { return _County; }
-            set { _County = value; }
-        }
-
-        /// <summary>
-        /// 地址
-        /// </summary>
-        private string _Address;
-
-        public string Address
-        {
-            get { return _Address; }
-            set { _Address = value; }
-        }
-
-        public Telecom  Phone { get; set; }
-
-        /// <summary>
-        /// 傳真區碼
-        /// </summary>
-        private string _Area_Fax;
-
-        public string Area_Fax
-        {
-            get { return _Area_Fax; }
-            set { _Area_Fax = value; }
-        }
-
-        /// <summary>
-        /// 傳真
-        /// </summary>
-        private string _Fax;
-
-        public string Fax
-        {
-            get { return _Fax; }
-            set { _Fax = value; }
-        }
-
-        /// <summary>
-        /// 網址
-        /// </summary>
-        private string _WebAddress;
-
-        public string WebAddress
-        {
-            get { return _WebAddress; }
-            set { _WebAddress = value; }
-        }
-
-        private string _Col_of_Leeter;
-
-        public string Col_of_Leeter
-        {
-            get { return _Col_of_Leeter; }
-            set { _Col_of_Leeter = value; }
-        }
-
-        #endregion 校區欄位資料
-
-        public Univerty_Area()
-
-        {
-        }
     }
 
     /// <summary>

@@ -9,7 +9,7 @@ namespace ImportExcel.UlistInputModel
 {
     public class AreaType : ValueObject
     {
-        public string Id { get;private set; }
+        public int Id { get;private set; }
         public string Value { get; private set; }
 
         protected AreaType()
@@ -26,23 +26,23 @@ namespace ImportExcel.UlistInputModel
         public static AreaType FromString(string value)
             => new AreaType(value);
 
-        private string SwitchValueToId(string value)
+        private int SwitchValueToId(string value)
         {
             if (value == "本部")
-                return "0";
+                return 0;
             if (value == "校本部")
-                return "0";
+                return 0;
             if (value == "分部")
-                return "1";
+                return 1;
             if (value == "分校")
-                return "1";
+                return 1;
             if (value == "分部/分校")
-                return "1";
+                return 1;
             if (value == "校外教學")
-                return "2";
+                return 2;
             if (value == "校區")
-                return "3";
-            return string.Empty;
+                return 3;
+            return -1;
         }
 
 

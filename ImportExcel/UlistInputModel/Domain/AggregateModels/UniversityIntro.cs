@@ -49,7 +49,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
             errors.AddRange(Year?.Validate());
             errors.AddRange(University?.Validate());
             errors.AddRange(BriefHistory.Validate());
-            if (! _locations.Any(x=>x.Category== LocationCategory.Main))
+            if (! _locations.Any(x=>x.Category.Id== 0))
                 errors.Add(ValidationResult.CreateNew(nameof(Location), "每校至少一個校本部"));
             foreach(var location in Locations)
             {
@@ -60,7 +60,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
         public void AddLocation(Location location)
         {
-            if (!_locations.Any(x => x.Id == location.Id))
+            if (!_locations.Any(x => x.ExternalId == location.ExternalId))
                 _locations.Add(location);
         }
     }
