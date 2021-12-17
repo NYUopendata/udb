@@ -89,7 +89,7 @@ namespace ImportExcel
         /// <summary>
         /// 國私立
         /// </summary>
-        public OpenDataInputModel.Shared.BuildType BuildType { get; set; }
+        public BuildType BuildType { get; set; }
 
         /// <summary>
         /// 體制
@@ -166,22 +166,18 @@ namespace ImportExcel
         /// <summary>
         /// 教師
         /// </summary>
-        private List<Teacher> _TeacherList;
+        public IEnumerable<Teacher> EmployeeList=>_employeeList.AsReadOnly();
+        private List<Teacher> _employeeList;
 
-        public List<Teacher> TeacherList
+        public void AddTeacher(Teacher _Teacher)
         {
-            get { return _TeacherList; }
-        }
-
-        private void AddTeacher(Teacher _Teacher)
-        {
-            _TeacherList.Add(_Teacher);
+            _employeeList.Add(_Teacher);
         }
 
         public Univerty()
         {
             _locations = new List<Location>();
-            _TeacherList = new List<Teacher>();
+            _employeeList = new List<Teacher>();
             Details = new List<Detail>();
             _CollegeList = new Dictionary<string, College>();
             _UnitList = new Dictionary<string, Unit>();

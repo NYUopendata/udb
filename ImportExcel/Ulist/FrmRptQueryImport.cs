@@ -1155,7 +1155,7 @@ namespace ImportExcel
                 int DetailCount = objList.Values.Sum(x => x.Details.Count);
                 int AreaCount = objList.Values.Sum(x => x.Locations.Count());
                 int UnitCount = objList.Values.Sum(x => x.UnitList.Count);
-                int UniversityTeacherCount = objList.Values.Sum(x => x.TeacherList.Count) * 2;
+                int UniversityTeacherCount = objList.Values.Sum(x => x.EmployeeList.Count()) * 2;
                 int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
 
                 int CollegeTeacherCount = objList.Values.Sum(x => x.CollegeList.Values.Sum(c => c.TeacherList.Count)) * 2;
@@ -1198,7 +1198,7 @@ namespace ImportExcel
                     #region 行政主管
 
                     bool UniNonmanager = false;
-                    foreach (Teacher uniTea in objuni.TeacherList)
+                    foreach (Teacher uniTea in objuni.EmployeeList)
                     {
                         uniTea.Id = GetKey(DatakeyList);
                         string uniTeakey = string.Empty;

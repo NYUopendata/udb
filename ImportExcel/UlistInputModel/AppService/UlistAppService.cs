@@ -59,7 +59,7 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public bool IsExistAdminEmployee(string externalId, string teacherId)
             => IsExistUniversity(externalId) &&
-                 UniversityList[externalId].TeacherList.Any(x => x.Information.TeacherId == teacherId);
+                 UniversityList[externalId].EmployeeList.Any(x => x.Information.TeacherId == teacherId);
 
         public bool IsExistCollegeEmployee(string externalId, string collegeId, string teacherId)
             => IsExistCollege(externalId, collegeId) &&
@@ -231,7 +231,7 @@ namespace ImportExcel.UlistInputModel.AppService
             return true;
         }
         public void AddTeacher(string externalId, Teacher teacher)
-    => GetUniversity(externalId).TeacherList.Add(teacher);
+    => GetUniversity(externalId).AddTeacher(teacher);
 
         public void AddTeacher(string externalId, string collegeId, Teacher teacher)
             => GetCollege(externalId, collegeId)

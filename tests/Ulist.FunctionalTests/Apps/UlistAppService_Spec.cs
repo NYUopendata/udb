@@ -335,12 +335,12 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeAdminManager.ExternalId)
                .FirstOrDefault()
                .Value
-               .TeacherList;
+               .EmployeeList;
                
 
             _app.AddManager(fakeAdminManager);
 
-            Assert.True(managers.Count > 0);
+            Assert.True(managers.Count() > 0);
         }
 
         [Fact]
@@ -352,7 +352,7 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeAdminManager.ExternalId)
                .FirstOrDefault()
                .Value
-               .TeacherList;
+               .EmployeeList;
 
 
             _app.AddManager(fakeAdminManager);
@@ -385,12 +385,12 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeAdminTeacher.ExternalId)
                .FirstOrDefault()
                .Value
-               .TeacherList;
+               .EmployeeList;
 
 
             _app.AddTeacher(fakeAdminTeacher);
 
-            Assert.True(teachers.Count > 0);
+            Assert.True(teachers.Count() > 0);
         }
 
         [Fact]
@@ -402,7 +402,7 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeAdminTeacher.ExternalId)
                .FirstOrDefault()
                .Value
-               .TeacherList;
+               .EmployeeList;
 
             _app.AddTeacher(fakeAdminTeacher);
             var teacher = teachers.FirstOrDefault();
