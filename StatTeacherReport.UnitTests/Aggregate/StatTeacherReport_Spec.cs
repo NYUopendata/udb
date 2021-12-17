@@ -37,7 +37,7 @@ namespace StatTeacherReport.UnitTests.Aggregate
             var period = Period.FromString("109", "1", _periodQuery);
             var university = UniversityInfo.FromString("0001", _universityQuery);
             var department = AcademicDepartment.FromString("000001", "測試學系");
-            var regular = Regular.FromString("專任");
+            var regular = EmploymentType.FromString("專任");
             var nation = Nation.FromString("1", "測試國");
             var organ = Organization.FromValue("編制內");
             var age = AgeGroup.FromValue("未滿25歲");

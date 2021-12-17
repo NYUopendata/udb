@@ -21,8 +21,6 @@ namespace Ulist.FunctionalTests.Apps
         [Fact]
         public void test_initial_when_new_UlistAppService()
         {
-            
-
             Assert.NotNull(_app.UniversityList);
         }
 
@@ -98,11 +96,11 @@ namespace Ulist.FunctionalTests.Apps
                 .Where(x => x.Key == fakeArea.ExternalId)
                 .FirstOrDefault()
                 .Value
-                .UnivertyArea;
+                .Locations;
 
             _app.AddArea(fakeArea);
 
-            Assert.True(areas.Count > 0);
+            Assert.True(areas.Count() > 0);
 
         }
 
@@ -115,10 +113,10 @@ namespace Ulist.FunctionalTests.Apps
                .Where(x => x.Key == fakeArea.ExternalId)
                .FirstOrDefault()
                .Value
-               .UnivertyArea;
+               .Locations;
 
             _app.AddArea(fakeArea);
-            var area = areas.FirstOrDefault().Value;
+            var area = areas.FirstOrDefault();
 
             Assert.Equal(fakeArea.ExternalId, area.ExternalId);
             Assert.Equal(fakeArea.AreaId, area.ID);
@@ -327,6 +325,103 @@ namespace Ulist.FunctionalTests.Apps
             Assert.Equal(fakeEdusystem.MaxRequiredYear, system.Max_Required_Year.ToString());
             Assert.Equal(fakeEdusystem.Status, system.Stop);
             Assert.Equal(fakeEdusystem.Comment, system.Comment);
+        }
+
+        [Fact]
+        public void test_AddAdminManager_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeAdminManager = FakeUlistFile.GetAdminManagerRow();
+            var managers = _app.UniversityList
+               .Where(x => x.Key == fakeAdminManager.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .TeacherList;
+               
+
+            _app.AddManager(fakeAdminManager);
+
+            Assert.True(managers.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddAdminManager_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeAdminManager = FakeUlistFile.GetAdminManagerRow();
+            var managers = _app.UniversityList
+               .Where(x => x.Key == fakeAdminManager.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .TeacherList;
+
+
+            _app.AddManager(fakeAdminManager);
+            var teacher = managers.FirstOrDefault();
+
+            Assert.Equal("Manager", teacher.Type);
+            Assert.Equal(fakeAdminManager.ExternalId, teacher.ExternalId);
+            Assert.Equal(fakeAdminManager.UnitId, teacher.UnitId);
+            Assert.Equal(fakeAdminManager.UnitName, teacher.UnitName);
+            Assert.Equal(fakeAdminManager.TeacherId, teacher.Information.TeacherId);
+            Assert.Equal(fakeAdminManager.Name, teacher.Information.Name);
+            Assert.Equal(fakeAdminManager.Gender, teacher.Information.Gender.Value);
+            Assert.Equal(fakeAdminManager.JobTitle, teacher.Information.JobTitle);
+            Assert.Equal(fakeAdminManager.ContractRank, teacher.ContractRank.Value);
+            Assert.Equal(fakeAdminManager.AreaPhone, teacher.Contact.Phone.AreaNumber);
+            Assert.Equal(fakeAdminManager.Phone, teacher.Contact.Phone.Number);
+            Assert.Equal(fakeAdminManager.PhoneExtension, teacher.Contact.Phone.Extension);
+            Assert.Equal(fakeAdminManager.AreaFax, teacher.Contact.Fax.AreaNumber);
+            Assert.Equal(fakeAdminManager.Fax, teacher.Contact.Fax.Number);
+            Assert.Equal(fakeAdminManager.Email, teacher.Contact.Email);
+            Assert.Equal(fakeAdminManager.IsAgency, teacher.Agent.IsAgency.Value);
+        }
+
+        [Fact]
+        public void test_AddAdminTeacher_when_get_data_from_file_should_be_added()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeAdminTeacher = FakeUlistFile.GetAdminTeacherRow();
+            var teachers = _app.UniversityList
+               .Where(x => x.Key == fakeAdminTeacher.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .TeacherList;
+
+
+            _app.AddTeacher(fakeAdminTeacher);
+
+            Assert.True(teachers.Count > 0);
+        }
+
+        [Fact]
+        public void test_AddAdminTeacher_when_get_data_from_file_should_be_equal()
+        {
+            _app.AddUniversity(FakeUlistFile.GetUniversityRow());
+            var fakeAdminTeacher = FakeUlistFile.GetAdminTeacherRow();
+            var teachers = _app.UniversityList
+               .Where(x => x.Key == fakeAdminTeacher.ExternalId)
+               .FirstOrDefault()
+               .Value
+               .TeacherList;
+
+            _app.AddTeacher(fakeAdminTeacher);
+            var teacher = teachers.FirstOrDefault();
+
+            Assert.Equal(fakeAdminTeacher.ExternalId, teacher.ExternalId);
+            Assert.Equal(fakeAdminTeacher.UnitId, teacher.UnitId);
+            Assert.Equal(fakeAdminTeacher.UnitName, teacher.UnitName);
+            Assert.Equal(fakeAdminTeacher.TeacherId, teacher.Information.TeacherId);
+            Assert.Equal(fakeAdminTeacher.Name, teacher.Information.Name);
+            Assert.Equal(fakeAdminTeacher.Gender, teacher.Information.Gender.Value);
+            Assert.Equal(fakeAdminTeacher.ContractRank, teacher.ContractRank.Value);
+            Assert.Equal(fakeAdminTeacher.EmploymentType, teacher.EmploymentType.Value);
+            Assert.Equal(fakeAdminTeacher.Secondment, teacher.Secondment);
+            Assert.Equal(fakeAdminTeacher.Status, teacher.EmployedState);
+            Assert.Equal(fakeAdminTeacher.HighestEducationOrganization, teacher.HighestEducation.Organization);
+            Assert.Equal(fakeAdminTeacher.HighestEducationDepartment, teacher.HighestEducation.Department);
+            Assert.Equal(fakeAdminTeacher.HighestEducationLevel, teacher.HighestEducation.Level) ;
+            Assert.Equal(fakeAdminTeacher.Expertise, teacher.Information.Expertise);
         }
     }
 }

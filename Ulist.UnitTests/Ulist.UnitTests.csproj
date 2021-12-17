@@ -49,8 +49,14 @@
     <Compile Include="Mapping\AddLocationCommandMapping_Spec.cs" />
     <Compile Include="Mapping\UniversityInfoMapper_Spec.cs" />
     <Compile Include="Primitive\Address_Spec.cs" />
+    <Compile Include="Primitive\Agent_Spec.cs" />
     <Compile Include="Primitive\BriefHistory_Spec.cs" />
+    <Compile Include="Primitive\Contact_Spec.cs" />
+    <Compile Include="Primitive\Expertise_Spec.cs" />
+    <Compile Include="Primitive\HighEducation_Spec.cs" />
+    <Compile Include="Primitive\Teacher_Spec.cs" />
     <Compile Include="Primitive\Telecom_Spec.cs" />
+    <Compile Include="Primitive\UniversityType_Spec.cs" />
     <Compile Include="Primitive\University_Spec.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

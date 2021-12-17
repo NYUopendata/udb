@@ -1,4 +1,5 @@
-﻿using ImportExcel.Ulist.Contracts;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Ulist.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -14,12 +15,23 @@ namespace ImportExcel.UlistInputModel.AppService
         //IReadOnlyDictionary<string, Univerty> UniversityList { get; }
         Dictionary<string, Univerty> UniversityList { get; set; }
 
-        void AddUniversity(AddUniversityDto university);
-        void AddDetail(AddDetailDto detail);
-        void AddArea(AddAreaDto area);
-        bool AddCollege(AddCollegeDto college);
-        void AddUnit(AddUnitDto unit);
-        bool AddDepartment(AddDepartmentDto department);
-        bool AddEduSystem(AddEduSystemDto edusystem);
+        void AddUniversity(AddUniversityCommand university);
+        void AddDetail(AddDetailCommand detail);
+        void AddArea(AddAreaCommand area);
+        bool AddCollege(AddCollegeCommand college);
+        void AddUnit(AddUnitCommand unit);
+        bool AddDepartment(AddDepartmentCommand department);
+        bool AddEduSystem(AddEduSystemCommand edusystem);
+        ErrorRow<Teacher> AddManager(AddAdminManagerCommand adminManager);
+
+        ErrorRow<Teacher> AddManager(AddCollegeManagerCommand collegeManager);
+
+        ErrorRow<Teacher> AddManager(AddDepartmentManagerCommand collegeManager);
+
+        ErrorRow<Teacher> AddTeacher(AddAdminTeacherCommand adminTeacher);
+
+        ErrorRow<Teacher> AddTeacher(AddCollegeTeacherCommand collegeTeacher);
+
+        ErrorRow<Teacher> AddTeacher(AddDepartmentTeacherCommand collegeTeacher);
     }
 }

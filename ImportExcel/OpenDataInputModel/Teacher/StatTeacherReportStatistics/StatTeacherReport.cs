@@ -15,7 +15,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public UniversityInfo University { get; private set; }
         public AcademicDepartment Department { get; private set; }
         public Nation Nation { get; private set; }
-        public Regular Regular { get; private set; }
+        public EmploymentType Regular { get; private set; }
         public Organization Organization { get; private set; }
         public AgeGroup Age { get; private set; }
         public Education Education { get; private set; }
@@ -26,7 +26,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public StatTeacherIntegation(int index) : base(index)
         {
         }
-        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,Regular regular, Nation nation, Organization organ, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
+        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,EmploymentType regular, Nation nation, Organization organ, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
             => new StatTeacherIntegation(rowIndex)
             {
                 Period=period,

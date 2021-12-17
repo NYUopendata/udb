@@ -8,23 +8,23 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class Regular : ValueObject
+    public class EmploymentType : ValueObject
     {
         public string  Id { get; private set; }
 
         public string Value { get; private set; }
 
-        protected Regular() { }
+        protected EmploymentType() { }
 
-        internal Regular(string id,string value)
+        internal EmploymentType(string id,string value)
         {
             Id = id;
             Value = value;
         }
 
-        public static Regular NoRegular() => new Regular();
+        public static EmploymentType NoRegular() => new EmploymentType();
 
-        public static Regular FromString(string value) => new Regular(TransferToId(value), value);
+        public static EmploymentType FromString(string value) => new EmploymentType(TransferToId(value), value);
 
         public const string RegularPattern = "專任|兼任|(?i)Full|(?i)Part";
 
@@ -45,9 +45,9 @@ namespace ImportExcel.OpenDataInputModel.Shared
         {
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(Regular), "專兼任不可為空"));
+                result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任不可為空"));
             if(!Regex.IsMatch(Value,RegularPattern))
-                result.Add(ValidationResult.CreateNew(nameof(Regular), "專兼任無法轉換為正確代碼"));
+                result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任無法轉換為正確代碼"));
             return result;
         }
 

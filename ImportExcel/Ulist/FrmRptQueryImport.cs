@@ -1,4 +1,5 @@
-﻿using ImportExcel.Ulist;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Ulist;
 using ImportExcel.Ulist.Contracts;
 using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.AppService;
@@ -231,7 +232,7 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddUniversity(IRow datarow, IRow headerRow)
-            =>app.AddUniversity(new AddUniversityDto()
+            =>app.AddUniversity(new AddUniversityCommand()
             {
                 Year = GetCellValue(datarow, headerRow, "學年度")
                 ,ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
@@ -252,7 +253,7 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void Details(IRow datarow, IRow headerRow)
             =>app.AddDetail(
-                new AddDetailDto()
+                new AddDetailCommand()
                     {
                         ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
                         ,StatId= GetCellValue(datarow, headerRow, "學校代碼")
@@ -267,7 +268,7 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddArea(IRow datarow, IRow headerRow)
-        =>app.AddArea(new AddAreaDto()
+        =>app.AddArea(new AddAreaCommand()
             {
                 ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
                 ,AreaId = GetCellValue(datarow, headerRow, "校庫校區唯一識別碼")
@@ -288,29 +289,12 @@ namespace ImportExcel
             });
 
         /// <summary>
-        /// 新增學院
-        /// </summary>
-        /// <param name="datarow"></param>
-        /// <param name="headerRow"></param>
-        private void AddCollege(string externalId,string collegeId,string collegeName)
-        {
-            var newCol=new AddCollegeDto()
-            {
-                ExternalId= externalId,
-                CollegeId= collegeId,
-                CollegeName = collegeName
-            };
-            if(!app.AddCollege(newCol))
-                AddErrorCollegeRow(newCol);
-        }
-
-        /// <summary>
         /// 行政單位、其他學術單位、各類中心
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void AddUnit(IRow datarow, IRow headerRow)
-            =>app.AddUnit(new AddUnitDto()
+            =>app.AddUnit(new AddUnitCommand()
             {
                 ExternalId= GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
                 ,UnitId= GetCellValue(datarow, headerRow, "校庫單位唯一識別碼")
@@ -333,7 +317,7 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void AddDepartment(IRow datarow, IRow headerRow)
         {
-            var department = new AddDepartmentDto()
+            var department = new AddDepartmentCommand()
             {
                 Year = GetCellValue(datarow, headerRow, "學年度"),
                 ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
@@ -351,7 +335,7 @@ namespace ImportExcel
                 Fax = GetCellValue(datarow, headerRow, "傳真號碼"),
                 FaxExtension = GetCellValue(datarow, headerRow, "傳真分機")
             };
-            var newCol = new AddCollegeDto()
+            var newCol = new AddCollegeCommand()
             {
                 ExternalId = department.ExternalId,
                 CollegeId = department.CollegeId,
@@ -372,7 +356,7 @@ namespace ImportExcel
         /// <param name="headerRow"></param>
         private void AddEduSystem(IRow datarow, IRow headerRow)
         {
-            var newEduSystem = new AddEduSystemDto()
+            var newEduSystem = new AddEduSystemCommand()
             {
                 ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
                 UniversityName = GetCellValue(datarow, headerRow, "學校名稱"),
@@ -398,220 +382,201 @@ namespace ImportExcel
             }
         }
 
+        public AddAdminManagerCommand CreateAddAdminManagerCommand(IRow datarow, IRow headerRow)
+            => new AddAdminManagerCommand()
+            {
+                Year= GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId= GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                UnitId= GetCellValue(datarow, headerRow, "校庫單位唯一識別碼"),
+                UnitName= GetCellValue(datarow, headerRow, "單位名稱"),
+                TeacherId= GetCellValue(datarow, headerRow, "校庫行政主管唯一識別碼"),
+                Name= GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender= GetCellValue(datarow, headerRow, "性別"),
+                JobTitle= GetCellValue(datarow, headerRow, "職稱"),
+                ContractRank= GetCellValue(datarow, headerRow, "職稱"),
+                AreaPhone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber(),
+                Phone= GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash(),
+                PhoneExtension= GetCellValue(datarow, headerRow, "分機號碼"),
+                AreaFax= GetCellValue(datarow, headerRow, "傳真區碼"),
+                Fax= GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash(),
+                FaxExtension= GetCellValue(datarow, headerRow, "傳真分機"),
+                Email= GetCellValue(datarow, headerRow, "電子郵件信箱"),
+                IsAgency= GetCellValue(datarow, headerRow, "是否代理"),
+                Agent= GetCellValue(datarow, headerRow, "代理人姓名")
+            };
+
+        public AddAdminTeacherCommand CreateAddAdminTeacherCommand(IRow datarow, IRow headerRow)
+            => new AddAdminTeacherCommand()
+            {
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                UniversityName= GetCellValue(datarow, headerRow, "學校名稱"),
+                UnitId = GetCellValue(datarow, headerRow, "校庫單位唯一識別碼"),
+                UnitName = GetCellValue(datarow, headerRow, "單位名稱"),
+                TeacherId= GetCellValue(datarow, headerRow, "校庫教師唯一識別碼"),
+                Name = GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender = GetCellValue(datarow, headerRow, "性別"),
+                ContractRank= GetCellValue(datarow, headerRow, "聘書職級"),
+                EmploymentType= GetCellValue(datarow, headerRow, "專兼任"),
+                Secondment= GetCellValue(datarow, headerRow, "借調"),
+                Status= GetCellValue(datarow, headerRow, "任職狀態"),
+                HighestEducationOrganization= GetCellValue(datarow, headerRow, "最高學歷學校"),
+                HighestEducationDepartment = GetCellValue(datarow, headerRow, "最高學歷學系"),
+                HighestEducationLevel= GetCellValue(datarow, headerRow, "最高學歷學位"),
+                Expertise=GetCellValue(datarow, headerRow, "學術專長及研究")
+            };
+        public AddCollegeManagerCommand CreateAddCollegeManagerCommand(IRow datarow, IRow headerRow)
+            => new AddCollegeManagerCommand()
+            {
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "單位名稱"),
+                TeacherId = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼"),
+                Name = GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender = GetCellValue(datarow, headerRow, "性別"),
+                JobTitle = GetCellValue(datarow, headerRow, "職稱"),
+                ContractRank = GetCellValue(datarow, headerRow, "職稱"),
+                AreaPhone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber(),
+                Phone = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash(),
+                PhoneExtension = GetCellValue(datarow, headerRow, "分機號碼"),
+                AreaFax = GetCellValue(datarow, headerRow, "傳真區碼"),
+                Fax = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash(),
+                FaxExtension = GetCellValue(datarow, headerRow, "傳真分機"),
+                Email = GetCellValue(datarow, headerRow, "電子郵件信箱"),
+                IsAgency = GetCellValue(datarow, headerRow, "是否代理"),
+                Agent = GetCellValue(datarow, headerRow, "代理人姓名")
+            };
+
+        public AddCollegeTeacherCommand CreateAddCollegeTeacherCommand(IRow datarow, IRow headerRow)
+            => new AddCollegeTeacherCommand()
+            {
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                UniversityName = GetCellValue(datarow, headerRow, "學校名稱"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "單位名稱"),
+                TeacherId = GetCellValue(datarow, headerRow, "校庫教師唯一識別碼"),
+                Name = GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender = GetCellValue(datarow, headerRow, "性別"),
+                ContractRank = GetCellValue(datarow, headerRow, "聘書職級"),
+                EmploymentType = GetCellValue(datarow, headerRow, "專兼任"),
+                Secondment = GetCellValue(datarow, headerRow, "借調"),
+                Status = GetCellValue(datarow, headerRow, "任職狀態"),
+                HighestEducationOrganization = GetCellValue(datarow, headerRow, "最高學歷學校"),
+                HighestEducationDepartment = GetCellValue(datarow, headerRow, "最高學歷學系"),
+                HighestEducationLevel = GetCellValue(datarow, headerRow, "最高學歷學位"),
+                Expertise = GetCellValue(datarow, headerRow, "學術專長及研究")
+            };
+
+        public AddDepartmentManagerCommand CreateAddDepartmentManagerCommand(IRow datarow, IRow headerRow)
+            => new AddDepartmentManagerCommand()
+            {
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "單位名稱"),
+                ExternalDepartmentId= GetCellValue(datarow, headerRow, "校庫學系唯一識別碼"),
+                DepartmentName= GetCellValue(datarow, headerRow, "學系名稱"),
+                TeacherId = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼"),
+                Name = GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender = GetCellValue(datarow, headerRow, "性別"),
+                JobTitle = GetCellValue(datarow, headerRow, "職稱"),
+                ContractRank = GetCellValue(datarow, headerRow, "職稱"),
+                AreaPhone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber(),
+                Phone = GetCellValue(datarow, headerRow, "電話號碼").TransferPhoneAddDash(),
+                PhoneExtension = GetCellValue(datarow, headerRow, "分機號碼"),
+                AreaFax = GetCellValue(datarow, headerRow, "傳真區碼"),
+                Fax = GetCellValue(datarow, headerRow, "傳真號碼").TransferPhoneAddDash(),
+                FaxExtension = GetCellValue(datarow, headerRow, "傳真分機"),
+                Email = GetCellValue(datarow, headerRow, "電子郵件信箱"),
+                IsAgency = GetCellValue(datarow, headerRow, "是否代理"),
+                Agent = GetCellValue(datarow, headerRow, "代理人姓名")
+            };
+
+        public AddDepartmentTeacherCommand CreateAddDepartmentTeacherCommand(IRow datarow, IRow headerRow)
+            => new AddDepartmentTeacherCommand()
+            {
+                Year = GetCellValue(datarow, headerRow, "學年度"),
+                ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼"),
+                UniversityName = GetCellValue(datarow, headerRow, "學校名稱"),
+                CollegeId = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼"),
+                CollegeName = GetCellValue(datarow, headerRow, "單位名稱"),
+                ExternalDepartmentId = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼"),
+                DepartmentName = GetCellValue(datarow, headerRow, "學系名稱"),
+                TeacherId = GetCellValue(datarow, headerRow, "校庫教師唯一識別碼"),
+                Name = GetCellValue(datarow, headerRow, "教師姓名"),
+                Gender = GetCellValue(datarow, headerRow, "性別"),
+                ContractRank = GetCellValue(datarow, headerRow, "聘書職級"),
+                EmploymentType = GetCellValue(datarow, headerRow, "專兼任"),
+                Secondment = GetCellValue(datarow, headerRow, "借調"),
+                Status = GetCellValue(datarow, headerRow, "任職狀態"),
+                HighestEducationOrganization = GetCellValue(datarow, headerRow, "最高學歷學校"),
+                HighestEducationDepartment = GetCellValue(datarow, headerRow, "最高學歷學系"),
+                HighestEducationLevel = GetCellValue(datarow, headerRow, "最高學歷學位"),
+                Expertise = GetCellValue(datarow, headerRow, "學術專長及研究")
+            };
+
         /// <summary>
         ///教師
         /// </summary>
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
-        /// <param name="TeacherType"></param>
-        private void AddTeacher(IRow datarow, IRow headerRow, string TeacherType, string Unit)
+        /// <param name="teacherType"></param>
+        private void AddTeacher(IRow datarow, IRow headerRow, string teacherType, string unit)
         {
-            Teacher objTeacher = new Teacher();
-            string School = string.Empty;
-            string Area = string.Empty;
-            string Collegeid = string.Empty;
-            string Departmentid = string.Empty;
-
-            objTeacher.YEAR = GetCellValue(datarow, headerRow, "學年度");
-            objTeacher.CUSTOMIEZ_UNIVERSITY_ID = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼");
-            objTeacher.CUSTOMIEZ_COLLEGE_ID = GetCellValue(datarow, headerRow, "校庫學院唯一識別碼");
-            objTeacher.CUSTOMIEZ_COLLEGE_NAME = GetCellValue(datarow, headerRow, "學院名稱");
-
-            objTeacher.CUSTOMIEZ_UNIT_ID = GetCellValue(datarow, headerRow, "校庫單位唯一識別碼");
-            objTeacher.Office = GetCellValue(datarow, headerRow, "單位名稱");
-
-            objTeacher.CUSTOMIEZ_DEPARTMENT_ID = GetCellValue(datarow, headerRow, "校庫學系唯一識別碼");
-            objTeacher.CUSTOMIEZ_DEPARTMENT_NAME = GetCellValue(datarow, headerRow, "學系名稱");
-
-            objTeacher.Type = TeacherType;
-            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫行政主管唯一識別碼");
-            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼");
-            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫學術主管唯一識別碼");
-            objTeacher.CUSTOMIEZ_TEACHER_ID = GetCellValue(datarow, headerRow, "校庫教師唯一識別碼");
-            string TeacherName = GetCellValue(datarow, headerRow, "教師姓名");
-            if (TeacherName.IsChinese())
-            {
-                if (TeacherName.Trim().Contains("&#"))
-                    objTeacher.Name = TeacherName.Replace("'", "''").HtmlDecodeGenerateCorrectWord();
-                else
-                    objTeacher.Name = TeacherName.Replace("'", "''");
-            }
-            else
-                objTeacher.Name = TeacherName.Replace("'", "''");
-
-            string Gender = GetCellValue(datarow, headerRow, "性別");
-            switch (Gender.Replace("'", "''"))
-            {
-                case "男":
-                    objTeacher.Gender = "Male";
-                    break;
-
-                case "女":
-                    objTeacher.Gender = "Fmale";
-                    break;
-
-                default:
-                    objTeacher.Gender = Gender.Replace("'", "''");
-                    break;
-            }
-
-            objTeacher.Employedstate = GetCellValue(datarow, headerRow, "任職狀態");
-            objTeacher.Organ = GetCellValue(datarow, headerRow, "單位名稱");
-            objTeacher.Job_Title = GetCellValue(datarow, headerRow, "職稱");
-            objTeacher.IS_REGULAR = IsRegular(GetCellValue(datarow, headerRow, "專兼任"));
-            string strExpertise = GetCellValue(datarow, headerRow, "學術專長及研究");
-            char[] TrimChar = { '；', '、', ',', '.' };
-            string Expertise = string.Empty;
-            Expertise = strExpertise.TrimEnd(TrimChar);
-            objTeacher.Expertise = Expertise.Replace("'", "''");
-
-            objTeacher.EducationSchool = GetCellValue(datarow, headerRow, "最高學歷學校");
-            objTeacher.EducationDepartment = GetCellValue(datarow, headerRow, "最高學歷學系");
-            objTeacher.Education_Rank = GetCellValue(datarow, headerRow, "最高學歷");
-            objTeacher.Office = GetCellValue(datarow, headerRow, "辦公室");
-            objTeacher.Area_Phone = GetCellValue(datarow, headerRow, "電話區碼").GetNumber();
-
-            string strphone = GetCellValue(datarow, headerRow, "電話號碼");
-            if (!string.IsNullOrEmpty(strphone))
-                objTeacher.Phone = strphone.TransferPhoneAddDash();
-
-            objTeacher.Extension = GetCellValue(datarow, headerRow, "分機號碼");
-            objTeacher.Area_Fax = GetCellValue(datarow, headerRow, "傳真區碼");
-
-            string strfax = GetCellValue(datarow, headerRow, "傳真號碼");
-            if (!string.IsNullOrEmpty(strphone))
-                objTeacher.Fax = strfax.TransferPhoneAddDash();
-
-            string faxExtension = GetCellValue(datarow, headerRow, "傳真分機");
-            if (!faxExtension.Contains("無"))
-                objTeacher.Fax = $"{objTeacher.Fax }#{faxExtension}";
-
-            objTeacher.Email = GetCellValue(datarow, headerRow, "電子郵件信箱");
-
-            string strRank = GetCellValue(datarow, headerRow, "聘書職級");
-            strRank = strRank == null ? "-" : strRank.Replace("'", "''");
-            switch (strRank)
-            {
-                //case "教授":
-                //    objTeacher.Rank = "1";
-                //    break;
-
-                //case "副教授":
-                //    objTeacher.Rank = "2";
-                //    break;
-
-                //case "助理教授":
-                //    objTeacher.Rank = "3";
-                //    break;
-
-                //case "講師":
-                //    objTeacher.Rank = "4";
-                //    break;
-
-                //case "86年03月21日前之助教":
-                //    objTeacher.Rank = "5";
-                //    break;
-
-                //case "軍護教師":
-                //    objTeacher.Rank = "6";
-                //    break;
-
-                //case "運動教練":
-                //    objTeacher.Rank = "7";
-                //    break;
-                case "NULL":
-                    objTeacher.Rank = "-";
-                    break;
-
-                default:
-                    objTeacher.Rank = strRank.Replace("'", "''");
-                    break;
-            }
-
-            objTeacher.TRANSFER = GetCellValue(datarow, headerRow, "借調");
-            string strIsAgent = GetCellValue(datarow, headerRow, "是否代理");
-            switch (strIsAgent)
-            {
-                case "是":
-                    objTeacher.IS_AGENT = "Y";
-                    break;
-
-                case "否":
-                    objTeacher.IS_AGENT = "N";
-                    break;
-
-                case "NULL":
-                    objTeacher.IS_AGENT = "N";
-                    break;
-
-                default:
-                    objTeacher.IS_AGENT = strIsAgent;
-                    break;
-            }
-            string AgentName = GetCellValue(datarow, headerRow, "代理人姓名");
-            objTeacher.AGENT_NAME = AgentName == string.Empty ? "無" : AgentName;
-
-            bool Teacher_Not_Find = false;
-            string errorMessage = string.Empty;
-            if (Unit.Equals("Department"))
-            {
-                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+            if (unit.Equals("Department"))
+            {              
+                switch (teacherType)
                 {
-                    if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
-                    {
-                        if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList.Any(d => d.Key.Equals(objTeacher.CUSTOMIEZ_DEPARTMENT_ID)))
-                        {
-                            if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
-                            {
-                                app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].DepartmentList[objTeacher.CUSTOMIEZ_DEPARTMENT_ID].TeacherList.Add(objTeacher);
-                                Teacher_Not_Find = true;
-                                errorMessage = "學系資料無此學系";
-                            }
-                        }
-                    }
-                }
-                if (!Teacher_Not_Find)
-                {
-                    AddErrorTeacherRow(objTeacher, GetPeriod(objTeacher.YEAR));
+                    case "Teacher":
+                        var errorTeacher = app.AddTeacher(
+                        CreateAddDepartmentTeacherCommand(datarow, headerRow));
+                        if (!errorTeacher.Success)
+                            AddErrorTeacherRow(errorTeacher.Data, GetPeriod(errorTeacher.Data.Year));
+                        break;
+                    case "Manager":
+                       var errorManager = app.AddManager(
+                        CreateAddDepartmentManagerCommand(datarow, headerRow));
+                        if (!errorManager.Success)
+                            AddErrorTeacherRow(errorManager.Data, GetPeriod(errorManager.Data.Year));
+                        break;
                 }
             }
-            if (Unit.Equals("College"))
+            if (unit.Equals("College"))
             {
-                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                switch (teacherType)
                 {
-                    if (app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList.Any(c => c.Key.Equals(objTeacher.CUSTOMIEZ_COLLEGE_ID)))
-                    {
-                        if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
-                        {
-                            app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].CollegeList[objTeacher.CUSTOMIEZ_COLLEGE_ID].TeacherList.Add(objTeacher);
-                            Teacher_Not_Find = true;
-                            errorMessage = "學系資料無此學院";
-                        }
-                    }
-                }
-                if (!Teacher_Not_Find)
-                {
-                    AddErrorTeacherRow(objTeacher, GetPeriod(objTeacher.YEAR));
+                    case "Teacher":
+                        var errorTeacher = app.AddTeacher(
+                        CreateAddCollegeTeacherCommand(datarow, headerRow));
+                        if (!errorTeacher.Success)
+                            AddErrorTeacherRow(errorTeacher.Data, GetPeriod(errorTeacher.Data.Year));
+                        break;
+                    case "Manager":
+                        var errorManager = app.AddManager(
+                        CreateAddCollegeManagerCommand(datarow, headerRow));
+                        if (!errorManager.Success)
+                            AddErrorTeacherRow(errorManager.Data, GetPeriod(errorManager.Data.Year));
+                        break;
                 }
             }
-            if (Unit.Equals("University"))
+            if (unit.Equals("University"))
             {
-                if (string.IsNullOrEmpty(objTeacher.CUSTOMIEZ_TEACHER_ID))
-                    objTeacher.CUSTOMIEZ_TEACHER_ID = Guid.NewGuid().ToString();
-                if (app.UniversityList.ContainsKey(objTeacher.CUSTOMIEZ_UNIVERSITY_ID))
+                switch(teacherType)
                 {
-                    if (!app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Any(x => x.CUSTOMIEZ_TEACHER_ID.Equals(objTeacher.CUSTOMIEZ_TEACHER_ID)))
-                    {
-                        app.UniversityList[objTeacher.CUSTOMIEZ_UNIVERSITY_ID].TeacherList.Add(objTeacher);
-                    }
-                }
-                else
-                {
-                    AddErrorTeacherRow(objTeacher, GetPeriod(objTeacher.YEAR));
+                    case "Teacher":
+                        var errorTeacher = app.AddTeacher(
+                        CreateAddAdminTeacherCommand(datarow, headerRow));
+                        if (!errorTeacher.Success)
+                            AddErrorTeacherRow(errorTeacher.Data, GetPeriod(errorTeacher.Data.Year));
+                        break;
+                    case "Manager":
+                        var errorManager = app.AddManager(
+                        CreateAddAdminManagerCommand(datarow, headerRow));
+                        if (!errorManager.Success)
+                            AddErrorTeacherRow(errorManager.Data, GetPeriod(errorManager.Data.Year));
+                        break;
                 }
             }
         }
@@ -634,100 +599,9 @@ namespace ImportExcel
             return Value;
         }
 
-        private string IsRegular(string Values)
-        {
-            string postion = string.Empty;
-            switch (Values)
-            {
-                case "專任":
-                    postion = "Full";
-                    break;
-
-                case "兼任":
-                    postion = "Part";
-                    break;
-
-                default:
-                    postion = Values;
-                    break;
-            }
-            return postion;
-        }
-
         #endregion 讀取excel資料
 
-        private bool CheckPhoneNumber(string AreaNumber, string Number)
-        {
-            bool Format = false;
-            if (string.IsNullOrEmpty(AreaNumber) && string.IsNullOrEmpty(Number))
-                return Format;
-            if (!string.IsNullOrEmpty(AreaNumber))
-            {
-                if (AreaNumber.Contains("無") || Number.Contains("無"))
-                    return true;
-            }
-            if (!string.IsNullOrEmpty(Number))
-            {
-                if (Number.Contains("無"))
-                    return true;
-            }
-            if (Number.Contains("轉"))
-                Number = Number.Substring(0, Number.IndexOf("轉"));
-            switch (AreaNumber)
-            {
-                case "02":
-                    if (Number.Replace("-", "").Length == 8) Format = true;
-                    break;
-
-                case "03":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "037":
-                    if (Number.Replace("-", "").Length == 6) Format = true;
-                    break;
-
-                case "04":
-                    if (Number.StartsWith("2") || Number.StartsWith("3"))
-                        if (Number.Replace("-", "").Length == 8) Format = true;
-                    if (Number.StartsWith("7") || Number.StartsWith("8"))
-                        if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "049":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "05":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "06":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "07":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "089":
-                    if (Number.Replace("-", "").Length == 6) Format = true;
-                    break;
-
-                case "08":
-                    if (Number.Replace("-", "").Length == 7) Format = true;
-                    break;
-
-                case "082":
-                    if (Number.Replace("-", "").Length == 6) Format = true;
-                    break;
-
-                case "083":
-                    if (Number.Replace("-", "").Length == 6) Format = true;
-                    break;
-            }
-            return Format;
-        }
+        
 
         public bool IsValid(string emailaddress)
         {
@@ -907,8 +781,8 @@ namespace ImportExcel
             drnew["UNI_TEA_KEY"] = UniversityTeacherKey;
             drnew["UNI_TEA_SERIAL_KEY"] = 1;
             drnew["UNIVERSITY_KEY"] = UniversityKey;
-            drnew["TEACHER_KEY"] = objTeacher.TeacherKey;
-            drnew["REGULAR"] = objTeacher.IS_REGULAR;
+            drnew["TEACHER_KEY"] = objTeacher.Id;
+            drnew["REGULAR"] = objTeacher.EmploymentType.Id;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -947,7 +821,7 @@ namespace ImportExcel
 
         public DataTable InsertErrrorCollegeDataTable { get; set; }
 
-        public void AddErrorCollegeRow(AddCollegeDto objCollege)
+        public void AddErrorCollegeRow(AddCollegeCommand objCollege)
         {
             if (InsertErrrorCollegeDataTable is null)
                 InsertErrrorCollegeDataTable = UlistDataTable.ErrorCollege();
@@ -994,8 +868,8 @@ namespace ImportExcel
             drnew["COL_TEA_KEY"] = CollegeTeacherKey;
             drnew["COL_TEA_SERIAL_KEY"] = 1;
             drnew["COLLEGE_KEY"] = objCollege.CollegeKey;
-            drnew["TEACHER_KEY"] = objTeacher.TeacherKey;
-            drnew["REGULAR"] = objTeacher.IS_REGULAR;
+            drnew["TEACHER_KEY"] = objTeacher.Id;
+            drnew["REGULAR"] = objTeacher.EmploymentType.Id;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -1025,7 +899,7 @@ namespace ImportExcel
 
         public DataTable InsertDepartmentDataTable { get; set; }
 
-        public void AddErrorDepartmentRow(AddDepartmentDto objDepartment)
+        public void AddErrorDepartmentRow(AddDepartmentCommand objDepartment)
         {
             if (InsertErrorDepartmentDataTable is null)
                 InsertErrorDepartmentDataTable = UlistDataTable.ErrorDepartment();
@@ -1083,7 +957,7 @@ namespace ImportExcel
 
         public DataTable InsertSchoolSystemDataTable { get; set; }
 
-        public void AddErrorSchoolSystemRow(AddEduSystemDto System)
+        public void AddErrorSchoolSystemRow(AddEduSystemCommand System)
         {
             if (InsertErrorSchoolSystemDataTable is null)
                 InsertErrorSchoolSystemDataTable = UlistDataTable.ErrorSchoolSystem();
@@ -1146,8 +1020,8 @@ namespace ImportExcel
             drnew["DEP_TEA_KEY"] = DepartmentTeacherKey;
             drnew["DEP_TEA_SERIAL_KEY"] = 1;
             drnew["DEPARTMENT_KEY"] = objDepartment.DepartmentKey;
-            drnew["TEACHER_KEY"] = objTeacher.TeacherKey;
-            drnew["REGULAR"] = objTeacher.IS_REGULAR;
+            drnew["TEACHER_KEY"] = objTeacher.Id;
+            drnew["REGULAR"] = objTeacher.EmploymentType.Id;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -1162,37 +1036,37 @@ namespace ImportExcel
             if (InsertErrorTeacherDataTable is null)
                 InsertErrorTeacherDataTable = UlistDataTable.ErrorTeacher();
             DataRow drnew = InsertErrorTeacherDataTable.NewRow();
-            drnew["TEACHER_WRONG_KEY"] = objTeacher.TeacherKey;
+            drnew["TEACHER_WRONG_KEY"] = objTeacher.Id;
             drnew["TEACHER_WRONG_SERIAL_KEY"] = 1;
             drnew["RPT_MST_KEY"] = PeriodKey;
             drnew["DATA_SOURCE"] = DATA_SOURCE;
-            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objTeacher.CUSTOMIEZ_UNIVERSITY_ID;
-            drnew["CUSTOMIEZ_COLLEGE_ID"] = objTeacher.CUSTOMIEZ_COLLEGE_ID;
-            drnew["CUSTOMIEZ_COLLEGE_NAME"] = objTeacher.CUSTOMIEZ_COLLEGE_NAME;
-            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objTeacher.CUSTOMIEZ_DEPARTMENT_ID;
-            drnew["CUSTOMIEZ_DEPARTMENT_NAME"] = objTeacher.CUSTOMIEZ_DEPARTMENT_NAME;
-            drnew["CUSTOMIEZ_UNIT_ID"] = objTeacher.CUSTOMIEZ_UNIT_ID;
-            drnew["CUSTOMIEZ_UNIT_NAME"] = objTeacher.CUSTOMIEZ_UNIT_NAME;
-            drnew["CUSTOMIEZ_TEACHER_ID"] = objTeacher.CUSTOMIEZ_TEACHER_ID;
+            drnew["CUSTOMIEZ_UNIVERSITY_ID"] = objTeacher.ExternalId;
+            drnew["CUSTOMIEZ_COLLEGE_ID"] = objTeacher.CollegeId;
+            drnew["CUSTOMIEZ_COLLEGE_NAME"] = objTeacher.CollegeName;
+            drnew["CUSTOMIEZ_DEPARTMENT_ID"] = objTeacher.ExternalDepartmentId;
+            drnew["CUSTOMIEZ_DEPARTMENT_NAME"] = objTeacher.DepartmentName;
+            drnew["CUSTOMIEZ_UNIT_ID"] = objTeacher.UnitId;
+            drnew["CUSTOMIEZ_UNIT_NAME"] = objTeacher.UnitName;
+            drnew["CUSTOMIEZ_TEACHER_ID"] = objTeacher.Information.TeacherId;
             drnew["TEACHER_TYPE"] = objTeacher.Type;
-            drnew["TEACHER_NAME"] = objTeacher.Name;
-            drnew["JOB_TITLE"] = objTeacher.Job_Title;
-            drnew["RANK"] = objTeacher.Rank;
+            drnew["TEACHER_NAME"] = objTeacher.Information.Name;
+            drnew["JOB_TITLE"] = objTeacher.Information.JobTitle;
+            drnew["RANK"] = objTeacher.ContractRank;
             drnew["ORGAN"] = objTeacher.Organ;
-            drnew["EXPERTISE"] = objTeacher.Expertise;
-            drnew["EDUCATION_SCHOOL"] = objTeacher.EducationSchool;
-            drnew["EDUCATION_DEPARTMENT"] = objTeacher.EducationDepartment;
-            drnew["EDUCATION_RANK"] = objTeacher.Education_Rank;
+            drnew["EXPERTISE"] = objTeacher.Information.Expertise;
+            drnew["EDUCATION_SCHOOL"] = objTeacher.HighestEducation.Organization;
+            drnew["EDUCATION_DEPARTMENT"] = objTeacher.HighestEducation.Department;
+            drnew["EDUCATION_RANK"] = objTeacher.HighestEducation.Level;
             drnew["OFFICE"] = objTeacher.Office;
-            drnew["PHONE"] = objTeacher.Phone;
-            drnew["EXTENSION"] = objTeacher.Extension;
-            drnew["FAX"] = objTeacher.Fax;
-            drnew["EMAIL"] = objTeacher.Email;
-            drnew["TRANSFER"] = objTeacher.TRANSFER;
-            drnew["AREA_PHONE_NUMBER"] = objTeacher.Area_Phone;
-            drnew["AREA_FAX_NUMBER"] = objTeacher.Area_Fax;
-            drnew["GENDER"] = objTeacher.Gender;
-            drnew["EMPLOYED_STATE"] = objTeacher.Employedstate;
+            drnew["PHONE"] = objTeacher.Contact.Phone;
+            drnew["EXTENSION"] = objTeacher.Contact.Phone.Extension;
+            drnew["FAX"] = objTeacher.Contact.Fax;
+            drnew["EMAIL"] = objTeacher.Contact.Email;
+            drnew["TRANSFER"] = objTeacher.Secondment;
+            drnew["AREA_PHONE_NUMBER"] = objTeacher.Contact.Phone.AreaNumber;
+            drnew["AREA_FAX_NUMBER"] = objTeacher.Contact.Fax.AreaNumber;
+            drnew["GENDER"] = objTeacher.Information.Gender;
+            drnew["EMPLOYED_STATE"] = objTeacher.EmployedState;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -1207,37 +1081,37 @@ namespace ImportExcel
             if (InsertTeacherDataTable is null)
                 InsertTeacherDataTable = UlistDataTable.Teacher();
             DataRow drnew = InsertTeacherDataTable.NewRow();
-            if (objTeacher.Job_Title.Contains("校長"))
+            if (objTeacher.Information.JobTitle.Contains("校長"))
                 objTeacher.Type = "President";
-            if (objTeacher.Job_Title.Contains("副校長"))
+            if (objTeacher.Information.JobTitle.Contains("副校長"))
                 objTeacher.Type = "V_President";
 
-            drnew["TEACHER_KEY"] = objTeacher.TeacherKey;
+            drnew["TEACHER_KEY"] = objTeacher.Id;
             drnew["TEACHER_SERIAL_KEY"] = 1;
             drnew["RPT_MST_KEY"] = PeriodKey;
-            drnew["CUSTOMIEZ_TEACHER_ID"] = objTeacher.CUSTOMIEZ_TEACHER_ID;
+            drnew["CUSTOMIEZ_TEACHER_ID"] = objTeacher.Information.TeacherId;
             drnew["TEACHER_TYPE"] = objTeacher.Type;
-            drnew["TEACHER_NAME"] = objTeacher.Name;
-            drnew["JOB_TITLE"] = objTeacher.Job_Title;
-            drnew["RANK"] = objTeacher.Rank;
+            drnew["TEACHER_NAME"] = objTeacher.Information.Name;
+            drnew["JOB_TITLE"] = objTeacher.Information.JobTitle;
+            drnew["RANK"] = objTeacher.ContractRank;
             drnew["ORGAN"] = objTeacher.Organ;
-            drnew["EXPERTISE"] = objTeacher.Expertise;
-            drnew["EDUCATION_SCHOOL"] = objTeacher.EducationSchool;
-            drnew["EDUCATION_DEPARTMENT"] = objTeacher.EducationDepartment;
-            drnew["EDUCATION_RANK"] = objTeacher.Education_Rank;
+            drnew["EXPERTISE"] = objTeacher.Information.Expertise;
+            drnew["EDUCATION_SCHOOL"] = objTeacher.HighestEducation.Organization;
+            drnew["EDUCATION_DEPARTMENT"] = objTeacher.HighestEducation.Department;
+            drnew["EDUCATION_RANK"] = objTeacher.HighestEducation.Level;
             drnew["OFFICE"] = objTeacher.Office;
-            drnew["PHONE"] = objTeacher.Phone;
-            drnew["EXTENSION"] = objTeacher.Extension;
-            drnew["FAX"] = objTeacher.Fax;
-            drnew["EMAIL"] = objTeacher.Email;
-            drnew["TRANSFER"] = objTeacher.TRANSFER;
-            drnew["AREA_PHONE_NUMBER"] = objTeacher.Area_Phone;
-            drnew["AREA_FAX_NUMBER"] = objTeacher.Area_Fax;
+            drnew["PHONE"] = objTeacher.Contact.Phone;
+            drnew["EXTENSION"] = objTeacher.Contact.Phone.Extension;
+            drnew["FAX"] = objTeacher.Contact.Fax;
+            drnew["EMAIL"] = objTeacher.Contact.Email;
+            drnew["TRANSFER"] = objTeacher.Secondment;
+            drnew["AREA_PHONE_NUMBER"] = objTeacher.Contact.Phone.AreaNumber;
+            drnew["AREA_FAX_NUMBER"] = objTeacher.Contact.Fax.Number;
             drnew["IMPORT_TYPE"] = IMPORT_TYPE;
-            drnew["GENDER"] = objTeacher.Gender;
-            drnew["EMPLOYED_STATE"] = objTeacher.Employedstate;
-            drnew["IS_AGENT"] = objTeacher.IS_AGENT;
-            drnew["AGENT_NAME"] = objTeacher.AGENT_NAME;
+            drnew["GENDER"] = objTeacher.Information.Gender;
+            drnew["EMPLOYED_STATE"] = objTeacher.EmployedState;
+            drnew["IS_AGENT"] = objTeacher.Agent.IsAgency.Value;
+            drnew["AGENT_NAME"] = objTeacher.Agent.Name;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -1278,7 +1152,7 @@ namespace ImportExcel
                 #region 匯入檢查
                 int UniversityCount = objList.Count;
                 int DetailCount = objList.Values.Sum(x => x.Details.Count);
-                int AreaCount = objList.Values.Sum(x => x.UnivertyArea.Count);
+                int AreaCount = objList.Values.Sum(x => x.Locations.Count());
                 int UnitCount = objList.Values.Sum(x => x.UnitList.Count);
                 int UniversityTeacherCount = objList.Values.Sum(x => x.TeacherList.Count) * 2;
                 int CollegeCount = objList.Values.Sum(x => x.CollegeList.Count);
@@ -1325,7 +1199,7 @@ namespace ImportExcel
                     bool UniNonmanager = false;
                     foreach (Teacher uniTea in objuni.TeacherList)
                     {
-                        uniTea.TeacherKey = GetKey(DatakeyList);
+                        uniTea.Id = GetKey(DatakeyList);
                         string uniTeakey = string.Empty;
                         AddTeacherRow(uniTea, PeriodKey);
                         AddUniversityTeacherRow(uniTea, UniversityKey, GetKey(DatakeyList));
@@ -1333,41 +1207,41 @@ namespace ImportExcel
                         {
                             UniNonmanager = true;
                             ///行政主管電話格式
-                            if (!CheckPhoneNumber(uniTea.Area_Phone, uniTea.Phone))
+                            if (!uniTea.Contact.CheckPhone())
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_PHONE", "行政主管電話格式");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_PHONE", "行政主管電話格式");
                             }
 
                             ///行政主管傳真格式
-                            if (!CheckPhoneNumber(uniTea.Area_Fax, uniTea.Fax.Contains("#")==true?uniTea.Fax.Split('#')[0]:uniTea.Fax))
+                            if (!uniTea.Contact.CheckFax())
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_FAX", "行政主管傳真格式");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_FAX", "行政主管傳真格式");
                             }
 
                             ///行政主管電子郵件格式
-                            if (!IsValid(uniTea.Email))
+                            if (!IsValid(uniTea.Contact.Email))
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_MAIL", "行政主管電子郵件格式");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_MAIL", "行政主管電子郵件格式");
                             }
 
                             ///行政主管姓名亂碼
-                            if (uniTea.Name.Contains("?") || uniTea.Name.Contains("&#"))
+                            if (uniTea.Information.ErrorName())
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_STRING", "行政主管姓名亂碼");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_MANAGER", "ERROR_STRING", "行政主管姓名亂碼");
                             }
                         }
                         if (uniTea.Type == "Teacher")
                         {
                             ///校聘教師姓名亂碼
-                            if (uniTea.Name.Contains("?") || uniTea.Name.Contains("&#"))
+                            if (uniTea.Information.ErrorName())
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師姓名亂碼");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師姓名亂碼");
                             }
 
                             ///校聘教師學術專長亂碼
-                            if (!string.IsNullOrEmpty(uniTea.Expertise) && uniTea.Expertise.Contains("?"))
+                            if (uniTea.Information.Expertise.Validate())
                             {
-                                AddErrorMessageRow(UniversityKey, uniTea.TeacherKey, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師學術專長亂碼");
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師學術專長亂碼");
                             }
                         }
                     }
@@ -1380,10 +1254,10 @@ namespace ImportExcel
                     #region 校區
 
                     ///學校無任何校區
-                    if (objuni.UnivertyArea.Count == 0)
+                    if (objuni.Locations.Count() == 0)
                         AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "學校無任何校區");
 
-                    foreach (Univerty_Area objArea in objuni.UnivertyArea.Values)
+                    foreach (Univerty_Area objArea in objuni.Locations)
                     {
                         objArea.Area_key = GetKey(DatakeyList);
                         string AreaKey = string.Empty;
@@ -1394,11 +1268,11 @@ namespace ImportExcel
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_AREA_ID", "郵遞區號錯誤");
 
                         ///校區電話格式錯誤
-                        if (!CheckPhoneNumber(objArea.Phone.AreaNumber, objArea.Phone.Number))
+                        if (!Contact.CheckNumber(objArea.Phone.AreaNumber, objArea.Phone.Number))
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_PHONE", "校區電話格式錯誤");
 
                         ///校區傳真格式錯誤
-                        if (!CheckPhoneNumber(objArea.Area_Fax, objArea.Fax.Contains("#") == true ? objArea.Fax.Split('#')[0]: objArea.Fax))
+                        if (!Contact.CheckNumber(objArea.Area_Fax, objArea.Fax.Contains("#") == true ? objArea.Fax.Split('#')[0]: objArea.Fax))
                             AddErrorMessageRow(UniversityKey, objArea.Area_key, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_FAX", "校區傳真格式錯誤");
 
                         ///校區地址亂碼
@@ -1417,11 +1291,11 @@ namespace ImportExcel
 
                         AddUnitRow(objunit, UniversityKey);
                         ///單位電話格式
-                        if (!CheckPhoneNumber(objunit.AREA_PHONE, objunit.PHONE))
+                        if (!Contact.CheckNumber(objunit.AREA_PHONE, objunit.PHONE))
                             AddErrorMessageRow(UniversityKey, objunit.UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_PHONE", "單位電話格式");
 
                         ///單位傳真格式
-                        if (!CheckPhoneNumber(objunit.AREA_FAX, objunit.FAX.Contains("#")==true?objunit.FAX.Split('#')[0]:objunit.FAX))
+                        if (!Contact.CheckNumber(objunit.AREA_FAX, objunit.FAX.Contains("#")==true?objunit.FAX.Split('#')[0]:objunit.FAX))
                             AddErrorMessageRow(UniversityKey, objunit.UnitKey, "SYS_B_UNIT", "U_UNIT", "ERROR_FAX", "單位傳真格式");
 
                         ///單位電子郵件格式
@@ -1452,7 +1326,7 @@ namespace ImportExcel
 
                         foreach (Teacher colTea in objcol.TeacherList)
                         {
-                            colTea.TeacherKey = GetKey(DatakeyList);
+                            colTea.Id = GetKey(DatakeyList);
                             string colTeakey = string.Empty;
 
                             AddTeacherRow(colTea, PeriodKey);
@@ -1462,26 +1336,26 @@ namespace ImportExcel
                             {
                                 ColNonmanager = true;
                                 ///學院主管電話格式
-                                if (!CheckPhoneNumber(colTea.Area_Phone, colTea.Phone))
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_PHONE", "學院主管電話格式");
+                                if (!colTea.Contact.CheckPhone())
+                                    AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_PHONE", "學院主管電話格式");
 
                                 ///學院主管傳真格式
-                                if (!CheckPhoneNumber(colTea.Area_Fax, colTea.Fax.Contains("#")==true?colTea.Fax.Split('#')[0]:colTea.Fax))
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_FAX", "學院主管傳真格式");
+                                if (!colTea.Contact.CheckFax())
+                                    AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_FAX", "學院主管傳真格式");
 
                                 ///學院主管電子郵件格式
-                                if (!IsValid(colTea.Email))
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式");
+                                if (!IsValid(colTea.Contact.Email))
+                                    AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_MAIL", "學院主管電子郵件格式");
 
                                 ///學院主管姓名亂碼
-                                if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
+                                if (colTea.Information.ErrorName())
                                 {
-                                    AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                    AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
                                     try
                                     {
                                         ///學院主管姓名亂碼
-                                        if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
-                                            AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
+                                        if (colTea.Information.ErrorName())
+                                            AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_MANAGER", "ERROR_STRING", "學院主管姓名亂碼");
                                     }
                                     catch (Exception ex1)
                                     {
@@ -1490,12 +1364,12 @@ namespace ImportExcel
                                 if (colTea.Type == "Teacher")
                                 {
                                     ///學院聘教師姓名亂碼
-                                    if (colTea.Name.Contains("?") || colTea.Name.Contains("&#"))
-                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼");
+                                    if (colTea.Information.ErrorName())
+                                        AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師姓名亂碼");
 
                                     //學院聘教師學術專長亂碼
-                                    if (!string.IsNullOrEmpty(colTea.Expertise) && colTea.Expertise.Contains("?"))
-                                        AddErrorMessageRow(UniversityKey, colTea.TeacherKey, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼");
+                                    if (colTea.Information.Expertise.Validate())
+                                        AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼");
                                 }
                             }
 
@@ -1522,11 +1396,11 @@ namespace ImportExcel
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤");
 
                             ///學系電話格式
-                            if (!CheckPhoneNumber(dep.Area_Phone, dep.Phone))
+                            if (!Contact.CheckNumber(dep.Area_Phone, dep.Phone))
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式");
 
                             ///學系傳真格式
-                            if (!CheckPhoneNumber(dep.Area_Fax, dep.Fax.Contains("#")==true?dep.Fax.Split('#')[0]:dep.Fax))
+                            if (!Contact.CheckNumber(dep.Area_Fax, dep.Fax.Contains("#")==true?dep.Fax.Split('#')[0]:dep.Fax))
                                 AddErrorMessageRow(UniversityKey, dep.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_FAX", "學系傳真格式");
 
                             ///學系電子郵件格式
@@ -1539,7 +1413,7 @@ namespace ImportExcel
                             bool DepNonManager = true;
                             foreach (Teacher tea in dep.TeacherList)
                             {
-                                tea.TeacherKey = GetKey(DatakeyList);
+                                tea.Id = GetKey(DatakeyList);
                                 string TeaKey = string.Empty;
 
                                 AddTeacherRow(tea, PeriodKey);
@@ -1548,30 +1422,30 @@ namespace ImportExcel
                                 {
                                     DepNonManager = false;
                                     ///學系主管電話格式
-                                    if (!CheckPhoneNumber(tea.Area_Phone, tea.Phone))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式");
+                                    if (!tea.Contact.CheckPhone())
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_PHONE", "學系主管電話格式");
 
                                     ///學系主管傳真格式
-                                    if (!CheckPhoneNumber(tea.Area_Fax, tea.Fax.Contains("#")==true?tea.Fax.Split('#')[0]:tea.Fax))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式");
+                                    if (!tea.Contact.CheckFax())
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_FAX", "學系主管傳真格式");
 
                                     ///學系主管電子郵件格式
-                                    if (!IsValid(tea.Email))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式");
+                                    if (!IsValid(tea.Contact.Email))
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_MAIL", "學系主管電子郵件格式");
 
                                     ///學系主管姓名亂碼
-                                    if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼");
+                                    if (tea.Information.ErrorName())
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_MANAGER", "ERROR_STRING", "學系主管姓名亂碼");
                                 }
                                 if (tea.Type == "Teacher")
                                 {
                                     ///學系聘教師姓名亂碼
-                                    if (tea.Name.Contains("?") || tea.Name.Contains("&#"))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼");
+                                    if (tea.Information.ErrorName())
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師姓名亂碼");
 
                                     ///學系聘教師學術專長亂碼
-                                    if (!string.IsNullOrEmpty(tea.Expertise) && tea.Expertise.Contains("?"))
-                                        AddErrorMessageRow(UniversityKey, tea.TeacherKey, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼");
+                                    if (tea.Information.Expertise.Validate())
+                                        AddErrorMessageRow(UniversityKey, tea.Id, "SYS_B_DEP_TEA", "D_TEACHER", "ERROR_STRING", "學系聘教師學術專長亂碼");
                                 }
                             }
                             ///學系無任何主管
@@ -1724,170 +1598,6 @@ namespace ImportExcel
             return Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", Year), "").Rows[0]["PERIOD_KEY"].ToString();
         }
 
-        #region 驗證---未完成
-
-        private string CheckUniversity(Univerty Uni)
-        {
-            string UNIVERSITY_KEY = string.Empty;
-            string Sql = string.Format(@"SELECT * FROM SYS_B_UNIVERSITY WHERE UNIVERSITY_ID='{0}'", Uni.Univerty_ID);
-            DataTable Dt = Agent_Conn.ActiveucClient.GetDataReader(Sql, "SYS_B_UNIVERSITY");
-            if (Dt.Rows.Count > 0)
-            {
-                UNIVERSITY_KEY = Dt.Rows[0]["UNIVERSITY_KEY"].ToString();
-                if (Uni.WebAddress != Dt.Rows[0]["WEB_ADDRESS"].ToString() || Uni.Comment != Dt.Rows[0]["COMMENT"].ToString())
-                {
-                    string ErrorMsg = string.Empty;
-                    string UpdateSql = string.Format(@"
-MERGE INTO SYS_B_UNIVERSITY U
-USING (SELECT UNIVERSITY_ID FROM SYS_B_UNIVERSITY WHERE UNIVERSITY_ID='{0}') S
-ON (U.UNIVERSITY_ID=S.UNIVERSITY_ID)
-WHEN MATCHED THEN
-UPDATE SET U.UNIVERSITY_SERIAL_KEY=U.UNIVERSITY_SERIAL_KEY+1,U.WEB_ADDRESS='{1}',U.COMMENT=N'{2}'", Uni.Univerty_ID, Uni.WebAddress, Uni.Comment);
-                    Agent_Conn.ActiveucClient.SQLExec(UpdateSql, 1, out ErrorMsg);
-                }
-            }
-            else
-            {
-                string Key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-                string ErrorMsg = string.Empty;
-                string InsertSql = string.Format(@"
-
- INSERT INTO SYS_B_UNIVERSITY
- (UNIVERSITY_KEY,UNIVERSITY_SERIAL_KEY
- ,CUSTOMIEZ_UNIVERSITY_ID,UNIVERSITY_ID,UNIVERSITY_NAME,ENGLISH_NAME
- ,UNIVERSITY_TYPE,UNIVERSITY_KIND
- ,WEB_ADDRESS,COMMENT
- ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
- VALUES
- ('{0}','{1}'
- ,'{2}','{3}'
- ,'{4}','{5}'
- ,'{6}','{7}'
- ,'{8}',N'{9}'
- ,'{10}','{11}','{12}','{13}')", Key, 1, Uni.CUSTOMIEZ_UNIVERSITY_ID, Uni.Univerty_ID, Uni.Univerty_Name, Uni.Eng_Univerty_Name
-                     , Uni.Uuniverty_Type, Uni.BuildType
-                     , Uni.WebAddress, Uni.Comment, 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-
-                Agent_Conn.ActiveucClient.SQLExec(InsertSql, 1, out ErrorMsg);
-            }
-            return UNIVERSITY_KEY;
-        }
-
-        private void CheckDetail(Detail Det)
-        {
-            string UNIVERSITY_KEY = string.Empty;
-            string Sql = string.Format(@"SELECT * FROM SYS_B_UNIVERSITY_DETAIL WHERE UNIVERSITY_ID='{0}' AND MODFIY_TYPE='{1}' AND DATE='{2}'"
-                , Det.UNIVERSITY_ID, Det.MODFIY_TYPE, Det.DATE);
-            DataTable Dt = Agent_Conn.ActiveucClient.GetDataReader(Sql, "SYS_B_UNIVERSITY_DETAIL");
-            if (Dt.Rows.Count > 0)
-            {
-                if (Det.DATE != Dt.Rows[0]["DATE"].ToString())
-                {
-                    string ErrorMsg = string.Empty;
-                    string UpdateSql = string.Format(@"
-MERGE INTO SYS_B_UNIVERSITY U
-USING (SELECT UNIVERSITY_ID FROM SYS_B_UNIVERSITY_DETAIL WHERE DETAIL_KEY='{0}') S
-ON (U.UNIVERSITY_ID=S.UNIVERSITY_ID)
-WHEN MATCHED THEN
-UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["DETAIL_KEY"].ToString(), Det.DATE);
-                    Agent_Conn.ActiveucClient.SQLExec(UpdateSql, 1, out ErrorMsg);
-                }
-            }
-            else
-            {
-                string Key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-                string ErrorMsg = string.Empty;
-                string InsertSql = string.Format(@"  INSERT INTO SYS_B_UNIVERSITY_DETAIL
-  (DETAIL_KEY,DETAIL_SERIAL_KEY,UNIVERSITY_ID,MODFIY_TYPE
-  ,DATE,COMMENT
-  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-  VALUES
-  ('{0}','{1}','{2}','{3}'
-,'{4}','{5}','{6}'
-,'{7}','{8}','{9}')", Key, 1, Det.UNIVERSITY_ID.PadLeft(4, '0'), Det.MODFIY_TYPE, Det.DATE, Det.COMMENT
-                               , 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-
-                Agent_Conn.ActiveucClient.SQLExec(InsertSql, 1, out ErrorMsg);
-            }
-        }
-
-        private void CheckArea(Univerty_Area Area)
-        {
-            string UNIVERSITY_KEY = Public.GetUniversityKeybyCustomiezUniversityId(Area.ExternalId);
-            string Sql = string.Format(@"SELECT * FROM SYS_B_UNIVERSITY_AREA WHERE UNIVERSITY_KEY='{0}' AND AREA_NAME='{1}' AND ADDRESS='{2}'"
-                , UNIVERSITY_KEY, Area.Name, Area.Address);
-            DataTable Dt = Agent_Conn.ActiveucClient.GetDataReader(Sql, "SYS_B_UNIVERSITY_AREA");
-            if (Dt.Rows.Count > 0)
-            {
-                if (Area.Phone.AreaNumber != Dt.Rows[0]["AREA_PHONE_NUMBER"].ToString() || Area.Phone.Number != Dt.Rows[0]["PHONE"].ToString()
-                    || Area.Area_Fax != Dt.Rows[0]["AREA_FAX_NUMBER"].ToString() || Area.Fax != Dt.Rows[0]["FAX"].ToString()
-                    || Area.Phone.Extension != Dt.Rows[0]["EXTENSION"].ToString())
-                {
-                }
-            }
-            else
-            {
-                string Key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-                string ErrorMsg = string.Empty;
-                string InsertSql = string.Format(@"
-   INSERT INTO SYS_B_UNIVERSITY_AREA
-  (UNIVERSITY_AREA_KEY,UNIVERSITY_AREA_SERIAL_KEY
-  ,UNIVERSITY_KEY,AREA_NAME,UNIVERSITY_TYPE
-  ,ADDRESS_NUMBER,[ADDRESS],PHONE,WEB_ADDRESS,COUNTY_ID,FAX
-  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY,AREA_PHONE_NUMBER,AREA_FAX_NUMBER,EXTENSION)
-  VALUES
-  ('{0}','{1}'
-  ,'{2}','{3}','{4}'
-  ,'{5}',N'{6}','{7}','{8}'
-  ,'{9}','{10}','{11}','{12}','{13}','{14}','{15}','{16}','{17}')", Key, 1, UNIVERSITY_KEY, Area.Name, Area.Type
-                             , Area.Area_id, Area.Address, Area.Phone.Number, Area.WebAddress, Area.County, Area.Fax
-                             , 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, Area.Phone.AreaNumber, Area.Area_Fax, Area.Phone.Extension);
-
-                Agent_Conn.ActiveucClient.SQLExec(InsertSql, 1, out ErrorMsg);
-            }
-        }
-
-        private void CheckCol(College Col)
-        {
-            string UNIVERSITY_KEY = Public.GetUniversityKeybyCustomiezUniversityId(Col.CUSTOMIEZ_UNIVERSITY_ID);
-            string Sql = string.Format(@"SELECT * FROM SYS_B_COLLEGE C WHERE C.UNIVERSITY_KEY='{0}' AND C.CUSTOMIEZ_COLLEGE_ID='{1}'"
-                , UNIVERSITY_KEY, Col.CUSTOMIEZ_COLLEGE_ID);
-            DataTable Dt = Agent_Conn.ActiveucClient.GetDataReader(Sql, "SYS_B_UNIVERSITY_AREA");
-            if (Dt.Rows.Count > 0)
-            {
-            }
-            else
-            {
-                string Key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_RPT"));
-                string ErrorMsg = string.Empty;
-                string InsertSql = string.Format(@"
-  INSERT INTO SYS_B_COLLEGE
-  (COLLEGE_KEY,COLLEGE_SERIAL_KEY
-  ,UNIVERSITY_KEY,CUSTOMIEZ_COLLEGE_ID
-  ,COLLEGE_NAME
-  ,ACTIVE,TRX_DATE,TRX_USER_KEY,TRX_USER_SERIAL_KEY)
-  VALUES
-  ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}')"
-                , Key, 1, UNIVERSITY_KEY, Col.CUSTOMIEZ_COLLEGE_ID, Col.Name, 'Y', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
-
-                Agent_Conn.ActiveucClient.SQLExec(InsertSql, 1, out ErrorMsg);
-            }
-        }
-
-        private void CheckDepartment(Department Dep)
-        {
-        }
-
-        private void CheckSystem(Educationalsystem System)
-        {
-        }
-
-        private void CheckTeacher(Teacher Tea)
-        {
-        }
-
-        #endregion
-
         private void CheckUniversityComment(Univerty UNI, string UniversityKey)
         {
             if (UNI.Comment.Contains("#") || UNI.Comment.Contains("&") || UNI.Comment.Contains("?"))
@@ -1910,12 +1620,12 @@ UPDATE SET U.DETAIL_SERIAL_KEY=U.DETAIL_SERIAL_KEY+1,U.DATE='{1}'", Dt.Rows[0]["
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
             }
 
-            if (UNI.UnivertyArea.Count == 0)
+            if (UNI.Locations.Count() == 0)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校區資料");
             }
 
-            var Area = UNI.UnivertyArea.Values.Where(x => x.Type.Id == "0");
+            var Area = UNI.Locations.Where(x => x.Type.Id == "0");
             if (Area == null)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_AREA", "U_AREA", "ERROR_ADDRESS", "無校本部");

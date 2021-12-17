@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 {
-    public class UniversityInfo
+    public class UniversityIntro
     {
         public AcademicYear Year { get; private set;  }
 
@@ -25,12 +25,12 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
         private readonly List<Location> _locations;
 
-        protected UniversityInfo()
+        protected UniversityIntro()
         {
             _locations = new List<Location>();
         }
 
-        public UniversityInfo(AcademicYear year,University university,Uri url,BriefHistory history):this()
+        public UniversityIntro(AcademicYear year,University university,Uri url,BriefHistory history):this()
         {
             Year = year;
             University = university;
@@ -39,7 +39,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
         }
 
         public void CompareHistory(IHistoryQueryService historyQuery)
-            => IsChanged=historyQuery.IsHistoryChanged(University.Id, BriefHistory.Value);
+            => IsChanged=historyQuery.IsHistoryChanged(University.StatId, BriefHistory.Value);
 
 
 

@@ -36,7 +36,7 @@ namespace Ulist.UnitTests.Entities
             string url = "https://www.nccu.edu.tw";
             string briefHistory = "測試";
 
-            var universityInfo = new UniversityInfo(
+            var universityInfo = new ImportExcel.UlistInputModel.Domain.AggregateModels.UniversityIntro(
                 AcademicYear.FromValue(year),
                 University.FromString(buildType, universityType, id, externalId, name),
                 new Uri(url),
@@ -64,7 +64,7 @@ namespace Ulist.UnitTests.Entities
             string url = "https://www.nccu.edu.tw";
             string briefHistory = "測試1";
 
-            var universityInfo = new UniversityInfo(
+            var universityInfo = new ImportExcel.UlistInputModel.Domain.AggregateModels.UniversityIntro(
                 AcademicYear.FromValue(year),
                 University.FromString(buildType, universityType, id, externalId, name),
                 new Uri(url),
@@ -88,7 +88,7 @@ namespace Ulist.UnitTests.Entities
             string name = "國立政治大學";
             string url = "https://www.nccu.edu.tw";
             string briefHistory = "測試1";
-            var universityInfo = new UniversityInfo(
+            var universityInfo = new ImportExcel.UlistInputModel.Domain.AggregateModels.UniversityIntro(
                AcademicYear.FromValue(year),
                University.FromString(buildType, universityType, id, externalId, name),
                new Uri(url),
@@ -109,7 +109,7 @@ namespace Ulist.UnitTests.Entities
             string url = "https://www.nccu.edu.tw";
             string briefHistory = "測試1";
 
-            var universityInfo = new UniversityInfo(
+            var universityInfo = new ImportExcel.UlistInputModel.Domain.AggregateModels.UniversityIntro(
                 AcademicYear.FromValue(year),
                 University.FromString(buildType, universityType, id, externalId, name),
                 new Uri(url),

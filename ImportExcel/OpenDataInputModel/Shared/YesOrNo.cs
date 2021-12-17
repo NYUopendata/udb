@@ -39,6 +39,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "預設值為-，或值必須是Y 或 N"));
             return result;
         }
+
+        public static implicit operator string(YesOrNo yesOrNo)=>yesOrNo.Value;
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return Value;

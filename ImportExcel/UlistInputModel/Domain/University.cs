@@ -14,11 +14,13 @@ namespace ImportExcel.UlistInputModel.Domain
         public BuildType BuildType { get; private set; }
 
         public UniversityType UniversityType { get; private set; }
-        public StatId Id { get; private set; }
+        public StatId StatId { get; private set; }
 
         public string ExternalId { get; private set; }
 
-        public string Name { get; private set; }
+        public string ChtName { get; private set; }
+
+        public string EngName { get; private set; }
 
         protected University() { }
 
@@ -26,9 +28,9 @@ namespace ImportExcel.UlistInputModel.Domain
         {
             BuildType = buildType;
             UniversityType = universityType;
-            Id = StatId.University(id);
+            StatId = StatId.University(id);
             ExternalId = externalId;
-            Name = name;
+            ChtName = name;
         }
 
         public static University NoUniversity() => new University();
@@ -54,29 +56,29 @@ namespace ImportExcel.UlistInputModel.Domain
                     break;
             }
 
-            return new University(Enumeration.FromDisplayName<BuildType>(buildType), Enumeration.FromDisplayName<UniversityType>(universityType), id, externalId, name);
+            return new University(BuildType.FromString(buildType), UniversityType.FromString(universityType), id, externalId, name);
         }
         
         public IEnumerable<ValidationResult> Validate()
         {
             var errors = new List<ValidationResult>();
-            if(Id==null)
-                errors.Add(ValidationResult.CreateNew(nameof(Id), "統計處學校代碼不可空白"));
-            errors.AddRange( Id?.Validate());
+            if(StatId==null)
+                errors.Add(ValidationResult.CreateNew(nameof(StatId), "統計處學校代碼不可空白"));
+            errors.AddRange( StatId?.Validate());
             if (string.IsNullOrEmpty(ExternalId))
                 errors.Add(ValidationResult.CreateNew(nameof(ExternalId), "校庫學校代碼不可空白"));
-            if (string.IsNullOrEmpty(Name))
-                errors.Add(ValidationResult.CreateNew(nameof(Name), "學校中文名稱不可空白"));
+            if (string.IsNullOrEmpty(ChtName))
+                errors.Add(ValidationResult.CreateNew(nameof(ChtName), "學校中文名稱不可空白"));
             return errors;
         }
 
         public override IEnumerable<object> GetAtomicValues()
         {
-            yield return BuildType.Name;
-            yield return UniversityType.Name;
-            yield return Id.Value;
+            yield return BuildType.Value;
+            yield return UniversityType.Value;
+            yield return StatId.Value;
             yield return ExternalId;
-            yield return Name;
+            yield return ChtName;
         }
     }
 }

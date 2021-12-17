@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Shared.Command;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.Ulist.Contracts
 {
-    public  class AddUniversityDto
+    public  class AddUniversityCommand
     {
         public string Year { get; set; }
         public string ExternalId { get; set; }

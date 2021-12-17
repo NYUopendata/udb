@@ -31,7 +31,7 @@ namespace ImportExcel.UlistInputModel.Domain.Entities
 
         internal Location(string id ,string name ,int category,Address address,Telecom phone,Telecom fax,string isdelivered)
         {
-            Id = id;
+            Id = string.IsNullOrEmpty(id) ? Guid.NewGuid().ToString() : id;
             Name = name;
             Category = Enumeration.FromValue<LocationCategory>(category);
             Address = address;

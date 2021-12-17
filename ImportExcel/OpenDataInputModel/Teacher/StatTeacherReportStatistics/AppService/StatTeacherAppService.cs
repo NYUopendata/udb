@@ -36,7 +36,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
                 Period.FromString(dto.Year,"1", _periodQuery),
                 UniversityInfo.FromString(dto.UniversityId, _universityQuery),
                 AcademicDepartment.FromString(dto.DepartmentId, dto.DepartmentName),
-                Regular.FromString(dto.Regular),
+                EmploymentType.FromString(dto.Regular),
                 Nation.FromString(dto.Nation,dto.NationName),
                 Organization.FromValue(dto.Organization),
                 AgeGroup.FromValue(dto.Age),
