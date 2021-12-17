@@ -36,9 +36,6 @@ namespace ImportExcel.UlistInputModel.AppService
         public bool IsExistUniversity(string externalId)
             => UniversityList.ContainsKey(externalId);
 
-        public bool IsExistUnit(string externalId, string unitId)
-            => IsExistUniversity(externalId) && UniversityList[externalId].UnitList.Any(x=>x.CUSTOMIEZ_UNIT_ID==unitId);
-
         public bool IsExistCollege(string externalId, string collegeId)
             => IsExistUniversity(externalId) &&
             UniversityList[externalId].CollegeList.ContainsKey(collegeId);
@@ -157,8 +154,6 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public void AddUnit(AddUnitCommand unit)
         {
-            if (IsExistUnit(unit.ExternalId, unit.UnitId))
-                return;
             var newUnit = new Unit()
             {
                 CUSTOMIEZ_UNIVERSITY_ID = unit.ExternalId,
