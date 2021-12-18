@@ -166,7 +166,8 @@ namespace ImportExcel.UlistInputModel
 
         internal Organization (string externalId,string name):this()
         {
-
+            CUSTOMIEZ_UNIVERSITY_ID = externalId;
+            Univerty_Name = name;
         }
 
         public static Organization CreateNew(string externalId, string name)

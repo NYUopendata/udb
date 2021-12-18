@@ -254,6 +254,7 @@
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="UlistInputModel\Domain\Agent.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
     <Compile Include="UlistInputModel\Domain\Contact.cs" />
     <Compile Include="UlistInputModel\Domain\Expertise.cs" />
     <Compile Include="UlistInputModel\Domain\HighestEducation.cs" />
