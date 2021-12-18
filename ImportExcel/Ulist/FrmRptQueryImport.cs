@@ -988,7 +988,7 @@ namespace ImportExcel
             InsertErrorSchoolSystemDataTable.Rows.Add(drnew);
         }
 
-        public void AddSchoolSystemRow(Department objDepartment, Educationalsystem System)
+        public void AddSchoolSystemRow(Department objDepartment, SchoolSystem System)
         {
             if (InsertSchoolSystemDataTable is null)
                 InsertSchoolSystemDataTable = UlistDataTable.SchoolSystem();
@@ -1463,7 +1463,7 @@ namespace ImportExcel
                             #endregion 學系主管及教師
                             #region 學制
 
-                            foreach (Educationalsystem edu in dep.SystemList)
+                            foreach (SchoolSystem edu in dep.SystemList)
                             {
                                 edu.SchoolSystemKey = GetKey(DatakeyList);
                                 AddSchoolSystemRow(dep, edu);

@@ -196,7 +196,7 @@ namespace ImportExcel.UlistInputModel
                 college.AddDepartment(department);
         }
 
-        public void AddEduSustem(Educationalsystem edu)
+        public void AddEduSustem(SchoolSystem edu)
         {
             var department = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == edu.CUSTOMIEZ_COLLEGE_ID)
               .FirstOrDefault()

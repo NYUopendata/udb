@@ -251,7 +251,7 @@ namespace ImportExcel
     {
         public Department()
         {
-            _systemList = new List<Educationalsystem>();
+            _systemList = new List<SchoolSystem>();
             _employees = new List<Teacher>();
             Realation = new Dictionary<string, string>();
         }
@@ -423,9 +423,9 @@ namespace ImportExcel
         /// <summary>
         /// 學制
         /// </summary>
-        private List<Educationalsystem> _systemList;
+        private List<SchoolSystem> _systemList;
 
-        public IEnumerable<Educationalsystem> SystemList=> _systemList.AsReadOnly(); 
+        public IEnumerable<SchoolSystem> SystemList=> _systemList.AsReadOnly(); 
 
         /// <summary>
         /// 教師
@@ -442,7 +442,7 @@ namespace ImportExcel
             return ErrorRow<Teacher>.Done(teacher);
         }
 
-        public void AddSystem(Educationalsystem system)
+        public void AddSystem(SchoolSystem system)
         {
             if (_systemList.Any(x => x.CUSTOMIEZ_SYSTEM_ID == system.CUSTOMIEZ_SYSTEM_ID
              && x.Class_Name==system.Class_Name)==false)
@@ -451,7 +451,7 @@ namespace ImportExcel
 
         private void AddSystem(string _System_id, string _System_Name, int _Required_Credit, int _Required_Year, int _TotalClass, Degree _Level)
         {
-            Educationalsystem objSystem = new Educationalsystem
+            SchoolSystem objSystem = new SchoolSystem
             {
                 System_id = _System_id,
                 System_Name = _System_Name,
@@ -467,171 +467,5 @@ namespace ImportExcel
     /// <summary>
     /// 學制
     /// </summary>
-    public class Educationalsystem
-    {
-        public string SchoolSystemKey { get; set; }
-
-        /// <summary>
-        /// 自定義學校PK
-        /// </summary>
-        private string _CUSTOMIEZ_UNIVERSITY_ID;
-
-        public string CUSTOMIEZ_UNIVERSITY_ID
-        {
-            get { return _CUSTOMIEZ_UNIVERSITY_ID; }
-            set { _CUSTOMIEZ_UNIVERSITY_ID = value; }
-        }
-
-        public string UniversityName { get; set; }
-
-        /// <summary>
-        /// 自定義學院識別碼
-        /// </summary>
-        private string _CUSTOMIEZ_COLLEGE_ID;
-
-        public string CUSTOMIEZ_COLLEGE_ID
-        {
-            get { return _CUSTOMIEZ_COLLEGE_ID; }
-            set { _CUSTOMIEZ_COLLEGE_ID = value; }
-        }
-
-        public string CollegeName { get; set; }
-
-        /// <summary>
-        /// 自定義學系識別碼
-        /// </summary>
-        private string _CUSTOMIEZ_DEPARTMENT_ID;
-
-        public string CUSTOMIEZ_DEPARTMENT_ID
-        {
-            get { return _CUSTOMIEZ_DEPARTMENT_ID; }
-            set { _CUSTOMIEZ_DEPARTMENT_ID = value; }
-        }
-
-        public string DepartmentName { get; set; }
-
-        #region 學制欄位
-
-        /// <summary>
-        /// 自定義學制PK
-        /// </summary>
-        private string _CUSTOMIEZ_SYSTEM_ID;
-
-        public string CUSTOMIEZ_SYSTEM_ID
-        {
-            get { return _CUSTOMIEZ_SYSTEM_ID; }
-            set { _CUSTOMIEZ_SYSTEM_ID = value; }
-        }
-
-        /// <summary>
-        /// 學制代碼
-        /// </summary>
-        private string _System_id;
-
-        public string System_id
-        {
-            get { return _System_id; }
-            set { _System_id = value; }
-        }
-
-        /// <summary>
-        /// 班別名稱
-        /// </summary>
-        private string _Class_Name;
-
-        public string Class_Name
-        {
-            get { return _Class_Name; }
-            set { _Class_Name = value; }
-        }
-
-        /// <summary>
-        /// 學制名稱
-        /// </summary>
-        private string _System_Name;
-
-        public string System_Name
-        {
-            get { return _System_Name; }
-            set { _System_Name = value; }
-        }
-
-        /// <summary>
-        /// 畢業學分
-        /// </summary>
-        private decimal _Required_Credit;
-
-        public decimal Required_Credit
-        {
-            get { return _Required_Credit; }
-            set { _Required_Credit = value; }
-        }
-
-        /// <summary>
-        /// 修業年限
-        /// </summary>
-        private decimal _Required_Year;
-
-        public decimal Required_Year
-        {
-            get { return _Required_Year; }
-            set { _Required_Year = value; }
-        }
-
-        /// <summary>
-        /// 最高修業年限
-        /// </summary>
-        private decimal _Max_Required_Year;
-
-        public decimal Max_Required_Year
-        {
-            get { return _Max_Required_Year; }
-            set { _Max_Required_Year = value; }
-        }
-
-        /// <summary>
-        /// 總班級數
-        /// </summary>
-        private int _TotalClass;
-
-        public int TotalClass
-        {
-            get { return _TotalClass; }
-            set { _TotalClass = value; }
-        }
-
-        /// <summary>
-        /// 學位
-        /// </summary>
-        private Degree _Level;
-
-        public Degree Level
-        {
-            get { return _Level; }
-            set { _Level = value; }
-        }
-
-        /// <summary>
-        /// 是否停招
-        /// </summary>
-        private string _Stop;
-
-        public string Stop
-        {
-            get { return _Stop; }
-            set { _Stop = value; }
-        }
-
-        private string _Comment;
-
-        public string Comment
-        {
-            get { return _Comment; }
-            set { _Comment = value; }
-        }
-
-        public string ErrorMessage { get; set; }
-
-        #endregion 學制欄位
-    }
+    
 }

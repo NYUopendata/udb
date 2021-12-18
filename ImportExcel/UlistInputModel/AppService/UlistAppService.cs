@@ -150,7 +150,7 @@ namespace ImportExcel.UlistInputModel.AppService
         public bool AddEduSystem(AddEduSystemCommand edusystem)
         {
             var un = UniversityList[edusystem.ExternalId];
-            var system = new Educationalsystem()
+            var system = new SchoolSystem()
                             {
                                 CUSTOMIEZ_UNIVERSITY_ID=edusystem.ExternalId,
                                 UniversityName=edusystem.UniversityName,

@@ -31,8 +31,6 @@ namespace ImportExcel.Ulist
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
-            //DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
-            //dc.AutoIncrement = true;
             return obj;
         }
 

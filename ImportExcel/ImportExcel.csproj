@@ -1079,6 +1079,7 @@
     <Compile Include="UlistInputModel\Domain\Entities\Location.cs" />
     <Compile Include="UlistInputModel\Domain\History.cs" />
     <Compile Include="UlistInputModel\Domain\LocationCategory.cs" />
+    <Compile Include="UlistInputModel\Domain\SchoolSystem.cs" />
     <Compile Include="UlistInputModel\Domain\Telecom.cs" />
     <Compile Include="UlistInputModel\Domain\University.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityIntro.cs" />
@@ -1087,7 +1088,7 @@
     <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
     <Compile Include="UlistInputModel\Domain\MileStone.cs" />
     <Compile Include="UlistInputModel\Domain\PersonalInformation.cs" />
-    <Compile Include="UlistInputModel\Organization.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Organization.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="UlistInputModel\Domain\Entities\Teacher.cs" />
