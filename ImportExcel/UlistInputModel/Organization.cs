@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.UlistInputModel.Domain;
 using ImportExcel.UlistInputModel.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -126,8 +127,8 @@ namespace ImportExcel.UlistInputModel
 
         #endregion 學校相關欄位
 
-        public IEnumerable<Detail> Histories => _histories.AsReadOnly();
-        private List<Detail> _histories;
+        public IEnumerable<History> Histories => _histories.AsReadOnly();
+        private List<History> _histories;
 
         /// <summary>
         /// 校區
@@ -158,7 +159,7 @@ namespace ImportExcel.UlistInputModel
         {
             _locations = new List<Location>();
             _employeeList = new List<Teacher>();
-            _histories = new List<Detail>();
+            _histories = new List<History>();
             _colleges = new List<College>();
             _unitList = new List<Unit>();
         }
@@ -171,7 +172,7 @@ namespace ImportExcel.UlistInputModel
         public static Organization CreateNew(string externalId, string name)
             => new Organization(externalId,name);
 
-        public void AddHistory(Detail history)
+        public void AddHistory(History history)
         {
             _histories.Add(history);
         }

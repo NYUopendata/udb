@@ -1077,6 +1077,7 @@
     <Compile Include="UlistInputModel\Domain\Address.cs" />
     <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
     <Compile Include="UlistInputModel\Domain\Entities\Location.cs" />
+    <Compile Include="UlistInputModel\Domain\History.cs" />
     <Compile Include="UlistInputModel\Domain\LocationCategory.cs" />
     <Compile Include="UlistInputModel\Domain\Telecom.cs" />
     <Compile Include="UlistInputModel\Domain\University.cs" />
@@ -1100,7 +1101,7 @@
     <Compile Include="Ulist\Contracts\AddDepartmentCommand.cs" />
     <Compile Include="Ulist\Contracts\AddDepartmentManagerCommand.cs" />
     <Compile Include="Ulist\Contracts\AddDepartmentTeacherCommand.cs" />
-    <Compile Include="Ulist\Contracts\AddDetailCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddHistoryCommand.cs" />
     <Compile Include="Ulist\Contracts\AddEduSystemCommand.cs" />
     <Compile Include="Ulist\Contracts\AddUnitCommand.cs" />
     <Compile Include="Ulist\Contracts\AddUniversityCommand.cs" />

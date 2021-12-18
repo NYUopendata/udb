@@ -23,8 +23,8 @@ namespace Ulist.FunctionalTests.Builder
                 ,History="簡史"
             };
 
-        internal static AddDetailCommand GetUniversityDetailRow()
-            => new AddDetailCommand()
+        internal static AddHistoryCommand GetUniversityDetailRow()
+            => new AddHistoryCommand()
             {
                 ExternalId="0001"
                 ,StatId="0001"

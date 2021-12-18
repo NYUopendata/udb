@@ -20,26 +20,6 @@ namespace ImportExcel
         副學士 = 3
     }
 
-    public class Detail
-    {
-        public string UNIVERSITY_ID;
-
-        /// <summary>
-        /// 沿革
-        /// </summary>
-        public MileStone MODFIY_TYPE;
-
-        /// <summary>
-        /// 年月
-        /// </summary>
-        public string DATE;
-
-        /// <summary>
-        /// 備註
-        /// </summary>
-        public string COMMENT;
-    }
-
     /// <summary>
     /// 學院
     /// </summary>

@@ -15,7 +15,7 @@ namespace ImportExcel.UlistInputModel.AppService
         IReadOnlyDictionary<string, Organization> UniversityList { get; }
 
         void AddUniversity(AddUniversityCommand university);
-        void AddDetail(AddDetailCommand detail);
+        void AddHistory(AddHistoryCommand detail);
         void AddArea(AddAreaCommand area);
         bool AddCollege(AddCollegeCommand college);
         void AddUnit(AddUnitCommand unit);

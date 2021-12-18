@@ -3,6 +3,7 @@ using ImportExcel.Ulist;
 using ImportExcel.Ulist.Contracts;
 using ImportExcel.UlistInputModel;
 using ImportExcel.UlistInputModel.AppService;
+using ImportExcel.UlistInputModel.Domain;
 using ImportExcel.UlistInputModel.Domain.Entities;
 using Infrastructure.Helper.Extension;
 using IP_Web.DataAccess.IP;
@@ -253,8 +254,8 @@ namespace ImportExcel
         /// <param name="datarow"></param>
         /// <param name="headerRow"></param>
         private void Details(IRow datarow, IRow headerRow)
-            =>app.AddDetail(
-                new AddDetailCommand()
+            =>app.AddHistory(
+                new AddHistoryCommand()
                     {
                         ExternalId = GetCellValue(datarow, headerRow, "校庫學校唯一識別碼")
                         ,StatId= GetCellValue(datarow, headerRow, "學校代碼")
@@ -724,7 +725,7 @@ namespace ImportExcel
 
         public DataTable InsertUniversityDetailDataTable { get; set; }
 
-        public void AddUniversityDetailRow(Detail objDetail, string UniversityKey, string DetailKey)
+        public void AddUniversityDetailRow(History objDetail, string UniversityKey, string DetailKey)
         {
             if (InsertUniversityDetailDataTable is null)
                 InsertUniversityDetailDataTable = UlistDataTable.UniversityDetial();
@@ -732,9 +733,9 @@ namespace ImportExcel
             drnew["DETAIL_KEY"] = DetailKey;
             drnew["DETAIL_SERIAL_KEY"] = 1;
             drnew["UNIVERSITY_KEY"] = UniversityKey;
-            drnew["MODFIY_TYPE"] = objDetail.MODFIY_TYPE;
-            drnew["DATE"] = objDetail.DATE;
-            drnew["COMMENT"] = objDetail.COMMENT;
+            drnew["MODFIY_TYPE"] = objDetail.MileStone.Id;
+            drnew["DATE"] = objDetail.Date;
+            drnew["COMMENT"] = objDetail.Comment;
             drnew["ACTIVE"] = Public.YN.N.ToString();
             drnew["TRX_DATE"] = IPEntities.GetSysDateTime();
             drnew["TRX_USER_KEY"] = "Robot";
@@ -1186,10 +1187,10 @@ namespace ImportExcel
                     bool NonDate = false;
 
                     #region 創校沿革
-                    foreach (Detail uniDet in objuni.Histories)
+                    foreach (var uniDet in objuni.Histories)
                     {
                         AddUniversityDetailRow(uniDet, UniversityKey, GetKey(DatakeyList));
-                        if (uniDet.MODFIY_TYPE.Id == "Build")
+                        if (uniDet.MileStone.Id == "Build")
                             NonDate = true;
                     }
 
@@ -1616,7 +1617,7 @@ namespace ImportExcel
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無任何沿革");
             }
 
-            if (!UNI.Histories.Any(x => x.MODFIY_TYPE.Id == "Build"))
+            if (!UNI.Histories.Any(x => x.MileStone.Id == "Build"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
             }

@@ -62,7 +62,7 @@ namespace Ulist.FunctionalTests.Apps
             var detail = FakeUlistFile.GetUniversityDetailRow();
             var un = _app.UniversityList.Where(x => x.Key == detail.ExternalId).FirstOrDefault().Value;
 
-            _app.AddDetail(detail);
+            _app.AddHistory(detail);
 
             Assert.True(un.Histories.Count() > 0);
         }
@@ -78,13 +78,12 @@ namespace Ulist.FunctionalTests.Apps
                 .Value
                 .Histories;
 
-            _app.AddDetail(fakeDetail);
+            _app.AddHistory(fakeDetail);
             var det = actualDetails.FirstOrDefault();
 
-            Assert.Equal(fakeDetail.StatId, det.UNIVERSITY_ID);
-            Assert.Equal(fakeDetail.MileStone, det.MODFIY_TYPE.Value);
-            Assert.Equal(fakeDetail.Date, det.DATE);
-            Assert.Equal(fakeDetail.Comment, det.COMMENT);
+            Assert.Equal(fakeDetail.MileStone, det.MileStone.Value);
+            Assert.Equal(fakeDetail.Date, det.Date);
+            Assert.Equal(fakeDetail.Comment, det.Comment);
         }
 
         [Fact]

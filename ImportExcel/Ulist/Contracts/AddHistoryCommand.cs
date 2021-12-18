@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.Ulist.Contracts
 {
-    public class AddDetailCommand
+    public class AddHistoryCommand
     {
         public string ExternalId { get; set; }
         public string StatId { get; set; }

@@ -66,24 +66,11 @@ namespace ImportExcel.UlistInputModel.AppService
             _universityList.Add(university.ExternalId, un);
         }
 
-        public void AddDetail(AddDetailCommand detail)
+        public void AddHistory(AddHistoryCommand detail)
         {
             if (!IsExistUniversity(detail.ExternalId))
                 return;
-            var det = new Detail()
-            {
-                UNIVERSITY_ID = detail.StatId
-                ,MODFIY_TYPE=MileStone.FromString(detail.MileStone)
-                ,COMMENT = detail.Comment
-            };
-            if (!string.IsNullOrEmpty(detail.Date))
-            {
-                DateTime HistoryDate;
-                if (DateTime.TryParse(detail.Date, out HistoryDate))
-                    det.DATE = HistoryDate.ToString("yyyy/MM");
-                else
-                    det.DATE = detail.Date;
-            }
+            var det = History.FromString(detail.MileStone,detail.Date,detail.Comment);
             UniversityList[detail.ExternalId]
                 .AddHistory(det);
         }
