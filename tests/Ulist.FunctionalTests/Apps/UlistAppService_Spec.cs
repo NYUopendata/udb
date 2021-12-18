@@ -64,7 +64,7 @@ namespace Ulist.FunctionalTests.Apps
 
             _app.AddDetail(detail);
 
-            Assert.True(un.Details.Count > 0);
+            Assert.True(un.Histories.Count() > 0);
         }
 
         [Fact]
@@ -76,7 +76,7 @@ namespace Ulist.FunctionalTests.Apps
                 .Where(x => x.Key == fakeDetail.ExternalId)
                 .FirstOrDefault()
                 .Value
-                .Details;
+                .Histories;
 
             _app.AddDetail(fakeDetail);
             var det = actualDetails.FirstOrDefault();

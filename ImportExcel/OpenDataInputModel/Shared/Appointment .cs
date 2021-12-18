@@ -11,14 +11,14 @@ namespace ImportExcel.OpenDataInputModel.Shared
     {
         None,In,Out
     }
-    public class Organization:ValueObject
+    public class Appointment:ValueObject
     {
         public string Value { get; set; }
         public SystemType Type { get; private set; }
 
-        protected Organization(){}
+        protected Appointment(){}
 
-        internal Organization(string value,SystemType type)
+        internal Appointment(string value,SystemType type)
         {
             Value = value;
             Type = type;
@@ -33,7 +33,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             }
         }
 
-        public static Organization FromValue(string value) => new Organization(value, TransferToType(value));
+        public static Appointment FromValue(string value) => new Appointment(value, TransferToType(value));
 
         public const string OrganizationPattern = "編制外|編制內|(?i)in|(?i)out";
 
@@ -58,13 +58,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
         {
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(Organization), "編制內外不可為空"));
+                result.Add(ValidationResult.CreateNew(nameof(Appointment), "編制內外不可為空"));
             if(!Regex.IsMatch(Value,OrganizationPattern))
-                result.Add(ValidationResult.CreateNew(nameof(Organization), "編制內無法轉換為正確代碼"));
+                result.Add(ValidationResult.CreateNew(nameof(Appointment), "編制內無法轉換為正確代碼"));
             return result;
         }
 
-        public static implicit operator SystemType(Organization organ)=>organ.Type;
+        public static implicit operator SystemType(Appointment organ)=>organ.Type;
 
         public override IEnumerable<object> GetAtomicValues()
         {

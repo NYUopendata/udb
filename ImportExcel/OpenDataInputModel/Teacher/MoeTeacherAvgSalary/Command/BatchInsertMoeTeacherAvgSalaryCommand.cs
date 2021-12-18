@@ -75,7 +75,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Command
                     dr["YEAR"] = data.Year;
                     dr["DATA_SOURCE"] = request.DataSource;
                     dr["UNIVERSITY_KEY"] = data.University.Key;
-                    dr["OFFICIAL_POST"] = data.Organization.Type.ToString();
+                    dr["OFFICIAL_POST"] = data.Appointment.Type.ToString();
                     dr["TEACHER_KIND"] = data.TeacherType.Id;
                     dr["CONTRACT_RANK"] = item.Rank.Id;
                     dr["AVG_SALARY"] = item.AverageSalary;

@@ -22,14 +22,14 @@ namespace ImportExcel.UlistInputModel.AppService
                 , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToImmutableList();
         public  IFileMapping<UniversityInfoCommand> UniversityInfoCommandList { get; private set; }
 
-        public Dictionary<string, Univerty> UniversityList { get; set; }
-        //public IReadOnlyDictionary<string, Univerty> UniversityList => _universityList;
+        private Dictionary<string, Organization> _universityList;
+        public IReadOnlyDictionary<string, Organization> UniversityList => _universityList;
 
         //private Dictionary<string, Univerty> _universityList;
 
         public UlistAppService()
         {
-            UniversityList = new Dictionary<string, Univerty>();
+            _universityList = new Dictionary<string, Organization>();
             UniversityInfoCommandList = new UniversityInfoMapping();
         }
 
@@ -40,21 +40,21 @@ namespace ImportExcel.UlistInputModel.AppService
             => IsExistUniversity(externalId) &&
                  UniversityList[externalId].EmployeeList.Any(x => x.Information.TeacherId == teacherId);
 
-        public Univerty GetUniversity(string externalId)
+        public Organization GetUniversity(string externalId)
             => UniversityList[externalId];
 
         public void AddUniversity(AddUniversityCommand university)
         {
             if (IsExistUniversity(university.ExternalId))
                 return;
-            var un = new Univerty
+            var un = new Organization
             {
                 Year = university.Year,
                 CUSTOMIEZ_UNIVERSITY_ID = university.ExternalId,
                 Univerty_ID = university.StatId,
                 Univerty_Name = university.ChtName,
                 Eng_Univerty_Name = university.EngName,
-                BuildType = OpenDataInputModel.Shared.BuildType.FromString(university.BuildType),
+                BuildType = BuildType.FromString(university.BuildType),
                 Uuniverty_Type = university.UniversityType
             };
 
@@ -63,7 +63,7 @@ namespace ImportExcel.UlistInputModel.AppService
             else
                 un.WebAddress = string.Format(@"http://{0}", university.Url);
             un.Comment = university.History;
-            UniversityList.Add(university.ExternalId, un);
+            _universityList.Add(university.ExternalId, un);
         }
 
         public void AddDetail(AddDetailCommand detail)
@@ -85,8 +85,7 @@ namespace ImportExcel.UlistInputModel.AppService
                     det.DATE = detail.Date;
             }
             UniversityList[detail.ExternalId]
-                .Details
-                .Add(det);
+                .AddHistory(det);
         }
 
         public void AddArea(AddAreaCommand area)

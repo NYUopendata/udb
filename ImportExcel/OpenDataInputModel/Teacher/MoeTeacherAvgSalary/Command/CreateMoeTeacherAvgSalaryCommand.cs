@@ -37,29 +37,29 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Command
             _university = university;
         }
         public MoeTeacherAvgSalary Handle(CreateMoeTeacherAvgSalaryCommand request)
-            =>MoeTeacherAvgSalary.CreateNew(request.Year
+            => MoeTeacherAvgSalary.CreateNew(request.Year
                 , UniversityInfo.FromString(request.UniversityId, _university)
-                ,Organization.FromValue(request.Organization)
-                ,TeacherType.FromValue(request.TeacherType))
+                , Appointment.FromValue(request.Organization)
+                , TeacherType.FromValue(request.TeacherType))
                 .AddAvgSalary(
                     AvgSalary.CreateNew(
                         ContractRank.CreateProF()
-                        ,request.RegularProSalary
-                        ,request.RegularProRatio))
+                        , request.RegularProSalary
+                        , request.RegularProRatio))
                 .AddAvgSalary(
                     AvgSalary.CreateNew(
                         ContractRank.CreateAP()
-                        ,request.RegularApSalary
-                        ,request.RegularApRatio))
+                        , request.RegularApSalary
+                        , request.RegularApRatio))
                 .AddAvgSalary(
                     AvgSalary.CreateNew(
                         ContractRank.CreateAsstProf()
-                        ,request.RegularAsstProfSalary
-                        ,request.RegularAsstProRatio))
+                        , request.RegularAsstProfSalary
+                        , request.RegularAsstProRatio))
                 .AddAvgSalary(
                     AvgSalary.CreateNew(
                         ContractRank.CreateInstructor()
-                        ,request.RegularInstructorSalary
-                        ,request.RegularInstructorRatio));
+                        , request.RegularInstructorSalary
+                        , request.RegularInstructorRatio));
     }
 }

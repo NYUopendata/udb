@@ -12,8 +12,7 @@ namespace ImportExcel.UlistInputModel.AppService
     public interface IUlistAppService
     {
         ImmutableList<string> SHEET_NAMES { get; }
-        //IReadOnlyDictionary<string, Univerty> UniversityList { get; }
-        Dictionary<string, Univerty> UniversityList { get; set; }
+        IReadOnlyDictionary<string, Organization> UniversityList { get; }
 
         void AddUniversity(AddUniversityCommand university);
         void AddDetail(AddDetailCommand detail);

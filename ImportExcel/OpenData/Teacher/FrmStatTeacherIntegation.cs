@@ -67,7 +67,7 @@ namespace ImportExcel.OpenData.Teacher
                 dr["DEPARTMENT_ID"] = data.Department.ISCED;
                 dr["DEPARTMENT_NAME"] = data.Department.Name;
                 dr["NATION_ID"] = data.Nation.Id;
-                dr["OFFICIAL_POST"] = data.Organization.Type;
+                dr["OFFICIAL_POST"] = data.Appointment.Type;
                 dr["AGE"] = data.Age.Id;
                 dr["REGULAR"] = data.Regular.Id;
                 dr["EDUCATION"] = data.Education.Id;

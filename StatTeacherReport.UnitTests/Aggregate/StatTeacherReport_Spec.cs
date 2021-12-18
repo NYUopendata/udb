@@ -62,7 +62,7 @@ namespace StatTeacherReport.UnitTests.Aggregate
             Assert.Equal(department, entity.Department);
             Assert.Equal(regular, entity.Regular);
             Assert.Equal(nation, entity.Nation);
-            Assert.Equal(organ, entity.Organization);
+            Assert.Equal(organ, entity.Appointment);
             Assert.Equal(age, entity.Age);
             Assert.Equal(education, entity.Education);
             Assert.Equal(teacherType, entity.TeacherType);

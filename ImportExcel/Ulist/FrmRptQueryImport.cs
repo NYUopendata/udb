@@ -670,7 +670,7 @@ namespace ImportExcel
 
         public DataTable InsertUniversityDataTable { get; set; }
 
-        public void AddUniversityRow(Univerty objuniversity, string UniversityKey, string PeriodKey)
+        public void AddUniversityRow(Organization objuniversity, string UniversityKey, string PeriodKey)
         {
             if (InsertUniversityDataTable is null)
                 InsertUniversityDataTable = UlistDataTable.University();
@@ -1142,7 +1142,7 @@ namespace ImportExcel
             InsertErrorMessageDataTable.Rows.Add(drnew);
         }
 
-        private bool ImportUniversity(Dictionary<string, Univerty> objList)
+        private bool ImportUniversity(IReadOnlyDictionary<string, Organization> objList)
         {
             try
             {
@@ -1152,7 +1152,7 @@ namespace ImportExcel
 
                 #region 匯入檢查
                 int UniversityCount = objList.Count;
-                int DetailCount = objList.Values.Sum(x => x.Details.Count);
+                int DetailCount = objList.Values.Sum(x => x.Histories.Count());
                 int AreaCount = objList.Values.Sum(x => x.Locations.Count());
                 int UnitCount = objList.Values.Sum(x => x.UnitList.Count());
                 int UniversityTeacherCount = objList.Values.Sum(x => x.EmployeeList.Count()) * 2;
@@ -1168,7 +1168,7 @@ namespace ImportExcel
 
                 string[] DatakeyList = IPEntities.GetsysKey("SEQ_RPT", TotalDataCount);
 
-                foreach (Univerty objuni in objList.Values)
+                foreach (Organization objuni in objList.Values)
                 {
                     lstsql.Clear();
                     string PeriodKey = GetPeriod(objuni.Year);
@@ -1186,7 +1186,7 @@ namespace ImportExcel
                     bool NonDate = false;
 
                     #region 創校沿革
-                    foreach (Detail uniDet in objuni.Details)
+                    foreach (Detail uniDet in objuni.Histories)
                     {
                         AddUniversityDetailRow(uniDet, UniversityKey, GetKey(DatakeyList));
                         if (uniDet.MODFIY_TYPE.Id == "Build")
@@ -1599,7 +1599,7 @@ namespace ImportExcel
             return Agent_Conn.ActiveucClient.GetDataReader(string.Format(@"    SELECT PERIOD_KEY FROM SYS_B_PERIOD WHERE YEAR='{0}' AND SEMESTER=2", Year), "").Rows[0]["PERIOD_KEY"].ToString();
         }
 
-        private void CheckUniversityComment(Univerty UNI, string UniversityKey)
+        private void CheckUniversityComment(Organization UNI, string UniversityKey)
         {
             if (UNI.Comment.Contains("#") || UNI.Comment.Contains("&") || UNI.Comment.Contains("?"))
             {
@@ -1611,12 +1611,12 @@ namespace ImportExcel
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY", "U_DATA", "ERROR_WEBSITE", "網址錯誤");
             }
 
-            if (UNI.Details.Count == 0)
+            if (UNI.Histories.Count() == 0)
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無任何沿革");
             }
 
-            if (!UNI.Details.Any(x => x.MODFIY_TYPE.Id == "Build"))
+            if (!UNI.Histories.Any(x => x.MODFIY_TYPE.Id == "Build"))
             {
                 AddErrorMessageRow(UniversityKey, string.Empty, "SYS_B_UNIVERSITY_DETAIL", "U_DATE", "ERROR_DATE", "無創校沿革");
             }

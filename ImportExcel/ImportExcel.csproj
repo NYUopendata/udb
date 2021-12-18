@@ -306,7 +306,7 @@
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
-    <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Appointment .cs" />
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\BatchInsertDelayGraduationCommand.cs" />
@@ -1086,6 +1086,7 @@
     <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
     <Compile Include="UlistInputModel\Domain\MileStone.cs" />
     <Compile Include="UlistInputModel\Domain\PersonalInformation.cs" />
+    <Compile Include="UlistInputModel\Organization.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
     <Compile Include="UlistInputModel\Domain\Entities\Teacher.cs" />
@@ -2200,6 +2201,7 @@
     <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />
+    <Folder Include="UlistInputModel\Validations\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

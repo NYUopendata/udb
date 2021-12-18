@@ -13,26 +13,26 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary
     {
         public string Year { get;}
         public UniversityInfo University { get; }
-        public Organization Organization { get; }
+        public Appointment Appointment { get; }
         public TeacherType TeacherType { get; }
         public IEnumerable<AvgSalary> AvgSalaries => _avgSalaries;
         private List<AvgSalary> _avgSalaries;
 
-        public MoeTeacherAvgSalary(string year,UniversityInfo university, Organization organization,TeacherType teacherType)
+        public MoeTeacherAvgSalary(string year,UniversityInfo university, Appointment appointment, TeacherType teacherType)
         {
             _avgSalaries = new List<AvgSalary>();
             Year = year;
             University = university;
-            Organization = organization;
+            Appointment = appointment;
             TeacherType = teacherType;
         }
 
         public static MoeTeacherAvgSalary CreateNew(
             string year
             , UniversityInfo university
-            , Organization organization
+            , Appointment appointment
             , TeacherType teacherType) 
-            => new MoeTeacherAvgSalary(year,university,organization,teacherType);
+            => new MoeTeacherAvgSalary(year,university, appointment, teacherType);
 
         public MoeTeacherAvgSalary AddAvgSalary(AvgSalary salary)
         {
@@ -45,7 +45,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary
             yield return Year;
             yield return University.Id;
             yield return University.Name;
-            yield return Organization.Value;
+            yield return Appointment.Value;
             yield return TeacherType.Value;
             yield return AvgSalaries;
         }
