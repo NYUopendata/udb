@@ -16,23 +16,14 @@ namespace ExportExcel.Stage
         
         public static List<string> FirstStageReportList()
         {
-            var check = true;
+            var check = false;
             if (check)
-                return ChekList();
+                return SingleCheck.ReportList();
             else
                 return FirstStage110List();
         }
 
-        public static List<string> ChekList()
-        {
-            //驗表匯出
-            List<string> ReportList = new List<string>()
-            {
-                "StatUniversityRegularTeacherPreparedByDegree",
-            };
-
-            return ReportList;
-        }
+    
 
         private static List<string> FirstStage110List()
         {

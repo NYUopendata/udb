@@ -24,14 +24,16 @@ namespace ExportExcel.Stage
         private string outPath { get; set; }
         private string unitKey;
         private bool check { get; set; }
+        private List<string> Universitys { get; set; }
         public FirstStage()
         {
             path = ConfigurationSettings.AppSettings["ExportPath"];
             outPath = path + $@"\Zip\";
-            check = false;
+            check = true;
+            Universitys = SingleCheck.UniversityList();
         }
        
-    
+          
            
       
    
@@ -39,6 +41,9 @@ namespace ExportExcel.Stage
         public async void ExportUniversity()
         {            
             var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
+            if (check & Universitys != null)
+                Universitylist = Universitylist.Where(c => Universitys.Contains(c.STAT_UNIVERSITY_ID)).ToList();
+        
             foreach (var university in Universitylist)
             {
                 unit = university.STAT_UNIVERSITY_ID;
