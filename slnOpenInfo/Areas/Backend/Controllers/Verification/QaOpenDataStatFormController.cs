@@ -216,8 +216,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
         {       
-            //var universityId = UserList.Where(x => x.USER_NAME.Equals(user)).Select(x => x.ORGAN_ID).FirstOrDefault();
-           // var universityName = UniversityList.Where(y => y.STAT_UNIVERSITY_ID.Equals(universityId)).Select(x => x.UNIVERSITY_CHT_NAME).FirstOrDefault();
             var universityId  =_userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
             var universityName = _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME;
             string fileName = $"{ universityName }.{fileType}";
