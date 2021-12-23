@@ -385,7 +385,7 @@
 	},
 	maxOptions: false,
 	mobile: false,
-	selectOnTab: false,
+	selectOnTab: true,
 	dropdownAlignRight: false,
 	windowPadding: 0
   };
@@ -1652,7 +1652,7 @@
 	  }
 
 	  if (that.options.liveSearch) {
-		if (/(^9$|27)/.test(e.keyCode.toString(10)) && isActive) {
+		if ((/(27)/.test(e.keyCode.toString(10)) || (/(^9$)/.test(e.keyCode.toString(10)) && !that.options.selectOnTab)) && isActive) {
 		  e.preventDefault();
 		  e.stopPropagation();
 		  that.$menuInner.click();
@@ -1721,8 +1721,8 @@
 		$items.eq(keyIndex[count - 1]).children('a').focus();
 	  }
 
-	  // Select focused option if "Enter", "Spacebar" or "Tab" (when selectOnTab is true) are pressed inside the menu.
-	  if ((/(13|32)/.test(e.keyCode.toString(10)) || (/(^9$)/.test(e.keyCode.toString(10)) && that.options.selectOnTab)) && isActive) {
+	  // Select focused option if "Enter", "Spacebar" (when selectOnTab is true) are pressed inside the menu.
+	  if ((/(13|32)/.test(e.keyCode.toString(10)) && that.options.selectOnTab) && isActive) {
 		if (!/(32)/.test(e.keyCode.toString(10))) e.preventDefault();
 		if (!that.options.liveSearch) {
 		  var elem = $(':focus');
@@ -1740,7 +1740,15 @@
 		$(document).data('keycount', 0);
 	  }
 
-	  if ((/(^9$|27)/.test(e.keyCode.toString(10)) && isActive && (that.multiple || that.options.liveSearch)) || (/(27)/.test(e.keyCode.toString(10)) && !isActive)) {
+	  // "Tab" (when selectOnTab is true) are pressed inside the menu.
+	  if(/(^9$)/.test(e.keyCode.toString(10)) && that.options.selectOnTab && isActive){
+		  var focusInMenu = that.$menu.find(':focus').length > 0;
+		  if (!focusInMenu) {
+			  that.$menu.first().focus();
+		  }
+	  }
+
+	  if ((((/(^9$)/.test(e.keyCode.toString(10)) && !that.options.selectOnTab) || (/(27)/.test(e.keyCode.toString(10)))) && isActive && (that.multiple || that.options.liveSearch)) || (/(27)/.test(e.keyCode.toString(10)) && !isActive)) {
 		that.$menu.parent().removeClass('open');
 		if (that.options.container) that.$newElement.removeClass('open');
 		that.$button.focus();
