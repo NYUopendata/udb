@@ -42,8 +42,8 @@
                                         @*附檔*@
                                         @if (!String.IsNullOrEmpty(item.FILE_NAME))
                                         {
-                                            <a title=@item.FILE_NAME href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
-                                                @item.FILE_NAME
+                                            <a title="@item.FILE_NAME .pdf" href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
+                                                @item.FILE_NAME .pdf
                                             </a>
                                         }
                                     </p>
