@@ -5,7 +5,7 @@
         <h2 class="card-title">
             <strong>@Model.CardTitle </strong>
         </h2>
-        @{ int i = 1;}
+        @{ int i = 1; }
         @foreach (var item in Model.SampleList)
         {
             item.Id = string.Format("Card{0}{1}", Model.ReportName, i);
@@ -17,9 +17,10 @@
             i++;
         }
     </div>
-        <div class="card-footer">
-            <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary" title="查看 @Model.CardTitle 詳細資料">看更多</a>
-        </div>
+    <div class="card-footer">
+        @{var titleText = string.Format("查看{0}詳細資料", Model.CardTitle); }
+        <a href="@Url.Action(Model.ActionName, Model.ControllerName,new {Parameter=Model.ParameterRequest })" class="btn btn-primary" title=@titleText>看更多</a>
+    </div>
 </div>
 
 @section scripts
