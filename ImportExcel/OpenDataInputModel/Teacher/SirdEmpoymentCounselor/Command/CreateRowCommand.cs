@@ -39,7 +39,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Command
         => EmploymentCounselor.CreateNew(
                 Period.FromString(request.Year,request.Semester,_period)
                 ,UniversityInfo.FromString(request.UniversityId,_university)
-                ,Regular.FromString(request.ServiceKind)
+                ,EmploymentType.FromString(request.ServiceKind)
                 ,YesOrNo.FromString(request.HaveLicense)
                 ,Count.Parse(request.Counselor)
                 ,Count.Parse(request.EmploymentCounselor));

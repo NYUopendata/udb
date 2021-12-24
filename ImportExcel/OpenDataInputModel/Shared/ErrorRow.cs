@@ -8,6 +8,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class ErrorRow<T>
     {
+        public bool Success { get; private set; }
         public T Data { get; private set; }
 
         public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
@@ -15,9 +16,20 @@ namespace ImportExcel.OpenDataInputModel.Shared
         private readonly List<ValidationResult> _errors;
         internal ErrorRow(T entity)
         {
+            Success = false;
             Data = entity;
             _errors = new List<ValidationResult>();
         }
+
+        internal ErrorRow(bool success, T entity)
+        {
+            Success = success;
+            Data = entity;
+            _errors = new List<ValidationResult>();
+        }
+
+        public static ErrorRow<T> CreateError(T data) => new ErrorRow<T>(false, data);
+        public static ErrorRow<T> Done(T data) => new ErrorRow<T>(true, data);
 
         public static ErrorRow<T> FromEntity(T entity)
             => new ErrorRow<T>(entity);

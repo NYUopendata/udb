@@ -15,8 +15,8 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public UniversityInfo University { get; private set; }
         public AcademicDepartment Department { get; private set; }
         public Nation Nation { get; private set; }
-        public Regular Regular { get; private set; }
-        public Organization Organization { get; private set; }
+        public EmploymentType Regular { get; private set; }
+        public Appointment Appointment { get; private set; }
         public AgeGroup Age { get; private set; }
         public Education Education { get; private set; }
         public TeacherType TeacherType { get; private set; }
@@ -26,7 +26,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public StatTeacherIntegation(int index) : base(index)
         {
         }
-        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,Regular regular, Nation nation, Organization organ, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
+        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,EmploymentType regular, Nation nation, Appointment appointment, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
             => new StatTeacherIntegation(rowIndex)
             {
                 Period=period,
@@ -34,7 +34,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
                 Department=department,
                 Regular=regular,
                 Nation=nation,
-                Organization=organ,
+                Appointment= appointment,
                 Age=age,
                 Education=education,
                 TeacherType=teacherType,
@@ -50,7 +50,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
             AddError(Department.Validate());
             AddError(Regular.Validate());
             AddError(Nation.Validate());
-            AddError(Organization.Validate());
+            AddError(Appointment.Validate());
             AddError(Age.Validate());
             AddError(Education.Validate());
             AddError(TeacherType.Validate());

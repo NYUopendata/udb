@@ -12,7 +12,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
     {
         public Period Period { get; private set; }
         public UniversityInfo University { get; private set; }
-        public Regular Regular { get;private set; }
+        public EmploymentType Regular { get;private set; }
 
         public YesOrNo HaveLicense { get; private set; }
         public Count Counselist { get; private set; }
@@ -23,7 +23,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
 
         }
 
-        internal EmploymentCounselor(Period period,UniversityInfo university,Regular regular,YesOrNo haveLicense,Count counselist,Count employmentCounselist)
+        internal EmploymentCounselor(Period period,UniversityInfo university,EmploymentType regular,YesOrNo haveLicense,Count counselist,Count employmentCounselist)
         {
             Period = period;
             University = university;
@@ -33,7 +33,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
             EmploymentCounselist = employmentCounselist;
         }
 
-        public static EmploymentCounselor CreateNew(Period period, UniversityInfo university, Regular regular, YesOrNo haveLicense, Count counselist, Count employmentCounselist)
+        public static EmploymentCounselor CreateNew(Period period, UniversityInfo university, EmploymentType regular, YesOrNo haveLicense, Count counselist, Count employmentCounselist)
             => new EmploymentCounselor(period, university, regular, haveLicense, counselist, employmentCounselist);
 
         public override IEnumerable<object> GetAtomicValues()

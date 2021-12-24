@@ -37,7 +37,7 @@ namespace StatTeacherReport.UnitTests.Aggregate
             var period = Period.FromString("109", "1", _periodQuery);
             var university = UniversityInfo.FromString("0001", _universityQuery);
             var department = AcademicDepartment.FromString("000001", "測試學系");
-            var regular = Regular.FromString("專任");
+            var regular = EmploymentType.FromString("專任");
             var nation = Nation.FromString("1", "測試國");
             var organ = Organization.FromValue("編制內");
             var age = AgeGroup.FromValue("未滿25歲");
@@ -62,7 +62,7 @@ namespace StatTeacherReport.UnitTests.Aggregate
             Assert.Equal(department, entity.Department);
             Assert.Equal(regular, entity.Regular);
             Assert.Equal(nation, entity.Nation);
-            Assert.Equal(organ, entity.Organization);
+            Assert.Equal(organ, entity.Appointment);
             Assert.Equal(age, entity.Age);
             Assert.Equal(education, entity.Education);
             Assert.Equal(teacherType, entity.TeacherType);

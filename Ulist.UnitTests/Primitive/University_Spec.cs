@@ -23,11 +23,11 @@ namespace Ulist.UnitTests.Primitive
             var errors=university.Validate();
 
             Assert.NotNull(university);
-            Assert.Equal(buildType, university.BuildType.Name);
-            Assert.Equal(universityType, university.UniversityType.Name);
-            Assert.Equal(id, university.Id.Value);
+            Assert.Equal(buildType, university.BuildType.Value);
+            Assert.Equal(universityType, university.UniversityType.Value);
+            Assert.Equal(id, university.StatId.Value);
             Assert.Equal(externalId, university.ExternalId);
-            Assert.Equal(name, university.Name);
+            Assert.Equal(name, university.ChtName);
             Assert.True(errors.Count() == 0);
         }
 
@@ -39,9 +39,9 @@ namespace Ulist.UnitTests.Primitive
             Assert.NotNull(null_university);
             Assert.Null(null_university.BuildType);
             Assert.Null(null_university.UniversityType);
-            Assert.Null(null_university.Id);
+            Assert.Null(null_university.StatId);
             Assert.Null(null_university.ExternalId);
-            Assert.Null(null_university.Name);
+            Assert.Null(null_university.ChtName);
         }
     }
 }

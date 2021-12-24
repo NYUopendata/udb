@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 {
-    public class UniversityInfo
+    public class UniversityIntro
     {
         public AcademicYear Year { get; private set;  }
 
@@ -25,12 +25,12 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
         private readonly List<Location> _locations;
 
-        protected UniversityInfo()
+        protected UniversityIntro()
         {
             _locations = new List<Location>();
         }
 
-        public UniversityInfo(AcademicYear year,University university,Uri url,BriefHistory history):this()
+        public UniversityIntro(AcademicYear year,University university,Uri url,BriefHistory history):this()
         {
             Year = year;
             University = university;
@@ -39,7 +39,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
         }
 
         public void CompareHistory(IHistoryQueryService historyQuery)
-            => IsChanged=historyQuery.IsHistoryChanged(University.Id, BriefHistory.Value);
+            => IsChanged=historyQuery.IsHistoryChanged(University.StatId, BriefHistory.Value);
 
 
 
@@ -49,7 +49,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
             errors.AddRange(Year?.Validate());
             errors.AddRange(University?.Validate());
             errors.AddRange(BriefHistory.Validate());
-            if (! _locations.Any(x=>x.Category== LocationCategory.Main))
+            if (! _locations.Any(x=>x.Category.Id== 0))
                 errors.Add(ValidationResult.CreateNew(nameof(Location), "每校至少一個校本部"));
             foreach(var location in Locations)
             {
@@ -60,7 +60,7 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
         public void AddLocation(Location location)
         {
-            if (!_locations.Any(x => x.Id == location.Id))
+            if (!_locations.Any(x => x.ExternalId == location.ExternalId))
                 _locations.Add(location);
         }
     }

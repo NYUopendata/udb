@@ -15,7 +15,7 @@ namespace Ulist.UnitTests.Entities
         public void Test_new_location()
         {
             string id = "1";
-            int category =1;
+            string category = "校本部";
             string name = "校本部";
             string city = "臺北市";
             string distinct = "文山區";

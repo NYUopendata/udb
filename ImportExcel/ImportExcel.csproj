@@ -157,10 +157,26 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.6.0.0\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -237,6 +253,11 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
+    <Compile Include="UlistInputModel\Domain\Agent.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
+    <Compile Include="UlistInputModel\Domain\Contact.cs" />
+    <Compile Include="UlistInputModel\Domain\Expertise.cs" />
+    <Compile Include="UlistInputModel\Domain\HighestEducation.cs" />
     <Compile Include="Kernal\Enumeration.cs" />
     <Compile Include="Kernal\FileMapping\AbstractFileMapping.cs" />
     <Compile Include="Kernal\FileMapping\IFileMapping.cs" />
@@ -275,6 +296,7 @@
     <Compile Include="OpenDataInputModel\Shared\AbstractReport.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicDepartment.cs" />
     <Compile Include="OpenDataInputModel\Shared\AcademicYear.cs" />
+    <Compile Include="OpenDataInputModel\Shared\BuildType.cs" />
     <Compile Include="OpenDataInputModel\Shared\Command\IEventHandler.cs" />
     <Compile Include="OpenDataInputModel\Shared\Count.cs" />
     <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Date.cs" />
@@ -285,7 +307,7 @@
     <Compile Include="OpenDataInputModel\Shared\Female.cs" />
     <Compile Include="OpenDataInputModel\Shared\Male.cs" />
     <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
-    <Compile Include="OpenDataInputModel\Shared\Organization.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Appointment .cs" />
     <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\BatchInsertDelayGraduationCommand.cs" />
@@ -399,7 +421,7 @@
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Education.cs" />
     <Compile Include="OpenDataInputModel\Shared\Gender.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Models\StatTeacherIntegationDto.cs" />
-    <Compile Include="OpenDataInputModel\Shared\Regular.cs" />
+    <Compile Include="OpenDataInputModel\Shared\EmploymentType.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Number.cs" />
     <Compile Include="OpenDataInputModel\Shared\TeacherType.cs" />
@@ -1049,22 +1071,43 @@
     <Compile Include="Tool\RegexHelper.cs" />
     <Compile Include="Tool\RegexPattern.cs" />
     <Compile Include="Tool\ValidateTool.cs" />
+    <Compile Include="UlistInputModel\AppService\IUlistAppService.cs" />
     <Compile Include="UlistInputModel\AppService\UlistAppService.cs" />
+    <Compile Include="UlistInputModel\Domain\AreaType.cs" />
     <Compile Include="UlistInputModel\Commands\AddLocationCommand.cs" />
     <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
     <Compile Include="UlistInputModel\Domain\Address.cs" />
     <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
-    <Compile Include="UlistInputModel\Domain\BuildType.cs" />
     <Compile Include="UlistInputModel\Domain\Entities\Location.cs" />
+    <Compile Include="UlistInputModel\Domain\History.cs" />
     <Compile Include="UlistInputModel\Domain\LocationCategory.cs" />
+    <Compile Include="UlistInputModel\Domain\SchoolSystem.cs" />
     <Compile Include="UlistInputModel\Domain\Telecom.cs" />
     <Compile Include="UlistInputModel\Domain\University.cs" />
-    <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityInfo.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityIntro.cs" />
     <Compile Include="UlistInputModel\Domain\UniversityType.cs" />
     <Compile Include="UlistInputModel\Mapping\LocationMapping.cs" />
     <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
+    <Compile Include="UlistInputModel\Domain\MileStone.cs" />
+    <Compile Include="UlistInputModel\Domain\PersonalInformation.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Organization.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Teacher.cs" />
+    <Compile Include="UlistInputModel\Domain\UnitType.cs" />
+    <Compile Include="Ulist\Contracts\AddAdminManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddAdminTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddAreaCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddHistoryCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddEduSystemCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddUnitCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddUniversityCommand.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
     <Compile Include="Ulist\FrmOpendataUserNotification.cs">
       <SubType>Form</SubType>
@@ -2167,6 +2210,7 @@
     <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />
+    <Folder Include="UlistInputModel\Validations\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
