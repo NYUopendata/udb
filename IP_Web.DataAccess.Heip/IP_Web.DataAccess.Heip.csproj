@@ -468,6 +468,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="STAT_ISCED.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="SYS_B_UNIVERSITY.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
