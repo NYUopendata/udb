@@ -14,22 +14,14 @@ namespace IP_Web.DataAccess.Heip
     
     public partial class OPENDATA_B_SBRD_UNIVERSITY_MTL
     {
-        public int RPT_SEQ { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public int UNIVERSITY_SERIAL_KEY { get; set; }
-        public string STAT_UNIVERSITY_ID { get; set; }
-        public string EXTERNAL_UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_GROUP_KEY { get; set; }
-        public string UNIVERSITY_CHT_NAME { get; set; }
-        public string UNIVERSITY_ENG_NAME { get; set; }
         public string BUILD_TYPE { get; set; }
         public string UNIVERSITY_TYPE { get; set; }
+        public string STAT_UNIVERSITY_ID { get; set; }
+        public string UNIVERSITY_CHT_NAME { get; set; }
         public string UNIVERSITY_STATE { get; set; }
-        public int UNIVERSITY_VERSION { get; set; }
         public string ACTIVE { get; set; }
-        public string TRX_DATE { get; set; }
-        public string TRX_USER_KEY { get; set; }
-        public int TRX_USER_SERIAL_KEY { get; set; }
         public string IS_OLD { get; set; }
     }
 }

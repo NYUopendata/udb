@@ -8188,7 +8188,6 @@
           <EntitySet Name="OPENDATA_B_EDU_SYSTEM" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" />
           <EntitySet Name="OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" />
           <EntitySet Name="OPENDATA_B_SBRD_STAT_ISCED" EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" />
-          <EntitySet Name="OPENDATA_B_SBRD_UNIVERSITY_MTL" EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" />
           <EntitySet Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" />
@@ -8306,6 +8305,7 @@
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" />
           <EntitySet Name="STAT_ISCED" EntityType="HEIPModel.STAT_ISCED" />
+          <EntitySet Name="OPENDATA_B_SBRD_UNIVERSITY_MTL" EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" />
         </EntityContainer>
         <EntityType Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
           <Key>
@@ -8875,44 +8875,6 @@
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-        </EntityType>
-        <EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-            <PropertyRef Name="UNIVERSITY_SERIAL_KEY" />
-            <PropertyRef Name="STAT_UNIVERSITY_ID" />
-            <PropertyRef Name="EXTERNAL_UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_GROUP_KEY" />
-            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
-            <PropertyRef Name="UNIVERSITY_ENG_NAME" />
-            <PropertyRef Name="BUILD_TYPE" />
-            <PropertyRef Name="UNIVERSITY_TYPE" />
-            <PropertyRef Name="UNIVERSITY_STATE" />
-            <PropertyRef Name="UNIVERSITY_VERSION" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="TRX_DATE" />
-            <PropertyRef Name="TRX_USER_KEY" />
-            <PropertyRef Name="TRX_USER_SERIAL_KEY" />
-            <PropertyRef Name="IS_OLD" />
-          </Key>
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="STAT_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="EXTERNAL_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_GROUP_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_CHT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ENG_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="BUILD_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_STATE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_VERSION" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="IS_OLD" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
           <Key>
@@ -13082,6 +13044,28 @@
           <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
+          <Key>
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_GROUP_KEY" />
+            <PropertyRef Name="BUILD_TYPE" />
+            <PropertyRef Name="UNIVERSITY_TYPE" />
+            <PropertyRef Name="STAT_UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_CHT_NAME" />
+            <PropertyRef Name="UNIVERSITY_STATE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="IS_OLD" />
+          </Key>
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_GROUP_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_STATE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IS_OLD" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -13510,21 +13494,6 @@
                 <ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
                 <ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
                 <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL">
-              <MappingFragment StoreEntitySet="OPENDATA_B_SBRD_UNIVERSITY_MTL">
-                <ScalarProperty Name="IS_OLD" ColumnName="IS_OLD" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="UNIVERSITY_STATE" ColumnName="UNIVERSITY_STATE" />
-                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
-                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
-                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
-                <ScalarProperty Name="UNIVERSITY_GROUP_KEY" ColumnName="UNIVERSITY_GROUP_KEY" />
-                <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -16601,6 +16570,21 @@
                 <ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
                 <ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
                 <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL">
+              <MappingFragment StoreEntitySet="OPENDATA_B_SBRD_UNIVERSITY_MTL">
+                <ScalarProperty Name="IS_OLD" ColumnName="IS_OLD" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="UNIVERSITY_STATE" ColumnName="UNIVERSITY_STATE" />
+                <ScalarProperty Name="UNIVERSITY_CHT_NAME" ColumnName="UNIVERSITY_CHT_NAME" />
+                <ScalarProperty Name="STAT_UNIVERSITY_ID" ColumnName="STAT_UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE" ColumnName="UNIVERSITY_TYPE" />
+                <ScalarProperty Name="BUILD_TYPE" ColumnName="BUILD_TYPE" />
+                <ScalarProperty Name="UNIVERSITY_GROUP_KEY" ColumnName="UNIVERSITY_GROUP_KEY" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

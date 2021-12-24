@@ -25,7 +25,6 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" Width="1.5" PointX="14.75" PointY="0.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" Width="1.5" PointX="14.75" PointY="3.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" Width="1.5" PointX="4.75" PointY="14.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" Width="1.5" PointX="14.75" PointY="6.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="14.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="11.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="0.75" />
@@ -143,6 +142,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" Width="1.5" PointX="41.375" PointY="41.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" Width="1.5" PointX="23.375" PointY="42.75" />
         <EntityTypeShape EntityType="HEIPModel.STAT_ISCED" Width="1.5" PointX="25.375" PointY="42.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" Width="1.5" PointX="31.375" PointY="42.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
