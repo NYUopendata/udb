@@ -1331,3 +1331,10 @@ a.sr-only:focus {
 	position: absolute;
 	font-size: 1.150rem;
 }
+
+.area-title, .edu-system-title {
+	font-size: 1.063rem !important;
+	border-bottom: 2px solid !important;
+	margin: 5px 0 !important;
+	padding-bottom: 5px !important;
+}
