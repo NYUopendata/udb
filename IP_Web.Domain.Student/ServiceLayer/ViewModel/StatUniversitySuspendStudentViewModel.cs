@@ -148,7 +148,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 至學期底總休學人數-因學業成績
         /// </summary>
-        [Display(Name = "因學業成績")]
+        [Display(Name = "因學業成績不佳")]
         public int D_20_COUNT { get; set; }
         /// <summary>
         /// 至學期底總休學人數-因志趣不合
@@ -191,7 +191,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總休學人數-因論文
 		/// </summary>
-		[Display(Name = "因論文")]
+		[Display(Name = "因論文撰寫")]
 		public string D_34_COUNT { get; set; }
 
 		/// <summary>
