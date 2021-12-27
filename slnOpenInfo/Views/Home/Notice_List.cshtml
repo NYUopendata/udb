@@ -1,15 +1,19 @@
-﻿@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
+﻿@using System.Configuration
+@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
 
 @section Styles
 {
-    <link href="~/Content/font-awesome.min.css"  type="text/css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" type="text/css" rel="stylesheet" />
 }
+
 
 @{
 
     string sTitle = string.Empty;
     string sHyperLink = string.Empty;
     DateTime maxDate = Convert.ToDateTime(Model.SysNoticeList.Max(x => x.TRX_DATE)).Date;
+    bool NewNotice = Convert.ToBoolean(ConfigurationSettings.AppSettings["NewNotice"]);
+
     <article>
         <div class="container">
 
@@ -24,7 +28,7 @@
             </div>
 
             <ul class="NoticeItem">
-               
+
                 @foreach (var item in Model.SysNoticeList)
                 {
                     //公告主旨
@@ -40,7 +44,12 @@
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
                             @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)
                             {
-                                <span>@sTitle</span> @* <img src="~/Images/new.svg" width="25" alt="*">*@
+                                <span>@sTitle</span>
+                               if (NewNotice)
+                                {
+                                    <img src="~/Images/new.svg" width="25" alt="*">
+                                }
+
 
                             }
                             else

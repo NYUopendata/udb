@@ -1,4 +1,9 @@
-﻿<!DOCTYPE html>
+﻿@using System.Configuration
+
+@{
+    var login = Convert.ToBoolean(ConfigurationSettings.AppSettings["login"]);
+}
+<!DOCTYPE html>
 
 <html lang="zh-Hant">
 <head>
@@ -139,9 +144,13 @@
                             連絡我們
                         </a>
                     </li>
-                    <li>
-            @Html.Partial("_LoginPartial")
-        </li>
+                    @if (login)
+                    {
+                        <li>
+                            @Html.Partial("_LoginPartial")
+                        </li>
+                    }
+
                 </ul>
             </div>
             <!-- /.navbar-collapse -->
