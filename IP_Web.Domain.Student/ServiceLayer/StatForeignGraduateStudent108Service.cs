@@ -107,7 +107,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "HK",Total=m.Sum(x => double.Parse(x.D_14_COUNT.ToString())) },
                 }).ToList();
             StatForeignGraduateStudentCardModel card = new StatForeignGraduateStudentCardModel(sumList, objectId);
-            card.ReportName = "畢業生境外數";
+            card.ReportName = "畢業境外生數";
             card.UnitOfMeasurement = "人";
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Outland")), objectId, "畢業境外生", "人");
             return card;
