@@ -96,8 +96,8 @@ namespace OpenData.Models.ComBoBoxList
         {
             var query = new Dictionary<string, string>()
             {
-                { "D", "日間" },
-                { "N", "夜間" },
+                { "日間", "日間" },
+                { "夜間", "夜間" },
             }.ToList();
 
             return new SelectList(query, "Key", "Value");
