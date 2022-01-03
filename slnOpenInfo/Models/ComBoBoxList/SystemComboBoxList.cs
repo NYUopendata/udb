@@ -108,7 +108,7 @@ namespace OpenData.Models.ComBoBoxList
             var query = new Dictionary<string, string>()
             {
                 { "D", "博士" },{ "M", "碩士" },
-                { "B", "學士" }, { "A", "副學士" },
+                { "B", "學士" }, { "B1", "副學士" },
                 { "O", "其他" }
             }.ToList();
 
