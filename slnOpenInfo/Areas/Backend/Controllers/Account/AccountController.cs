@@ -74,6 +74,7 @@ namespace OpenData.Areas.Backend.Controllers.Account
             HeipUser user = await HeipSignInManager.FindAsync(model.Email, model.Password);
             if (user != null)
             {
+                _sysUserService.ClearErrorTimes(user.Id);
                 await SignInAsync(user, model.RememberMe);
                 return RedirectToLocal(returnUrl);
             }

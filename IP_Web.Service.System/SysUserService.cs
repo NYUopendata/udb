@@ -292,5 +292,16 @@ namespace IP_Web.Service.System
             return base.Update(objUser).Success;
 
         }
+
+        public bool ClearErrorTimes(string userId)
+        {
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
+            objUser.ERROR_TIMES = 0;
+            objUser.USER_SERIAL_KEY++;
+            objUser.TRX_DATE = IPEntities.GetSysDateTime();
+            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            return base.Update(objUser).Success;
+        }
     }
 }

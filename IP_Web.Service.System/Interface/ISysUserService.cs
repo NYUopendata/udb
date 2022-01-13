@@ -33,5 +33,7 @@ namespace IP_Web.Service.System.Interface
         Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword);
 
         bool UpdateErrorTimes(string userId);
+
+        bool ClearErrorTimes(string userId);
     }
 }
