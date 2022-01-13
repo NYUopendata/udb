@@ -1,12 +1,18 @@
-﻿<!DOCTYPE html>
+﻿@using System.Configuration
 
-<html lang="中文">
+@{
+    var login = Convert.ToBoolean(ConfigurationSettings.AppSettings["login"]);
+}
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="keywords" content="教育部大專校院校務資訊公開平臺">
     <meta name="description" content="教育部大專校院校務資訊公開平臺">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <meta name="Accessible_website" content="本網站通過AA檢測等級無障礙網頁檢測">
     <title>@ViewBag.Title</title>
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
     <link href="~/Content/Query.css" type="text/css" rel="stylesheet">
@@ -18,31 +24,36 @@
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
-    <script>
-        (function (i, s, o, g, r, a, m) {
-            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-                (i[r].q = i[r].q || []).push(arguments)
-            }, i[r].l = 1 * new Date(); a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-        ga('create', 'UA-18794872-2', 'auto');
-        ga('send', 'pageview');
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWWPWBM1SB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-BWWPWBM1SB');
     </script>
 
     <!-- Google Tag Manager -->
     <script>
-    (function (w, d, s, l, i) {
-        w[l] = w[l] || []; w[l].push({
-            'gtm.start':
-                new Date().getTime(), event: 'gtm.js'
-        }); var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-N8KJ9ML');</script>
     <!-- End Google Tag Manager -->
 </head>
 <body>
+    <noscript>
+        <div style="color: #f00; text-align:center">
+            很抱歉，網站的某些功能在JavaScript沒有啟用的狀態下無法正常使用。
+        </div>
+    </noscript>
+    <a id="gotocenter" href="#Container_Brick" title="跳到主要內容" class="sr-only sr-only-focusable">跳到主要內容</a>
     <!-- Modal -->
     <div id="DataProcessModal" class="modal fade" role="dialog">
         <div class="modal-dialog modal-sm">
@@ -50,7 +61,7 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">資料處理中，請稍待…</h4>
+                    <p class="modal-title">資料處理中，請稍待…</p>
                 </div>
                 <div class="modal-body">
                     <div class="loader mx-auto my-0"></div>
@@ -66,7 +77,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">提醒！</h4>
+                    <p class="modal-title">提醒！</p>
                 </div>
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
@@ -81,7 +92,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">提醒！</h4>
+                    <p class="modal-title">提醒！</p>
                 </div>
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
@@ -106,7 +117,7 @@
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li>
-                            <a href="/Index">
+                            <a href="/Index" title="首頁">
                                 <i class="fa fa-home" aria-hidden="true"></i>
                                 @*new首頁*@
                                 @*學門查詢*@
@@ -116,24 +127,31 @@
                     }
 
                     <li>
-                        <a href="/Sitemap">
+                        <a href="/Sitemap" title="網站導覽">
                             <i class="fa fa-sitemap" aria-hidden="true"></i>
                             網站導覽
                         </a>
                     </li>
                     <li>
-                        <a href="/AboutProject">
+                        <a href="/AboutProject" title="計畫緣起">
                             <i class="fa fa-book" aria-hidden="true"></i>
                             計畫緣起
                         </a>
                     </li>
 
                     <li>
-                        <a href="/Contact">
+                        <a href="/Contact" title="聯絡我們">
                             <i class="fa fa-book" aria-hidden="true"></i>
                             連絡我們
                         </a>
                     </li>
+                    @if (login)
+                    {
+                        <li>
+                            @Html.Partial("_LoginPartial")
+                        </li>
+                    }
+
                 </ul>
             </div>
             <!-- /.navbar-collapse -->
@@ -146,7 +164,7 @@
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
             <div class="active item banner-style">
-                <a href="/Index"><img src="~/Images/banner_short.jpg" alt="大專校院校務資訊公開banner" /></a>
+                <h1 class="my-0 text-center"><a href="/Index"><img src="~/Images/banner_short.jpg" alt="教育部大專校院校務資訊公開平台" /></a></h1>
             </div>
         </div>
     </header>
@@ -160,11 +178,11 @@
             </div>
             <div id="navbar" class="navbar-collapse">
                 <ul class="nav navbar-nav">
-                    <li><a class="navbar-brand" href="/Introduction"><i class="fa fa-book" aria-hidden="true"></i>資訊介紹</a></li>
-                    <li><a class="navbar-brand" href="/ReportCategories"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
-                    <li><a class="navbar-brand" href="/Historical"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
-                    <li><a class="navbar-brand" href="/Notice"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
-                    <li><a class="navbar-brand" href="/RelationLink"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a></li>
+                    <li><a class="navbar-brand" href="/Introduction" title="資訊介紹"><i class="fa fa-book" aria-hidden="true"></i>資訊介紹</a></li>
+                    <li><a class="navbar-brand" href="/ReportCategories" title="資訊查詢"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
+                    <li><a class="navbar-brand" href="/Historical" title="歷史資訊(105學年度以前)"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
+                    <li><a class="navbar-brand" href="/Notice" title="訊息公告"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
+                    <li><a class="navbar-brand" href="/RelationLink" title="相關連結"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a></li>
                 </ul>
             </div>
         </div>
@@ -189,7 +207,7 @@
     <div class="row">
         <nav class="background-midnight col-md-12">
             <div class="container">
-                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" class="text-white" title="網頁下方為本頁聯絡資訊">
+                <a accesskey="B" href="#Footer_Brick" id="Footer_Brick" class="text-white" title="網頁下方為網站版權聲明">
                     :::
                 </a>
             </div>
@@ -199,6 +217,9 @@
                     <div class="col-md-4 col-md-offset-4">
                         <p>國立雲林科技大學&nbsp;教育部&nbsp;大專校院校務資訊公開平臺&nbsp;資訊網&nbsp;2017&nbsp;版權所有</p>
                     </div>
+                    <a href="https://accessibility.ncc.gov.tw/Applications/Detail?category=20211213143459" title="無障礙網站">
+                        <img src="/04_Data_Download/06_WCAG/WCAG_2.0.png" border="0" width="88" height="31" alt="通過AA檢測等級無障礙網頁檢測" />
+                    </a>
                 </div>
             </footer>
         </nav>

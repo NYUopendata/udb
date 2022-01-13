@@ -6,6 +6,7 @@ using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
 using ImportExcel.OpenData.SystemSetting;
 using ImportExcel.OpenData.Teacher;
+using ImportExcel.Queries;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
 using System;
@@ -21,9 +22,14 @@ namespace ImportExcel
         private string strFormName = "";                //畫面名稱
         private Dictionary<string, string> DynamicArgList;
         private Agent_Conn AC = new Agent_Conn();
-
+        private IUniversityQueryService _university;
+        private IEduSystemQueryService _eduSystem;
+        private IPeriodQueryService _period;
         public RptImportTime()
         {
+            //_university = new UniversityQuerySerivce();
+            //_eduSystem = new EduSystemQuerySerivce();
+            //_period = new PeriodQuerySerivce();
             InitializeComponent();
         }
 
@@ -147,12 +153,7 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS":
-                    FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdJointDualDegreeStudentsStatistics SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS = new FrmSirdJointDualDegreeStudentsStatistics(_university, _eduSystem, _period, AC);
                     SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.ProcessSummary();
                     break;
 
@@ -167,22 +168,12 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_STUDY_SITUATION_STATISTICS":
-                    FrmSirdStudySituationStatistics SIRD_STUDY_SITUATION_STATISTICS = new FrmSirdStudySituationStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdStudySituationStatistics SIRD_STUDY_SITUATION_STATISTICS = new FrmSirdStudySituationStatistics(_university, _eduSystem, _period, AC);
                     SIRD_STUDY_SITUATION_STATISTICS.ProcessSummary();
                     break;
 
                 case "SIRD_DELAY_GRADUATION_STATISTICS":
-                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdDelayGraduation SirdDelayGraduation = new FrmSirdDelayGraduation(_university, _eduSystem, _period, AC);
                     SirdDelayGraduation.ProcessSummary();
                     break;
 
@@ -207,12 +198,8 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_EMPLOYMENT_COUNSELOR":
-                    FrmSirdEmployMentCounselor SIRD_EMPLOYMENT_COUNSELOR = new FrmSirdEmployMentCounselor
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmSirdEmployMentCounselor SIRD_EMPLOYMENT_COUNSELOR
+                        = new FrmSirdEmployMentCounselor(_university, _period, AC);
                     SIRD_EMPLOYMENT_COUNSELOR.ProcessSummary();
                     break;
 
@@ -306,6 +293,11 @@ namespace ImportExcel
                     UniversityUserUpdate.ProcessSummary();
                     break;
 
+                case "UniversityContactNotification":
+                    FrmOpendataUserNotification userNotification = new FrmOpendataUserNotification();
+                    userNotification.ProcessSummary();
+                    break;
+
                 case "StudbFllowUpOfStudentStatus":
                     FrmStudbFllowUpOfStudentStatus StudbFllowUpOfStudentStatus = new FrmStudbFllowUpOfStudentStatus();
                     StudbFllowUpOfStudentStatus.ProcessSummary();
@@ -350,6 +342,10 @@ namespace ImportExcel
                     FrmSirdUniversityUnqualifiedAcadDirector SirdUniversityUnqualifiedAcadDirector = new FrmSirdUniversityUnqualifiedAcadDirector();
                     SirdUniversityUnqualifiedAcadDirector.ProcessSummary();
                     break;
+                case "MoePartTimeTeacherEmploymentSituation":
+                    FrmMoePartTimeTeacherEmploymentSituation MoePartTimeTeacherEmploymentSituation = new FrmMoePartTimeTeacherEmploymentSituation();
+                    MoePartTimeTeacherEmploymentSituation.ProcessSummary();
+                    break;
 
                 case "SirdUniversityRegularResearchers":
                     FrmSirdUniversityRegularResearchers SirdUniversityRegularResearchers = new FrmSirdUniversityRegularResearchers();
@@ -374,6 +370,16 @@ namespace ImportExcel
                 case "SirdRegularTeacherPromotionStatistics":
                     FrmSirdRegularTeacherPromotionStatistics SirdRegularTeacherPromotionStatistics = new FrmSirdRegularTeacherPromotionStatistics();
                     SirdRegularTeacherPromotionStatistics.ProcessSummary();
+                    break;
+
+                case "SirdPartTimeTeacherHourlyFare":
+                    FrmSirdPartTimeTeacherHourlyFare SirdPartTimeTeacherHourlyFare = new FrmSirdPartTimeTeacherHourlyFare();
+                    SirdPartTimeTeacherHourlyFare.ProcessSummary();
+                    break;
+
+                case "SirdFullTimeTeacherArrears":
+                    FrmFullTimeTeacherArrears SirdFullTimeTeacherArrears = new FrmFullTimeTeacherArrears();
+                    SirdFullTimeTeacherArrears.ProcessSummary();
                     break;
 
                 case "SirdDirectorAndSupervisorList":
@@ -420,6 +426,23 @@ namespace ImportExcel
                     FrmSirdGraudatedMasterAndDoctorateThesis SirdGraudatedMasterAndDoctorateThesis = new FrmSirdGraudatedMasterAndDoctorateThesis();
                     SirdGraudatedMasterAndDoctorateThesis.ProcessSummary();
                     break;
+                case "SirdStudyProgramingSituation":
+                    FrmSirdStudyProgramingSituation SirdStudyProgramingSituation = new FrmSirdStudyProgramingSituation();
+                    SirdStudyProgramingSituation.ProcessSummary();
+                    break;
+                case "MoePartTimeStudentAssistant":
+                    FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
+                    MoePartTimeStudentAssistant.ProcessSummary();
+                    break;
+                case "MoePartTimeStudentAssistantImplementation":
+                    FrmMoePartTimeStudentAssistantImplementation MoePartTimeStudentAssistantImplementation = new FrmMoePartTimeStudentAssistantImplementation();
+                    MoePartTimeStudentAssistantImplementation.ProcessSummary();
+                    break;
+
+                case "MoePartTimeStudentAssistantAvgSalary":
+                    FrmMoePartTimeStudentAssistantAvgSalary MoePartTimeStudentAssistantAvgSalary = new FrmMoePartTimeStudentAssistantAvgSalary();
+                    MoePartTimeStudentAssistantAvgSalary.ProcessSummary();
+                    break;
 
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
@@ -427,7 +450,7 @@ namespace ImportExcel
                     break;
 
                 case "MoeNonRegularTeacherAvgSalary":
-                    FrmMoeNonRegularTeacherAvgSalary MoeNonRegularTeacherAvgSalary = new FrmMoeNonRegularTeacherAvgSalary();
+                    FrmMoeNonRegularTeacherAvgSalary MoeNonRegularTeacherAvgSalary = new FrmMoeNonRegularTeacherAvgSalary(_university,AC);
                     MoeNonRegularTeacherAvgSalary.ProcessSummary();
                     break;
 
@@ -451,38 +474,32 @@ namespace ImportExcel
                     MoeLectureInfo.ProcessSummary();
                     break;
 
+                case "UlistErrorExport":
+                    FrmUlistErrorExport UlistErrorExport = new FrmUlistErrorExport();
+                    UlistErrorExport.ProcessSummary();
+                    break;
+                case "UlistWebAddressExport":
+                    FrmWebAddressError WebAddressError = new FrmWebAddressError();
+                    WebAddressError.ProcessSummary();
+                    break;
+
                 case "MOE_TUITION_REMISSION":
                     FrmMoeTuitionRemission MoeTuitionRemission = new FrmMoeTuitionRemission();
                     MoeTuitionRemission.ProcessSummary();
                     break;
 
                 case "STAT_STUDENT_STATISTICS":
-                    FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics(_university);
                     STAT_STUDENT_STATISTICS.ProcessSummary();
                     break;
 
                 case "STAT_FOREIGN_STUDENT_STATISTICS":
-                    FrmStatForeignStudentStatistics STAT_FOREIGN_STUDENT_STATISTICS = new FrmStatForeignStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatForeignStudentStatistics STAT_FOREIGN_STUDENT_STATISTICS = new FrmStatForeignStudentStatistics(_university);
                     STAT_FOREIGN_STUDENT_STATISTICS.ProcessSummary();
                     break;
 
                 case "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS":
-                    FrmStatDepartmentRegistrationRateStatistics StatDepartmentRegistrationRateStatistics = new FrmStatDepartmentRegistrationRateStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatDepartmentRegistrationRateStatistics StatDepartmentRegistrationRateStatistics = new FrmStatDepartmentRegistrationRateStatistics(_university, _period, AC);
                     StatDepartmentRegistrationRateStatistics.ProcessSummary();
                     break;
 
@@ -527,22 +544,12 @@ namespace ImportExcel
                     break;
 
                 case "STAT_DROP_OUT_STUDENT_STATISTICS":
-                    OpenData.FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new OpenData.FrmStatDropOutStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    OpenData.FrmStatDropOutStudentStatistics StatDropOutStudentStatistics = new OpenData.FrmStatDropOutStudentStatistics(_university);
                     StatDropOutStudentStatistics.ProcessSummary();
                     break;
 
                 case "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS":
-                    FrmStatUniversityDropOutStudentStatistics StatUniversityDropOutStudentStatistics = new FrmStatUniversityDropOutStudentStatistics
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmStatUniversityDropOutStudentStatistics StatUniversityDropOutStudentStatistics = new FrmStatUniversityDropOutStudentStatistics(_university);
                     StatUniversityDropOutStudentStatistics.ProcessSummary();
                     break;
 
@@ -554,6 +561,11 @@ namespace ImportExcel
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityTeacherStatistics.ProcessSummary();
+                    break;
+
+                case "StatTeacherIntegation":
+                    FrmStatTeacherIntegation frmStatTeacherIntegation = new FrmStatTeacherIntegation();
+                    frmStatTeacherIntegation.ProcessSummary();
                     break;
 
                 case "STAT_TEACHER_STATISTICS":

@@ -1,14 +1,18 @@
-﻿@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
+﻿@using System.Configuration
+@model IP_Web.Service.System.ViewModel.SysNoticeViewModel
 
 @section Styles
 {
-    <link href="~/Content/font-awesome.min.css"  type="text/css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" type="text/css" rel="stylesheet" />
 }
+
 
 @{
 
     string sTitle = string.Empty;
     string sHyperLink = string.Empty;
+    DateTime maxDate = Convert.ToDateTime(Model.SysNoticeList.Max(x => x.TRX_DATE)).Date;
+    bool NewNotice = Convert.ToBoolean(ConfigurationSettings.AppSettings["NewNotice"]);
 
     <article>
         <div class="container">
@@ -18,25 +22,42 @@
                     :::
                 </a>
                 網站尋覽列：
-                <a href="@Url.Action("Index", "OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+                <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
                 <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Notice", "Home")"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+                <a href="@Url.Action("Notice", "Home")" title="訊息公告"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
             </div>
 
             <ul class="NoticeItem">
+
                 @foreach (var item in Model.SysNoticeList)
                 {
                     //公告主旨
                     sTitle = item.NOTICE_TITLE.ToString();
+
 
                     //設定每一則公告,超連結位置
                     sHyperLink = "/Home/Notice_Content?sNotice_Key=" + item.NOTICE_KEY;
 
                     <li>
                         <i class="fa fa-link" aria-hidden="true"></i>
-                        <a href="@sHyperLink" aria-hidden="true">
+                        <a href="@sHyperLink" aria-hidden="true" title=@sTitle.Replace(" ", "")>
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
-                            <span>@sTitle</span>
+                            @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)
+                            {
+                                <span>@sTitle</span>
+                               if (NewNotice)
+                                {
+                                    <img src="~/Images/new.svg" width="25" alt="*">
+                                }
+
+
+                            }
+                            else
+                            {
+                                <span>@sTitle</span>
+                            }
+
+
                         </a>
                     </li>
                 }

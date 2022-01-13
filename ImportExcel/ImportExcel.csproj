@@ -103,6 +103,9 @@
     <Reference Include="AutoMapper, Version=6.1.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\packages\AutoMapper.6.1.0\lib\net45\AutoMapper.dll</HintPath>
     </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
+      <HintPath>..\packages\Portable.BouncyCastle.1.8.6\lib\net40\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
       <Private>True</Private>
@@ -124,17 +127,17 @@
     <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
-    <Reference Include="NPOI, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.dll</HintPath>
+    <Reference Include="NPOI, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OOXML, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OOXML.dll</HintPath>
+    <Reference Include="NPOI.OOXML, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OOXML.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OpenXml4Net, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
     </Reference>
-    <Reference Include="NPOI.OpenXmlFormats, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.5.3.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.5.3\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
     </Reference>
     <Reference Include="office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -154,10 +157,26 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.6.0.0\lib\net461\System.Collections.Immutable.dll</HintPath>
+    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -234,6 +253,14 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
+    <Compile Include="UlistInputModel\Domain\Agent.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
+    <Compile Include="UlistInputModel\Domain\Contact.cs" />
+    <Compile Include="UlistInputModel\Domain\Expertise.cs" />
+    <Compile Include="UlistInputModel\Domain\HighestEducation.cs" />
+    <Compile Include="Kernal\Enumeration.cs" />
+    <Compile Include="Kernal\FileMapping\AbstractFileMapping.cs" />
+    <Compile Include="Kernal\FileMapping\IFileMapping.cs" />
     <Compile Include="Mapping\SirdRegularTeacherPromotionStatisticsProfile.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_SHEET.cs" />
@@ -252,23 +279,206 @@
     <Compile Include="OpenDataInputModel\School\MoeLectureInfo.cs" />
     <Compile Include="OpenDataInputModel\School\MOE_TUITION_REMISSION.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalUniversityCollaboration.cs" />
-    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisorList.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\AggregateModel\DirectorAndSupervisorReport.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Command\BatchInsertDirectorAndSupervisorCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Command\CreateDirectorAndSupervisorCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Entity\DirectorAndSupervisor.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdInternationalAndCorssStraitSeminar.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdRegularTeacherActivities.cs" />
     <Compile Include="OpenDataInputModel\School\SATA_ACCOMMODATION_STATUS.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Gender.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Validation\DirectorAndSupervisorValidation.cs" />
     <Compile Include="OpenDataInputModel\School\SirdOpenDataWebSiteList.cs" />
     <Compile Include="OpenDataInputModel\School\SirdSchoolFeesChargesStandards.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_COMPULSORY_COURSE_CREDITS.cs" />
     <Compile Include="OpenDataInputModel\School\TuitionAndMiscellaneousFeesExemption.cs" />
+    <Compile Include="OpenDataInputModel\Shared\AbstractReport.cs" />
+    <Compile Include="OpenDataInputModel\Shared\AcademicDepartment.cs" />
+    <Compile Include="OpenDataInputModel\Shared\AcademicYear.cs" />
+    <Compile Include="OpenDataInputModel\Shared\BuildType.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Command\IEventHandler.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Count.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\Date.cs" />
+    <Compile Include="OpenDataInputModel\Shared\DataSource.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Percent.cs" />
+    <Compile Include="OpenDataInputModel\Shared\StatEduSystem.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ErrorRow.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Female.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Male.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Nation.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Appointment .cs" />
+    <Compile Include="OpenDataInputModel\Shared\StatId.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\AggregateModel\DelayGraduationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\BatchInsertDelayGraduationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Command\CreateDelayGraduationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayFactor.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\DelayGraduation.cs" />
+    <Compile Include="OpenDataInputModel\Student\DelayGraduation\Entity\Identity.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\AggregateModel\DepartmentRegistrationRateReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\AppService\DepartmentRegistrationRateAppService.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\BatchInsertRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Command\CreateRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Entity\DepartmentRegistrationRate.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Entity\Features.cs" />
+    <Compile Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\Validation\DepartmentRegistrationRateValidation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\AggregateModel\JointDualDegreeStudentsReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\BatchInsertJointDualDegreeStudentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\CreateJointDualDegreeStudentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Command\CreateJointDualDegreeStudentCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\StudeyDetail.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\AggregateModel\MoePartTimeStudentAssistantReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Dto\MoePartTimeStudentAssistantDto.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantDetail.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantImplementation.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\MoePartTimeStudentAssistant.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AppService\ContinuingEducationAndExchangeStudentsAppService.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\ContinuingEducationAndExchangeStudentsDto.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\AcademicDegree.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\CooperationUnit.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdJointDualDegreeStudentsStatistics\Entity\JointDualDegreeStudent.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\AggregateModel\StudyProgramingSituationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\BatchInsertStudyProgramingSituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\CreateStudyProgramingSituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\CreateStudyProgramingSituationCommandHandler.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Command\CreateStudyProgramingSituatuionReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Entity\DataItem.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudyPrograming\Entity\StudyProgramingSituation.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdDirectorAndSupervisor\JobTitle.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\AggregateModel\StudySituationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\BatchInsertStudySituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\CreateStudySituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\Situation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\StudySituation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Service\StudySituationAppService.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\AvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\MoeTeacherAvgSalary.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\AggregateModel\EmploymentCounselorReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\BatchInsertRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\CreateReportCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Command\CreateRowCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Entity\EmploymentCounselor.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Service\EmploymentCounselorAppService.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Validation\EmploymentCounselorValidation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.Designer.cs">
+      <DependentUpon>FrmMoePartTimeStudentAssistant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantAvgSalary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantAvgSalary.Designer.cs">
+      <DependentUpon>FrmMoePartTimeStudentAssistantAvgSalary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantImplementation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistantImplementation.Designer.cs">
+      <DependentUpon>FrmMoePartTimeStudentAssistantImplementation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmSirdStudyProgramingSituation.Designer.cs">
+      <DependentUpon>FrmSirdStudyProgramingSituation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmFullTimeTeacherArrears.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmFullTimeTeacherArrears.Designer.cs">
+      <DependentUpon>FrmFullTimeTeacherArrears.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmMoePartTimeTeacherEmploymentSituation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmMoePartTimeTeacherEmploymentSituation.Designer.cs">
+      <DependentUpon>FrmMoePartTimeTeacherEmploymentSituation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmSirdPartTimeTeacherHourlyFare.Designer.cs">
+      <DependentUpon>FrmSirdPartTimeTeacherHourlyFare.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AgeGroup.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\AppService\StatTeacherAppService.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ContractRank.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Education.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Gender.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Models\StatTeacherIntegationDto.cs" />
+    <Compile Include="OpenDataInputModel\Shared\EmploymentType.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\StatTeacherReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherReportStatistics\Number.cs" />
+    <Compile Include="OpenDataInputModel\Shared\TeacherType.cs" />
+    <Compile Include="OpenData\Teacher\FrmStatTeacherIntegation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatTeacherIntegation.Designer.cs">
+      <DependentUpon>FrmStatTeacherIntegation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Queries\EduSystemQuerySerivce.cs" />
+    <Compile Include="Queries\ErrorExport\AbstractErrorItem.cs" />
+    <Compile Include="Queries\ErrorExport\AdminManagerInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportDepartment.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportEduSystem.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportManager.cs" />
+    <Compile Include="Queries\ErrorExport\CanNotImportTeacher.cs" />
+    <Compile Include="Queries\ErrorExport\CollegeNotHaveManager.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentTeacherInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentManagerInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentNotHaveManager.cs" />
+    <Compile Include="Queries\ErrorExport\DepartmentWebAddress.cs" />
+    <Compile Include="Queries\ErrorExport\EduSystemInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\ErrorUniversityViewModel.cs" />
+    <Compile Include="Queries\ErrorExport\ExpertiseErrorViewModel.cs" />
+    <Compile Include="Queries\ErrorExport\IErrorExport.cs" />
+    <Compile Include="Queries\ErrorExport\UnitInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\UnitTeacherInfoError.cs" />
+    <Compile Include="Queries\ErrorExport\UnitWebAddressError.cs" />
+    <Compile Include="Queries\ErrorExport\UniversityWebAddressError.cs" />
+    <Compile Include="Queries\HistoryQueryService.cs" />
+    <Compile Include="Queries\HistoryQueryService.cs" />
+    <Compile Include="Queries\NationQueryService.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Period.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ReportRow.cs" />
+    <Compile Include="OpenDataInputModel\Shared\YesOrNo.cs" />
     <Compile Include="OpenDataInputModel\StatEduSystem.cs" />
-    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeChineseName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglishName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\DegreeEnglishShortName.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\EducationDegreeReadModel.cs" />
+    <Compile Include="OpenDataInputModel\Shared\EduSystem.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdCollegeGrandPeopleStatisticsAndDegreeInfo\Unit.cs" />
+    <Compile Include="OpenDataInputModel\Shared\UniversityInfo.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ValidationResult.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\AcademicUnit.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\AggregateModels\ContinuingEducationAndExchangeStudents.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\CooperationOrganize.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\ExchangeCategory.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\Entities\Exchanges.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\LevenshteinDistanceService.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdFreshmanSourceStatistics.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdGraudatedMasterAndDoctorateThesis.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentCounselingAndGuidance.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_DELAY_GRADUATION_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
     <Compile Include="OpenDataInputModel\Student\StatStudentRetentionRate.cs" />
@@ -279,7 +489,6 @@
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherAvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeacherAndRate.cs" />
@@ -299,6 +508,8 @@
     <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY.cs" />
     <Compile Include="OpenDataInputModel\School\STAT_UNIVERSITY_LIBEARY_AVG_FEE.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Shared\ValueObject.cs" />
+    <Compile Include="OpenData\Financial\FinancialMethod.cs" />
     <Compile Include="OpenData\Financial\FrmAccountingBalanceOfPayments.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -675,10 +886,7 @@
     <Compile Include="Interface\ImportDataAction.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_ACCOMMODATION_STATUS.cs" />
     <Compile Include="OpenDataInputModel\School\SIRD_ASSISTANCES_FOR_STUDENT.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SIRD_EMPLOYMENT_COUNSELOR.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS.cs" />
-    <Compile Include="OpenDataInputModel\Student\SIRD_STUDY_SITUATION_STATISTICS.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdContinuingEducationAndExchangeStudents\SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SIRD_TEACHER_STATISTICS.cs" />
     <Compile Include="OpenData\Student\FrmSirdStudySituationStatistics.cs">
       <SubType>Form</SubType>
@@ -836,6 +1044,12 @@
     <Compile Include="OpenData\Teacher\FrmStatUniversityTeacherType.Designer.cs">
       <DependentUpon>FrmStatUniversityTeacherType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Queries.cs" />
+    <Compile Include="Queries\OpenData\UniversityContactQueryService.cs" />
+    <Compile Include="Queries\PeriodQuerySerivce.cs" />
+    <Compile Include="Queries\ErrorExport\UlistErrorQueries.cs" />
+    <Compile Include="Queries\UniversityQuerySerivce.cs" />
+    <Compile Include="Queries\UserQueries.cs" />
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
     <Compile Include="StatService\FrmStatISCED_FService.cs">
       <SubType>Form</SubType>
@@ -850,9 +1064,57 @@
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
     <Compile Include="TableMapping\DbMapping.cs" />
+    <Compile Include="Tool\DictService.cs" />
+    <Compile Include="Tool\ExportService.cs" />
+    <Compile Include="Tool\LevenshteinDistance.cs" />
+    <Compile Include="Tool\Model\UniversityAddress.cs" />
+    <Compile Include="Tool\RegexHelper.cs" />
+    <Compile Include="Tool\RegexPattern.cs" />
+    <Compile Include="Tool\ValidateTool.cs" />
+    <Compile Include="UlistInputModel\AppService\IUlistAppService.cs" />
+    <Compile Include="UlistInputModel\AppService\UlistAppService.cs" />
+    <Compile Include="UlistInputModel\Domain\AreaType.cs" />
+    <Compile Include="UlistInputModel\Commands\AddLocationCommand.cs" />
+    <Compile Include="UlistInputModel\Commands\UniversityInfoCommand.cs" />
+    <Compile Include="UlistInputModel\Domain\Address.cs" />
+    <Compile Include="UlistInputModel\Domain\BriefHistory.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Location.cs" />
+    <Compile Include="UlistInputModel\Domain\History.cs" />
+    <Compile Include="UlistInputModel\Domain\LocationCategory.cs" />
+    <Compile Include="UlistInputModel\Domain\SchoolSystem.cs" />
+    <Compile Include="UlistInputModel\Domain\Telecom.cs" />
+    <Compile Include="UlistInputModel\Domain\University.cs" />
+    <Compile Include="UlistInputModel\Domain\AggregateModels\UniversityIntro.cs" />
+    <Compile Include="UlistInputModel\Domain\UniversityType.cs" />
+    <Compile Include="UlistInputModel\Mapping\LocationMapping.cs" />
+    <Compile Include="UlistInputModel\Mapping\UniversityInfoMapping.cs" />
+    <Compile Include="UlistInputModel\Domain\MileStone.cs" />
+    <Compile Include="UlistInputModel\Domain\PersonalInformation.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Organization.cs" />
     <Compile Include="UlistInputModel\SYS_B_POSTAL_CODE.cs" />
     <Compile Include="UlistInputModel\SYS_RPT_TEACHER_QUERY.cs" />
+    <Compile Include="UlistInputModel\Domain\Entities\Teacher.cs" />
+    <Compile Include="UlistInputModel\Domain\UnitType.cs" />
+    <Compile Include="Ulist\Contracts\AddAdminManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddAdminTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddAreaCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddCollegeTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentManagerCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddDepartmentTeacherCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddHistoryCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddEduSystemCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddUnitCommand.cs" />
+    <Compile Include="Ulist\Contracts\AddUniversityCommand.cs" />
     <Compile Include="Ulist\ExportDoc.cs" />
+    <Compile Include="Ulist\FrmOpendataUserNotification.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmOpendataUserNotification.Designer.cs">
+      <DependentUpon>FrmOpendataUserNotification.cs</DependentUpon>
+    </Compile>
     <Compile Include="Ulist\FrmPostalCode.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1523,6 +1785,18 @@
     </Compile>
     <Compile Include="StatExternalInputModel\StatISCED_F.cs" />
     <Compile Include="StudentTable.cs" />
+    <Compile Include="Ulist\FrmUlistErrorExport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmUlistErrorExport.Designer.cs">
+      <DependentUpon>FrmUlistErrorExport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Ulist\FrmWebAddressError.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Ulist\FrmWebAddressError.Designer.cs">
+      <DependentUpon>FrmWebAddressError.cs</DependentUpon>
+    </Compile>
     <Compile Include="Ulist\UlistDataTable.cs" />
     <Compile Include="Univerty.cs" />
     <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />
@@ -1536,7 +1810,6 @@
     <Compile Include="ExternalInputModel\RequirementForGraduationInput.cs" />
     <Compile Include="ExternalInputModel\StipendImpleMentationEffect.cs" />
     <Compile Include="ExternalInputModel\UniversityFundsManagmentCommittee.cs" />
-    <Compile Include="WebApi.cs" />
     <EmbeddedResource Include="AgentMain.resx">
       <DependentUpon>AgentMain.cs</DependentUpon>
     </EmbeddedResource>
@@ -1847,7 +2120,6 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <Fakes Include="Fakes\IP_Web.Domain.fakes" />
     <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
@@ -1860,6 +2132,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="Tool\Dictionaries\en.dict" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.0">
@@ -1933,7 +2206,12 @@
       <Name>IP_Web.Domain.Research</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
+    <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
+    <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />
+    <Folder Include="UlistInputModel\Validations\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>

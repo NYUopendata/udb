@@ -95,7 +95,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                               Total = 0
                           }).ToList().OrderBy(p => p.Total);
             MoeUniversityOutsideRegularTeacherPayAndRateCardModel card = new MoeUniversityOutsideRegularTeacherPayAndRateCardModel(sumList, objectId);
-            card.ReportName = " 公私立大專校院編制外專任教師平均支給數額與公立學校支給數額比較表";
+            card.ReportName = "編制外專任教師平均支給數額與公立學校支給數額比較表";
             return card;
         }
     }

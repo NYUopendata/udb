@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大學校院等分類。"),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大專校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"各項收入情形：","")
@@ -25,8 +25,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 //new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "學雜費收入占總收入之比率(%)：","係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。"),
                 new OpenDataDefinition().BuildRootNode(8, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。" ),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root, "備註：","")
-                     .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 明道大學105至107學年度決算尚未備查。")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表之各項金額數據以新臺幣「千元」為統計單位。")
+         
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"本表之各項金額數據以新臺幣「千元」為統計單位。")
 
                   };
             AddVersion("Current", currentDefinitionList);

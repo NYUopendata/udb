@@ -1,0 +1,114 @@
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ImportExcel.OpenDataInputModel.Shared
+{
+    public class ContractRank : ValueObject
+    {
+        public string Id { get; private set; }
+
+        public string Value { get;private set; }
+
+        protected ContractRank() { }
+
+        internal ContractRank(string id,string value)
+        {
+            Id = id;
+            Value = value;
+        }
+
+        public static ContractRank FromValue(string value) => new ContractRank(TransferToId(value),value);
+        /// <summary>
+        /// 教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateProF() => new ContractRank("Prof", "教授");
+        /// <summary>
+        /// 副教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateAP() => new ContractRank("AP", "副教授");
+        /// <summary>
+        /// 助理教授
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateAsstProf() => new ContractRank("Asst Prof", "助理教授");
+        /// <summary>
+        /// 講師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateInstructor() => new ContractRank("Instructor", "講師");
+        /// <summary>
+        /// 教官
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateMilitaryInstructor() => new ContractRank("Military Instructor", "教官");
+        /// <summary>
+        /// 護理教師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateNursingTeacher() => new ContractRank("Nursing Teacher", "護理教師");
+        /// <summary>
+        /// 護理臨床指導教師
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateClinicalPreceptors() => new ContractRank("Clinical Preceptors", "護理臨床指導教師");
+        /// <summary>
+        /// 運動教練
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateCoach() => new ContractRank("Coach", "運動教練");
+        /// <summary>
+        /// 助教
+        /// </summary>
+        /// <returns></returns>
+        public static ContractRank CreateTeachingAssistant() => new ContractRank("Teaching Assistant", "助教");
+
+        private static string TransferToId(string value)
+        {
+            switch (value)
+            {
+                case "教授":
+                    return "Prof";
+                case "副教授":
+                    return "AP";
+                case "助理教授":
+                    return "Asst Prof";
+                case "講師":
+                    return "Instructor";
+                case "教官":
+                    return "Military Instructor";
+                case "護理教師":
+                    return "Nursing Teacher";
+                case "護理臨床指導教師":
+                    return "Clinical Preceptors";
+                case "運動教練":
+                    return "Coach";
+                case "助教":
+                    return "Teaching Assistant";
+                default:
+                    return string.Empty;
+            }
+        }
+
+        public IEnumerable<ValidationResult> Validate()
+        {
+            var result = new List<ValidationResult>();
+            if (string.IsNullOrEmpty(Value))
+                result.Add(ValidationResult.CreateNew(nameof(ContractRank), "聘書職級不可為空"));
+            if (!string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(Id))
+                result.Add(ValidationResult.CreateNew(nameof(ContractRank), "聘書職級無法轉換為正確代碼"));
+            return result;
+        }
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Id;
+            yield return Value;
+        }
+    }
+}

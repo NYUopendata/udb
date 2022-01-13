@@ -22,6 +22,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string D_5_COUNT { get; set; }
+        public string PROMOTION_TYPE_ID { get; set; }
         public string D_6_COUNT { get; set; }
         public Nullable<int> D_7_COUNT { get; set; }
         public Nullable<int> D_8_COUNT { get; set; }
@@ -31,6 +32,5 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> D_12_COUNT { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
-        public string PROMOTION_TYPE_ID { get; set; }
     }
 }

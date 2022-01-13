@@ -25,9 +25,9 @@ namespace IP_Web.DataAccess.Heip
         public int NEARLY_1_TEACHER_COUNT { get; set; }
         public int NEARLY_2_TEACHER_COUNT { get; set; }
         public int NEARLY_3_TEACHER_COUNT { get; set; }
-        public decimal CURRENT_GROWTH_RATE { get; set; }
-        public decimal NEARLY_1_GROWTH_RATE { get; set; }
-        public decimal NEARLY_2_GROWTH_RATE { get; set; }
+        public Nullable<decimal> CURRENT_GROWTH_RATE { get; set; }
+        public Nullable<decimal> NEARLY_1_GROWTH_RATE { get; set; }
+        public Nullable<decimal> NEARLY_2_GROWTH_RATE { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

@@ -27,6 +27,8 @@ namespace IP_Web.Service.System.ViewModel
 
 		public string EVENT_NAME { get; set; }
 
+		public string HOST_IP { get; set; }
+
 
 		public IEnumerable<DownloadLogViewModel> DownloadLogList { get; set; }		
 

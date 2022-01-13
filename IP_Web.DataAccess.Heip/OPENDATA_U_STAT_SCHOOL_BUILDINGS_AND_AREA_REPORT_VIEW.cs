@@ -18,6 +18,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
+        public string CITY_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
@@ -32,6 +33,5 @@ namespace IP_Web.DataAccess.Heip
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public string CITY_ID { get; set; }
     }
 }

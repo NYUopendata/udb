@@ -7,7 +7,7 @@
 
 @section FormheadingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h2 class="panel-title">@Model.FormName</h2>
 }
 @Html.AntiForgeryToken()
 @section FilterContent
@@ -59,7 +59,7 @@
         <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
-                    <div class="btn btn-primary" id="QueryData" title="查詢" onclick="QueryData()">  <i class="fa fa-search" aria-hidden="true"></i> </div>
+                    <div class="btn btn-primary" id="QueryData" title="查詢" tabindex="0"><i class="fa fa-search" aria-hidden="true"></i></div>
                 </div>
             </div>
         </div>
@@ -73,6 +73,8 @@
     <script type="text/javascript">
     $(function () {
         $.ajaxSetup({ cache: false });
+        $('#QueryData').on("focusin", treegridFocusin);
+        $('#QueryData').on("focusout", treegridFocusout);
     });
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $('#ddlUniversityType').on('changed.bs.select', function (e) {
@@ -155,6 +157,18 @@
             , PageNumber: pagenumber
         });
         return parameters;
+    }
+
+    function treegridFocusin(e) {
+        $(this).on('keydown', (e) => {
+            if (e.keyCode === 13) {
+                $("#QueryData").trigger("click");
+            }
+        });
+    }
+
+    function treegridFocusout(e) {
+        $(this).off('keydown');
     }
     </script>
 }

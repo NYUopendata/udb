@@ -24,6 +24,7 @@ using Infrastructure.Helper.Result.Interface;
 using System.Text;
 using System.Diagnostics;
 using IP_Web.Domain.ViewModel;
+using IP_Web.Domain.Report;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -237,8 +238,18 @@ namespace OpenData.Controllers.ReportBase
             s.Start();
             using (var memoryStream = new MemoryStream())
             {
-                GenerateExcel<TViewModel> exportData = new GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
-                ExcelFile ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType,ReportExport.MoneyUnit);
+                IP_Web.Domain.Report.GenerateExcel<TViewModel> exportData = new IP_Web.Domain.Report.GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
+                ExcelFile ExportFile=new ExcelFile();
+                try
+                {
+                    ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType, ReportExport.MoneyUnit);
+                }
+                catch(Exception ex)
+                {
+                    var error = ex.Message;
+                }
+               
+               
                 ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
                 memoryStream.Close();

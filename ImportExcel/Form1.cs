@@ -13,6 +13,7 @@ using System.Net;
 using System.Text;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
+using ImportExcel.UlistInputModel;
 
 namespace ImportExcel
 {
@@ -23,7 +24,7 @@ namespace ImportExcel
 
         private string[] SheetNames = { "學校", "學校(2)", "校區", "學院", "學系", "一系多所", "學制", "系聘教師", "系所主管", "院聘教師", "院聘主管", "行政主管", "行政教師" };
         private ConnDB objConn = new ConnDB();
-        private Dictionary<string, Univerty> UniversityList;
+        private Dictionary<string, Organization> UniversityList;
         private DataTable dtUniversity;
         private DataTable dtUniversityArea;
         private DataTable dtCollege;
@@ -72,7 +73,7 @@ namespace ImportExcel
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < SheetNames.Length; i++)
                 {
                     if (i >= workbook.NumberOfSheets)
@@ -111,7 +112,7 @@ namespace ImportExcel
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -213,7 +214,7 @@ WHERE CLASS_ID='{0}' ", ID.Substring(0, 4));
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -574,7 +575,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -752,7 +753,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -933,7 +934,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -1148,7 +1149,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -1420,7 +1421,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -1625,7 +1626,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -1811,7 +1812,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -2003,7 +2004,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -2198,7 +2199,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -2490,7 +2491,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -2669,7 +2670,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -2926,7 +2927,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -3159,7 +3160,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -3363,7 +3364,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -3541,7 +3542,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);
@@ -3749,7 +3750,7 @@ VALUES
                 }
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
-                UniversityList = new Dictionary<string, Univerty>();
+                UniversityList = new Dictionary<string, Organization>();
                 for (int i = 0; i < 1; i++)
                 {
                     sheet = workbook.GetSheetAt(i);

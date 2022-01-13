@@ -1,0 +1,241 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdUniversityNonRegularOutsideTeacherAndRateViewModel>
+
+@section ResultheadingContent
+{
+    <h3 class="panel-title">查詢結果</h3>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Count = "person";
+    string sWCAG_Outside = "outside";
+    string sWCAG_OutsideTotal = sWCAG_Outside + "Total";
+    string sWCAG_OutsideProf = sWCAG_Outside + "Prof";
+    string sWCAG_OutsideAP = sWCAG_Outside + "AP";
+    string sWCAG_OutsideAsstProf = sWCAG_Outside + "AsstProf";
+    string sWCAG_OutsideLecturer = sWCAG_Outside + "Lecturer";
+    string sWCAG_Rate = "rate";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="@sWCAG_Count" class="text-center" rowspan="3" style="vertical-align:middle">
+                        專任教師數<br />
+                        (不含其他教師)(A)
+                    </th>
+                    <th id="@sWCAG_Outside" class="text-center" colspan="16" style="vertical-align:middle">
+                        編制外專任教師各職級人數(不含其他教師)
+
+                    </th>
+                    <th id="@sWCAG_Rate" class="text-center" rowspan="3" style="vertical-align:middle">
+                        編制外專任教師<br />
+                        比率(%)(F)
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="@sWCAG_OutsideTotal" headers="@sWCAG_Outside" colspan="5" class="text-center" style="vertical-align:middle">
+                        專案教學人員(B)
+                    </th>
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" colspan="5" class="text-center" style="vertical-align:middle">
+                        專業技術人員(C)
+                    </th>
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" colspan="5" class="text-center" style="vertical-align:middle">
+                        專業技術教師(D)
+                    </th>
+                    
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" rowspan="2"  class="text-center" style="vertical-align:middle">
+                        總數(E)
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        教授
+                    </th>
+                    <th id="@sWCAG_OutsideAP" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        副教授
+                    </th>
+                    <th id="@sWCAG_OutsideAsstProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        助理教授
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        講師
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        比率(%)
+                    </th>
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        教授
+                    </th>
+                    <th id="@sWCAG_OutsideAP" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        副教授
+                    </th>
+                    <th id="@sWCAG_OutsideAsstProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        助理教授
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        講師
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        比率(%)
+                    </th>
+                    <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        教授
+                    </th>
+                    <th id="@sWCAG_OutsideAP" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        副教授
+                    </th>
+                    <th id="@sWCAG_OutsideAsstProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        助理教授
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        講師
+                    </th>
+                    <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
+                        比率(%)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" colspan="11">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+            <tr role="row">
+                <td headers="@sWCAG_Year" class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td headers="@sWCAG_BuildType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+                <td headers="@sWCAG_Count" class="text-right">
+                    @String.Format("{0:#,##0}", item.REGULAR_TEACHER)
+                </td>
+
+                <td headers="@sWCAG_Outside @sWCAG_OutsideProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAP" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_AP)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAsstProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_ASST_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideLecturer" class="text-right">
+                    @String.Format("{0:#,##0}", item.PROJECT_INSTRUCTOR)
+                </td>
+                <td headers="@sWCAG_Rate" class="text-right">
+                    @String.Format("{0:#,##0.###}", item.PROJECT_RATIO)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_STAFF_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAP" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_STAFF_AP)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAsstProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_STAFF_ASST_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideLecturer" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_STAFF_INSTRUCTOR)
+                </td>
+                <td headers="@sWCAG_Rate" class="text-right">
+                    @String.Format("{0:#,##0.###}", item.TECHNICAL_STAFF_RATIO)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_TEACHER_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAP" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_TEACHER_AP)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideAsstProf" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_TEACHER_ASST_PROF)
+                </td>
+                <td headers="@sWCAG_Outside @sWCAG_OutsideLecturer" class="text-right">
+                    @String.Format("{0:#,##0}", item.TECHNICAL_TEACHER_INSTRUCTOR)
+                </td>
+                <td headers="@sWCAG_Rate" class="text-right">
+                    @String.Format("{0:#,##0.###}", item.TECHNICAL_TEACHER_RATIO)
+                </td>
+
+                <td headers="@sWCAG_Outside @sWCAG_OutsideTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.TOTAL)
+                </td>
+                <td headers="@sWCAG_Rate" class="text-right">
+                    @String.Format("{0:#,##0.###}", item.NON_REGULAR_TEACHER_RATIO)
+                </td>
+            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+    <script>
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover();
+        });
+    </script>
+}
+@section DefinitionContent
+{
+}

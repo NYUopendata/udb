@@ -5,367 +5,145 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="74">
-        <EntityTypeShape EntityType="HEIPModel.ENGLISH_REQUIREMENT_FOR_GRADUATION" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.PARTICIPATE_COMPETITION_RESULT" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.PARTICIPATE_INTERNATIONAL_CONFERENCE_RESULT" Width="1.5" PointX="4.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.PARTICIPATE_THESIS_RESULT" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.RPT_FOREIGN_LANGUAGE_RESOURCE" Width="1.5" PointX="6.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.RPT_STUDY_FOREIGN_LANGUAGE" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_AVG_MONTHLY_EXPENSES_OF_ASSISTANT" Width="1.5" PointX="8.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_COMPULSORY_COURSE_CREDITS" Width="1.5" PointX="2.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_COURSES_TAUGHT_IN_ENGLISH" Width="1.5" PointX="4.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_DEPARTMENT_REQUIREMENT_FOR_GRADUATION" Width="1.5" PointX="6.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_FOREIGN_LANGUAGE_TEACHER_AND_STUDENT_STATISTIC" Width="1.5" PointX="8.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_GENDER_EQUITY_EDUCATION_COMMITTEE" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_GRADUATE_CREDIT_STRUCTURE" Width="1.5" PointX="10.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_MONTHLY_OF_QUOTAS_FOR_SPECIAL_PERSONNEL" Width="1.5" PointX="10.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_PART_TIME_ASSISTANT_AND_EXPENDITURE" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_PART_TIME_ASSISTANT_EXPENDITURE_SOURCE" Width="1.5" PointX="12.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_PART_TIME_ASSISTANT_INSURANCE" Width="1.5" PointX="12.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_REQUIREMENT_FOR_GRADUATION" Width="1.5" PointX="0.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_STIPEND_IMPLEMENTATION_EFFECT" Width="1.5" PointX="2.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_STUDENT_PARTICIPATE" Width="1.5" PointX="4.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBR_UNIVERSITY_FUNDS_MANAGEMENT_COMMITTEE" Width="1.5" PointX="14.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBRD_UNIVERSITY_MTL" Width="1.5" PointX="6.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SBRD_UNIVERSITY_MTL_LOG" Width="1.5" PointX="14.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_ACCOMMODATION_STATUS" Width="1.5" PointX="8.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_ASSISTANCES_FOR_STUDENT" Width="1.5" PointX="10.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_EMPLOYMENT_COUNSELOR" Width="1.5" PointX="16.75" PointY="7.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS" Width="1.5" PointX="16.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_STUDY_SITUATION_STATISTICS" Width="1.5" PointX="12.75" PointY="16.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_TEACHER_STATISTICS" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SSYS_COMBOBOX_LIST" Width="1.5" PointX="18.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SSYS_COMBOBOX_LIST_TYPE" Width="1.5" PointX="18.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SSYS_COMBOBOX_LIST_TYPE_LOG" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_ACCOMMODATION_STATUS" Width="1.5" PointX="0.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS" Width="1.5" PointX="2.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_DROP_OUT_STUDENT_STATISTICS" Width="1.5" PointX="4.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_ISCED" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_ISCED_MTL" Width="1.5" PointX="20.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_STUDENT_STATISTICS" Width="1.5" PointX="6.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_SUSPEND_STUDENT_STATISTICS" Width="1.5" PointX="8.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS" Width="1.5" PointX="20.75" PointY="11.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_TEACHER_STATISTICS" Width="1.5" PointX="20.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_AREA_GROUP" Width="1.5" PointX="22.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_COL_TEA" Width="1.5" PointX="22.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_COLLEGE" Width="1.5" PointX="10.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_COLLEGE_GROUP" Width="1.5" PointX="22.75" PointY="13.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_DEP_DEP" Width="1.5" PointX="22.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_DEP_DET" Width="1.5" PointX="22.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_DEP_TEA" Width="1.5" PointX="16.75" PointY="23.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_DEPARTMENT" Width="1.5" PointX="18.75" PointY="23.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_TEACHER" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNI_TEA" Width="1.5" PointX="24.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY" Width="1.5" PointX="24.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY_AREA" Width="1.5" PointX="24.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY_DETAIL" Width="1.5" PointX="24.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY_HISTORY" Width="1.5" PointX="24.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_CHART_RESEARCH6" Width="1.5" PointX="0.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_DEP_CODE" Width="1.5" PointX="2.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_DEP_CODE_DET" Width="1.5" PointX="12.75" PointY="25.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_FACTOR" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_HEIP_EDU_SYSTEM" Width="1.5" PointX="26.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_NATION" Width="1.5" PointX="4.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_NOTICE_BORAD" Width="1.5" PointX="6.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_ABORIGINAL_STUDENT_STAT" Width="1.5" PointX="26.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_EMPLOYMENT_COUNSELOR" Width="1.5" PointX="8.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FILE" Width="1.5" PointX="26.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL1" Width="1.5" PointX="26.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL2" Width="1.5" PointX="26.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL3" Width="1.5" PointX="14.75" PointY="27.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL4" Width="1.5" PointX="16.75" PointY="27.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL4_DET" Width="1.5" PointX="28.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL5" Width="1.5" PointX="28.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL6" Width="1.5" PointX="28.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL7" Width="1.5" PointX="28.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FINANCIAL8" Width="1.5" PointX="28.75" PointY="16.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FOREIGN_STUDENT_STAT" Width="1.5" PointX="28.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FUNCTION" Width="1.5" PointX="22.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_GRADUATE_STAT" Width="1.5" PointX="24.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_GROUP_FILE" Width="1.5" PointX="10.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_JOB1" Width="1.5" PointX="18.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_JOB2" Width="1.5" PointX="26.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_JOB3" Width="1.5" PointX="28.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_JOB4" Width="1.5" PointX="30.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_MST" Width="1.5" PointX="0.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH_AUTHORIZATION" Width="1.5" PointX="2.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH_SEMINAR_DETIAL" Width="1.5" PointX="30.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH_SEMINAR_STAT" Width="1.5" PointX="30.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH1" Width="1.5" PointX="30.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH10" Width="1.5" PointX="30.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH11" Width="1.5" PointX="30.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH12" Width="1.5" PointX="30.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH13" Width="1.5" PointX="4.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH14" Width="1.5" PointX="6.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH15" Width="1.5" PointX="12.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH16" Width="1.5" PointX="32.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH17" Width="1.5" PointX="32.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH18" Width="1.5" PointX="32.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH19" Width="1.5" PointX="14.75" PointY="32.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH2" Width="1.5" PointX="32.75" PointY="16.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH20" Width="1.5" PointX="32.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH3" Width="1.5" PointX="32.75" PointY="27.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH4" Width="1.5" PointX="32.75" PointY="32.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH5" Width="1.5" PointX="8.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH6" Width="1.5" PointX="20.75" PointY="33.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH7" Width="1.5" PointX="34.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH8" Width="1.5" PointX="0.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_RESEARCH9" Width="1.5" PointX="34.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S1_SUM_VIEW" Width="1.5" PointX="34.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S10_SUM_VIEW" Width="1.5" PointX="34.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S11_SUM_VIEW" Width="1.5" PointX="16.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S12_SUM_VIEW" Width="1.5" PointX="34.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S13_SUM_VIEW" Width="1.5" PointX="26.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S14_SUM_VIEW" Width="1.5" PointX="34.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S15_SUM_VIEW" Width="1.5" PointX="28.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S16_SUM_VIEW" Width="1.5" PointX="36.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S17_SUM_VIEW" Width="1.5" PointX="36.75" PointY="6.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S18_SUM_VIEW" Width="1.5" PointX="36.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S19_SUM_VIEW" Width="1.5" PointX="36.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S2_SUM_VIEW" Width="1.5" PointX="22.75" PointY="36.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S20_SUM_VIEW" Width="1.5" PointX="36.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S21_SUM_VIEW" Width="1.5" PointX="36.75" PointY="29.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S22_SUM_VIEW" Width="1.5" PointX="2.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S3_SUM_VIEW" Width="1.5" PointX="4.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S4_SUM_VIEW" Width="1.5" PointX="10.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S5_SUM_VIEW" Width="1.5" PointX="34.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S7_SUM_VIEW" Width="1.5" PointX="36.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S8_SUM_VIEW" Width="1.5" PointX="38.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_S9_SUM_VIEW" Width="1.5" PointX="6.75" PointY="38.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL1" Width="1.5" PointX="38.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL1_DET" Width="1.5" PointX="38.75" PointY="15.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL10" Width="1.5" PointX="18.75" PointY="38.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL2" Width="1.5" PointX="38.75" PointY="19.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL3" Width="1.5" PointX="38.75" PointY="23.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL4" Width="1.5" PointX="38.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL5" Width="1.5" PointX="30.75" PointY="38.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL6" Width="1.5" PointX="38.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL7" Width="1.5" PointX="38.75" PointY="38.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL8" Width="1.5" PointX="40.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_SCHOOL9" Width="1.5" PointX="40.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT_FIELDWORK_STAT" Width="1.5" PointX="40.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT_IDENTITY_STAT" Width="1.5" PointX="12.75" PointY="40.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT1" Width="1.5" PointX="40.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT10" Width="1.5" PointX="40.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT11" Width="1.5" PointX="40.75" PointY="27.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT12" Width="1.5" PointX="40.75" PointY="32.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT13" Width="1.5" PointX="40.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT14" Width="1.5" PointX="14.75" PointY="41.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT15" Width="1.5" PointX="42.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT17" Width="1.5" PointX="42.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT18" Width="1.5" PointX="42.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT19" Width="1.5" PointX="42.75" PointY="16.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT2" Width="1.5" PointX="16.75" PointY="42.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT20" Width="1.5" PointX="18.75" PointY="42.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT21" Width="1.5" PointX="42.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT21_DET" Width="1.5" PointX="42.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT3" Width="1.5" PointX="42.75" PointY="31.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT4" Width="1.5" PointX="42.75" PointY="37.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT5" Width="1.5" PointX="30.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT5_1" Width="1.5" PointX="32.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT6" Width="1.5" PointX="38.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT6_2" Width="1.5" PointX="40.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT7" Width="1.5" PointX="42.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT7_1" Width="1.5" PointX="44.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT8" Width="1.5" PointX="0.75" PointY="44.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT8_DET" Width="1.5" PointX="2.75" PointY="44.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT9" Width="1.5" PointX="44.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_AGE_SUM_VIEW" Width="1.5" PointX="44.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_SECONDMENT_SUM_VIEW" Width="1.5" PointX="44.75" PointY="16.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_SUM_VIEW" Width="1.5" PointX="20.75" PointY="44.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_TEACH_HOUR_SUM_VIEW" Width="1.5" PointX="22.75" PointY="44.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_TYPE_SUM_VIEW" Width="1.5" PointX="44.75" PointY="23.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T2_SUM_VIEW" Width="1.5" PointX="44.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T3_SUM_VIEW" Width="1.5" PointX="44.75" PointY="38.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_TEACHER_RESEARCH_SPONSOR" Width="1.5" PointX="8.75" PointY="45.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_TEACHER1" Width="1.5" PointX="24.75" PointY="45.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_TEACHER2" Width="1.5" PointX="26.75" PointY="45.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_TEACHER3" Width="1.5" PointX="34.75" PointY="45.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_TEACHER4" Width="1.5" PointX="46.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_UNIVERSITY" Width="1.5" PointX="4.75" PointY="46.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_UNIVERSITY_DEPARTMENT_STAT" Width="1.5" PointX="46.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_UNIVERSITY_HISTORY" Width="1.5" PointX="46.75" PointY="10.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_USER" Width="1.5" PointX="10.75" PointY="46.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_USER_FUN" Width="1.5" PointX="12.75" PointY="46.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_USER_GROUP" Width="1.5" PointX="46.75" PointY="14.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_USER_GROUP_FUNCTION" Width="1.5" PointX="46.75" PointY="18.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_USER_USER_GROUP" Width="1.5" PointX="46.75" PointY="22.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_WORK_STATUS_SUM" Width="1.5" PointX="46.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_SEQ" Width="1.5" PointX="46.75" PointY="32.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_SYSTEM_DET" Width="1.5" PointX="46.75" PointY="35.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.CITY_TRANSFER" Width="1.5" PointX="46.75" PointY="40.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.HEDB_DEPARTMENT_TRANSFER" Width="1.5" PointX="46.75" PointY="43.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.REG_S1_20141128" Width="1.5" PointX="44.75" PointY="46.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SCHOOLACTIVE" Width="1.5" PointX="46.75" PointY="46.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_INDEX" Width="1.5" PointX="14.75" PointY="47.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_T1_OLD_SUM_VIEW" Width="1.5" PointX="16.75" PointY="47.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.TEST" Width="1.5" PointX="48.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.EXAM_ForChart3_2" Width="1.5" PointX="48.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.FIVE_STATE_ForChart" Width="1.5" PointX="48.75" PointY="21.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.JOB4_ForChart10" Width="1.5" PointX="48.75" PointY="24.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.NORMAL_INDEX_VIEW" Width="1.5" PointX="48.75" PointY="28.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.ResearchType_ForChartResearch1" Width="1.5" PointX="4.75" PointY="50.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.ResearchType_ForChartResearch2" Width="1.5" PointX="50.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.ResearchType_ForChartResearch4" Width="1.5" PointX="6.75" PointY="50.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.ResearchType_ForChartResearch5" Width="1.5" PointX="50.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.ResearchType_ForChartResearch6" Width="1.5" PointX="50.75" PointY="13.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT1_VIEW" Width="1.5" PointX="50.75" PointY="17.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT10_VIEW" Width="1.5" PointX="50.75" PointY="23.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT11_VIEW" Width="1.5" PointX="50.75" PointY="30.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT15_VIEW" Width="1.5" PointX="8.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT16_VIEW" Width="1.5" PointX="10.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT17_VIEW" Width="1.5" PointX="12.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT18_VIEW" Width="1.5" PointX="14.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT19_VIEW" Width="1.5" PointX="16.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT2_VIEW" Width="1.5" PointX="32.75" PointY="51.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT20_VIEW" Width="1.5" PointX="52.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT21_Detail_VIEW" Width="1.5" PointX="52.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT4_VIEW" Width="1.5" PointX="52.75" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT5_VIEW" Width="1.5" PointX="18.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT6_VIEW" Width="1.5" PointX="52.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT8_VIEW" Width="1.5" PointX="20.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.STUDENT9_VIEW" Width="1.5" PointX="52.75" PointY="26.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_ABORIGINAL_STUDENT_STAT_VIEW" Width="1.5" PointX="52.75" PointY="34.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_FOREIGN_STUDENT_STAT_VIEW" Width="1.5" PointX="52.75" PointY="40.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_GRADUATE_STAT_VIEW" Width="1.5" PointX="42.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT_FIELDWORK_STAT_VIEW" Width="1.5" PointX="44.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_STUDENT5_ForChart11" Width="1.5" PointX="46.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_RPT_UNIVERSITY_DEPARTMENT_STAT_VIEW" Width="1.5" PointX="52.75" PointY="48.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.TEACHER1_VIEW" Width="1.5" PointX="52.75" PointY="52.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.TECH_INDEX_VIEW" Width="1.5" PointX="54.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.TEST1" Width="1.5" PointX="2.75" PointY="54.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.TOTAL_INDEX_VIEW" Width="1.5" PointX="54.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT" Width="1.5" PointX="27.375" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_AREA_NATION__REPORT_VIEW" Width="1.5" PointX="0.75" PointY="49.75" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS" Width="1.5" PointX="55.75" PointY="35.75" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS" Width="1.5" PointX="47.75" PointY="56.75" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_FOREIGN_STUDENT_STATISTICS" Width="1.5" PointX="59.375" PointY="7.75" />
-        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_BALANCE_SHEET" Width="1.5" PointX="0.75" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_CASH_FLOWS_STATEMENT" Width="1.5" PointX="2.75" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_TUITIONS_FEES_INCOME" Width="1.5" PointX="38.75" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.STAT_UNIVERSITY_TEACHER_STATISTICS" Width="1.5" PointX="29.75" PointY="49.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW" Width="1.5" PointX="55.75" PointY="47.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW" Width="1.5" PointX="55.75" PointY="52.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW" Width="1.5" PointX="57.75" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW" Width="1.5" PointX="11.75" PointY="57.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="13.75" PointY="57.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="57.75" PointY="14.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="57.75" PointY="40.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="57.75" PointY="52.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="31.75" PointY="58.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="58.75" PointY="33.75" />
-        <EntityTypeShape EntityType="HEIPModel.UNIVERSITY_HISTORY_LIST" Width="1.5" PointX="15.75" PointY="19.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_AREA_SCHOOL_REPORT_VIEW" Width="1.5" PointX="26.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="50.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="43.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="63.375" PointY="6.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="9.375" PointY="63.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="11.375" PointY="63.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="13.375" PointY="63.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.375" PointY="63.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" Width="1.5" PointX="63.375" PointY="29.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="11.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="15.375" PointY="64.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="48.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="62.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="61.375" PointY="35.75" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_OPENINFO_NOTICE_BOARD" Width="1.5" PointX="49.375" PointY="36.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="45.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" Width="1.5" PointX="40.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS" Width="1.5" PointX="50.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS_LOG" Width="1.5" PointX="52.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="54.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="59.375" PointY="19.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="27.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="27.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="15.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="24.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" Width="1.5" PointX="26.375" PointY="66.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="28.375" PointY="66.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="30.375" PointY="66.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="40.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" Width="1.5" PointX="44.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" Width="1.5" PointX="46.375" PointY="62.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" Width="1.5" PointX="41.375" PointY="49.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" Width="1.5" PointX="3.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="42.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="21.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="10.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="67.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="9.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="14.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="32.375" PointY="66.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="20.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SCHOOL" Width="1.5" PointX="68.375" PointY="20.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_CLASS_SCHOOL" Width="1.5" PointX="68.375" PointY="25.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="1.5" PointX="66.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="16.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="19.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" Width="1.5" PointX="60.375" PointY="66.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" Width="1.5" PointX="18.375" PointY="61.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="7.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" Width="1.5" PointX="37.375" PointY="49.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" Width="1.5" PointX="35.375" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" Width="1.5" PointX="23.375" PointY="55.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" Width="1.5" PointX="58.375" PointY="46.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" Width="1.5" PointX="17.375" PointY="67.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="38.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" Width="1.5" PointX="67.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="24.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="4.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" Width="1.5" PointX="67.375" PointY="4.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" Width="1.5" PointX="29.375" PointY="54.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" Width="1.5" PointX="54.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="50.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="41.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="30.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" Width="1.5" PointX="44.375" PointY="68.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Width="1.5" PointX="68.375" PointY="46.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW" Width="1.5" PointX="55.375" PointY="29.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="61.375" PointY="11.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" Width="1.5" PointX="46.375" PointY="68.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="5.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="61.375" PointY="17.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="45.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.375" PointY="63.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="69.375" PointY="64.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="70.375" PointY="8.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="70.375" PointY="14.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="70.375" PointY="21.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="36.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="67.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="38.375" PointY="69.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="20.375" PointY="61.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="7.375" PointY="70.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="64.375" PointY="53.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" Width="1.5" PointX="66.375" PointY="52.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" Width="1.5" PointX="68.375" PointY="52.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" Width="1.5" PointX="56.375" PointY="68.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="69.375" PointY="0.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW" Width="1.5" PointX="63.375" PointY="17.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" Width="1.5" PointX="68.375" PointY="58.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="48.375" PointY="69.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="40.375" PointY="60.75" />
-        <EntityTypeShape EntityType="HEIPModel.SYS_DOWNLOAD_LOG" Width="1.5" PointX="49.375" PointY="41.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW" Width="1.5" PointX="34.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="65.375" PointY="25.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="62.375" PointY="65.75" />
-        <EntityTypeShape EntityType="HEIPModel.SIRD_INTELLECTUAL_PROPERTY_STATISTICS" Width="1.5" PointX="63.375" PointY="37.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" Width="1.5" PointX="70.375" PointY="37.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="28.375" PointY="59.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="70.375" PointY="29.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="64.375" PointY="65.75" />
-        </Diagram>
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="7.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" Width="1.5" PointX="2.75" PointY="9.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_AND_NATION" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_AREA_SCHOOL" Width="1.5" PointX="12.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_CLASS_SCHOOL" Width="1.5" PointX="12.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SCHOOL" Width="1.5" PointX="12.75" PointY="13.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" Width="1.5" PointX="14.75" PointY="3.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" Width="1.5" PointX="4.75" PointY="14.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="14.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="10.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW" Width="1.5" PointX="18.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="18.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="14.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="2.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="12.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="17.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="12.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW" Width="1.5" PointX="22.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="7.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="12.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="18.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="23.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="8.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="24.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="24.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="24.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="25.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW" Width="1.5" PointX="26.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW" Width="1.5" PointX="26.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="22.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="27.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW" Width="1.5" PointX="12.75" PointY="27.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="27.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="27.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" Width="1.5" PointX="2.75" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="4.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW" Width="1.5" PointX="4.75" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="10.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="15.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="26.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="7.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="15.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="21.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="16.75" PointY="31.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="31.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW" Width="1.5" PointX="20.75" PointY="31.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW" Width="1.5" PointX="26.75" PointY="31.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="6.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="17.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="22.75" PointY="32.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="32.75" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.75" PointY="33.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="8.75" PointY="33.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW" Width="1.5" PointX="10.75" PointY="33.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW" Width="1.5" PointX="2.75" PointY="34.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW" Width="1.5" PointX="12.75" PointY="34.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="19.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="27.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="34.75" PointY="32.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="15.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="20.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="26.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW" Width="1.5" PointX="28.75" PointY="36.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW" Width="1.5" PointX="30.75" PointY="36.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="31.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="18.75" PointY="37.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="1.5" PointX="24.75" PointY="37.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="5.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="10.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="29.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="34.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW" Width="1.5" PointX="0.75" PointY="39.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW" Width="1.5" PointX="2.75" PointY="39.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW" Width="1.5" PointX="14.75" PointY="39.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW" Width="1.5" PointX="36.75" PointY="39.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW" Width="1.5" PointX="38.75" PointY="39.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW" Width="1.5" PointX="40.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW" Width="1.5" PointX="40.75" PointY="6.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW" Width="1.5" PointX="40.75" PointY="11.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW" Width="1.5" PointX="40.75" PointY="16.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW" Width="1.5" PointX="40.75" PointY="22.75" />
+        <EntityTypeShape EntityType="HEIPModel.SYS_DOWNLOAD_LOG" Width="1.5" PointX="5.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.SYS_HEIP_EDU_SYSTEM" Width="1.5" PointX="7.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.SYS_SEQ" Width="1.5" PointX="9.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS" Width="1.5" PointX="11.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS_LOG" Width="1.5" PointX="41.375" PointY="28.75" />
+        <EntityTypeShape EntityType="HEIPModel.SYS_B_UNIVERSITY" Width="1.5" PointX="41.375" PointY="33.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_AREA_NATION__REPORT_VIEW" Width="1.5" PointX="41.375" PointY="38.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW" Width="1.5" PointX="21.375" PointY="38.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW" Width="1.5" PointX="41.375" PointY="41.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW" Width="1.5" PointX="23.375" PointY="42.75" />
+        <EntityTypeShape EntityType="HEIPModel.STAT_ISCED" Width="1.5" PointX="25.375" PointY="42.75" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" Width="1.5" PointX="31.375" PointY="42.75" />
+      </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

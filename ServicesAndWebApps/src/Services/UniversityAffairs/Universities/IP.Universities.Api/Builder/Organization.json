@@ -1,0 +1,1442 @@
+[
+  {
+    "RowId": 1,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0001",
+    "ChtName": "國立政治大學",
+    "EngName": "National Chengchi Universerity",
+    "State": "Current"
+  },
+  {
+    "RowId": 2,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0002",
+    "ChtName": "國立清華大學",
+    "EngName": "National Tsing Hua University",
+    "State": "Current"
+  },
+  {
+    "RowId": 3,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0003",
+    "ChtName": "國立臺灣大學",
+    "EngName": "NATIONAL TAIWAN UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 4,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0004",
+    "ChtName": "國立臺灣師範大學",
+    "EngName": "National Taiwan Normal University",
+    "State": "Current"
+  },
+  {
+    "RowId": 5,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0005",
+    "ChtName": "國立成功大學",
+    "EngName": "National Cheng Kung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 6,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0006",
+    "ChtName": "國立中興大學",
+    "EngName": "National Chung Hsing University ",
+    "State": "Current"
+  },
+  {
+    "RowId": 7,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0007",
+    "ChtName": "國立交通大學",
+    "EngName": "National Chiao Tung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 8,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0008",
+    "ChtName": "國立中央大學",
+    "EngName": "National Central University",
+    "State": "Current"
+  },
+  {
+    "RowId": 9,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0009",
+    "ChtName": "國立中山大學",
+    "EngName": "National Sun Yat-sen University ",
+    "State": "Current"
+  },
+  {
+    "RowId": 10,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0012",
+    "ChtName": "國立臺灣海洋大學",
+    "EngName": "National Taiwan Ocean University",
+    "State": "Current"
+  },
+  {
+    "RowId": 11,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0013",
+    "ChtName": "國立中正大學",
+    "EngName": "National Chung Cheng University",
+    "State": "Current"
+  },
+  {
+    "RowId": 12,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0014",
+    "ChtName": "國立高雄師範大學",
+    "EngName": "National Kaohsiung Normal University",
+    "State": "Current"
+  },
+  {
+    "RowId": 13,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0015",
+    "ChtName": "國立彰化師範大學",
+    "EngName": "National Changhua University of Education",
+    "State": "Current"
+  },
+  {
+    "RowId": 14,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0016",
+    "ChtName": "國立陽明大學",
+    "EngName": "National Yang-Ming University",
+    "State": "Current"
+  },
+  {
+    "RowId": 15,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0017",
+    "ChtName": "國立臺北大學",
+    "EngName": "NATIONAL TAIPEI UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 16,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0018",
+    "ChtName": "國立嘉義大學",
+    "EngName": "National Chiayi University",
+    "State": "Current"
+  },
+  {
+    "RowId": 17,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0019",
+    "ChtName": "國立高雄大學",
+    "EngName": "National University of Kaohsiung",
+    "State": "Current"
+  },
+  {
+    "RowId": 18,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0020",
+    "ChtName": "國立東華大學",
+    "EngName": "National Dong Huan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 19,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0021",
+    "ChtName": "國立暨南國際大學",
+    "EngName": "National Chi Nan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 20,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0022",
+    "ChtName": "國立臺灣科技大學",
+    "EngName": "National Taiwan University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 21,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0023",
+    "ChtName": "國立雲林科技大學",
+    "EngName": "National Yunlin University of Science Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 22,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0024",
+    "ChtName": "國立屏東科技大學",
+    "EngName": "National Pingtung University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 23,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0025",
+    "ChtName": "國立臺北科技大學",
+    "EngName": "National Taipei University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 24,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0028",
+    "ChtName": "國立臺北藝術大學",
+    "EngName": "Taipei National University of the Arts",
+    "State": "Current"
+  },
+  {
+    "RowId": 25,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0029",
+    "ChtName": "國立臺灣藝術大學",
+    "EngName": "National Taiwan University of Arts",
+    "State": "Current"
+  },
+  {
+    "RowId": 26,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0030",
+    "ChtName": "國立臺東大學",
+    "EngName": "National Taitung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 27,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0031",
+    "ChtName": "國立宜蘭大學",
+    "EngName": "National Ilan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 28,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0032",
+    "ChtName": "國立聯合大學",
+    "EngName": "National United University",
+    "State": "Current"
+  },
+  {
+    "RowId": 29,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0033",
+    "ChtName": "國立虎尾科技大學",
+    "EngName": "National Formosa University",
+    "State": "Current "
+  },
+  {
+    "RowId": 30,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0035",
+    "ChtName": "國立臺南藝術大學",
+    "EngName": "Tainan National University of the Arts",
+    "State": "Current"
+  },
+  {
+    "RowId": 31,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0036",
+    "ChtName": "國立臺南大學",
+    "EngName": "National University of Tainan ",
+    "State": "Current"
+  },
+  {
+    "RowId": 32,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0037",
+    "ChtName": "國立臺北教育大學",
+    "EngName": "National Taipei University of Education",
+    "State": "Current"
+  },
+  {
+    "RowId": 33,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0039",
+    "ChtName": "國立臺中教育大學",
+    "EngName": "National Taichung University of Education",
+    "State": "Current"
+  },
+  {
+    "RowId": 34,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0042",
+    "ChtName": "國立澎湖科技大學",
+    "EngName": "National Penghu University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 35,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0043",
+    "ChtName": "國立勤益科技大學",
+    "EngName": "National Chin-Yi University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 36,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0044",
+    "ChtName": "國立體育大學",
+    "EngName": "National Taiwan Sport University",
+    "State": "Current"
+  },
+  {
+    "RowId": 37,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0046",
+    "ChtName": "國立臺北護理健康大學",
+    "EngName": "National Taipei University of Nursing and Health Sciences",
+    "State": "Current "
+  },
+  {
+    "RowId": 38,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0047",
+    "ChtName": "國立高雄餐旅大學",
+    "EngName": "National Kaohsiung University of Hospitality and Tourism ",
+    "State": "Current "
+  },
+  {
+    "RowId": 39,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0048",
+    "ChtName": "國立金門大學",
+    "EngName": "National Quemoy University",
+    "State": "Current"
+  },
+  {
+    "RowId": 40,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0049",
+    "ChtName": "國立臺灣體育運動大學",
+    "EngName": "National Taiwan University of Sport",
+    "State": "Current"
+  },
+  {
+    "RowId": 41,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0050",
+    "ChtName": "國立臺中科技大學",
+    "EngName": "National  Taichung University Of  Science And Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 42,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0051",
+    "ChtName": "國立臺北商業大學",
+    "EngName": "National Taipei University of  Business ",
+    "State": "Current "
+  },
+  {
+    "RowId": 43,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "0052",
+    "ChtName": "國立屏東大學",
+    "EngName": "National Pingtung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 44,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0053",
+    "ChtName": "國立高雄科技大學",
+    "EngName": "National Kaohsiung University of Science and Technology",
+    "State": "Current"
+  },
+  {
+    "RowId": 45,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0144",
+    "ChtName": "國立臺灣戲曲學院",
+    "EngName": "National Taiwan College of Performing Arts",
+    "State": "Current "
+  },
+  {
+    "RowId": 46,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0221",
+    "ChtName": "國立臺南護理專科學校",
+    "EngName": "National Tainan Junior College of Nursing",
+    "State": "Current "
+  },
+  {
+    "RowId": 47,
+    "Category": "公立",
+    "EducationSystem": "技職校院",
+    "StatId": "0222",
+    "ChtName": "國立臺東專科學校",
+    "EngName": "National Taitung Junior College",
+    "State": "Current "
+  },
+  {
+    "RowId": 48,
+    "Category": "公立",
+    "EducationSystem": "空中大學",
+    "StatId": "0A01",
+    "ChtName": "國立空中大學",
+    "EngName": "National Open University",
+    "State": "Current"
+  },
+  {
+    "RowId": 49,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1001",
+    "ChtName": "東海大學",
+    "EngName": "Tunghai University",
+    "State": "Current"
+  },
+  {
+    "RowId": 50,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1002",
+    "ChtName": "輔仁大學",
+    "EngName": "Fu Jen Catholic University",
+    "State": "Current"
+  },
+  {
+    "RowId": 51,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1003",
+    "ChtName": "東吳大學",
+    "EngName": "Soochow University",
+    "State": "Current"
+  },
+  {
+    "RowId": 52,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1004",
+    "ChtName": "中原大學",
+    "EngName": "Chung Yuan Christian University",
+    "State": "Current"
+  },
+  {
+    "RowId": 53,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1005",
+    "ChtName": "淡江大學",
+    "EngName": "Tamkang University",
+    "State": "Current"
+  },
+  {
+    "RowId": 54,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1006",
+    "ChtName": "中國文化大學",
+    "EngName": "Chinese Culture University",
+    "State": "Current"
+  },
+  {
+    "RowId": 55,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1007",
+    "ChtName": "逢甲大學",
+    "EngName": "Feng Chia University",
+    "State": "Current"
+  },
+  {
+    "RowId": 56,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1008",
+    "ChtName": "靜宜大學",
+    "EngName": "PROVIDENCE UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 57,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1009",
+    "ChtName": "長庚大學",
+    "EngName": "Chang Gung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 58,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1010",
+    "ChtName": "元智大學",
+    "EngName": "Yuan Ze University",
+    "State": "Current"
+  },
+  {
+    "RowId": 59,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1011",
+    "ChtName": "中華大學學校財團法人中華大學",
+    "EngName": "Chung Hua University",
+    "State": "Current"
+  },
+  {
+    "RowId": 60,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1012",
+    "ChtName": "大葉大學",
+    "EngName": "Da-Yeh University",
+    "State": "Current"
+  },
+  {
+    "RowId": 61,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1013",
+    "ChtName": "華梵大學",
+    "EngName": "Huafan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 62,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1014",
+    "ChtName": "義守大學",
+    "EngName": "I-Shou University",
+    "State": "Current"
+  },
+  {
+    "RowId": 63,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1015",
+    "ChtName": "世新大學",
+    "EngName": "Shih Hsin University",
+    "State": "Current"
+  },
+  {
+    "RowId": 64,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1016",
+    "ChtName": "銘傳大學",
+    "EngName": "Ming Chuan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 65,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1017",
+    "ChtName": "實踐大學",
+    "EngName": "Shih Chien University",
+    "State": "Current"
+  },
+  {
+    "RowId": 66,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1018",
+    "ChtName": "朝陽科技大學",
+    "EngName": "Chaoyang University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 67,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1019",
+    "ChtName": "高雄醫學大學",
+    "EngName": "Kaohsiung Medical University",
+    "State": "Current"
+  },
+  {
+    "RowId": 68,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1020",
+    "ChtName": "南華大學",
+    "EngName": "Nanhua university",
+    "State": "Current"
+  },
+  {
+    "RowId": 69,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1021",
+    "ChtName": "真理大學",
+    "EngName": "Aletheia University",
+    "State": "Current"
+  },
+  {
+    "RowId": 70,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1022",
+    "ChtName": "大同大學",
+    "EngName": "Tatung University",
+    "State": "Current"
+  },
+  {
+    "RowId": 71,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1023",
+    "ChtName": "南臺學校財團法人南臺科技大學",
+    "EngName": "Southern Taiwan University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 72,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1024",
+    "ChtName": "崑山科技大學",
+    "EngName": "Kun Shan University",
+    "State": "Current "
+  },
+  {
+    "RowId": 73,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1025",
+    "ChtName": "嘉藥學校財團法人嘉南藥理大學",
+    "EngName": "Chia Nan University of Pharmacy & Science",
+    "State": "Current "
+  },
+  {
+    "RowId": 74,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1026",
+    "ChtName": "樹德科技大學",
+    "EngName": "Shu-Te University",
+    "State": "Current "
+  },
+  {
+    "RowId": 75,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1027",
+    "ChtName": "慈濟學校財團法人慈濟大學",
+    "EngName": "Tzu Chi University",
+    "State": "Current"
+  },
+  {
+    "RowId": 76,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1028",
+    "ChtName": "臺北醫學大學",
+    "EngName": "Taipei Medical University",
+    "State": "Current"
+  },
+  {
+    "RowId": 77,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1029",
+    "ChtName": "中山醫學大學",
+    "EngName": "CHUNG SHAN MEDICAL UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 78,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1030",
+    "ChtName": "龍華科技大學",
+    "EngName": "Lunghwa University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 79,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1031",
+    "ChtName": "輔英科技大學",
+    "EngName": "Fooyin University",
+    "State": "Current "
+  },
+  {
+    "RowId": 80,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1032",
+    "ChtName": "明新學校財團法人明新科技大學",
+    "EngName": "Minghsin University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 81,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1033",
+    "ChtName": "長榮大學",
+    "EngName": "Chang Jung Christian University",
+    "State": "Current"
+  },
+  {
+    "RowId": 82,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1034",
+    "ChtName": "弘光科技大學",
+    "EngName": "HUNGKUANG UNIVERSITY",
+    "State": "Current "
+  },
+  {
+    "RowId": 83,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1035",
+    "ChtName": "中國醫藥大學",
+    "EngName": "CHINA MEDICAL UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 84,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1036",
+    "ChtName": "健行學校財團法人健行科技大學",
+    "EngName": "Chien Hsin University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 85,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1037",
+    "ChtName": "正修學校財團法人正修科技大學",
+    "EngName": "Cheng Shiu University",
+    "State": "Current "
+  },
+  {
+    "RowId": 86,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1038",
+    "ChtName": "萬能學校財團法人萬能科技大學",
+    "EngName": "Vanung University",
+    "State": "Current "
+  },
+  {
+    "RowId": 87,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1039",
+    "ChtName": "玄奘大學",
+    "EngName": "Hsuan Chuang University",
+    "State": "Current"
+  },
+  {
+    "RowId": 88,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1040",
+    "ChtName": "建國科技大學",
+    "EngName": "Chienkuo Technology University",
+    "State": "Current "
+  },
+  {
+    "RowId": 89,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1041",
+    "ChtName": "明志科技大學",
+    "EngName": "Ming Chi University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 90,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1042",
+    "ChtName": "高苑科技大學",
+    "EngName": "Kao Yuan University",
+    "State": "Current "
+  },
+  {
+    "RowId": 91,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1043",
+    "ChtName": "大仁科技大學",
+    "EngName": "Tajen University",
+    "State": "Current "
+  },
+  {
+    "RowId": 92,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1044",
+    "ChtName": "聖約翰科技大學",
+    "EngName": "St. John's University",
+    "State": "Current "
+  },
+  {
+    "RowId": 93,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1045",
+    "ChtName": "嶺東科技大學",
+    "EngName": "LING TUNG UNIVERSITY",
+    "State": "Current "
+  },
+  {
+    "RowId": 94,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1046",
+    "ChtName": "中國科技大學",
+    "EngName": "China University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 95,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1047",
+    "ChtName": "中臺科技大學",
+    "EngName": "Central Taiwan University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 96,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1048",
+    "ChtName": "亞洲大學",
+    "EngName": "Asia University",
+    "State": "Current"
+  },
+  {
+    "RowId": 97,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1049",
+    "ChtName": "開南大學",
+    "EngName": "Kainan University",
+    "State": "Current"
+  },
+  {
+    "RowId": 98,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1050",
+    "ChtName": "佛光大學",
+    "EngName": "Fo Guang University",
+    "State": "Current"
+  },
+  {
+    "RowId": 99,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1051",
+    "ChtName": "台南家專學校財團法人台南應用科技大學",
+    "EngName": "Tainan University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 100,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1052",
+    "ChtName": "遠東科技大學",
+    "EngName": "Far East University",
+    "State": "Current "
+  },
+  {
+    "RowId": 101,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1053",
+    "ChtName": "光宇學校財團法人元培醫事科技大學",
+    "EngName": "Yuanpei University of Medical Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 102,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1054",
+    "ChtName": "景文科技大學",
+    "EngName": "Jinwen University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 103,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1055",
+    "ChtName": "中華醫事科技大學",
+    "EngName": "Chung Hwa University of Medical Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 104,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1056",
+    "ChtName": "東南科技大學",
+    "EngName": "Tungnan University",
+    "State": "Current "
+  },
+  {
+    "RowId": 105,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1057",
+    "ChtName": "德明財經科技大學",
+    "EngName": "Takming University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 106,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1058",
+    "ChtName": "明道學校財團法人明道大學",
+    "EngName": "MINGDAO UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 107,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1060",
+    "ChtName": "南開科技大學",
+    "EngName": "Nan Kai University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 108,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1061",
+    "ChtName": "中華學校財團法人中華科技大學",
+    "EngName": "China University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 109,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1062",
+    "ChtName": "僑光科技大學",
+    "EngName": "Overseas Chinese University",
+    "State": "Current "
+  },
+  {
+    "RowId": 110,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1063",
+    "ChtName": "廣亞學校財團法人育達科技大學",
+    "EngName": "Yu Da University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 111,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1064",
+    "ChtName": "美和學校財團法人美和科技大學",
+    "EngName": "Meiho University",
+    "State": "Current "
+  },
+  {
+    "RowId": 112,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1065",
+    "ChtName": "吳鳳科技大學",
+    "EngName": "WuFeng University",
+    "State": "Current "
+  },
+  {
+    "RowId": 113,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1066",
+    "ChtName": "環球學校財團法人環球科技大學",
+    "EngName": "TransWorld University",
+    "State": "Current "
+  },
+  {
+    "RowId": 114,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1067",
+    "ChtName": "台灣首府學校財團法人台灣首府大學",
+    "EngName": "Taiwan Shoufu University",
+    "State": "Current"
+  },
+  {
+    "RowId": 115,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1068",
+    "ChtName": "中州學校財團法人中州科技大學",
+    "EngName": "Chung Chou University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 116,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1069",
+    "ChtName": "修平學校財團法人修平科技大學",
+    "EngName": "Hsiuping University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 117,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1070",
+    "ChtName": "長庚學校財團法人長庚科技大學",
+    "EngName": "Chang Gung University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 118,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1071",
+    "ChtName": "城市學校財團法人臺北城市科技大學",
+    "EngName": "Taipei City University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 119,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1072",
+    "ChtName": "大華學校財團法人大華科技大學",
+    "EngName": "Ta Hwa University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 120,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1073",
+    "ChtName": "醒吾學校財團法人醒吾科技大學",
+    "EngName": "Hsing Wu University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 121,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1075",
+    "ChtName": "文藻學校財團法人文藻外語大學",
+    "EngName": "Wenzao Ursuline University of Languages",
+    "State": "Current "
+  },
+  {
+    "RowId": 122,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1076",
+    "ChtName": "華夏學校財團法人華夏科技大學",
+    "EngName": "Hwa Hsia University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 123,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1077",
+    "ChtName": "慈濟學校財團法人慈濟科技大學",
+    "EngName": "Tzu Chi University of Science and Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 124,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1078",
+    "ChtName": "致理學校財團法人致理科技大學",
+    "EngName": "Chihlee University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 125,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1079",
+    "ChtName": "康寧學校財團法人康寧大學",
+    "EngName": "University of Kang Ning",
+    "State": "Current"
+  },
+  {
+    "RowId": 126,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1080",
+    "ChtName": "宏國學校財團法人宏國德霖科技大學",
+    "EngName": "Hungkuo Delin University of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 127,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1081",
+    "ChtName": "東方學校財團法人東方設計大學",
+    "EngName": "TungFang Design University",
+    "State": "Current "
+  },
+  {
+    "RowId": 128,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1082",
+    "ChtName": "崇右學校財團法人崇右影藝科技大學",
+    "EngName": "Chungyu University of Film and Arts",
+    "State": "Current "
+  },
+  {
+    "RowId": 129,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1083",
+    "ChtName": "台北海洋學校財團法人台北海洋科技大學",
+    "EngName": "Taipei University of Marine Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 130,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1125",
+    "ChtName": "中信學校財團法人中信金融管理學院",
+    "EngName": "CTBC Financial Management College",
+    "State": "Current"
+  },
+  {
+    "RowId": 131,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1148",
+    "ChtName": "大漢技術學院",
+    "EngName": "Dahan Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 132,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1159",
+    "ChtName": "和春技術學院",
+    "EngName": "Fortune Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 133,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1166",
+    "ChtName": "亞東技術學院",
+    "EngName": "Oriental Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 134,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1168",
+    "ChtName": "南亞科技學校財團法人南亞技術學院",
+    "EngName": "Nanya Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 135,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1176",
+    "ChtName": "稻江科技暨管理學院",
+    "EngName": "TOKO  UNIVERSITY",
+    "State": "Current"
+  },
+  {
+    "RowId": 136,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1182",
+    "ChtName": "蘭陽技術學院",
+    "EngName": "Lan Yang Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 137,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1183",
+    "ChtName": "黎明技術學院",
+    "EngName": "Lee-Ming Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 138,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1185",
+    "ChtName": "經國管理暨健康學院",
+    "EngName": "CHING KUO INSTITUTE OF MANAGEMENT AND HEALTH",
+    "State": "Current "
+  },
+  {
+    "RowId": 139,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1188",
+    "ChtName": "大同技術學院",
+    "EngName": "Tatung Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 140,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1192",
+    "ChtName": "臺灣觀光學院",
+    "EngName": "Taiwan Hospitality and Tourism University",
+    "State": "Current "
+  },
+  {
+    "RowId": 141,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1195",
+    "ChtName": "馬偕學校財團法人馬偕醫學院",
+    "EngName": "Mackay Medical College",
+    "State": "Current"
+  },
+  {
+    "RowId": 142,
+    "Category": "私立",
+    "EducationSystem": "一般大學",
+    "StatId": "1196",
+    "ChtName": "法鼓學校財團法人法鼓文理學院",
+    "EngName": "Dharma Drum Institute of Liberal Art",
+    "State": "Current"
+  },
+  {
+    "RowId": 143,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1282",
+    "ChtName": "馬偕學校財團法人馬偕醫護管理專科學校",
+    "EngName": "Mackay Junior College of Medicine, Nursing, and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 144,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1283",
+    "ChtName": "仁德醫護管理專科學校",
+    "EngName": "Jen-Teh Junior College of Medicine, Nursing and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 145,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1284",
+    "ChtName": "樹人醫護管理專科學校",
+    "EngName": "Shu Zen Junior College of Medicine and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 146,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1285",
+    "ChtName": "慈惠醫護管理專科學校",
+    "EngName": "TZU HUI Institute of Technology",
+    "State": "Current "
+  },
+  {
+    "RowId": 147,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1286",
+    "ChtName": "耕莘健康管理專科學校",
+    "EngName": "Cardinal Tien Junior College of Healthcare And Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 148,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1287",
+    "ChtName": "敏惠醫護管理專科學校",
+    "EngName": "Min-Hwei Junior College of Health Care Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 149,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1289",
+    "ChtName": "育英醫護管理專科學校",
+    "EngName": "Yuh-Ing Junior College of Health Care &amp; Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 150,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1291",
+    "ChtName": "聖母醫護管理專科學校",
+    "EngName": "St. Mary's Junior College of Medicine, Nursing and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 151,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1292",
+    "ChtName": "新生醫護管理專科學校",
+    "EngName": "Hsin Sheng Junior College of Medical Care and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 152,
+    "Category": "私立",
+    "EducationSystem": "技職校院",
+    "StatId": "1293",
+    "ChtName": "崇仁醫護管理專科學校",
+    "EngName": "Chung-Jen Junior College of Nursing, Health Sciences and Management",
+    "State": "Current "
+  },
+  {
+    "RowId": 153,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R02",
+    "ChtName": "學校財團法人中華浸信會基督教台灣浸會神學院",
+    "EngName": "TAIWAN BAPTIST CHRISTIAN SEMINARY",
+    "State": "Current"
+  },
+  {
+    "RowId": 154,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R03",
+    "ChtName": "臺北基督學院",
+    "EngName": "Christ’s College Taipei",
+    "State": "Current"
+  },
+  {
+    "RowId": 155,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R04",
+    "ChtName": "財團法人一貫道天皇基金會一貫道天皇學院",
+    "EngName": "I-Kuan Tao College",
+    "State": "Current"
+  },
+  {
+    "RowId": 156,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R05",
+    "ChtName": "台神學校財團法人台灣神學研究學院",
+    "EngName": " Taiwan Graduate School of Theology ",
+    "State": "Current"
+  },
+  {
+    "RowId": 157,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R06",
+    "ChtName": "一貫道崇德學院",
+    "EngName": "i.k.t chong-de school",
+    "State": "Current"
+  },
+  {
+    "RowId": 158,
+    "Category": "私立",
+    "EducationSystem": "宗教研修",
+    "StatId": "1R07",
+    "ChtName": "台灣基督長老教會南神神學院",
+    "EngName": "Tainan Theological College and Seminary",
+    "State": "Current"
+  },
+  {
+    "RowId": 159,
+    "Category": "公立",
+    "EducationSystem": "一般大學",
+    "StatId": "3002",
+    "ChtName": "臺北市立大學",
+    "EngName": "University of Taipei",
+    "State": "Current"
+  },
+  {
+    "RowId": 160,
+    "Category": "公立",
+    "EducationSystem": "空中大學",
+    "StatId": "3A01",
+    "ChtName": "高雄市立空中大學",
+    "EngName": "Open University of Kaohsiung",
+    "State": "Current"
+  }
+]

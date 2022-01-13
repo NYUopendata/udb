@@ -1,4 +1,5 @@
 ﻿using GemBox.Spreadsheet;
+using IP_Web.Domain.Report;
 using IP_Web.Domain.ViewModel;
 using System;
 using System.Collections;

@@ -89,10 +89,6 @@
     <Reference Include="ICSharpCode.SharpZipLib, Version=1.2.0.246, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
       <HintPath>..\packages\SharpZipLib.1.2.0\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
     </Reference>
-    <Reference Include="IP_Web.Domain.Common, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\IP_Web.Domain.Common\bin\Debug\IP_Web.Domain.Common.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
     </Reference>
@@ -372,6 +368,8 @@
     <Compile Include="Controllers\Report\School\SirdAssistancesForStudentResourceController.cs" />
     <Compile Include="Controllers\Report\School\StatLibaryController.cs" />
     <Compile Include="Controllers\Report\School\StatAccommodationStatusController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityAdjunctAssistantPaymentAmountController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityPartTimeStipendSituationController.cs" />
     <Compile Include="Controllers\Report\Student\SirdUniversityGraudatedMasterAndDoctorateThesisController.cs" />
     <Compile Include="Controllers\Report\Student\SirdGraudatedMasterAndDoctorateThesisController.cs" />
     <Compile Include="Controllers\Report\Student\SirdContinuingEducationAndExchangeStudent108Controller.cs" />
@@ -409,6 +407,7 @@
     <Compile Include="Controllers\Report\Student\StatSuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatSystemRegistrationRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityDropOutStudentController.cs" />
+    <Compile Include="Controllers\Report\Student\SirdUniversityAdjunctAssistantController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityRegistrationRateController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeDropOutStatusController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeSuspensionStatusController.cs" />
@@ -416,15 +415,22 @@
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdFullTeacherArrearsController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherNotRenewingReasonsController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityFullTeacherLvUpAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityNonRegularOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularResearchersController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdEmplotmentCounselorController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherAppointedReasonsController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityPartTimeTeacherHourlyFeeController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByAgeController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByDegreeController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByTotalController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherYearRatioController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherUniversityController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatForeignTeacherController.cs" />
@@ -2061,6 +2067,7 @@
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
     <Content Include="Images\banner_short.jpg" />
+    <Content Include="Images\new.svg" />
     <Content Include="Images\watermark.jpg" />
     <Content Include="Images\watermark.png" />
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.js" />
@@ -2104,7 +2111,6 @@
     </Content>
     <Content Include="Views\Shared\_Layout_Login.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\AdminLayout.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\_Menu.cshtml" />
     <Content Include="bower_components\Ionicons\.bower.json" />
     <Content Include="bower_components\Ionicons\bower.json" />
@@ -2283,7 +2289,6 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultEdit.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatAuditResult\_QaOpenDataStatAuditResultDelete.cshtml" />
     <Content Include="Areas\Backend\Views\Shared\_MessageBox.cshtml" />
-    <Content Include="Views\OpenData\_StatISCEDList.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementFilter.cshtml" />
     <Content Include="Views\Report\Finance\_PartialAccountingPrivateCashFlowsStatementList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityUnqualifiedAcadDirectorList.cshtml" />
@@ -2344,6 +2349,26 @@
     <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdUniversityGraudatedMasterAndDoctorateThesisFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdUniversityGraudatedMasterAndDoctorateThesisList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByTotalList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityPartTimeTeacherHourlyFeeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityPartTimeTeacherHourlyFeeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByAgeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByAgeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialStatUniversityRegularTeacherPreparedByDegreeFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNonRegularOutsideTeacherAndRateList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherNotRenewingReasonsFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherNotRenewingReasonsList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherAppointedReasonsFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityAdjunctTeacherAppointedReasonsList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityPartTimeStipendSituationList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityPartTimeStipendSituationFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantPaymentAmountList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialSirdUniversityAdjunctAssistantPaymentAmountFilter.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2729,6 +2754,10 @@
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Common\IP_Web.Domain.Common.csproj">
+      <Project>{69e26f9f-fa45-4b9e-bbb6-e0fd55989496}</Project>
+      <Name>IP_Web.Domain.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>

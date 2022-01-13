@@ -26,6 +26,7 @@ namespace IP_Web.Service.System.Interface
         Result SendPasswordMail(string UserId);
 
         IResult PermissionReset(string UserId);
+        IResult PermissionReset(string UserId,string ip,string hostName);
 
         Result SendAlarmNotify(string UserId);
 

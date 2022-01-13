@@ -11,10 +11,12 @@ namespace IP_Web.Domain.Entities.ReportDefinition
         public static string AcademicYearDescription => "係指【學年度】為篩選條件。";
         public static string YearDescription => "係指【年度】為篩選條件。";
 
+        public static string PrepareBy => "1.	「編制內」專任教師：係指學校「員額」編制內教師，且有辦理退休撫卹者。國立及私立大學專任教師員額應依教育部核定教職員「員額編制」規定辦理；而直轄市立、縣(市)立者，則依地方政府規定辦理，並由所屬地方政府轉陳考試院核備之「員額編制」規定。";
+
         public static string SemesterDescription => "係指各學年度上、下學期，上學期為1；下學期為2。";
 
-        public static string BuildTypeByPrivateDescription => "係指【私立】大學校院等分類。";
-        public static string BuildTypeDescription => "係指【公立、私立】大學校院等分類。";
+        public static string BuildTypeByPrivateDescription => "係指【私立】大專校院等分類。";
+        public static string BuildTypeDescription => "係指【公立、私立】大專校院等分類。";
         public static string UniversityTypeDescription => "係指【一般大學、技專校院、宗教研修學院】等。";
         public static string UniversityNameDescription => "係指【學校校名】。";
 

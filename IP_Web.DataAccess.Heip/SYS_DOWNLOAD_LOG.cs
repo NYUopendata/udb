@@ -26,5 +26,6 @@ namespace IP_Web.DataAccess.Heip
         public string SYSTEM_NAME { get; set; }
         public string EVENT_NAME { get; set; }
         public string EVENT_ID { get; set; }
+        public string HOST_IP { get; set; }
     }
 }

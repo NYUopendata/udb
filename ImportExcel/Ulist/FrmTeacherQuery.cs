@@ -42,14 +42,46 @@ namespace ImportExcel
             }
         }
 
+        private class CreateTeacherInfoCommand
+        {
+            public string DataSource { get; set; }
+            public OperationStage Stage { get; set; }
+            public string Year { get; set; }
+
+            public CreateTeacherInfoCommand()
+            {
+
+            }
+
+            public CreateTeacherInfoCommand(string dataSource, OperationStage stage,string year)
+            {
+                DataSource = dataSource;
+                Stage = stage;
+                Year=year;
+            }
+        }
+
+        private enum OperationStage
+        {
+            First,Second
+        }
+
         public bool ProcessSummary()
         {
-            string HEDB = "('Reg','Rel','Air')";
-            string TVEDB = "('Tech')";
-            string MIL = "('Mil')";
-            string UniversityType = HEDB;
-            string operationStage = "FIRST";
-            int Year = 108;
+            List<CreateTeacherInfoCommand> cmds = new List<CreateTeacherInfoCommand>()
+            {
+                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"110")
+                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"110")
+            };
+            foreach(var cmd in cmds)
+            {
+                Import(cmd.DataSource, cmd.Stage, cmd.Year);
+            }
+            return true;
+        }
+
+        private void Import(string dataSource,OperationStage stage,string year)
+        {
             string SQL = string.Format(@"SELECT * FROM (
             SELECT DISTINCT
            RM.YEAR,
@@ -162,53 +194,11 @@ AND SL3.ACTIVE = 'Y'
 AND U.UNIVERSITY_TYPE IN {1} AND RM.YEAR={0} AND U.IMPORT_TYPE='{2}'
 ) A
 ORDER BY
-UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, TRANSFER, RANKNO, TEACHER_NAME", Year, UniversityType, operationStage);
-            string CheckSql = string.Format(@"SELECT A.YEAR,A.UKIND,A.UTYPE,A.UNIVERSITY_ID,A.UNIVERSITY_KIND,A.UNIVERSITY_TYPE,A.UNIVERSITY_NAME
-,A.DEPARTMENT_ID,A.DEPARTMENT_NAME
-,A.TEACHER_KEY
-,A.TEACHER_NAME
-,A.REGULAR,A.POSITION,A.TRANSFER
-,A.RANKNO,A.RANK,A.EXPERTISE,A.WEB_ADDRESS,A.IMPORT_TYPE
-FROM (
-SELECT * FROM SYS_RPT_TEACHER_QUERY TQ1
-WHERE TQ1.YEAR={0} AND TQ1.IMPORT_TYPE='{1}' AND TQ1.UTYPE IN {0} )A
-LEFT JOIN
-(SELECT * FROM SYS_RPT_TEACHER_QUERY TQ1
-WHERE TQ1.YEAR={3} AND TQ1.IMPORT_TYPE='{4}' AND TQ1.UTYPE IN {5})B ON A.UNIVERSITY_ID=B.UNIVERSITY_ID AND A.DEPARTMENT_ID =B.DEPARTMENT_ID AND A.DEPARTMENT_NAME=B.DEPARTMENT_NAME AND A.TEACHER_NAME=B.TEACHER_NAME AND A.POSITION=B.POSITION
-WHERE A.EXPERTISE !=B.EXPERTISE OR B.EXPERTISE IS NULL", 108, "FIRST", UniversityType, 107, "SECOND", UniversityType);
-            string LinkSql = string.Format(@"SELECT A.* FROM (
-SELECT SL1.DATA_NAME AS UNIVERSITY_KIND,SL.DATA_NAME AS UNIVERSITY_TYPE
-,U.UNIVERSITY_ID,U.UNIVERSITY_NAME,C.COLLEGE_NAME,D.DEPARTMENT_KEY,D.DEPARTMENT_ID,D.DEPARTMENT_NAME,D.WEB_ADDRESS
-FROM SYS_B_UNIVERSITY U
-LEFT JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID =U.UNIVERSITY_TYPE AND SL.DATA_TYPE='UNIVERSITY_TYPE'
-LEFT JOIN SSYS_COMBOBOX_LIST SL1 ON SL1.DATA_ID =U.UNIVERSITY_KIND AND SL1.DATA_TYPE='BUILD_TYPE'
-LEFT JOIN SYS_RPT_MST RM ON RM.RPT_MST_KEY =U.RPT_MST_KEY
-LEFT JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
-LEFT JOIN SYS_B_COLLEGE_GROUP CG ON CG.COLLEGE_KEY=C.COLLEGE_KEY
-INNER JOIN SYS_B_DEPARTMENT D ON CG.DEPARTMENT_KEY=D.DEPARTMENT_KEY
-WHERE RM.YEAR=105 AND U.IMPORT_TYPE='SECOND' AND U.UNIVERSITY_TYPE IN {0})A
-
-LEFT JOIN (
-SELECT SL1.DATA_NAME AS UNIVERSITY_KIND,SL.DATA_NAME AS UNIVERSITY_TYPE
-, U.UNIVERSITY_ID,U.UNIVERSITY_NAME,C.COLLEGE_NAME,D.DEPARTMENT_ID,D.DEPARTMENT_NAME,D.WEB_ADDRESS
-FROM SYS_B_UNIVERSITY U
-LEFT JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID =U.UNIVERSITY_TYPE AND SL.DATA_TYPE='UNIVERSITY_TYPE'
-LEFT JOIN SSYS_COMBOBOX_LIST SL1 ON SL1.DATA_ID =U.UNIVERSITY_KIND AND SL1.DATA_TYPE='BUILD_TYPE'
-LEFT JOIN SYS_RPT_MST RM ON RM.RPT_MST_KEY =U.RPT_MST_KEY
-LEFT JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
-LEFT JOIN SYS_B_COLLEGE_GROUP CG ON CG.COLLEGE_KEY=C.COLLEGE_KEY
-INNER JOIN SYS_B_DEPARTMENT D ON CG.DEPARTMENT_KEY=D.DEPARTMENT_KEY
-WHERE RM.YEAR=107 AND U.IMPORT_TYPE='FIRST' AND U.UNIVERSITY_TYPE IN {0})B
-ON A.UNIVERSITY_ID=B.UNIVERSITY_ID AND A.COLLEGE_NAME =B.COLLEGE_NAME AND A.DEPARTMENT_ID=B.DEPARTMENT_ID AND A.DEPARTMENT_NAME=B.DEPARTMENT_NAME
-WHERE A.WEB_ADDRESS !=B.WEB_ADDRESS OR B.WEB_ADDRESS IS NULL", UniversityType);
-
-            string RELATION = string.Format(@"SELECT * FROM QUERY_TEMP.DBO.ORAGAN_RELATION");
-            string QuerySystem = string.Format(@"SELECT QUERY_EDU_SYSTEM,QUERY_EDU_SYSTEM_NAME,BASIC_EDU_SYSTEM,SORING_CODE,LEVEL FROM QUERY_TEMP.DBO.SYS_QUERY_EDU_SYSTEM");
+UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, TRANSFER, RANKNO, TEACHER_NAME", year, dataSource, stage.ToString());
 
             DataTable Targetdt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
 
             string InsertSql = string.Format("SELECT * FROM SYS_RPT_TEACHER_QUERY WHERE ACTIVE='1'");
-
             DataTable Insertdt = Agent_Conn.ActiveucClient.GetDataReader(InsertSql, "");
             List<string> InsertColumns = new List<string>();
             List<string> InsertValues = new List<string>();
@@ -256,25 +246,6 @@ WHERE A.WEB_ADDRESS !=B.WEB_ADDRESS OR B.WEB_ADDRESS IS NULL", UniversityType);
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
                     keyNumber++;
-                    //string key = Agent_Conn.ActiveucClient.GetHexKey(Agent_Conn.ActiveucClient.GetSysKey("SEQ_IMPORT"));
-                    //string Sql = string.Format(@"INSERT INTO SYS_RPT_TEACHER_QUERY ({0})VALUES({1})"
-                    //    , string.Join(",", InsertColumns.ToArray())
-                    //    , string.Join(",", InsertValues.ToArray()));
-                    //ArrayList Values = new ArrayList();
-                    //Values.Add(key);
-                    //Values.Add(1);
-                    //foreach (object obj in dr.ItemArray)
-                    //{
-                    //    Values.Add(obj.ToString().Replace("'", "''"));
-                    //}
-                    //Values.Add("N");
-                    //Values.Add("Y");
-                    //Values.Add(DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"));
-                    //Values.Add("Robot");
-                    //Values.Add(1);
-
-                    //string ExecSql = string.Format(Sql, Values.ToArray());
-                    //lstsql.Add(ExecSql);
                 }
                 catch (Exception ex)
                 {
@@ -282,8 +253,6 @@ WHERE A.WEB_ADDRESS !=B.WEB_ADDRESS OR B.WEB_ADDRESS IS NULL", UniversityType);
             }
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
-            return true;
         }
 
         public bool StudentImport(ISheet Sheet, ref DataTable dt)

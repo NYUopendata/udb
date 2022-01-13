@@ -16,7 +16,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
-                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大學校院等分類。"),
+                new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大專校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"學雜費收入變動率(%)：","")
@@ -40,7 +40,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                   .AddSubDefinition(23,DefinitionNodeType.Sub,"1.	指標公式：（流動資產-材料-預付款項）/流動負債。")
                   .AddSubDefinition(24,DefinitionNodeType.Sub,"1-1.107學年度起，指標公式：（流動資產－存貨－預付款項）/流動負債。")
                   .AddSubDefinition(25,DefinitionNodeType.Sub,"2.  指標定義說明：該比率係分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期償債人較有保障。")
-                  .AddSubDefinition(26,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：高到低排序。"),
+                  .AddSubDefinition(26,DefinitionNodeType.Sub,"3.  燈號依比值排序方式：高到低排序，惟比率超過200%則列橙燈以上表達。"),
                 new OpenDataDefinition().BuildRootNode(27,DefinitionNodeType.Root,"可用資金比率(%)：","")
                   .AddSubDefinition(28,DefinitionNodeType.Sub,"1.	指標公式：(現金＋銀行存款)＋(流動金融資產＋應收款項)－(流動負債－預收款項＋存入保證金＋應付退休及離職金)/人事費總額（含退休撫卹及超額年金給付）。")
                   .AddSubDefinition(29,DefinitionNodeType.Sub,"2.	指標定義說明：該比率主要衡量私校短期可用資金與經常性人事費用的倍數關係，藉以測度私校人事費支出獲得保障的程度。指標倍數愈高，表示學校支付人事費的能力愈強，相對能承受的風險較高。")

@@ -6,7 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{69E26F9F-FA45-4B9E-BBB6-E0FD55989496}</ProjectGuid>
     <OutputType>Library</OutputType>
-	<RuntimeIdentifiers>win</RuntimeIdentifiers>
+    <RuntimeIdentifiers>win</RuntimeIdentifiers>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>IP_Web.Domain.Common</RootNamespace>
     <AssemblyName>IP_Web.Domain.Common</AssemblyName>
@@ -58,6 +58,7 @@
     <Compile Include="Email\Template\EmailErrorMessage.cs" />
     <Compile Include="Email\Template\OpenDataAlarmNotify.cs" />
     <Compile Include="Email\Template\OpenDataVerifyUndoNotify.cs" />
+    <Compile Include="Email\Template\UlistErrorNotify.cs" />
     <Compile Include="SysSeqService.cs" />
     <Compile Include="ViewModel\BaseViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

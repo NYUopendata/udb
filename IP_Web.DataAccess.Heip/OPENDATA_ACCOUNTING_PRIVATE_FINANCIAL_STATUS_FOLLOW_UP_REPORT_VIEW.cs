@@ -16,6 +16,7 @@ namespace IP_Web.DataAccess.Heip
     {
         public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
@@ -26,7 +27,6 @@ namespace IP_Web.DataAccess.Heip
         public string CONTINUOUS_TRACKING { get; set; }
         public string IMPROVED_RESULTS_DESCRIPTION { get; set; }
         public string COMMENT { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
     }
 }

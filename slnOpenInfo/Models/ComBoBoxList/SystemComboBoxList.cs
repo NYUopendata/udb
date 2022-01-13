@@ -65,5 +65,94 @@ namespace OpenData.Models.ComBoBoxList
 			}
 			return new SelectList(AreaNationList, "AREA_ID", "AREA_NAME");
 		}
-	}
+
+        public static SelectList GetPreparedByList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "In", "編制內" },
+                { "Out", "編制外" },
+            }.Select(X => new{ DATA_NAME = X.Value, DATA_ID = X.Key }).ToList();
+
+            return new SelectList(query, "DATA_ID", "DATA_NAME");
+            //return query;
+        }
+
+        public static SelectList GetAgeRangeList()
+        {
+            var query = new Dictionary<int, string>()
+            {
+                { 2500, "未滿25歲" },
+                { 2530, "25歲至未滿30歲" },   { 3035, "30歲至未滿35歲" },
+                { 3540, "35歲至未滿40歲" },   { 4045, "40歲至未滿45歲" },
+                { 4550, "45歲至未滿50歲" },   { 5055, "50歲至未滿55歲" },
+                { 5560, "55歲至未滿60歲" },   { 6065, "60歲至未滿65歲" },
+                { 6500, "65歲以上" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+        public static SelectList GetTimeTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "日間", "日間" },
+                { "夜間", "夜間" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+
+        public static SelectList GetDegreeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "D", "博士" },{ "M", "碩士" },
+                { "B", "學士" }, { "B1", "副學士" },
+                { "O", "其他" }
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+
+        public static SelectList GetTeachTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "Y", "具本職兼任教師" },{ "N", "未具本職兼任教師" },     
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }  
+        public static SelectList GetStipendsTypeList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "P", "工讀助學金" },{ "L", "生活助學金" },     
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+        public static SelectList GetStipendsMethodList()
+        {
+            var query = new Dictionary<string, string>()
+            {
+                { "A", "純助學型" },{ "L", "勞僱型" },{ "S", "附服務負擔型" }
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+        public static SelectList GetMonthList()
+        {
+            var query = new Dictionary<int, string>()
+            {
+                { 1, "1個月" },{ 2, "2個月" },{ 3, "3個月" },
+                { 4, "4個月" },{ 5, "5個月" },{ 6, "7個月" },
+                { 8, "8個月" },{ 9, "9個月" },{ 10, "10個月" },
+                { 11, "11個月" },{ 12, "12個月內" },
+            }.ToList();
+
+            return new SelectList(query, "Key", "Value");
+        }
+    }
 }

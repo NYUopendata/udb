@@ -391,7 +391,7 @@ namespace ImportExcel.OpenData
         private string GetFactorId(string HeaderValue)
         {
             string _FactorId = string.Empty;
-            if (HeaderValue.Trim().Contains("因病"))
+            if (HeaderValue.Trim().Contains("因傷病"))
                 _FactorId = "001";
             if (HeaderValue.Trim().Contains("因經濟困難"))
                 _FactorId = "002";
@@ -419,8 +419,8 @@ namespace ImportExcel.OpenData
                 _FactorId = "016";
             if (HeaderValue.Trim().Contains("因考試訓練"))
                 _FactorId = "017";
-            if (HeaderValue.Trim().Contains("因傷病"))
-                _FactorId = "019";
+            //if (HeaderValue.Trim().Contains("因傷病"))
+            //    _FactorId = "019";
             if (HeaderValue.Trim().Contains("因逾期未註冊、繳費、選課"))
                 _FactorId = "020";
             

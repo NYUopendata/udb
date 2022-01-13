@@ -36,9 +36,9 @@ namespace IP_Web.DataAccess.Heip
         public string D_12_COUNT { get; set; }
         public string D_13_COUNT { get; set; }
         public string D_14_COUNT { get; set; }
+        public string D_15_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public string D_15_COUNT { get; set; }
     }
 }

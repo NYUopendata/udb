@@ -1,25 +1,24 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents;
+using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.AppService;
+using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
+using ImportExcel.Tool;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdContinuingEducationAndExchangeStudentStatistics : BaseForm, InputDataAction<SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS>
+    public partial class FrmSirdContinuingEducationAndExchangeStudentStatistics : BaseForm, InputDataAction<ContinuingEducationAndExchangeStudent>
     {
         public string strYear = string.Empty;
         public string strSemester = string.Empty;
@@ -98,10 +97,9 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS> requirementList = new List<SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS>();
+            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService();
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -109,7 +107,8 @@ namespace ImportExcel.OpenData
 
                 #region Cell填值
 
-                SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS objRequirement = new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS();
+                //ContinuingEducationAndExchangeStudents dataRow = new ContinuingEducationAndExchangeStudents(row.RowNum);
+                ContinuingEducationAndExchangeStudentsDto dataRow = new ContinuingEducationAndExchangeStudentsDto(row.RowNum);
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -117,187 +116,65 @@ namespace ImportExcel.OpenData
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
                     if (HeaderValue.Equals("學年度"))
-                        objRequirement.YEAR = cellValue;
+                        dataRow.UpdateYear(cellValue);
                     if (HeaderValue.Equals("學期"))
                     {
-                        switch (cellValue)
-                        {
-                            case "上":
-                                objRequirement.SEMESTER = "1";
-                                break;
-
-                            case "下":
-                                objRequirement.SEMESTER = "2";
-                                break;
-
-                            default:
-                                objRequirement.SEMESTER = cellValue;
-                                break;
-                        }
+                        dataRow.UpdateSemester(cellValue);
                     }
                     if (HeaderValue.Equals("學校代碼"))
                     {
-                        objRequirement.UNIVERSITY_ID = cellValue;
-                        objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
-                    }
-                    if (HeaderValue.Equals("學系代碼(新制統計處代碼)"))
-                    {
-                        objRequirement.ISCED_ID = cellValue;
-                    }
-                    if (HeaderValue.Equals("學系代碼(資料庫學系識別碼"))
-                    {
-                        objRequirement.EXTERNAL_DEPARTMENT_ID = cellValue;
-                    }
-                    if (HeaderValue.Equals("學系代碼(舊制統計處)"))
-                    {
-                        objRequirement.DEPARTMENT_ID = cellValue;
+                        dataRow.UpdateUniversityId(cellValue);
                     }
                     if (HeaderValue.Equals("學院名稱"))
                     {
-                        objRequirement.COLLEGE_NAME = cellValue;
+                        dataRow.UpdateCollege(cellValue);
+                    }
+                    if (HeaderValue.Equals("學系代碼"))
+                    {
+                        dataRow.UpdateDepartmentId(cellValue);
                     }
                     if (HeaderValue.Equals("學系名稱"))
                     {
-                        objRequirement.DEPARTMENT_NAME = cellValue;
+                        dataRow.UpdateDepartmentName(cellValue);
                     }
                     if (HeaderValue.Equals("學制代碼"))
-                        objRequirement.SYSTEM_ID = Public.GetSchoolSystembyID(cellValue.Trim());
+                        dataRow.UpdateEduSystemId(cellValue.Trim());
                     if (HeaderValue.Equals("學制名稱"))
-                        objRequirement.SYSTEM_ID = Public.GetSchoolSystembyName(cellValue.Trim());
-                    if (HeaderValue.Equals("國別分類"))
-                        objRequirement.NATION = cellValue.Trim();
-                    if (HeaderValue.Equals("對方學校國別名稱"))
-                        objRequirement.NATION = Public.GetNationid(cellValue);
+                        dataRow.UpdateEduSystemName(cellValue.Trim());
                     if (HeaderValue.Equals("國別代碼"))
-                        objRequirement.NATION = cellValue;
+                        dataRow.UpdateNationId(cellValue.Trim());
+                    if (HeaderValue.Equals("對方學校國別名稱"))
+                        dataRow.UpdateNationName(cellValue);
                     if (HeaderValue.Equals("中文名稱"))
-                        objRequirement.COOPERATION_NAME = cellValue.Trim().Replace("'", "''").Trim();
+                        dataRow.UpdateOrganizeChineseName(cellValue.Trim().Replace("'", "''").Trim());
                     if (HeaderValue.Equals("英文名稱"))
-                        objRequirement.COOPERATION_E_NAME = cellValue.Replace("'", "''").Trim();
-                    if (HeaderValue.Equals("出國進修、交流期間名稱"))
-                    {
-                        switch (cellValue.Trim())
-                        {
-                            case "就讀一學期(含)以上未滿一學年(修讀學分者)":
-                                objRequirement.DATE_TYPE = "003";
-                                break;
-
-                            case "就讀一學期(含)以上未滿一學年(未修讀學分者)":
-                                objRequirement.DATE_TYPE = "004";
-                                break;
-
-                            case "就讀一學年(含)以上(修讀學分者)":
-                                objRequirement.DATE_TYPE = "001";
-                                break;
-
-                            case "就讀一學年(含)以上(未修讀學分者)":
-                                objRequirement.DATE_TYPE = "002";
-                                break;
-
-                            case "校方正式簽訂協議之短期研習或遊學團(修讀學分者)(包括寒暑假)":
-                                objRequirement.DATE_TYPE = "007";
-                                break;
-
-                            case "校方正式簽訂協議之短期研習或遊學團(未修讀學分者)(包括寒暑假)":
-                                objRequirement.DATE_TYPE = "008";
-                                break;
-
-                            case "交流期間超過2個月(含)以上，但未滿一學期(修讀學分者)":
-                                objRequirement.DATE_TYPE = "005";
-                                break;
-
-                            case "交流期間超過2個月(含)以上，但未滿一學期(未修讀學分者)":
-                                objRequirement.DATE_TYPE = "006";
-                                break;
-
-                            case "其他":
-                                objRequirement.DATE_TYPE = "010";
-                                break;
-
-                            case "個人身份選讀生":
-                                objRequirement.DATE_TYPE = "009";
-                                break;
-
-                            default:
-                                objRequirement.DATE_TYPE = cellValue.Replace("'", "''").Trim();
-                                break;
-                        }
-                    }
+                        dataRow.UpdateOrganizeEnglishName(cellValue.Replace("'", "''").Trim());
                     if (HeaderValue.Equals("出國進修、交流期間"))
-                        objRequirement.DATE_TYPE = cellValue.Replace("'", "''").Trim();
-                    if (HeaderValue.Equals("來臺進修、交流期間"))
-                        objRequirement.DATE_TYPE = cellValue.Replace("'", "''").Trim();
-                    if (HeaderValue.Equals("進修、交流期間"))
                     {
-                        string TypeID = string.Empty;
-                        switch (cellValue.Trim())
-                        {
-                            case "1":
-                                TypeID = "001";
-                                break;
-
-                            case "2":
-                                TypeID = "002";
-                                break;
-
-                            case "3":
-                                TypeID = "003";
-                                break;
-
-                            case "4":
-                                TypeID = "004";
-                                break;
-
-                            case "5":
-                                TypeID = "005";
-                                break;
-
-                            case "6":
-                                TypeID = "006";
-                                break;
-
-                            case "7":
-                                TypeID = "007";
-                                break;
-
-                            case "8":
-                                TypeID = "008";
-                                break;
-
-                            case "9":
-                                TypeID = "009";
-                                break;
-
-                            case "10":
-                                TypeID = "010";
-                                break;
-
-                            default:
-                                TypeID = "000";
-                                break;
-                        }
-                        objRequirement.DATE_TYPE = TypeID;
+                        dataRow.UpdateCategory(cellValue.ToString());
                     }
                     if (HeaderValue.Equals("附設華語文中心"))
-                        objRequirement.LEARN_CHINESE = cellValue.Trim();
-                    if (HeaderValue.Equals("性別"))
-                        objRequirement.GENDER = cellValue;
+                        dataRow.UpdateLearnChinese(cellValue.Trim());
                     if (HeaderValue.Equals("男"))
-                        objRequirement.MALE_COUNT = int.Parse(cellValue);
+                        dataRow.UpdateMale(cellValue);
                     if (HeaderValue.Equals("女"))
-                        objRequirement.FEMALE_COUNT = int.Parse(cellValue);
+                        dataRow.UpdateFemale(cellValue);
                 }
 
                 #endregion Cell填值
-
-                if (!Regex.IsMatch(objRequirement.COOPERATION_E_NAME, @"(?![0-9 &()（）,，’'-.;\/、]+$)(^[a-zA-Z0-9 　&()（）,，’'-.;\/、]+$)"))
-                {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；對方中文學校名稱：{objRequirement.COOPERATION_NAME}；對方英文學校名稱{objRequirement.COOPERATION_E_NAME}；原因：英文學校名稱含有其他字元");
-                }
-
-                requirementList.Add(objRequirement);
+                service.AddRow(dataRow);
             }
-            Execute(requirementList);
+            service.Verify();
+            if(service.Errors.Count()>0)
+            {
+                ExportService<ContinuingEducationAndExchangeStudent>.ExportError(service.Errors, $"{service.FileName}問題", "錯誤", service.ErrorHeaders);
+                foreach(var value in service.StringSimilarityList.Keys)
+                {
+                    ExportService<ContinuingEducationAndExchangeStudent>.ExportError(service.StringSimilarityList[value], $"{service.FileName}{value}%界限", "錯誤", service.ErrorHeaders);
+                }
+            }
+                
+            Execute(service.Rows);
             return true;
         }
 
@@ -355,54 +232,38 @@ key
             return ExecuteSql;
         }
 
-        public void Execute(IEnumerable<SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS> dataList)
+        public void Execute(IEnumerable<ContinuingEducationAndExchangeStudent> dataList)
         {
-            var periods = dataList.Select(x => new { Year = x.YEAR, Semester = x.SEMESTER }).Distinct().ToList();
-            foreach (var period in periods)
-            {
-                string Mstkey = Public.GetRptMstKey(period.Year, period.Semester);
-                dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
-            }
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            //var periods = dataList.Select(x => new { Year = x.Period.Year, Semester = x.Period.Semester }).Distinct().ToList();
+            //foreach (var period in periods)
+            //{
+            //    string Mstkey = Public.GetRptMstKey(period.Year.ToString(), period.Semester);
+            //    dataList.Where(x => x.Period.Year.Equals(period.Year) && x.Period.Semester.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+            //}
+            //dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
 
             //SysSeq api = new SysSeq();
 
             var MaleQuery = dataList.Select(x => new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
             {
-                RPT_MST_KEY = x.RPT_MST_KEY
-                ,
-                DATA_SOURCE = DataSource
-                ,
-                UNIVERSITY_ID = x.UNIVERSITY_ID
-                ,
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY
-                ,
-                COLLEGE_NAME = x.COLLEGE_NAME
-                ,
-                ISCED_ID = x.ISCED_ID
-                ,
-                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
-                ,
-                DEPARTMENT_ID = x.DEPARTMENT_ID
-                ,
-                DEPARTMENT_NAME = x.DEPARTMENT_NAME
-                ,
-                SYSTEM_ID = x.SYSTEM_ID
-                ,
-                NATION = x.NATION
-                ,
-                COOPERATION_NAME = x.COOPERATION_NAME
-                ,
-                COOPERATION_E_NAME = x.COOPERATION_E_NAME
-                ,
-                DATE_TYPE = x.DATE_TYPE
-                ,
-                LEARN_CHINESE = x.LEARN_CHINESE
-                ,
-                GENDER = Public.Gender.Male.ToString()
-                ,
-                COUNT = x.MALE_COUNT
+                RPT_MST_KEY = x.Period.Key,
+                DATA_SOURCE = DataSource,
+                UNIVERSITY_ID = x.University.Id,
+                UNIVERSITY_KEY = x.University,
+                COLLEGE_NAME = x.Unit.College,
+                ISCED_ID = x.Unit.Department.ISCED,
+                EXTERNAL_DEPARTMENT_ID = "",
+                DEPARTMENT_ID = x.Unit.Department.ISCED,
+                DEPARTMENT_NAME = x.Unit.Department.Name,
+                SYSTEM_ID = x.EducationSystem,
+                NATION = x.Nation.Id,
+                COOPERATION_NAME = x.Organize.ChineseName,
+                COOPERATION_E_NAME = x.Organize.EnglishName,
+                DATE_TYPE = x.Category.Id,
+                LEARN_CHINESE = x.LearnChinese.Value,
+                GENDER = x.Male.Gender,
+                COUNT = x.Male.Value
             }).ToList();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", MaleQuery.Count());
             int i = 0;
@@ -413,39 +274,23 @@ key
             }
             var FemaleQuery = dataList.Select(x => new SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS
             {
-                RPT_MST_KEY = x.RPT_MST_KEY
-                ,
-                DATA_SOURCE = DataSource
-                ,
-                UNIVERSITY_ID = x.UNIVERSITY_ID
-                ,
-                UNIVERSITY_KEY = x.UNIVERSITY_KEY
-                ,
-                COLLEGE_NAME = x.COLLEGE_NAME
-                ,
-                ISCED_ID = x.ISCED_ID
-                ,
-                EXTERNAL_DEPARTMENT_ID = x.EXTERNAL_DEPARTMENT_ID
-                ,
-                DEPARTMENT_ID = x.DEPARTMENT_ID
-                ,
-                DEPARTMENT_NAME = x.DEPARTMENT_NAME
-                ,
-                SYSTEM_ID = x.SYSTEM_ID
-                ,
-                NATION = x.NATION
-                ,
-                COOPERATION_NAME = x.COOPERATION_NAME
-                ,
-                COOPERATION_E_NAME = x.COOPERATION_E_NAME
-                ,
-                DATE_TYPE = x.DATE_TYPE
-                ,
-                LEARN_CHINESE = x.LEARN_CHINESE
-                ,
-                GENDER = Public.Gender.Female.ToString()
-                ,
-                COUNT = x.FEMALE_COUNT
+                RPT_MST_KEY = x.Period.Key,
+                DATA_SOURCE = DataSource,
+                UNIVERSITY_ID = x.University.Id,
+                UNIVERSITY_KEY = x.University,
+                COLLEGE_NAME = x.Unit.College,
+                ISCED_ID = x.Unit.Department.ISCED,
+                EXTERNAL_DEPARTMENT_ID = "",
+                DEPARTMENT_ID = x.Unit.Department.ISCED,
+                DEPARTMENT_NAME = x.Unit.Department.Name,
+                SYSTEM_ID = x.EducationSystem,
+                NATION = x.Nation.Id,
+                COOPERATION_NAME = x.Organize.ChineseName,
+                COOPERATION_E_NAME = x.Organize.EnglishName,
+                DATE_TYPE = x.Category.Id,
+                LEARN_CHINESE = x.LearnChinese.Value,
+                GENDER = x.Female.Gender,
+                COUNT = x.Female.Value
             }).ToList();
             string[] Femalekey = IPEntities.GetsysKey("SEQ_RPT", FemaleQuery.Count());
             int j = 0;

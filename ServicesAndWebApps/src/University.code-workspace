@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "path": "Services/UniversityAffairs/Universities"
+    },
+    {
+      "path": "Infrastructure/IP.Infrastructure.Domain"
+    }
+  ],
+  "settings": {}
+}

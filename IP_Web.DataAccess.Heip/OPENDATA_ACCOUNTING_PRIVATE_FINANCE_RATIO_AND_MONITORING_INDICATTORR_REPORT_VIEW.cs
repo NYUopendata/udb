@@ -23,15 +23,15 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_NAME { get; set; }
         public Nullable<decimal> TUITION_INCOME { get; set; }
         public string TUITION_INCOME_LIGHT { get; set; }
-        public decimal CASH_SURPLUS { get; set; }
+        public Nullable<decimal> CASH_SURPLUS { get; set; }
         public string CASH_SURPLUS_LIGHT { get; set; }
-        public decimal CURRENTT_SURPLUS { get; set; }
+        public Nullable<decimal> CURRENTT_SURPLUS { get; set; }
         public string CURRENTT_SURPLUS_LIGHT { get; set; }
         public Nullable<decimal> CASH_FLOW { get; set; }
         public string CASH_FLOW_LIGHT { get; set; }
         public Nullable<decimal> QUICK_RATIO { get; set; }
         public string QUICK_RATIO_LIGHT { get; set; }
-        public decimal AVAILABLE_FUND { get; set; }
+        public Nullable<decimal> AVAILABLE_FUND { get; set; }
         public string AVAILABLE_FUND_LIGHT { get; set; }
         public Nullable<decimal> LIABILITIES { get; set; }
         public string LIABILITIES_LIGHT { get; set; }

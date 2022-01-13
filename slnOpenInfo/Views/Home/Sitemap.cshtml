@@ -11,68 +11,79 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index", "OpenData")">
+            <a href="@Url.Action("Index", "OpenData")" title="首頁">
                 <i class="fa fa-home" aria-hidden="true"></i>
                 首頁
             </a>
             <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-            <a href="@Url.Action("Sitemap", "Home")"><i class="fa fa-sitemap" aria-hidden="true"></i>網站導覽</a>
+            <a href="@Url.Action("Sitemap", "Home")" title="網站導覽"><i class="fa fa-sitemap" aria-hidden="true"></i>網站導覽</a>
         </div>
     </div>
 
     <div class="container">
-        <div class="select">
-            <ul class="nav nav-list" >                
-                <li class="nav-header">
-                    <a href="@Url.Action("Index", "OpenData")">1.首頁</a>                    
-                </li>
+        <p>
+            本網站依無障礙網頁設計原則建置，網站的主要內容分為三大區塊：<br />
+            1. 上方主選單區塊、2. 中央內容區塊、3.頁面版權聲明區塊。
+        </p>
+        <p>
+            本網站的快速鍵﹝Accesskey﹞設定如下：<br />
+            Alt+U：上方主選單區塊，包括資訊介紹、資訊查詢、歷史資訊(105學年度以前)、訊息公告、相關連結等。<br />
+            Alt+C：中央內容區塊，為本頁主要內容區。<br />
+            Alt+B：頁面版權聲明。<br />
+        </p>
+        <p>
+            如果您的瀏覽器是Firefox，快速鍵的使用方法是 Shift+Alt+(快速鍵字母)，例如 Shift+Alt+C會跳至網頁中央區塊，以此類推。
+        </p>
+        <ul class="nav nav-list">
+            <li class="nav-header">
+                <a href="@Url.Action("Index", "OpenData")" title="1.首頁">1.首頁</a>
+            </li>
 
-                <li class="nav-header">
-                    <a href="@Url.Action("Introduction", "Home")">2.資訊介紹</a>
-                </li>
+            <li class="nav-header">
+                <a href="@Url.Action("Introduction", "Home")" title="2.資訊介紹">2.資訊介紹</a>
+            </li>
 
-                <li class="nav-header">
-                    <a href="/ReportCategories">3.資訊查詢</a>
-                    <ul class="list-type-none">
-                        <li>
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })">學生類</a>
-                        </li>
+            <li class="nav-header">
+                <a href="/ReportCategories" title="3.資訊查詢">3.資訊查詢</a>
+                <ul class="list-type-none">
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })" title="學生類">學生類</a>
+                    </li>
 
-                        <li>
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })">教職類</a>
-                        </li>
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })" title="教職類">教職類</a>
+                    </li>
 
-                        <li>
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = "研究類" })">研究類</a>
-                        </li>
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "研究類" })" title="研究類">研究類</a>
+                    </li>
 
-                        <li>
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = "校務類" })">校務類</a>
-                        </li>
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "校務類" })" title="校務類">校務類</a>
+                    </li>
 
-                        <li>
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = "財務類" })">財務類</a>
-                        </li>
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "財務類" })" title="財務類">財務類</a>
+                    </li>
 
-                        <li>
-                            <a href="@Url.Action("Index", "ReportCategories")">教育統計</a>
-                        </li>
-                    </ul>
-                </li>
+                    <li>
+                        <a href="@Url.Action("Index", "ReportCategories")" title="教育統計">教育統計</a>
+                    </li>
+                </ul>
+            </li>
 
-                <li>
-                    <a href="@Url.Action("Index", "Historical")">4.歷史資訊(105學年度以前)</a>                    
-                </li>
+            <li>
+                <a href="@Url.Action("Index", "Historical")" title="4.歷史資訊(105學年度以前)">4.歷史資訊(105學年度以前)</a>
+            </li>
 
-                <li>
-                    <a href="@Url.Action("Sitemap", "Home")">5.網站導覽</a>
-                </li>
+            <li>
+                <a href="@Url.Action("Sitemap", "Home")" title="5.網站導覽">5.網站導覽</a>
+            </li>
 
-                <li>
-                    <a href="@Url.Action("RelationLink", "Home")">6.相關連結</a>
-                </li>
-            </ul>
-        </div>
+            <li>
+                <a href="@Url.Action("RelationLink", "Home")" title="6.相關連結">6.相關連結</a>
+            </li>
+        </ul>
     </div>
 }
 

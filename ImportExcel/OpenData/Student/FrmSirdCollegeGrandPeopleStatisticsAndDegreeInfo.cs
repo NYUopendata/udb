@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Student;
+using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -95,18 +96,18 @@ namespace ImportExcel.OpenData.Student
             foreach (var data in dataList)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["ACADEMIC_YEAR"] = data.ACADEMIC_YEAR;
-                dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
-                dr["COLLEGE_NAME"] = data.COLLEGE_NAME;
-                dr["ISCED_ID"] = data.ISCED_ID;
-                dr["DEPARTMENT_NAME"] = data.DEPARTMENT_NAME;
-                dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EDU_SYSTEM_ID) ? "-" : data.EDU_SYSTEM_ID;
-                dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.DEPARTMENT_GROUP) ? "-" : data.DEPARTMENT_GROUP; ;
-                dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.DEGREE_CHINESE_NAME) ? "-" : data.DEGREE_CHINESE_NAME;
-                dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.DEGREE_ENGLISH_NAME) ? "-" : data.DEGREE_ENGLISH_NAME;
-                dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.DEGREE_ENGLISH_SHORT_NAME) ? "-" : data.DEGREE_ENGLISH_SHORT_NAME;
-                dr["GRADUATION_MALE_COUNT"] = data.GRADUATION_MALE_COUNT;
-                dr["GRADUATION_FEMALE_COUNT"] = data.GRADUATION_FEMALE_COUNT;
+                dr["ACADEMIC_YEAR"] = data.Year.Value;
+                dr["UNIVERSITY_KEY"] = data.University.Key;
+                dr["COLLEGE_NAME"] = data.Unit.College;
+                dr["ISCED_ID"] = data.Unit.ISCED;
+                dr["DEPARTMENT_NAME"] = data.Unit.Name;
+                dr["EDU_SYSTEM_ID"] = string.IsNullOrEmpty(data.EducationSystem) ? "-" : data.EducationSystem;
+                dr["DEPARTMENT_GROUP"] = string.IsNullOrEmpty(data.Unit.Group) ? "-" : data.Unit.Group; ;
+                dr["DEGREE_CHINESE_NAME"] = string.IsNullOrEmpty(data.ChineseName) ? "-" : data.ChineseName;
+                dr["DEGREE_ENGLISH_NAME"] = string.IsNullOrEmpty(data.EnglishName) ? "-" : data.EnglishName;
+                dr["DEGREE_ENGLISH_SHORT_NAME"] = string.IsNullOrEmpty(data.EnglishShortName) ? "-" : data.EnglishShortName;
+                dr["GRADUATION_MALE_COUNT"] = data.MaleCount.Value;
+                dr["GRADUATION_FEMALE_COUNT"] = data.FemaleCount.Value;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -165,7 +166,7 @@ namespace ImportExcel.OpenData.Student
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel> requirementList = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>();
+            CollegeGrantedGraduatesDegreeStatistics requirementList = new CollegeGrantedGraduatesDegreeStatistics();
             while (rows.MoveNext())
             {
                 //DataRow dr = dt.NewRow();
@@ -176,7 +177,7 @@ namespace ImportExcel.OpenData.Student
 
                 #region Cell填值
 
-                SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = new SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel();
+                SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel objRequirement = SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel.NewRow(row.RowNum);
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -187,44 +188,11 @@ namespace ImportExcel.OpenData.Student
                 }
 
                 #endregion Cell填值
-
-                bool Validation = true;
-                if (requirementList.Any(x => x.UNIVERSITY_KEY.Equals(objRequirement.UNIVERSITY_KEY)
-                && x.COLLEGE_NAME.Equals(objRequirement.COLLEGE_NAME)
-                && x.ISCED_ID.Equals(objRequirement.ISCED_ID)
-                && x.DEPARTMENT_NAME.Equals(objRequirement.DEPARTMENT_NAME)
-                && x.EDU_SYSTEM_ID.Equals(objRequirement.EDU_SYSTEM_ID)
-                && x.DEPARTMENT_GROUP.Equals(objRequirement.DEPARTMENT_GROUP)
-                && x.DEGREE_CHINESE_NAME.Equals(objRequirement.DEGREE_CHINESE_NAME)
-                && x.DEGREE_ENGLISH_NAME.Equals(objRequirement.DEGREE_ENGLISH_NAME)))
-                {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
-                  $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；學位英文名稱：{objRequirement.DEGREE_ENGLISH_NAME}；原因：重覆資料列)");
-                    Validation = false;
-                }
-                if (string.IsNullOrEmpty(objRequirement.DEGREE_CHINESE_NAME))
-                {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
-                        $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位中文名稱：{objRequirement.DEGREE_CHINESE_NAME}；原因：學位中文名稱空白)");
-                    //Validation = false;
-                }
-                if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_NAME))
-                {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
-                    $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文名稱：{objRequirement.DEGREE_ENGLISH_NAME}；原因：學位英文名稱空白)");
-                    //Validation = false;
-                }
-                if (string.IsNullOrEmpty(objRequirement.DEGREE_ENGLISH_SHORT_NAME))
-                {
-                    Console.WriteLine($"學校代碼：{objRequirement.UNIVERSITY_ID}；學院代碼{objRequirement.COLLEGE_NAME}；學系代碼{objRequirement.ISCED_ID }；學系名稱：{objRequirement.DEPARTMENT_NAME}；學制代碼{objRequirement.EDU_SYSTEM_ID}；" +
-                    $"學籍分組：{objRequirement.DEPARTMENT_GROUP}；學位英文簡稱：{objRequirement.DEGREE_ENGLISH_SHORT_NAME}；原因：學位英文簡稱空白)");
-                    //Validation = false;
-                }
-
-                if (Validation)
-                    requirementList.Add(objRequirement);
+                requirementList.AddRow(objRequirement);
             }
-            Execute(requirementList);
+            requirementList.Validate();
+            requirementList.CreateExcelFile();
+            Execute(requirementList.Rows);
             return true;
         }
 
@@ -232,62 +200,65 @@ namespace ImportExcel.OpenData.Student
         {
             if (headerValue == "學年度")
             {
-                objRequirement.ACADEMIC_YEAR = int.Parse(cellValue.ToString());
+                objRequirement.UpdateYear(cellValue.ToString());
             }
             if (headerValue.Trim() == "學校代碼")
             {
-                objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
+                objRequirement.UpdateUniversity(cellValue.ToString().PadLeft(4, '0'));
+            }
+            if (headerValue.Trim() == "學校名稱")
+            {
+                objRequirement.University.UpdateName(cellValue.ToString());
             }
             if (headerValue.Trim() == "學院")
             {
-                objRequirement.COLLEGE_NAME = cellValue.ToString();
+                objRequirement.Unit.UpdateCollege(cellValue.ToString());
             }
             if (headerValue.Trim() == "科系代碼")
             {
-                objRequirement.ISCED_ID = cellValue.ToString();
+                objRequirement.Unit.UpdateISCED(cellValue.ToString());
             }
             if (headerValue.Trim() == "科系名稱")
             {
-                objRequirement.DEPARTMENT_NAME = cellValue.ToString();
+                objRequirement.Unit.UpdateName(cellValue.ToString());
             }
             if (headerValue.Trim() == "學制代碼")
             {
-                objRequirement.EDU_SYSTEM_ID = Public.GetSchoolSystembyID(cellValue.ToString());
+                objRequirement.UpdateEducationSystemById(cellValue.ToString());
             }
             if (headerValue.Trim() == "學制名稱")
             {
-                objRequirement.EDU_SYSTEM_ID = Public.GetSchoolSystembyName(cellValue.ToString());
+                objRequirement.UpdateEducationSystemByName(cellValue.ToString());
             }
             if (headerValue.Trim() == "學籍分組")
             {
                 if (string.IsNullOrEmpty(cellValue.ToString()))
-                    objRequirement.DEPARTMENT_GROUP = "-";
+                    objRequirement.Unit.UpdateGroup("-");
                 else
-                    objRequirement.DEPARTMENT_GROUP = cellValue.ToString();
+                    objRequirement.Unit.UpdateGroup(cellValue.ToString());
 
             }
 
             //類別 國別代碼    國別名稱
             if (headerValue.Trim() == "畢業授予學位中文名稱")
             {
-                objRequirement.DEGREE_CHINESE_NAME = cellValue.ToString();
+                objRequirement.ChineseName.UpdateName(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱全稱")
             {
-                objRequirement.DEGREE_ENGLISH_NAME = cellValue.ToString();
+                objRequirement.EnglishName.UpdateName(cellValue.ToString().Trim());
             }
             if (headerValue.Trim() == "畢業授予學位英文名稱簡稱")
             {
-                objRequirement.DEGREE_ENGLISH_SHORT_NAME = cellValue.Replace(" ", "").ToString();
+                objRequirement.EnglishShortName.UpdateName(cellValue.Replace(" ", "").ToString());
             }
             if (headerValue.Trim() == "畢業總人數男")
             {
-                objRequirement.GRADUATION_MALE_COUNT = int.Parse(cellValue.ToString());
+                objRequirement.UpdateMale(cellValue.ToString());
             }
             if (headerValue.Trim() == "畢業總人數女")
             {
-                objRequirement.GRADUATION_FEMALE_COUNT = int.Parse(cellValue.ToString());
+                objRequirement.UpdateFemale(cellValue.ToString());
             }
         }
     }

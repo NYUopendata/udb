@@ -23,11 +23,6 @@ namespace IP_Web.Service.ReportVerification
 
         private readonly IQaOpenDataStatAuditResult _auditResult;
 
-        //public QaOpenDataStatFormAuditService()
-        //    : this(new QaOpenDataStatAuditForm(), new QaOpenDataStatFormLog())
-        //{
-        //}
-
         public QaOpenDataStatFormAuditService(IQaOpenDataStatAuditForm obj, IQaOpenDataStatFormLog log, IQaOpenDataStatAuditResult auditResult)
             : base(obj, log)
         {
@@ -66,46 +61,6 @@ namespace IP_Web.Service.ReportVerification
                              REPORT_NAME = x.REPORT_NAME,
                              ACTIVE = x.ACTIVE,
                          }).AsNoTracking();
-
-                //var query = (from QaForm in db.QA_OPENDATA_STAT_AUDIT_FORM
-                //             join tblPeriod in db.SYS_B_PERIOD on QaForm.PERIOD_KEY equals tblPeriod.PERIOD_KEY
-                //             join tblReportDisplay in db.SBR_REPORT_DISPLAY on QaForm.FORM_KEY equals tblReportDisplay.REPORT_DISPLAY_KEY
-                //             join tblReportGroup in db.SBR_REPORT_GROUP on tblReportDisplay.REPORT_GROUP_KEY equals tblReportGroup.REPORT_GROUP_KEY
-                //             join tblReportOperator in db.SBR_REPORT_OPERATOR on tblReportDisplay.REPORT_DISPLAY_KEY equals tblReportOperator.REPORT_DISPLAY_KEY
-                //             join tblUserGroupMatch in db.SYS_B_USER_GROUP_MATCH on tblReportOperator.OPERATOR_KEY equals tblUserGroupMatch.USER_GROUP_KEY
-                //             join tblUser in db.SYS_B_USER on tblUserGroupMatch.USER_KEY equals tblUser.USER_KEY
-                //             where QaForm.ACTIVE.Equals("Y") && tblReportOperator.OPERATOR_STATUS.Equals("DataIdentifier") && QaForm.CHECK_STATUS.Equals("Processing")
-                //             select new QaOpenDataStatFormAuditViewModel()
-                //             {
-                //                 RPT_SEQ = QaForm.RPT_SEQ,
-                //                 QA_OPENDATA_STAT_KEY = QaForm.QA_OPENDATA_STAT_KEY,
-                //                 QA_OPENDATA_STAT_SERIAL_KEY = QaForm.QA_OPENDATA_STAT_SERIAL_KEY,
-                //                 PERIOD_KEY = QaForm.PERIOD_KEY,
-                //                 YEAR = tblPeriod.YEAR,
-                //                 SEMESTER = tblPeriod.SEMESTER,
-                //                 SECTION = QaForm.SECTION,
-                //                 USER_KEY = tblUser.USER_KEY,
-                //                 FORM_KEY = tblReportDisplay.REPORT_DISPLAY_KEY,
-                //                 REPORT_ID = tblReportDisplay.REPORT_ID,
-                //                 REPORT_SEQ = tblReportDisplay.REPORT_SEQ,
-                //                 GROUP_SEQ = tblReportGroup.GROUP_SEQ,
-                //                 REPORT_NAME = tblReportDisplay.REPORT_NAME,
-                //                 //ReportContact = db.SBR_REPORT_DISPLAY_CONTACT.Where(x => x.REPORT_DISPLAY_KEY.Equals(tblReportDisplay.REPORT_DISPLAY_KEY)).ToList(),
-                //                 //AuditResult = db.QA_OPENDATA_STAT_AUDIT_RESULT.Join(db.SYS_B_USER
-                //                 //, c => c.TRX_USER_KEY,//主表要join的值
-                //                 //s => s.USER_KEY,//次表要join的值
-                //                 //(c, s) => new AuditResult // (c,s)代表將資料集合起來
-                //                 //{
-                //                 //    QaOpenDataStatReportKey = c.QA_OPENDATA_STAT_KEY,
-                //                 //    UserName = s.USER_NAME,
-                //                 //    UniversityId = s.ORGAN_ID,
-                //                 //    UniversityName = s.ORGAN_NAME,
-                //                 //    ErrorId = c.ERROR_ID,
-                //                 //    Comment = c.COMMENT
-                //                 //}).Where(x => x.QaOpenDataStatReportKey.Equals(QaForm.QA_OPENDATA_STAT_KEY) && x.UniversityId.Equals(tblUser.ORGAN_ID)).ToList(),
-                //                 ACTIVE = QaForm.ACTIVE,
-                //             }).AsNoTracking();
-
                 resultTable = testQuery.OrderBy(x => x.GROUP_SEQ).ThenBy(x => x.REPORT_SEQ).ToList();
                 db.Dispose();
             }

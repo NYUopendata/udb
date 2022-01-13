@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -20,21 +21,18 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatDropOutStudentStatistics : BaseForm, InputDataAction<STAT_DROP_OUT_STUDENT_STATISTICS>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
-        public string strStatus = string.Empty;
-        public string UniName = string.Empty;
-        public string TempUniName = string.Empty;
         public string DataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        private IUniversityQueryService _university;
 
-        public FrmStatDropOutStudentStatistics()
+        public FrmStatDropOutStudentStatistics(IUniversityQueryService university)
         {
             InitializeComponent();
+            _university = university;
         }
 
         public FrmStatDropOutStudentStatistics(string strGet)
@@ -136,7 +134,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID.ToString());
+                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID).Key;
                         continue;
                     }
                     if (HeaderValue.Trim() == "科系代碼")
