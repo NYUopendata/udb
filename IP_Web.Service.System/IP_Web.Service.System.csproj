@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Commands\ClearLoginLockCommand.cs" />
     <Compile Include="DownloadLogService.cs" />
     <Compile Include="Interface\IDownloadLogService.cs" />
     <Compile Include="Interface\IUniversitybyISCEDService.cs" />

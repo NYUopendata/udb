@@ -20,6 +20,7 @@ using Infrastructure.Helper.Password.Interface;
 using Infrastructure.Helper.Password;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
+using IP_Web.Service.System.Commands;
 
 namespace IP_Web.Service.System
 {
@@ -293,14 +294,14 @@ namespace IP_Web.Service.System
 
         }
 
-        public bool ClearErrorTimes(string userId)
+        public bool ClearErrorTimes(ClearLoginLockCommand command)
         {
-            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
+            SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == command.UserId && x.ACTIVE == "Y");
             objUser.ERROR_TIMES = 0;
             objUser.USER_SERIAL_KEY++;
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
-            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
-            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            objUser.LOCAL_HOST_IP =command.IP;
+            objUser.LOCAL_HOST_NAME =command.HostName;
             return base.Update(objUser).Success;
         }
     }
