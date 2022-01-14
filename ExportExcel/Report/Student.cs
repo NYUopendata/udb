@@ -41,17 +41,20 @@ namespace ExportExcel.Report
         private bool isExportAll { get; set; }
         private string DataStatus { get; set; }
         private bool IsAudit { get; set; }
+        private string MoneyUnit { get; set; } = "";
 
         public Student(bool _isExportAll)
         {
             isExportAll = _isExportAll;
             path =ConfigurationSettings.AppSettings["ExportPath"];
             DataStatus = ConfigurationSettings.AppSettings["DataStatus"];
+            //MoneyUnit = "";
 
             if (DataStatus.Equals("Y"))
                 IsAudit = false;
             else
                 IsAudit = true;
+
         }
 
         public void ExportBase(IReportExport _reportService)
@@ -69,14 +72,13 @@ namespace ExportExcel.Report
         static SemaphoreSlim semLim = new SemaphoreSlim(3);
 
         public void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
-        {      
-
-            //semLim.Wait();
+        {         
             Thread thread;
             if (isExportAll)
                 thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
             else
-             thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit));
+                //thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
             Config.ProcessingThread(thread);
             //writeLog.Log($"線程  {Thread.CurrentThread.ManagedThreadId.ToString()}開始執行", path);
             //Console.WriteLine("線程" + Thread.CurrentThread.ManagedThreadId.ToString() + "開始執行");
@@ -86,19 +88,7 @@ namespace ExportExcel.Report
 
         }
 
-        //public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
-        //{
-        //    //Thread thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-        //    //Config.ProcessingThread(thread);
-           
 
-        //    if (isExportAll)
-        //        await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));            
-        //    else
-        //        await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
-
-        //  //  Thread.Sleep(5000);
-        //}
 
         public void ListExport(List<string> ReportList, bool isAll)
         {
@@ -206,6 +196,15 @@ namespace ExportExcel.Report
                     case "SirdUniversityGraudatedMasterAndDoctorateThesis":
                         student.SirdUniversityGraudatedMasterAndDoctorateThesis();
                         break;
+                    case "SirdUniversityAdjunctAssistant":
+                        student.SirdUniversityAdjunctAssistant();
+                        break;
+                    case "SirdUniversityPartTimeStipendSituation":
+                        student.SirdUniversityPartTimeStipendSituation();
+                        break;
+                    case "SirdUniversityAdjunctAssistantPaymentAmount":
+                        student.SirdUniversityAdjunctAssistantPaymentAmount();
+                        break;
                 }
             }
         }
@@ -225,9 +224,9 @@ namespace ExportExcel.Report
 
             var DataService = new StatStudentService(statStudent, reportDisplayFormService, statStudentDefinitionCollection);
             ExportBase(DataService);
-
+           
             var FilterData = DataService.FilterExecuting("", IsAudit);
-            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));          
 
             if (isData)
             {               
@@ -996,6 +995,78 @@ namespace ExportExcel.Report
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
-        
+        public void SirdUniversityAdjunctAssistant()
+        {
+            ReportID = "SirdUniversityAdjunctAssistant";
+            ISirdUniversityAdjunctAssistant IServcie = new SirdUniversityAdjunctAssistant();
+            SirdUniversityAdjunctAssistantDefinitionCollection DefinitionCollection = new SirdUniversityAdjunctAssistantDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdUniversityAdjunctAssistantService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityPartTimeStipendSituation()
+        {
+            ReportID = "SirdUniversityPartTimeStipendSituation";
+            ISirdUniversityPartTimeStipendSituation IServcie = new SirdUniversityPartTimeStipendSituation();
+            SirdUniversityPartTimeStipendSituationDefinitionCollection DefinitionCollection = new SirdUniversityPartTimeStipendSituationDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdUniversityPartTimeStipendSituationService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        } 
+        public void SirdUniversityAdjunctAssistantPaymentAmount()
+        {
+            ReportID = "SirdUniversityAdjunctAssistantPaymentAmount";
+            ISirdUniversityAdjunctAssistantPaymentAmount IServcie = new SirdUniversityAdjunctAssistantPaymentAmount();
+            SirdUniversityAdjunctAssistantPaymentAmountDefinitionCollection DefinitionCollection = new SirdUniversityAdjunctAssistantPaymentAmountDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdUniversityAdjunctAssistantPaymentAmountService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
     }
 }

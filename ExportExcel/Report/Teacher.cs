@@ -42,6 +42,7 @@ namespace ExportExcel.Report
         private bool isExportAll { get; set; }
         private string DataStatus { get; set; }
         private bool IsAudit { get; set; }
+        private string MoneyUnit { get; set; } = "";
 
         public Teacher(bool _isExportAll)
         {
@@ -74,7 +75,7 @@ namespace ExportExcel.Report
             if (isExportAll)
                 thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
             else
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit));
             Config.ProcessingThread(thread);
             //if (isExportAll)
             //    await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
