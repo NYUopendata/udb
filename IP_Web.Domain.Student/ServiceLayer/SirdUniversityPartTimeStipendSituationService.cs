@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public override bool IsReportAuditOperator => true;
 
-        public override string MoneyUnit => ""; 
+        public override string MoneyUnit => "(單位：元)"; 
 
         public override IEnumerable<SirdUniversityPartTimeStipendSituationViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {

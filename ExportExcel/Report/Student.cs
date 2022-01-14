@@ -66,7 +66,7 @@ namespace ExportExcel.Report
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
             SheetHeader = export.ExportSheetHeader(ReportName,true);
             SheetColumn = export.ExportSheetColumn(true);
-            
+            MoneyUnit = _reportService.MoneyUnit;
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");     
         }
         static SemaphoreSlim semLim = new SemaphoreSlim(3);

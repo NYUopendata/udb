@@ -62,6 +62,7 @@ namespace ExportExcel.Report
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
             SheetHeader = export.ExportSheetHeader(ReportName,true);
             SheetColumn = export.ExportSheetColumn(true);
+            MoneyUnit = _reportService.MoneyUnit;
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
         }
         public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)

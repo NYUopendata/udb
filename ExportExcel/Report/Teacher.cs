@@ -42,7 +42,7 @@ namespace ExportExcel.Report
         private bool isExportAll { get; set; }
         private string DataStatus { get; set; }
         private bool IsAudit { get; set; }
-        private string MoneyUnit { get; set; } = "";
+        private string MoneyUnit { get; set; } 
 
         public Teacher(bool _isExportAll)
         {
@@ -62,8 +62,8 @@ namespace ExportExcel.Report
             TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
 
             var header = IPContext.SBR_REPORT_DISPLAY_FORM.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.SHEET_HEADER).FirstOrDefault().ToArray();
-           
-            StatisticalDefinition = export.ExportStatisticalDefinition(true);
+            MoneyUnit=_reportService.MoneyUnit;
+             StatisticalDefinition = export.ExportStatisticalDefinition(true);
             SheetHeader = export.ExportSheetHeader(ReportName,false);
             SheetColumn = export.ExportSheetColumn(false);
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
@@ -496,7 +496,7 @@ namespace ExportExcel.Report
             MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoePrivateUniversityInsideRegularTeacherPayAndRateDefinitionCollection();
 
             var DataService = new MoePrivateUniversityInsideRegularTeacherPayAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
-
+            MoneyUnit = DataService.MoneyUnit;
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
@@ -521,7 +521,7 @@ namespace ExportExcel.Report
             MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection DefinitionCollection = new MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection();
 
             var DataService = new MoeUniversityOutsideRegularTeacherPayAndRateService(IServcie, reportDisplayFormService, DefinitionCollection);
-
+            MoneyUnit = DataService.MoneyUnit;
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
@@ -642,7 +642,7 @@ namespace ExportExcel.Report
             StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection DefinitionCollection = new StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection();
 
             var DataService = new StatUniversityPartTimeTeacherHourlyFeeService(IServcie, reportDisplayFormService, DefinitionCollection);
-
+            MoneyUnit = DataService.MoneyUnit;
             ExportBase(DataService);
 
             var FilterData = DataService.FilterExecuting("", IsAudit);
