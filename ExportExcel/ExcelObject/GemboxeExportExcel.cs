@@ -230,6 +230,52 @@ namespace ExportExcel.ExcelObject
 
 			}
 
+		public static void EntityToExcel_IPService<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string ExportFolder,string MoneyUnit)
+		{
+			string FileType = "xlsx";
+			var path = ConfigurationSettings.AppSettings["ExportPath"];
+			var save_path = path + @"\" + ExportFolder + @"\";
+
+			SaveOptions fileType;
+			
+			IP_Web.Domain.Report.GenerateExcel<T> exportData = new IP_Web.Domain.Report.GenerateExcel<T>(enum_Object, sheet_header[0]);
+			ExcelFile ExportFile = new ExcelFile();
+			try
+			{
+				ExportFile = exportData.EntityToExcel(sheet_header, columnList, Statistical, FileType, MoneyUnit);
+			}
+			catch (Exception ex)
+			{
+				var error = ex.Message;
+			}
+
+			switch (FileType)
+			{
+				case "xlsx":
+					fileType = SaveOptions.XlsxDefault;
+					break;
+
+				case "ods":
+					fileType = SaveOptions.OdsDefault;
+					break;
+
+				case "csv":
+					CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
+					csvCustom.Encoding = new UTF8Encoding(false);
+					fileType = csvCustom;
+					break;
+
+				default:
+					fileType = SaveOptions.XlsxDefault;
+					break;
+			}
+
+
+			System.IO.Directory.CreateDirectory(save_path);
+
+			ExportFile.Save(save_path + Table_Name + ".xlsx");
+
+		}
 
 			public static ExcelFile EntityToExcel<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string ExportFolder)
 			{
