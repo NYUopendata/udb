@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,12 +13,12 @@ namespace ExportExcel.Stage
         public static List<string> FirstStagePublicReport => FirstStagePublicReportList();
         public static List<string> FirstStagePrivateReport => FirstStagePrivateReportList();
 
-      
-        
+
+       
         public static List<string> FirstStageReportList()
         {
-            var check = false;
-            if (check)
+            var check = ConfigurationSettings.AppSettings["Check"];       
+            if (check.Equals("Y"))
                 return SingleCheck.ReportList();
             else
                 return FirstStage110List();
