@@ -39,7 +39,8 @@ namespace ExportExcel
 		}
 		private static string path = ConfigurationSettings.AppSettings["ExportPath"];
 		public void exportFirstStage()
-        {		
+        {
+			firstStage.ExportAll();
 			firstStage.ExportUniversity();
 		}
 

@@ -68,7 +68,8 @@ namespace ExportExcel.Report
         {
             Thread thread;
             if (isExportAll)
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
+                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "AllReports", MoneyUnit));
+            // thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
             else
                 thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit));
             Config.ProcessingThread(thread);

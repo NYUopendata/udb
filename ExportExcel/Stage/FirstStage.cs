@@ -23,25 +23,42 @@ namespace ExportExcel.Stage
         private string path { get; set; }
         private string outPath { get; set; }
         private string unitKey;
-        private bool check { get; set; }
+        private string check { get; set; }
         private List<string> Universitys { get; set; }
         public FirstStage()
         {
             path = ConfigurationSettings.AppSettings["ExportPath"];
             outPath = path + $@"\Zip\";
-            check = true;
+            check = ConfigurationSettings.AppSettings["Check"];
             Universitys = SingleCheck.UniversityList();
         }
        
-          
+       public async void ReportService(bool isAll)
+        {
+            var FirstStageReportList = StageList.FirstStageReportList();
+            new Student(isAll).ListExport(FirstStageReportList, isAll);
+            new Teacher(isAll).ListExport(FirstStageReportList, isAll);
+            new Research(isAll).ListExport(FirstStageReportList, isAll);
+            new School(isAll).ListExport(FirstStageReportList, isAll);
+            new Finance(isAll).ListExport(FirstStageReportList, isAll);
+        }
            
-      
+       public async void ExportAll()
+        {
+            var exportAll = true;
+            Task FirstStageReportExportTask = Task.Run(() => ReportService(exportAll));          
+            var taskWhenAll = Task.WhenAll(FirstStageReportExportTask);
+
+            taskWhenAll.Wait();
+
+            Config.ZipFormDirectory(path);
+        }
    
 
         public async void ExportUniversity()
         {            
             var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
-            if (check & Universitys != null)
+            if (check=="Y" & Universitys != null)
                 Universitylist = Universitylist.Where(c => Universitys.Contains(c.STAT_UNIVERSITY_ID)).ToList();
         
             foreach (var university in Universitylist)
