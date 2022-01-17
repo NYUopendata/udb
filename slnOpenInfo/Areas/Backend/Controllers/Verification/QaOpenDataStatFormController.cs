@@ -222,12 +222,16 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             string filePath = Server.MapPath($"~/Download/University/{ universityName }.{fileType}");
             string contentType = "application/zip, application/octet-stream";
             ViewData["fileName"] = $"{ user }.{ fileType}" ;
-      
+
+            if (universityId.Equals("AD"))
+                filePath = Server.MapPath($"~/Download/University/AllReports.{fileType}");
+
             if (!user.Equals(User.Identity.Name))
             {
                 return Content("非法的下載，你只能下載該校檔案");
             }
 
+       
             if (!universityId.Equals("N"))
             {                
                 try
