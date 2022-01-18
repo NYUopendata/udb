@@ -217,14 +217,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult Download(string user, string fileType)
         {       
             var universityId  =_userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
-            var universityName = _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME;
+            var universityName = universityId.Equals("AD")? "AllReports" : _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME ;
             string fileName = $"{ universityName }.{fileType}";
             string filePath = Server.MapPath($"~/Download/University/{ universityName }.{fileType}");
             string contentType = "application/zip, application/octet-stream";
             ViewData["fileName"] = $"{ user }.{ fileType}" ;
-
-            if (universityId.Equals("AD"))
-                filePath = Server.MapPath($"~/Download/University/AllReports.{fileType}");
 
             if (!user.Equals(User.Identity.Name))
             {
