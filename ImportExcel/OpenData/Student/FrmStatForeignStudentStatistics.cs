@@ -140,6 +140,8 @@ namespace ImportExcel.OpenData
                 #endregion Cell填值
                 if (string.IsNullOrEmpty(objRequirement.NATION))
                     objRequirement.NATION = "-";
+                if(objRequirement.NATION=="000")
+                    Console.WriteLine($"第{row.RowNum}列：國別代碼為中華民國");
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
