@@ -1,6 +1,7 @@
 ﻿using Infrastructure.Helper.Log;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using IP_Web.Service.System.Commands;
 using IP_Web.Service.System.Interface;
 using IP_Web.Service.System.ViewModel;
 using Microsoft.AspNet.Identity;
@@ -70,10 +71,12 @@ namespace OpenData.Areas.Backend.Controllers.Account
             {
                 return View(model);
             }
-
+            
             HeipUser user = await HeipSignInManager.FindAsync(model.Email, model.Password);
             if (user != null)
             {
+                var clearLoginLockCommand = new ClearLoginLockCommand(user.Id, HttpContext.Request.UserHostAddress, HttpContext.Request.UserHostName);
+                _sysUserService.ClearErrorTimes(clearLoginLockCommand);
                 await SignInAsync(user, model.RememberMe);
                 return RedirectToLocal(returnUrl);
             }

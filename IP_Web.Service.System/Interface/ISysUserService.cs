@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using IP_Web.Service.System.Commands;
 
 namespace IP_Web.Service.System.Interface
 {
@@ -33,5 +34,7 @@ namespace IP_Web.Service.System.Interface
         Result ChangePassword(string UserId, string OldPassword, string NewPassword, string ConfirmPassword);
 
         bool UpdateErrorTimes(string userId);
+
+        bool ClearErrorTimes(ClearLoginLockCommand command);
     }
 }
