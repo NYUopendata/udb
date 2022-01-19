@@ -54,7 +54,7 @@ namespace OpenData.ActionFilter
 				var controllerName = controller.ControllerContext.Controller.ToString().Replace("OpenData.Controllers", "").ToString();
 
 				var fileName = controller.ViewData["fileName"].ToString();
-				downloadService.AddtDownloadlog(UserID, UserIP, host_ip, fileName);
+				downloadService.AddtDownloadlog(UserID, UserIP, host_ip,event_id, fileName);
 			}
 		
 			downloadService.GetDownloadList();

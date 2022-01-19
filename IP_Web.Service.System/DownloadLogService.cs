@@ -92,7 +92,7 @@ namespace IP_Web.Service.System
         }
 
 
-        public IResult AddtDownloadlog(string userId, string userIp ,string host_ip, string fileName)
+        public IResult AddtDownloadlog(string userId, string userIp ,string host_ip,string event_id, string fileName)
         {
           
             DownloadLogViewModel downloadViewModel = new DownloadLogViewModel();
@@ -114,7 +114,7 @@ namespace IP_Web.Service.System
             if (userId.Contains("Historical"))
             {
                 downloadViewModel.EVENT_NAME = historicalData.REPORT_NAME;
-                downloadViewModel.EVENT_ID = historicalData.REPORT_ID;
+                downloadViewModel.EVENT_ID = $@"{event_id}/{historicalData.REPORT_ID}";
             }
              
             else
@@ -125,6 +125,7 @@ namespace IP_Web.Service.System
             downloadViewModel.USER_ID = userId;
             downloadViewModel.IP_ADR = userIp;
             downloadViewModel.DOWNLOAD_LOG_SERIAL_KEY = 1;
+            downloadViewModel.EVENT_ID = event_id;
             downloadViewModel.ACTION = "Download";
             downloadViewModel.TRX_USER_KEY = "AP";
             downloadViewModel.TRX_USER_SERIAL_KEY = 1;     

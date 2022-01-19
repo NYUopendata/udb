@@ -17,6 +17,6 @@ namespace IP_Web.Service.System.Interface
 
         List<DownloadLogViewModel> GetDownloadCountList(string report);
 
-        IResult AddtDownloadlog(string userId, string userIp,string hostip, string fileName);
+        IResult AddtDownloadlog(string userId, string userIp,string hostip,string eventid, string fileName);
     }
 }
