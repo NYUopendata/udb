@@ -10,6 +10,7 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using System.Linq;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
@@ -17,10 +18,11 @@ namespace OpenData.Controllers.Report.Teahcer
     {
         public StatUniversityPartTimeTeacherHourlyFeeController(
             IStatUniversityPartTimeTeacherHourlyFeeService statUniversityRegularTeacherPreparedByTotalService
+             , IStatCardAppService<StatUniversityPartTimeTeacherHourlyFeeViewModel> statCardAppService
             , IReadOnlyAppService<StatUniversityPartTimeTeacherHourlyFeeViewModel> readOnlyReportService
             , IReadOnlyReportModel<StatUniversityPartTimeTeacherHourlyFeeViewModel> formModel
             , StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection DefinitionCollection
-            ) : base(readOnlyReportService, formModel)
+            ) : base(readOnlyReportService, statCardAppService, formModel)
         {
             FormModel.ControllerName = "StatUniversityPartTimeTeacherHourlyFee";
             FormModel.DisplayForm = "_PartialStatUniversityPartTimeTeacherHourlyFeeList";

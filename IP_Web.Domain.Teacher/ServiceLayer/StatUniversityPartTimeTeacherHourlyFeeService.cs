@@ -9,6 +9,9 @@ using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
+using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -77,6 +80,22 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<StatUniversityPartTimeTeacherHourlyFeeViewModel> source, string objectId)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY,x.TEACH_TYPE })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Professor",Total=m.Sum(x => x.PROFESSOR) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Associate_Professor",Total=m.Sum(x => x.ASSOCIATE_PROFESSOR) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Assistant_Professor",Total=m.Sum(x => x.ASSISTANT_PROFESSOR) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Lecturer",Total=m.Sum(x => x.LECTURER) },
+                }).ToList();
+            StatUniversityPartTimeTeacherHourlyFeeCardModel card = new StatUniversityPartTimeTeacherHourlyFeeCardModel(sumList, objectId);
+            card.ReportName = "私立學校兼任教師鐘點費";
+            return card;
         }
     }
 }

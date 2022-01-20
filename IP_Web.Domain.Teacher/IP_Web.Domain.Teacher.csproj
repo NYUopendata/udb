@@ -212,6 +212,7 @@
     <Compile Include="ServiceLayer\ToruCard\StatForeignTeacherCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatPartTimeTeacherCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatRegularTeacherCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\StatUniversityPartTimeTeacherHourlyFeeCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatUniversityTeacherStudentRatioCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\UniversityRegularTeacherClassHourCardModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\MoePrivateUniversityInsideRegularTeacherPayAndRateViewModel.cs" />
