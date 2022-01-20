@@ -195,6 +195,7 @@ namespace OpenData.Controllers
                 new StatCard( "Second","All","School","MoeTuitionsFeesWavier",new string[]{"University" }),
                 new StatCard( "Second","Private","School","SirdDirectorAndSupervisorList",new string[]{"University" }),
                 new StatCard( "Second","All","School","SirdIRWebsiteList",new string[]{"University" }),
+                new StatCard( "First","All","School","SirdSchoolEstablishForeighnLanguageTeaching",new string[]{"University" , "Department", "EduSystem"}),
 
                 new StatCard( "First","Public","Finance","AccountingCashFlowsStatement",new string[]{"University"}),
                 new StatCard( "First","Public","Finance","AccountingTuitionsFeesIncome",new string[]{"University" }),
