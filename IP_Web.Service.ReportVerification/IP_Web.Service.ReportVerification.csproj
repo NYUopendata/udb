@@ -6,7 +6,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{D3E3EDD7-43F6-4164-A647-C2D2226E3682}</ProjectGuid>
     <OutputType>Library</OutputType>
-	<RuntimeIdentifiers>win</RuntimeIdentifiers>
+    <RuntimeIdentifiers>win</RuntimeIdentifiers>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>IP_Web.Service.ReportVerification</RootNamespace>
     <AssemblyName>IP_Web.Service.ReportVerification</AssemblyName>
@@ -49,6 +49,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Commands\AddExpteriseErrorCommand.cs" />
+    <Compile Include="Commands\TeacherExpertiseValidatedCommand.cs" />
+    <Compile Include="Commands\ValidateFinishedCommand.cs" />
     <Compile Include="Interface\IQaOpenDataCurrentStatusService.cs" />
     <Compile Include="Interface\IQaOpenDataStatAuditNotifyService.cs" />
     <Compile Include="Interface\IQaOpendataStatAuditSignatureService.cs" />
@@ -56,6 +59,7 @@
     <Compile Include="Interface\IQaOpenDataStatAuditResultService.cs" />
     <Compile Include="Interface\IQcTeacherExpertiseService.cs" />
     <Compile Include="Interface\IQcTExpertiseErrorService.cs" />
+    <Compile Include="Parameters\QcTeacherExpertiseParameters.cs" />
     <Compile Include="QaOpenDataCurrentStatusService.cs" />
     <Compile Include="QaOpenDataStatAuditNotifyService.cs" />
     <Compile Include="QaOpenDataStatAuditResultService.cs" />

@@ -62,11 +62,11 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
                 if (Parameter.PageSize == 0)
                     Parameter.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
                 FormModel.PageSize = Parameter.PageSize;
+                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
             }
             catch (Exception ex)
             {
@@ -87,9 +87,17 @@ namespace OpenData.Controllers.ReportBase
 
         public IPagination<TViewModel> FilterExecuted(string Parameter)
         {
+            int pageNumber = DefaultPageNumber;
+            int pageSize = DefaultPageSize;
             IEnumerable<TViewModel> FilterData = FilterExecuting(Parameter);
-            IParameterRequest Param = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
-            return FilterData.AsPagination(Param.PageNumber, Param.PageSize);
+            if (string.IsNullOrEmpty(Parameter) is false)
+            {
+                IParameterRequest Param = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+                pageNumber = Param.PageNumber;
+                pageSize = Param.PageSize;
+            }
+
+            return FilterData.AsPagination(pageNumber, pageSize);
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);

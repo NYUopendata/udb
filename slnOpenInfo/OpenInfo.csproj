@@ -2093,6 +2093,7 @@
     <Content Include="Areas\Backend\Views\System\Notice\_PartialNoticeFilter.cshtml" />
     <Content Include="Areas\Backend\Views\System\ComboBoxType\_PartialComboBoxTypeFilter.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatForm\_QaOpenDataStatFormFilter.cshtml" />
+    <Content Include="Areas\Backend\Views\Verification\QcTeacherExpertise\_QcTeacherExpertiseFilter.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.5.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.5.1.js" />

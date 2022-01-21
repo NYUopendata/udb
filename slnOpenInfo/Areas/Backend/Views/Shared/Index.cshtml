@@ -36,7 +36,9 @@
             $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
             $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
             $('#PageSize').val($(this).data('value'));
-            AjaxPageSize();
+            if (Number.isInteger($(this).text())) {
+                AjaxPageSize();
+            }
         });
 
         $(".pagination a").on("click", function (e) {
@@ -108,7 +110,7 @@
         }
     function AjaxFilter() {
 
-                var PrimaryKey = $("#UniversityName").val();
+            var PrimaryKey = $("#UniversityName").val();
                  $.ajax({
             url: '@Url.Action("Filter", Model.ControllerName)',
             data: {
@@ -155,6 +157,11 @@
         }
     function AjaxPaging(page) {
         page = page.split("&");
+
+        if (page.length ==1)
+            pageNumber = 1;
+        else
+            pageNumber = page[1];
         var pageSize = $("#PageSize").val();
         var Filter = $('#Filter').val();
         $.ajax({
@@ -163,7 +170,7 @@
                 //Filter: 1,
                 PageNumber: page[1],
                 PageSize: pageSize,
-                FilterParameters: GetFilterValue(page[1])
+                FilterParameters: GetFilterValue(pageNumber)
             },
             type: "POST",
             cache: true,
