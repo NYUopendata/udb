@@ -38,9 +38,7 @@ namespace OpenData.Controllers
                 Directory.CreateDirectory(filepath);         
             var file =$@"{filepath}\{filename}.{FileType}";
             string contentType = MimeMapping.GetMimeMapping(file);        
-            //string contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-            //Stream stream = new FileStream(filepath, FileMode.Open, FileAccess.Read, FileShare.Read);
-
+          
             return File(file, contentType);          
         }
     }
