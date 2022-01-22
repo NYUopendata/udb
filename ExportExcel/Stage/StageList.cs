@@ -1,7 +1,9 @@
-﻿using System;
+﻿using IP_Web.Domain.Report;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,15 +18,129 @@ namespace ExportExcel.Stage
 
        
         public static List<string> FirstStageReportList()
-        {
-            var check = ConfigurationSettings.AppSettings["Check"];       
+       {
+            var check = ConfigurationSettings.AppSettings["Check"];
+            var exportList = ConfigurationSettings.AppSettings["ExportList"];
             if (check.Equals("Y"))
                 return SingleCheck.ReportList();
+            else if (exportList.Equals("all"))
+                return AllList();
             else
                 return FirstStage110List();
+         
         }
 
-    
+        private static List<string> AllList()
+        {      
+            List<string> ReportList = new List<string>() {
+                //學生
+            "StatStudent",
+            "StatUniversityStudent",
+            "StatGraduateStudent",
+            "StatUniversityGraduateStudent",
+            "SirdCollegeGrandPeople",
+            "SirdGraudatedMasterAndDoctorateThesis",
+            "SirdUniversityGraudatedMasterAndDoctorateThe",
+            "StatOutlandStudent",
+            "StatForeignStudent",
+            "StatStudentOverseasHK",
+            "StatStudentChina",
+            "StatForeignGraduateStudent108",
+            "StatUniversityForeignGraduateStudent108",
+            "StatForeignStudentGroupByIdentity",
+            "SirdProlongedStudyStudent",
+            "SirdContinuingEducationAndExchangeStudent108",
+            "SirdStudySituationInterscholastic",
+            "SirdStudySituationMinor",
+            "SirdStudySituationDoubleMajor",
+            "SirdJointDualDegreeCase108",
+            "SirdJointDualDegreeStudent108",
+            "SirdJointDualTransnationalDegree108",
+            "StatDepartmentRegistrationRate",
+            "StatSystemRegistrationRate",
+            "StatUniversityRegistrationRate",
+            "StatSuspendStudent",
+            "StatUniversitySuspendStudent",
+            "StatDropOutStudent",
+            "StatUniversityDropOutStudent",
+            "SirdUniversityParticipation",
+            "StudbUniversityStudentSchoolAttendanceRate",
+            "SirdUniversityGraudatedMasterAndDoctorateThesis",
+            "SirdUniversityAdjunctAssistant",
+            "SirdUniversityPartTimeStipendSituation",
+            "SirdUniversityAdjunctAssistantPaymentAmount",
+
+            //教職
+            "StatRegularTeacher",
+            "StatUniversityRegularTeacher",
+            "StatPartTimeTeacher",
+            "StatUniversityPartTimeTeacher",
+            "StatForeignTeacher",
+            "StatForeignTeacherUniversity",
+            "SirdRegularTeacherClassHour",
+            "SirdUniversityRegularTeacherClassHour",
+            "StatUniversityTeacherStudentRatio",
+            "StatUniversityRegularTeacherYearRatio",
+            "SirdUniversityFullTeacherLvUpAndRate",
+            "SirdEmplotmentCounselor",
+            "MoePrivateUniversityInsideRegularTeacherPayAndRate",
+            "MoeUniversityOutsideRegularTeacherPayAndRate",
+            "SirdUniversityOutsideTeacherAndRate",
+            "SirdUniversityUnqualifiedAcadDirector",
+            "StatUniversityRegularTeacherPreparedByTotal",
+            "StatUniversityRegularTeacherPreparedByAge",
+            "StatUniversityRegularTeacherPreparedByDegree",
+
+
+            //研究
+            "SirdIndustryCooperativeResearchProjectRatio",
+            "SirdIndustryCooperativeResearchProject",
+            "SirdPatentAndAuthorizedCountRatio",
+            "SirdIntellectualPropertyUse",
+            "SirdRegularTeacherSurveyProjectFunds",
+
+            //財務
+            "AccountingCashFlowsStatement",
+            "AccountingTuitionsFeesIncome",
+            "AccountingBalanceSheet",
+            "AccountingFinanceUrl",
+            "AccountingPublicFinanceRatio",
+            "AccountingPublicFinancialStatusFollowUp",
+            "AccountingPrivateCashFlowsStatement",
+            "AccountingPrivateTuitionsFeesIncome",
+            "AccountingPrivateBalanceSheet",
+            "AccountingPrivateFinanceUrl",
+            "AccountingPrivateFinanceRatio",
+            "AccountingPrivateIncome",
+            "AccountingPrivateCurrentExpenditure",
+            "AccountingPrivateCapitalExpenditures",
+            "AccountingPrivateFinancialStatusFollowUp",
+            "AccountingPrivateBalanceOfPayments",
+            "AccountingPrivateFinanceRatioAndMonitoringIndicator",
+
+            //校務
+            "SirdSchoolFeesChargesStandards",
+            "SirdTuitionTollCollege",
+            "SirdRequiredElectiveSubjectEarn",
+            "SirdGraduateEarn",
+            "SirdCoursesAndRatio",
+            "StatLibary",
+            "StatLibaryBookInforMationFunding",
+            "StatSchoolBuildingsAndArea",
+            "StatStudentDormitory",
+            "StatAccommodationStatus",
+            "SirdAssistancesForStudent",
+            "SirdAssistancesForStudentResource",
+            "MoeTuitionsFeesWavier",
+            "SirdDirectorAndSupervisorList",
+            "SirdIRWebsiteList",
+            "SirdSchoolEstablishForeighnLanguageTeaching",
+
+            };
+
+            return ReportList;
+        }
+
 
         private static List<string> FirstStage110List()
         {
