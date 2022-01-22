@@ -59,7 +59,7 @@ namespace ExportExcel.Report
             //writeLog.Log(DateTime.Now+"-" + ReportID + "||" + ReportName, path);
             IReportExport export = _reportService as IReportExport;
             ReportName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
-            TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_DESC).FirstOrDefault();
+            TableName = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault();
 
             var header = IPContext.SBR_REPORT_DISPLAY_FORM.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.SHEET_HEADER).FirstOrDefault().ToArray();
             MoneyUnit=_reportService.MoneyUnit;
