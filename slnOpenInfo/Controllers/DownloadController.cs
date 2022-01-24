@@ -31,15 +31,20 @@ namespace OpenData.Controllers
         public ActionResult StaticDownload(string ReportID, string FileType)
         {
 
-            var filename = IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault(); 
+            var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
             
-            string filepath = AppDomain.CurrentDomain.BaseDirectory + @"Download\staticFile";
+            string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\{FileType}\";
             if (!Directory.Exists(filepath))
                 Directory.CreateDirectory(filepath);         
-            var file =$@"{filepath}\{filename}.{FileType}";
-            string contentType = MimeMapping.GetMimeMapping(file);        
-          
-            return File(file, contentType);          
+            var file =$@"{filepath}\{filename}";
+            string contentType = MimeMapping.GetMimeMapping(file);
+
+            if (!System.IO.File.Exists(file))
+                return Content("檔案不存在，請與管理者連絡確認");
+            else
+                return File(file, contentType, filename);
+
+
         }
     }
 }
