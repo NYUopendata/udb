@@ -1,4 +1,5 @@
 ﻿using GemBox.Spreadsheet;
+using IP_Web.Domain.Report;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -14,6 +15,11 @@ namespace ExportExcel.ExcelObject
 {
     public static class GemboxeExportExcel
     {	
+		public static List<string> FileTypeList()
+        {
+			var typelist = new List<string>() { "xlsx", "ods", "csv" };
+			return typelist;
+        }
 			/// <summary>
 			/// IEnumeralbe Export 
 			/// </summary>
@@ -230,9 +236,8 @@ namespace ExportExcel.ExcelObject
 
 			}
 
-		public static void EntityToExcel_IPService<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string ExportFolder,string MoneyUnit)
-		{
-			string FileType = "xlsx";
+		public static void EntityToExcel_IPService<T>(this IEnumerable<T> enum_Object, string[] sheet_header, string[] columnList, string Table_Name, string[] Statistical, string ExportFolder,string MoneyUnit,string FileType)
+		{			
 			var path = ConfigurationSettings.AppSettings["ExportPath"];
 			var save_path = path + @"\" + ExportFolder + @"\";
 
@@ -243,37 +248,38 @@ namespace ExportExcel.ExcelObject
 			try
 			{
 				ExportFile = exportData.EntityToExcel(sheet_header, columnList, Statistical, FileType, MoneyUnit);
+			
 			}
 			catch (Exception ex)
 			{
 				var error = ex.Message;
 			}
 
-			switch (FileType)
-			{
-				case "xlsx":
-					fileType = SaveOptions.XlsxDefault;
-					break;
+            switch (FileType)
+            {
+                case "xlsx":
+                    fileType = SaveOptions.XlsxDefault;
+                    break;
 
-				case "ods":
-					fileType = SaveOptions.OdsDefault;
-					break;
+                case "ods":
+                    fileType = SaveOptions.OdsDefault;
+                    break;
 
-				case "csv":
-					CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
-					csvCustom.Encoding = new UTF8Encoding(false);
-					fileType = csvCustom;
-					break;
+                case "csv":
+                    CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
+                    csvCustom.Encoding = new UTF8Encoding(false);
+                    fileType = csvCustom;
+                    break;
 
-				default:
-					fileType = SaveOptions.XlsxDefault;
-					break;
-			}
+                default:
+                    fileType = SaveOptions.XlsxDefault;
+                    break;
+            }
 
 
-			System.IO.Directory.CreateDirectory(save_path);
+            System.IO.Directory.CreateDirectory(save_path);
 
-			ExportFile.Save(save_path + Table_Name + ".xlsx");
+			ExportFile.Save(save_path + Table_Name + $@".{FileType}");
 
 		}
 

@@ -41,6 +41,7 @@ namespace ExportExcel.Report
         private string DataStatus { get; set; }
         private bool IsAudit { get; set; }
         private string MoneyUnit { get; set; } = "";
+        private string FileType { get; set; } = "xlsx";
 
         public Research(bool _isExportAll)
         {
@@ -66,17 +67,12 @@ namespace ExportExcel.Report
         }
         public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
         {
-            Thread thread;
             if (isExportAll)
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "AllReports", MoneyUnit));
-            // thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
+                foreach (var filetype in ExcelObject.GemboxeExportExcel.FileTypeList())
+                    Config.ProcessingThread(new Thread(() => ExcelObject.GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, $@"AllReports\{filetype}", MoneyUnit, filetype)));
+
             else
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit));
-            Config.ProcessingThread(thread);
-            //if (isExportAll)
-            //    await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-            //else
-            //    await Task.Run(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+                Config.ProcessingThread(new Thread(() => ExcelObject.GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit, FileType)));
         }
 
         public void ListExport(List<string> ReportList, bool isAll)

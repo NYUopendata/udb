@@ -42,6 +42,7 @@ namespace ExportExcel.Report
         private string DataStatus { get; set; }
         private bool IsAudit { get; set; }
         private string MoneyUnit { get; set; } = "";
+        private string FileType { get; set; } = "xlsx";
 
         public Student(bool _isExportAll)
         {
@@ -71,22 +72,19 @@ namespace ExportExcel.Report
         }
         static SemaphoreSlim semLim = new SemaphoreSlim(3);
 
-        public void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
-        {         
-            Thread thread;
-            if (isExportAll)
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "AllReports", MoneyUnit));
-           // thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, "ALL"));
-            else
-                thread = new Thread(() => GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit));
-                //thread = new Thread(() => GemboxeExportExcel.EntityToExcel(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder));
+        public void ProcessThread(Thread thread)
+        {
             Config.ProcessingThread(thread);
-            //writeLog.Log($"線程  {Thread.CurrentThread.ManagedThreadId.ToString()}開始執行", path);
-            //Console.WriteLine("線程" + Thread.CurrentThread.ManagedThreadId.ToString() + "開始執行");
-            ////Thread.Sleep(2000);
-            //writeLog.Log($"線程  {Thread.CurrentThread.ManagedThreadId.ToString()}執行完畢", path);          
-            //semLim.Release();
+        }
 
+        public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
+        {
+            if (isExportAll)
+                foreach (var filetype in ExcelObject.GemboxeExportExcel.FileTypeList())
+                    Config.ProcessingThread(new Thread(() => ExcelObject.GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, $@"AllReports\{filetype}", MoneyUnit, filetype)));
+
+            else
+                Config.ProcessingThread(new Thread(() => ExcelObject.GemboxeExportExcel.EntityToExcel_IPService(FilterData, SheetHeader, SheetColumn, TableName, StatisticalDefinition, folder, MoneyUnit, FileType)));
         }
 
 

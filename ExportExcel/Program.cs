@@ -186,7 +186,7 @@ namespace ExportExcel
             foreach (var item in QA_STATUS)
 			{
                 var path = "";
-				GemboxeExportExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
+                ExcelObject.GemboxeExportExcel.WriteLogFile(item.STAT_UNIVERSITY_ID + ":" + item.UNIVERSITY_CHT_NAME, Logpath);
                 if (item.UNIVERSITY_TYPE != null)
                 {
                     if (item.UNIVERSITY_TYPE.Equals("Reg") || item.UNIVERSITY_TYPE.Equals("Rel"))
@@ -197,15 +197,15 @@ namespace ExportExcel
 				folder = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
 				tableName = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
 
-				ExportFile = GemboxeExportExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn,tableName, folder, path);
+				ExportFile = ExcelObject.GemboxeExportExcel.EntityToExcel(FilterData.Where(x => x.STAT_UNIVERSITY_ID == item.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, tableName, folder, path);
 
-				//new ExportReportALL().export(folder);
+                //new ExportReportALL().export(folder);
 
 
-				GemboxeExportExcel.WriteLogFile(path+"："+item.UNIVERSITY_TYPE+""+item.UNIVERSITY_CHT_NAME, Logpath);
+                ExcelObject.GemboxeExportExcel.WriteLogFile(path + "：" + item.UNIVERSITY_TYPE+""+ item.UNIVERSITY_CHT_NAME, Logpath);
               
 			}
-			ExportFile = GemboxeExportExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
+			ExportFile = ExcelObject.GemboxeExportExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
 
 			System.Windows.MessageBox.Show("匯出完成");
 		}
