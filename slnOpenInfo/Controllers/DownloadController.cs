@@ -31,10 +31,9 @@ namespace OpenData.Controllers
 
         [LogActionFilterAttribute(UserID = "StaticFile")]
         public ActionResult StaticDownload(string ReportID, string FileType)
-        {
-
+        {         
             var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
-            
+            ViewData["fileName"] = filename;
             string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\{FileType}\";
             if (!Directory.Exists(filepath))
                 Directory.CreateDirectory(filepath);         
