@@ -7,6 +7,7 @@ using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Report;
 using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
+using OpenData.ActionFilter;
 using OpenData.Models;
 
 namespace OpenData.Controllers
@@ -27,7 +28,8 @@ namespace OpenData.Controllers
 
             return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pdf" };
         }
- 
+
+        [LogActionFilterAttribute(UserID = "StaticFile")]
         public ActionResult StaticDownload(string ReportID, string FileType)
         {
 
