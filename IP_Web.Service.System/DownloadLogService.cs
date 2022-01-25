@@ -95,14 +95,9 @@ namespace IP_Web.Service.System
         public IResult AddtDownloadlog(string userId, string userIp ,string host_ip,string event_id, string fileName)
         {
           
-            DownloadLogViewModel downloadViewModel = new DownloadLogViewModel();
-            ReportDisplayService reportDisplay = new ReportDisplayService("OpenDataHistorical");
-
-            var historicalData = reportDisplay.GetAll().Where(x => x.REPORT_ID.Contains(fileName.Split('.')[0])).FirstOrDefault();
-
+            DownloadLogViewModel downloadViewModel = new DownloadLogViewModel();     
             DownloadLogService downloadService = new DownloadLogService();
-
-         
+                    
 
             bool isTesting = Convert.ToBoolean(ConfigurationSettings.AppSettings["TestingStage"]);
 
@@ -113,6 +108,8 @@ namespace IP_Web.Service.System
 
             if (userId.Contains("Historical"))
             {
+                ReportDisplayService reportDisplay = new ReportDisplayService("OpenDataHistorical");
+                var historicalData = reportDisplay.GetAll().Where(x => x.REPORT_ID.Contains(fileName.Split('.')[0])).FirstOrDefault();
                 downloadViewModel.EVENT_NAME = historicalData.REPORT_NAME;
                 downloadViewModel.EVENT_ID = $@"{event_id}/{historicalData.REPORT_ID}";
             }
