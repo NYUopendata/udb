@@ -1,7 +1,12 @@
 ﻿
 @using OpenData.Models;
 @using OpenData.Models.ViewModel
+@using System.Configuration
 @model DetailReportListViewModel
+
+@{
+    bool StaticFile = Convert.ToBoolean(ConfigurationSettings.AppSettings["StaticFile"]);
+}
 <div class="bordered-tab-contents ">
     <div class="CustomizePanel-Heading">
         <ul id="Query_Tab" class="nav nav-pills">
@@ -17,177 +22,245 @@
 
 
     <div class="tab-content">
-      
-                <div id="Private_List" class="tab-pane fade ">
 
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">表冊名稱</th>
-                                    @*<th class="text-center">收集時間</th>*@
-                                    <th class="text-center">	.xlsx</th>
-                                    <th class="text-center">.ods</th>
-                                    <th class="text-center">.csv (UTF-8)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var report in Model.ReportList)
+        <div id="Private_List" class="tab-pane fade ">
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                    <thead>
+                        <tr>
+                            <th class="text-center">表冊名稱</th>
+                            @*<th class="text-center">收集時間</th>*@
+                            <th class="text-center">	.xlsx</th>
+                            <th class="text-center">.ods</th>
+                            <th class="text-center">.csv (UTF-8)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in Model.ReportList)
+                        {
+                            if (report.REPORT_ID.Contains("Private"))
+                            {
+                                if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
                                 {
-                                    if (report.REPORT_ID.Contains("Private"))
+                                    if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                     {
-                                        if (report.DEPLAY_ON_OPENDATA == "Current" ) //未登入顯示限制開放表冊
+                                        <tr>
+                                            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                            @*<td>@report.COLLECTION_TIME</td>*@
+                                            <td headers="xlsx" class="text-center"></td>
+                                            <td headers="ods" class="text-center"></td>
+                                            <td headers="csv" class="text-center"></td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                    <tr>
+                        <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                        @*<td>@report.COLLECTION_TIME</td>*@
+                        @if (StaticFile)
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-success"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "xlsx",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為EXCEL檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                </button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-primary"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "ods",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為ods檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                </button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-warning"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "csv",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為csv檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                </button>
+                            </td>
+                        }
+                        else
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
+                            </td>
+                        }
+
+                    </tr>
+                                    }
+                                }
+                                else if (report.DEPLAY_ON_OPENDATA == "Test")
+                                {
+                                    if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                                    {
+                                        if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                         {
-                                            if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
-                                            {
-                                                <tr>
-                                                    <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                    @*<td>@report.COLLECTION_TIME</td>*@
-                                                    <td headers="xlsx" class="text-center"></td>
-                                                    <td headers="ods" class="text-center"></td>
-                                                    <td headers="csv" class="text-center"></td>
-                                                </tr>
-                                            }
-                                            else
-                                            {
-                                                <tr>
-                                                    <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                    @*<td>@report.COLLECTION_TIME</td>*@
-                                                    <td headers="xlsx" class="text-center">
-                                                        <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
-                                                    </td>
-                                                    <td headers="ods" class="text-center">
-                                                        <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
-                                                    </td>
-                                                    <td headers="csv" class="text-center">
-                                                        <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
-                                                    </td>
-                                                </tr>
-                                            }
+                                            <tr>
+                                                <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                                @*<td>@report.COLLECTION_TIME</td>*@
+                                                <td headers="xlsx" class="text-center"></td>
+                                                <td headers="ods" class="text-center"></td>
+                                                <td headers="csv" class="text-center"></td>
+                                            </tr>
                                         }
-                                        else if (report.DEPLAY_ON_OPENDATA == "Test" )
+                                        else
                                         {
-                                            if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
-                                            {
-                                                if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
-                                                {
-                                                    <tr>
-                                                        <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                        @*<td>@report.COLLECTION_TIME</td>*@
-                                                        <td headers="xlsx" class="text-center"></td>
-                                                        <td headers="ods" class="text-center"></td>
-                                                        <td headers="csv" class="text-center"></td>
-                                                    </tr>
-                                                }
-                                                else
-                                                {
-                                                    <tr>
-                                                        <td><a href="@Url.Action("Index",  report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                        @*<td>@report.COLLECTION_TIME</td>*@
-                                                        <td headers="xlsx" class="text-center">
-                                                            <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
-                                                        </td>
-                                                        <td headers="ods" class="text-center">
-                                                            <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
-                                                        </td>
-                                                        <td headers="csv" class="text-center">
-                                                            <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
-                                                        </td>
-                                                    </tr>
-                                                }
-                                            }
+                    <tr>
+                        <td><a href="@Url.Action("Index",  report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                        @*<td>@report.COLLECTION_TIME</td>*@
+                        @if (StaticFile)
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-success"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "xlsx",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為EXCEL檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .xlsx
+                                </button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-primary"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "ods",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為ods檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .ods
+                                </button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button type="button"
+                                        class="btn  btn-warning"
+                                        onclick="location.href='@Url.Action("StaticDownload","Download", new { FileType = "csv",  ReportID= report.REPORT_ID })'"
+                                        data-poptitle="[下載 匯出為csv檔案格式] "
+                                        data-callback="applyCallback">
+                                    <i class="fa fa-download" aria-hidden="true"></i> .csv
+                                </button>
+                            </td>
+                        }
+                        else
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
+                            </td>
+                        }
+
+                    </tr>
                                         }
                                     }
                                 }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-        
-                <div id="Public_List" class="tab-pane fade in active">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">表冊名稱</th>
-                                    @*<th class="text-center">收集時間</th>*@
-                                    <th class="text-center">	.xlsx</th>
-                                    <th class="text-center">.ods</th>
-                                    <th class="text-center">.csv (UTF-8)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var report in Model.ReportList)
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Public_List" class="tab-pane fade in active">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                    <thead>
+                        <tr>
+                            <th class="text-center">表冊名稱</th>
+                            @*<th class="text-center">收集時間</th>*@
+                            <th class="text-center">	.xlsx</th>
+                            <th class="text-center">.ods</th>
+                            <th class="text-center">.csv (UTF-8)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in Model.ReportList)
+                        {
+                            if (!report.REPORT_ID.Contains("Private"))
+                            {
+                                if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
                                 {
-                                    if (!report.REPORT_ID.Contains("Private"))
+                                    if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                     {
-                                        if (report.DEPLAY_ON_OPENDATA == "Current" ) //未登入顯示限制開放表冊
+                                        <tr>
+                                            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                            @*<td>@report.COLLECTION_TIME</td>*@
+                                            <td headers="xlsx" class="text-center"></td>
+                                            <td headers="ods" class="text-center"></td>
+                                            <td headers="csv" class="text-center"></td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                            @*<td>@report.COLLECTION_TIME</td>*@
+                                            <td headers="xlsx" class="text-center">
+                                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
+                                            </td>
+                                            <td headers="ods" class="text-center">
+                                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
+                                            </td>
+                                            <td headers="csv" class="text-center">
+                                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else if (report.DEPLAY_ON_OPENDATA == "Test")
+                                {
+                                    if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                                    {
+                                        if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
                                         {
-                                            if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
-                                            {
-                                                <tr>
-                                                    <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                    @*<td>@report.COLLECTION_TIME</td>*@
-                                                    <td headers="xlsx" class="text-center"></td>
-                                                    <td headers="ods" class="text-center"></td>
-                                                    <td headers="csv" class="text-center"></td>
-                                                </tr>
-                                            }
-                                            else
-                                            {
-                                                <tr>
-                                                    <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                    @*<td>@report.COLLECTION_TIME</td>*@
-                                                    <td headers="xlsx" class="text-center">
-                                                        <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
-                                                    </td>
-                                                    <td headers="ods" class="text-center">
-                                                        <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
-                                                    </td>
-                                                    <td headers="csv" class="text-center">
-                                                        <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
-                                                    </td>
-                                                </tr>
-                                            }
+                                            <tr>
+                                                <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                                @*<td>@report.COLLECTION_TIME</td>*@
+                                                <td headers="xlsx" class="text-center"></td>
+                                                <td headers="ods" class="text-center"></td>
+                                                <td headers="csv" class="text-center"></td>
+                                            </tr>
                                         }
-                                        else if (report.DEPLAY_ON_OPENDATA == "Test" )
+                                        else
                                         {
-                                            if ( User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
-                                            {
-                                                if (report.REPORT_NAME.Contains("近3年"))//近3年數據不匯出
-                                                {
-                                                    <tr>
-                                                        <td><a href="@Url.Action("Index", report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                        @*<td>@report.COLLECTION_TIME</td>*@
-                                                        <td headers="xlsx" class="text-center"></td>
-                                                        <td headers="ods" class="text-center"></td>
-                                                        <td headers="csv" class="text-center"></td>
-                                                    </tr>
-                                                }
-                                                else
-                                                {
-                                                    <tr>
-                                                        <td><a href="@Url.Action("Index",  report.REPORT_ID)", title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                                                        @*<td>@report.COLLECTION_TIME</td>*@
-                                                        <td headers="xlsx" class="text-center">
-                                                            <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
-                                                        </td>
-                                                        <td headers="ods" class="text-center">
-                                                            <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
-                                                        </td>
-                                                        <td headers="csv" class="text-center">
-                                                            <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
-                                                        </td>
-                                                    </tr>
-                                                }
-                                            }
+                                            <tr>
+                                                <td><a href="@Url.Action("Index",  report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                                                @*<td>@report.COLLECTION_TIME</td>*@
+                                                <td headers="xlsx" class="text-center">
+                                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</button>
+                                                </td>
+                                                <td headers="ods" class="text-center">
+                                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</button>
+                                                </td>
+                                                <td headers="csv" class="text-center">
+                                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</button>
+                                                </td>
+                                            </tr>
                                         }
                                     }
                                 }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
 
