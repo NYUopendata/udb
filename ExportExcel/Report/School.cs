@@ -180,7 +180,8 @@ namespace ExportExcel.Report
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
-                FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
