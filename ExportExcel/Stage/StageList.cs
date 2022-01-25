@@ -90,6 +90,7 @@ namespace ExportExcel.Stage
             "StatUniversityRegularTeacherPreparedByTotal",
             "StatUniversityRegularTeacherPreparedByAge",
             "StatUniversityRegularTeacherPreparedByDegree",
+            "StatUniversityPartTimeTeacherHourlyFee",
 
 
             //研究
