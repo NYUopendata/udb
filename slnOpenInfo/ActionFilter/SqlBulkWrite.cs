@@ -1,4 +1,5 @@
 ﻿using Infrastructure.Helper.Log;
+using IP_Web.Domain.Report;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -76,7 +77,7 @@ namespace OpenData.ActionFilter
                                 for (int i = 0; i < dr.ItemArray.Length; i++)
                                 {
                                     Debug.WriteLine($@"{dr.Table.Columns[i].ColumnName}:{dr[i]}");
-                                    SaveToCSV(dt, $@"{ErrorImportPath}\{DateTime.Now.ToString("yyy-MM-dd")}.csv");
+                                    Export.SaveToCSV(dt, $@"{ErrorImportPath}\{DateTime.Now.ToString("yyy-MM-dd")}.csv");
                                 }
                             }
 
@@ -89,32 +90,6 @@ namespace OpenData.ActionFilter
                 }                
             }  
     }
-        public void SaveToCSV(DataTable dt, string FilePath)
-        {
-            string data = "";
-            StreamWriter wr = new StreamWriter(FilePath, false, System.Text.Encoding.Default);
-            foreach (DataColumn column in dt.Columns)
-            {
-                data += column.ColumnName + ",";
-            }
-            data += "\n";
-            wr.Write(data);
-            data = "";
-
-            foreach (DataRow row in dt.Rows)
-            {
-                foreach (DataColumn column in dt.Columns)
-                {
-                    data += row[column].ToString().Trim() + ",";
-                }
-                data += "\n";
-                wr.Write(data);
-                data = "";
-            }
-            data += "\n";
-
-            wr.Dispose();
-            wr.Close();
-        }
+        
     }
 }

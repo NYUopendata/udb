@@ -5,7 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 
-namespace OpenData.ActionFilter
+namespace IP_Web.Domain.Report
 {
     public static class ListToDataTabe
     {

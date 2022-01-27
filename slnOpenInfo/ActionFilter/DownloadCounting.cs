@@ -39,8 +39,8 @@ namespace OpenData.ActionFilter
         public static void QueueImport(DownloadLogViewModel downloadLog)
         {         
             Increment();
-            var count = 3;
-            int counting = DownloadCounting.count;
+            var Queuecount = 10;
+            int counting = count;
 
             Stopwatch sw = new Stopwatch();
             sw.Reset();
@@ -48,7 +48,7 @@ namespace OpenData.ActionFilter
 
             LogList.Add(downloadLog);
 
-            if (counting > count)
+            if (counting > Queuecount)
             {               
                 new SqlBulkWrite().Import(LogList);
                 LogList.Clear();
