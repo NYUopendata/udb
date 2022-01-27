@@ -45,7 +45,7 @@ namespace OpenData.ActionFilter
 			downloadLog.ACTIVE = "Y";
 			downloadLog.HOST_IP = host_ip;
 
-			DownloadCounting.Writelog(downloadLog);
+			DownloadCounting.QueueImport(downloadLog);
 		}
 
 	}
