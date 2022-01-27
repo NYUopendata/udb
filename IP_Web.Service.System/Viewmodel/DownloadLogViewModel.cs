@@ -30,7 +30,7 @@ namespace IP_Web.Service.System.ViewModel
 		public string HOST_IP { get; set; }
 
 
-		public IEnumerable<DownloadLogViewModel> DownloadLogList { get; set; }		
+		//public List<DownloadLogViewModel> DownloadLogList { get; set; }		
 
 	}
 }

@@ -68,7 +68,7 @@ namespace Infrastructure.Helper.Log
                 DateTime date = DateTime.Now;
                 //string webpath = Server.MapPath("~/Temp");
 
-                string contentRootPath = contentRootPath = AppDomain.CurrentDomain.BaseDirectory;
+                string contentRootPath = AppDomain.CurrentDomain.BaseDirectory;
                 string todaytime = date.ToString("yyyy/MM/dd HH:mm:ss");
                 string today = date.ToString("yyy-MM-dd");
                 string path = ExportPath + @"\Log\";

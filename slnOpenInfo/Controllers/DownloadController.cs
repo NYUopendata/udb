@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web.Mvc;
+using Infrastructure.Helper.Log;
 using IP_Web.DataAccess.IP;
 using IP_Web.Domain.Report;
 using IP_Web.Service.ReportBase;
@@ -15,6 +16,7 @@ namespace OpenData.Controllers
     public class DownloadController : Controller
     {
         private IPEntities IPContext = new IPEntities();
+        public int clickCount = 0;
 
         // GET: Download
         public ActionResult StartDownload(string ClassName, string FileName)
@@ -29,9 +31,9 @@ namespace OpenData.Controllers
             return new ExcelResult { Path = Path, FileName = FileName, ContentType = "pdf" };
         }
 
-        [LogActionFilterAttribute(UserID = "StaticFile")]
+        [LogDownloadFilterAttribute(UserID = "Guest")]
         public ActionResult StaticDownload(string ReportID, string FileType)
-        {         
+        {                
             var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
             ViewData["fileName"] = filename;
             string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\{FileType}\";
@@ -45,6 +47,7 @@ namespace OpenData.Controllers
             else
                 return File(file, contentType, filename);
 
+           
 
         }
     }

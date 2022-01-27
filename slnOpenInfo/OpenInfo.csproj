@@ -272,9 +272,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ActionFilter\ActionTimeAttribute.cs" />
+    <Compile Include="ActionFilter\DownloadCounting.cs" />
     <Compile Include="ActionFilter\CreateMenuAttribute.cs" />
+    <Compile Include="ActionFilter\ListToDataTabe.cs" />
     <Compile Include="ActionFilter\LogActionDebugAttribute.cs" />
     <Compile Include="ActionFilter\LogActionFilterAttribute.cs" />
+    <Compile Include="ActionFilter\LogDownloadFilterAttribute.cs" />
+    <Compile Include="ActionFilter\SqlBulkWrite.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\IdentityConfig.cs" />
