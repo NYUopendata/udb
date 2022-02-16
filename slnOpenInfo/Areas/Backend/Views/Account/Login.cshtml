@@ -1,8 +1,13 @@
 ﻿@using OpenData.Models
+@using System.Configuration
 @model LoginViewModel
+
+
 @{
     Layout = "~/Views/Shared/_Layout_Login.cshtml";
     ViewBag.Title = "登入";
+    string AlertMessage = ConfigurationSettings.AppSettings["AlertMessage"];
+    bool LoginAlert = Convert.ToBoolean(ConfigurationSettings.AppSettings["LoginAlert"]);
 }
 
 
@@ -77,7 +82,10 @@
 }
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    @if (LoginAlert)
+    {
+        <script>alert('@AlertMessage')</script>
+    }
 
-    <script>alert('因應國立雲林科技大學「高壓設施配電調整」作業，本檢核平臺將配合於12/17(五)17:00至12/20(一)9:00期間暫停運作。造成不便，敬請見諒。')   </script>
 }
 
