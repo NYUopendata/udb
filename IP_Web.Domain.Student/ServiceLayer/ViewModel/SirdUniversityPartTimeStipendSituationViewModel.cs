@@ -33,35 +33,35 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "人數")]
         public int PART_TIME_LEARN_COUNT { get; set; }
         [Display(Name = "金額")]
-        public int PART_TIME_LEARN_NT { get; set; }
+        public decimal PART_TIME_LEARN_NT { get; set; }
         [Display(Name = "時數")]
         public decimal PART_TIME_LEARN_HOUR { get; set; }
 
         [Display(Name = "人數")]
         public int PART_TIME_LABOR_COUNT { get; set; }
         [Display(Name = "金額")]
-        public int PART_TIME_LABOR_NT { get; set; }
+        public decimal PART_TIME_LABOR_NT { get; set; }
         [Display(Name = "時數")]
         public decimal PART_TIME_LABOR_HOUR { get; set; }
 
         [Display(Name = "人數")]
         public int PART_TIME_APPEND_COUNT { get; set; }
         [Display(Name = "金額")]
-        public int PART_TIME_APPEND_NT { get; set; }
+        public decimal PART_TIME_APPEND_NT { get; set; }
         [Display(Name = "時數")]
         public decimal PART_TIME_APPEND_HOUR { get; set; }
 
         [Display(Name = "人數")]
         public int LIFE_LEARN_COUNT { get; set; }
         [Display(Name = "金額")]
-        public int LIFE_LEARN_NT { get; set; }
+        public decimal LIFE_LEARN_NT { get; set; }
         [Display(Name = "時數")]
         public decimal LIFE_LEARN_HOUR { get; set; }
 
         [Display(Name = "人數")]
         public int LIFE_APPEND_COUNT { get; set; }
         [Display(Name = "金額")]
-        public int LIFE_APPEND_NT { get; set; }
+        public decimal LIFE_APPEND_NT { get; set; }
         [Display(Name = "時數")]
         public decimal LIFE_APPEND_HOUR { get; set; }
 
