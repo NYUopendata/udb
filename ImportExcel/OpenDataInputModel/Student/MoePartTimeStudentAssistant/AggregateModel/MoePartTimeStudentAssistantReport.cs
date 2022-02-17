@@ -19,7 +19,7 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Agg
 
         public MoePartTimeStudentAssistantReport()
         {
-
+            _datas = new List<MoePartTimeStudentAssistant>();
         }
 
         public void AddData(MoePartTimeStudentAssistant entity) => _datas.Add(entity);

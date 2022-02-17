@@ -60,8 +60,8 @@ namespace ImportExcel.OpenData.Student
                     foreach(var salary in avg.Salaries)
                     {
                         DataRow dr = insertDataTable.NewRow();
-                        dr["STUDENT_ASSISTANT_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                        dr["STUDENT_ASSISTANT_SERIAL_KEY"] = 1;
+                        dr["ASSISTANT_IMPLEMENTATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                        dr["ASSISTANT_IMPLEMENTATION_SERIAL_KEY"] = 1;
                         dr["YEAR"] = data.Year;
                         dr["DATA_SOURCE"] = data.DataSource;
                         dr["UNIVERSITY_KEY"] = data.UniversityKey;

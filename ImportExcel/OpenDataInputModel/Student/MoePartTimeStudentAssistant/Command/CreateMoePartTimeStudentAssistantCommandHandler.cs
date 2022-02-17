@@ -20,7 +20,9 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Com
         {
             MoePartTimeStudentAssistant data = new MoePartTimeStudentAssistant();
             data.Year = request.Year;
+            data.DataSource = "MOE";
             data.UniversityId = request.UniversityId;
+            data.UniversityKey = request.UniversityKey;
             data.UniversityName = request.UniversityName;
             data.AddEmploymentStituation("AWARD", int.Parse(request.Award));
             data.AddEmploymentStituation("LABOR", int.Parse(request.Labor));
