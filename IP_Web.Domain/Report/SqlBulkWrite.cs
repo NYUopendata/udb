@@ -45,7 +45,7 @@ namespace IP_Web.Domain.Report
             sqlBulkCopy.ColumnMappings.Add("EVENT_ID", "EVENT_ID");
             sqlBulkCopy.ColumnMappings.Add("HOST_IP", "HOST_IP");
 
-            sqlBulkCopy.DestinationTableName = "dbo.SYS_DOWNLOAD_TEST_LOG";
+            sqlBulkCopy.DestinationTableName = "dbo.SYS_DOWNLOAD_LOG";
         }
                   
     
