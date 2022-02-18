@@ -73,15 +73,15 @@ namespace ImportExcel.OpenData.Student
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Sum(x=>x.ImplementationList.Count()));
             DataTable insertDataTable = Data();
-            insertDataTable.TableName = "MOE_PART_TIME_STUDENT_ASSISTANT";
+            insertDataTable.TableName = "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION";
             int i = 0;
             foreach (var data in dataList)
             {
                 foreach (var impl in data.ImplementationList)
                 {
                     DataRow dr = insertDataTable.NewRow();
-                    dr["STUDENT_ASSISTANT_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    dr["STUDENT_ASSISTANT_SERIAL_KEY"] = 1;
+                    dr["ASSISTANT_IMPLEMENTATION_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
+                    dr["ASSISTANT_IMPLEMENTATION_SERIAL_KEY"] = 1;
                     dr["YEAR"] = data.Year;
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = data.UniversityKey;
