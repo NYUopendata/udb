@@ -16,7 +16,8 @@ using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
-    public class SirdSchoolEstablishForeighnLanguageTeachingService : ReadOnlyReportService<SirdSchoolEstablishForeighnLanguageTeachingViewModel, OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW>, ISirdSchoolEstablishForeighnLanguageTeachingService
+    public class SirdSchoolEstablishForeighnLanguageTeachingService : ReadOnlyReportService<SirdSchoolEstablishForeighnLanguageTeachingViewModel, OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW>
+        , ISirdSchoolEstablishForeighnLanguageTeachingService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
@@ -78,6 +79,10 @@ namespace IP_Web.Domain.School.ServiceLayer
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
                     AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
+                if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
+                    AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    AddCondition(x => x.SYSTEM_ID.Equals(parameters.EduSystemId));
                 if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                     AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
             }
@@ -87,7 +92,19 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdSchoolEstablishForeighnLanguageTeachingViewModel> source, string objectId)
         {
-            throw new System.NotImplementedException();
+            var sumList = source
+               .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+               .SelectMany(m => new List<OpenDataSampleData>()
+               {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Native",Total=m.Sum(x => x.DOMESTIC_STUDENT_COUNT) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Foreign",Total=m.Sum(x => x.FOREIGN_STUDENT_COUNT) },
+               }).ToList();
+            SirdSchoolEstablishForeighnLanguageTeachingCardModel card = new SirdSchoolEstablishForeighnLanguageTeachingCardModel(sumList, objectId);
+            card.ReportName = "學校開設全外語授課之院、系所、學位學程";
+            card.UnitOfMeasurement = "人數";
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Native")), objectId, "本國學生", "人");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Foreign")), objectId, "境外學生", "人");
+            return card;
         }
     }
 }
