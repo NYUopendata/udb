@@ -13,6 +13,9 @@ using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using System.Collections.Generic;
+using IP_Web.Service.ReportVerification.Interface;
+using OpenData.Models;
+using IP_Web.Service.ReportVerification.Commands;
 
 namespace OpenData.Areas.Backend.Controllers.System
 {
@@ -20,11 +23,16 @@ namespace OpenData.Areas.Backend.Controllers.System
     public class SwipEntityController : MasterBaseController<SwipEntityViewModel, SWIP_ENTITY, ISwipEntity>
     {
         private readonly ISwipEntityService _swipEntityService;
+        private readonly IQcTeacherExpertiseService _qcTeacherExpertise;
 
-        public SwipEntityController(ISwipEntityService swipEntityService)
+        public SwipEntityController(
+            ISwipEntityService swipEntityService
+            ,IQcTeacherExpertiseService qcTeacherExpertise
+            )
             : base(swipEntityService)
         {
             _swipEntityService = swipEntityService;
+            _qcTeacherExpertise = qcTeacherExpertise;
             FormModel.FormName = "學校DIP資料設定";
             FormModel.ControllerName = "SwipEntity";
             FormModel.DisplayForm = "_SwipEntityList";
@@ -100,19 +108,10 @@ namespace OpenData.Areas.Backend.Controllers.System
 
         public ActionResult Close(FormDataRequest Parameter)
         {
-            SwipEntityViewModel targetObject = _swipEntityService.GetSingle(Parameter.PrimaryKey);
-            if (targetObject.PLAN_COUNT != targetObject.FINISH_COUNT)
-            {
-                Result systemResult = new Result();
-                systemResult.InnerResults.Add(new Result { Success = false, Level = ResultLevel.Warning, Messages = "尚未檢核完成" });
-                return PartialView("_MessageBox", systemResult);
-            }
-
-            targetObject.ENTITY_STATUS = "Finish";
-            targetObject.TRX_MODE = FormMode.Modify.ToString();
-            targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
-            targetObject.LOCAL_HOST_NAME = Request.Url.Host;
-            IResult result = _swipEntityService.Update(targetObject);
+            var command = new ValidateFinishedCommand(Parameter.PrimaryKey, HttpContext.User.GetUserKey(), Request.UserHostAddress, Request.Url.Host);
+            var result= _qcTeacherExpertise.ValidateFinished(command);
+            if(result.Success is false)
+                return PartialView("_MessageBox", result);
             return RedirectToAction("Index", Parameter.PageNumber);
         }
     }

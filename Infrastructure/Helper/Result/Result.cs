@@ -53,5 +53,12 @@ namespace Infrastructure.Helper.Result
             Success = success;
             InnerResults = new List<IResult>();
         }
+
+        public void Add(IResult result)
+        {
+            if (result.Success == false)
+                Success = false;
+            InnerResults.Add(result);
+        }
     }
 }

@@ -12,6 +12,8 @@ using System.Linq.Expressions;
 using IP_Web.Domain.Service.Report;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
+using IP_Web.Service.ReportVerification.Commands;
+using IP_Web.Service.System.Interface;
 
 namespace IP_Web.Service.ReportVerification
 {
@@ -93,6 +95,25 @@ namespace IP_Web.Service.ReportVerification
                                   TRX_USER_NAME = u.USER_NAME,
                               };
             return resultTable.FirstOrDefault();
+        }
+
+        public IResult AddError(AddExpteriseErrorCommand command)
+        {
+            QcTExpertiseErrorViewModel ErrorModel = new QcTExpertiseErrorViewModel();
+            ErrorModel.EXPERTISE_ERROR_KEY = command.Seq;
+            ErrorModel.EXPERTISE_ERROR_SERIAL_KEY = 1;
+            ErrorModel.TEACHER_KEY = command.TeacherId;
+            ErrorModel.ERROR_COLUMN = "CORRECT";
+            ErrorModel.ERROR_ID = "A";
+            ErrorModel.COMMENT = string.Empty;
+            ErrorModel.ACTIVE = "Y";
+            ErrorModel.TRX_DATE = command.TrxDate;
+            ErrorModel.TRX_MODE = "AddNew";
+            ErrorModel.TRX_USER_KEY = command.ApprovedUser;
+            ErrorModel.TRX_USER_SERIAL_KEY = 1;
+            ErrorModel.LOCAL_HOST_IP = command.ClientIP;
+            ErrorModel.LOCAL_HOST_NAME = command.ClientHostName;
+            return Add(ErrorModel);
         }
     }
 }

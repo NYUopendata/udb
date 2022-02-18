@@ -96,37 +96,24 @@ namespace IP_Web.Service.System
         public override SwipEntityViewModel GetSingle(string pk)
         {
             SwipEntityViewModel model = this.GetAll(x => x.ENTITY_KEY.Equals(pk)).FirstOrDefault();
-            //var universityTable = ContextManager.GetObjectSet(new SYS_B_UNIVERSITY(), "IMPOERT_SYS_B_UNIVERSITY_N").Where(x => x.ACTIVE.Equals("N")).AsNoTracking().ToList();
-            //var swipEntityTable = ContextManager.GetObjectSet(new SWIP_ENTITY(), typeof(SWIP_ENTITY).Name).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
-            //var stepTable = ContextManager.GetObjectSet(new SBRM_STEP(), typeof(SBRM_STEP).Name).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
-            //var userTable = ContextManager.GetObjectSet(new SYS_B_USER(), typeof(SYS_B_USER).Name).Where(x => x.ACTIVE.Equals("Y")).AsNoTracking().ToList();
-            //var resultTable = from swipEntity in Entity.GetAll()
-            //                  join university in universityTable on swipEntity.ENTITY_KEY equals university.UNIVERSITY_KEY
-            //                  join step in stepTable on swipEntity.STEP_KEY equals step.STEP_KEY
-            //                  join user in userTable on swipEntity.TRX_USER_KEY equals user.USER_KEY
-            //                  where swipEntity.ACTIVE.Equals("Y") && swipEntity.ENTITY_KEY.Equals(pk)
-            //                  select new SwipEntityViewModel()
-            //                  {
-            //                      RPT_SEQ = swipEntity.RPT_SEQ,
-            //                      ID = swipEntity.RPT_SEQ,
-            //                      ENTITY_KEY = swipEntity.ENTITY_KEY,
-            //                      ENTITY_SERIAL_KEY = swipEntity.ENTITY_SERIAL_KEY,
-            //                      ENTITY_ID = university.UNIVERSITY_ID,
-            //                      ENTITY_NAME = university.UNIVERSITY_NAME,
-            //                      ENTITY_STATUS = swipEntity.ENTITY_STATUS,
-            //                      ENTITY_TYPE = swipEntity.ENTITY_TYPE,
-            //                      STEP_KEY = swipEntity.STEP_KEY,
-            //                      STEP_ID = step.STEP_ID,
-            //                      STEP_NAME = step.STEP_NAME,
-            //                      COMMENT = swipEntity.COMMENT,
-            //                      ACTIVE = swipEntity.ACTIVE,
-            //                      TRX_DATE = swipEntity.TRX_DATE,
-            //                      TRX_USER_KEY = swipEntity.TRX_USER_KEY,
-            //                      TRX_USER_NAME = user.USER_NAME,
-
-            //                  };
-
             return model;
+        }
+
+        public IResult ValidateFinished(string entityKey, string approvedUser, string trxDate, string cilentIP, string clientName)
+        {
+            SwipEntityViewModel targetObject = GetSingle(entityKey);
+            if (targetObject == null)
+                return new Result(false) { Messages = "無檢核資料", Level = ResultLevel.Warning };
+            if (targetObject.PLAN_COUNT != targetObject.FINISH_COUNT)
+                return new Result(false) { Messages = "尚未檢核完成", Level = ResultLevel.Warning };
+            targetObject.ENTITY_SERIAL_KEY++;
+            targetObject.ENTITY_STATUS = "Finish";
+            targetObject.TRX_MODE = "Modify";
+            targetObject.TRX_USER_KEY = approvedUser;
+            targetObject.TRX_DATE = trxDate;
+            targetObject.LOCAL_HOST_IP = cilentIP;
+            targetObject.LOCAL_HOST_NAME = clientName;
+            return Update(targetObject);
         }
     }
 }
