@@ -14,14 +14,14 @@
 {
     <div class="form-horizontal">
 
-        <div class="form-group">
+        @*<div class="form-group">
             <label class="control-label col-sm-2" for="ddlYearList">學年度：</label>
             <div class="col-sm-10">
-                @*該表為單選，因表內有三年度遞減，故只能單選，且不顯示下載*@
+             
                 @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker",  @title = "請選擇" })
             </div>
         </div>
-        <hr />
+        <hr />*@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
@@ -137,14 +137,14 @@
     });
     function GetFilterValue(pagenumber)
     {
-        var year = $('#ddlYearList').selectpicker('val');
+      /*  var year = $('#ddlYearList').selectpicker('val');*/
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
-            Year: year
-            , BuildType: buildType
+          /*  Year: year,*/
+             BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
             , PageSize: pageSize

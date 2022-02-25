@@ -50,7 +50,7 @@
             </div>
         </div>
         <hr />
-        <div class="form-group" id="replacetargetComboBox">
+        @*<div class="form-group" id="replacetargetComboBox">
             <label class="control-label col-sm-2" for="ddlmonthList">工作月數：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlmonthList", ViewBag.monthList as SelectList, new
@@ -64,7 +64,7 @@
                 })
             </div>
         </div>
-        <hr />
+        <hr />*@
         @*<div class="form-group">
             <label class="control-label col-sm-2" for="ddlEduSystem">學制班別：</label>
             <div class="col-sm-10">
@@ -160,14 +160,14 @@
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
-        var monthList = $('#ddlmonthList').selectpicker('val');
+      /*  var monthList = $('#ddlmonthList').selectpicker('val');*/
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
-            , MonthList:monthList
+          /*  , MonthList:monthList*/
             , PageSize: pageSize
             , PageNumber: pagenumber
         });
