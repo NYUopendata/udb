@@ -2073,6 +2073,7 @@
     <Content Include="Images\new.svg" />
     <Content Include="Images\watermark.jpg" />
     <Content Include="Images\watermark.png" />
+    <Content Include="Images\WCAG_2.0.png" />
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.js" />
     <Content Include="Scripts\adminBootstrap\jasny-bootstrap.min.js" />
     <Content Include="Areas\Backend\Views\Account\_PartialLoginForm.cshtml" />

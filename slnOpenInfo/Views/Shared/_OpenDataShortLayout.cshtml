@@ -2,6 +2,7 @@
 
 @{
     var login = Convert.ToBoolean(ConfigurationSettings.AppSettings["login"]);
+    var device = Dns.GetHostName();
 }
 <!DOCTYPE html>
 
@@ -11,6 +12,7 @@
     <meta charset="utf-8" />
     <meta name="keywords" content="教育部大專校院校務資訊公開平臺">
     <meta name="description" content="教育部大專校院校務資訊公開平臺">
+    <meta name="device" content="@device">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
     <meta name="Accessible_website" content="本網站通過AA檢測等級無障礙網頁檢測">
     <title>@ViewBag.Title</title>
@@ -218,7 +220,7 @@
                         <p>國立雲林科技大學&nbsp;教育部&nbsp;大專校院校務資訊公開平臺&nbsp;資訊網&nbsp;2017&nbsp;版權所有</p>
                     </div>
                     <a href="https://accessibility.ncc.gov.tw/Applications/Detail?category=20211213143459" title="無障礙網站">
-                        <img src="/04_Data_Download/06_WCAG/WCAG_2.0.png" border="0" width="88" height="31" alt="通過AA檢測等級無障礙網頁檢測" />
+                        <img src="~/Images/WCAG_2.0.png" border="0" width="88" height="31" alt="通過AA檢測等級無障礙網頁檢測" />
                     </a>
                 </div>
             </footer>
