@@ -25,6 +25,9 @@ using System.Text;
 using System.Diagnostics;
 using IP_Web.Domain.ViewModel;
 using IP_Web.Domain.Report;
+using System.Net;
+using System.Configuration;
+using Infrastructure.Helper.Log;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -72,6 +75,13 @@ namespace OpenData.Controllers.ReportBase
         protected int DefaultPageNumber = 1;
 
         protected int DefaultPageSize = 10;
+
+        /// <summary>
+        /// 匯出環境參數
+        /// </summary>
+        string device = Dns.GetHostName();
+        string storagepath = ConfigurationSettings.AppSettings["exportGuidFile"];
+       
 
         /// <summary>
         /// 建構子
@@ -230,8 +240,15 @@ namespace OpenData.Controllers.ReportBase
                     break;
             }
             var fileName = string.Format("{0}.{1}", this.FormName, FileType);
-            string fullPath = Path.Combine(Server.MapPath("~/Temp"), fileName);
+            string LocalTempPath = Server.MapPath("~/Temp");
+
             string handle = Guid.NewGuid().ToString();
+            string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{device}/{handle}";
+            string fullPath = Path.Combine(exportPath, fileName);
+
+            if (!Directory.Exists(exportPath))            
+                Directory.CreateDirectory(exportPath);
+            
             TempData["Guid"] = handle;
 
             Stopwatch s = new Stopwatch();
@@ -248,10 +265,11 @@ namespace OpenData.Controllers.ReportBase
                 {
                     var error = ex.Message;
                 }
-               
-               
-                ExportFile.Save(memoryStream, fileType);
+
+                ExportFile.Save(fullPath, fileType);
+                //ExportFile.Save(memoryStream, fileType);
                 TempData[handle] = memoryStream.ToArray();
+                
                 memoryStream.Close();
             }
             s.Stop();
@@ -259,40 +277,55 @@ namespace OpenData.Controllers.ReportBase
             Trace.WriteLine(e);
             s.Reset();
             return Json(new { handle, fileName, fileResult = FilterDateResult });
+        
+
         }
 
         [HttpGet]
-        //[DeleteFileAttribute]
-        public ActionResult Download(string fileGuid, string filename)
+        public ActionResult Download(string fileGuid, string fileName)
         {
-            if (TempData["Guid"] != null)
-                fileGuid = TempData["Guid"].ToString();
+            string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{device}\{fileGuid}";           
+            string file = Path.Combine(exportPath, fileName);           
+            if (!System.IO.File.Exists(file))
+                return Content("檔案不存在，請與管理者連絡確認");
+            string contentType = MimeMapping.GetMimeMapping(file);
 
-            var exportType = filename.Split('.')[2];
-
-            if (TempData[fileGuid] != null)
-            {
-                byte[] data = TempData[fileGuid] as byte[];
-                TempData.Remove(fileGuid);  // Cleanup session data
-                                            //excel
-
-                switch (exportType)
-                {
-                    case "ods":
-                        return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
-                    case "xlsx":
-                        return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
-                    case "csv":
-                        return File(data, "text/csv", filename);
-                }
-
-                return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
-            }
-            else
-            {
-                return new EmptyResult();
-            }
+            FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);          
+            return File(fileStream, contentType, fileName);
         }
+
+        //[HttpGet]
+        ////[DeleteFileAttribute]
+        //public ActionResult Download(string fileGuid, string filename)
+        //{
+        //    if (TempData["Guid"] != null)
+        //        fileGuid = TempData["Guid"].ToString();
+
+        //    var exportType = filename.Split('.')[2];
+
+        //    if (TempData[fileGuid] != null)
+        //    {
+        //        byte[] data = TempData[fileGuid] as byte[];
+        //        TempData.Remove(fileGuid);  // Cleanup session data
+        //                                    //excel
+
+        //        switch (exportType)
+        //        {
+        //            case "ods":
+        //                return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
+        //            case "xlsx":
+        //                return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
+        //            case "csv":
+        //                return File(data, "text/csv", filename);
+        //        }
+
+        //        return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
+        //    }
+        //    else
+        //    {
+        //        return new EmptyResult();
+        //    }
+        //}
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType)
         {
