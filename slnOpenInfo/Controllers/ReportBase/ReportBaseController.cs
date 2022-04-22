@@ -242,8 +242,8 @@ namespace OpenData.Controllers.ReportBase
             var fileName = string.Format("{0}.{1}", this.FormName, FileType);
             string LocalTempPath = Server.MapPath("~/Temp");
 
-            string handle = Guid.NewGuid().ToString();
-            string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{device}/{handle}";
+            string handle = $"{ device }-{Guid.NewGuid().ToString()}";
+            string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{handle}";
             string fullPath = Path.Combine(exportPath, fileName);
 
             if (!Directory.Exists(exportPath))            
@@ -268,26 +268,27 @@ namespace OpenData.Controllers.ReportBase
 
                 ExportFile.Save(fullPath, fileType);
                 //ExportFile.Save(memoryStream, fileType);
-                TempData[handle] = memoryStream.ToArray();
-                
+                //TempData[handle] = memoryStream.ToArray();
+                TempData[handle] = $"{ device}-{ handle}".ToArray();
+
                 memoryStream.Close();
             }
             s.Stop();
             var e = $"{SheetHeader[0]}  Gembox create excel it takes {s.Elapsed}";
             Trace.WriteLine(e);
             s.Reset();
+            //return Json(new { handle, fileName, fileResult = FilterDateResult });
             return Json(new { handle, fileName, fileResult = FilterDateResult });
-        
 
         }
 
         [HttpGet]
         public ActionResult Download(string fileGuid, string fileName)
         {
-            string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{device}\{fileGuid}";           
+            string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";           
             string file = Path.Combine(exportPath, fileName);           
             if (!System.IO.File.Exists(file))
-                return Content("檔案不存在，請與管理者連絡確認");
+                return Content($"檔案不存在，請與管理者連絡確認,device:{fileGuid}");
             string contentType = MimeMapping.GetMimeMapping(file);
 
             FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);          
