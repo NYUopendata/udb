@@ -249,7 +249,7 @@ namespace OpenData.Controllers.ReportBase
             if (!Directory.Exists(exportPath))            
                 Directory.CreateDirectory(exportPath);
             
-            TempData["Guid"] = handle;
+            //TempData[handle] = handle;
 
             Stopwatch s = new Stopwatch();
             s.Start();
@@ -269,7 +269,7 @@ namespace OpenData.Controllers.ReportBase
                 ExportFile.Save(fullPath, fileType);
                 //ExportFile.Save(memoryStream, fileType);
                 //TempData[handle] = memoryStream.ToArray();
-                TempData[handle] = $"{ device}-{ handle}".ToArray();
+                TempData[handle] = handle.ToArray();
 
                 memoryStream.Close();
             }
@@ -277,22 +277,21 @@ namespace OpenData.Controllers.ReportBase
             var e = $"{SheetHeader[0]}  Gembox create excel it takes {s.Elapsed}";
             Trace.WriteLine(e);
             s.Reset();
-            //return Json(new { handle, fileName, fileResult = FilterDateResult });
             return Json(new { handle, fileName, fileResult = FilterDateResult });
-
         }
 
         [HttpGet]
+        [DeleteFileAttribute]
         public ActionResult Download(string fileGuid, string fileName)
-        {
-            string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";           
-            string file = Path.Combine(exportPath, fileName);           
-            if (!System.IO.File.Exists(file))
-                return Content($"檔案不存在，請與管理者連絡確認,device:{fileGuid}");
-            string contentType = MimeMapping.GetMimeMapping(file);
+        {                
+                string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";
+                string file = Path.Combine(exportPath, fileName);
+                if (!System.IO.File.Exists(file))
+                    return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");
+                string contentType = MimeMapping.GetMimeMapping(file);
 
-            FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);          
-            return File(fileStream, contentType, fileName);
+                FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);
+                return File(fileStream, contentType, fileName);     
         }
 
         //[HttpGet]

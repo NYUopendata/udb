@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,14 +12,27 @@ namespace Infrastructure.WebExtension.ActionFilter
     public class DeleteFileAttribute : ActionFilterAttribute
     {
         public override void OnResultExecuted(ResultExecutedContext filterContext)
-        {
-            filterContext.HttpContext.Response.Flush();
+        {        
+            string storagepath = ConfigurationSettings.AppSettings["exportGuidFile"];
 
-            //取得下載檔案位置
-            string filePath = (filterContext.Result as FilePathResult).FileName;
+            
+            DirectoryInfo dyInfo = new DirectoryInfo(storagepath);
+           
 
-            //刪除Temp檔
-            System.IO.File.Delete(filePath);
+
+            foreach (var directoryInfo in dyInfo.EnumerateDirectories())
+            {
+                if (directoryInfo.CreationTime < DateTime.Today)
+                    directoryInfo.Delete(true);
+            }
+
+            ////取得下載檔案位置
+            //filterContext.HttpContext.Response.Flush();
+            
+            //string filePath = (filterContext.Result as FilePathResult).FileName;
+
+            ////刪除Temp檔
+            //System.IO.File.Delete(filePath);
         }
     }
 }
