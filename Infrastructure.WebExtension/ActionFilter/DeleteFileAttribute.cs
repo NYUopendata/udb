@@ -11,11 +11,10 @@ namespace Infrastructure.WebExtension.ActionFilter
 {
     public class DeleteFileAttribute : ActionFilterAttribute
     {
-        public override void OnResultExecuted(ResultExecutedContext filterContext)
+        public async override void OnResultExecuted(ResultExecutedContext filterContext)
         {        
             string storagepath = ConfigurationSettings.AppSettings["exportGuidFile"];
-
-            
+                                   
             DirectoryInfo dyInfo = new DirectoryInfo(storagepath);
            
 
