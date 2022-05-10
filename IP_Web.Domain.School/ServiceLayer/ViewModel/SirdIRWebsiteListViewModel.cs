@@ -35,7 +35,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [Display(Name = "採購案件公告網址")]
         public string D_6_COUNT { get; set; }
 
-		[Display(Name = "學校資訊公開網址")]
+		[Display(Name = "校務暨財務公開專區")]
 		public string D_7_COUNT { get; set; }
 				
 
