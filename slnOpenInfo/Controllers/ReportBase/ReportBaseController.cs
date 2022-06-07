@@ -287,7 +287,12 @@ namespace OpenData.Controllers.ReportBase
                 string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";
                 string file = Path.Combine(exportPath, fileName);
                 if (!System.IO.File.Exists(file))
-                    return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");
+                {
+                string errorLogPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\Error";
+                    new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}", errorLogPath);
+                    return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");                    
+                }
+                      
                 string contentType = MimeMapping.GetMimeMapping(file);
 
                 FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);
