@@ -288,7 +288,7 @@ namespace OpenData.Controllers.ReportBase
                 string file = Path.Combine(exportPath, fileName);
                 if (!System.IO.File.Exists(file))
                 {
-                string errorLogPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\Error";
+                string errorLogPath = $@"{storagepath}Error";
                     new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}", errorLogPath);
                     return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");                    
                 }
