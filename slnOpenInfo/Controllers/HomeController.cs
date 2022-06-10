@@ -34,7 +34,7 @@ namespace OpenData.Controllers
 
         //取得公告內容
         [HttpGet]
-        [Route("Home/Notice_Content")]
+        [Route("udata/Home/Notice_Content")]
         [ValidateInput(false)]
         [LogActionFilterAttribute(UserID = "Notice")]
         public ActionResult Notice_Content(string sNotice_Key)

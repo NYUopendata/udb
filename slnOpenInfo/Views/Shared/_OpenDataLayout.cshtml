@@ -119,7 +119,7 @@
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <li>
-                            <a href="/Index" title="首頁">
+                            <a href="/udata/Index" title="首頁">
                                 <i class="fa fa-home" aria-hidden="true"></i>
                                 @*new首頁*@
                                 @*學門查詢*@
@@ -129,20 +129,20 @@
                     }
 
                     <li>
-                        <a href="/Sitemap" title="網站導覽">
+                        <a href="/udata/Sitemap" title="網站導覽">
                             <i class="fa fa-sitemap" aria-hidden="true"></i>
                             網站導覽
                         </a>
                     </li>
                     <li>
-                        <a href="/AboutProject" title="計畫緣起">
+                        <a href="/udata/AboutProject" title="計畫緣起">
                             <i class="fa fa-book" aria-hidden="true"></i>
                             計畫緣起
                         </a>
                     </li>
 
                     <li>
-                        <a href="/Contact" title="聯絡我們">
+                        <a href="/udata/Contact" title="聯絡我們">
                             <i class="fa fa-book" aria-hidden="true"></i>
                             連絡我們
                         </a>
@@ -166,7 +166,7 @@
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
             <div class="active item banner-style">
-                <h1 class="my-0 text-center"><a href="/Index"><img src="~/Images/banner.jpg" alt="教育部大專校院校務資訊公開平台" /></a></h1>
+                <h1 class="my-0 text-center"><a href="/udata/Index"><img src="~/Images/banner.jpg" alt="教育部大專校院校務資訊公開平台" /></a></h1>
             </div>
         </div>
     </header>
@@ -180,11 +180,11 @@
             </div>
             <div id="navbar" class="navbar-collapse">
                 <ul class="nav navbar-nav">
-                    <li><a class="navbar-brand" href="/Introduction" title="資訊介紹"><i class="fa fa-book" aria-hidden="true"></i>資訊介紹</a></li>
-                    <li><a class="navbar-brand" href="/ReportCategories" title="資訊查詢"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
-                    <li><a class="navbar-brand" href="/Historical" title="歷史資訊(105學年度以前)"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
-                    <li><a class="navbar-brand" href="/Notice" title="訊息公告"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
-                    <li><a class="navbar-brand" href="/RelationLink" title="相關連結"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a></li>
+                    <li><a class="navbar-brand" href="/udata/Introduction" title="資訊介紹"><i class="fa fa-book" aria-hidden="true"></i>資訊介紹</a></li>
+                    <li><a class="navbar-brand" href="/udata/ReportCategories" title="資訊查詢"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
+                    <li><a class="navbar-brand" href="/udata/Historical" title="歷史資訊(105學年度以前)"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
+                    <li><a class="navbar-brand" href="/udata/Notice" title="訊息公告"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
+                    <li><a class="navbar-brand" href="/udata/RelationLink" title="相關連結"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a></li>
                 </ul>
             </div>
         </div>
@@ -246,7 +246,7 @@
                     //執行
                     if (data.handle != "") {
                         //use window.location.href for redirect to download action for download the file
-                        window.location.href = "/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                        window.location.href = "/udata"+"/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     }
 
                     $('#DataProcessModal').modal('hide');

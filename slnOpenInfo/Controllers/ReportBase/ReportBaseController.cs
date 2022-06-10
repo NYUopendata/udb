@@ -289,7 +289,7 @@ namespace OpenData.Controllers.ReportBase
                 if (!System.IO.File.Exists(file))
                 {
                 string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                    new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}", errorLogPath);
+                    new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}||controller:{ControllerContext.Controller}||browser:{ControllerContext.HttpContext.Request.Browser}{ControllerContext.HttpContext.Request.Browser.Version}||ip:{ControllerContext.HttpContext.Request.UserHostAddress}{ControllerContext.HttpContext.Request.ServerVariables["REMOTE_ADDR"]}", errorLogPath);
                     return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");                    
                 }
                       
