@@ -12,7 +12,7 @@ namespace OpenData
     {
         public static void UdataRegisterRoutes(RouteCollection routes)
         {
-            routes.IgnoreRoute("udata/{resource}.axd/{*pathInfo}");
+            routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
             routes.MapMvcAttributeRoutes();
 
             //放最上面的規則,會優先執行,而不是看name:Default才優先執行
@@ -300,7 +300,7 @@ namespace OpenData
             ///CardList 詳細查詢分頁
             routes.MapRoute(
                 name: "ReportTourRead",
-                url: "data/DetailReport/{controller}/TourRead/Parameter",
+                url: "udata/DetailReport/{controller}/TourRead/Parameter",
                 defaults: new { action = "TourRead", id = UrlParameter.Optional }, constraints: new
                 {
                     action = "(TourRead)"

@@ -245,7 +245,7 @@
                     //執行
                     if (data.handle != "") {
                         //use window.location.href for redirect to download action for download the file
-                        window.location.href = "/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                        window.location.href = "/udata" +"/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     }
 
                     $('#DataProcessModal').modal('hide');
