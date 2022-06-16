@@ -233,7 +233,7 @@
                 success: function (data) {
                     //執行
                     if (data.handle != "") {
-                        window.location.href ="@Url.Action("Download", Model.ControllerName,new { fileGuid = "-" })/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                        window.location.href ="@Url.Action("Download", Model.ControllerName)/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                         $('#DataProcessModal').modal('hide');
                     }
                 },
