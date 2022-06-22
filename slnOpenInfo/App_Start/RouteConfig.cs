@@ -672,7 +672,7 @@ namespace OpenData
 
             routes.MapRoute(
               name: "Default",
-              url: "{controller}/{action}/{id}",
+              url: "udata/{controller}/{action}/{id}",
               defaults: new { controller = "OpenData", action = "Index", id = UrlParameter.Optional });
 
             //  routes.MapRoute(
