@@ -13,15 +13,16 @@ namespace OpenData.Controllers
     [ActionTimeAttribute]
     public class HistoricalController : Controller
     {
-        // GET: Historical
-        public ActionResult Index()
+		// GET: Historical
+		[Route("udata/Historical")]
+		public ActionResult Index()
         {
 			// return View();
 			//2018/11/14 開會過後，維持原樣是跨年度查詢，不增加106年度下載
 			return View("DataDownload_From_105"); 
 		}
 
-		[Route("DataDownload/{Year}")]
+		[Route("udata/DataDownload/{Year}")]
 		public ActionResult DataDownload(/*string RptType,*/ string Year)
 		{
 			//ViewBag.Message = "資料下載";

@@ -129,11 +129,6 @@ namespace OpenData
                     action = "ReportCategories"
                 }, namespaces: new[] { "OpenData.Controllers.Report" }
                 );
-            ///表冊細項
-            routes.MapRoute(
-                name: "DetailReportList"
-                , url: "udata/{action}/{RptType}"
-                , defaults: new { controller = "Report", action = "DetailReportList", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report" });
             ///表冊初始
             routes.MapRoute(
                 name: "Report",
@@ -178,7 +173,7 @@ namespace OpenData
             ///表冊下載
             routes.MapRoute(
                 name: "ReportDownloadFile",
-                url: "udata/DetailReportList/{RptType}/{controller}/Download",
+                url: "udata/DetailReportList/{RptType}/{controller}/Download/",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, constraints: new
                 {
                     RptType = "(學生類|教職類|校務類|研究類|財務類)"

@@ -23,7 +23,7 @@ namespace OpenData.Controllers.Report
        
 
 
-        [Route("DetailReportList/{RptType}")]
+        [Route("udata/DetailReportList/{RptType}")]
 		//[ValidateAntiForgeryToken]
 		//[OutputCache(Duration = 3600, VaryByParam = "RptType")]
 		public ActionResult DetailReportList(string RptType)
