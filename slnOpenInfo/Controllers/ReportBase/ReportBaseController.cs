@@ -267,9 +267,7 @@ namespace OpenData.Controllers.ReportBase
                 }
 
                 ExportFile.Save(fullPath, fileType);
-                //ExportFile.Save(memoryStream, fileType);
-                //TempData[handle] = memoryStream.ToArray();
-                TempData[handle] = handle.ToArray();
+         
 
                 memoryStream.Close();
             }
@@ -299,38 +297,7 @@ namespace OpenData.Controllers.ReportBase
                 return File(fileStream, contentType, fileName);     
         }
 
-        //[HttpGet]
-        ////[DeleteFileAttribute]
-        //public ActionResult Download(string fileGuid, string filename)
-        //{
-        //    if (TempData["Guid"] != null)
-        //        fileGuid = TempData["Guid"].ToString();
-
-        //    var exportType = filename.Split('.')[2];
-
-        //    if (TempData[fileGuid] != null)
-        //    {
-        //        byte[] data = TempData[fileGuid] as byte[];
-        //        TempData.Remove(fileGuid);  // Cleanup session data
-        //                                    //excel
-
-        //        switch (exportType)
-        //        {
-        //            case "ods":
-        //                return File(data, "application/vnd.oasis.opendocument.spreadsheet", filename);
-        //            case "xlsx":
-        //                return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
-        //            case "csv":
-        //                return File(data, "text/csv", filename);
-        //        }
-
-        //        return File(data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename);
-        //    }
-        //    else
-        //    {
-        //        return new EmptyResult();
-        //    }
-        //}
+  
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType)
         {
