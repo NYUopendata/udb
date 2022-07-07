@@ -7,6 +7,7 @@ using OpenData.Models.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Web.Mvc;
 
 namespace OpenData.Controllers
@@ -53,6 +54,9 @@ namespace OpenData.Controllers
         //[ValidateAntiForgeryToken]
         public ActionResult Index(string TabPageIndex)
         {
+            string pattern_parentheses_left = "[(]";      
+            string replacement_left = "-";    
+         
             ViewBag.TabPageIndex = TabPageIndex;
             //學門
             BrowseView.StatISCEDLevel1 = _statIsced.GetISCEDbyLevel(1);
@@ -63,7 +67,15 @@ namespace OpenData.Controllers
             //地區&縣市
             BrowseView.AreaList = _area.GetAreaList();
             //學制
-            BrowseView.EduSystem = _eduSystem.GetEduSystemList();
+            BrowseView.EduSystem = _eduSystem.GetEduSystemList().Select(x => new EduSystemViewModel() {
+                EDU_SYSTEM_KE = x.EDU_SYSTEM_KE,
+                SORTING_CODE = x.SORTING_CODE,
+                EDU_SYSTEM_SERIAL_KEY=x.EDU_SYSTEM_SERIAL_KEY,
+                HEIP_EDU_SYSTEM = x.HEIP_EDU_SYSTEM,
+                HEIP_EDU_SYSTEM_NAME = Regex.Replace(x.HEIP_EDU_SYSTEM_NAME, pattern_parentheses_left, replacement_left).Replace(")", ""),
+                LEVEL=x.LEVEL,
+                BASIC_EDU_SYSTEM=x.BASIC_EDU_SYSTEM
+            }) ;
             //當年度全校註冊率
             BrowseView.UniversityRegistrationRateList = _universityRegistrationRate.GetRegistationRate();
             ViewBag.CrrentYear = _universityRegistrationRate.GetRegistationRate().Select(x => x.YEAR).FirstOrDefault();
@@ -129,6 +141,7 @@ namespace OpenData.Controllers
             UniversityByEduSystemViewModel.HEIP_SYSTEM_ID = HEIP_SYSTEM_ID;
             UniversityByEduSystemViewModel.HEIP_SYSTEM_NAME = HEIP_SYSTEM_NAME;
 
+          
             return View(UniversityByEduSystemViewModel);
         }
 
