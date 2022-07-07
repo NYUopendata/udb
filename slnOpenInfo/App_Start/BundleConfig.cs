@@ -13,7 +13,7 @@ namespace OpenData
             ///OpenData資料公開Jquery
             bundles.Add(new StyleBundle("~/Static/udata/Scripts/Jquery").Include(
                "~/Static/udata/Scripts/jquery-3.5.1.min.js",                     //JQuery
-               "~/Static/udata/Scripts/jquery-ui-1.12.1.min.js",                   //JQuery UI
+               "~/Static/udata/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
                "~/Static/udata/Scripts/bootstrap.min.js",
                 "~/Static/udata/Scripts/jquery.validate",                           //驗證欄位使用
                "~/Static/udata/Scripts/jquery",                                    //驗證欄位使用
@@ -52,7 +52,7 @@ namespace OpenData
                        //必要JS檔案如下
                        //"~/Scripts/jquery-2.1.4.js",
                        "~/Static/udata/Scripts/jquery-3.5.1.min.js",                     //JQuery
-                       "~/Static/udata/Scripts/jquery-ui-1.12.1.min.js",                   //JQuery UI
+                       "~/Static/udata/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
                        "~/Static/udata/Scripts/bootstrap.min.js",
                        //"~/Scripts/bootstrap-multiselect.js",                //[新版]下拉選單,新舊無法同時使用
                        // "~/Scripts/jquery.multiselect.js",                     //[舊版]下拉選單 (速度較快,無過濾功能)
