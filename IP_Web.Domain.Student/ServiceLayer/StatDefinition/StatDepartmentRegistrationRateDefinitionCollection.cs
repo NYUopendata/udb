@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
         protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(1300, DefinitionNodeType.Root, "當學年度新生註冊率(%)&D=〔(C+E)/(A-B+E)〕＊100％：", "")
                 .AddSubDefinition(1400, DefinitionNodeType.Sub, "1.  108學年以前新生註冊率係指學校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系科所，不論分組或分部資料，均合併計算。")
-                .AddSubDefinition(1401, DefinitionNodeType.Sub, "2.	109 學年起新生註冊率：係指學校【新生實際註冊人數(含各類擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(D)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(D)】；另不論分組或分部資料，均合併計算。")
+                .AddSubDefinition(1401, DefinitionNodeType.Sub, "2.	109 學年起新生註冊率：係指學校【新生實際註冊人數(含各類擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(E)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(E)】；另不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(1401, DefinitionNodeType.Sub, "3.	各類擴充名額人數，109學年以擴充「資通訊領域系所」為主；110學年以擴充「半導體、AI、機械領域系所」為主。")
                 .AddSubDefinition(1500, DefinitionNodeType.Sub, "4.	若學校因「增額錄取」或「各類擴充」等因素造成學校實際註冊人數高於核定招生名額，其註冊率超過 100％ 者，將以 100％呈現。");
 
