@@ -2112,7 +2112,8 @@
     <Content Include="Static\udata\Content\bootstrap.css.map" />
     <Content Include="Static\udata\Content\bootstrap-theme.min.css.map" />
     <Content Include="Static\udata\Content\bootstrap-theme.css.map" />
-    <Content Include="Static\udata\Images\banner_short.jpg" />
+    <Content Include="Static\udata\Images\banner.svg" />
+    <Content Include="Static\udata\Images\banner_short.svg" />
     <Content Include="Static\udata\Images\new.svg" />
     <Content Include="Static\udata\Images\watermark.jpg" />
     <Content Include="Static\udata\Images\watermark.png" />
@@ -2426,7 +2427,6 @@
     <Content Include="Static\udata\Images\103台灣地圖.jpg" />
     <Content Include="Static\udata\Images\accent.png" />
     <Content Include="Static\udata\Images\aspNetHome.png" />
-    <Content Include="Static\udata\Images\banner.jpg" />
     <Content Include="Static\udata\Images\btn_search.gif" />
     <Content Include="Static\udata\Images\bullet.png" />
     <Content Include="Static\udata\Images\c1_bot.gif" />
@@ -2896,7 +2896,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>65070</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:44300/</IISUrl>
+          <IISUrl>http://localhost:44300/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
