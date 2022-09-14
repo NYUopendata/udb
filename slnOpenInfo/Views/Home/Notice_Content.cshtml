@@ -43,7 +43,9 @@
                                         @if (!String.IsNullOrEmpty(item.FILE_NAME))
                                         {
                                             var fileName = string.Format("{0}.pdf", item.FILE_NAME);
-                                            <a title=@fileName href="@Url.Action("StartDownload", "Download",new { ClassName="NOTICE",FileName= item.FILE_NAME})">
+                                        
+                                                                                         
+                                            <a title=@fileName href="/download/udata/Notice/@fileName">
                                                 @fileName
                                             </a>
                                         }
