@@ -6,14 +6,15 @@
  *           Please visit http://opensource.org/licenses/MIT for more information
  */
 
-html, body {
+/*
+   html, body {
     height: 100%;
 }
 
 .layout-boxed html, .layout-boxed body {
     height: 100%;
 }
-
+ */    
 body {
     /*font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;*/
     font-family: 'Microsoft JhengHei', '·L³n¥¿¶ÂÅé', 'Microsoft YaHei', sans-serif;
@@ -2589,9 +2590,6 @@ a {
     border-color: #d73925;
 }
 
-.alert-warning {
-    border-color: #e08e0b;
-}
 
 .alert-info {
     border-color: #00acd6;

@@ -1876,6 +1876,7 @@
     <Content Include="Static\udata\bower_components\Ionicons\src\woman.svg" />
     <Content Include="Static\udata\bower_components\Ionicons\src\wrench.svg" />
     <Content Include="Static\udata\bower_components\Ionicons\src\xbox.svg" />
+    <Content Include="Static\udata\Content\adminBootstrap\Css\Skins\test_new.css" />
     <Content Include="Static\udata\Content\adminBootstrap\font-awesome.min.css" />
     <Content Include="Static\udata\Content\adminBootstrap\ionicons.min.css" />
     <Content Include="Static\udata\Content\adminBootstrap\jasny-bootstrap.css" />

@@ -5,20 +5,19 @@
     {
         @Html.AntiForgeryToken()
 
-        <ul class="nav navbar-nav navbar-right">
-            <li>
-                <a href="/data">首頁</a>
-            </li>
-             <li>
-                <a href="/udata/Backend/Home">管理功能</a>
-            </li>
-            <li>
-                <a href="#" title="Manage" return false;>@User.Identity.GetUserName()</a>
-            </li>
-            <li>
-                <a href="javascript:document.getElementById('logoutForm').submit()">登出</a>
-            </li>
-        </ul>
+<ul class="nav navbar-nav navbar-right">
+    <li>
+        <a href="/udata/Index">首頁</a>
+    </li>
+    <li>
+        <a href="/Backend/Home">管理功能</a>
+    </li>
+
+
+    <li>
+        <a href="javascript:document.getElementById('logoutForm').submit()">@User.Identity.GetUserName() 登出</a>
+    </li>
+</ul>
     }
 }
 else

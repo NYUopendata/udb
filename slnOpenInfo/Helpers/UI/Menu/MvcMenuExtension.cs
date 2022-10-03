@@ -90,7 +90,7 @@ namespace OpenData.Helpers.UI.Menu
                 ulTag.MergeAttribute("class", Css ?? string.Empty);
                 ulTag.Attributes.Add("data-widget", "tree");
                 ulTag.MergeAttributes(HtmlProperties);
-                ulTag.InnerHtml += "<li class=\"header\">主要功能列</li>";
+                //ulTag.InnerHtml += "<li class=\"header\">主要功能列</li>";
                 foreach (var item in Items)
                 {
                     string RootCss = string.Empty;

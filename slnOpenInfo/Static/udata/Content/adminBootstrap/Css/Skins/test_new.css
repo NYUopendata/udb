@@ -1,0 +1,60 @@
+﻿/*左側選單一階*/
+.skin-blue .sidebar {
+    background-color: #2879b6cc;
+}
+
+.skin-blue .sidebar-menu .treeview-menu > li > a {
+    color: #000;
+}
+/*左側選單二階*/
+.skin-blue .sidebar-menu > li > .treeview-menu {
+    background-color: #e3e9ed;
+    font-weight: bold;
+}
+.skin-blue .sidebar a {
+    color: #ffffff;
+}
+.skin-blue .sidebar-menu .treeview-menu > li > a:hover {
+    color: #4299db;
+}
+
+
+.skin-blue .main-header .logo, .skin-blue .main-header .navbar {
+    background-color: #315366;
+}
+.bg-yellow, .callout.callout-warning, .alert-warning, .label-warning, .modal-warning .modal-body {
+    background-color: #f39c12 !important;
+    font-size: 20px;
+}
+/*階層綠框*/
+.alert-success {
+    background-color: #00a65a !important;
+    font-size: 20px;
+}
+/*階層紅框*/
+.alert-danger {
+    background-color: #a92626 !important;
+    font-size: 20px;
+}
+
+/*資訊公開檢核流程Step 1: 下載*/
+.alert-success-a {
+    background-color: #f2c9ac !important;
+    color: rgba(113, 31, 26, 0.89) !important;
+    font-size: 20px;
+}
+
+
+/*三階淡藍、五六階淡綠、五階淡粉*/
+.alert-3, .text-success, .text-danger {
+    font-size: 18px !important;
+}
+
+/*左欄各超連結文字間距*/
+.sidebar-menu > li > a {
+    padding: 6px 3px 3px 15px;
+}
+
+.treeview-menu > li > a {
+    padding: 3.7px 5px 5px 15px;
+}

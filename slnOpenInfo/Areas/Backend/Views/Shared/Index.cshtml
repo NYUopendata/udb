@@ -47,23 +47,7 @@
             AjaxPaging("&" + pageindex);
         });
     }
-    //$(function () {
-    //    $('#EditFormModalDialog').on('mousedown', function (e) {
-    //        $(this).addClass('draggable').parents().on('mousemove', function (e) {
 
-    //            $('.draggable').offset({
-    //                top: e.pageY - $('.draggable').outerHeight() / 8,
-    //                left: e.pageX - $('.draggable').outerWidth() / 8
-    //            }).on('mouseup', function () {
-    //                $(this).removeClass('draggable');
-    //            });
-    //        });
-    //        e.preventDefault();
-    //    }).on('mouseup', function () {
-    //        $('.draggable').removeClass('draggable');
-
-    //    });
-    //});
     function handlebutton() {
         $("a[data-modal]").on("click", function (e) {
             // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )

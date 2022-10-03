@@ -1,4 +1,5 @@
-﻿@*======  _LayoutDB.cshtml 樣本檔 =========*@
+﻿
+@*======  _LayoutDB.cshtml 樣本檔 =========*@
 
 @*參考*@
 @using OpenData.Helpers
@@ -30,16 +31,6 @@
     @Scripts.Render("~/bundles/JS_File")
     @Scripts.Render("~/bundles/JS_scrolltabs")
 
-    @*xxx.js?ver<%=DateTime.Now.Ticks.ToString()%>*@
-
-    @*modernizr不知道它的功能*@
-    @*@Scripts.Render("~/bundles/modernizr")*@
-
-    @*bootstrp一定要在jquery之後載入*@
-    @*@Scripts.Render("~/bundles/bootstrap")*@
-
-    @*<link href="~/Static/udata/Content/font-awesome.min.css" rel="stylesheet" />*@
-
     @*=========================================================================================*@
     @*Google Analytic*@
     <script>
@@ -57,21 +48,6 @@
 
 <body>
     <div id="wrap">
-
-        @*========= Google Custom Search ===============*@
-        @*<script>
-              (function() {
-                var cx = '000010589612571396522:2tggfdblfxy';
-                var gcse = document.createElement('script');
-                gcse.type = 'text/javascript';
-                gcse.async = true;
-                gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
-                var s = document.getElementsByTagName('script')[0];
-                s.parentNode.insertBefore(gcse, s);
-              })();
-            </script>
-            <gcse:search></gcse:search>*@
-        @*========= 橫向Menu ===============*@
         <header>
 
             @*sr-only-focusable 必加項目,用於focus顯示*@
@@ -122,11 +98,6 @@
                         教育部大專校院校務資訊公開
                     </h1>
                 </div>
-
-                @*<div id="OpenInfoContact" class="col-md-6">
-                        <h4>+886 (5) 534 2601 # 5370</h4>
-                        <h6>國立雲林科技大學 教育部大專校院校務資訊公開平臺小組</h6>
-                    </div>*@
             </div>
         </header>
 
@@ -192,23 +163,12 @@
                                     以領域學門查詢
                                 </a>
                             </li>
-                            @*<li>
-                                    <a href="/Query" style="">
-                                        <i class="fa fa-home" aria-hidden="true"></i>
-                                        以學校類別查詢
-                                    </a>
-                                </li>*@
-                            @*<li>
-                                    <a href="/Query" style="">
-                                        <i class="fa fa-home" aria-hidden="true"></i>
-                                        議題查詢
-                                    </a>
-                                </li>*@
+
                         </ul>
-                    </div>  @* 結束<div class="container">*@
-                </div> @* 結束<div class="collapse navbar-collapse" id="OpenInfo-Navbar">*@
-            </div> @* 結束<div class="container-fluid">*@
-        </nav> @* 結束<nav class="nav navbar-default">*@
+                    </div> 
+                </div> 
+            </div>
+        </nav> 
 
         @*========= 中間內容 ===============*@
         @*套用_LayoutDB.cshtml樣本檔的網頁,必須提供主要內容*@
