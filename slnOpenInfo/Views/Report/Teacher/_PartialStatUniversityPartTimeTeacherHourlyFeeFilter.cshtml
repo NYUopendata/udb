@@ -83,14 +83,15 @@
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $('#ddlUniversityType').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+      
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
             url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
             data:
                 {
-             //       BuildType: buildType,
+                    BuildType: buildType,
                     UniversityType: universityType
                 },
             traditional: true,
@@ -114,14 +115,14 @@
         });
     });
     $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
             url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
             data:
                 {
-              //      BuildType: buildType,
+                    BuildType: buildType,
                     UniversityType: universityType
                 },
             traditional: true,
@@ -147,7 +148,7 @@
     function GetFilterValue(pagenumber)
     {
         var year = $('#ddlYearList').selectpicker('val');
-   //     var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var departmentName = $("#DepartmentName").val();
@@ -155,7 +156,7 @@
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
-   //         , BuildType: buildType
+            , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
             , DepartmentName: departmentName

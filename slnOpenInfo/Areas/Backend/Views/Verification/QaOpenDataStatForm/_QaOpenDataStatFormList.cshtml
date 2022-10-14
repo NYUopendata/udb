@@ -13,12 +13,17 @@
 {
     <h3 class="panel-title pull-left align-middle">@Model.FormName</h3>
     <div class="btn-group pull-right">
+        @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+        {
+            <a class="btn btn-success" href="#"  title="Close" id="close"><span class="glyphicon glyphicon-ok-sign">作業完成</span></a>
+        }
+        <a class="btn btn-success" href="#" title="commit" id="commit"><span class="glyphicon glyphicon-ok-sign">檢核完成</span></a>
         <div class="btn btn-warning">
             <span class='fa fa-file-zip-o'>
                 <a style="color:white" href=@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name,fileType="zip" })>完整下載</a>
             </span>
         </div>
-       
+
 
         @Html.NoEncodeActionLink("<span class='fa fa-eye'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = User.GetUserGroupUniversity(), PageNumber = Model.PageNumber, PageSize = Model.PageSize }
@@ -29,7 +34,13 @@
 @section bodyHeaderContent
 {
     <div class="col-sm-6 ">
-        <div class="dataTables_length pull-left">
+        <div class="pull-left">
+            <div class="form-group form-check" style="margin-top: 5px; margin-left: 5px">
+                <input type="checkbox" class="form-check-input" id="check_all">
+                <label class="form-check-label" for="check_all">全選</label>
+            </div>
+        </div>
+        <div class="dataTables_length pull-left" style="margin-left:5px">
             @{
                 string PageSize = "請選擇";
                 if (ViewData["PageSize"] != null)
@@ -60,9 +71,9 @@
 {
     <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
         <tr>
-            @*<th>
-                    @Html.DisplayNameFor(model => model.Entity.ID)
-                </th>*@
+            <th>
+                   勾選
+                </th>
             <th>
                 @Html.DisplayNameFor(model => model.Entity.YEAR)
             </th>
@@ -86,7 +97,6 @@
                 </th>*@
             <th>
                 <div class="pull-right">           
-                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new { Value = ViewData["key"] }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })*@
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
 
@@ -97,11 +107,6 @@
                     }
                 </div>
             </th>
-            @*<th>
-                    <div class="pull-right">
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: null, htmlAttributes: new { @class = "btn btn-primary" })
-                    </div>
-                </th>*@
         </tr>
         @{IPagination paging = (IPagination)Model.DataList; int seq = 1;}
         @foreach (var item in Model.DataList.ToList())
@@ -127,9 +132,20 @@
                     break;
             }
             <tr class="@Class">
-                @*<td>
-                        @Html.DisplayFor(seq.ToString())
-                    </td>*@
+                <td>
+                    @if (checkStatus == "未檢核")
+                    {
+                        <div class="form-group form-check ">
+                            <input type="checkbox" class="form-check-input" name="row_checked" value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group form-check ">
+                            <input type="checkbox" class="form-check-input" name="row_checked" disabled  value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
+                        </div>
+                    }
+                </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.YEAR)
                 </td>
@@ -170,11 +186,11 @@
                 </td>
 
 
-                <td>
+                <td style="text-align:center">
                     @{
                         if (item.QA_OPENDATA_STAT_KEY != "00001745DD0D")
                         {
-                            <div class="row align-middle" style="margin-top:20px;">
+                            <div class="row align-middle" style="margin-top:10px;">
                                 <div class="col-sm-12">
                                     @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
                                    , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
@@ -185,15 +201,8 @@
                     }
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
-                        <div class="row" style="margin-top:20px;">
-                            <div class="col-sm-4">
-                                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-ok-sign'>作業完成</span>", "Close", "Close", Model.ControllerName
-                                 , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                                 , htmlAttributes: new { @class = "btn btn-success" })
-                            </div>
-                        </div>
-                        <div class="row" style="margin-top:20px;">
-                            <div class="col-sm-4">
+                        <div class="row  align-middle" style="margin-top:10px;">
+                            <div >
                                 @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除作業</span>", "Delete", "Delete"
                                , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                , htmlAttributes: new { @class = "btn btn-danger" })
@@ -223,7 +232,7 @@
 {
     @*<script src="/Scripts/Select/bootstrap-select.js"></script>*@
 
-    <script type="text/javascript">
+<script type="text/javascript">
     //$('button').on('click', AjaxCorrect(qcTeacherKey, page));
 
     function AjaxCorrect(qcTeacherKey, page) {
@@ -240,16 +249,101 @@
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
-                        //setTimeout(function () {
-                        //    $btn.button('reset');
-                        //}, 100);
-                        //alert("檢核完成");
                     }
                 });
         }
         function GetFilterValue(pagenumber) {
 
         }
-    </script>
+
+        document.getElementById("check_all").addEventListener("click", async function (e) {
+            checkedStatus = e.target.checked
+            document.getElementsByName("row_checked").forEach((x) => {
+                var status = x.getAttribute("data-status")
+                if (status == "未檢核") {
+                    x.checked = checkedStatus;
+                }
+            });
+        })
+
+    document.getElementById("commit").addEventListener("click", function (e) {
+        e.preventDefault()
+        e.target.disabled = true;
+        $.ajax({
+            url: "/Backend/QaOpenDataStatForm/Commit",
+            data: get_checked_row(),
+            type: 'POST',
+            dataType: 'json',
+            contentType: "application/json",
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                if (htmlVal.messageUrl != null) {
+                    $("#EditFormModalDialog").show();
+                    $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
+                        $('#EditFormModal').modal({
+                            backdrop: true,
+                            keyboard: true
+                        }, 'show');
+                        $("#EditFormModal").on('hidden.bs.modal', function () {
+                            $("#EditFormModalDialog").removeAttr("style").hide();
+                        });
+                        bindForm(this);
+                    });
+                }
+                AjaxPaging('&' + htmlVal.Page);
+                already_validated_row();
+                e.target.disabled = false;
+            }
+        })
+    });
+
+    function already_validated_row() {
+        document.getElementsByName("row_checked").forEach((x) => {
+            var status = x.getAttribute("data-status")
+            if (status == "已檢核") {
+                x.disabled  = true;
+            }
+        });
+    }
+
+    if (document.getElementById('close')) {
+        document.getElementById("close").addEventListener("click", async function (e) {
+            e.preventDefault()
+            $.ajax({
+                url: "/Backend/QaOpenDataStatForm/Close",
+                data: get_checked_row(),
+                type: 'POST',
+                dataType: 'json',
+                contentType: "application/json",
+                async: true,
+                success: function (htmlVal) {//執行成功的話
+                    //置換<div >裡的文字
+                    AjaxPaging('&' + htmlVal.Page);
+                }
+            })
+        });
+    }
+    
+
+        function get_checked_row() {
+            const validate_row = {
+                PrimaryKey : GetCheckedBox("row_checked").toString(),
+                PageNumber : document.querySelectorAll("li[class='active']")[0].childNodes[0].innerText
+            };
+            return JSON.stringify(validate_row);
+        }
+
+        function GetCheckedBox(name) {
+            var value = [];
+            var elements = document.getElementsByName(name);
+            for (var i = 0; elements[i]; ++i) {
+                var status=elements[i].getAttribute("data-status")
+                if (elements[i].checked && status=="未檢核") {
+                    value.push(elements[i].value);
+                }
+            }
+            return value;
+        }
+</script>
 }

@@ -58,6 +58,7 @@ namespace Infrastructure.Helper.Result
         {
             if (result.Success == false)
                 Success = false;
+            result.Level = result.Success ? ResultLevel.Success : ResultLevel.Warning;
             InnerResults.Add(result);
         }
     }

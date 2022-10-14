@@ -15,13 +15,9 @@ using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
 using System.Reflection;
-using System.ComponentModel.Composition.Hosting;
-using IP_Web.Domain.Entities.Report;
-using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using System.IO;
 using OpenData.ActionFilter;
 using IP_Web.Service.System.Interface;
-using IP_Web.Domain.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
@@ -29,20 +25,25 @@ namespace OpenData.Areas.Backend.Controllers.Verification
     {
         private readonly IQaOpenDataStatFormAuditService _qaOpenDataStatFormAuditService;
         private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
+        private readonly IQaOpenDataStatAuditResultService _qaOpenDataStatAuditResultService;
         private readonly ISysUserService _userService;
         private readonly IUniversityMtlService _university ;
+        private readonly ISysSequenceService _seq;
 
         public QaOpenDataStatFormController(
             IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService
             , IQaOpenDataCurrentStatusService qaOpenDataCurrentStatusService
+            , IQaOpenDataStatAuditResultService qaOpenDataStatAuditResultService
             , ISysUserService userService
             , IUniversityMtlService universityService
-
+            , ISysSequenceService seq
 
             ) : base(qaOpenDataStatFormAuditService)
         {
             _qaOpenDataStatFormAuditService = qaOpenDataStatFormAuditService;
             _qaOpenDataCurrentStatusService = qaOpenDataCurrentStatusService;
+            _qaOpenDataStatAuditResultService = qaOpenDataStatAuditResultService;
+            _seq = seq;
             _userService = userService;
             _university = universityService;
             FormModel.FormName = "資訊公開數據檢核作業";
@@ -191,13 +192,67 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         [HttpPost]
         public ActionResult Close(FormDataRequest Parameter)
         {
-            QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY==Parameter.PrimaryKey);
-            targetObject.CHECK_STATUS = "Finished";
-            targetObject.TRX_MODE = FormMode.Modify.ToString();
-            targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
-            targetObject.LOCAL_HOST_NAME = Request.Url.Host;
-            IResult result = _qaOpenDataStatFormAuditService.Update(targetObject);
-            return RedirectToAction("Index", Parameter.PageNumber);
+            var entities = Parameter.PrimaryKey.Split(',');
+            foreach (var entity in entities)
+            {
+                QaOpenDataStatFormAuditViewModel targetObject = _qaOpenDataStatFormAuditService.GetSingle(x => x.QA_OPENDATA_STAT_KEY == entity);
+                targetObject.CHECK_STATUS = "Finished";
+                targetObject.TRX_MODE = FormMode.Modify.ToString();
+                targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
+                targetObject.TRX_DATE = _seq.GetSysDateTime();
+                targetObject.LOCAL_HOST_NAME = Request.Url.Host;
+                IResult result = _qaOpenDataStatFormAuditService.Update(targetObject);
+            }
+            return Json(new { Page= Parameter.PageNumber , Success=result.Success,message=result.Messages});
+        }
+
+        [HttpPost]
+        public ActionResult Commit(FormDataRequest Parameter)
+        {
+            Result results = new Result();
+            if (string.IsNullOrEmpty(Parameter.PrimaryKey))
+            {
+                results.Success = false;
+                results.Add(new Result(false)
+                {
+                    Level= ResultLevel.Warning,
+                    Messages = "請勾選一筆資料列"
+                });
+                results.Messages = "檢核完成";
+                TempData["Restult"] = results;
+                var messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = results });
+                return Json(new { success = false, Page = Parameter.PageNumber, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
+            }
+            else
+            {
+                var entities = Parameter.PrimaryKey.Split(',');
+                foreach (var entity in entities)
+                {
+                    QaOpenDataStatAuditResultViewModel targetObject = new QaOpenDataStatAuditResultViewModel();
+
+                    targetObject.AUDIT_RESULT_KEY = _seq.GetsysKey("SEQ_RPT");
+                    targetObject.AUDIT_RESULT_SERIAL_KEY = 1;
+                    targetObject.QA_OPENDATA_STAT_KEY = entity;
+                    targetObject.UNIVERSITY_KEY = User.GetUserGroupUniversity();
+                    targetObject.ERROR_ID = "已檢核";
+                    targetObject.COMMENT = string.Empty;
+                    targetObject.ACTIVE = "Y";
+                    targetObject.TRX_MODE = FormMode.AddNew.ToString();
+                    targetObject.TRX_DATE = _seq.GetSysDateTime();
+                    targetObject.TRX_USER_KEY = User.GetUserKey();
+                    targetObject.TRX_USER_SERIAL_KEY = 1;
+                    targetObject.LOCAL_HOST_IP = Request.UserHostAddress;
+                    targetObject.LOCAL_HOST_NAME = Request.Url.Host;
+                    IResult result = _qaOpenDataStatAuditResultService.Add(targetObject);
+                    results.Add(result);
+                }
+                results.Title = FormModel.FormName;
+                results.Success = !results.InnerResults.Any(x => x.Success == false);
+                results.Messages = results.Success ? "檢核完成" : "部份作業錯誤，請通知作業小組";
+                TempData["Restult"] = results;
+                string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = results });
+                return Json(new { success = results.Success, Page = Parameter.PageNumber, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
+            }
         }
 
         public void DefinitionFindAssembly(string definitionID,string reportGroupID)
@@ -250,25 +305,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             else
                 return Content("查無ORGAN_ID學校對應ID,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
-
-
-
-            //try
-            //{
-            //    if (fileType.Equals("xlsx"))
-            //        contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-            //    if (fileType.Equals("zip"))
-            //        contentType = "application/zip, application/octet-stream";
-
-            //    Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-
-            //    return File(stream, contentType, fileName);
-
-            //}
-            //catch (Exception)
-            //{
-            //    return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");              
-            //}
         }
 
 
