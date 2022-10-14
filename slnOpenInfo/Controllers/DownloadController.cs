@@ -74,7 +74,7 @@ namespace OpenData.Controllers
         }
 
         [LogDownloadFilterAttribute(UserID = "Guest")]
-        public ActionResult StaticDownloadold(string ReportID, string FileType)
+        public ActionResult StaticDownload(string ReportID, string FileType)
         {                
             var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
             ViewData["fileName"] = filename;
