@@ -60,8 +60,10 @@
                         <li id="Degree">
                             <a data-toggle="pill" href="#Degree_List" title="以學位查詢"><h2 class="index-tab-style">以學位查詢</h2></a>
                         </li>
-                        <li id="RegistrationRate">
-                            <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校新生註冊率"><h2 class="index-tab-style">@ViewBag.currentYear  學年度全校新生註冊率</h2></a>
+                        <li id="RegistrationRate"  >
+                            <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校新生(含境外生)註冊率"><h2 class="index-tab-style">
+    @ViewBag.currentYear  學年度全校新生(含境外生)註冊率   <span class="glyphicon glyphicon-download-alt" style="color: #EA0000 "></span>
+</h2></a>
                         </li>
                     </ul>
                 </div>
@@ -501,9 +503,20 @@
 
                         <div id="RegistrationRate_List" class="tab-pane fade">
                             <div class="row">
-                                <p class="ml-3">
-                                    *以統計處學校代碼排序<br />
-                                    ※備註：自 107 學年度起全校新生註冊率納入實際註冊之境外新生人數進行統計計算。
+                                <p class="col-md-9 ml-3">
+                                    資料說明：<br />
+                                    1.本表以統計處學校代碼排列。<br />
+                                    2.新生(含境外生)註冊率-以系所統計，請逕至此<a href="@Url.Action("Index","StatDepartmentRegistrationRate")" title="[連結 新生註冊率-以系所統計查詢] ">連結</a>查詢。<br />
+                                    3.新生(含境外生)註冊率-以校(含學制班別)統計，請逕至此<a href="@Url.Action("Index","StatSystemRegistrationRate")" title="[連結 新生註冊率-以校統計查詢] ">連結</a>查詢。<br />
+
+                                </p>
+                                <p class="col-md-2 ml-3">
+                                    <div class="FilterDownLoad">                                        
+                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="xlsx" })" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="ods" })" class="btn btn-primary"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="csv" })" class="btn btn-warning"  title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                                    </div>
+
                                 </p>
                             </div>
 
