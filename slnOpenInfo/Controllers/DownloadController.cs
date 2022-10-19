@@ -79,7 +79,7 @@ namespace OpenData.Controllers
             var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
             ViewData["fileName"] = filename;
             
-            string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\{FileType}\";
+            string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\";
             string FiletypeRegex = "(xlsx)|(csv)|(ods)";
 
             if (Regex.IsMatch(FileType, FiletypeRegex))
