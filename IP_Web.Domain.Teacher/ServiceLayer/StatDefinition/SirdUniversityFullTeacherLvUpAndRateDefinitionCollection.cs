@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"(5) 體育成就(作品及成就)：係指符合「專科以上學校教師資格審定辦法」第18條規定送審。")
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"(6) 教學實務(技術報告)：係指符合「專科以上學校教師資格審定辦法」辦法第16條送審。"),
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"專任教師申請升等之人數 ：","")
-                .AddSubDefinition(15,DefinitionNodeType.Sub,"1. 專任教師升等人數：係指學校依據「教師法」、「教育人員任用條例」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師申請升等人數，不包括借調至他校或民間之專任教師升等人數。")
+                .AddSubDefinition(15,DefinitionNodeType.Sub,"1. 專任教師升等人數：係指學校依據「教師法」、「教育人員任用條例」、「專科以上學校進用編制外專任教學人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師，包括任教中、帶職帶薪、留職停薪及借調到政府單位之專任教師申請升等人數，不包括借調至他校或民間之專任教師升等人數。")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"2. 專任教師申請升等之人數：係指符合前揭定義之學校專任教師【申請各等級教師升等審查】人數。"),
                 new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"專任教師通過升等之各職級人數：","係指學校專任教師通過並獲教育部核發【教授；副教授；助理教授】證書之各等級升等人數。"),
                 new OpenDataDefinition().BuildRootNode(18,DefinitionNodeType.Root, "專任教師通過升等比率(%)","係指學校【通過升等專任教師人數】占【申請升等之專任教師人數】之比率，計算後之數值超過100％者，將以100呈現。"),

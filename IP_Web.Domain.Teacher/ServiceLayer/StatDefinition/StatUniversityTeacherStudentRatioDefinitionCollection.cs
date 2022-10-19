@@ -26,7 +26,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("日間學制學生數 ：-9",10,DefinitionNodeType.Sub,"(1)	藝術大學藝術類科「七年一貫」學制之前3年(後四年歸屬為「大學四年制」)。")
                 .AddSelectedSubDefinition("日間學制學生數 ：-9",11,DefinitionNodeType.Sub,"(2)	技專校院「七年一貫」學制之前5年(後二年歸屬為「二技」)。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"日間專任教師(含助教)： ","")
-                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位、學校聘任之境內、外之專任教師，但不包括借調至他校或民間之專任教師。")
+                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「專科以上學校進用編制外專任教學人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位、學校聘任之境內、外之專任教師，但不包括借調至他校或民間之專任教師。")
                    .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	日間學制專任教師數係指授課於日間學制【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】之專任教師人數；不包括僅授課於進修學制(含在職)【二專(進修)、學士班(進修)、碩士班(在職)、附設進院、附設進專】之專任教師。"),
                 new OpenDataDefinition() { Seq = 12, NodeType = DefinitionNodeType.Root,Title = "日間生師比(%) ：", Content="日間生師比：係指【日間學制學生】占【日間學制專任教師】之比率。"},
                 new OpenDataDefinition() { Seq = 13, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師明細表」、「學1.正式學籍在學學生人數統計表」及【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」" +
