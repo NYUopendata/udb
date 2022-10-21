@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -50,9 +51,10 @@ namespace OpenData.Controllers
         {
             string FiletypeRegex = "(xlsx)|(csv)|(ods)";
             if (Regex.IsMatch(FileType, FiletypeRegex))
-            {
+            {               
                 ServicePointManager.ServerCertificateValidationCallback = new RemoteCertificateValidationCallback(ValidateServerCertificate);
-                var apiUri = $@"http://140.125.243.103:8082/api/v1.1/resource/download?app=udata&name={FileID}&category={FileType}";
+                var resource_api = ConfigurationSettings.AppSettings["resource_api"];
+                var apiUri = $@"{resource_api}?app=udata&name={FileID}&category={FileType}";
                 var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(FileID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
                 ViewData["fileName"] = filename;
                 string contentType = MimeMapping.GetMimeMapping($"{FileID}.{FileType}");              
