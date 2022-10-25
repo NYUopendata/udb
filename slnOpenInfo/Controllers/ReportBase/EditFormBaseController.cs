@@ -1,16 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Web.Mvc;
 using OpenData.ActionFilter;
 using IP_Web.Domain.Service.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form.FormAction.Interface;
-using Infrastructure.WebExtension.Form.FormInfo.Interface;
-using Infrastructure.WebExtension.Form.FormModel.Interface;
 using Infrastructure.Helper.Result.Interface;
-using Infrastructure.WebExtension.Form.Controller.Interface;
-using Infrastructure.UI.Pagination;
 using IP_Web.Service.System.Interface;
 using Infrastructure.WebExtension.Form.FormModel;
 using Infrastructure.WebExtension.ActionFilter;
@@ -18,8 +13,6 @@ using System.Net;
 using System.Reflection;
 using OpenData.Models;
 using System.ComponentModel.DataAnnotations;
-using Infrastructure.Helper.PageParameter;
-using IP_Web.Domain.Common;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -109,7 +102,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Edit")]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(IEditFormModel<TViewModel> model)
+        public ActionResult Edit(FormModel<TViewModel> model)
         {
             FormDataRequest Parameter = new FormDataRequest();
             TViewModel ViewModel = model.Entity;
@@ -117,10 +110,7 @@ namespace OpenData.Controllers.ReportBase
             {
                 IResult result = Service.Update(SetSystemValue(ViewModel, FormMode.Modify));
                 if (result.Success)
-                {
-                    string url = Url.Action("Index", model.ControllerName, new { model.PageSize, model.PageNumber });
-                    return Json(new { success = true, url });
-                }
+                    return RedirectToAction("Index", new { model.PageNumber });
                 else
                 {
                     BeforeAddorUpdate(Parameter);
@@ -163,7 +153,7 @@ namespace OpenData.Controllers.ReportBase
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(IEditFormModel<TViewModel> model)
+        public ActionResult DeleteConfirmed(FormModel<TViewModel> model)
         {
             FormDataRequest Parameter = new FormDataRequest();
             IResult result = Service.Delete(SetSystemValue(model.Entity, FormMode.Delete));

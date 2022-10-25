@@ -1,10 +1,6 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Infrastructure.Helper.Result;
-using Infrastructure.WebExtension.Form.FormModel.Interface;
+using Infrastructure.WebExtension.Form.FormModel;
 
 namespace Infrastructure.WebExtension.Form.FormAction.Interface
 {
@@ -16,11 +12,11 @@ namespace Infrastructure.WebExtension.Form.FormAction.Interface
 
         ActionResult Edit(FormDataRequest Parameter);
 
-        ActionResult Edit(IEditFormModel<TViewModel> model);
+        ActionResult Edit(FormModel<TViewModel> model);
 
         ActionResult Delete(FormDataRequest Parameter);
 
-        ActionResult DeleteConfirmed(IEditFormModel<TViewModel> model);
+        ActionResult DeleteConfirmed(FormModel<TViewModel> model);
 
         Result BeforeAddorUpdate(FormDataRequest Parameter);
 
