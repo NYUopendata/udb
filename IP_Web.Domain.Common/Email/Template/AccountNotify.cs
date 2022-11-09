@@ -78,9 +78,6 @@ namespace IP_Web.Domain.Common.Email.Template
             <td>E-Mail：opendata@yuntech.edu.tw</td>
         </tr>
         <tr>
-            <td>Add：64002  雲林縣斗六市鎮南里16鄰大學路3段123號</td>
-        </tr>
-        <tr>
             <td>------------------------------------------------------------------</td>
         </tr>
     </table>
