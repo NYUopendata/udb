@@ -167,6 +167,9 @@
     <Compile Include="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -311,6 +314,9 @@
     <Compile Include="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
@@ -324,6 +330,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW.cs">
@@ -386,13 +395,22 @@
     <Compile Include="OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW.cs">
@@ -401,10 +419,16 @@
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW.cs">
@@ -413,7 +437,19 @@
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_RESEARCH_BONUSES_AND_TEACHER_SALARIES_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW.cs">
@@ -444,6 +480,9 @@
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW.cs">

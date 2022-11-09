@@ -1,0 +1,271 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination;
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdUniversityNotReEmploymentReasonViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildTypeName = "buildTypeName";
+    string sWCAG_UniversityTypeName = "universityTypeName";
+    string sWCAG_UniversityName = "universityName";
+
+    
+    string sWCAG_Total = "total";
+    string sWCAG_Oneplan = "oneplan";
+    string sWCAG_Need = "need";
+    string sWCAG_Mismatch = "mismatch";
+
+    string sWCAG_ChangeTeacher = "changeTeacher";
+    string sWCAG_ChangeOther = "changeOther";
+
+    string sWCAG_Comment = "comment";
+    string sWCAG_CamPos = "camPos";
+    string sWCAG_Desire = "desire";
+    string sWCAG_Satisfy = "satisfy";
+    string sWCAG_Student = "student";
+    string sWCAG_OthPos = "othPos";
+    string sWCAG_Agree = "agree";
+    string sWCAG_CooTime = "cooTime";
+    string sWCAG_Healthy = "healthy";
+    string sWCAG_Career = "career";
+    string sWCAG_Review = "review";
+    string sWCAG_Deadly = "deadly";
+    string sWCAG_Other = "other";
+}
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildTypeName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityTypeName" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+
+                    <th id="@sWCAG_Total" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Total)
+                    </th>
+                    
+                    <th class="text-center w120px" colspan="19" style="vertical-align:middle">
+                        不予再聘之各項理由人數
+                    </th>
+                </tr>
+                <tr role="row">
+                    <th id="@sWCAG_Oneplan" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Oneplan)
+                    </th>
+                    <th id="@sWCAG_Need" class="text-center styleUniversityType" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Need)
+                    </th>
+                    <th id="@sWCAG_Mismatch" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Mismatch)
+                    </th>
+                    <th id="@sWCAG_ChangeTeacher" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Change_teacher)
+                    </th>
+
+                    <th id="@sWCAG_ChangeOther" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Change_other)
+                    </th>
+
+                    <th id="@sWCAG_Comment" class="text-center styleUniversityType" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Comment)
+                    </th>
+                    <th id="@sWCAG_CamPos" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Cam_Pos)
+                    </th>
+                    <th id="@sWCAG_Desire" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Desire)
+                    </th>
+                    <th id="@sWCAG_Satisfy" class="text-center styleUniversityType" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Satisfy)
+                    </th>
+                    <th id="@sWCAG_Student" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Student)
+                    </th>
+                    <th id="@sWCAG_OthPos" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Oth_Pos)
+                    </th>
+                    <th id="@sWCAG_Agree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Agree)
+                    </th>
+                    <th id="@sWCAG_CooTime" class="text-center styleUniversityType" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Coo_Time)
+                    </th>
+                    <th id="@sWCAG_Healthy" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Healthy)
+                    </th>
+
+
+                    <th id="@sWCAG_Career" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Career)
+                    </th>
+                    <th id="@sWCAG_Review" class="text-center" style="vertical-align: middle ">
+                        @Html.DisplayNameFor(model => model.Entity.Review)
+                    </th>
+                    <th id="@sWCAG_Deadly" class="text-center styleUniversityType" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Deadly)
+                    </th>
+                    <th id="@sWCAG_Other" class="text-center styleUniversityName" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Other)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" colspan="12">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                               <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_Total" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Total)
+                                </td>
+
+
+                                <td headers="@sWCAG_Oneplan" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Oneplan)
+                                </td>
+                                <td headers="@sWCAG_Need" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Need)
+                                </td>
+                                <td headers="@sWCAG_Mismatch" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Mismatch)
+                                </td>
+                                <td headers="@sWCAG_ChangeTeacher" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Change_teacher)
+                                </td>
+                                <td headers="@sWCAG_ChangeOther" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Change_other)
+                                </td>
+
+                                <td headers="@sWCAG_Comment" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Comment)
+                                </td>
+                                <td headers="@sWCAG_CamPos" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Cam_Pos)
+                                </td>
+                                <td headers="@sWCAG_Desire" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Desire)
+                                </td>
+
+                                <td headers="@sWCAG_Satisfy" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Satisfy)
+                                </td>
+
+                                <td headers="@sWCAG_Student" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Student)
+                                </td>
+                                <td headers="@sWCAG_OthPos" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Oth_Pos)
+                                </td>
+
+                                <td headers="@sWCAG_Agree" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Agree)
+                                </td>
+                                <td headers="@sWCAG_CooTime" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Coo_Time)
+                                </td>
+                                <td headers="@sWCAG_Healthy" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Healthy)
+                                </td>
+                                <td headers="@sWCAG_Career" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Career)
+                                </td>
+                                <td headers="@sWCAG_Review" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Review)
+                                </td>
+                                <td headers="@sWCAG_Deadly" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Deadly)
+                                </td>
+                                <td headers="@sWCAG_Other" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Other)
+                                </td>
+      
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section DefinitionContent
+{
+}
+@section ScriptContent
+{
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-unified-export-file-1.0.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery.fileDownload.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/ExportFile/shCore.js"></script>
+    <script type="text/javascript">
+        function ExportData() {
+            $.fileDownload($(this).prop('@Url.Action("Export", Model.ControllerName, new { FileType = "xlsx", Parameter = Model.FilterParameters })'), {
+                successCallback: function (url) {
+                    alert('success');
+                },
+                failCallback: function (responseHtml, url) {
+                    alert('fail');
+                }
+            });
+        }
+    </script>
+}

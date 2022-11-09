@@ -54,6 +54,26 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdRegularTeacherSurveyProjectFundsDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(ReadOnlyAppReportService<SirdRegularTeacherSurveyProjectFundsViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdRegularTeacherSurveyProjectFundsViewModel>), typeof(SirdRegularTeacherSurveyProjectFundsService));
+
+
+
+
+
+
+            container.RegisterType<IReadOnlyReportModel<SirdDerivativesViewModel>, ReadOnlyReportModel<SirdDerivativesViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdDerivatives, SirdDerivatives>();
+            container.RegisterType<ISirdDerivativesService, SirdDerivativesService>();
+            container.RegisterType<SirdDerivativesDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdDerivativesViewModel>), typeof(ReadOnlyAppReportService<SirdDerivativesViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdDerivativesViewModel>), typeof(SirdDerivativesService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdSpinOutAndCooperativeEmployeesViewModel>, ReadOnlyReportModel<SirdSpinOutAndCooperativeEmployeesViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdSpinOutAndCooperativeEmployees, SirdSpinOutAndCooperativeEmployees>();
+            container.RegisterType<ISirdSpinOutAndCooperativeEmployeesService, SirdSpinOutAndCooperativeEmployeesService>();
+            container.RegisterType<SirdSpinOutAndCooperativeEmployeesDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdSpinOutAndCooperativeEmployeesViewModel>), typeof(ReadOnlyAppReportService<SirdSpinOutAndCooperativeEmployeesViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdSpinOutAndCooperativeEmployeesViewModel>), typeof(SirdSpinOutAndCooperativeEmployeesService));
+
         }
     }
 }

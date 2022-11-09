@@ -86,6 +86,8 @@
     <Compile Include="Kernal\IAggregateRoot.cs" />
     <Compile Include="Kernal\IRepository.cs" />
     <Compile Include="Kernal\IUnitOfWork.cs" />
+    <Compile Include="OpenData\Interface\ISirdDerivatives.cs" />
+    <Compile Include="OpenData\Interface\ISirdSpinOutAndCooperativeEmployees.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityRegularTeacherActivities.cs" />
@@ -97,6 +99,8 @@
     <Compile Include="OpenData\Interface\ISirdPatentAndAuthorizedCountRatio.cs" />
     <Compile Include="OpenData\Interface\ISirdIntellectualPropertyUse.cs" />
     <Compile Include="OpenData\Interface\ISirdIndustryCooperativeResearchProject.cs" />
+    <Compile Include="OpenData\SirdDerivatives.cs" />
+    <Compile Include="OpenData\SirdSpinOutAndCooperativeEmployees.cs" />
     <Compile Include="OpenData\SirdUniversityFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\SirdFullTeacherAndForeignExpertAcadExchange.cs" />
     <Compile Include="OpenData\SirdUniversityRegularTeacherActivities.cs" />
@@ -109,6 +113,7 @@
     <Compile Include="OpenData\SirdIntellectualPropertyUse.cs" />
     <Compile Include="OpenData\SirdIndustryCooperativeResearchProject.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdDerivativesService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdIndustryCooperativeResearchProjectCaseService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdIndustryCooperativeResearchProjectRatioService.cs" />
@@ -118,8 +123,10 @@
     <Compile Include="ServiceLayer\Interface\ISirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdRegularTeacherActivitiesService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdRegularTeacherSurveyProjectFundsService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdSpinOutAndCooperativeEmployeesService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityRegularTeacherActivitiesService.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdDerivativesParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdIndustryCooperativeResearchProjectCaseParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdIndustryCooperativeResearchProjectParameterRequest.cs" />
@@ -129,8 +136,10 @@
     <Compile Include="ServiceLayer\PageParameter\SirdPatentAndAuthorizedCountRatioParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdRegularTeacherActivitiesParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdRegularTeacherSurveyProjectFundsParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdSpinOutAndCooperativeEmployeesParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityFullTeacherAndForeignExpertAcadExchangeParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityRegularTeacherActivitiesParameterRequest.cs" />
+    <Compile Include="ServiceLayer\SirdDerivativesService.cs" />
     <Compile Include="ServiceLayer\SirdFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\SirdIndustryCooperativeResearchProjectCaseService.cs" />
     <Compile Include="ServiceLayer\SirdIndustryCooperativeResearchProjectRatioService.cs" />
@@ -140,18 +149,24 @@
     <Compile Include="ServiceLayer\SirdPatentAndAuthorizedCountRatioService.cs" />
     <Compile Include="ServiceLayer\SirdRegularTeacherActivitiesService.cs" />
     <Compile Include="ServiceLayer\SirdRegularTeacherSurveyProjectFundsService.cs" />
+    <Compile Include="ServiceLayer\SirdSpinOutAndCooperativeEmployeesService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityFullTeacherAndForeignExpertAcadExchangeService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityRegularTeacherActivitiesService.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdDerivativesDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdIndustryCooperativeResearchProjectDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdIndustryCooperativeResearchProjectRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdIntellectualPropertyUseDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdPatentAndAuthorizedCountRatioDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRegularTeacherSurveyProjectFundsDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdSpinOutAndCooperativeEmployeesDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdDerivativessCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIndustryCooperativeResearchProjectRatioCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdIntellectualPropertyUseCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdPatentAndAuthorizedCountRatioCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdRegularTeacherSurveyProjectFundsCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdSpinOutAndCooperativeEmployeesCardModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdDerivativesViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdIndustryCooperativeResearchProjectCaseViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdIndustryCooperativeResearchProjectRatioViewModel.cs" />
@@ -161,6 +176,7 @@
     <Compile Include="ServiceLayer\ViewModel\SirdPatentAndAuthorizedCountRatioViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdRegularTeacherActivitiesViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdRegularTeacherSurveyProjectFundsViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdSpinOutAndCooperativeEmployeesViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityFullTeacherAndForeignExpertAcadExchangeViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityRegularTeacherActivitiesViewModel.cs" />
   </ItemGroup>

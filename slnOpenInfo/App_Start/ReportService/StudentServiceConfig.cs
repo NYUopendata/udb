@@ -333,6 +333,19 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityAdjunctAssistantPaymentAmountViewModel>), typeof(SirdUniversityAdjunctAssistantPaymentAmountService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdInternshipSituationViewModel>, ReadOnlyReportModel<SirdInternshipSituationViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdInternshipSituation, SirdInternshipSituation>();
+            container.RegisterType<ISirdInternshipSituationService, SirdInternshipSituationService>();
+            container.RegisterType<SirdInternshipSituationDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdInternshipSituationViewModel>), typeof(ReadOnlyAppReportService<SirdInternshipSituationViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdInternshipSituationViewModel>), typeof(SirdInternshipSituationService));
+
+            container.RegisterType<IReadOnlyReportModel<SirdInternshipRightsProtectionViewModel>, ReadOnlyReportModel<SirdInternshipRightsProtectionViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdInternshipRightsProtection, SirdInternshipRightsProtection>();
+            container.RegisterType<ISirdInternshipRightsProtectionService, SirdInternshipRightsProtectionService>();
+            container.RegisterType<SirdInternshipRightsProtectionDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdInternshipRightsProtectionViewModel>), typeof(ReadOnlyAppReportService<SirdInternshipRightsProtectionViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdInternshipRightsProtectionViewModel>), typeof(SirdInternshipRightsProtectionService));
 
         }
     }

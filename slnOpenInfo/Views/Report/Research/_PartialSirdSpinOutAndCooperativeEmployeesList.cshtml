@@ -1,0 +1,165 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Research.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdSpinOutAndCooperativeEmployeesViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildTypeName = "buildTypeName";
+    string sWCAG_UniversityTypeName = "universityTypeName";
+    string sWCAG_UniversityName = "universityName";
+
+    string sWCAG_Count = "count";
+    string sWCAG_FeedbackFund = "feedbackFund";
+
+    string sWCAG_PartTime = "partTime";
+    string sWCAG_Secondment = "teacherParticipate";
+    string sWCAG_Undergraduate = "undergraduate";
+    string sWCAG_Graduate = "graduate";
+}
+
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row valign">
+                    <th id="@sWCAG_Year" rowspan="3" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildTypeName" rowspan="3" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityTypeName" rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" rowspan="3" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+
+                    <th id="@sWCAG_Count" rowspan="3" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Count)
+                    </th>
+
+                    <th id="@sWCAG_FeedbackFund" rowspan="3" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Feedback_Fund)
+                    </th>
+                    <th id="@sWCAG_FeedbackFund" colspan="4" class="text-center" style="vertical-align:middle">
+                        合作企業新事業部門組成人員
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="@sWCAG_FeedbackFund" colspan="2" class="text-center" style="vertical-align:middle">
+                        教師數
+                    </th>
+                    <th id="@sWCAG_FeedbackFund" colspan="2" class="text-center" style="vertical-align:middle">
+                        學生數
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="@sWCAG_PartTime" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Part_Time)
+                    </th>
+                    <th id="@sWCAG_Secondment" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Secondment)
+                    </th>
+                    <th id="@sWCAG_Undergraduate" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Undergraduate)
+                    </th>
+                    <th id="@sWCAG_Graduate" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Graduate)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td class="text-center" colspan="8">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+
+                                <td headers="@sWCAG_Count" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Count)
+                                </td>
+
+                                <td headers="@sWCAG_FeedbackFund" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Feedback_Fund)
+                                </td>
+
+                                <td headers="@sWCAG_PartTime" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Part_Time)
+                                </td>
+                                <td headers="@sWCAG_Secondment" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Secondment)
+                                </td>
+                                <td headers="@sWCAG_Undergraduate" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Undergraduate)
+                                </td>
+                                <td headers="@sWCAG_Graduate" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.Graduate)
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+
+@section DefinitionContent
+{
+}
+
+@section ScriptContent
+{
+
+}

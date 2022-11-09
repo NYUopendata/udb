@@ -223,7 +223,7 @@ namespace  IP_Web.Domain.Report
                                 {
                                     if (dotcellValue.ToString().Contains(".00"))
                                     {
-                                        workSheet.Rows[currentRow].Cells[currentColumn].Value = Convert.ToInt32(dotcellValue);
+                                        workSheet.Rows[currentRow].Cells[currentColumn].Value = dotcellValue;
                                         workSheet.Cells[currentRow, currentColumn].Style.NumberFormat = "#,##0";
                                     }
                                     else

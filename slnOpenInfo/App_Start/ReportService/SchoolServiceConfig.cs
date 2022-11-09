@@ -132,6 +132,13 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdSchoolEstablishForeighnLanguageTeachingViewModel>), typeof(ReadOnlyAppReportService<SirdSchoolEstablishForeighnLanguageTeachingViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdSchoolEstablishForeighnLanguageTeachingViewModel>), typeof(SirdSchoolEstablishForeighnLanguageTeachingService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdMemberOfTheBoardRelativesByBloodViewModel>, ReadOnlyReportModel<SirdMemberOfTheBoardRelativesByBloodViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdMemberOfTheBoardRelativesByBlood, SirdMemberOfTheBoardRelativesByBlood>();
+            container.RegisterType<ISirdMemberOfTheBoardRelativesByBloodService, SirdMemberOfTheBoardRelativesByBloodService>();
+            container.RegisterType<SirdMemberOfTheBoardRelativesByBloodDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdMemberOfTheBoardRelativesByBloodViewModel>), typeof(ReadOnlyAppReportService<SirdMemberOfTheBoardRelativesByBloodViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdMemberOfTheBoardRelativesByBloodViewModel>), typeof(SirdMemberOfTheBoardRelativesByBloodService));
+
         }
     }
 }

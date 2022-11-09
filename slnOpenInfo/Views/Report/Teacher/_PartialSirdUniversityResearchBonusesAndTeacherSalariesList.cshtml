@@ -1,0 +1,145 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildTypeName = "buildTypeName";
+    string sWCAG_UniversityTypeName = "universityTypeName";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_UniversityId = "universityId";
+
+    string sWCAG_Adjustment = "adjustment";
+    string sWCAG_Vocational = "vocational";
+    string sWCAG_Agreement = "agreement";
+    string sWCAG_BackPay = "backPay";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildTypeName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityTypeName" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+
+                    <th id="@sWCAG_UniversityName" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+
+
+                    <th class="text-center" colspan="3" style="vertical-align:middle">
+                        調整學術研究加給情形
+                    </th>
+                    <th id="@sWCAG_BackPay" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Back_pay)
+                    </th>
+                </tr>
+                <tr>
+                    <th id="@sWCAG_Adjustment" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Adjustment)
+                    </th>
+                    <th id="@sWCAG_Vocational" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Vocational)
+                    </th>
+                    <th id="@sWCAG_Agreement" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.Agreement)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" colspan="9">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityTypeName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+
+
+
+
+                                <td headers="@sWCAG_BackPay" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.Back_pay)
+                                </td>
+                                <td headers="@sWCAG_Adjustment" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.Adjustment)
+                                </td>
+                                <td headers="@sWCAG_Vocational" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.Vocational)
+                                </td>
+                                <td headers="@sWCAG_Agreement" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.Agreement)
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+    <script>
+        $(document).ready(function () {
+            $('[data-toggle="popover"]').popover();
+        });
+    </script>
+}
+@section DefinitionContent
+{
+}
