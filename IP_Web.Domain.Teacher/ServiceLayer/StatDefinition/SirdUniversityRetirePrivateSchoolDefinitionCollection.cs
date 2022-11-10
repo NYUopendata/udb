@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
 
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任教師人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內符合「教師法」、「教育人員任用條例」、「 專科以上學校教師資格審定辦法」、「專科學校專業及技術教師遴聘辦法」或「大學聘任專業技術人員擔任教學辦法」之相關規定者之人數。" ),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任職技人員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內職員之人數。" ),
+                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任職員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內職員之人數。" ),
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任研究人員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內依「大學研究人員聘任辦法」聘任之研究人員人數。" ),
 
 

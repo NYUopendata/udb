@@ -34,7 +34,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
         [Display(Name = "再任專任教師人數")]
         public int Regular { get; set; }
-        [Display(Name = "再任專任職技人員人數")]
+        [Display(Name = "再任專任職員人數")]
         public int Vocational { get; set; }
         [Display(Name = "再任專任研究人員人數")]
         public int Research { get; set; }
