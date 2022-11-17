@@ -144,6 +144,9 @@ namespace ImportExcel
                     public const string MoePartTimeStudentAssistantImplementation = "MoePartTimeStudentAssistantImplementation";
 
                     public const string MoePartTimeStudentAssistantAvgSalary = "MoePartTimeStudentAssistantAvgSalary";
+
+                    public const string StudentInternshipInstitution = nameof(StudentInternshipInstitution);
+                    public const string StudentInternshipSituation = nameof(StudentInternshipSituation);
                 }
 
                 public struct StuDB
@@ -256,6 +259,22 @@ namespace ImportExcel
                     public const string SirdUniversityUnqualifiedAcadDirector = "SirdUniversityUnqualifiedAcadDirector";
 
                     public const string MoePartTimeTeacherEmploymentSituation = "MoePartTimeTeacherEmploymentSituation";
+
+                    public const string RegularTeacherReducingTeachingHours = nameof(RegularTeacherReducingTeachingHours);
+
+                    public const string RegularTeacherTeachingHoursGreaterThanRules = nameof(RegularTeacherTeachingHoursGreaterThanRules);
+
+                    public const string RegularTeacherTeachingHours = nameof(RegularTeacherTeachingHours);
+
+                    public const string PaymentOfAcademicAndBackPay = nameof(PaymentOfAcademicAndBackPay);
+
+                    public const string PartTimeTeacherNotRehireReason = nameof(PartTimeTeacherNotRehireReason);
+
+                    public const string PartTimeTeacherRecruitment = nameof(PartTimeTeacherRecruitment);
+
+                    public const string WorkingAfterRetirement = nameof(WorkingAfterRetirement);
+
+                   
                 }
             }
 
@@ -332,6 +351,10 @@ namespace ImportExcel
                     public const string TuitionAndMiscellaneousFeesExemption = "TuitionAndMiscellaneousFeesExemption";
 
                     public const string MoeLectureInfo = "MoeLectureInfo";
+
+                    public const string MemberOfTheBoardRelativeByBlood = nameof(MemberOfTheBoardRelativeByBlood);
+
+                    
                 }
             }
 
@@ -382,6 +405,11 @@ namespace ImportExcel
 
                 public struct Stat
                 {
+                }
+
+                public struct Moe
+                {
+                    public const string SirdSpinOutAndCooperative = nameof(SirdSpinOutAndCooperative);
                 }
             }
 

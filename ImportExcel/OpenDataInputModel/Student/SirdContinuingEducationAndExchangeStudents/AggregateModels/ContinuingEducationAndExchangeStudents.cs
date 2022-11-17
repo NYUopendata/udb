@@ -1,5 +1,4 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
-using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using System;
 using System.Collections.Generic;
@@ -9,9 +8,6 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities
 {
-
-
-
     public class ContinuingEducationAndExchangeStudent : ReportRow
     {
         public Period Period { get; private set; }

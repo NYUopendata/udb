@@ -27,9 +27,9 @@ namespace ImportExcel
         private IPeriodQueryService _period;
         public RptImportTime()
         {
-            //_university = new UniversityQuerySerivce();
-            //_eduSystem = new EduSystemQuerySerivce();
-            //_period = new PeriodQuerySerivce();
+            _university = new UniversityQuerySerivce();
+            _eduSystem = new EduSystemQuerySerivce();
+            _period = new PeriodQuerySerivce();
             InitializeComponent();
         }
 
@@ -222,7 +222,10 @@ namespace ImportExcel
                     };
                     SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.ProcessSummary();
                     break;
-
+                case "MemberOfTheBoardRelativeByBlood":
+                    FrmMemberOfTheBoardRelativeByBlood sirdMemberOfTheBoardRelativeByBlood = new FrmMemberOfTheBoardRelativeByBlood();
+                    sirdMemberOfTheBoardRelativeByBlood.ProcessSummary();
+                    break;
                 case "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT":
                     FrmSirdIndustryCooperativeResearchProject SirdIndustryCooperativeResearchProject = new FrmSirdIndustryCooperativeResearchProject
                     {
@@ -312,6 +315,10 @@ namespace ImportExcel
                     FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics();
                     StudbStudentStatistics.ProcessSummary();
                     break;
+                case "RegularTeacherReducingTeachingHours":
+                    FrmRegularTeacherReducingTeachingHours regularTeacherReducingTeachingHours = new FrmRegularTeacherReducingTeachingHours();
+                    regularTeacherReducingTeachingHours.ProcessSummary();
+                    break;
 
                 case "SirdParticipationStatisticscs":
                     FrmSirdParticipation Participation = new FrmSirdParticipation();
@@ -360,6 +367,10 @@ namespace ImportExcel
                 case "SirdInternationalAndCorssStraitSeminar":
                     FrmSirdInternationalAndCorssStraitSeminar SirdInternationalAndCorssStraitSeminar = new FrmSirdInternationalAndCorssStraitSeminar();
                     SirdInternationalAndCorssStraitSeminar.ProcessSummary();
+                    break;
+                case "RegularTeacherTeachingHoursGreaterThanRules":
+                    FrmRegularTeacherTeachingHoursGreaterThanRules regularTeacherTeachingHoursGreaterThanRules = new FrmRegularTeacherTeachingHoursGreaterThanRules();
+                    regularTeacherTeachingHoursGreaterThanRules.ProcessSummary();
                     break;
 
                 case "SirdRegularTeacherActivities":
@@ -411,6 +422,10 @@ namespace ImportExcel
                     FrmSirdStudentOutSideSchoolTraining SirdStudentOutSideSchoolTraining = new FrmSirdStudentOutSideSchoolTraining();
                     SirdStudentOutSideSchoolTraining.ProcessSummary();
                     break;
+                case "StudentInternshipInstitution":
+                    FrmStudentInternshipInstitution studentInternshipInstitution = new FrmStudentInternshipInstitution();
+                    studentInternshipInstitution.ProcessSummary();
+                    break;
 
                 case "SirdStudentCounselingAndGuidance":
                     FrmSirdStudentCounselingAndGuidance SirdStudentCounselingAndGuidance = new FrmSirdStudentCounselingAndGuidance();
@@ -430,15 +445,30 @@ namespace ImportExcel
                     FrmSirdStudyProgramingSituation SirdStudyProgramingSituation = new FrmSirdStudyProgramingSituation();
                     SirdStudyProgramingSituation.ProcessSummary();
                     break;
+                case "PartTimeTeacherRecruitment":
+                    FrmPartTimeTeacherRecruitment partTimeTeacherRecruitment = new FrmPartTimeTeacherRecruitment();
+                    partTimeTeacherRecruitment.ProcessSummary();
+                    break;
                 case "MoePartTimeStudentAssistant":
                     FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
                     MoePartTimeStudentAssistant.ProcessSummary();
+                    break;
+                case "PaymentOfAcademicAndBackPay":
+                    FrmPaymentOfAcademicAndBackPay paymentOfAcademicAndBackPay = new FrmPaymentOfAcademicAndBackPay();
+                    paymentOfAcademicAndBackPay.ProcessSummary();
+                    break;
+                case "WorkingAfterRetirement":
+                    FrmWorkingAfterRetirement workingAfterRetirement = new FrmWorkingAfterRetirement();
+                    workingAfterRetirement.ProcessSummary();
                     break;
                 case "MoePartTimeStudentAssistantImplementation":
                     FrmMoePartTimeStudentAssistantImplementation MoePartTimeStudentAssistantImplementation = new FrmMoePartTimeStudentAssistantImplementation();
                     MoePartTimeStudentAssistantImplementation.ProcessSummary();
                     break;
-
+                case "StudentInternshipSituation":
+                    FrmStudentInternshipSituation studentInternshipSituation = new FrmStudentInternshipSituation();
+                    studentInternshipSituation.ProcessSummary();
+                    break;
                 case "MoePartTimeStudentAssistantAvgSalary":
                     FrmMoePartTimeStudentAssistantAvgSalary MoePartTimeStudentAssistantAvgSalary = new FrmMoePartTimeStudentAssistantAvgSalary();
                     MoePartTimeStudentAssistantAvgSalary.ProcessSummary();
@@ -447,6 +477,10 @@ namespace ImportExcel
                 case "StatStudentRetentionRateStatistics":
                     FrmStatStudentRetentionRateStatistics StatStudentRetentionRateStatistics = new FrmStatStudentRetentionRateStatistics();
                     StatStudentRetentionRateStatistics.ProcessSummary();
+                    break;
+                case "PartTimeTeacherNotRehireReason":
+                    FrmPartTimeTeacherNotRehireReasons paymentOfAcademicResearchAndBackPay = new FrmPartTimeTeacherNotRehireReasons();
+                    paymentOfAcademicResearchAndBackPay.ProcessSummary();
                     break;
 
                 case "MoeNonRegularTeacherAvgSalary":
@@ -468,7 +502,11 @@ namespace ImportExcel
                     FrmStatUniversityTeacherStudentRatio StatUniversityTeacherStudentRatio = new FrmStatUniversityTeacherStudentRatio();
                     StatUniversityTeacherStudentRatio.ProcessSummary();
                     break;
-
+                case "RegularTeacherTeachingHours":
+                    FrmRegularTeacherTeachingHours RegularTeacherTeachingHours = new FrmRegularTeacherTeachingHours();
+                    RegularTeacherTeachingHours.ProcessSummary();
+                    break;
+                    
                 case "MoeLectureInfo":
                     FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo();
                     MoeLectureInfo.ProcessSummary();
@@ -522,7 +560,10 @@ namespace ImportExcel
                     };
                     StatUniversityRegistrationRateStatistics.ProcessSummary();
                     break;
-
+                case "SirdSpinOutAndCooperative":
+                    FrmSirdSpinOutAndCooperativeInfo sirdSpinOutAndCooperativeInfo = new FrmSirdSpinOutAndCooperativeInfo();
+                    sirdSpinOutAndCooperativeInfo.ProcessSummary();
+                    break;
                 case "STAT_SUSPEND_STUDENT_STATISTICS":
                     FrmStatSuspendStudentStatistics StatSuspendStudentStatistics = new FrmStatSuspendStudentStatistics
                     {

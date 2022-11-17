@@ -23,8 +23,8 @@ namespace IP_Web.Domain.Common.Email.Template
 <body>
 <p> 敬啟者 您好：</p>
 <p>1.學校所填報之資料將呈現於大專校院一覽表網站(https://ulist.moe.gov.tw/Home/index)，故懇請貴校協助確認資料正確性。</p>
-<p>2.經檢核比對有疑義，請參閱檢核結果及備註欄位說明，煩請再次確認是否正確無誤，謝謝。</p>
-<p>※如貴校需修正資料，請由「貴校業務總承辦人」於即日起至110年11月22日下午5時止，逕至校務資料庫資訊網(https://hedb.moe.edu.tw/)提出「統一修正申請」，並於統一修正期間內修正完畢。</p>
+<p>2.經檢核比對有疑義，請參閱【錯誤原因及來源資料表】，煩請再次確認是否正確無誤，謝謝。</p>
+<p>※如貴校需修正資料，請由「貴校業務總承辦人」於即日起至111年11月18日下午5時止，逕至校務資料庫資訊網(https://hedb.moe.edu.tw/)提出「統一修正申請」，並於統一修正期間內修正完畢。</p>
 <br />
 <p style ={'"'}margin-left:0px{'"'}>大專校院校務一覽表作業小組 敬上</p>
 <table style ={'"'}float:left{'"'}>
@@ -82,8 +82,8 @@ namespace IP_Web.Domain.Common.Email.Template
 <body>
 <p> 敬啟者 您好：</p>
 <p>1.學校所填報之資料將呈現於大專校院一覽表網站(https://ulist.moe.gov.tw/Home/index)，故懇請貴校協助確認資料正確性。</p>
-<p>2.經檢核比對有疑義，請參閱檢核結果及備註欄位說明，煩請再次確認是否正確無誤，謝謝。</p>
-<p>※如貴校需修正資料，請於即日起至110年11月22日，逕至校務基本資料庫資訊網(https://www.tvedb.yuntech.edu.tw/)提出申請及修正，並於修正期間內修正完畢。</p>
+<p>經檢核比對有疑義，請參閱【錯誤原因及來源資料表】，煩請再次確認是否正確無誤，謝謝。</p>
+<p>※如貴校需修正資料，請於即日起至111年11月18日，逕至校務基本資料庫資訊網(https://www.tvedb.yuntech.edu.tw/)提出申請及修正，並於修正期間內修正完畢。</p>
 <br />
 <p style ={'"'}margin-left:0px{'"'}>大專校院校務一覽表作業小組 敬上</p>
 <table style ={'"'}float:left{'"'}>
@@ -98,9 +98,6 @@ namespace IP_Web.Domain.Common.Email.Template
         </tr>
         <tr>
             <td>E-Mail：heipuser@yuntech.edu.tw</td>
-        </tr>
-        <tr>
-            <td>Add：64002  雲林縣斗六市鎮南里16鄰大學路3段123號</td>
         </tr>
         <tr>
             <td>------------------------------------------------------------------</td>

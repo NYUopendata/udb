@@ -1,6 +1,6 @@
 ﻿namespace ImportExcel
 {
-    partial class FrmInputBaseForm
+    partial class FrmImportBaseForm
     {
         /// <summary>
         /// Required designer variable.

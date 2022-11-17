@@ -24,5 +24,8 @@ namespace ImportExcel.Ulist.Contracts
         public string RequiredCredit { get; set; }
         public string Status { get; set; }
         public string Comment { get; set; }
+        public string Additional { get; set; }
+
+        public string SchoolSystemType { get; set; }
     }
 }

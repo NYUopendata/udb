@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ImportExcel
 {
-    public partial class FrmInputBaseForm : Form
+    public partial class FrmImportBaseForm : Form
     {
-        public FrmInputBaseForm()
+        public FrmImportBaseForm()
         {
             InitializeComponent();
         }

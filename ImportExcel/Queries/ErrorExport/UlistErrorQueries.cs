@@ -11,6 +11,8 @@ namespace ImportExcel.Queries
     
     public class UlistErrorQueries
     {
+        private const int _year = 111;
+        private const string _trxDate = "2022/11/06";
         public IEnumerable<ErrorUniversityViewModel> GetUniversity()
         {
             var _universityList = new List<ErrorUniversityViewModel>();
@@ -18,7 +20,7 @@ namespace ImportExcel.Queries
 from SYS_B_UNIVERSITY u
 left
 join SYS_B_PERIOD p on u.RPT_MST_KEY = p.PERIOD_KEY
-where p.YEAR = {110} and u.IMPORT_TYPE = 'FIRST'
+where p.YEAR = {_year} and u.IMPORT_TYPE = 'FIRST'
 order by u.UNIVERSITY_ID";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
@@ -59,7 +61,7 @@ LEFT JOIN QCT_EXPERTISE_ERROR QCTE ON QCT.TEACHER_KEY=QCTE.TEACHER_KEY
 INNER JOIN SYS_B_USER UR ON QCTE.TRX_USER_KEY=UR.USER_KEY
 LEFT JOIN SSYS_COMBOBOX_LIST SN ON SN.DATA_ID = QCTE.ERROR_ID AND DATA_TYPE = 'SKILL_ERROR_CODE'
 LEFT JOIN SSYS_COMBOBOX_LIST SL1 ON SL1.DATA_ID = QCTE.ERROR_COLUMN AND SL1.DATA_TYPE = 'CHECK_COLUMN'
-WHERE P.YEAR=110 AND QCTE.ERROR_ID !='A' and u.UNIVERSITY_KEY='{universityKey}'
+WHERE P.YEAR={_year} AND QCTE.ERROR_ID !='A' and u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.UNIVERSITY_ID";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
@@ -116,8 +118,8 @@ SYS_B_TEACHER_WRONG TW
 JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID
 JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
 WHERE  TEACHER_TYPE = 'Manager' AND U.IMPORT_TYPE = 'FIRST' 
-AND RM.YEAR = '110' and tw.TRX_DATE>'2021/11/01' 
-and u.university_type in ('{universityType}')  AND DATA_SOURCE = '{dataSource}'  and u.UNIVERSITY_KEY='{universityKey}'
+AND RM.YEAR = '{_year}' and tw.TRX_DATE>'{_trxDate}' 
+and u.university_type in ({universityType})  AND DATA_SOURCE = '{dataSource}'  --and u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY RM.YEAR,U.UNIVERSITY_ID,TW.CUSTOMIEZ_COLLEGE_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,TW.CUSTOMIEZ_TEACHER_ID";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
@@ -173,7 +175,8 @@ join SYS_SYSTEM_DET sd on sd.SYSTEM_DET_KEY=tw.DEP_DET_ID
 JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID
 WHERE 
 TW.DATA_SOURCE = '{dataSource}' AND 
-TW.TRX_DATE>'2021/11/01'  AND  STATUS = 'Y' AND u.UNIVERSITY_KEY='{universityKey}'";
+TW.TRX_DATE>'{_trxDate}'  AND  STATUS = 'Y' 
+-- AND u.UNIVERSITY_KEY='{universityKey}'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -236,11 +239,11 @@ SYS_B_TEACHER_WRONG TW
 JOIN SYS_B_UNIVERSITY U ON TW.CUSTOMIEZ_UNIVERSITY_ID = U.CUSTOMIEZ_UNIVERSITY_ID
 join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
 WHERE  TEACHER_TYPE = 'Teacher' 
-AND tw.TRX_DATE>'2021/11/01' 
+AND tw.TRX_DATE>'{_trxDate}' 
 AND DATA_SOURCE = '{dataSource}' 
-AND p.YEAR = '110' 
+AND p.YEAR = '{_year}' 
 AND U.IMPORT_TYPE = 'FIRST' 
-and u.UNIVERSITY_KEY='{universityKey}'
+-- and u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.UNIVERSITY_ID,TW.CUSTOMIEZ_DEPARTMENT_ID,RANK ";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
@@ -289,8 +292,8 @@ JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.PERIOD_KEY
 JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
 JOIN SYS_B_COLLEGE_GROUP CG ON C.COLLEGE_KEY=CG.COLLEGE_KEY
 JOIN SYS_B_DEPARTMENT D ON CG.DEPARTMENT_KEY=D.DEPARTMENT_KEY
-WHERE U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '110' AND U.UNIVERSITY_TYPE IN ('{universityType}')
-and u.UNIVERSITY_KEY='{universityKey}'
+WHERE U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' AND U.UNIVERSITY_TYPE IN ({universityType})
+-- and u.UNIVERSITY_KEY='{universityKey}'
 AND IE.TABLE_NAME='SYS_B_DEP_TEA' AND D.DEPARTMENT_KEY=IE.DATA_KEY
 AND IE.ERROR_DATA_KIND='ERROR_DEP_M' 
 ORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,C.CUSTOMIEZ_COLLEGE_ID,D.DEPARTMENT_ID";
@@ -344,7 +347,7 @@ JOIN SYS_B_DEPARTMENT d ON IE.DATA_KEY = d.DEPARTMENT_KEY
 join SYS_B_COLLEGE_GROUP cg on d.DEPARTMENT_KEY=cg.DEPARTMENT_KEY
 join SYS_B_COLLEGE c on cg.COLLEGE_KEY=c.COLLEGE_KEY
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
-WHERE TABLE_NAME = 'SYS_B_DEPARTMENT' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '110' and u.university_type ='{universityType}'
+WHERE TABLE_NAME = 'SYS_B_DEPARTMENT' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' and u.university_type ='{universityType}'
 and u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,d.CUSTOMIEZ_DEPARTMENT_ID";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
@@ -408,7 +411,7 @@ join SYS_B_COLLEGE_GROUP cg on d.DEPARTMENT_KEY=cg.DEPARTMENT_KEY
 join SYS_B_COLLEGE c on cg.COLLEGE_KEY=c.COLLEGE_KEY
 WHERE TABLE_NAME = 'SYS_B_DEP_DET' 
 AND U.IMPORT_TYPE = 'FIRST' 
-AND RM.YEAR = '110' 
+AND RM.YEAR = '{_year}' 
 AND sd.STATUS = 'Y' 
 and u.university_type ='{universityType}'
 and u.UNIVERSITY_KEY='{universityKey}'
@@ -472,7 +475,7 @@ JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACH
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
 WHERE TABLE_NAME = 'SYS_B_UNI_TEA' 
 AND U.IMPORT_TYPE = 'FIRST' 
-AND RM.YEAR = '110'
+AND RM.YEAR = '{_year}'
 and u.university_type='{universityType}'
 and u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_TEACHER.CUSTOMIEZ_TEACHER_ID";
@@ -520,9 +523,9 @@ JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
 JOIN SYS_B_COLLEGE ON IE.DATA_KEY = SYS_B_COLLEGE.COLLEGE_KEY
 WHERE TABLE_NAME = 'SYS_B_COL_TEA' 
 AND U.IMPORT_TYPE = 'FIRST' 
-AND RM.YEAR = '110' 
-AND U.UNIVERSITY_TYPE ='{universityType}'
-and u.UNIVERSITY_KEY='{universityKey}'
+AND RM.YEAR = '{_year}' 
+AND U.UNIVERSITY_TYPE  in ({universityType})
+-- and u.UNIVERSITY_KEY='{universityKey}'
 and ie.comment = '學院無任何學院主管' AND U.UNIVERSITY_SORT='Uni'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
@@ -570,7 +573,7 @@ JOIN SYS_B_DEP_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY
 JOIN SYS_B_DEPARTMENT ON DT.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY
 JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='Manager'
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
-WHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '110' 
+WHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' 
 and u.university_type='{universityType}'
 and  u.UNIVERSITY_KEY='{universityKey}'
 ";
@@ -625,7 +628,7 @@ JOIN SYS_B_UNI_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY
 JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='TEACHER'
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
 WHERE TABLE_NAME = 'SYS_B_UNI_TEA' AND U.IMPORT_TYPE = 'FIRST' 
-AND RM.YEAR = '110' 
+AND RM.YEAR = '{_year}' 
 and u.university_type='{universityType}'
 and  u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.CUSTOMIEZ_UNIVERSITY_ID
@@ -676,7 +679,7 @@ JOIN SYS_B_DEP_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY
 JOIN SYS_B_DEPARTMENT ON DT.DEPARTMENT_KEY = SYS_B_DEPARTMENT.DEPARTMENT_KEY
 JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='TEACHER'
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
-WHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '110' 
+WHERE TABLE_NAME = 'SYS_B_DEP_TEA' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' 
 and u.university_type='{universityType}'
 and  u.UNIVERSITY_KEY='{universityKey}'
 ORDER BY U.CUSTOMIEZ_UNIVERSITY_ID,SYS_B_DEPARTMENT.CUSTOMIEZ_DEPARTMENT_ID
@@ -732,7 +735,7 @@ FROM SBR_IMPORT_ERROR IE
 JOIN SYS_B_UNIT A ON ie.data_KEY=A.unit_key
 JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY --and u.active = 'n'
 JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
-WHERE TABLE_NAME = 'SYS_B_UNIT' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '110' 
+WHERE TABLE_NAME = 'SYS_B_UNIT' AND U.IMPORT_TYPE = 'FIRST' AND RM.YEAR = '{_year}' 
 and u.university_type='{universityType}'
 and  u.UNIVERSITY_KEY='{universityKey}'
 and a.WEB_ADDRESS!='本單位無專門網址'
@@ -781,7 +784,7 @@ and a.WEB_ADDRESS!='本單位無專門網址'
 from DepartmentWebAddressError dwr
 left join SYS_B_UNIVERSITY u on dwr.UniversiName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR=110 and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -818,7 +821,7 @@ where p.YEAR=110 and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}
 from UnitWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR=110 and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -850,7 +853,7 @@ where p.YEAR=110 and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}
 from UniversityWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR=110 and u.IMPORT_TYPE='first' 
+where p.YEAR={_year} and u.IMPORT_TYPE='first' 
 and u.UNIVERSITY_KEY='{universityKey}'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)

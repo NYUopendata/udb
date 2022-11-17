@@ -1,5 +1,4 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
-using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Queries;
 using System;

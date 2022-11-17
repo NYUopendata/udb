@@ -1,6 +1,4 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
-using ImportExcel.OpenDataInputModel.Student.Shared;
-using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics;
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.Models;
 using ImportExcel.Queries;

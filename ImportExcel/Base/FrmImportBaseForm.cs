@@ -1,30 +1,50 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ImportExcel.Interface;
+using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared.Flag;
+using ImportExcel.Queries;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 
 namespace ImportExcel.Base
 {
-    public partial class FrmImportBaseForm<TImportEntity> : Form, InputDataAction<TImportEntity>
+    public  partial class FrmImportBaseForm<TImportEntity> : Form, InputDataAction<TImportEntity>
     {
+        public string strAuto = "";
         private string YearType;
         private string FileName;
-        private string DataSource;
-        private ISheet Sheet;
+        protected string DataSource;
+        private ISheet _sheet;
+        protected TImportEntity _entity;
         private XSSFWorkbook workbook;
-
+        protected Dictionary<string, Func<string, ValueObject>> Columns;
+        protected IUniversityQueryService _universityQuery;
+        protected IPeriodQueryService _period;
+        protected IEduSystemQueryService _edu;
         public FrmImportBaseForm()
         {
+            _universityQuery = new UniversityQuerySerivce();
+            _period = new PeriodQuerySerivce();
+            _edu = new EduSystemQuerySerivce();
             InitializeComponent();
+        }
+
+        public FrmImportBaseForm(string strMode)
+        {
+            InitializeComponent();
+            strAuto = strMode;
         }
 
         public virtual bool Check()
@@ -32,7 +52,7 @@ namespace ImportExcel.Base
             return true;
         }
 
-        public virtual void Execute(IEnumerable<TImportEntity> dataList)
+        public virtual void Execute(IEnumerable<TImportEntity> commands)
         {
             throw new NotImplementedException();
         }
@@ -51,6 +71,8 @@ namespace ImportExcel.Base
                 YearType = "FY";
             if (FileName.Contains("私校"))
                 YearType = "SY";
+            if (string.IsNullOrEmpty(DataSource))
+                DataSource = "MOE";
             return true;
         }
 
@@ -74,14 +96,14 @@ namespace ImportExcel.Base
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
-                    Sheet = workbook.GetSheetAt(i);
+                    _sheet = workbook.GetSheetAt(i);
 
-                    if (Sheet == null)
+                    if (_sheet == null)
                         continue;
                     try
                     {
                         Initial();
-                        StudentImport(Sheet);
+                        StudentImport(_sheet);
                     }
                     catch (Exception ex)
                     {
@@ -89,14 +111,75 @@ namespace ImportExcel.Base
                 }
 
                 workbook = null;
-                Sheet = null;
+                _sheet = null;
             }
             return true;
         }
 
-        public virtual bool StudentImport(ISheet Sheet)
+        public virtual ValueObject Read(int index,string header,string cell)
         {
-            throw new NotImplementedException();
+            if (Columns.ContainsKey(header))
+                return Columns[header](cell);
+            return null;
+        }
+
+        public virtual TImportEntity CreateCommand(string[] columnValues, string[] contentHeaders, bool findByColumnAttribute = false)
+        {
+            NewExpression newTEntity = Expression.New(typeof(TImportEntity));
+            var block = Expression.Block(typeof(TImportEntity), newTEntity);
+            List<MemberBinding> bindings = new List<MemberBinding>();
+            foreach (var item in block.Type.GetProperties())
+            {
+                if (findByColumnAttribute && item.CustomAttributes.Any(x => x.AttributeType.UnderlyingSystemType.Equals(typeof(HeaderAttribute))))
+                {
+                    var attrs = item.CustomAttributes.Where(x => x.AttributeType.UnderlyingSystemType.Equals(typeof(HeaderAttribute)));
+                    var newValue = string.Empty;
+                    foreach (var attr in attrs)
+                    {
+                        var actualHeader = attr.ConstructorArguments[0].Value.ToString();
+                        var pos =Array.IndexOf(contentHeaders, actualHeader);
+                        if(pos>=0)
+                            newValue = columnValues[pos].Trim('"').Trim();
+                    }
+                    var convertValue = TypeDescriptor.GetConverter(item.PropertyType).ConvertFrom(newValue);
+                    bindings.Add(Expression.Bind(item, Expression.Constant(convertValue, item.PropertyType)));
+                }
+                else
+                {
+                    var newValue = columnValues[Array.IndexOf(contentHeaders, item.Name)].Trim('"').Trim();
+                    var convertValue = TypeDescriptor.GetConverter(item.PropertyType).ConvertFrom(newValue);
+                    bindings.Add(Expression.Bind(item, Expression.Constant(convertValue, item.PropertyType)));
+                }
+            }
+            MemberInitExpression memberInitExpression = Expression.MemberInit(newTEntity, bindings);
+            var newObject = Expression.Lambda<Func<TImportEntity>>(memberInitExpression).Compile();
+            return newObject.Invoke();
+        }
+
+        public virtual bool StudentImport(ISheet sheet)
+        {
+            List<ValueObject> cols = new List<ValueObject>();
+            List<TImportEntity> entities = new List<TImportEntity>();
+            DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
+            IRow iheaderRow = sheet.GetRow(0);
+            IEnumerator rows = sheet.GetRowEnumerator();
+            while (rows.MoveNext())
+            {
+                IRow row = (IRow)rows.Current;
+                if (row.RowNum.Equals(0))
+                    continue;
+                if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
+                #region Cell填值
+                string PromoionType = string.Empty;
+                var values = row.Cells.Select(x => dataFormatter.FormatCellValue(x));
+                var headers = iheaderRow.Cells.Select(x => dataFormatter.FormatCellValue(x));
+                var command =CreateCommand(values.ToArray(), headers.ToArray(),true);
+                entities.Add(command);
+                #endregion Cell填值
+            }
+            Execute(entities);
+            return true;
         }
     }
 }

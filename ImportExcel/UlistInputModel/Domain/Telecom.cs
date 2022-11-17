@@ -36,6 +36,8 @@ namespace ImportExcel.UlistInputModel.Domain
         public static Telecom FromString(string areaNumber, string number, string extension)
             => new Telecom(areaNumber, number, extension);
 
+        public static implicit operator string (Telecom tele)=>$"{tele.AreaNumber}-{tele.Number}";
+
         public IEnumerable<ValidationResult> Validate()
         {
             var errors = new List<ValidationResult>();

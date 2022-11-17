@@ -16,11 +16,6 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Comman
 
         public IEnumerable<DirectorAndSupervisor> Rows { get; set; }
 
-        public BatchInsertDirectorAndSupervisorCommand()
-        {
-
-        }
-
         public BatchInsertDirectorAndSupervisorCommand(string[] keys, string dataSource, IEnumerable<DirectorAndSupervisor> rows)
         {
             Keys = keys;

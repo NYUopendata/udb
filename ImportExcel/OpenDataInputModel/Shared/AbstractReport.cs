@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public abstract class AbstractReport<TEntity>
+    public interface IReport<TRow>
+    {
+        void AddDataRow(TRow entity);
+    }
+    public abstract class AbstractReport<TEntity>: IReport<TEntity>
     {
         public string Period { get; set; }
         public DataSource DataSource { get; set; }
@@ -17,12 +21,19 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public IEnumerable<TEntity> Rows => _rows.AsReadOnly();
         public List<TEntity> _rows;
 
-        protected AbstractReport()
+        protected AbstractReport(string dataSource,string trxDate)
         {
+            DataSource=DataSource.FromValue(dataSource);
+            TrxDate = trxDate;
             _rows = new List<TEntity>();
         }
 
         public void SetDataSource(string dataSource)=>DataSource = DataSource.FromValue(dataSource);
         public void SetTrxDate(string date) => TrxDate = date;
+
+        public void AddDataRow(TEntity entity)
+        {
+            _rows.Add(entity);
+        }
     }
 }

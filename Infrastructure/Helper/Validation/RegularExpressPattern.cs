@@ -14,7 +14,7 @@ namespace Infrastructure.Helper.Validation
 
         public const string DateTimeNumberFormat = @"^\d{5}$";
 
-        public const string AdDateTimeFormat = @"(?<year>(^(19|20)?[0-9]{2}))[- \/.](?<month>(0?[1-9]|1[012]))[- \/.](?<date>3[01]|[12][0-9]|0?[1-9]$)";
+        public const string AdDateTimeFormat = @"(?<year>(^(19|20)?[0-9]{2}))[- \/.]?(?<month>(0[1-9]|1[012]))[- \/.]?(?<date>3[01]|[12][0-9]|0[1-9]$)";
 
         public const string ROCDateTimeFormat = @"(?<year>^1[0-9]{2}|^9[0-9]|^8[0-9])[.|\/|-]?(?<month>1[0-2]|0?[1-9]{1,2})[.|\/|-]?(?<date>3[01]|[12][0-9]|0?[1-9]$)";
 

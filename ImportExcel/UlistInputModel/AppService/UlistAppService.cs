@@ -165,10 +165,11 @@ namespace ImportExcel.UlistInputModel.AppService
                                 Required_Year=decimal.Parse(edusystem.RequiredYear),
                                 Max_Required_Year=decimal.Parse(edusystem.MaxRequiredYear),
                                 Stop=edusystem.Status,
-                                Comment=edusystem.Comment
+                                Comment=edusystem.Comment,
+                                Additional=edusystem.Additional,
+                                SchoolSystemType=edusystem.SchoolSystemType
                             };
-            un.AddEduSustem(system);
-            return true;
+            return un.AddEduSustem(system);
         }
 
         public ErrorRow<Teacher> AddManager(AddAdminManagerCommand adminManager)
@@ -187,6 +188,7 @@ namespace ImportExcel.UlistInputModel.AppService
                 adminManager.Email),
                 Agent.FromString(adminManager.IsAgency, adminManager.Agent)
                 );
+            teacher.Year = adminManager.Year;
             teacher.Type = "Manager";
             teacher.ExternalId = adminManager.ExternalId;
             teacher.UnitId = adminManager.UnitId;
@@ -210,7 +212,7 @@ namespace ImportExcel.UlistInputModel.AppService
                     adminTeacher.HighestEducationLevel),
                 adminTeacher.Expertise
                 );
-
+            teacher.Year = adminTeacher.Year;
             teacher.Type = "Teacher";
             teacher.ExternalId = adminTeacher.ExternalId;
             teacher.UnitId = adminTeacher.UnitId;
@@ -234,6 +236,7 @@ namespace ImportExcel.UlistInputModel.AppService
                 collegeManager.Email),
                 Agent.FromString(collegeManager.IsAgency, collegeManager.Agent)
                 );
+            teacher.Year = collegeManager.Year;
             teacher.Type = "Manager";
             teacher.ExternalId = collegeManager.ExternalId;
             teacher.CollegeId = collegeManager.CollegeId;
@@ -258,6 +261,7 @@ namespace ImportExcel.UlistInputModel.AppService
                     collegeTeacher.HighestEducationLevel),
                 collegeTeacher.Expertise
                 );
+            teacher.Year = collegeTeacher.Year;
             teacher.Type = "Teacher";
             teacher.ExternalId = collegeTeacher.ExternalId;
             teacher.CollegeId = collegeTeacher.CollegeId;
@@ -282,6 +286,7 @@ namespace ImportExcel.UlistInputModel.AppService
                departmentManager.Email),
                Agent.FromString(departmentManager.IsAgency, departmentManager.Agent)
                );
+            teacher.Year = departmentManager.Year;
             teacher.Type = "Manager";
             teacher.ExternalId = departmentManager.ExternalId;
             teacher.CollegeId = departmentManager.CollegeId;
@@ -308,6 +313,7 @@ namespace ImportExcel.UlistInputModel.AppService
                     departmentTeacher.HighestEducationLevel),
                 departmentTeacher.Expertise
                 );
+            teacher.Year = departmentTeacher.Year;
             teacher.Type = "Teacher";
             teacher.ExternalId = departmentTeacher.ExternalId;
             teacher.CollegeId = departmentTeacher.CollegeId;

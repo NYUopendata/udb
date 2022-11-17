@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class Count
+    public class Count:ValueObject
     {
         public int Value { get; private set; }
         protected Count() { }
@@ -25,6 +25,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             return new Count(int.Parse(value));
         }
 
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            throw new NotImplementedException();
+        }
+
         public static implicit operator int(Count count) => count.Value;
+
+        public static implicit operator Count(int value) => new Count(value);
     }
 }

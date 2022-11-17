@@ -51,7 +51,7 @@ namespace ImportExcel.Ulist
             
             UlistErrorQueries ulistQueries = new UlistErrorQueries();
             UserQueries userQueries = new UserQueries();
-            
+            CreateInternalErrorReport(ulistQueries);
             string[] ErrorReportList = { "學術專長錯誤", "學術主管無法匯入","學制無法匯入","教師無法匯入", "學校網址連結無效", "學系無任何主管", "學系資料欄位格式錯誤", "學系網址連結無效", "學制資料欄位格式錯誤", "行政主管資料欄位格式錯誤", "學院無任何學院主管", "學系主管資料欄位格式錯誤", "一級行政單位教師資料欄位格式錯誤", "學系教師資料欄位格式錯誤" , "行政單位及各類中心基本資料表欄位格式錯誤", "行政單位及各類中心網址連結無效" };
             var universityList = ulistQueries.GetUniversity();
             foreach(var university in universityList)
@@ -65,22 +65,6 @@ namespace ImportExcel.Ulist
                             var errorList = ulistQueries.GetExpertiseError(university.UniversityKey,university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, errorList);
                             break;
-                        case "學術主管無法匯入":
-                            var canNotImportManager = ulistQueries.GetCanNotImportManager(university.UniversityKey, university.UniversityType);
-                            CreateErrorSheet(ref wb, sheetName, canNotImportManager);
-                            break;
-                        case "學制無法匯入":
-                            var canNotImportEduSystem = ulistQueries.GetCanNotImportEduSystem(university.UniversityKey, university.UniversityType);
-                            CreateErrorSheet(ref wb, sheetName, canNotImportEduSystem);
-                            break;
-                        case "教師無法匯入":
-                            var canNotImportTeacher = ulistQueries.GetCanNotImportTeacher(university.UniversityKey, university.UniversityType);
-                            CreateErrorSheet(ref wb, sheetName, canNotImportTeacher);
-                            break;
-                        case "學系無任何主管":
-                            var departmentNotHaveManager = ulistQueries.GetDepartmentNotHaveManager(university.UniversityKey, university.UniversityType);
-                            CreateErrorSheet(ref wb, sheetName, departmentNotHaveManager);
-                            break;
                         case "學系資料欄位格式錯誤":
                             var departmentInfoError = ulistQueries.GetDepartmentInfoError(university.UniversityKey, university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, departmentInfoError);
@@ -92,10 +76,6 @@ namespace ImportExcel.Ulist
                         case "行政主管資料欄位格式錯誤":
                             var adminManagerInfoError = ulistQueries.GetAdminManagerInfoError(university.UniversityKey, university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, adminManagerInfoError);
-                            break;
-                        case "學院無任何學院主管":
-                            var collegeNotHaveManager = ulistQueries.GetCollegeNotHaveManager(university.UniversityKey, university.UniversityType);
-                            CreateErrorSheet(ref wb, sheetName, collegeNotHaveManager);
                             break;
                         case "學系主管資料欄位格式錯誤":
                             var departmentManagerInfoError = ulistQueries.GetDepartmentManagerInfoError(university.UniversityKey, university.UniversityType);
@@ -146,7 +126,7 @@ namespace ImportExcel.Ulist
                             Name = user.Name,
                             Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
-                            Email =user.Email
+                            Email = user.Email
                         })
                         {
                             To = "heipuser@yuntech.edu.tw",
@@ -161,7 +141,7 @@ namespace ImportExcel.Ulist
                             Name = user.Name,
                             Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
-                            Email = "jiayang@yuntech.edu.tw"
+                            Email = user.Email
                         })
                         {
                             To = "heipuser@yuntech.edu.tw",
@@ -170,13 +150,54 @@ namespace ImportExcel.Ulist
                         };
                         break;
                 }
-                //if(!string.IsNullOrEmpty(notification.DownloadFile))
-                //{
-                //    INotificationService notificationService = new EmailService(notification);
-                //    Result error = notificationService.Send();
-                //}
+                if(!string.IsNullOrEmpty(notification.DownloadFile))
+                {
+                    INotificationService notificationService = new EmailService(notification);
+                    Result error = notificationService.Send();
+                }
             }
             return true;
+        }
+
+        public void CreateInternalErrorReport(UlistErrorQueries ulistQueries)
+        {
+            var universtityType = "'reg','air','rel'";
+            var source = "hedb";
+            string[] InternalErrorReportList = { "學術主管無法匯入", "學制無法匯入", "教師無法匯入", "學系無任何主管", "學院無任何學院主管" };
+            IWorkbook wb = new XSSFWorkbook();
+            foreach (var sheetName in InternalErrorReportList)
+            {
+                switch (sheetName)
+                {
+                    case "學術主管無法匯入":
+                        var canNotImportManager = ulistQueries.GetCanNotImportManager(string.Empty, universtityType) ;
+                        CreateErrorSheet(ref wb, sheetName, canNotImportManager);
+                        break;
+                    case "學制無法匯入":
+                        var canNotImportEduSystem = ulistQueries.GetCanNotImportEduSystem(string.Empty, universtityType);
+                        CreateErrorSheet(ref wb, sheetName, canNotImportEduSystem);
+                        break;
+                    case "教師無法匯入":
+                        var canNotImportTeacher = ulistQueries.GetCanNotImportTeacher(string.Empty, universtityType);
+                        CreateErrorSheet(ref wb, sheetName, canNotImportTeacher);
+                        break;
+                    case "學系無任何主管":
+                        var departmentNotHaveManager = ulistQueries.GetDepartmentNotHaveManager(string.Empty, universtityType);
+                        CreateErrorSheet(ref wb, sheetName, departmentNotHaveManager);
+                        break;
+                    case "學院無任何學院主管":
+                        var collegeNotHaveManager = ulistQueries.GetCollegeNotHaveManager(string.Empty, universtityType);
+                        CreateErrorSheet(ref wb, sheetName, collegeNotHaveManager);
+                        break;
+                }
+            }
+            if (wb.NumberOfSheets > 0)
+            {
+                var filePath = $@"e:\ulistErrorReport\internal\{source}.xlsx";
+                FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
+                wb.Write(file);
+                file.Close();
+            }
         }
 
         public void CreateErrorSheet<TVimodel>(ref IWorkbook wb, string sheetName, IErrorExport<TVimodel> errors)

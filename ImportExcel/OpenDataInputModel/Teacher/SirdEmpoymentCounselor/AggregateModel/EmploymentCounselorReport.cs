@@ -10,14 +10,11 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Aggregat
 {
     public class EmploymentCounselorReport:AbstractReport<EmploymentCounselor>
     {
-        public static EmploymentCounselorReport CreateNew(string dataSource,string trxDate)
+        internal EmploymentCounselorReport(string dataSource, string trxDate) : base(dataSource, trxDate)
         {
-            var aggregate = new EmploymentCounselorReport();
-            aggregate.SetDataSource(dataSource);
-            aggregate.SetTrxDate(trxDate);
-            return aggregate;
         }
 
-        public void AddDataRow(EmploymentCounselor entity) => _rows.Add(entity);
+        public static EmploymentCounselorReport CreateNew(string dataSource, string trxDate)
+            => new EmploymentCounselorReport(dataSource, trxDate);
     }
 }

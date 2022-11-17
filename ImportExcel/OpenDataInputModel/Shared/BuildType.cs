@@ -30,7 +30,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 return "Public";
             if (value.ToLower() == "private")
                 return "Private";
-            if (value.ToLower() == "國立")
+            if (value.ToLower() == "公立")
                 return "Public";
             if (value.ToLower() == "私立")
                 return "Public";

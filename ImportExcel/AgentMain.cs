@@ -1120,5 +1120,60 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.System.UniversityContactNotification);
         }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.School.Moe.MemberOfTheBoardRelativeByBlood);
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Research.Moe.SirdSpinOutAndCooperative);
+        }
+
+        private void button3_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.RegularTeacherReducingTeachingHours);
+        }
+
+        private void button4_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.RegularTeacherTeachingHoursGreaterThanRules);
+        }
+
+        private void button5_Click_2(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.RegularTeacherTeachingHours);
+        }
+
+        private void button7_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PaymentOfAcademicAndBackPay);
+        }
+
+        private void button8_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PartTimeTeacherNotRehireReason);
+        }
+
+        private void button9_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PartTimeTeacherRecruitment);
+        }
+
+        private void button10_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.WorkingAfterRetirement);
+        }
+
+        private void button11_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.StudentInternshipInstitution);
+        }
+
+        private void button12_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Student.Moe.StudentInternshipSituation);
+        }
     }
 }

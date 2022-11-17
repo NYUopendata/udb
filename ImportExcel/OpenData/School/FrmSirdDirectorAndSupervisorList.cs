@@ -3,18 +3,15 @@ using ImportExcel.OpenDataInputModel.School;
 using ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.AggregateModel;
 using ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Command;
 using ImportExcel.Queries;
-using Infrastructure.Helper.Validation;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData.School

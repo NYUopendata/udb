@@ -475,6 +475,10 @@ namespace ImportExcel
             {
                 dbConnection.Close();
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.StackTrace);
+            }
             finally
             {
                 dbConnection.Close();

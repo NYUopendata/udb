@@ -75,11 +75,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 case "教授":
                     return "Prof";
                 case "副教授":
-                    return "AP";
+                    return "Associate Prof";
                 case "助理教授":
-                    return "Asst Prof";
+                    return "Assistant Prof";
                 case "講師":
-                    return "Instructor";
+                    return "Lecturer";
                 case "教官":
                     return "Military Instructor";
                 case "護理教師":

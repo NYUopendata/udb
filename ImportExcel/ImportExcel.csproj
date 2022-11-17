@@ -253,6 +253,128 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\AggregateModel\StudentInternshipSituationReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\BatchInsertStudentInternshipSituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\CreateStudentInternshipSituationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Entity\PeriodStats.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Entity\TotalHours.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Entity\StudentInternshipSituation.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\AggregateModel\StudentInternshipInstitutionReport.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Command\BatchInsertStudentInternshipInstitutionCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Command\CreateStudentInternshipInstitutionCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipEquity.cs" />
+    <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipInstitution.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\AggregateModel\PartTimeTeacherNotRehireReasonReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\BatchInsertPartTimeTeacherNotRehireReasonCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\CreatePartTimeTeacherNotRehireReasonCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Entity\PartTimeTeacherNotRehireReason.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\AggregateModel\PartTimeTeacherRecruitmentReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Command\BatchInsertPartTimeTeacherRecruitmentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Command\CreatePartTimeTeacherRecruitmentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\PartTimeTeacherRecruitment.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\Situation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\AgreegateModel\PaymentOfAcademicResearchAndBackPayReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Commands\BatchInsertPaymentOfAcademicResearchAndBackPayCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Commands\CreatePaymentOfAcademicResearchAndBackPayCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Entity\NotRehireReason.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Entity\PaymentOfAcademicResearchAndBackPay.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Command\BatchInsertRegularTeacherTeachingHoursCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Command\CreateRegularTeacherTeachingHoursCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\AggregateModel\RegularTeacherTeachingHoursGreaterThanRulesReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\Command\BatchInsertRegularTeacherTeachingHoursGreaterThanRulesCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\Command\CreateRegularTeacherTeachingHoursGreaterThanRulesCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\Entity\Reason.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\Entity\RegularTeacherTeachingHoursGreaterThanRules.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherReducingTeachingHours\Entity\Reason.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Entity\SirdSpinOutAndCooperativeInfo.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdMemberOfTheBoardRelativesByBlood\AggregateModel\MemberOfTheBoardRelativesByBloodReport.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdMemberOfTheBoardRelativesByBlood\Commands\AddMemberOfTheBoardRelativeByBloodCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdMemberOfTheBoardRelativesByBlood\Commands\BatchInsertMemberOfTheBoardRelativeByBloodCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\SirdMemberOfTheBoardRelativesByBlood\Entity\MemberOfTheBoardRelativeByBlood.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Entity\SirdSpinOutAndCooperativeEmployee.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Flag\HeaderAttribute.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Currency.cs" />
+    <Compile Include="OpenDataInputModel\Shared\IValidator.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherReducingTeachingHours\AggregateModel\RegularTeacherReducingTeachingHoursReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherReducingTeachingHours\Command\BatchInsertRegularTeacherReducingTeachingHoursCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherReducingTeachingHours\Command\CreateRegularTeacherReducingTeachingHoursCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherReducingTeachingHours\Entity\RegularTeacherReducingTeachingHours.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\AggregateModel\RegularTeacherTeachingHoursReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\AggregateModel\WorkingAfterRetirementReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Command\BatchInsertWorkingAfterRetirementCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Command\CreateWorkingAfterRetirementCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Entity\Position.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Entity\RegularTeacherTeachingHours.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Entity\WorkingAfterRetirement.cs" />
+    <Compile Include="OpenData\Research\FrmSirdSpinOutAndCooperativeInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Research\FrmSirdSpinOutAndCooperativeInfo.Designer.cs">
+      <DependentUpon>FrmSirdSpinOutAndCooperativeInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmMemberOfTheBoardRelativeByBlood.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmMemberOfTheBoardRelativeByBlood.Designer.cs">
+      <DependentUpon>FrmMemberOfTheBoardRelativeByBlood.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudentInternshipInstitution.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudentInternshipInstitution.Designer.cs">
+      <DependentUpon>FrmStudentInternshipInstitution.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudentInternshipSituation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Student\FrmStudentInternshipSituation.Designer.cs">
+      <DependentUpon>FrmStudentInternshipSituation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPartTimeTeacherNotRehireReasons.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPartTimeTeacherNotRehireReasons.Designer.cs">
+      <DependentUpon>FrmPartTimeTeacherNotRehireReasons.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPartTimeTeacherRecruitment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPartTimeTeacherRecruitment.Designer.cs">
+      <DependentUpon>FrmPartTimeTeacherRecruitment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademicAndBackPay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademicAndBackPay.Designer.cs">
+      <DependentUpon>FrmPaymentOfAcademicAndBackPay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherReducingTeachingHours.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherReducingTeachingHours.Designer.cs">
+      <DependentUpon>FrmRegularTeacherReducingTeachingHours.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherTeachingHours.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherTeachingHours.Designer.cs">
+      <DependentUpon>FrmRegularTeacherTeachingHours.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherTeachingHoursGreaterThanRules.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmRegularTeacherTeachingHoursGreaterThanRules.Designer.cs">
+      <DependentUpon>FrmRegularTeacherTeachingHoursGreaterThanRules.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmWorkingAfterRetirement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmWorkingAfterRetirement.Designer.cs">
+      <DependentUpon>FrmWorkingAfterRetirement.cs</DependentUpon>
+    </Compile>
     <Compile Include="UlistInputModel\Domain\Agent.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
     <Compile Include="UlistInputModel\Domain\Contact.cs" />
@@ -1063,11 +1185,9 @@
     <Compile Include="StatService\FrmStatISCED_F_DetialService.Designer.cs">
       <DependentUpon>FrmStatISCED_F_DetialService.cs</DependentUpon>
     </Compile>
-    <Compile Include="TableMapping\DbMapping.cs" />
     <Compile Include="Tool\DictService.cs" />
     <Compile Include="Tool\ExportService.cs" />
     <Compile Include="Tool\LevenshteinDistance.cs" />
-    <Compile Include="Tool\Model\UniversityAddress.cs" />
     <Compile Include="Tool\RegexHelper.cs" />
     <Compile Include="Tool\RegexPattern.cs" />
     <Compile Include="Tool\ValidateTool.cs" />

@@ -93,6 +93,8 @@ namespace ImportExcel
         public ErrorRow<Teacher> AddDepartmentTeacher(Teacher teacher)
         {
             var department=_departments.Where(x => x.CUSTOMIEZ_DEPARTMENT_ID == teacher.ExternalDepartmentId).FirstOrDefault();
+            if (department == null)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return department.AddTeacher(teacher);
         }
 

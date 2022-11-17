@@ -28,7 +28,11 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor
                 return new Date(BeginDate.ToString("yyyy/MM/dd"));
             }
             if (Regex.IsMatch(value, RegularExpressPattern.AdDateTimeFormat))
-                return new Date(DateTime.Parse(value).ToString("yyyy/MM/dd"));
+            {
+                var match = Regex.Match(value, RegularExpressPattern.AdDateTimeFormat, RegexOptions.IgnoreCase);
+                var date = $"{match.Groups["year"]}/{match.Groups["month"]}/{match.Groups["date"]}";
+                return new Date(date);
+            }
             if (Regex.IsMatch(value, RegularExpressPattern.ROCDateTimeFormat))
             {
                 periodYear = (int.Parse(value.Substring(0, 3)) + 1911).ToString();

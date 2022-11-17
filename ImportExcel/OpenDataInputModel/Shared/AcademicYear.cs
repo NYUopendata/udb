@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class AcademicYear
+    public class AcademicYear:ValueObject
     {
         public int Value { get; private set; }
 
@@ -38,6 +38,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
             return result;
         }
 
-        public static implicit operator int(AcademicYear year) => year.Value;
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return Value;
+        }
+
+        public static implicit operator int (AcademicYear year) => year.Value;
     }
 }

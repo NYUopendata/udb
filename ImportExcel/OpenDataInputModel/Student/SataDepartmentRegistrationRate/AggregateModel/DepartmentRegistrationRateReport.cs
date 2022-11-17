@@ -10,14 +10,11 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
 {
     public class DepartmentRegistrationRateReport: AbstractReport<DepartmentRegistrationRate>
     {
-        public static DepartmentRegistrationRateReport CreateNew(string dataSource, string trxDate)
+        internal DepartmentRegistrationRateReport(string dataSource, string trxDate) : base(dataSource, trxDate)
         {
-            var aggregate = new DepartmentRegistrationRateReport();
-            aggregate.SetDataSource(dataSource);
-            aggregate.SetTrxDate(trxDate);
-            return aggregate;
         }
 
-        public void AddDataRow(DepartmentRegistrationRate entity) => _rows.Add(entity);
+        public static DepartmentRegistrationRateReport CreateNew(string dataSource, string trxDate)
+            =>new DepartmentRegistrationRateReport(dataSource, trxDate);
     }
 }

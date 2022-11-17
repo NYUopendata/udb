@@ -197,16 +197,18 @@ namespace ImportExcel.UlistInputModel
                 college.AddDepartment(department);
         }
 
-        public void AddEduSustem(SchoolSystem edu)
+        public bool AddEduSustem(SchoolSystem edu)
         {
-            var department = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == edu.CUSTOMIEZ_COLLEGE_ID)
-              .FirstOrDefault()
+            if (_colleges.Any(x => x.CUSTOMIEZ_COLLEGE_ID == edu.CUSTOMIEZ_COLLEGE_ID) == false)
+                return false;
+            var collage = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == edu.CUSTOMIEZ_COLLEGE_ID).FirstOrDefault();
+            var department = collage
               .Departments.Where(x => x.CUSTOMIEZ_DEPARTMENT_ID == edu.CUSTOMIEZ_DEPARTMENT_ID)
               .FirstOrDefault();
-            if (department != null)
-            {
-                department.AddSystem(edu);
-            }
+            if (department == null) 
+                return false;
+            department.AddSystem(edu);
+            return true;
         }
 
         public void AddUnit(Unit unit)
@@ -226,14 +228,18 @@ namespace ImportExcel.UlistInputModel
         public ErrorRow<Teacher> AddCollegeEmployee(Teacher teacher)
         {
             var college = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == teacher.CollegeId).FirstOrDefault();
-            return college?.AddTeacher(teacher);
+            if (college == null)
+                return ErrorRow<Teacher>.CreateError(teacher);
+            return college.AddTeacher(teacher);
         }
 
         public ErrorRow<Teacher> AddDepartmentEmployee(Teacher teacher)
         {
             var college = _colleges.Where(x => x.CUSTOMIEZ_COLLEGE_ID == teacher.CollegeId)
                 .FirstOrDefault();
-            return college.AddDepartmentTeacher(teacher);
+            if (college == null)
+                return ErrorRow<Teacher>.CreateError(teacher);
+             return college.AddDepartmentTeacher(teacher);
         }
 
         public ErrorRow<Teacher> AddTeacher(Objective objective, Teacher teacher)
@@ -247,7 +253,7 @@ namespace ImportExcel.UlistInputModel
                 case Objective.Department:
                     return AddDepartmentEmployee(teacher);
                 default:
-                    return null;
+                    return ErrorRow<Teacher>.CreateError(teacher);
             }
         }
 

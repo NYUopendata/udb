@@ -169,6 +169,9 @@ namespace ImportExcel.UlistInputModel.Domain
             set { _Comment = value; }
         }
 
+        public string Additional { get; set; }
+        public string SchoolSystemType { get; set; }
+
         public string ErrorMessage { get; set; }
 
         #endregion 學制欄位

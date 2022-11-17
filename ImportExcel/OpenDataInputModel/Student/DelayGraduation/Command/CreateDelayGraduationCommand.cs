@@ -1,6 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Command;
-using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;

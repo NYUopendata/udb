@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class UniversityInfo
+    public class UniversityInfo:ValueObject
     {
         public string BuildType { get; private set; }
         public string EducationSystem { get; private set; }
@@ -55,6 +55,15 @@ namespace ImportExcel.OpenDataInputModel.Shared
         }
 
         public static UniversityInfo NoUniversity() => new UniversityInfo();
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            yield return BuildType;
+            yield return EducationSystem;
+            yield return Id;
+            yield return Name;
+            yield return Key;
+    }
 
         public static implicit operator string (UniversityInfo university)=>university._key;
     }
