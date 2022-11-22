@@ -15,23 +15,19 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW
     {
         public int YEAR { get; set; }
-        public Nullable<decimal> SEMESTER { get; set; }
+        public int SEMESTER { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string ISCED_ID { get; set; }
-        public string ISCED_NAME { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
-        public string HEIP_SYSTEM_NAME { get; set; }
         public Nullable<decimal> Prof { get; set; }
         public Nullable<decimal> Associate_Prof { get; set; }
         public Nullable<decimal> Assistant_Prof { get; set; }
         public Nullable<decimal> Lecturer { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
-        public Nullable<int> SEQ { get; set; }
+        public int SEQ { get; set; }
     }
 }

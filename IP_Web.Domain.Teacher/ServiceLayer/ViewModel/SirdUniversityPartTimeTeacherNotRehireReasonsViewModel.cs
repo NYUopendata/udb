@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 {
-    public class SirdUniversityNotReEmploymentReasonViewModel
+    public class SirdUniversityPartTimeTeacherNotRehireReasonsViewModel
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }

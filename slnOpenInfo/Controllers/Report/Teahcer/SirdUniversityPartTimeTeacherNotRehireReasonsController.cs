@@ -16,20 +16,20 @@ using System.Linq;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityNotReEmploymentReasonController : ReportBaseController<SirdUniversityNotReEmploymentReasonViewModel>
+    public class SirdUniversityPartTimeTeacherNotRehireReasonsController : ReportBaseController<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdUniversityNotReEmploymentReasonController(
-            ISirdUniversityNotReEmploymentReasonService SirdUniversityNotReEmploymentReasonService
-            , IReadOnlyAppService<SirdUniversityNotReEmploymentReasonViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityNotReEmploymentReasonViewModel> statCardAppService
-            , IReadOnlyReportModel<SirdUniversityNotReEmploymentReasonViewModel> formModel
-            , SirdUniversityNotReEmploymentReasonDefinitionCollection sirdUniversityNotReEmploymentReasonDefinitionCollection
+        public SirdUniversityPartTimeTeacherNotRehireReasonsController(
+            ISirdUniversityPartTimeTeacherNotRehireReasonsService SirdUniversityPartTimeTeacherNotRehireReasonsService
+            , IReadOnlyAppService<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel> readOnlyReportService
+            , IStatCardAppService<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel> formModel
+            , SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection sirdUniversityNotReEmploymentReasonDefinitionCollection
             ) : base(readOnlyReportService, statCardAppService, formModel)
         {
-            FormModel.ControllerName = "SirdUniversityNotReEmploymentReason";
-            FormModel.DisplayForm = "_PartialSirdUniversityNotReEmploymentReasonList";
-            FormModel.FilterForm = "_PartialSirdUniversityNotReEmploymentReasonFilter";
+            FormModel.ControllerName = "SirdUniversityPartTimeTeacherNotRehireReasons";
+            FormModel.DisplayForm = "_PartialSirdUniversityPartTimeTeacherNotRehireReasonsList";
+            FormModel.FilterForm = "_PartialSirdUniversityPartTimeTeacherNotRehireReasonsFilter";
             FormModel.RptType = "教職類";
             FormModel.DefinitionCollection = sirdUniversityNotReEmploymentReasonDefinitionCollection;
         }
@@ -48,7 +48,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
 
-            FormModel.Entity = new SirdUniversityNotReEmploymentReasonViewModel();
+            FormModel.Entity = new SirdUniversityPartTimeTeacherNotRehireReasonsViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

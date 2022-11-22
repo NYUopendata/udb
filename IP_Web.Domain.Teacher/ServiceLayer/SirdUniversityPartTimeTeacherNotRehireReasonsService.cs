@@ -15,15 +15,15 @@ using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdUniversityNotReEmploymentReasonService : ReadOnlyReportService<SirdUniversityNotReEmploymentReasonViewModel, OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW>, ISirdUniversityNotReEmploymentReasonService
+    public class SirdUniversityPartTimeTeacherNotRehireReasonsService : ReadOnlyReportService<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel, OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW>, ISirdUniversityPartTimeTeacherNotRehireReasonsService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
-        public SirdUniversityNotReEmploymentReasonService(
-            ISirdUniversityNotReEmploymentReason sirdUniversityNotReEmploymentReason
+        public SirdUniversityPartTimeTeacherNotRehireReasonsService(
+            ISirdUniversityPartTimeTeacherNotRehireReasons sirdUniversityNotReEmploymentReason
              , IReportDisplayFormService reportDisplayFormService
-            , SirdUniversityNotReEmploymentReasonDefinitionCollection sirdUniversityNotReEmploymentReasonDefinitionCollection
+            , SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection sirdUniversityNotReEmploymentReasonDefinitionCollection
             ) : base(sirdUniversityNotReEmploymentReason, sirdUniversityNotReEmploymentReasonDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
@@ -56,7 +56,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override string MoneyUnit => string.Empty;
 
-        public override IEnumerable<SirdUniversityNotReEmploymentReasonViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -64,8 +64,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdUniversityNotReEmploymentReasonParameterRequest parameters
-                    = ParameterTranslate.Deserialize<SirdUniversityNotReEmploymentReasonParameterRequest>(Parameter);
+                SirdUniversityPartTimeTeacherNotRehireReasonsParameterRequest parameters
+                    = ParameterTranslate.Deserialize<SirdUniversityPartTimeTeacherNotRehireReasonsParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -81,7 +81,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public StatCardModel BuildSampleData(IEnumerable<SirdUniversityNotReEmploymentReasonViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdUniversityPartTimeTeacherNotRehireReasonsViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = 0
                 }).ToList().OrderBy(p => p.Total);
-            SirdUniversityNotReEmploymentReasonCardModel card = new SirdUniversityNotReEmploymentReasonCardModel(sumList, objectId);
+            SirdUniversityPartTimeTeacherNotRehireReasonsCardModel card = new SirdUniversityPartTimeTeacherNotRehireReasonsCardModel(sumList, objectId);
             card.ReportName = " 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表";
             return card;
         }

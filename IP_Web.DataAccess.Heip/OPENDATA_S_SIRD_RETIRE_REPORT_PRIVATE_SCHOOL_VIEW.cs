@@ -34,9 +34,9 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> semester_internship_male { get; set; }
         public Nullable<int> semester_internship_female { get; set; }
         public Nullable<decimal> semester_internship_hours { get; set; }
-        public Nullable<int> semester_part_internship_male { get; set; }
-        public Nullable<int> semester_part_internship_female { get; set; }
-        public Nullable<decimal> semester_part_internship_hours { get; set; }
+        public Nullable<int> in_semester_internship_male { get; set; }
+        public Nullable<int> in_semester_internship_female { get; set; }
+        public Nullable<decimal> in_semester_internship_hours { get; set; }
         public Nullable<int> year_internship_male { get; set; }
         public Nullable<int> year_internship_female { get; set; }
         public Nullable<decimal> year_internship_hours { get; set; }

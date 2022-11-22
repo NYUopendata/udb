@@ -35,9 +35,11 @@
     string sWCAG_SemesterInternshipMale = "semesterInternshipMale";
     string sWCAG_SemesterInternshipFemale = "semesterInternshipFemale";
     string sWCAG_SemesterInternshipHours = "semesterInternshipHours";
-    string sWCAG_SemesterPartInternshipMale = "semesterPartInternshipMale";
-    string sWCAG_SemesterPartInternshipFemale = "semesterPartInternshipFemale";
-    string sWCAG_SemesterPartInternshipHours = "semesterPartInternshipHours";
+
+    string sWCAG_InSemesterInternshipMale = "inSemesterInternshipMale";
+    string sWCAG_InSemesterInternshipFemale = "inSemesterInternshipFemale";
+    string sWCAG_InSemesterInternshipHours = "inSemesterInternshipHours";
+
     string sWCAG_YearInternshipMale = "yearInternshipMale";
     string sWCAG_YearInternshipFemale = "yearInternshipFemale";
     string sWCAG_YearInternshipHours = "yearInternshipHours";
@@ -57,23 +59,23 @@
 
                 <tr role="row">
 
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildTypeName" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildTypeName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityTypeName" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityTypeName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
 
-                    <th id="@sWCAG_UniversityName" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_IscedName" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_IscedName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="@sWCAG_HeipSystemName" rowspan="3"  class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_HeipSystemName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
                     <th class="text-center" colspan="3" style="vertical-align:middle">
@@ -92,61 +94,61 @@
                         全學年實習
                     </th>
                 </tr>
-                
-         <tr>
-             <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
-             <th id="@sWCAG_WinderInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.winder_internship_hours)
-             </th>
-             <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
-             <th id="@sWCAG_SummberInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.summber_internship_hours)
-             </th>
-             <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
-             <th id="@sWCAG_SemesterInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_internship_hours)
-             </th>
-             <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
-             <th id="@sWCAG_SemesterPartInternshipHours " rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_part_internship_hours)
-             </th>
-             <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
-             <th id="@sWCAG_YearInternshipHours " rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.year_internship_hours)
-             </th>
-         </tr>
-        <tr>
-             <th id="@sWCAG_WinderInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.winder_internship_male)
-             </th>
-             <th id="@sWCAG_WinderInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.winder_internship_female)
-             </th>
-             <th id="@sWCAG_SummberInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.summber_internship_male)
-             </th>
-             <th id="@sWCAG_SummberInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.summber_internship_female)
-             </th>
-             <th id="@sWCAG_SemesterInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_internship_male)
-             </th>
-             <th id="@sWCAG_SemesterInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_internship_female)
-             </th>
-             <th id="@sWCAG_SemesterPartInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_part_internship_male)
-             </th>
-             <th id="@sWCAG_SemesterPartInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.semester_part_internship_female)
-             </th>
-             <th id="@sWCAG_YearInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.year_internship_male)
-             </th>
-             <th id="@sWCAG_YearInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                 @Html.DisplayNameFor(model => model.Entity.year_internship_female)
-             </th>
-         </tr>
+
+                <tr>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
+                    <th id="@sWCAG_WinderInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.winder_internship_hours)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
+                    <th id="@sWCAG_SummberInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.summber_internship_hours)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
+                    <th id="@sWCAG_SemesterInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.semester_internship_hours)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
+                    <th id="@sWCAG_InSemesterInternshipHours " rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.in_semester_internship_hours)
+                    </th>
+                    <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
+                    <th id="@sWCAG_YearInternshipHours " rowspan="3" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.year_internship_hours)
+                    </th>
+                </tr>
+                <tr>
+                    <th id="@sWCAG_WinderInternshipMale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.winder_internship_male)
+                    </th>
+                    <th id="@sWCAG_WinderInternshipFemale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.winder_internship_female)
+                    </th>
+                    <th id="@sWCAG_SummberInternshipMale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.summber_internship_male)
+                    </th>
+                    <th id="@sWCAG_SummberInternshipFemale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.summber_internship_female)
+                    </th>
+                    <th id="@sWCAG_SemesterInternshipMale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.semester_internship_male)
+                    </th>
+                    <th id="@sWCAG_SemesterInternshipFemale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.semester_internship_female)
+                    </th>
+                    <th id="@sWCAG_InSemesterInternshipMale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.in_semester_internship_male)
+                    </th>
+                    <th id="@sWCAG_InSemesterInternshipFemale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.in_semester_internship_female)
+                    </th>
+                    <th id="@sWCAG_YearInternshipMale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.year_internship_male)
+                    </th>
+                    <th id="@sWCAG_YearInternshipFemale" class="text-center w120px" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.year_internship_female)
+                    </th>
+                </tr>
             </thead>
             <tbody>
                 @if (Model.DataList != null)
@@ -180,7 +182,7 @@
                                 </td>
                                 <td headers="@sWCAG_HeipSystemName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                                 </td>
+                                </td>
 
                                 <td headers="@sWCAG_WinderInternshipMale" class="text-right">
                                     @Html.DisplayFor(modelItem => item.winder_internship_male)
@@ -213,14 +215,14 @@
                                 </td>
 
 
-                                <td headers="@sWCAG_SemesterPartInternshipMale" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.semester_part_internship_male)
+                                <td headers="@sWCAG_InSemesterInternshipMale" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.in_semester_internship_male)
                                 </td>
-                                <td headers="@sWCAG_SemesterPartInternshipFemale" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.semester_part_internship_female)
+                                <td headers="@sWCAG_InSemesterInternshipFemale" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.in_semester_internship_female)
                                 </td>
-                                <td headers="@sWCAG_SemesterPartInternshipHours" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.semester_part_internship_hours)
+                                <td headers="@sWCAG_InSemesterInternshipHours" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.in_semester_internship_hours)
                                 </td>
 
 

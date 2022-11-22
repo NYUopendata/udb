@@ -433,7 +433,7 @@
     <Compile Include="Controllers\Report\Teahcer\MoePrivateUniversityInsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\MoeUniversityOutsideRegularTeacherPayAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityNonRegularOutsideTeacherAndRateController.cs" />
-    <Compile Include="Controllers\Report\Teahcer\SirdUniversityNotReEmploymentReasonController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityPartTimeTeacherNotRehireReasonsController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRateController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityPartTimeTeacherEmploymentSituationController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularResearchersController.cs" />
@@ -2437,8 +2437,8 @@
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityRetirePrivateSchoolList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityPartTimeTeacherEmploymentSituationFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityPartTimeTeacherEmploymentSituationList.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNotReEmploymentReasonFilter.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityNotReEmploymentReasonList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityPartTimeTeacherNotRehireReasonsFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityPartTimeTeacherNotRehireReasonsList.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdDerivativesFilter.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdDerivativesList.cshtml" />
     <Content Include="Views\Report\Research\_PartialSirdSpinOutAndCooperativeEmployeesFilter.cshtml" />

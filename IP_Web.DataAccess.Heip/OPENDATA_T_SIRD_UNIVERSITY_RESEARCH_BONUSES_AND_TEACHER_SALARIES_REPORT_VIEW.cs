@@ -27,6 +27,6 @@ namespace IP_Web.DataAccess.Heip
         public string Back_pay { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
-        public Nullable<int> SORTING_CODE { get; set; }
+        public int SORTING_CODE { get; set; }
     }
 }
