@@ -33,13 +33,13 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
 
         [Display(Name = "教授")]
-        public int Prof { get; set; }
+        public decimal Prof { get; set; }
         [Display(Name = "副教授")]
-        public int Associate_Prof { get; set; }
+        public decimal Associate_Prof { get; set; }
         [Display(Name = "助理教授")]
-        public int Assistant_Prof { get; set; }
+        public decimal Assistant_Prof { get; set; }
         [Display(Name = "講師")]
-        public int Lecturer { get; set; }
+        public decimal Lecturer { get; set; }
 
 
         [Display(Name = "有效資料")]
