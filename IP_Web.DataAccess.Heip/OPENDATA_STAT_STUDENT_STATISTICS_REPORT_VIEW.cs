@@ -16,16 +16,16 @@ namespace IP_Web.DataAccess.Heip
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }
-        public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
-        public string UNIVERSITY_TYPE_ID { get; set; }
-        public string ISCED_ID { get; set; }
-        public string HEIP_SYSTEM_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
-        public string UNIVERSITY_TYPE_NAME { get; set; }
+        public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
+        public string ISCED_ID { get; set; }
         public string ISCED_NAME { get; set; }
+        public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
+        public string UNIVERSITY_TYPE_ID { get; set; }
+        public string UNIVERSITY_TYPE_NAME { get; set; }
         public Nullable<int> D_6_COUNT { get; set; }
         public Nullable<int> D_7_COUNT { get; set; }
         public Nullable<int> D_8_COUNT { get; set; }
