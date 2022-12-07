@@ -172,7 +172,7 @@
             var pageSize = $("#PageSize").val();
             $.ajax({
                 //url:'/DetailReportList/學生類/StatStudent/Page',
-            url: '@Url.Action("Read",Model.Entity.REPORT_ID, new { Area = "" })',
+            url: '@Url.Action("PartialRead", Model.Entity.REPORT_ID, new { Area = "" })',
             data: {
                 PageNumber: page[1],
                 PageSize: pageSize,
@@ -231,7 +231,7 @@
                         $('#ExportNoData').modal('show');
                     //use window.location.href for redirect to download action for download the file
                     window.location.href = "@Url.RouteUrl(new
-                                       { Controller = Model.Entity.REPORT_ID, Action = "Download", Area = "" })/?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                                       { Controller = Model.Entity.REPORT_ID, Action = "Download", Area = "" })?fileGuid=" + data.handle + "&filename=" + data.fileName;
 
                 }
                 //+ '&filename=' + response.FileName;

@@ -207,6 +207,27 @@ namespace OpenData.Controllers.ReportBase
         }
 
         [HttpPost]
+        [PagingAttribute]
+        [ActionName("PartialRead")]
+        public virtual ActionResult PartialRead(FormDataRequest Parameter)
+        {
+            try
+            {
+                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
+                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                if (Param.PageSize == 0)
+                    Param.PageSize = DefaultPageSize;
+                FormModel.PageNumber = Parameter.PageNumber;
+                FormModel.PageSize = Parameter.PageSize;
+            }
+            catch (Exception ex)
+            {
+                result.InnerResults.Add(new Result() { Exception = ex, Messages = ex.Message, Success = false });
+            }
+            return PartialView(FormModel.DisplayForm, FormModel);
+        }
+
+        [HttpPost]
         [LogActionFilter(UserID = "Guest", RptName = "")]
         [Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
         public JsonResult Export(string FileType, string Parameter)
