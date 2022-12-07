@@ -49,9 +49,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHours
                   Period.FromString(request.Year, request.Semester, _period)
                 , UniversityInfo.FromString(request.UniversityId, _university));
             entity.AddHour("教授", request.Prof);
-            entity.AddHour("副教授", request.Prof);
-            entity.AddHour("助理教授", request.Prof);
-            entity.AddHour("講師", request.Prof);
+            entity.AddHour("副教授", request.AssociateProf);
+            entity.AddHour("助理教授", request.AssistantProf);
+            entity.AddHour("講師", request.Lectuere);
             return entity;
 
         }
