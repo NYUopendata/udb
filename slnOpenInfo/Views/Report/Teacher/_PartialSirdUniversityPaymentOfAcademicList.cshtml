@@ -4,7 +4,7 @@
 @using OpenData.Helpers.UI.Pagination
 @using IP_Web.Domain.Report.WebExtension.Interface;
 @using IP_Web.Domain.Teacher.ServiceLayer.ViewModel;
-@model IReadOnlyReportModel<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>
+@model IReadOnlyReportModel<SirdUniversityPaymentOfAcademicViewModel>
 
 @section ResultheadingContent
 {
@@ -25,10 +25,13 @@
     string sWCAG_BuildTypeName = "buildTypeName";
     string sWCAG_UniversityTypeName = "universityTypeName";
     string sWCAG_UniversityName = "universityName";
-    string sWCAG_UniversityId = "universityId";
 
+    string sWCAG_Semester = "semester";
+
+
+    
     string sWCAG_Adjustment = "adjustment";
-    string sWCAG_Vocational = "vocational";
+    string sWCAG_Payment = "payment";
     string sWCAG_Agreement = "agreement";
     string sWCAG_BackPay = "backPay";
 }
@@ -42,6 +45,11 @@
                     <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
+
+                    <th id="@sWCAG_Semester" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SEMESTER)
+                    </th>
+                    
                     <th id="@sWCAG_BuildTypeName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
@@ -53,23 +61,19 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-
                     <th class="text-center" colspan="3" style="vertical-align:middle">
                         調整學術研究加給情形
-                    </th>
-                    <th id="@sWCAG_BackPay" class="text-center w120px" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.Back_pay)
                     </th>
                 </tr>
                 <tr>
                     <th id="@sWCAG_Adjustment" class="text-center w120px" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.Adjustment)
+                        @Html.DisplayNameFor(model => model.Entity.adjustment)
                     </th>
-                    <th id="@sWCAG_Vocational" class="text-center w120px" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.Vocational)
+                    <th id="@sWCAG_Payment" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.payment)
                     </th>
                     <th id="@sWCAG_Agreement" class="text-center w120px" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.Agreement)
+                        @Html.DisplayNameFor(model => model.Entity.agreement)
                     </th>
                 </tr>
             </thead>
@@ -90,6 +94,11 @@
                                 <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
+
+                                <td headers="@sWCAG_Semester" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                                </td>
+
                                 <td headers="@sWCAG_BuildTypeName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
                                 </td>
@@ -101,21 +110,16 @@
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
 
-
-
-
-                                <td headers="@sWCAG_BackPay" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.Adjustment)
-                                </td>
                                 <td headers="@sWCAG_Adjustment" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.Vocational)
+                                    @Html.DisplayFor(modelItem => item.adjustment)
                                 </td>
-                                <td headers="@sWCAG_Vocational" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.Agreement)
+                                <td headers="@sWCAG_Payment" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.payment)
                                 </td>
                                 <td headers="@sWCAG_Agreement" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.Back_pay)
+                                    @Html.DisplayFor(modelItem => item.agreement)
                                 </td>
+
 
                             </tr>
                         }

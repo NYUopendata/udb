@@ -1,5 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared.Command;
-using ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAndBackPay.AgreegateModel;
+using ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.AgreegateModel;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,22 +7,22 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAndBackPay.Commands
+namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Commands
 {
-    public class BatchInsertPaymentOfAcademicResearchAndBackPayCommand
+    public class BatchInsertPaymentOfAcademicResearchCommand
     {
-        public BatchInsertPaymentOfAcademicResearchAndBackPayCommand(PaymentOfAcademicResearchAndBackPayReport report)
+        public BatchInsertPaymentOfAcademicResearchCommand(PaymentOfAcademicResearchReport report)
         {
             Report = report;
         }
 
-        public PaymentOfAcademicResearchAndBackPayReport Report { get; }
+        public PaymentOfAcademicResearchReport Report { get; }
     }
 
-    public class BatchInsertPaymentOfAcademicResearchAndBackPayCommandHandler : IEventHandler<BatchInsertPaymentOfAcademicResearchAndBackPayCommand>
+    public class BatchInsertPaymentOfAcademicResearchCommandHandler : IEventHandler<BatchInsertPaymentOfAcademicResearchCommand>
     {
         private Agent_Conn _agentRepository;
-        public BatchInsertPaymentOfAcademicResearchAndBackPayCommandHandler(Agent_Conn agentRepository)
+        public BatchInsertPaymentOfAcademicResearchCommandHandler(Agent_Conn agentRepository)
         {
             _agentRepository = agentRepository;
         }
@@ -30,36 +30,34 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAn
         {
             DataTable obj = new DataTable();
             DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
-            obj.TableName = "sird_payment_of_academic_research_and_back_pay";
+            obj.TableName = "sird_payment_of_academic_research";
             dc.AutoIncrement = true;
             obj.Columns.Add("serial_number", typeof(int));
-            obj.Columns.Add("year", typeof(int));
+            obj.Columns.Add("period_key");
             obj.Columns.Add("data_source");
             obj.Columns.Add("university_key");
             obj.Columns.Add("adjustment");
             obj.Columns.Add("payment");
             obj.Columns.Add("agreement");
-            obj.Columns.Add("back_pay");
             obj.Columns.Add("ACTIVE");
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             return obj;
         }
-        public void Handle(BatchInsertPaymentOfAcademicResearchAndBackPayCommand request)
+        public void Handle(BatchInsertPaymentOfAcademicResearchCommand request)
         {
             DataTable insertDataTable = Data();
             foreach (var data in request.Report.Rows)
             {
                     DataRow dr = insertDataTable.NewRow();
                     dr["serial_number"] = data.SerialNumber.Value;
-                    dr["year"] = data.Year.Value;
+                    dr["period_key"] = data.Period.Key;
                     dr["data_source"] = request.Report.DataSource.Value;
                     dr["university_key"] = data.University.Key;
                     dr["adjustment"] = data.Adjustment.Value;
                     dr["payment"] = data.Payment;
                     dr["agreement"] = data.Agreement;
-                    dr["back_pay"] = data.BackPay.Value;
                     dr["ACTIVE"] = Public.YN.N.ToString();
                     dr["TRX_DATE"] = request.Report.TrxDate;
                     dr["TRX_USER_KEY"] = "Robot";

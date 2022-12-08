@@ -1,7 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Command;
 using ImportExcel.OpenDataInputModel.Shared.Flag;
-using ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAndBackPay.Entity;
+using ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Entity;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
@@ -9,12 +9,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAndBackPay.Commands
+namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Commands
 {
-    public class CreatePaymentOfAcademicResearchAndBackPayCommand
+    public class CreatePaymentOfAcademicResearchCommand
     {
         [Header("學年度")]
         public string Year { get; set; }
+        [Header("學期")]
+        public string Semester { get; set; }
         [Header("學校代碼")]
         public string UniversityId { get; set; }
         [Header("是否調整")]
@@ -23,29 +25,27 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAn
         public string Payment { get; set; }
         [Header("經教師協議同意調整")]
         public string Agreement { get; set; }
-        [Header("是否積欠專任教師薪資情形")]
-        public string BackPay { get; set; }
     }
 
-    public class CreatePaymentOfAcademicResearchAndBackPayCommandHandler
-   : IEventHandler<CreatePaymentOfAcademicResearchAndBackPayCommand, PaymentOfAcademicResearchAndBackPay>
+    public class CreatePaymentOfAcademicResearchCommandHandler
+   : IEventHandler<CreatePaymentOfAcademicResearchCommand, PaymentOfAcademicResearch>
     {
         private IUniversityQueryService _university;
-        public CreatePaymentOfAcademicResearchAndBackPayCommandHandler(
-            IUniversityQueryService university)
+        private IPeriodQueryService _period;
+        public CreatePaymentOfAcademicResearchCommandHandler(
+            IUniversityQueryService university, IPeriodQueryService period)
         {
             _university = university;
+            _period = period;
         }
-        public PaymentOfAcademicResearchAndBackPay Handle(CreatePaymentOfAcademicResearchAndBackPayCommand request)
+        public PaymentOfAcademicResearch Handle(CreatePaymentOfAcademicResearchCommand request)
         {
-            var entity = PaymentOfAcademicResearchAndBackPay.CreateNew(
-                  AcademicYear.FromValue(request.Year)
+            var entity = PaymentOfAcademicResearch.CreateNew(
+                  Period.FromString(request.Year,request.Semester, _period)
                 , UniversityInfo.FromString(request.UniversityId, _university)
                 ,request.Adjustment
                 ,request.Payment
-                ,request.Agreement
-                ,request.BackPay
-                );
+                ,request.Agreement);
             return entity;
 
         }

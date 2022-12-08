@@ -276,11 +276,15 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Command\CreatePartTimeTeacherRecruitmentCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\PartTimeTeacherRecruitment.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\Situation.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\AgreegateModel\PaymentOfAcademicResearchAndBackPayReport.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Commands\BatchInsertPaymentOfAcademicResearchAndBackPayCommand.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Commands\CreatePaymentOfAcademicResearchAndBackPayCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\AgreegateModel\PaymentOfAcademicResearchReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\BatchInsertPaymentOfAcademicResearchCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\CreatePaymentOfAcademicResearchCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Entity\NotRehireReason.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearchAndBackPay\Entity\PaymentOfAcademicResearchAndBackPay.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Entity\PaymentOfAcademicResearch.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPrivateUniversityBackPay\AggregateModel\PrivateUniversityBackPayReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPrivateUniversityBackPay\Commands\BatchInsertPrivateUniversityBackPayCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPrivateUniversityBackPay\Commands\CreatePrivateUniversityBackPayCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPrivateUniversityBackPay\Entity\PrivateUniversityBackPay.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Command\BatchInsertRegularTeacherTeachingHoursCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Command\CreateRegularTeacherTeachingHoursCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHoursGreaterThanRules\AggregateModel\RegularTeacherTeachingHoursGreaterThanRulesReport.cs" />
@@ -345,11 +349,17 @@
     <Compile Include="OpenData\Teacher\FrmPartTimeTeacherRecruitment.Designer.cs">
       <DependentUpon>FrmPartTimeTeacherRecruitment.cs</DependentUpon>
     </Compile>
-    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademicAndBackPay.cs">
+    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademic.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademicAndBackPay.Designer.cs">
-      <DependentUpon>FrmPaymentOfAcademicAndBackPay.cs</DependentUpon>
+    <Compile Include="OpenData\Teacher\FrmPaymentOfAcademic.Designer.cs">
+      <DependentUpon>FrmPaymentOfAcademic.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPrivateUniversityBackPay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmPrivateUniversityBackPay.Designer.cs">
+      <DependentUpon>FrmPrivateUniversityBackPay.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmRegularTeacherReducingTeachingHours.cs">
       <SubType>Form</SubType>

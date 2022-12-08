@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ToruCard
 {
-    public class SirdUniversityResearchBonusesAndTeacherSalariesCardModel : StatCardModel
+    public class SirdUniversityPaymentOfAcademicCardModel : StatCardModel
     {
-        public SirdUniversityResearchBonusesAndTeacherSalariesCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
+        public SirdUniversityPaymentOfAcademicCardModel(IEnumerable<IOpenDataSampleData> origenalSampleSource, string objectId) : base(origenalSampleSource, objectId)
         {
             Definition = @"";
         }

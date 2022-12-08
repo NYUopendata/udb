@@ -15,15 +15,15 @@ using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdUniversityResearchBonusesAndTeacherSalariesService : ReadOnlyReportService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel, OPENDATA_T_SIRD_UNIVERSITY_RESEARCH_BONUSES_AND_TEACHER_SALARIES_REPORT_VIEW>, ISirdUniversityResearchBonusesAndTeacherSalariesService
+    public class SirdPrivateUniversityBackPayService : ReadOnlyReportService<SirdPrivateUniversityBackPayViewModel, OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW>, ISirdPrivateUniversityBackPayService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
-        public SirdUniversityResearchBonusesAndTeacherSalariesService(
-            ISirdUniversityResearchBonusesAndTeacherSalaries sirdUniversityResearchBonusesAndTeacherSalaries
+        public SirdPrivateUniversityBackPayService(
+            ISirdPrivateUniversityBackPay sirdUniversityResearchBonusesAndTeacherSalaries
              , IReportDisplayFormService reportDisplayFormService
-            , SirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection
+            , SirdPrivateUniversityBackPayDefinitionCollection sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection
             ) : base(sirdUniversityResearchBonusesAndTeacherSalaries, sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
@@ -56,7 +56,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public override string MoneyUnit => string.Empty;
 
-        public override IEnumerable<SirdUniversityResearchBonusesAndTeacherSalariesViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<SirdPrivateUniversityBackPayViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
@@ -64,8 +64,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 AddCondition(x => x.ACTIVE.Equals("Y"));
             if (!string.IsNullOrEmpty(Parameter))
             {
-                SirdUniversityResearchBonusesAndTeacherSalariesParameterRequest parameters
-                    = ParameterTranslate.Deserialize<SirdUniversityResearchBonusesAndTeacherSalariesParameterRequest>(Parameter);
+                SirdPrivateUniversityBackPayParameterRequest parameters
+                    = ParameterTranslate.Deserialize<SirdPrivateUniversityBackPayParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
@@ -81,7 +81,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             return _FilterResult;
         }
 
-        public StatCardModel BuildSampleData(IEnumerable<SirdUniversityResearchBonusesAndTeacherSalariesViewModel> source, string objectId)
+        public StatCardModel BuildSampleData(IEnumerable<SirdPrivateUniversityBackPayViewModel> source, string objectId)
         {
             var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     Total = 0
                 }).ToList().OrderBy(p => p.Total);
-            SirdUniversityResearchBonusesAndTeacherSalariesCardModel card = new SirdUniversityResearchBonusesAndTeacherSalariesCardModel(sumList, objectId);
+            SirdPrivateUniversityBackPayCardModel card = new SirdPrivateUniversityBackPayCardModel(sumList, objectId);
             card.ReportName = " 私立學校編制內專任教師平均支給數額與公立學校支給數額比較表";
             return card;
         }

@@ -266,7 +266,9 @@ namespace ImportExcel
 
                     public const string RegularTeacherTeachingHours = nameof(RegularTeacherTeachingHours);
 
-                    public const string PaymentOfAcademicAndBackPay = nameof(PaymentOfAcademicAndBackPay);
+                    public const string PaymentOfAcademic = nameof(PaymentOfAcademic);
+
+                    public const string PrivateUniversityBackPay = nameof(PrivateUniversityBackPay);
 
                     public const string PartTimeTeacherNotRehireReason = nameof(PartTimeTeacherNotRehireReason);
 

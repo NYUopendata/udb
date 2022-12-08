@@ -422,6 +422,7 @@
     <Compile Include="Controllers\Report\Student\StudbUniversityStudentSchoolAttendanceRateController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdPrivateUniversityBackPayController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityBasicTeachHoursController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityReduceTeachingHoursController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdReduceTeachingHoursController.cs" />
@@ -442,7 +443,7 @@
     <Compile Include="Controllers\Report\Teahcer\SirdRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRegularTeacherClassHourController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityAdjunctTeacherAppointedReasonsController.cs" />
-    <Compile Include="Controllers\Report\Teahcer\SirdUniversityResearchBonusesAndTeacherSalariesController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityPaymentOfAcademicController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityRetirePrivateSchoolController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityPartTimeTeacherHourlyFeeController.cs" />
     <Compile Include="Controllers\Report\Teahcer\StatUniversityRegularTeacherPreparedByAgeController.cs" />
@@ -2457,10 +2458,12 @@
     <Content Include="Views\Report\Student\_PartialSirdInternshipSituationList.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdInternshipRightsProtectionFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdInternshipRightsProtectionList.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityResearchBonusesAndTeacherSalariesFilter.cshtml" />
-    <Content Include="Views\Report\Teacher\_PartialSirdUniversityResearchBonusesAndTeacherSalariesList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityPaymentOfAcademicFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityPaymentOfAcademicList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityBasicTeachHoursFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityBasicTeachHoursList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityBackPayFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityBackPayList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

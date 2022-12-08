@@ -134,6 +134,7 @@
             this.btnQuery1 = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.button12 = new System.Windows.Forms.Button();
             this.button11 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
             this.button9 = new System.Windows.Forms.Button();
@@ -145,7 +146,6 @@
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
             this.tabPage16.SuspendLayout();
             this.tabPage15.SuspendLayout();
             this.tabPage14.SuspendLayout();
@@ -1362,6 +1362,17 @@
             this.tabPage1.Text = "111學年新增";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
+            // button12
+            // 
+            this.button12.Location = new System.Drawing.Point(6, 6);
+            this.button12.Name = "button12";
+            this.button12.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.button12.Size = new System.Drawing.Size(227, 50);
+            this.button12.TabIndex = 95;
+            this.button12.Text = "學20.學生實習情形";
+            this.button12.UseVisualStyleBackColor = true;
+            this.button12.Click += new System.EventHandler(this.button12_Click_1);
+            // 
             // button11
             // 
             this.button11.Location = new System.Drawing.Point(6, 60);
@@ -1413,7 +1424,7 @@
             this.button7.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.button7.Size = new System.Drawing.Size(227, 50);
             this.button7.TabIndex = 90;
-            this.button7.Text = "教17.私立學校調整學術研究加給及積欠教師薪資情形";
+            this.button7.Text = "教17.私立學校調整學術研究加給情形";
             this.button7.UseVisualStyleBackColor = true;
             this.button7.Click += new System.EventHandler(this.button7_Click_1);
             // 
@@ -1424,8 +1435,9 @@
             this.button6.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.button6.Size = new System.Drawing.Size(227, 50);
             this.button6.TabIndex = 89;
-            this.button6.Text = "教18.專任教師基本授課時數";
+            this.button6.Text = "教18.私立學校積欠教師薪資情形";
             this.button6.UseVisualStyleBackColor = true;
+            this.button6.Click += new System.EventHandler(this.button6_Click_1);
             // 
             // button5
             // 
@@ -1434,7 +1446,7 @@
             this.button5.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.button5.Size = new System.Drawing.Size(227, 50);
             this.button5.TabIndex = 88;
-            this.button5.Text = "教18.專任教師基本授課時數";
+            this.button5.Text = "教19.專任教師基本授課時數";
             this.button5.UseVisualStyleBackColor = true;
             this.button5.Click += new System.EventHandler(this.button5_Click_2);
             // 
@@ -1445,7 +1457,7 @@
             this.button4.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.button4.Size = new System.Drawing.Size(227, 50);
             this.button4.TabIndex = 87;
-            this.button4.Text = "教19.專任教師實際授課時數大於規定職級之基本授課時數情形";
+            this.button4.Text = "教20.專任教師實際授課時數大於規定職級之基本授課時數情形";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click_1);
             // 
@@ -1456,7 +1468,7 @@
             this.button3.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.button3.Size = new System.Drawing.Size(227, 50);
             this.button3.TabIndex = 86;
-            this.button3.Text = "教20.專任教師減授課時數情形";
+            this.button3.Text = "教21.專任教師減授課時數情形";
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click_1);
             // 
@@ -1481,17 +1493,6 @@
             this.button1.Text = "校16.私立學校董事會成員三親等於學校之任職情形-以「校」統計";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
-            // 
-            // button12
-            // 
-            this.button12.Location = new System.Drawing.Point(6, 6);
-            this.button12.Name = "button12";
-            this.button12.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.button12.Size = new System.Drawing.Size(227, 50);
-            this.button12.TabIndex = 95;
-            this.button12.Text = "學20.學生實習情形";
-            this.button12.UseVisualStyleBackColor = true;
-            this.button12.Click += new System.EventHandler(this.button12_Click_1);
             // 
             // AgentMain
             // 

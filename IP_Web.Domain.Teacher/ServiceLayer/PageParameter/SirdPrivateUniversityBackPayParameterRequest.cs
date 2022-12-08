@@ -6,7 +6,7 @@ using System.Web;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
 {
-    public class SirdUniversityResearchBonusesAndTeacherSalariesParameterRequest : ParameterRequest
+    public class SirdPrivateUniversityBackPayParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
         public string[] BuildType { get; set; }

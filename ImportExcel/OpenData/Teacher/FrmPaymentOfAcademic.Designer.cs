@@ -1,7 +1,7 @@
 ﻿
 namespace ImportExcel.OpenData.Teacher
 {
-    partial class FrmPaymentOfAcademicAndBackPay
+    partial class FrmPaymentOfAcademic
     {
         /// <summary>
         /// Required designer variable.

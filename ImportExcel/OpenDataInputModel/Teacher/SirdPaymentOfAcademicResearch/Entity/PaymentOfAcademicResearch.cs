@@ -6,27 +6,26 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAndBackPay.Entity
+namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Entity
 {
-    public class PaymentOfAcademicResearchAndBackPay : ReportRow
+    public class PaymentOfAcademicResearch : ReportRow
     {
         public Count SerialNumber { get; }
-        public AcademicYear Year { get; }
+        public Period Period { get; }
         public UniversityInfo University { get; }
         public YesOrNo Adjustment { get; }
         public string Payment { get; }
         public string Agreement { get; }
-        public YesOrNo BackPay { get; }
 
-        internal PaymentOfAcademicResearchAndBackPay()
+        internal PaymentOfAcademicResearch()
         {
 
         }
 
-        internal PaymentOfAcademicResearchAndBackPay( AcademicYear year, UniversityInfo university, string adjustment,string payment,string agreement,string backpay) 
+        internal PaymentOfAcademicResearch(Period period, UniversityInfo university, string adjustment,string payment,string agreement) 
         {
             SerialNumber = 1;
-            Year = year;
+            Period = period;
             University = university;
             Adjustment = YesOrNo.FromString(adjustment);
             switch(payment)
@@ -56,11 +55,10 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearchAn
                     Agreement = "-";
                     break;
             }
-            BackPay = YesOrNo.FromString(backpay);
         }
 
-        public static PaymentOfAcademicResearchAndBackPay CreateNew( AcademicYear year, UniversityInfo university, string adjustment, string payment, string agreement, string backpay)
-               => new PaymentOfAcademicResearchAndBackPay(year, university, adjustment, payment, agreement, backpay);
+        public static PaymentOfAcademicResearch CreateNew( Period period, UniversityInfo university, string adjustment, string payment, string agreement)
+               => new PaymentOfAcademicResearch(period, university, adjustment, payment, agreement);
 
         public override void Validate()
         {

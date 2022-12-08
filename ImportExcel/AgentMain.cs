@@ -1148,7 +1148,7 @@ namespace ImportExcel
 
         private void button7_Click_1(object sender, EventArgs e)
         {
-            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PaymentOfAcademicAndBackPay);
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PaymentOfAcademic);
         }
 
         private void button8_Click_1(object sender, EventArgs e)
@@ -1174,6 +1174,11 @@ namespace ImportExcel
         private void button12_Click_1(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.OpenData.Student.Moe.StudentInternshipSituation);
+        }
+
+        private void button6_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PrivateUniversityBackPay);
         }
     }
 }

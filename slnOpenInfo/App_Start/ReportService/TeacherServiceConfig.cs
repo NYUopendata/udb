@@ -254,13 +254,12 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityReduceTeachingHoursViewModel>), typeof(SirdUniversityReduceTeachingHoursService));
 
 
-
-            container.RegisterType<IReadOnlyReportModel<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>, ReadOnlyReportModel<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>>(TypeLifetime.Transient);
-            container.RegisterType<ISirdUniversityResearchBonusesAndTeacherSalaries, SirdUniversityResearchBonusesAndTeacherSalaries>();
-            container.RegisterType<ISirdUniversityResearchBonusesAndTeacherSalariesService, SirdUniversityResearchBonusesAndTeacherSalariesService>();
-            container.RegisterType<SirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection>();
-            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>), typeof(SirdUniversityResearchBonusesAndTeacherSalariesService));
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityPaymentOfAcademicViewModel>, ReadOnlyReportModel<SirdUniversityPaymentOfAcademicViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdUniversityPaymentOfAcademic, SirdUniversityPaymentOfAcademic>();
+            container.RegisterType<ISirdUniversityPaymentOfAcademicService, SirdUniversityPaymentOfAcademicService>();
+            container.RegisterType<SirdUniversityPaymentOfAcademicDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityPaymentOfAcademicViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityPaymentOfAcademicViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityPaymentOfAcademicViewModel>), typeof(SirdUniversityPaymentOfAcademicService));
 
             container.RegisterType<IReadOnlyReportModel<SirdUniversityBasicTeachHoursViewModel>, ReadOnlyReportModel<SirdUniversityBasicTeachHoursViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdUniversityBasicTeachHours, SirdUniversityBasicTeachHours>();
@@ -268,6 +267,14 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdUniversityBasicTeachHoursDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityBasicTeachHoursViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityBasicTeachHoursViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityBasicTeachHoursViewModel>), typeof(SirdUniversityBasicTeachHoursService));
+
+            //----------111/12/01新表冊:教18.私立學校積欠教師薪資情形-以「校」統計(每年10月)(111.12首次公布)--------//
+            container.RegisterType<IReadOnlyReportModel<SirdPrivateUniversityBackPayViewModel>, ReadOnlyReportModel<SirdPrivateUniversityBackPayViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdPrivateUniversityBackPay, SirdPrivateUniversityBackPay>();
+            container.RegisterType<ISirdPrivateUniversityBackPayService, SirdPrivateUniversityBackPayService>();
+            container.RegisterType<SirdPrivateUniversityBackPayDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdPrivateUniversityBackPayViewModel>), typeof(ReadOnlyAppReportService<SirdPrivateUniversityBackPayViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdPrivateUniversityBackPayViewModel>), typeof(SirdPrivateUniversityBackPayService));
 
         }
     }

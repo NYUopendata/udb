@@ -232,9 +232,9 @@ namespace ImportExcel.OpenData.Student
             }
             if (headerValue.Trim() == "學籍分組")
             {
-                if (string.IsNullOrEmpty(cellValue.ToString()))
-                    objRequirement.Unit.UpdateGroup("-");
-                else
+                //if (string.IsNullOrEmpty(cellValue.Trim().ToString()))
+                //    objRequirement.Unit.UpdateGroup("-");
+                //else
                     objRequirement.Unit.UpdateGroup(cellValue.ToString());
 
             }

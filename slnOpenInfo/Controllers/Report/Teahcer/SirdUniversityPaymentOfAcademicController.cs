@@ -16,20 +16,20 @@ using System.Linq;
 
 namespace OpenData.Controllers.Report.Teahcer
 {
-    public class SirdUniversityResearchBonusesAndTeacherSalariesController : ReportBaseController<SirdUniversityResearchBonusesAndTeacherSalariesViewModel>
+    public class SirdUniversityPaymentOfAcademicController : ReportBaseController<SirdUniversityPaymentOfAcademicViewModel>
     {
         // GET: StatUniversityRegistrationRateStatistics
-        public SirdUniversityResearchBonusesAndTeacherSalariesController(
-            ISirdUniversityResearchBonusesAndTeacherSalariesService SirdUniversityResearchBonusesAndTeacherSalariesService
-            , IReadOnlyAppService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel> readOnlyReportService
-            , IStatCardAppService<SirdUniversityResearchBonusesAndTeacherSalariesViewModel> statCardAppService
-            , IReadOnlyReportModel<SirdUniversityResearchBonusesAndTeacherSalariesViewModel> formModel
-            , SirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection
+        public SirdUniversityPaymentOfAcademicController(
+            ISirdUniversityPaymentOfAcademicService SirdUniversityPaymentOfAcademicService
+            , IReadOnlyAppService<SirdUniversityPaymentOfAcademicViewModel> readOnlyReportService
+            , IStatCardAppService<SirdUniversityPaymentOfAcademicViewModel> statCardAppService
+            , IReadOnlyReportModel<SirdUniversityPaymentOfAcademicViewModel> formModel
+            , SirdUniversityPaymentOfAcademicDefinitionCollection sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection
             ) : base(readOnlyReportService, statCardAppService, formModel)
         {
-            FormModel.ControllerName = "SirdUniversityResearchBonusesAndTeacherSalaries";
-            FormModel.DisplayForm = "_PartialSirdUniversityResearchBonusesAndTeacherSalariesList";
-            FormModel.FilterForm = "_PartialSirdUniversityResearchBonusesAndTeacherSalariesFilter";
+            FormModel.ControllerName = "SirdUniversityPaymentOfAcademic";
+            FormModel.DisplayForm = "_PartialSirdUniversityPaymentOfAcademicList";
+            FormModel.FilterForm = "_PartialSirdUniversityPaymentOfAcademicFilter";
             FormModel.RptType = "教職類";
             FormModel.DefinitionCollection = sirdUniversityResearchBonusesAndTeacherSalariesDefinitionCollection;
         }
@@ -48,7 +48,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
 
-            FormModel.Entity = new SirdUniversityResearchBonusesAndTeacherSalariesViewModel();
+            FormModel.Entity = new SirdUniversityPaymentOfAcademicViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;

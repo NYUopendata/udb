@@ -153,7 +153,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 int dataColumnIndex = 0;
                 foreach (var value in data.Data.GetValue())
                 {
-                    ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value.ToString());
+                    ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value==null? "" : value.ToString());
                     dataColumnIndex++;
                 }
                 string error = data.Errors.Select(x=>x.Message).Aggregate((current, next)=>$"{current}，{next}");

@@ -453,9 +453,13 @@ namespace ImportExcel
                     FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
                     MoePartTimeStudentAssistant.ProcessSummary();
                     break;
-                case "PaymentOfAcademicAndBackPay":
-                    FrmPaymentOfAcademicAndBackPay paymentOfAcademicAndBackPay = new FrmPaymentOfAcademicAndBackPay();
-                    paymentOfAcademicAndBackPay.ProcessSummary();
+                case "PaymentOfAcademic":
+                    FrmPaymentOfAcademic paymentOfAcademic = new FrmPaymentOfAcademic();
+                    paymentOfAcademic.ProcessSummary();
+                    break;
+                case "PrivateUniversityBackPay":
+                    FrmPrivateUniversityBackPay privateUniversityBackPay = new FrmPrivateUniversityBackPay();
+                    privateUniversityBackPay.ProcessSummary();
                     break;
                 case "WorkingAfterRetirement":
                     FrmWorkingAfterRetirement workingAfterRetirement = new FrmWorkingAfterRetirement();

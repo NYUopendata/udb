@@ -15,6 +15,10 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW
     {
         public int YEAR { get; set; }
+<<<<<<< HEAD
+=======
+        public int SEMESTER { get; set; }
+>>>>>>> issue/feat/renew_teacher_schema
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }

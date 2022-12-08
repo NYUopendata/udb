@@ -57,7 +57,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
         {
             var result = new List<ValidationResult>();
             string pattern = @"^[\dA-Za-z]+$";
-            if (Regex.IsMatch(Group, pattern))
+            if (string.IsNullOrEmpty(Group) ==false&& Regex.IsMatch(Group, pattern))
                 result.Add(ValidationResult.CreateNew(nameof(Group), "學籍分組含有其他字元"));
             return result;
         }
