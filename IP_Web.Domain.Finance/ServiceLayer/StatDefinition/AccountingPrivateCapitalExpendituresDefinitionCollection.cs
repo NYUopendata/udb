@@ -21,9 +21,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"各項資本支出情形：","係指機械儀器及設備、圖書及博物、無形資產、土地及土地改良物、房屋及建築、其他動產及不動產合計。自107學年度起配合「學校財團法人及所設私立學校會計制度之一致規定」修正，無形資產項下包含發展中之無形資產項目、其他動產及不動產項下包含生物資產、投資性不動產項目。"),
                 new OpenDataDefinition().BuildRootNode(6, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。" ),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "備註：","")
-               
-                .AddSubDefinition(9,DefinitionNodeType.Sub,"本表之各項金額數據以新臺幣「千元」為統計單位。"),
+                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「千元」為統計單位。"),
+
 
             };
             AddVersion("Current", currentDefinitionList);

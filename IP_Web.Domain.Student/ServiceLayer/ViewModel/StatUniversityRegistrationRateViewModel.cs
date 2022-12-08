@@ -60,7 +60,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 全校境外(新生)學生實際註冊人數（D）
 		/// </summary>
-		[Display(Name = "全校境外(新生)學生實際註冊人數（D）")]
+		[Display(Name = "全校境外(新生)學生實際註冊人數(D)")]
 		public string D_10_COUNT { get; set; }
 
 		[Display(Name = "有效資料")]

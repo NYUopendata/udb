@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(110, DefinitionNodeType.Sub, "2. 本表「實際註冊人數(C)」應≦「總量內核定當學年度新生招生名額(A)」，惟實際註冊人數若有經教育部核定「增額錄取」時，該校「實際註冊人數(C)」得>「總量內核定當學年度新生招生名額(A)」。")
                 .AddSubDefinition(110, DefinitionNodeType.Sub, "3.	109學年起實際註冊人數含各類擴充名額人數，109學年以擴充「資通訊領域系所」為主；110學年以擴充「半導體、AI、機械領域系所」為主。");
 
-        protected IStatDefinition ForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(120, DefinitionNodeType.Root, "當學年度各學制境外(新生)學生實際註冊人數（D）(107學年度新增)：", "")
+        protected IStatDefinition ForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(120, DefinitionNodeType.Root, "當學年度各學制境外(新生)學生實際註冊人數(D)(107學年度新增)：", "")
                 .AddSubDefinition(130, DefinitionNodeType.Sub, "1.係指學校每年10月15日完成實際註冊之正式學籍之各學制班別【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數：")
                 .AddSubDefinition(140, DefinitionNodeType.Sub, "(1) 外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
                 .AddSubDefinition(150, DefinitionNodeType.Sub, "(2) 僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")

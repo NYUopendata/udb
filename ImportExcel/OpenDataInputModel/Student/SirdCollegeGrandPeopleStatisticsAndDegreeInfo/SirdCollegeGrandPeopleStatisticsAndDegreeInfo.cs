@@ -160,7 +160,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(error);
                 dataRowIndex++;
             }
-            FileStream file = new FileStream($@"e:\{dataSource}-學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
+            FileStream file = new FileStream($@"e:\{dataSource}-學2-3.畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
             wb.Write(file);
             file.Close();
         }
