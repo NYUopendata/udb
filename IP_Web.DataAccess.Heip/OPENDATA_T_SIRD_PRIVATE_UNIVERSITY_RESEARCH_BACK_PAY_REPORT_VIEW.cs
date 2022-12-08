@@ -25,10 +25,7 @@ namespace IP_Web.DataAccess.Heip
         public string start_date { get; set; }
         public string last_date { get; set; }
         public string improvement_date { get; set; }
-<<<<<<< HEAD
-=======
         public string reason { get; set; }
->>>>>>> issue/feat/renew_teacher_schema
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
         public int seq { get; set; }
