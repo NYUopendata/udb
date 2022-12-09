@@ -84,7 +84,7 @@ namespace ExportExcel.Report
             school.folder = folder;
             foreach (var report in ReportList)
             {
-                writeLog.Log($"{report} Start Export...", path);
+                //writeLog.Log($"{report} Start Export...", path);
                 switch (report)
                 {
                     case "SirdTuitionTollCollege":
@@ -134,6 +134,9 @@ namespace ExportExcel.Report
                         break;
                     case "SirdIRWebsiteList":
                         school.SirdIRWebsiteList();
+                        break;
+                    case "SirdMemberOfTheBoardRelativesByBlood":
+                        school.SirdMemberOfTheBoardRelativesByBlood();
                         break;
                 }
             }
@@ -563,6 +566,30 @@ namespace ExportExcel.Report
                 writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
         }
 
+        public void SirdMemberOfTheBoardRelativesByBlood()
+        {
+            ReportID = "SirdMemberOfTheBoardRelativesByBlood";
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            ISirdMemberOfTheBoardRelativesByBlood IServcie = new SirdMemberOfTheBoardRelativesByBlood();
+            SirdMemberOfTheBoardRelativesByBloodDefinitionCollection DefinitionCollection = new SirdMemberOfTheBoardRelativesByBloodDefinitionCollection();
+
+            var DataService = new SirdMemberOfTheBoardRelativesByBloodService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
 
     }
 }

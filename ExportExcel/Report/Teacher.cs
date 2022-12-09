@@ -88,7 +88,7 @@ namespace ExportExcel.Report
             teacher.folder = folder;
             foreach (var report in ReportList)
             {
-                writeLog.Log($"{report} Start Export...", path);
+                //writeLog.Log($"{report} Start Export...", path);
                 switch (report)
                 {
                     case "StatRegularTeacher":
@@ -151,6 +151,33 @@ namespace ExportExcel.Report
                         break;
                     case "StatUniversityPartTimeTeacherHourlyFee":
                         teacher.StatUniversityPartTimeTeacherHourlyFee();
+                        break;
+                    case "SirdUniversityRetirePrivateSchool":
+                        teacher.SirdUniversityRetirePrivateSchool();
+                        break;
+                    case "SirdUniversityPartTimeTeacherEmploymentSituation":
+                        teacher.SirdUniversityPartTimeTeacherEmploymentSituation();
+                        break;
+                    case "SirdUniversityPartTimeTeacherNotRehireReasons":
+                        teacher.SirdUniversityPartTimeTeacherNotRehireReasons();
+                        break;
+                    case "SirdUniversityPaymentOfAcademic":
+                        teacher.SirdUniversityPaymentOfAcademic();
+                        break;
+                    case "SirdUniversityBasicTeachHours":
+                        teacher.SirdUniversityBasicTeachHours();
+                        break;
+                    case "SirdActualTeachingMoreThanBasicTeachHours":
+                        teacher.SirdActualTeachingMoreThanBasicTeachHours();
+                        break;
+                    case "SirdUniversityActualTeachingMoreThanBasicTeachHours":
+                        teacher.SirdUniversityActualTeachingMoreThanBasicTeachHours();
+                        break;
+                    case "SirdReduceTeachingHours":
+                        teacher.SirdReduceTeachingHours();
+                        break;
+                    case "SirdUniversityReduceTeachingHours":
+                        teacher.SirdUniversityReduceTeachingHours();
                         break;
                 }
             }
@@ -635,6 +662,253 @@ namespace ExportExcel.Report
             StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection DefinitionCollection = new StatUniversityPartTimeTeacherHourlyFeeDefinitionCollection();
 
             var DataService = new StatUniversityPartTimeTeacherHourlyFeeService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityRetirePrivateSchool()
+        {
+            ReportID = "SirdUniversityRetirePrivateSchool";
+            ISirdUniversityRetirePrivateSchool IServcie = new SirdUniversityRetirePrivateSchool();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityRetirePrivateSchoolDefinitionCollection DefinitionCollection = new SirdUniversityRetirePrivateSchoolDefinitionCollection();
+
+            var DataService = new SirdUniversityRetirePrivateSchoolService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityPartTimeTeacherEmploymentSituation()
+        {
+            ReportID = "SirdUniversityPartTimeTeacherEmploymentSituation";
+            ISirdUniversityPartTimeTeacherEmploymentSituation IServcie = new SirdUniversityPartTimeTeacherEmploymentSituation();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityPartTimeTeacherEmploymentSituationDefinitionCollection DefinitionCollection = new SirdUniversityPartTimeTeacherEmploymentSituationDefinitionCollection();
+
+            var DataService = new SirdUniversityPartTimeTeacherEmploymentSituationService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdUniversityPartTimeTeacherNotRehireReasons()
+        {
+            ReportID = "SirdUniversityPartTimeTeacherNotRehireReasons";
+            ISirdUniversityPartTimeTeacherNotRehireReasons IServcie = new SirdUniversityPartTimeTeacherNotRehireReasons();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection DefinitionCollection = new SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection();
+
+            var DataService = new SirdUniversityPartTimeTeacherNotRehireReasonsService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityPaymentOfAcademic()
+        {
+            ReportID = "SirdUniversityPaymentOfAcademic";
+            ISirdUniversityPaymentOfAcademic IServcie = new SirdUniversityPaymentOfAcademic();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityPaymentOfAcademicDefinitionCollection DefinitionCollection = new SirdUniversityPaymentOfAcademicDefinitionCollection();
+
+            var DataService = new SirdUniversityPaymentOfAcademicService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdPrivateUniversityBackPay()
+        {
+            ReportID = "SirdPrivateUniversityBackPay";
+            ISirdPrivateUniversityBackPay IServcie = new SirdPrivateUniversityBackPay();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdPrivateUniversityBackPayDefinitionCollection DefinitionCollection = new SirdPrivateUniversityBackPayDefinitionCollection();
+
+            var DataService = new SirdPrivateUniversityBackPayService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityBasicTeachHours()
+        {
+            ReportID = "SirdUniversityBasicTeachHours";
+            ISirdUniversityBasicTeachHours IServcie = new SirdUniversityBasicTeachHours();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityBasicTeachHoursDefinitionCollection DefinitionCollection = new SirdUniversityBasicTeachHoursDefinitionCollection();
+
+            var DataService = new SirdUniversityBasicTeachHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdActualTeachingMoreThanBasicTeachHours()
+        {
+            ReportID = "SirdActualTeachingMoreThanBasicTeachHours";
+            ISirdActualTeachingMoreThanBasicTeachHours IServcie = new SirdActualTeachingMoreThanBasicTeachHours();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdActualTeachingMoreThanBasicTeachHoursDefinitionCollection DefinitionCollection = new SirdActualTeachingMoreThanBasicTeachHoursDefinitionCollection();
+
+            var DataService = new SirdActualTeachingMoreThanBasicTeachHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdReduceTeachingHours()
+        {
+            ReportID = "SirdReduceTeachingHours";
+            ISirdReduceTeachingHours IServcie = new SirdReduceTeachingHours();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdReduceTeachingHoursDefinitionCollection DefinitionCollection = new SirdReduceTeachingHoursDefinitionCollection();
+
+            var DataService = new SirdReduceTeachingHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdUniversityReduceTeachingHours()
+        {
+            ReportID = "SirdUniversityReduceTeachingHours";
+            ISirdUniversityReduceTeachingHours IServcie = new SirdUniversityReduceTeachingHours();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityReduceTeachingHoursDefinitionCollection DefinitionCollection = new SirdUniversityReduceTeachingHoursDefinitionCollection();
+
+            var DataService = new SirdUniversityReduceTeachingHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdUniversityActualTeachingMoreThanBasicTeachHours()
+        {
+            ReportID = "SirdUniversityActualTeachingMoreThanBasicTeachHours";
+            ISirdUniversityActualTeachingMoreThanBasicTeachHours IServcie = new SirdUniversityActualTeachingMoreThanBasicTeachHours();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityActualTeachingMoreThanBasicTeachHoursDefinitionCollection DefinitionCollection = new SirdUniversityActualTeachingMoreThanBasicTeachHoursDefinitionCollection();
+
+            var DataService = new SirdUniversityActualTeachingMoreThanBasicTeachHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
             MoneyUnit = DataService.MoneyUnit;
             ExportBase(DataService);
 

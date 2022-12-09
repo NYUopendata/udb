@@ -84,7 +84,7 @@ namespace ExportExcel.Report
             finance.folder = folder;
             foreach (var report in ReportList)
             {
-                writeLog.Log($"{report} Start Export...", path);
+                //writeLog.Log($"{report} Start Export...", path);
                 switch (report)
                 {
                     case "AccountingCashFlowsStatement":

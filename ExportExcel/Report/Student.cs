@@ -204,6 +204,12 @@ namespace ExportExcel.Report
                     case "SirdUniversityAdjunctAssistantPaymentAmount":
                         student.SirdUniversityAdjunctAssistantPaymentAmount();
                         break;
+                    case "SirdInternshipSituation":
+                        student.SirdInternshipSituation();
+                        break;
+                    case "SirdInternshipRightsProtection":
+                        student.SirdInternshipRightsProtection();
+                        break;
                 }
             }
         }
@@ -1051,6 +1057,56 @@ namespace ExportExcel.Report
             IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
 
             var DataService = new SirdUniversityAdjunctAssistantPaymentAmountService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdInternshipSituation()
+        {
+            ReportID = "SirdInternshipSituation";
+            ISirdInternshipSituation IServcie = new SirdInternshipSituation();
+            SirdInternshipSituationDefinitionCollection DefinitionCollection = new SirdInternshipSituationDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdInternshipSituationService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdInternshipRightsProtection()
+        {
+            ReportID = "SirdInternshipRightsProtection";
+            ISirdInternshipRightsProtection IServcie = new SirdInternshipRightsProtection();
+            SirdInternshipRightsProtectionDefinitionCollection DefinitionCollection = new SirdInternshipRightsProtectionDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new SirdInternshipRightsProtectionService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 

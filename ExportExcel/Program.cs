@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -40,8 +41,10 @@ namespace ExportExcel
 		private static string path = ConfigurationSettings.AppSettings["ExportPath"];
 		public void exportFirstStage()
         {
-			firstStage.ExportAll();
-			firstStage.ExportUniversity();
+			Config.ProcessingThread(new Thread(() => firstStage.ExportAll()));
+			Config.ProcessingThread(new Thread(() => firstStage.ExportUniversity()));
+			//firstStage.ExportAll();
+			//firstStage.ExportUniversity();
 		}
 
 

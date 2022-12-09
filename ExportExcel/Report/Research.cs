@@ -83,7 +83,7 @@ namespace ExportExcel.Report
             research.folder = folder;
             foreach (var report in ReportList)
             {
-                writeLog.Log($"{report} Start Export...", path);
+                //writeLog.Log($"{report} Start Export...", path);
                 switch (report)
                 {
                     case "SirdIndustryCooperativeResearchProjectRatio":
@@ -100,6 +100,9 @@ namespace ExportExcel.Report
                         break;
                     case "SirdRegularTeacherSurveyProjectFunds":
                         research.SirdRegularTeacherSurveyProjectFunds();
+                        break;
+                    case "SirdSpinOutAndCooperativeEmployees":
+                        research.SirdSpinOutAndCooperativeEmployees();
                         break;
                 }
             }
@@ -212,6 +215,31 @@ namespace ExportExcel.Report
             SirdRegularTeacherSurveyProjectFundsDefinitionCollection DefinitionCollection = new SirdRegularTeacherSurveyProjectFundsDefinitionCollection();
 
             var DataService = new SirdRegularTeacherSurveyProjectFundsService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdSpinOutAndCooperativeEmployees()
+        {
+            ReportID = "SirdSpinOutAndCooperativeEmployees";
+            ISirdSpinOutAndCooperativeEmployees IServcie = new SirdSpinOutAndCooperativeEmployees();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdSpinOutAndCooperativeEmployeesDefinitionCollection DefinitionCollection = new SirdSpinOutAndCooperativeEmployeesDefinitionCollection();
+
+            var DataService = new SirdSpinOutAndCooperativeEmployeesService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
