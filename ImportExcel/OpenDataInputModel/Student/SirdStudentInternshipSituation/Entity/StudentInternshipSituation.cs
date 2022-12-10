@@ -10,7 +10,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
     public class StudentInternshipSituation : ReportRow
     {
 
-        public string Id => $"{Year.Value}-S20-{University.Id}-{Department.ISCED}-{System.Id}";
+        public string Id => $"{Year.Value}-S20-{University.Id}-{Department.ISCED}-{Department.Name.GetHashCode()}-{System.Id}";
         public Count SerialNumber { get; }
         public AcademicYear Year { get; }
         public UniversityInfo University { get; }

@@ -49,8 +49,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(_key))
                 result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學校基本資料"));
-            if (Old)
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
+            //if (Old)
+            //    result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
             return result;
         }
 

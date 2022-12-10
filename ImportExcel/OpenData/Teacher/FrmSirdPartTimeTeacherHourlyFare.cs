@@ -250,9 +250,10 @@ namespace ImportExcel.OpenData.Teacher
                         else
                             dateValue = cellValue.ToString();
                         if (MatchAd(dateValue))
-                            objRequirement.Date = TransferDate(dateValue, YearType.ROC, false);
+                            dateValue = TransferDate(dateValue, YearType.AD, true);
                         if (MatchROC(dateValue))
-                            objRequirement.Date = dateValue;
+                            dateValue = TransferDate(dateValue, YearType.ROC, false);
+                        objRequirement.Date = dateValue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教授"))
                     {
@@ -294,7 +295,19 @@ namespace ImportExcel.OpenData.Teacher
         private string TransferDate(string date,YearType type,bool transfer)
         {
             string periodYear, periodMonth, periodDay, adDate = string.Empty;
-            Regex regex = new Regex(RegularExpressPattern.AdDateTimeFormat, RegexOptions.IgnoreCase);
+            var pattern = string.Empty;
+            switch (type)
+            {
+                case YearType.ROC:
+                    pattern = RegularExpressPattern.ROCDateTimeFormat;
+                    break;
+                case YearType.AD:
+                    pattern = RegularExpressPattern.AdDateTimeFormat;
+                    break;
+            }
+            if (string.IsNullOrEmpty(pattern))
+                throw new ArgumentException(nameof(YearType));
+            Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
             MatchCollection matches = regex.Matches(date);
             if (!transfer)
                 return date;
@@ -319,7 +332,7 @@ namespace ImportExcel.OpenData.Teacher
                 case YearType.ROC:
                     return (int.Parse(year) + 1911).ToString();
                 case YearType.AD:
-                    return (int.Parse(year) + 1911).ToString();
+                    return (int.Parse(year) - 1911).ToString();
                 default:
                     return year;
             }

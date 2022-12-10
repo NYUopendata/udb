@@ -65,13 +65,13 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
                 ,request.industry
                 ,request.NumberOfInstitution);
             entity.AddEquities("投保勞保", request.LaborProtection);
-            entity.AddEquities("投保校外實習保險", request.LaborProtection);
-            entity.AddEquities("投保兩者皆有", request.LaborProtection);
-            entity.AddEquities("投保兩者皆無", request.LaborProtection);
-            entity.AddEquities("待遇工資", request.LaborProtection);
-            entity.AddEquities("待遇獎學金", request.LaborProtection);
-            entity.AddEquities("待遇津貼", request.LaborProtection);
-            entity.AddEquities("待遇無", request.LaborProtection);
+            entity.AddEquities("投保校外實習保險", request.IntershipInsurance);
+            entity.AddEquities("投保兩者皆有", request.BothofInsurances);
+            entity.AddEquities("投保兩者皆無", request.NeitherOfInsurances);
+            entity.AddEquities("待遇工資", request.Salary);
+            entity.AddEquities("待遇獎學金", request.Scholarship);
+            entity.AddEquities("待遇津貼", request.Allowance);
+            entity.AddEquities("待遇無", request.None);
             return entity;
 
         }
