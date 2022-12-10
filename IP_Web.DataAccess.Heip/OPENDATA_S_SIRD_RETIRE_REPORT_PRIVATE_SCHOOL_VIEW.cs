@@ -15,22 +15,22 @@ namespace IP_Web.DataAccess.Heip
     public partial class OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW
     {
         public int YEAR { get; set; }
+        public string UNIVERSITY_ID { get; set; }
         public string BUILD_TYPE_ID { get; set; }
         public string UNIVERSITY_TYPE_ID { get; set; }
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
-        public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public string ISCED_ID { get; set; }
-        public string ISCED_NAME { get; set; }
+        public string DEPARTMENT_NAME { get; set; }
         public string HEIP_SYSTEM_ID { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
         public Nullable<int> winder_internship_male { get; set; }
         public Nullable<int> winder_internship_female { get; set; }
         public Nullable<decimal> winder_internship_hours { get; set; }
-        public Nullable<int> summber_internship_male { get; set; }
-        public Nullable<int> summber_internship_female { get; set; }
-        public Nullable<decimal> summber_internship_hours { get; set; }
+        public Nullable<int> summer_internship_male { get; set; }
+        public Nullable<int> summer_internship_female { get; set; }
+        public Nullable<decimal> summer_internship_hours { get; set; }
         public Nullable<int> semester_internship_male { get; set; }
         public Nullable<int> semester_internship_female { get; set; }
         public Nullable<decimal> semester_internship_hours { get; set; }
@@ -42,6 +42,6 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> year_internship_hours { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
-        public Nullable<int> seq { get; set; }
+        public Nullable<int> SORTING_CODE { get; set; }
     }
 }

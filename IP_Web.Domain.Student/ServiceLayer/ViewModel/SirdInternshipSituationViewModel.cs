@@ -31,7 +31,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "系所代碼")]
         public string ISCED_ID { get; set; }
         [Display(Name = "系所名稱")]
-        public string ISCED_NAME { get; set; }
+        public string DEPARTMENT_NAME { get; set; }
         [Display(Name = "學制代碼")]
         public string HEIP_SYSTEM_ID { get; set; }
 
@@ -50,11 +50,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public decimal winder_internship_hours { get; set; }
 
         [Display(Name = "男")]
-        public int summber_internship_male { get; set; }
+        public int summer_internship_male { get; set; }
         [Display(Name = "女")]
-        public int summber_internship_female { get; set; }
+        public int summer_internship_female { get; set; }
         [Display(Name = "總時數")]
-        public decimal summber_internship_hours { get; set; }
+        public decimal summer_internship_hours { get; set; }
 
         [Display(Name = "男")]
         public int semester_internship_male { get; set; }

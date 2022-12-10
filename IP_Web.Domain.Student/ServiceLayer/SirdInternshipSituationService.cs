@@ -102,8 +102,8 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 //if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
                 //    AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
             }
-            //_FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID)
-            //        .ThenBy(x => x.SORTING_CODE);
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+                   
             return _FilterResult;
         }
     }

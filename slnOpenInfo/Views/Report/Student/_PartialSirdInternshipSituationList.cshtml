@@ -73,7 +73,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_IscedName" rowspan="3" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
+G                        @Html.DisplayNameFor(model => model.Entity.DEPARTMENT_NAME)
                     </th>
                     <th id="@sWCAG_HeipSystemName" rowspan="3" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
@@ -102,7 +102,7 @@
                     </th>
                     <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
                     <th id="@sWCAG_SummberInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.summber_internship_hours)
+                        @Html.DisplayNameFor(model => model.Entity.summer_internship_hours)
                     </th>
                     <th class="text-center" colspan="2" style="vertical-align:middle">人次</th>
                     <th id="@sWCAG_SemesterInternshipHours" rowspan="3" class="text-center w120px" style="vertical-align:middle">
@@ -125,10 +125,10 @@
                         @Html.DisplayNameFor(model => model.Entity.winder_internship_female)
                     </th>
                     <th id="@sWCAG_SummberInternshipMale" class="text-center w120px" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.summber_internship_male)
+                        @Html.DisplayNameFor(model => model.Entity.summer_internship_male)
                     </th>
                     <th id="@sWCAG_SummberInternshipFemale" class="text-center w120px" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.summber_internship_female)
+                        @Html.DisplayNameFor(model => model.Entity.summer_internship_female)
                     </th>
                     <th id="@sWCAG_SemesterInternshipMale" class="text-center w120px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.semester_internship_male)
@@ -178,7 +178,7 @@
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
                                 <td headers="@sWCAG_IscedName" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                    @Html.DisplayFor(modelItem => item.DEPARTMENT_NAME)
                                 </td>
                                 <td headers="@sWCAG_HeipSystemName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
@@ -195,13 +195,13 @@
                                 </td>
 
                                 <td headers="@sWCAG_SummberInternshipMale" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.summber_internship_male)
+                                    @Html.DisplayFor(modelItem => item.summer_internship_male)
                                 </td>
                                 <td headers="@sWCAG_SummberInternshipFemale" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.summber_internship_female)
+                                    @Html.DisplayFor(modelItem => item.summer_internship_female)
                                 </td>
                                 <td headers="@sWCAG_SummberInternshipHours" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.summber_internship_hours)
+                                    @Html.DisplayFor(modelItem => item.summer_internship_hours)
                                 </td>
 
                                 <td headers="@sWCAG_SemesterInternshipMale" class="text-right">
