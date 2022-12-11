@@ -24,7 +24,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.
         [Header("具本職再聘人數")]
         public string HaveMajorJobRehire { get; set; }
         [Header("未具本職再聘人數")]
-        public string NoMajorRehire { get; set; }
+        public string NoMajorJobRehire { get; set; }
         [Header("具本職新聘人數")]
         public string HaveMajorJobNew { get; set; }
         [Header("未具本職新聘人數")]
@@ -48,7 +48,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.
             entity.AddSituation("具本職不予再聘人數", request.HaveMajorJobNotRehire);
             entity.AddSituation("未具本職不予再聘人數", request.NoMajorJobNotRehire);
             entity.AddSituation("具本職再聘人數", request.HaveMajorJobRehire);
-            entity.AddSituation("未具本職再聘人數", request.NoMajorJobNotRehire);
+            entity.AddSituation("未具本職再聘人數", request.NoMajorJobRehire);
             entity.AddSituation("具本職新聘人數", request.HaveMajorJobNew);
             entity.AddSituation("未具本職新聘人數", request.NoMajorJobNew);
             return entity;

@@ -19,7 +19,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
             {"勞保","i1" },
             {"校外實習保險","i2" },
             {"兩者皆有","i3" },
-            {"兩無皆無","i4" },
+            {"兩者皆無","i4" },
             {"工資","s1" },
             {"獎學金","s2" },
             {"津貼","s3" },
