@@ -42,11 +42,14 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("學期間退學人數：-14",24,DefinitionNodeType.Sub,"(10)	因經濟困難：係指因考量經濟狀況而辦理退學者。(107年3月開始增蒐)")
                 .AddSelectedSubDefinition("學期間退學人數：-14",25,DefinitionNodeType.Sub,"(11)因生涯規劃：係指因個人職涯規劃、兵役、出國(如留學、遊學、工作、海外志工、移民…等）而辦理退學者。(107年3月開始增蒐)")
                 .AddSelectedSubDefinition("學期間退學人數：-14",26,DefinitionNodeType.Sub,"(12)其他(不含死亡)：係指非屬上述原因者歸之。"),
-                new OpenDataDefinition().BuildRootNode(32,DefinitionNodeType.Root,"備註：","")
-                .AddSubDefinition(33,DefinitionNodeType.Sub,"1. 使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
-                .AddSelectedSubDefinition("備註：-33",34,DefinitionNodeType.Sub,"(1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
-                .AddSelectedSubDefinition("備註：-33",35,DefinitionNodeType.Sub,"(2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。"),
-                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
+                new OpenDataDefinition().BuildRootNode(27,DefinitionNodeType.Root,"備註：","")
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"1. 使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"   (1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"   (2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。")
+
+                .AddSubDefinition(31,DefinitionNodeType.Sub,"2.	自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+
+                new OpenDataDefinition().BuildRootNode(32,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13. 學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
             };
         
             AddVersion("Current", current109DefinitionList);

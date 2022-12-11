@@ -25,7 +25,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	本表105學年度畢業生數不包括「附設進修專校及附設進修學院」人數，惟自106學年度起將增列「附設進修專校及附設進修學院」等二類學制班別之畢業生人數(不包括國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院)。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"畢業生取得輔系資格人數(107.12公布)：","係指畢業生依據學校修讀輔系辦法等相關教務章則規定，完成修讀輔系資格條件，並於學位證書加註輔系名稱(資格)之男、女生人數。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"畢業生取得雙主修資格人數(107.12公布)：","係指畢業生依據學校修讀雙主修辦法等相關教務章則規定，完成修讀雙主修資格條件，並於學位證書加註雙主修名稱(資格)之男、女生人數。"),
-                new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」、「表4-1-4.畢業學生取得輔系/雙主修資格資料統計表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"),
+
+                new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"備註：","自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+
+                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學20-1.畢業總學生人數表」、【教育部技職司技專校院校務資料庫】之「表4-1.畢業人數資料表」、「表4-1-4.畢業學生取得輔系/雙主修資格資料統計表」產出，並由【教育部統計處】彙整提供，並以每年10月統計前一學年度畢業生資訊。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

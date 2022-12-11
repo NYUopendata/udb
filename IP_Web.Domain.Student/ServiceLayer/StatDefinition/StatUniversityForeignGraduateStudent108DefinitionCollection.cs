@@ -27,6 +27,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"畢業僑生：","係指前一學年度畢業之僑生【男、女】人數。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"畢業港澳生：","係指前一學年度畢業之港澳生【男、女】人數。"),
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"畢業大陸地區來臺學位生：","係指前一學年度畢業之大陸地區來臺學位生【男、女】人數。"),
+
+                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"備註：","自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】彙整提供，以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
