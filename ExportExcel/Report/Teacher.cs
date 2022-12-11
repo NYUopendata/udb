@@ -179,6 +179,9 @@ namespace ExportExcel.Report
                     case "SirdUniversityReduceTeachingHours":
                         teacher.SirdUniversityReduceTeachingHours();
                         break;
+                    case "SirdPrivateUniversityBackPay":
+                        teacher.SirdPrivateUniversityBackPay();
+                        break;
                 }
             }
         }

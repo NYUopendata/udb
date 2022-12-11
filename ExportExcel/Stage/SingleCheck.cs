@@ -13,7 +13,8 @@ namespace ExportExcel.Stage
             //匯出清單表冊
             List<string> ReportList = new List<string>()
             {
-                "SirdInternshipSituation",
+                "SirdPrivateUniversityBackPay",
+                //"SirdUniversityActualTeachingMoreThanBasicTeachHours"
             };
 
             return ReportList;
@@ -24,10 +25,11 @@ namespace ExportExcel.Stage
             //匯出單一學校
             List<string> Universitys = new List<string>()
             {
-                "1036",
+               // "1001",
+                "0001"
             };
        
-            return Universitys;
+             return Universitys;
         }
     }
 }

@@ -340,6 +340,11 @@ namespace ExportExcel.Stage
             ReportList.Remove("AccountingPrivateTuitionsFeesIncome");
             ReportList.Remove("AccountingPrivateBalanceSheet");
             ReportList.Remove("StatUniversityPartTimeTeacherHourlyFee");
+            ReportList.Remove("MoePrivateUniversityInsideRegularTeacherPayAndRate");
+            ReportList.Remove("SirdUniversityRetirePrivateSchool");
+            ReportList.Remove("SirdUniversityPaymentOfAcademic");
+            ReportList.Remove("SirdPrivateUniversityBackPay");
+            ReportList.Remove("SirdMemberOfTheBoardRelativesByBlood");
             return ReportList;
         }
 

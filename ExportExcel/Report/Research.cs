@@ -104,6 +104,9 @@ namespace ExportExcel.Report
                     case "SirdSpinOutAndCooperativeEmployees":
                         research.SirdSpinOutAndCooperativeEmployees();
                         break;
+                    case "SirdDerivatives":
+                        research.SirdDerivatives();
+                        break;
                 }
             }
         }
@@ -240,6 +243,30 @@ namespace ExportExcel.Report
             SirdSpinOutAndCooperativeEmployeesDefinitionCollection DefinitionCollection = new SirdSpinOutAndCooperativeEmployeesDefinitionCollection();
 
             var DataService = new SirdSpinOutAndCooperativeEmployeesService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdDerivatives()
+        {
+            ReportID = "SirdDerivatives";
+            ISirdDerivatives IServcie = new SirdDerivatives();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdDerivativesDefinitionCollection DefinitionCollection = new SirdDerivativesDefinitionCollection();
+
+            var DataService = new SirdDerivativesService(IServcie, reportDisplayFormService, DefinitionCollection);
 
             ExportBase(DataService);
 
