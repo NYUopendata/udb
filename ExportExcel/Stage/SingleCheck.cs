@@ -1,5 +1,8 @@
-﻿using System;
+﻿using Infrastructure.Helper.Log;
+using IP_Web.DataAccess.IP;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,13 +11,18 @@ namespace ExportExcel.Stage
 {
     public static class SingleCheck
     {
+        private static IPEntities IPContext = new IPEntities();
+        private static WriteLog writeLog = new WriteLog();
         public static List<string> ReportList()
         {
             //匯出清單表冊
             List<string> ReportList = new List<string>()
             {
-                "SirdPrivateUniversityBackPay",
-                //"SirdUniversityActualTeachingMoreThanBasicTeachHours"
+                "AccountingPrivateCashFlowsStatement",
+                "AccountingPrivateTuitionsFeesIncome",
+                "AccountingPrivateBalanceSheet",
+                "SirdDerivatives",	
+                "SirdSpinOutAndCooperativeEmployees"
             };
 
             return ReportList;
@@ -22,14 +30,24 @@ namespace ExportExcel.Stage
 
         public static List<string> UniversityList()
         {
+            var university_id = ConfigurationSettings.AppSettings["university_id"];
+            var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
+
             //匯出單一學校
-            List<string> Universitys = new List<string>()
+            List<string> Universitys = new List<string>();
+            if (university_id != "")
             {
-               // "1001",
-                "0001"
-            };
-       
-             return Universitys;
+                Universitys.Add(university_id);            
+            }
+            else
+            {
+                var QueryUniversitys = Universitylist.Select(x => x.STAT_UNIVERSITY_ID).ToList();
+                //foreach (var item in Universitys)
+                //    writeLog.Log(item);
+                Universitys = QueryUniversitys;
+            }
+
+            return Universitys;
         }
     }
 }
