@@ -116,7 +116,8 @@
                     </button>
                 </div>
                 <ul class="nav navbar-nav navbar-right">
-
+                   @if (!User.Identity.IsAuthenticated)
+                    {
                         <li>
                             <a href="/udata/Index" title="首頁">
                                 <i class="fa fa-home" aria-hidden="true"></i>
@@ -125,6 +126,7 @@
                                 首頁
                             </a>
                         </li>
+                    }
 
                     <li>
                         <a href="/udata/Sitemap" title="網站導覽">
