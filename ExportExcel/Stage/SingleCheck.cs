@@ -18,9 +18,9 @@ namespace ExportExcel.Stage
             //匯出清單表冊
             List<string> ReportList = new List<string>()
             {
-                "AccountingPrivateCashFlowsStatement",
-                "AccountingPrivateTuitionsFeesIncome",
-                "AccountingPrivateBalanceSheet",
+                //"AccountingPrivateCashFlowsStatement",
+                //"AccountingPrivateTuitionsFeesIncome",
+                //"AccountingPrivateBalanceSheet",
                 "SirdDerivatives",	
                 "SirdSpinOutAndCooperativeEmployees"
             };

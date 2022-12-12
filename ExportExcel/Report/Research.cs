@@ -246,14 +246,14 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var FilterData = DataService.FilterExecuting("", IsAudit).Where(x => x.category.Equals(2));
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 if (!isExportAll)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.category.Equals(2)&& x.YEAR.Equals(CurrentYear));
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey)&& x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
@@ -270,14 +270,14 @@ namespace ExportExcel.Report
 
             ExportBase(DataService);
 
-            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var FilterData = DataService.FilterExecuting("", IsAudit).Where(x=>x.category.Equals(1));
             var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
 
             if (isData)
             {
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 if (!isExportAll)
-                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.category.Equals(1) && x.YEAR.Equals(CurrentYear));
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) && x.YEAR.Equals(CurrentYear));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
