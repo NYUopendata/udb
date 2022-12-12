@@ -26,9 +26,9 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "備註：","")
      
                  .AddSubDefinition(10,DefinitionNodeType.Sub,"1.本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
-                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「千元」為統計單位。"),
-
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
+                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「千元」為統計單位。")
+                 .AddSubDefinition(12,DefinitionNodeType.Sub,"3.和春技術學院及大同技術學院未報送110學年度決算資料。"),
+                new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
            
             AddVersion("Current", ver109DefinitionList);

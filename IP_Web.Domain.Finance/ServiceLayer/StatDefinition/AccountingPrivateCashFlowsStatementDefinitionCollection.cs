@@ -45,9 +45,10 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(30,DefinitionNodeType.Sub,"3.  學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"),
                 new OpenDataDefinition().BuildRootNode(31,DefinitionNodeType.Root, "備註：","")
                  
-                 .AddSubDefinition(33,DefinitionNodeType.Sub,"1.本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
-                .AddSubDefinition(34,DefinitionNodeType.Sub,"2.	本表之各項金額數據以新臺幣「千元」為統計單位。"),
-                new OpenDataDefinition().BuildRootNode(35, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
+                .AddSubDefinition(33,DefinitionNodeType.Sub,"1. 本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
+                .AddSubDefinition(34,DefinitionNodeType.Sub,"2.	本表之各項金額數據以新臺幣「千元」為統計單位。")
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"3. 和春技術學院及大同技術學院未報送110學年度決算資料。"),
+                new OpenDataDefinition().BuildRootNode(36, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
 
             };
           
