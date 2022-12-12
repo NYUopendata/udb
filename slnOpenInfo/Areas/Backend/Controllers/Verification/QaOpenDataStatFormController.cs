@@ -300,11 +300,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 }
                 catch (Exception)
                 {
-                    return Content("查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
+                    return Content($"查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案path:{filePath}");
                 }
             }
             else
-                return Content("查無ORGAN_ID學校對應ID,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
+                return Content($"{user}查無ORGAN_ID學校對應ID:{universityId},煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
         }
 
 
