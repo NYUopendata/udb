@@ -3,14 +3,18 @@
 {
     using (Html.BeginForm("LogOff", "Account", new { Area = "Backend" }, FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
     {
-        @Html.AntiForgeryToken()
+        @Html.AntiForgeryToken() 
 
 <ul class="nav navbar-nav navbar-right">
-    <li>
+    @* <li>
         <a href="/udata/Index">首頁</a>
-    </li>
+    </li> *@
     <li>
-        <a href="/Backend/Home">管理功能</a>
+        
+        <a href="/Backend/Home">
+                <i class="fa fa-cog" aria-hidden="true"></i>
+                管理功能
+        </a>
     </li>
 
 
