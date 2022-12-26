@@ -31,7 +31,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 
         
         [Display(Name = "人數")]
-        public string Count { get; set; }
+        public int Count { get; set; }
 
 
         public string ACTIVE { get; set; }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class SirdInternshipSituationViewModel : AbstractViewModel
+    public class SirdInternshipSituationViewModel 
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
@@ -87,11 +87,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int seq { get; set; }
 
 
-        public override bool UseGenerateValues => true;
 
-        public override IEnumerable<object> ManualFlattenValue()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

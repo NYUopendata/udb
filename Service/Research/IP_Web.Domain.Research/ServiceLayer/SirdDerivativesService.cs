@@ -95,20 +95,18 @@ namespace IP_Web.Domain.Research.ServiceLayer
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Roc",Total=m.Sum(x => x.Roc_Total) },
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "US",Total=m.Sum(x => x.Us_Total) },
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Other",Total=m.Sum(x => x.Other_Total) },
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Authorized",Total=m.Sum(x => x.Authorised_Total) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Count",Total=m.Sum(x => x.Count) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Feedback_Fund",Total=((double)m.Sum(x => x.Feedback_Fund)) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Investment",Total=((double)m.Sum(x => x.Investment)) },               
                 }).ToList();
 
             SirdDerivativesCardModel card = new SirdDerivativesCardModel(sumList, objectId);
-            card.ReportName = "學校申請專利、新品種及授權件數";
-            card.UnitOfMeasurement = "件數";
+            card.ReportName = "學校衍生企業";
+            card.UnitOfMeasurement = "數";
             card.IsFiscalYear = true;
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Roc")), objectId, "中華民國有實體審查", "件");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("US")), objectId, "美國專利公告數", "件");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Other")), objectId, "其他國家有實體審查", "件");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Authorized")), objectId, "已授權", "件");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Count")), objectId, "衍生企業", "個");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Investment")), objectId, "衍生企業資本額組成之學校資源投入總金額", "元");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Feedback_Fund")), objectId, "衍生企業回饋學校之總金額", "元");        
             return card;
         }
 

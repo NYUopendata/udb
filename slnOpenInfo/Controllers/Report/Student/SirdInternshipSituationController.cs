@@ -10,6 +10,7 @@ using IP_Web.Domain.Report.WebExtension.Interface;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result;
 using Infrastructure.Helper.Result.Interface;
+using IP_Web.Service.Report.Interface;
 
 namespace OpenData.Controllers.Report.Student
 {
@@ -20,10 +21,11 @@ namespace OpenData.Controllers.Report.Student
         public SirdInternshipSituationController(
             ISirdInternshipSituationService sirdFreshmanSourceService
             , IReadOnlyAppService<SirdInternshipSituationViewModel> readOnlyReportService
+            , IStatCardAppService<SirdInternshipSituationViewModel> statCardAppService
             , IReadOnlyReportModel<SirdInternshipSituationViewModel> formModel
             , SirdInternshipSituationDefinitionCollection SirdInternshipSituationDefinition
             )
-          : base(readOnlyReportService, formModel)
+          : base(readOnlyReportService, statCardAppService, formModel)
         {
             FormModel.ControllerName = "SirdInternshipSituation";
             FormModel.DisplayForm = "_PartialSirdInternshipSituationList";
@@ -32,7 +34,7 @@ namespace OpenData.Controllers.Report.Student
             FormModel.DefinitionCollection = SirdInternshipSituationDefinition;
         }
 
-        public override string CardForm => string.Empty;
+        public override string CardForm => "_PartialSirdInternshipSituationCard";
 
         public override IResult Initial(FormDataRequest Parameter)
         {

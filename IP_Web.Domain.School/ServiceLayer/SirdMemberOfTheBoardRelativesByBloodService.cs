@@ -87,14 +87,13 @@ namespace IP_Web.Domain.School.ServiceLayer
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "beneficiary",Total=m.Sum(x => x.VULNERABLE_TOTAL) },
-                    //new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse(x.VULNERABLE_FINANCIAL_AD_RATE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "count",Total=m.Sum(x => x.Count) },
+                 
                 }).ToList();
             SirdMemberOfTheBoardRelativesByBloodCardModel card = new SirdMemberOfTheBoardRelativesByBloodCardModel(sumList, objectId);
-            card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數比率";
-            card.UnitOfMeasurement = "人";
-            //card.AddSampleData(sumList.Where(x => x.ItemType.Equals("beneficiary")), objectId, "受惠人數", "人");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Ratio")), objectId, "每千名學生獲弱勢學生助學計畫補助之受惠學生人數比率", "‰");
+            card.ReportName = "學校校長、董事會成員之配偶及三親等任職學校人數";
+            card.UnitOfMeasurement = "人";          
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("count")), objectId, "人數", "人");
             return card;
         }
     }

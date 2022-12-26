@@ -11,6 +11,9 @@ using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
+using IP_Web.Domain.Entities.StatCard;
+using IP_Web.Domain.Student.ServiceLayer.ToruCard;
+using IP_Web.Domain.Entities.StatCard.Sample;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -84,6 +87,29 @@ namespace IP_Web.Domain.Student.ServiceLayer
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
+        }
+
+        public StatCardModel BuildSampleData(IEnumerable<SirdInternshipSituationViewModel> source, string objectId)
+        {
+            var sumList = source
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "in_semester",Total=m.Sum(x => x.in_semester_internship_male+x.in_semester_internship_female) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "summer",Total=m.Sum(x => x.summer_internship_male+x.summer_internship_female) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "semester",Total=m.Sum(x => x.semester_internship_male+x.semester_internship_female) },
+                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "winder",Total=m.Sum(x => x.winder_internship_male+x.winder_internship_female) },
+                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "year",Total=m.Sum(x => x.year_internship_male+x.year_internship_female) },
+                }).ToList();
+            SirdInternshipSituationCardModel card = new SirdInternshipSituationCardModel(sumList, objectId);
+            card.ReportName = "學生實習數";
+            card.UnitOfMeasurement = "人";
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("winder")), objectId, "寒假實習", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("in_semester")), objectId, "暑期實習", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("summer")), objectId, "全學期/單一學期", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("semester")), objectId, "學期期間實習", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("year")), objectId, "全學年實習", "人");
+            return card;
         }
     }
 }
