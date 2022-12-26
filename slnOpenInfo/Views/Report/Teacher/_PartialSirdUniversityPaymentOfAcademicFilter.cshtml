@@ -31,13 +31,13 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
+        @*<div class="form-group">
             <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
-        <hr />
+        <hr />*@
         <div class="form-group">
             <label class="control-label col-sm-2" for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
@@ -83,7 +83,7 @@
 
     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $('#ddlUniversityType').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
@@ -114,7 +114,7 @@
         });
     });
     $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
@@ -148,7 +148,7 @@
     {
         var year = $('#ddlYearList').selectpicker('val');
         var semester = $('#ddlSemesterList').selectpicker('val');
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var buildType = ["PRIVATE"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
         var pageSize = $("#PageSize").val();

@@ -75,35 +75,11 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-                //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                //AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                //if (parameters.EduSystem != null && parameters.EduSystem.Length > 0 )
-                //    AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
+                if (!string.IsNullOrEmpty(parameters.DepartmentName))
+                    AddCondition(x => x.DEPARTMENT_NAME.Contains(parameters.DepartmentName));
 
-                //if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                //{
-                //AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
-                /// 模糊比對，待修正，需計算字符編輯距離，才能得出最正確結果
-                //List<string> strArray = new List<string>();
-                //IEnumerator stringArray = parameters.DepartmentName.GetEnumerator();
-                //while (stringArray.MoveNext())
-                //{
-                //    //政{ 1,1}|\n | 資{ 1,1}|\n | 管{ 1,1}|\n
-                //    string strregexmatch = "{1,1}|\n";
-                //    strArray.Add(string.Format("{0}{1}", stringArray.Current.ToString(), strregexmatch));
-                //}
-                //string regexparameter = string.Join("|", strArray.ToArray());
-                //var rx = new Regex(regexparameter, RegexOptions.IgnoreCase);
-
-                //var deviceIds = FilterDate.Select(x => x.D_4_COUNT).AsEnumerable();
-                //var matchingIds = deviceIds.Where(name => rx.IsMatch(name)).ToList();
-                //FilterDate = FilterDate.Where(x => matchingIds.Contains(x.D_4_COUNT));
-                //}
-                //if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
-                //    AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-                   
             return _FilterResult;
         }
     }
