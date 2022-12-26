@@ -9,6 +9,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.PageParameter
     public class SirdUniversityBasicTeachHoursParameterRequest : ParameterRequest
     {
         public string[] Year { get; set; }
+        public string[] SEMESTER { get; set; }
         public string[] BuildType { get; set; }
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }

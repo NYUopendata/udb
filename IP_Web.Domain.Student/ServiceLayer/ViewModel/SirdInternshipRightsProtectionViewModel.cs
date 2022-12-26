@@ -32,6 +32,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ISCED_ID { get; set; }
         [Display(Name = "系所名稱")]
         public string ISCED_NAME { get; set; }
+        [Display(Name = "學制代碼")]
+        public string HEIP_SYSTEM_ID { get; set; }
         [Display(Name = "學制班別")]
         public string HEIP_SYSTEM_NAME { get; set; }
         [Display(Name = "學校識別碼")]

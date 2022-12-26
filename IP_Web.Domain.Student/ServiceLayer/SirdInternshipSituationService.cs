@@ -77,7 +77,10 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
                 if (!string.IsNullOrEmpty(parameters.DepartmentName))
                     AddCondition(x => x.DEPARTMENT_NAME.Contains(parameters.DepartmentName));
-
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;

@@ -68,6 +68,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                     = ParameterTranslate.Deserialize<SirdUniversityReduceTeachingHoursParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                if (parameters.SEMESTER != null && parameters.SEMESTER.Length > 0)
+                    AddCondition(x => parameters.SEMESTER.Contains(x.SEMESTER.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)

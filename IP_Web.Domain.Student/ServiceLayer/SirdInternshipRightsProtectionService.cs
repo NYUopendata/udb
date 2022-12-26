@@ -77,13 +77,12 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
 
-                if (!string.IsNullOrEmpty(parameters.DepartmentName))
-                    AddCondition(x => x.ISCED_NAME.Contains(parameters.DepartmentName));
 
-                //if (parameters.IscedId != null && parameters.IscedId.Length > 0 && parameters.IscedId != "N")
-                //AddCondition(x => x.ISCED_ID.StartsWith(parameters.IscedId));
-                //if (parameters.EduSystem != null && parameters.EduSystem.Length > 0 )
-                //    AddCondition(x => parameters.EduSystem.Contains(x.SYSTEM_ID));
+                if (parameters.EduSystem != null && parameters.EduSystem.Length > 0)
+                    AddCondition(x => parameters.EduSystem.Contains(x.HEIP_SYSTEM_ID));
+                if (parameters.EduSystemId != null && parameters.EduSystemId.Length > 0 && parameters.EduSystemId != "N")
+                    AddCondition(x => x.HEIP_SYSTEM_ID.Equals(parameters.EduSystemId));
+
 
                 //if (!string.IsNullOrEmpty(parameters.DepartmentName))
                 //{
