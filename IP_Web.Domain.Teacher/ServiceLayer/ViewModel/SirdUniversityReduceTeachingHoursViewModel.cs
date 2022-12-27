@@ -41,7 +41,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public decimal Exe_Plan { get; set; }
         [Display(Name = "論文指導教授")]
         public decimal Advisor { get; set; }
-        [Display(Name = "教學、研究、服務績效桌著者")]
+        [Display(Name = "教學、研究、服務績效卓著者")]
         public decimal Lecturer { get; set; }
         [Display(Name = "新進或擔任客、講座")]
         public decimal Teaching { get; set; }
