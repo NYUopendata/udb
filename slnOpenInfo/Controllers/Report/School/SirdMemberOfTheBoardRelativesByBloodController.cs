@@ -43,7 +43,7 @@ namespace OpenData.Controllers.Report.School
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetCurrentUniversityList();
+            ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
 
             FormModel.Entity = new SirdMemberOfTheBoardRelativesByBloodViewModel();
             if (InitialResult.InnerResults.Count == 0)
