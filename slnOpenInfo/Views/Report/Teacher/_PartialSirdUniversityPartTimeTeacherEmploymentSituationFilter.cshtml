@@ -103,9 +103,9 @@
             }
         });
     });
-    $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
-        var buildType = $('#ddlBuildTypeList').selectpicker('val');
-        var universityType = $('#ddlUniversityType').selectpicker('val');
+        $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
+            var buildType = $('#ddlBuildTypeList').selectpicker('val');
+            var universityType = $('#ddlUniversityType').selectpicker('val');
         $.ajax({
             type: "POST",
             url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
@@ -121,33 +121,33 @@
                 $('#replacetargetComboBox').html(htmlVal);
                 $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                 $('#ddluniversityList').selectpicker(
-                  {
-                      selectAllText: "全選", deselectAllText: "取消全選",
-                      countSelectedText: function (num) {
-                          if (num == 1) {
-                              return "{0} 間學校";
-                          } else {
-                              return "{0} 間學校";
-                          }
-                      }
-                  });
+                    {
+                        selectAllText: "全選", deselectAllText: "取消全選",
+                        countSelectedText: function (num) {
+                            if (num == 1) {
+                                return "{0} 間學校";
+                            } else {
+                                return "{0} 間學校";
+                            }
+                        }
+                    });
             }
         });
-    });
+        });
     function GetFilterValue(pagenumber)
     {
         var year = $('#ddlYearList').selectpicker('val');
-        var semester = $('#ddlSemesterList').selectpicker('val');
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
+        var departmentName = $("#DepartmentName").val();
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
             , BuildType: buildType
-            , Semester: semester
             , UniversityType: universityType
             , UniversityList: universityList
+            , DepartmentName: departmentName
             , PageSize: pageSize
             , PageNumber: pagenumber
         });

@@ -47,7 +47,7 @@ namespace OpenData.Controllers.Report.Teahcer
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
+            ViewBag.universityList = DropDownList.GetCurrentUniversityList();
 
             FormModel.Entity = new SirdUniversityActualTeachingMoreThanBasicTeachHoursViewModel();
             if (InitialResult.InnerResults.Count == 0)
