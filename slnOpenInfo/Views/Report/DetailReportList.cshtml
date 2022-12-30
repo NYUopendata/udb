@@ -16,7 +16,8 @@
         <i class="fa fa-angle-double-right" aria-hidden="true"></i>
         <a href="/udata/ReportCategories" title="資訊查詢">資訊查詢</a>
         <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-        <a href="@Url.Action("/udata/DetailReportList","Report" ,new {RptType=@Model.RptType })" title=@Model.RptType>@Model.RptType</a>
+        <a href="/udata/DetailReportList/@Model.RptType" title=@Model.RptType> @Model.RptType</a>
+        @*<a href="@Url.Action("/udata/DetailReportList","Report" ,new {RptType=@Model.RptType })" title=@Model.RptType> @Model.RptType</a>*@
     </div>
 </div>
 <div class="panel  panel-info">
