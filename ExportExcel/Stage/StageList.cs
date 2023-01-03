@@ -20,9 +20,7 @@ namespace ExportExcel.Stage
         
         public static List<string> All => AllList();
 
-        private static IPEntities IPContext = new IPEntities();
-
-
+      
         public static List<string> FirstStageReportList()
        {
             var check = ConfigurationSettings.AppSettings["Check"];
@@ -38,6 +36,7 @@ namespace ExportExcel.Stage
 
         private static List<string> AllList()
         {
+            IPEntities IPContext = new IPEntities();
             var allList = IPContext.SBR_REPORT_DISPLAY.Join(IPContext.SBR_REPORT_GROUP, s => s.REPORT_GROUP_KEY, g => g.REPORT_GROUP_KEY,
         ( s,g) => new
         {
@@ -46,7 +45,7 @@ namespace ExportExcel.Stage
             g.GROUP_ID,
             g.GROUP_NAME,
             g.GROUP_TYPE            
-        }).Where(x => x.GROUP_TYPE.Equals("OpenData"));
+        }).Where(x => x.GROUP_TYPE.Equals("OpenData")&&!x.REPORT_ID.Equals("StatDropOutStudent"));
 
             return allList.Select(x => x.REPORT_ID).ToList();
            
@@ -57,6 +56,7 @@ namespace ExportExcel.Stage
 
         private static List<string> FirstStageList()
         {
+            IPEntities IPContext = new IPEntities();
             var path = ConfigurationSettings.AppSettings["ExportPath"];
             var firstStageList = IPContext.QA_OPENDATA_STAT_AUDIT_FORM.Join(IPContext.SBR_REPORT_DISPLAY, q => q.FORM_KEY, s => s.REPORT_DISPLAY_KEY,
            (q, s) => new

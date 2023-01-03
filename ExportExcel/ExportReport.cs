@@ -29,6 +29,7 @@ using System.IO.Compression;
 using System.Threading;
 using ExportExcel.ExcelObject;
 using ExportExcel.Stage;
+using System.Windows;
 
 namespace ExportExcel
 {
@@ -58,6 +59,8 @@ namespace ExportExcel
             isAll = true;
             AllReport(isAll);
             writeLog.Log("全部表冊匯出完成",path);
+
+            MessageBox.Show("匯出完畢");
         }
 
         public async void ExportToUniversity()
@@ -101,6 +104,13 @@ namespace ExportExcel
 
             var taskBag=new List<Task>{ StudentReportTask,TeacherReportTask,SchoolReportTask,ResearchReportTask,FinanceTask};
 
+
+            Console.WriteLine("StudentReportTask.IsCompleted:{0}", StudentReportTask.IsCompleted);
+            Console.WriteLine("TeacherReportTask.IsCompleted:{0}", TeacherReportTask.IsCompleted);
+            Console.WriteLine("SchoolReportTask.IsCompleted:{0}", SchoolReportTask.IsCompleted);
+            Console.WriteLine("ResearchReportTask.IsCompleted:{0}", ResearchReportTask.IsCompleted);
+            Console.WriteLine("FinanceTask.IsCompleted:{0}", FinanceTask.IsCompleted);
+
             var taskWhenAll = Task.WhenAll(taskBag);
 
             taskWhenAll.Wait();          
@@ -118,65 +128,11 @@ namespace ExportExcel
             student.folder = folder;
             writeLog.Log($"StudentReport ,{folder} Start Export...", path);
                         
-            student.ListExport(StageList.FirstStage, isAll);     
-            //student.StatStudent();
-            //student.StatUniversityStudent();
-            //student.StatGraduateStudent();
-            //student.StatUniversityGraduateStudent();
-            //student.StatStudentOverseasHK();
-            //student.StatStudentChina();
-            //student.SirdProlongedStudyStudent();
-            //student.SirdStudySituationInterscholastic();
-            //student.SirdStudySituationMinor();
-            //student.SirdStudySituationDoubleMajor();
-            //student.StatDepartmentRegistrationRate();
-            //student.StatSystemRegistrationRate();
-            //student.StatUniversityRegistrationRate();
-            //student.StatDropOutStudent();
-            //student.StatSuspendStudent();
-            //student.StatUniversityDropOutStudent();
-            //student.SirdUniversityParticipation();
-            //student.StudbUniversityStudentSchoolAttendanceRate();
-            //student.SirdCollegeGrandPeople();
-            //student.StatForeignStudentGroupByIdentity();
-            //student.StatOutlandStudent();
-            //student.StatForeignStudent();
-            //student.StatForeignGraduateStudent108();
-            //student.StatUniversityForeignGraduateStudent108();
-            //student.SirdJointDualDegreeStudent108();
-            //student.SirdJointDualTransnationalDegree108();
-            //student.SirdJointDualDegreeCase108();
-            //student.StatUniversitySuspendStudent();
-
-
-            //Task StatStudentTask=Task.Run(()=> student.StatStudent());
-            // Task StatUniversityStudent = Task.Run(() => student.StatUniversityStudent());
-            // Task StatGraduateStudent = Task.Run(()=> student.StatGraduateStudent());
-            // Task StatUniversityGraduateStudent = Task.Run(()=> student.StatUniversityGraduateStudent());
-            // Task StatStudentOverseasHK = Task.Run(()=> student.StatStudentOverseasHK());
-            // Task StatStudentChina = Task.Run(()=> student.StatStudentChina());
-            // Task SirdProlongedStudyStudent = Task.Run(()=> student.SirdProlongedStudyStudent());
-            // Task SirdStudySituationInterscholastic = Task.Run(()=> student.SirdStudySituationInterscholastic());
-            // Task SirdStudySituationMinor = Task.Run(()=> student.SirdStudySituationMinor());
-            // Task SirdStudySituationDoubleMajor = Task.Run(()=> student.SirdStudySituationDoubleMajor());
-            // Task StatDepartmentRegistrationRate = Task.Run(()=> student.StatDepartmentRegistrationRate());
-            // Task StatSystemRegistrationRate = Task.Run(()=> student.StatSystemRegistrationRate());
-            // Task StatUniversityRegistrationRate = Task.Run(()=> student.StatUniversityRegistrationRate());
-            // Task StatDropOutStudent = Task.Run(()=> student.StatDropOutStudent());
-            // Task StatSuspendStudent = Task.Run(()=> student.StatSuspendStudent());
-            // Task StatUniversityDropOutStudent = Task.Run(()=> student.StatUniversityDropOutStudent());
-            // Task SirdUniversityParticipation = Task.Run(()=> student.SirdUniversityParticipation());
-            // Task StudbUniversityStudentSchoolAttendanceRate = Task.Run(()=> student.StudbUniversityStudentSchoolAttendanceRate());
-            // Task SirdCollegeGrandPeople = Task.Run(()=> student.SirdCollegeGrandPeople());
-            // Task StatForeignStudentGroupByIdentity = Task.Run(()=> student.StatForeignStudentGroupByIdentity());
-            // Task StatOutlandStudent = Task.Run(()=> student.StatOutlandStudent());
-            // Task StatForeignStudent = Task.Run(()=> student.StatForeignStudent());
-            // Task StatForeignGraduateStudent108 = Task.Run(()=> student.StatForeignGraduateStudent108());
-            // Task StatUniversityForeignGraduateStudent108 = Task.Run(()=> student.StatUniversityForeignGraduateStudent108());
-            // Task SirdJointDualDegreeStudent108 = Task.Run(()=> student.SirdJointDualDegreeStudent108());
-            // Task SirdJointDualTransnationalDegree108 = Task.Run(()=> student.SirdJointDualTransnationalDegree108());
-            // Task SirdJointDualDegreeCase108 = Task.Run(()=> student.SirdJointDualDegreeCase108());
-            //Task StatUniversitySuspendStudent = Task.Run(() => student.StatUniversitySuspendStudent());
+                        
+            if(isAll)
+                student.ListExport(StageList.All, isAll);
+            else
+                student.ListExport(StageList.FirstStage, isAll);
         }
        
         public void TeacherReport(bool isAll)
@@ -186,23 +142,10 @@ namespace ExportExcel
             teacher.folder = folder;
             writeLog.Log($"TeacherReport ,{folder} Start Export...", path);
 
-            teacher.ListExport(StageList.FirstStage, isAll);
-            //teacher.StatRegularTeacher();
-            //teacher.StatUniversityRegularTeacher();
-            //teacher.StatPartTimeTeacher();
-            //teacher.StatUniversityPartTimeTeacher();
-            //teacher.StatForeignTeacher();
-            //teacher.SirdRegularTeacherClassHour();
-            //teacher.StatForeignTeacherUniversity();
-            //teacher.SirdUniversityRegularTeacherClassHour();
-            //teacher.StatUniversityTeacherStudentRatio();
-            //teacher.StatUniversityRegularTeacherYearRatio();
-            //teacher.SirdEmplotmentCounselor();
-            //teacher.SirdUniversityFullTeacherLvUpAndRate();
-            //teacher.SirdUniversityOutsideTeacherAndRate();
-            //teacher.MoePrivateUniversityInsideRegularTeacherPayAndRate();
-            //teacher.MoeUniversityOutsideRegularTeacherPayAndRate();
-            //teacher.SirdUniversityUnqualifiedAcadDirector();
+            if(isAll)
+                teacher.ListExport(StageList.All, isAll);
+            else
+                teacher.ListExport(StageList.FirstStage, isAll);            
         }
   
         public void SchoolReport(bool isAll)
@@ -212,23 +155,10 @@ namespace ExportExcel
             school.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
 
-            school.ListExport(StageList.FirstStage, isAll);
-            //school.SirdTuitionTollCollege();
-            //school.SirdRequiredElectiveSubjectEarn();
-            //school.SirdGraduateEarn();
-            //school.StatLibary();
-            //school.StatLibaryBookInforMationFunding();
-            //school.StatSchoolBuildingsAndArea();
-            //school.StatStudentDormitory();
-            //school.StatAccommodationStatus();
-            //school.SirdAssistancesForStudent();
-            //school.SirdAssistancesForStudentResource();
-            //school.MoeTuitionsFeesWavier();
-            //school.SirdSchoolFeesChargesStandards();
-            //school.SirdCoursesAndRatio();
-            //school.SirdDirectorAndSupervisorList();
-            //school.SirdIRWebsiteList();
-            //school.SirdSchoolEstablishForeighnLanguageTeaching();
+            if(isAll)
+                school.ListExport(StageList.All, isAll);
+            else
+                school.ListExport(StageList.FirstStage, isAll);           
         }
 
         public void Research(bool isAll)
@@ -238,12 +168,10 @@ namespace ExportExcel
             research.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
 
-            research.ListExport(StageList.FirstStage, isAll);
-            //research.SirdIndustryCooperativeResearchProjectRatio();
-            //research.SirdIndustryCooperativeResearchProject();
-            //research.SirdPatentAndAuthorizedCountRatio();
-            //research.SirdIntellectualPropertyUse();
-            //research.SirdRegularTeacherSurveyProjectFunds();
+            if(isAll)
+                research.ListExport(StageList.All, isAll);
+            else
+                research.ListExport(StageList.FirstStage, isAll);        
         }
 
         public void Finance(bool isAll)
@@ -253,24 +181,10 @@ namespace ExportExcel
             finance.folder = folder;
             writeLog.Log($"SchoolReport ,{folder} Start Export...", path);
 
-            finance.ListExport(StageList.FirstStage, isAll);
-            //finance.AccountingCashFlowsStatement();
-            //finance.AccountingTuitionsFeesIncome();
-            //finance.AccountingBalanceSheet();
-            //finance.AccountingFinanceUrl();
-            //finance.AccountingPublicFinanceRatio();
-            //finance.AccountingPublicFinancialStatusFollowUp();
-            //finance.AccountingPrivateCashFlowsStatement();
-            //finance.AccountingPrivateTuitionsFeesIncome();
-            //finance.AccountingPrivateBalanceSheet();
-            //finance.AccountingPrivateFinanceUrl();
-            //finance.AccountingPrivateFinanceRatio();
-            //finance.AccountingPrivateIncome();
-            //finance.AccountingPrivateCurrentExpenditure();
-            //finance.AccountingPrivateCapitalExpenditures();
-            //finance.AccountingPrivateFinancialStatusFollowUp();
-            //finance.AccountingPrivateBalanceOfPayments();
-            //finance.AccountingPrivateFinanceRatioAndMonitoringIndicator();
+            if(isAll)
+                finance.ListExport(StageList.All, isAll);
+            else
+                finance.ListExport(StageList.FirstStage, isAll);           
         }
     }
 

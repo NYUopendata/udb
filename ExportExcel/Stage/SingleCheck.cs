@@ -22,7 +22,8 @@ namespace ExportExcel.Stage
                 //"AccountingPrivateTuitionsFeesIncome",
                 //"AccountingPrivateBalanceSheet",
                 "SirdDerivatives",	
-                "SirdSpinOutAndCooperativeEmployees"
+                "SirdSpinOutAndCooperativeEmployees",
+                "StatDropOutStudent",
             };
 
             return ReportList;

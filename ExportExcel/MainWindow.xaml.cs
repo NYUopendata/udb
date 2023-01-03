@@ -47,13 +47,7 @@ namespace ExportExcel
 
 		private void Button_Click_3(object sender, RoutedEventArgs e)
 		{
-            if ((bool)checkbox_all.IsChecked)            
-				program.exportALLReport();
-			else
-			program.exportUniversityReport();
-
-
-			MessageBox.Show("匯出完畢");
+			program.exportALLReport();		
 		}
 
         private void checkbox_stu1_Checked(object sender, RoutedEventArgs e)

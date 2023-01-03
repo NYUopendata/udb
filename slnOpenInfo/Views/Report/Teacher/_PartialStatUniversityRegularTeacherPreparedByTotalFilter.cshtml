@@ -52,7 +52,7 @@
 
         <hr />
         <div class="form-group">
-            <label class="control-label col-sm-2" for="ddlUniversityType">編制內外：</label>
+            <label class="control-label col-sm-2" for="ddlPreparedBy">編制內外：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlPreparedBy", ViewBag.PreparedByList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_actions_box = "true", @title = "請選擇" })
             </div>
