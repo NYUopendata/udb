@@ -45,7 +45,7 @@
             <div class="panel with-nav-tabs panel-info">
                 <div class="CustomizePanel-Heading">
                     <ul id="Query_Tab" class="nav nav-tabs">
-                        <li id="Dep">
+                        <li id="Dep" class="active">
                             <a data-toggle="pill" href="#Dep_List" title="以領域查詢"><h2 class="index-tab-style">以領域查詢</h2></a>
                         </li>
 
@@ -60,7 +60,7 @@
                         <li id="Degree">
                             <a data-toggle="pill" href="#Degree_List" title="以學位查詢"><h2 class="index-tab-style">以學位查詢</h2></a>
                         </li>
-                        <li id="RegistrationRate"  class="active">
+                        <li id="RegistrationRate"  >
                             <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校新生(含境外生)註冊率"><h2 class="index-tab-style">
     @ViewBag.currentYear  學年度全校新生(含境外生)註冊率  </h2></a>
                         </li>
@@ -69,7 +69,7 @@
                 <div class="panel-body">
                     <div class="tab-content">
 
-                        <div id="Dep_List" class="tab-pane fade">
+                        <div id="Dep_List" class="tab-pane fade  in active">
                             <div class="table-responsive">
                                 <section id="pBQ">
                                     <p class="dep-style">領域</p>
@@ -500,7 +500,7 @@
                             </div>
                         </div>
 
-                        <div id="RegistrationRate_List" class="tab-pane fade  in active">
+                        <div id="RegistrationRate_List" class="tab-pane fade ">
                             <div class="row">
                                 <p class="col-md-9 ml-3">
                                     資料說明：<br />
