@@ -70,7 +70,10 @@ namespace OpenData.Helpers.UI.DefinitionTable
                     if (item.DefinitionList.Count() == 0)
                     {
                         ColumnTitle.InnerHtml = TitleWordBreak(item.Title);
-                        ColumnContent.InnerHtml = $"<p>{item.Content}{AttachedLink(item.AttachedName, item.AttachedLink) }</p>";
+                        var content = string.IsNullOrEmpty(item.AttachedLink)?
+                            item.Content:
+                            item.Content.Replace("/link/",AttachedLink(item.AttachedName, item.AttachedLink));
+                         ColumnContent.InnerHtml =$"<p>{content}</p>";
                         contentRow.InnerHtml += ColumnTitle.ToString();
                         contentRow.InnerHtml += ColumnContent.ToString();
                     }

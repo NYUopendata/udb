@@ -21,7 +21,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Sub,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"學制班別(日間)：",OpenDataShardDefinition.EduSystemDayDescription),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Sub,"國家(地區)別：","係指學生所屬之國家(地區) 別之中文名稱。"),
-                 new OpenDataDefinition().BuildRootNode( new OpenDataDefinition{Seq=9, NodeType= DefinitionNodeType.Root, Title ="國家(地區)區域別：", Content ="係指學生所屬之國家(地區)區域別，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家，詳細國家之區域別，請參閱", AttachedName ="附件", AttachedLink=OpenDataShardDefinition.NactionListPdf }),
+                 new OpenDataDefinition().BuildRootNode( new OpenDataDefinition{Seq=9, NodeType= DefinitionNodeType.Root, Title ="國家(地區)區域別：", Content ="係指學生所屬之國家(地區)區域別，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】之國家，詳細國家之區域別，請參閱/link/", AttachedName ="附件", AttachedLink=OpenDataShardDefinition.NactionListPdf }),
                
                 new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "境外學位生總人數：", "係以學校當學年度各該學制班別之境外學位生總人數，包括外國學生、僑生、港澳生及大陸地區來臺學位生之在學學生人數之加總。"),
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "境外學位生數：", "")

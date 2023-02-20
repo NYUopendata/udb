@@ -1,0 +1,233 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.School.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdTuitionTollCollege_NewViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_Bachelor = "bachelor";
+
+    string sWCAG_BachelorMedicine = sWCAG_Bachelor + "Medicine";
+    string sWCAG_BachelorDentistry = sWCAG_Bachelor + "Dentistry";
+    string sWCAG_BachelorMedical = sWCAG_Bachelor + "Medical";
+    string sWCAG_BachelorEngineering = sWCAG_Bachelor + "Engineering";
+    string sWCAG_BachelorScience = sWCAG_Bachelor + "Science";
+    string sWCAG_BachelorBusiness = sWCAG_Bachelor + "Business";
+    string sWCAG_BachelorGrammar = sWCAG_Bachelor + "Grammar";
+    string sWCAG_BachelorOther = sWCAG_Bachelor + "Other";
+
+
+    string sWCAG_AssociateDegree = "associateDegree";
+    string sWCAG_AssociateDegreeNursing = sWCAG_AssociateDegree + "Nursing";
+    string sWCAG_AssociateDegreeHealth = sWCAG_AssociateDegree + "Health";
+    string sWCAG_AssociateDegreeHousework = sWCAG_AssociateDegree + "Housework";
+    string sWCAG_AssociateDegreeEngineering = sWCAG_AssociateDegree + "Engineering";
+    string sWCAG_AssociateDegreeBusiness = sWCAG_AssociateDegree + "Business";
+    string sWCAG_AssociateDegreeAgriculturefood = sWCAG_AssociateDegree + "Agriculturefood";
+    string sWCAG_AssociateDegreeHospitality = sWCAG_AssociateDegree + "Hospitality";
+    string sWCAG_AssociateDegreeArtdesign = sWCAG_AssociateDegree + "Artdesign";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="width: 3%; vertical-align: middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="width: 3%; vertical-align: middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="width: 5%; vertical-align: middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="width: 10%; vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="@sWCAG_Bachelor" class="text-center" colspan="8" style="width: 10%; vertical-align: middle">
+                        日間學制學士班<br>學雜費收費基準(單位：元)
+                    </th>
+                    <th id="@sWCAG_AssociateDegree" class="text-center col-sm-1" colspan="8" style="width: 10%; vertical-align: middle">
+                        日間學制副學士<br>學雜費收費基準(五專後2年、二專)(單位：元)
+                    </th>
+                </tr>
+                @*醫學系	牙醫學系	醫學院	    工學院
+                  理農學院	商學院	    文法學院	其他*@
+                <tr>
+                    <th id="@sWCAG_BachelorMedicine" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorDentistry" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorMedical" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorEngineering" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorScience" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorBusiness" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorGrammar" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
+                    </th>
+                    <th id="@sWCAG_BachelorOther" headers="@sWCAG_Bachelor" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_12_COUNT)
+                    </th>
+
+
+                    @*護理類	衛生類	        家事類	商業類
+                      工業類	農業與食品類	餐旅類	藝術與設計類*@
+                    <th id="@sWCAG_AssociateDegreeNursing" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
+                    </th>
+                    <th id="@sWCAG_AssociateDegreeHealth" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
+                    </th>
+                    <th id="@sWCAG_AssociateDegreeHousework" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
+                    </th>
+
+                    <th id="@sWCAG_AssociateDegreeBusiness" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
+                    </th>
+                    <th id="@sWCAG_AssociateDegreeEngineering" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
+                    </th>
+
+                    <th id="@sWCAG_AssociateDegreeAgriculturefood" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
+                    </th>
+
+                    <th id="@sWCAG_AssociateDegreeHospitality" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
+                    </th>
+                    <th id="@sWCAG_AssociateDegreeArtdesign" headers="@sWCAG_AssociateDegree" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_23_COUNT)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" class="text-center" colspan="20">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorMedicine" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_5_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorDentistry" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_6_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorMedical" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorDentistry" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorMedical" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorMedical" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_10_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorEngineering" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_11_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Bachelor @sWCAG_BachelorScience" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_12_COUNT)
+                                </td>
+
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeNursing" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_17_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeHealth" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_18_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeHousework" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_19_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeEngineering" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_20_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeBusiness" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_13_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeAgriculturefood" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_21_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeHospitality" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_22_COUNT)
+                                </td>
+                                <td headers="@sWCAG_AssociateDegree @sWCAG_AssociateDegreeArtdesign" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_23_COUNT)
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+}

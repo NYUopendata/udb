@@ -53,6 +53,7 @@
     <Compile Include="OpenData\Interface\ISirdCoursesAndRatio.cs" />
     <Compile Include="OpenData\Interface\ISirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenData\Interface\ISirdSchoolFeesChargesStandards.cs" />
+    <Compile Include="OpenData\Interface\ISirdTuitionTollCollege_New.cs" />
     <Compile Include="OpenData\Interface\IStatStudentDormitory.cs" />
     <Compile Include="OpenData\Interface\ISirdGraduateEarn.cs" />
     <Compile Include="OpenData\Interface\ISirdRequiredElectiveSubjectEarn.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="ServiceLayer\Interface\ISirdIRWebsiteListService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdRequiredElectiveSubjectEarnService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdSchoolFeesChargesStandardsService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdTuitionTollCollege_NewService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdTuitionTollCollegeService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatAccommodationStatusService.cs" />
     <Compile Include="ServiceLayer\Interface\IStatLibaryBookInforMationFundingService.cs" />
@@ -111,6 +113,7 @@
     <Compile Include="ServiceLayer\PageParameter\SirdIRWebsiteListParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdRequiredElectiveSubjectEarnParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdSchoolFeesChargesStandardsParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdTuitionTollCollege_NewParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdTuitionTollCollegeParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatAccommodationStatusParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\StatLibaryBookInforMationFundingParameterRequest.cs" />
@@ -127,6 +130,7 @@
     <Compile Include="ServiceLayer\SirdIRWebsiteListService.cs" />
     <Compile Include="ServiceLayer\SirdRequiredElectiveSubjectEarnService.cs" />
     <Compile Include="ServiceLayer\SirdSchoolFeesChargesStandardsService.cs" />
+    <Compile Include="ServiceLayer\SirdTuitionTollCollege_NewService.cs" />
     <Compile Include="ServiceLayer\SirdTuitionTollCollegeService.cs" />
     <Compile Include="ServiceLayer\StatAccommodationStatusService.cs" />
     <Compile Include="ServiceLayer\StatDefinition\MoeTuitionsFeesWavierDefinitionCollection.cs" />
@@ -142,6 +146,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdIRWebsiteListDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdRequiredElectiveSubjectEarnDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdSchoolFeesChargesStandardsDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdTuitionTollCollege_NewDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdTuitionTollCollegeDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatAccommodationStatusDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\StatLibaryBookInforMationFundingDefinitionCollection.cs" />
@@ -162,6 +167,7 @@
     <Compile Include="ServiceLayer\ToruCard\SirdMemberOfTheBoardRelativesByBloodCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdRequiredElectiveSubjectEarnCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdSchoolFeesChargesStandardsCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdTuitionTollCollege_NewCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdTuitionTollCollegeCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatAccommodationStatusCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\StatLibaryCardModel.cs" />
@@ -179,6 +185,7 @@
     <Compile Include="ServiceLayer\ViewModel\SirdIRWebsiteListViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdRequiredElectiveSubjectEarnViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdSchoolFeesChargesStandardsViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdTuitionTollCollege_NewViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdTuitionTollCollegeViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatAccommodationStatusViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\StatLibaryBookInforMationFundingViewModel.cs" />

@@ -77,7 +77,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.Where(x => x.YEAR <= 110).OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
 

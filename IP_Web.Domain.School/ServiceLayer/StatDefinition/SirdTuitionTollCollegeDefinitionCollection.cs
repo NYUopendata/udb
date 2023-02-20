@@ -26,7 +26,14 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 日間【副學士】，包括日間二專、五專等學制班別。")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2. 本表資料僅呈現學校【工業類、商管類、醫護類、其他】等分類之學雜費收費基準。"),
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司】、【教育部技職司】提供，以每年10月15日為統計基準日。" ),
-                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「元」為統計單位。"),
+
+                new OpenDataDefinition().BuildRootNode( new OpenDataDefinition{Seq=13, NodeType= DefinitionNodeType.Root,
+                    Title ="備註：", Content ="1.	本表之各項金額數據以新臺幣「元」為統計單位。<br>" +
+                    "2.  配合教育部政策及111學年度日間副學士(五專)學雜費收費標準分類，由4類【工業類、商管類、醫護類、其他】" +
+                    "調整為8類【護理類、衛生類、家事類、商業類、工業類、農業與食品類、餐旅類、藝術與設計類】，" +
+                    "故本表自111學年度起另以「/link/」公布。", AttachedName ="校1-3", AttachedLink="https://udb.moe.edu.tw/udata/DetailReportList/%E6%A0%A1%E5%8B%99%E9%A1%9E/SirdTuitionTollCollege_New/Index"}),
+
+
             };
             AddVersion("Current", currentDefinitionList);
         }

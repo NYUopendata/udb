@@ -366,6 +366,7 @@
     <Compile Include="Controllers\Report\School\SirdGraduateEarnController.cs" />
     <Compile Include="Controllers\Report\School\SirdRequiredElectiveSubjectEarnController.cs" />
     <Compile Include="Controllers\Report\School\SirdCoursesAndRatioController.cs" />
+    <Compile Include="Controllers\Report\School\SirdTuitionTollCollege_NewController.cs" />
     <Compile Include="Controllers\Report\School\StatStudentDormitoryController.cs" />
     <Compile Include="Controllers\Report\School\StatSchoolBuildingsAndAreaController.cs" />
     <Compile Include="Controllers\Report\School\StatLibaryBookInforMationFundingController.cs" />
@@ -2464,6 +2465,8 @@
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityBasicTeachHoursList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityBackPayFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityBackPayList.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdTuitionTollCollege_NewFilter.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdTuitionTollCollege_NewList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

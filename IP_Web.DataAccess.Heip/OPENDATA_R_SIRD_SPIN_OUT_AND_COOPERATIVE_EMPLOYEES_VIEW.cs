@@ -24,7 +24,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> Count { get; set; }
         public Nullable<decimal> Investment { get; set; }
         public Nullable<decimal> Feedback_Fund { get; set; }
-        public Nullable<int> category { get; set; }
+        public int category { get; set; }
         public Nullable<int> Part_Time { get; set; }
         public Nullable<int> Secondment { get; set; }
         public Nullable<int> Undergraduate { get; set; }

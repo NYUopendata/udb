@@ -33,6 +33,13 @@ namespace IP_Web.DataAccess.Heip
         public string D_14_COUNT { get; set; }
         public string D_15_COUNT { get; set; }
         public string D_16_COUNT { get; set; }
+        public string D_17_COUNT { get; set; }
+        public string D_18_COUNT { get; set; }
+        public string D_19_COUNT { get; set; }
+        public string D_20_COUNT { get; set; }
+        public string D_21_COUNT { get; set; }
+        public string D_22_COUNT { get; set; }
+        public string D_23_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
     }
