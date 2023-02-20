@@ -21,9 +21,8 @@ namespace ExportExcel.Stage
                 //"AccountingPrivateCashFlowsStatement",
                 //"AccountingPrivateTuitionsFeesIncome",
                 //"AccountingPrivateBalanceSheet",
-                "SirdDerivatives",	
-                "SirdSpinOutAndCooperativeEmployees",
-                "StatDropOutStudent",
+                "StatDropOutStudent", //資料太龐大只能單匯
+                //"StatForeignStudentGroupByIdentity"
             };
 
             return ReportList;
