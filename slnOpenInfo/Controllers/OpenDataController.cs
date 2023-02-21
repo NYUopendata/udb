@@ -45,10 +45,8 @@ namespace OpenData.Controllers
             _universitybyISCED = universitybyISCEDService;
         }
 
-        /// <summary>
+
         /// 資訊公開新版首頁
-        /// </summary>
-        /// <returns></returns>
         [HttpGet]
         //[OutputCache(Duration = 3600, VaryByParam = "TabPageIndex")]
         //[ValidateAntiForgeryToken]
@@ -83,11 +81,8 @@ namespace OpenData.Controllers
             return View(BrowseView);
         }
 
-        /// <summary>
+  
         /// 校務資料介紹
-        /// </summary>
-        /// <returns></returns>
-
         public ActionResult ISCEDDetailedList(string ISCEDId)
         {
             StatIscedViewModel TotaISCEDlList = _statIsced.GetISCEDLevelList().Where(x => x.ISCED_ID.Equals(ISCEDId)).FirstOrDefault();
@@ -110,11 +105,9 @@ namespace OpenData.Controllers
             return View(UniversitybyISCEDViewModel);
         }
 
-        /// <summary>
+
         /// 以地區類別查詢：
         /// 使用者從首頁，點擊地區類別下的縣市連結
-        /// </summary>
-        /// <returns></returns>
         public ActionResult FindUniversityByArea(string City_id, string City_name)
         {
             UniversityByAreaViewModel UniversityByAreaList = new UniversityByAreaViewModel
@@ -127,11 +120,8 @@ namespace OpenData.Controllers
             return View(UniversityByAreaList);
         }
 
-        /// <summary>
         /// 以學位類別查詢：
         /// 使用者從首頁，點擊學位類別下的學位連結
-        /// </summary>
-        /// <returns></returns>
         public ActionResult FindUniversityByEduSystem(string HEIP_SYSTEM_ID, string HEIP_SYSTEM_NAME)
         {
             UniversitybyEduSystemViewModel UniversityByEduSystemViewModel = new UniversitybyEduSystemViewModel
@@ -177,7 +167,6 @@ namespace OpenData.Controllers
                 new StatCard("Second","All","Student","SirdUniversityParticipation",new string[]{"University", "EduSystem" }),
                 new StatCard("First","All","Student","StudbUniversityStudentSchoolAttendanceRate",new string[]{"University", "EduSystem" }),
                 new StatCard("First","All","Student","SirdInternshipSituation",new string[]{"University"/* , "Department", "EduSystem"*/  }),
-                //new StatCard("First","All","Student","SirdInternshipRightsProtection",new string[]{"University", "Department", "EduSystem" }),
 
                 new StatCard("First", "All","Teacher","StatRegularTeacher",new string[]{"University", "Department" }),
                 new StatCard("First","All","Teacher","StatPartTimeTeacher",new string[]{"University", "Department" }),
@@ -191,16 +180,6 @@ namespace OpenData.Controllers
                 new StatCard("First","All","Teacher","SirdUniversityOutsideTeacherAndRate",new string[]{"University" }),
                 new StatCard("First","All","Teacher","SirdUniversityUnqualifiedAcadDirector",new string[]{"University" }),
                 new StatCard("First","Private","Teacher","StatUniversityPartTimeTeacherHourlyFee",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdUniversityRetirePrivateSchool",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdUniversityPartTimeTeacherEmploymentSituation",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdUniversityPartTimeTeacherNotRehireReasons",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdUniversityPaymentOfAcademic",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdPrivateUniversityBackPay",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdUniversityBasicTeachHours",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdActualTeachingMoreThanBasicTeachHours",new string[]{"University", "Department" }),
-                //new StatCard("First","All","Teacher","SirdUniversityActualTeachingMoreThanBasicTeachHours",new string[]{"University" }),
-                //new StatCard("First","All","Teacher","SirdReduceTeachingHours",new string[]{"University", "Department" }),
-                //new StatCard("First","All","Teacher","SirdUniversityReduceTeachingHours",new string[]{"University" }),
 
                 new StatCard("First","All","Research","SirdIndustryCooperativeResearchProjectRatio",new string[]{"University"}),
                 new StatCard("First","All","Research","SirdIndustryCooperativeResearchProject",new string[]{"University" }),
@@ -211,7 +190,7 @@ namespace OpenData.Controllers
                 new StatCard( "First", "All",  "Research","SirdSpinOutAndCooperativeEmployees",new string[]{"University" }),
 
                 new StatCard( "Second","All","School","SirdSchoolFeesChargesStandards",new string[]{"University" }),
-                new StatCard( "Second","All","School","SirdTuitionTollCollege",new string[]{"University" }),
+                new StatCard( "Second","All","School","SirdTuitionTollCollege_New",new string[]{"University" }),
                 new StatCard( "Second","All","School","SirdRequiredElectiveSubjectEarn",new string[]{"University", "Department", "EduSystem" }),
                 new StatCard("Second", "All","School","SirdGraduateEarn",new string[]{"University" , "Department", "EduSystem" }),
                 new StatCard("Second","All","School","SirdCoursesAndRatio",new string[]{"University", "EduSystem" }),
@@ -306,20 +285,5 @@ namespace OpenData.Controllers
             return View("~/Views/OpenData/UniversityList.cshtml", UniversityViewModel);
         }
 
-        protected override void OnException(ExceptionContext filterContext)
-        {
-            //filterContext.ExceptionHandled = true;
-
-            //Log the error!!
-            //_Logger.Error(filterContext.Exception);
-
-            //Redirect or return a view, but not both.
-            //filterContext.Result = RedirectToAction("ErrorPage", "Error",new { status =404, error = filterContext.Exception });
-            // OR
-            //filterContext.Result = new ViewResult
-            //{
-            //    ViewName = "~/Views/ErrorHandler/Index.cshtml"
-            //};
-        }
     }
 }
