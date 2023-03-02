@@ -21,18 +21,6 @@
             {
                 if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
                 {
-                    if (report.REPORT_NAME.Contains("近3"))//近3年數據不匯出
-                    {
-                        <tr>
-                            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
-                            @*<td>@report.COLLECTION_TIME</td>*@
-                            <td headers="xlsx" class="text-center"></td>
-                            <td headers="ods" class="text-center"></td>
-                            <td headers="csv" class="text-center"></td>
-                        </tr>
-                    }
-                    else
-                    {
                         <tr>
                             <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
                             @*<td>@report.COLLECTION_TIME</td>*@
@@ -80,7 +68,7 @@
                         }
                            
                         </tr>
-                    }
+                    
 
 
                 }
