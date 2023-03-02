@@ -105,9 +105,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
             card.ReportName = "學生實習數";
             card.UnitOfMeasurement = "人";
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("winder")), objectId, "寒假實習", "人次");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("in_semester")), objectId, "暑期實習", "人次");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("summer")), objectId, "全學期/單一學期", "人次");
-            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("semester")), objectId, "學期期間實習", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("summer")), objectId, "暑期實習", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("semester")), objectId, "全學期/單一學期", "人次");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("in_semester")), objectId, "學期期間實習", "人次");
             card.AddSampleData(sumList.Where(x => x.ItemType.Equals("year")), objectId, "全學年實習", "人");
             return card;
         }
