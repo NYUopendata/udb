@@ -166,7 +166,7 @@ namespace OpenData.Controllers
                 new StatCard("Second","All","Student","StatDropOutStudent",new string[]{"University","Department", "EduSystem" }),
                 new StatCard("Second","All","Student","SirdUniversityParticipation",new string[]{"University", "EduSystem" }),
                 new StatCard("First","All","Student","StudbUniversityStudentSchoolAttendanceRate",new string[]{"University", "EduSystem" }),
-                new StatCard("First","All","Student","SirdInternshipSituation",new string[]{"University"/* , "Department", "EduSystem"*/  }),
+                new StatCard("First","All","Student","SirdInternshipSituation",new string[]{"University" , "Department", "EduSystem"  }),
 
                 new StatCard("First", "All","Teacher","StatRegularTeacher",new string[]{"University", "Department" }),
                 new StatCard("First","All","Teacher","StatPartTimeTeacher",new string[]{"University", "Department" }),
