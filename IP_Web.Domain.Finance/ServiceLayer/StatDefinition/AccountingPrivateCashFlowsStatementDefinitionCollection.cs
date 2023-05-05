@@ -40,14 +40,14 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",25,DefinitionNodeType.Sub,"(3) 籌資活動淨現金流入(出)：指學校債務之規模及債務組成項目發生變動，所產生之現金流入及流出之淨額。")
                 .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",26,DefinitionNodeType.Sub,"(4) 匯率變動影響數：指外幣現金餘額按期末結帳匯率換算成新台幣，大於按外幣收付當時匯率或當期加權平均匯率換算成新台幣之收支差額者(107.12首次新增)。"),
                 new OpenDataDefinition().BuildRootNode(27,DefinitionNodeType.Root, "資料閱讀說明：","")
-                .AddSubDefinition(28,DefinitionNodeType.Sub,"1.  短期可用資金如為負值，表示學校短期內無可自由運用之資金，學校如有投資活動（如：購置固定資產）與融資活動（如：償還債務）之資金需求，須仰賴未來各學年度營運活動所產生之現金結餘或附屬機構盈餘撥充學校基金以支應校務營運所需，如上開資金不足以挹注，學校恐須處分固定資產或透過舉借債務等方式因應。")
-                .AddSubDefinition(29,DefinitionNodeType.Sub,"2.  本學年現金（含銀行存款）增減情形小計數如為負值，表示學校該學年度營運活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）與融資活動（如：償還債務）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個學年度之現金增減情形，如該校當學年度有興建或處分不動產、增加附屬機構投資或舉借債務等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。")
-                .AddSubDefinition(30,DefinitionNodeType.Sub,"3.  學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"),
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"1. 短期可用資金如為負值，表示學校短期內無可自由運用之資金，學校如有投資活動（如：購置固定資產）與融資活動（如：償還債務）之資金需求，須仰賴未來各學年度營運活動所產生之現金結餘或附屬機構盈餘撥充學校基金以支應校務營運所需，如上開資金不足以挹注，學校恐須處分固定資產或透過舉借債務等方式因應。")
+                .AddSubDefinition(29,DefinitionNodeType.Sub,"2. 本學年現金（含銀行存款）增減情形小計數如為負值，表示學校該學年度營運活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）與融資活動（如：償還債務）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個學年度之現金增減情形，如該校當學年度有興建或處分不動產、增加附屬機構投資或舉借債務等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。")
+                .AddSubDefinition(30,DefinitionNodeType.Sub,"3. 學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"),
                 new OpenDataDefinition().BuildRootNode(31,DefinitionNodeType.Root, "備註：","")
                  
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"1. 本表細數之和與總數或略有出入，係四捨五入關係，其餘各表同。")
                 .AddSubDefinition(34,DefinitionNodeType.Sub,"2.	本表之各項金額數據以新臺幣「千元」為統計單位。")
-                .AddSubDefinition(35,DefinitionNodeType.Sub,"3. 和春技術學院及大同技術學院未報送110學年度決算資料。"),
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"3. 110學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮學校財團法人南榮科技大學、稻江科技暨管理學院、臺灣觀光學院等5校及110學年度決算尚未報送本部備查學校：和春技術學院1校。"),
                 new OpenDataDefinition().BuildRootNode(36, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
 
             };

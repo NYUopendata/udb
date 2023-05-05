@@ -25,7 +25,10 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"3.	其他校務支出主要為學校試務費、財產交易短絀、雜項支出與董事會之出席及交通費等。自107學年度起配合「學校財團法人及所設私立學校會計制度之一致規定」修正，其他校務支出項下包含銷貨成本項目。"),
                 new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。" ),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「千元」為統計單位。"),
-
+              
+                new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "備註：","")
+                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 本表之各項金額數據以新臺幣「千元」為統計單位。")
+                 .AddSubDefinition(12,DefinitionNodeType.Sub,"2. 110學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮學校財團法人南榮科技大學、稻江科技暨管理學院、臺灣觀光學院等5校及110學年度決算尚未報送本部備查學校：和春技術學院1校。"),
 
             };
             AddVersion("Current", currentDefinitionList);
