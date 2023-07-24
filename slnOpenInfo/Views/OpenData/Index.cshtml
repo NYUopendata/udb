@@ -1,13 +1,57 @@
 ﻿@{
     ViewBag.Title = "大專校院校務資訊公開";
     Layout = "~/Views/Shared/_OpenDataLayout.cshtml";
-    ViewBag.currentYear = (int) Model.UniversityRegistrationRateList.Select(x => x.YEAR).FirstOrDefault();
+    ViewBag.currentYear = (int)Model.UniversityRegistrationRateList.Select(x => x.YEAR).FirstOrDefault();
 }
 @using OpenData.Models.ViewModel
+@using System.Configuration
+
 @model IndexViewModel
+
+@{
+    string AlertMessage = ConfigurationSettings.AppSettings["AlertMessage"];
+    bool is_messges = Convert.ToBoolean(ConfigurationSettings.AppSettings["is_messges"]);
+
+}
 
 @section MainContent
 {
+    <!-- if (is_messges)
+    {
+        <script>alert('AlertMessage') </script>
+    }-->
+
+    <script>
+        $(document).ready(function () {
+            $("#top_notice").modal();
+        });
+
+    </script>
+    @if (is_messges)
+    {
+       <div class="modal fade" id="top_notice" role="dialog">
+            <div class="modal-dialog">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h2 class="modal-title"><font color="red"><b>重要通知</b></font></h2>
+                    </div>
+                    <div class="modal-body">
+                        <p><h3>@AlertMessage</h3></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal" onclick="cancel()" onkeypress="cancel()">關閉</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+
+
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-info">
@@ -28,7 +72,7 @@
                         {
                             @Html.AntiForgeryToken()
                             <div class="col-sm-10">
-                                @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title="KeyWord" })
+                                @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title = "KeyWord" })
                             </div>
                             <div class="col-sm-2">
                                 <input type="submit" value="查詢" class="btn btn-default fs-1" />
@@ -60,9 +104,12 @@
                         <li id="Degree">
                             <a data-toggle="pill" href="#Degree_List" title="以學位查詢"><h2 class="index-tab-style">以學位查詢</h2></a>
                         </li>
-                        <li id="RegistrationRate"  >
-                            <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校新生(含境外生)註冊率"><h2 class="index-tab-style">
-    @ViewBag.currentYear  學年度全校新生(含境外生)註冊率  </h2></a>
+                        <li id="RegistrationRate">
+                            <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校新生(含境外生)註冊率">
+                                <h2 class="index-tab-style">
+                                    @ViewBag.currentYear  學年度全校新生(含境外生)註冊率
+                                </h2>
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -82,40 +129,40 @@
                                         for (int nowLevel = 0; nowLevel < maxLevel; nowLevel++)
                                         {
                                             <div class="box">
-                                            @{ 
-                                                foreach (var item in itemList.Skip(nowLevel * levelCount).Take(levelCount))
-                                                {
-                                                    <div class="@string.Format("cataP0{0}", i)">
-                                                        @*領域名稱*@
-                                                        <p class="dep-title-style"><span></span>@item.CHT_NAME.ToString()</p>
+                                                @{
+                                                    foreach (var item in itemList.Skip(nowLevel * levelCount).Take(levelCount))
+                                                    {
+                                                        <div class="@string.Format("cataP0{0}", i)">
+                                                            @*領域名稱*@
+                                                            <p class="dep-title-style"><span></span>@item.CHT_NAME.ToString()</p>
 
-                                                        @*領域ID*@
-                                                        <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
-                                                            @*學門*@
-                                                            @foreach (var displine in (Model.StatISCEDLevel2))
-                                                            {
-                                                                if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
+                                                            @*領域ID*@
+                                                            <div class="itemBox" onclick="SetRoot(@item.ISCED_ID)">
+                                                                @*學門*@
+                                                                @foreach (var displine in (Model.StatISCEDLevel2))
                                                                 {
-                                                                    @Html.ActionLink(
-                                                                        displine.CHT_NAME
-                                                                        , "ISCEDDetailedList"
-                                                                        , "OpenData"
-                                                                        , new { ISCEDId = displine.ISCED_ID }
-                                                                        , new
-                                                                        {
-                                                                            title = displine.CHT_NAME,
-                                                                            data_toggle = "popover",
-                                                                            data_trigger = "hover",
-                                                                            data_content = displine.COMMENT,
-                                                                        }
-                                                                    )
+                                                                    if (item.ISCED_ID == displine.ISCED_ID.Substring(0, 2))
+                                                                    {
+                                                                        @Html.ActionLink(
+                                                                            displine.CHT_NAME
+                                                                            , "ISCEDDetailedList"
+                                                                            , "OpenData"
+                                                                            , new { ISCEDId = displine.ISCED_ID }
+                                                                            , new
+                                                                            {
+                                                                                title = displine.CHT_NAME,
+                                                                                data_toggle = "popover",
+                                                                                data_trigger = "hover",
+                                                                                data_content = displine.COMMENT,
+                                                                            }
+                                                                        )
+                                                                    }
                                                                 }
-                                                            }
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    i++;
+                                                        i++;
+                                                    }
                                                 }
-                                            }
                                             </div>
                                         }
                                     }
@@ -142,7 +189,8 @@
                                                             if (PublicReg.BUILD_TYPE == "Public" && PublicReg.UNIVERSITY_TYPE == "Reg")
                                                             {
                                                                 <li>
-                                                                    @Html.ActionLink(PublicReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                                    @Html.ActionLink(PublicReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new
+                                                                    {
                                                                    CardType = "University",
                                                                    UNIVERSITY_KEY = PublicReg.UNIVERSITY_KEY,
                                                                    UNIVERSITY_ID = PublicReg.STAT_UNIVERSITY_ID,
@@ -174,7 +222,8 @@
                                                             {
 
                                                                 <li>
-                                                                    @Html.ActionLink(PublicTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                                    @Html.ActionLink(PublicTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new
+                                                                    {
                                                                    CardType = "University",
                                                                    UNIVERSITY_KEY = PublicTech.UNIVERSITY_KEY,
                                                                    UNIVERSITY_ID = PublicTech.STAT_UNIVERSITY_ID,
@@ -210,7 +259,8 @@
                                                             {
                                                                 <li>
                                                                     @Html.ActionLink(PrivateReg.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData"
-                                                                   , new {
+                                                                   , new
+                                                                        {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateReg.UNIVERSITY_KEY,
                                                                        UNIVERSITY_ID = PrivateReg.STAT_UNIVERSITY_ID,
@@ -242,7 +292,8 @@
                                                                 if (PrivateTech.BUILD_TYPE == "Private" && PrivateTech.UNIVERSITY_TYPE == "Tech")
                                                                 {
                                                                     <li>
-                                                                        @Html.ActionLink(PrivateTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                                        @Html.ActionLink(PrivateTech.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new
+                                                                        {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateTech.UNIVERSITY_KEY,
                                                                        UNIVERSITY_ID = PrivateTech.STAT_UNIVERSITY_ID,
@@ -276,7 +327,8 @@
                                                                 if (PrivateRel.UNIVERSITY_TYPE == "Rel")
                                                                 {
                                                                     <li>
-                                                                        @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                                        @Html.ActionLink(PrivateRel.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new
+                                                                        {
                                                                        CardType = "University",
                                                                        UNIVERSITY_KEY = PrivateRel.UNIVERSITY_KEY,
                                                                        UNIVERSITY_ID = PrivateRel.STAT_UNIVERSITY_ID,
@@ -510,10 +562,10 @@
 
                                 </p>
                                 <p class="col-md-2 ml-3">
-                                    <div class="FilterDownLoad">                                        
+                                    <div class="FilterDownLoad">
                                         <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="xlsx" })" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
-                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="ods" })" class="btn btn-primary"  title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
-                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="csv" })" class="btn btn-warning"  title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="ods" })" class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+                                        <a href="@Url.Action("ResoureApiDownload", "Download", new { FileID = "StatUniversityRegistrationRate",FileType="csv" })" class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
                                     </div>
 
                                 </p>
@@ -698,7 +750,7 @@
 
 }
 @section css{
-    <link href="../Static/udata/Content/TreeGridIMG/jquery.treegrid.css"  type="text/css" rel="stylesheet">
+    <link href="../Static/udata/Content/TreeGridIMG/jquery.treegrid.css" type="text/css" rel="stylesheet">
 }
 @section scripts
 {
