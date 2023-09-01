@@ -30,5 +30,7 @@ namespace OpenData.Models.ViewModel
 		public string REPORT_NAME { get; set; }
 		public string COLLECTION_TIME { get; set; }
 		public string DEPLAY_ON_OPENDATA { get; set; }
+		public string LINE_WRAP { get; set; }
+		public string DATA_YEAR { get; set; }
 	}
 }

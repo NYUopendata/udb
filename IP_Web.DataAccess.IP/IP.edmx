@@ -192,7 +192,7 @@
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -374,6 +374,8 @@
           <Property Name="REPORT_GROUP_KEY" Type="varchar" MaxLength="12" />
           <Property Name="DISPLAY_ON_OPENDATA" Type="varchar" MaxLength="20" />
           <Property Name="COLLECTION_TIME" Type="varchar" MaxLength="30" />
+          <Property Name="LINE_WRAP" Type="varchar" MaxLength="12" />
+          <Property Name="DATA_YEAR" Type="varchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="SBR_REPORT_DISPLAY_CONTACT">
           <Key>
@@ -803,8 +805,8 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP_109_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'IP_111_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -1035,6 +1037,8 @@
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Additional" Type="nvarchar" MaxLength="150" />
+          <Property Name="SchoolSystemType" Type="nvarchar" MaxLength="20" />
         </EntityType>
         <EntityType Name="SYS_B_DEP_DET_LOG">
           <Key>
@@ -1194,13 +1198,13 @@
           <Property Name="CUSTOMIEZ_DEPARTMENT_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="DEPARTMENT_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="DEPARTMENT_NAME" Type="nvarchar" MaxLength="200" />
-          <Property Name="E_MAIL" Type="nvarchar" MaxLength="100" />
+          <Property Name="E_MAIL" Type="nvarchar" MaxLength="250" />
           <Property Name="AREA_FAX_NUMBER" Type="nvarchar" MaxLength="6" />
           <Property Name="FAX" Type="nvarchar" MaxLength="100" />
           <Property Name="AREA_PHONE_NUMBER" Type="nvarchar" MaxLength="6" />
           <Property Name="PHONE" Type="nvarchar" MaxLength="100" />
           <Property Name="EXTENSION" Type="nvarchar" MaxLength="100" />
-          <Property Name="WEB_ADDRESS" Type="nvarchar" MaxLength="100" />
+          <Property Name="WEB_ADDRESS" Type="nvarchar" MaxLength="250" />
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -1403,7 +1407,7 @@
           <Property Name="NOTICE_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="NOTICE_SERIAL_KEY" Type="int" Nullable="false" />
           <Property Name="WEB_SITE" Type="varchar" MaxLength="8" Nullable="false" />
-          <Property Name="NOTICE_TITLE" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NOTICE_TITLE" Type="varchar" MaxLength="150" Nullable="false" />
           <Property Name="CONTENT_TITLE" Type="varchar" MaxLength="50" />
           <Property Name="NOTICE_CONTENT" Type="varchar" MaxLength="600" />
           <Property Name="REGARDS" Type="varchar" MaxLength="100" />
@@ -1499,8 +1503,8 @@
           <Property Name="RANK" Type="nvarchar" MaxLength="40" />
           <Property Name="ORGAN" Type="nvarchar" MaxLength="100" />
           <Property Name="EXPERTISE" Type="nvarchar" MaxLength="450" />
-          <Property Name="EDUCATION_SCHOOL" Type="nvarchar" MaxLength="100" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="nvarchar" MaxLength="100" />
+          <Property Name="EDUCATION_SCHOOL" Type="nvarchar" MaxLength="200" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="EDUCATION_RANK" Type="nvarchar" MaxLength="250" />
           <Property Name="OFFICE" Type="nvarchar" MaxLength="100" />
           <Property Name="AREA_PHONE_NUMBER" Type="nvarchar" MaxLength="6" />
@@ -1581,8 +1585,8 @@
           <Property Name="RANK" Type="nvarchar" MaxLength="40" />
           <Property Name="ORGAN" Type="nvarchar" MaxLength="100" />
           <Property Name="EXPERTISE" Type="nvarchar" MaxLength="100" />
-          <Property Name="EDUCATION_SCHOOL" Type="nvarchar" MaxLength="100" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="nvarchar" MaxLength="100" />
+          <Property Name="EDUCATION_SCHOOL" Type="nvarchar" MaxLength="200" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="EDUCATION_RANK" Type="nvarchar" MaxLength="100" />
           <Property Name="OFFICE" Type="nvarchar" MaxLength="100" />
           <Property Name="AREA_PHONE_NUMBER" Type="nvarchar" MaxLength="6" />
@@ -1859,6 +1863,7 @@
           <Property Name="USER_ID" Type="varchar" MaxLength="40" Nullable="false" />
           <Property Name="USER_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="JOB_TITLE" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="ACCOUT_SECRETKEY" Type="varchar" MaxLength="255" />
           <Property Name="PASSWORD" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="E_MAIL" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="TELEPHONE" Type="varchar" MaxLength="40" />
@@ -2195,6 +2200,7 @@
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="isced_id" Type="varchar" MaxLength="10" />
         </EntityType>
         <EntityType Name="SYS_RPT_TEACHER_QUERY_TEMP">
           <Key>
@@ -2303,7 +2309,7 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.TEST' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="TEST">
           <Key>
             <PropertyRef Name="TEACHER_NAME" />
@@ -2313,7 +2319,7 @@
           <Property Name="EXPERTISE" Type="nvarchar" MaxLength="150" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_AUDIT_FORM_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.QA_OPENDATA_STAT_AUDIT_FORM_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_AUDIT_FORM_VIEW">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -2348,29 +2354,38 @@
           <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDIT_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDIT_RESULT">
           <Key>
+            
+            
+            
+            
+            
+            
+            
             <PropertyRef Name="ERROR_ID" />
             <PropertyRef Name="TRX_DATE" />
+            
+            
           </Key>
           <Property Name="SERIALNO" Type="bigint" />
-          <Property Name="YEAR" Type="int" />
-          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" />
-          <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" />
-          <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" />
-          <Property Name="GROUP_NAME" Type="varchar" MaxLength="120" />
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="GROUP_NAME" Type="varchar" MaxLength="120" Nullable="false" />
           <Property Name="REPORT_ID" Type="varchar" MaxLength="100" />
-          <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" />
+          <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
           <Property Name="ERROR_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
           <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
-          <Property Name="GROUP_SEQ" Type="int" />
-          <Property Name="REPORT_SEQ" Type="int" />
+          <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
+          <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2380,6 +2395,8 @@
             <PropertyRef Name="UNIVERSITY_CHT_NAME" />
             <PropertyRef Name="GROUP_NAME" />
             <PropertyRef Name="REPORT_NAME" />
+            
+            
             <PropertyRef Name="GROUP_SEQ" />
             <PropertyRef Name="REPORT_SEQ" />
           </Key>
@@ -2391,14 +2408,14 @@
           <Property Name="GROUP_NAME" Type="varchar" MaxLength="120" Nullable="false" />
           <Property Name="REPORT_ID" Type="varchar" MaxLength="100" />
           <Property Name="REPORT_NAME" Type="varchar" MaxLength="120" Nullable="false" />
-          <Property Name="ERROR_ID" Type="nvarchar" MaxLength="12" />
+          <Property Name="ERROR_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
           <Property Name="COMMENT" Type="nvarchar" MaxLength="200" />
-          <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" />
+          <Property Name="TRX_DATE" Type="nvarchar" MaxLength="19" Nullable="false" />
           <Property Name="GROUP_SEQ" Type="int" Nullable="false" />
           <Property Name="REPORT_SEQ" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'IP_109_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'IP_111_PRODUCTION.dbo.QA_OPENDATA_STAT_FORM_CURRENT_STATUS' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS">
           <Key>
             <PropertyRef Name="STATUS" />
@@ -3064,6 +3081,8 @@
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Additional" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="SchoolSystemType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="SYS_B_DEP_DET_LOG">
           <Key>
@@ -3223,13 +3242,13 @@
           <Property Name="CUSTOMIEZ_DEPARTMENT_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="DEPARTMENT_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="DEPARTMENT_NAME" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="E_MAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="E_MAIL" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="AREA_FAX_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
           <Property Name="FAX" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
           <Property Name="PHONE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="EXTENSION" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="WEB_ADDRESS" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WEB_ADDRESS" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
@@ -3688,6 +3707,7 @@
           <Property Name="ORGAN_NAME" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="PWD" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ERROR_TIMES" Type="Int32" />
+          <Property Name="ACCOUT_SECRETKEY" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SYS_B_USER_GROUP">
           <Key>
@@ -4009,6 +4029,7 @@
           <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="isced_id" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SYS_RPT_TEACHER_QUERY_TEMP">
           <Key>
@@ -4233,7 +4254,6 @@
           <EntitySet Name="SBR_REPORT_OPERATOR_LOG" EntityType="IPModel.SBR_REPORT_OPERATOR_LOG" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_FORM_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_FORM_LOG" />
-          <EntitySet Name="SBR_REPORT_DISPLAY" EntityType="IPModel.SBR_REPORT_DISPLAY" />
           <EntitySet Name="SYS_SYSTEM_DET" EntityType="IPModel.SYS_SYSTEM_DET" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY" />
           <EntitySet Name="QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" EntityType="IPModel.QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG" />
@@ -4249,6 +4269,7 @@
           <EntitySet Name="QA_OPENDATA_STAT_FORM_CURRENT_STATUS" EntityType="IPModel.QA_OPENDATA_STAT_FORM_CURRENT_STATUS" />
           <EntitySet Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" EntityType="IPModel.QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE" />
           <EntitySet Name="SBR_REPORT_DISPLAY_FORM" EntityType="IPModel.SBR_REPORT_DISPLAY_FORM" />
+          <EntitySet Name="SBR_REPORT_DISPLAY" EntityType="IPModel.SBR_REPORT_DISPLAY" />
         </EntityContainer>
         <EntityType Name="QCT_EXPERTISE_ERROR">
           <Key>
@@ -4866,25 +4887,6 @@
           <Property Name="LOCAL_HOST_IP" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
           <Property Name="LOCAL_HOST_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="SBR_REPORT_DISPLAY">
-          <Key>
-            <PropertyRef Name="RPT_SEQ" />
-          </Key>
-          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="REPORT_DISPLAY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="REPORT_DISPLAY_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="REPORT_DESC" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="REPORT_SEQ" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="REPORT_GROUP_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="COLLECTION_TIME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="SYS_SYSTEM_DET">
           <Key>
             <PropertyRef Name="SYSTEM_DET_KEY" />
@@ -4958,8 +4960,8 @@
           <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
           <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="EXPERTISE" Type="String" MaxLength="450" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="EDUCATION_RANK" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
@@ -5040,8 +5042,8 @@
           <Property Name="RANK" Type="String" MaxLength="40" FixedLength="false" Unicode="true" />
           <Property Name="ORGAN" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="EXPERTISE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_SCHOOL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="EDUCATION_DEPARTMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="EDUCATION_RANK" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="OFFICE" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="AREA_PHONE_NUMBER" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
@@ -5071,7 +5073,7 @@
           <Property Name="NOTICE_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
           <Property Name="NOTICE_SERIAL_KEY" Type="Int32" Nullable="false" />
           <Property Name="WEB_SITE" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="NOTICE_TITLE" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NOTICE_TITLE" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="CONTENT_TITLE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="NOTICE_CONTENT" Type="String" MaxLength="600" FixedLength="false" Unicode="false" />
           <Property Name="REGARDS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
@@ -5129,19 +5131,19 @@
             <PropertyRef Name="TRX_DATE" />
           </Key>
           <Property Name="SERIALNO" Type="Int64" />
-          <Property Name="YEAR" Type="Int32" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="STAT_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_CHT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="GROUP_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="800" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="STAT_UNIVERSITY_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UNIVERSITY_CHT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="GROUP_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="REPORT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_NAME" Type="String" MaxLength="120" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="ERROR_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="true" />
-          <Property Name="GROUP_SEQ" Type="Int32" />
-          <Property Name="REPORT_SEQ" Type="Int32" />
+          <Property Name="GROUP_SEQ" Type="Int32" Nullable="false" />
+          <Property Name="REPORT_SEQ" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT">
           <Key>
@@ -5163,9 +5165,9 @@
           <Property Name="GROUP_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
           <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
-          <Property Name="ERROR_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="ERROR_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="COMMENT" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" />
+          <Property Name="TRX_DATE" Type="String" MaxLength="19" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="GROUP_SEQ" Type="Int32" Nullable="false" />
           <Property Name="REPORT_SEQ" Type="Int32" Nullable="false" />
         </EntityType>
@@ -5261,6 +5263,27 @@
           <Property Name="ACTIVE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="TRX_DATE" Type="DateTime" Precision="3" />
           <Property Name="STATUS" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="SBR_REPORT_DISPLAY">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REPORT_DISPLAY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_DISPLAY_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="REPORT_ID" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_DESC" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="REPORT_SEQ" Type="Int32" Nullable="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="REPORT_GROUP_KEY" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLAY_ON_OPENDATA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="COLLECTION_TIME" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="LINE_WRAP" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="DATA_YEAR" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -5640,6 +5663,8 @@
           <EntitySetMapping Name="SYS_B_DEP_DET">
             <EntityTypeMapping TypeName="IPModel.SYS_B_DEP_DET">
               <MappingFragment StoreEntitySet="SYS_B_DEP_DET">
+                <ScalarProperty Name="SchoolSystemType" ColumnName="SchoolSystemType" />
+                <ScalarProperty Name="Additional" ColumnName="Additional" />
                 <ScalarProperty Name="DEP_DET_KEY" ColumnName="DEP_DET_KEY" />
                 <ScalarProperty Name="DEP_DET_SERIAL_KEY" ColumnName="DEP_DET_SERIAL_KEY" />
                 <ScalarProperty Name="CUSTOMIEZ_SYSTEM_ID" ColumnName="CUSTOMIEZ_SYSTEM_ID" />
@@ -6280,6 +6305,7 @@
           <EntitySetMapping Name="SYS_B_USER">
             <EntityTypeMapping TypeName="IPModel.SYS_B_USER">
               <MappingFragment StoreEntitySet="SYS_B_USER">
+                <ScalarProperty Name="ACCOUT_SECRETKEY" ColumnName="ACCOUT_SECRETKEY" />
                 <ScalarProperty Name="ERROR_TIMES" ColumnName="ERROR_TIMES" />
                 <ScalarProperty Name="PWD" ColumnName="PWD" />
                 <ScalarProperty Name="ORGAN_NAME" ColumnName="ORGAN_NAME" />
@@ -6603,6 +6629,7 @@
           <EntitySetMapping Name="SYS_RPT_TEACHER_QUERY">
             <EntityTypeMapping TypeName="IPModel.SYS_RPT_TEACHER_QUERY">
               <MappingFragment StoreEntitySet="SYS_RPT_TEACHER_QUERY">
+                <ScalarProperty Name="isced_id" ColumnName="isced_id" />
                 <ScalarProperty Name="TEACHER_QUERY_KEY" ColumnName="TEACHER_QUERY_KEY" />
                 <ScalarProperty Name="TEACHER_QUERY_SERIAL_KEY" ColumnName="TEACHER_QUERY_SERIAL_KEY" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
@@ -7363,26 +7390,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="SBR_REPORT_DISPLAY">
-            <EntityTypeMapping TypeName="IPModel.SBR_REPORT_DISPLAY">
-              <MappingFragment StoreEntitySet="SBR_REPORT_DISPLAY">
-                <ScalarProperty Name="COLLECTION_TIME" ColumnName="COLLECTION_TIME" />
-                <ScalarProperty Name="DISPLAY_ON_OPENDATA" ColumnName="DISPLAY_ON_OPENDATA" />
-                <ScalarProperty Name="REPORT_GROUP_KEY" ColumnName="REPORT_GROUP_KEY" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="REPORT_SEQ" ColumnName="REPORT_SEQ" />
-                <ScalarProperty Name="REPORT_DESC" ColumnName="REPORT_DESC" />
-                <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />
-                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
-                <ScalarProperty Name="REPORT_DISPLAY_SERIAL_KEY" ColumnName="REPORT_DISPLAY_SERIAL_KEY" />
-                <ScalarProperty Name="REPORT_DISPLAY_KEY" ColumnName="REPORT_DISPLAY_KEY" />
-                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="SYS_SYSTEM_DET">
             <EntityTypeMapping TypeName="IPModel.SYS_SYSTEM_DET">
               <MappingFragment StoreEntitySet="SYS_SYSTEM_DET">
@@ -7740,6 +7747,28 @@
                 <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
                 <ScalarProperty Name="REPORT_DISPLAY_FORM_KEY" ColumnName="REPORT_DISPLAY_FORM_KEY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SBR_REPORT_DISPLAY">
+            <EntityTypeMapping TypeName="IPModel.SBR_REPORT_DISPLAY">
+              <MappingFragment StoreEntitySet="SBR_REPORT_DISPLAY">
+                <ScalarProperty Name="DATA_YEAR" ColumnName="DATA_YEAR" />
+                <ScalarProperty Name="LINE_WRAP" ColumnName="LINE_WRAP" />
+                <ScalarProperty Name="COLLECTION_TIME" ColumnName="COLLECTION_TIME" />
+                <ScalarProperty Name="DISPLAY_ON_OPENDATA" ColumnName="DISPLAY_ON_OPENDATA" />
+                <ScalarProperty Name="REPORT_GROUP_KEY" ColumnName="REPORT_GROUP_KEY" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="REPORT_SEQ" ColumnName="REPORT_SEQ" />
+                <ScalarProperty Name="REPORT_DESC" ColumnName="REPORT_DESC" />
+                <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />
+                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
+                <ScalarProperty Name="REPORT_DISPLAY_SERIAL_KEY" ColumnName="REPORT_DISPLAY_SERIAL_KEY" />
+                <ScalarProperty Name="REPORT_DISPLAY_KEY" ColumnName="REPORT_DISPLAY_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

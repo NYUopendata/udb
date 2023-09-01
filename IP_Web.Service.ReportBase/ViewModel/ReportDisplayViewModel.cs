@@ -73,5 +73,11 @@ namespace IP_Web.Service.ReportBase.ViewModel
         [RegularExpression("^\\+?[1-9][0-9]*$", ErrorMessage = "只能輸入非0的正整數 ")]
         [DataType(DataType.Text)]
         public int REPORT_SEQ { get; set; }
+ 
+        [Display(Name = "跳行")]
+        public string LINE_WRAP { get; set; }
+
+        [Display(Name = "學年度")]
+        public string DATA_YEAR { get; set; }
     }
 }

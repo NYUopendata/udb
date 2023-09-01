@@ -128,7 +128,6 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<SBR_REPORT_OPERATOR_LOG> SBR_REPORT_OPERATOR_LOG { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_FORM> QA_OPENDATA_STAT_AUDIT_FORM { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_FORM_LOG> QA_OPENDATA_STAT_AUDIT_FORM_LOG { get; set; }
-        public virtual DbSet<SBR_REPORT_DISPLAY> SBR_REPORT_DISPLAY { get; set; }
         public virtual DbSet<SYS_SYSTEM_DET> SYS_SYSTEM_DET { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_NOTIFY> QA_OPENDATA_STAT_AUDIT_NOTIFY { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG> QA_OPENDATA_STAT_AUDIT_NOTIFY_LOG { get; set; }
@@ -144,6 +143,7 @@ namespace IP_Web.DataAccess.IP
         public virtual DbSet<QA_OPENDATA_STAT_FORM_CURRENT_STATUS> QA_OPENDATA_STAT_FORM_CURRENT_STATUS { get; set; }
         public virtual DbSet<QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE> QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE { get; set; }
         public virtual DbSet<SBR_REPORT_DISPLAY_FORM> SBR_REPORT_DISPLAY_FORM { get; set; }
+        public virtual DbSet<SBR_REPORT_DISPLAY> SBR_REPORT_DISPLAY { get; set; }
     
         public virtual int CREATE_UNIVERSITY(string uNIVERSITY_KEY, Nullable<int> uNIVERSITY_SERIAL_KEY, string rPT_MST_KEY, string cUSTOMIEZ_UNIVERSITY_ID, string uNIVERSITY_ID, string uNIVERSITY_TYPE, string uNIVERSITY_KIND, string uNIVERSITY_SORT, string uNIVERSITY_NAME, string sHORT_NAME, string eNGLISH_NAME, string wEB_ADDRESS, string cOMMENT, string iMPORT_TYPE, string aCTIVE, string tRX_DATE, string tRX_USER_KEY, Nullable<int> tRX_USER_SERIAL_KEY)
         {

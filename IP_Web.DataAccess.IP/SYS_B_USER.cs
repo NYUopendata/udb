@@ -35,5 +35,6 @@ namespace IP_Web.DataAccess.IP
         public string ORGAN_NAME { get; set; }
         public string PWD { get; set; }
         public Nullable<int> ERROR_TIMES { get; set; }
+        public string ACCOUT_SECRETKEY { get; set; }
     }
 }

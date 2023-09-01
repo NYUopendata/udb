@@ -60,6 +60,9 @@ namespace IP_Web.Service.ReportBase
                                  REPORT_NAME = ReportDisplay.REPORT_NAME,
                                  REPORT_DESC = ReportDisplay.REPORT_DESC,
                                  REPORT_SEQ = ReportDisplay.REPORT_SEQ,
+
+                                 LINE_WRAP = ReportDisplay.LINE_WRAP,
+                                 DATA_YEAR = ReportDisplay.DATA_YEAR,
                                  COLLECTION_TIME = ReportDisplay.COLLECTION_TIME,
                                  DISPLAY_ON_OPENDATA = ReportDisplay.DISPLAY_ON_OPENDATA,
 

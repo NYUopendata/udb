@@ -48,6 +48,8 @@ namespace OpenData.Controllers.Report
                                            GROUP_NAME = reportgroup.GROUP_NAME,
                                            REPORT_ID = reportdisplay.REPORT_ID,
                                            REPORT_NAME = reportdisplay.REPORT_NAME,
+                                           LINE_WRAP = reportdisplay.LINE_WRAP,
+                                           DATA_YEAR = reportdisplay.DATA_YEAR,
                                            COLLECTION_TIME = reportdisplay.COLLECTION_TIME,
                                            DEPLAY_ON_OPENDATA = reportdisplay.DISPLAY_ON_OPENDATA
                                        }).ToList();
