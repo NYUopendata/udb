@@ -92,15 +92,13 @@ namespace IP_Web.Service.ReportBase
 
         public string GetReportName(string ControllerName)
         {
-            bool result = GetAll().Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
-            if (result)
-            {
-                return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault().REPORT_NAME;
-            }
-            else
-            {
-                return GetAll().Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault().REPORT_NAME;
-            }
+            var reports = GetAll();
+            bool result = reports.Any(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current"));
+            var report = result ?
+                reports.Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault()
+                : reports.Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault();
+            var combineReportName = string.IsNullOrEmpty(report.DATA_YEAR) ? report.REPORT_NAME : $"{report.REPORT_NAME}{report.DATA_YEAR}";
+            return combineReportName;
         }
     }
 }

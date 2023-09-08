@@ -26,7 +26,7 @@
                            @report.REPORT_NAME
                               @if (@report.LINE_WRAP == "Y")
                               {
-                                  <text><br />(@report.DATA_YEAR)</text>
+                                  <br />@report.DATA_YEAR
                               }
                           </a></td>
                       @*<td>@report.COLLECTION_TIME</td>*@
@@ -34,21 +34,21 @@
                       {
                           <!--NEW_xlsx    /download/udata/static_file/-->
                           <td headers="xlsx" class="text-center">
-                              <a class="btn  btn-success" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".xlsx")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
+                              <a class="btn  btn-success" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,report.DATA_YEAR,".xlsx")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
                                   <i class="fa fa-download" aria-hidden="true"></i> .xlsx
                               </a>
                           </td>
 
                           <!--NEW_ods-->
                           <td headers="ods" class="text-center">
-                              <a class="btn  btn-primary" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".ods")" target="_blank" title="[下載 匯出為ods檔案格式]">
+                              <a class="btn  btn-primary" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,report.DATA_YEAR,".ods")" target="_blank" title="[下載 匯出為ods檔案格式]">
                                   <i class="fa fa-download" aria-hidden="true"></i> .ods
                               </a>
                           </td>
 
                           <!--NEW_csv-->
                           <td headers="csv" class="text-center">
-                              <a class="btn  btn-warning" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".csv")" target="_blank" title="[下載 匯出為csv檔案格式]">
+                              <a class="btn  btn-warning" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,report.DATA_YEAR,".csv")" target="_blank" title="[下載 匯出為csv檔案格式]">
                                   <i class="fa fa-download" aria-hidden="true"></i> .csv
                               </a>
                           </td>
