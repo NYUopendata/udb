@@ -27,9 +27,9 @@ namespace ImportExcel
         private IPeriodQueryService _period;
         public RptImportTime()
         {
-            _university = new UniversityQuerySerivce();
-            _eduSystem = new EduSystemQuerySerivce();
-            _period = new PeriodQuerySerivce();
+            //_university = new UniversityQuerySerivce();
+            //_eduSystem = new EduSystemQuerySerivce();
+            //_period = new PeriodQuerySerivce();
             InitializeComponent();
         }
 
