@@ -61,7 +61,7 @@ namespace IP_Web.Domain.Common.Email
                 mail.Subject = _emailNotification.Subject;
                 mail.Body = _emailNotification.Body;
                 mail.IsBodyHtml = true;
-                if(!string.IsNullOrEmpty(_emailNotification.DownloadFile))
+                if (!string.IsNullOrEmpty(_emailNotification.DownloadFile))
                 {
                     Attachment attachment = new Attachment(_emailNotification.DownloadFile);
                     mail.Attachments.Add(attachment);
@@ -73,8 +73,8 @@ namespace IP_Web.Domain.Common.Email
                         Host = "webmail.yuntech.edu.tw",
                         Port = 25,
                         UseDefaultCredentials = false,
-                        Credentials = new System.Net.NetworkCredential("heipuser", "9yL#2qdi"),
-                        //Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN"),
+                        //Credentials = new System.Net.NetworkCredential("heipuser", "9yL#2qdi"),
+                        Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN"),
                         EnableSsl = false
                     };
                     smtpClient.Send(mail);
