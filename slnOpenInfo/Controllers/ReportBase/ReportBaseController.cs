@@ -28,6 +28,7 @@ using IP_Web.Domain.Report;
 using System.Net;
 using System.Configuration;
 using Infrastructure.Helper.Log;
+using System.Text.RegularExpressions;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -79,9 +80,9 @@ namespace OpenData.Controllers.ReportBase
         /// <summary>
         /// 匯出環境參數
         /// </summary>
-        string device = Dns.GetHostName();
-        string storagepath = ConfigurationSettings.AppSettings["exportGuidFile"];
-       
+        private string device = Dns.GetHostName();
+
+        private string storagepath = ConfigurationSettings.AppSettings["exportGuidFile"];
 
         /// <summary>
         /// 建構子
@@ -253,7 +254,7 @@ namespace OpenData.Controllers.ReportBase
                 case "csv":
                     CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
                     csvCustom.Encoding = new UTF8Encoding(false);
-                    fileType = csvCustom;                 
+                    fileType = csvCustom;
                     break;
 
                 default:
@@ -263,13 +264,13 @@ namespace OpenData.Controllers.ReportBase
             var fileName = string.Format("{0}.{1}", this.FormName, FileType);
             string LocalTempPath = Server.MapPath("~/Temp");
 
-            string handle = $"{ device }-{Guid.NewGuid().ToString()}";
+            string handle = $"{device}-{Guid.NewGuid().ToString()}";
             string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{handle}";
             string fullPath = Path.Combine(exportPath, fileName);
 
-            if (!Directory.Exists(exportPath))            
+            if (!Directory.Exists(exportPath))
                 Directory.CreateDirectory(exportPath);
-            
+
             //TempData[handle] = handle;
 
             Stopwatch s = new Stopwatch();
@@ -277,18 +278,17 @@ namespace OpenData.Controllers.ReportBase
             using (var memoryStream = new MemoryStream())
             {
                 IP_Web.Domain.Report.GenerateExcel<TViewModel> exportData = new IP_Web.Domain.Report.GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
-                ExcelFile ExportFile=new ExcelFile();
+                ExcelFile ExportFile = new ExcelFile();
                 try
                 {
                     ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType, ReportExport.MoneyUnit);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     var error = ex.Message;
                 }
 
                 ExportFile.Save(fullPath, fileType);
-         
 
                 memoryStream.Close();
             }
@@ -302,23 +302,24 @@ namespace OpenData.Controllers.ReportBase
         [HttpGet]
         [DeleteFileAttribute]
         public ActionResult Download(string fileGuid, string fileName)
-        {                
-                string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";
-                string file = Path.Combine(exportPath, fileName);
-                if (!System.IO.File.Exists(file))
-                {
+        {
+            if (string.IsNullOrWhiteSpace(fileName) || Regex.IsMatch(fileName, @"[/\\:]"))
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "The file name contains invalid characters.");
+
+            string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";
+            string file = Path.Combine(exportPath, fileName);
+            if (!System.IO.File.Exists(file))
+            {
                 string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                    new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}||controller:{ControllerContext.Controller}||browser:{ControllerContext.HttpContext.Request.Browser}{ControllerContext.HttpContext.Request.Browser.Version}||ip:{ControllerContext.HttpContext.Request.UserHostAddress}{ControllerContext.HttpContext.Request.ServerVariables["REMOTE_ADDR"]}", errorLogPath);
-                    return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");                    
-                }
-                      
-                string contentType = MimeMapping.GetMimeMapping(file);
+                new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}||controller:{ControllerContext.Controller}||browser:{ControllerContext.HttpContext.Request.Browser}{ControllerContext.HttpContext.Request.Browser.Version}||ip:{ControllerContext.HttpContext.Request.UserHostAddress}{ControllerContext.HttpContext.Request.ServerVariables["REMOTE_ADDR"]}", errorLogPath);
+                return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");
+            }
 
-                FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);
-                return File(fileStream, contentType, fileName);     
+            string contentType = MimeMapping.GetMimeMapping(file);
+
+            FileStream fileStream = new FileStream(file, FileMode.Open, FileAccess.Read);
+            return File(fileStream, contentType, fileName);
         }
-
-  
 
         public ActionResult CreateUniversityList(string[] BuildType, string[] UniversityType, string RptType)
         {
