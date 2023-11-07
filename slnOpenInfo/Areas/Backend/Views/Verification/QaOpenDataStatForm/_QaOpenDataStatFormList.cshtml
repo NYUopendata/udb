@@ -15,7 +15,7 @@
     <div class="btn-group pull-right">
         @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
         {
-            <a class="btn btn-success" href="#"  title="Close" id="close"><span class="glyphicon glyphicon-ok-sign">作業完成</span></a>
+        <a class="btn btn-success" href="#" title="Close" id="close"><span class="glyphicon glyphicon-ok-sign">作業完成</span></a>
         }
         <a class="btn btn-success" href="#" title="commit" id="commit"><span class="glyphicon glyphicon-ok-sign">檢核完成</span></a>
         <div class="btn btn-warning">
@@ -23,7 +23,6 @@
                 <a style="color:white" href=@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name,fileType="zip" })>完整下載</a>
             </span>
         </div>
-
 
         @Html.NoEncodeActionLink("<span class='fa fa-eye'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = User.GetUserGroupUniversity(), PageNumber = Model.PageNumber, PageSize = Model.PageSize }
@@ -72,8 +71,8 @@
     <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
         <tr>
             <th>
-                   勾選
-                </th>
+                勾選
+            </th>
             <th>
                 @Html.DisplayNameFor(model => model.Entity.YEAR)
             </th>
@@ -96,11 +95,11 @@
                     @Html.DisplayNameFor(model => model.Entity.REPORT_CONTACT)
                 </th>*@
             <th>
-                <div class="pull-right">           
+                <div class="pull-right">
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
 
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
+                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
 , htmlAttributes: new { @class = "btn btn-primary" })
 
@@ -131,86 +130,85 @@
                     Section = "第二階段";
                     break;
             }
-            <tr class="@Class">
-                <td>
-                    @if (checkStatus == "未檢核")
+        <tr class="@Class">
+            <td>
+                @if (checkStatus == "未檢核")
                     {
-                        <div class="form-group form-check ">
-                            <input type="checkbox" class="form-check-input" name="row_checked" value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
-                        </div>
+                <div class="form-group form-check ">
+                    <input type="checkbox" class="form-check-input" name="row_checked" value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
+                </div>
                     }
                     else
                     {
-                        <div class="form-group form-check ">
-                            <input type="checkbox" class="form-check-input" name="row_checked" disabled  value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
-                        </div>
+                <div class="form-group form-check ">
+                    <input type="checkbox" class="form-check-input" name="row_checked" disabled value="@item.QA_OPENDATA_STAT_KEY" data-status="@checkStatus">
+                </div>
                     }
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.YEAR)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => Section)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.REPORT_NAME)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => checkStatus)
-                </td>
-                <td>
-                    @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.YEAR)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => Section)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.REPORT_NAME)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => checkStatus)
+            </td>
+            <td>
+                @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
                     }
                     else
                     {
                         if (item.AuditResult != null)
                         {
-                            @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
+                @Html.DisplayFor(modelItem => item.AuditResult.FirstOrDefault().Comment)
                         }
                     }
-                </td>
-                <td>
-                    @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
+            </td>
+            <td>
+                @foreach (var itemList in item.ReportContact.Select(x => x.REPORT_SOURCE).Distinct())
                     {
-                        <p>@Html.DisplayFor(modelItem => itemList)</p>
+                <p>@Html.DisplayFor(modelItem => itemList)</p>
                     }
-                </td>
-                <td>
-                    @foreach (var itemList in item.ReportContact)
+            </td>
+            <td>
+                @foreach (var itemList in item.ReportContact)
                     {
-                        <p>聯絡人:@Html.DisplayFor(modelItem => itemList.CONTACT)</p>
-                        <p>聯絡電話：@Html.DisplayFor(modelItem => itemList.CONTACT_PHONE)</p>
+                <p>聯絡人:@Html.DisplayFor(modelItem => itemList.CONTACT)</p>
+                <p>聯絡電話：@Html.DisplayFor(modelItem => itemList.CONTACT_PHONE)</p>
                     }
-                    @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
-                </td>
+                @Html.DisplayFor(modelItem => item.REPORT_CONTACT)
+            </td>
 
-
-                <td style="text-align:center">
-                    @{
+            <td style="text-align:center">
+                @{
                         if (item.QA_OPENDATA_STAT_KEY != "00001745DD0D")
                         {
-                            <div class="row align-middle" style="margin-top:10px;">
-                                <div class="col-sm-12">
-                                    @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
-                                   , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                                   , htmlAttributes: new { @class = "btn btn-default" })
-                                </div>
-                            </div>
-                        }
-                    }
-                    @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
-                    {
-                        <div class="row  align-middle" style="margin-top:10px;">
-                            <div >
-                                @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除作業</span>", "Delete", "Delete"
-                               , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                               , htmlAttributes: new { @class = "btn btn-danger" })
-                            </div>
+                    <div class="row align-middle" style="margin-top:10px;">
+                        <div class="col-sm-12">
+                            @Html.NoEncodeActionLink("<span class='fa fa-eye'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
+                           , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                           , htmlAttributes: new { @class = "btn btn-default" })
                         </div>
+                    </div>
+                        }
+                }
+                @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                    {
+                <div class="row  align-middle" style="margin-top:10px;">
+                    <div>
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除作業</span>", "Delete", "Delete"
+                       , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
+                       , htmlAttributes: new { @class = "btn btn-danger" })
+                    </div>
+                </div>
                     }
-                </td>
-            </tr>
+            </td>
+        </tr>
             seq++;
         }
     </table>
@@ -230,11 +228,7 @@
 }
 @section ScriptContent
 {
-    @*<script src="/Scripts/Select/bootstrap-select.js"></script>*@
-
-<script type="text/javascript">
-    //$('button').on('click', AjaxCorrect(qcTeacherKey, page));
-
+    <script type="text/javascript">
     function AjaxCorrect(qcTeacherKey, page) {
         var $btn = $( ".btn btn-success" );
                 $.ajax({
@@ -324,26 +318,37 @@
             })
         });
     }
-    
 
-        function get_checked_row() {
-            const validate_row = {
-                PrimaryKey : GetCheckedBox("row_checked").toString(),
-                PageNumber : document.querySelectorAll("li[class='active']")[0].childNodes[0].innerText
-            };
-            return JSON.stringify(validate_row);
+    function get_checked_row() {
+        // Initialize an object to hold the data
+        const validate_row = {
+            PrimaryKey: GetCheckedBox("row_checked").toString(),
+            PageNumber: "1" // Default to page 1
+        };
+
+        // Attempt to get the active page element
+        const activePageElement = document.querySelector("li[class='active']");
+
+        // Check if the active page element exists
+        if (activePageElement && activePageElement.childNodes.length > 0) {
+            // Extract the page number from the active element's text
+            validate_row.PageNumber = activePageElement.childNodes[0].innerText;
         }
 
-        function GetCheckedBox(name) {
-            var value = [];
-            var elements = document.getElementsByName(name);
-            for (var i = 0; elements[i]; ++i) {
-                var status=elements[i].getAttribute("data-status")
-                if (elements[i].checked && status=="未檢核") {
-                    value.push(elements[i].value);
-                }
+        // Convert the object to a JSON string
+        return JSON.stringify(validate_row);
+    }
+
+    function GetCheckedBox(name) {
+        var value = [];
+        var elements = document.getElementsByName(name);
+        for (var i = 0; elements[i]; ++i) {
+            var status=elements[i].getAttribute("data-status")
+            if (elements[i].checked && status=="未檢核") {
+                value.push(elements[i].value);
             }
-            return value;
         }
-</script>
+        return value;
+    }
+    </script>
 }
