@@ -36,9 +36,13 @@ namespace ImportExcel
 
         public RptImportTime()
         {
-            //_university = new UniversityQuerySerivce();
-            //_eduSystem = new EduSystemQuerySerivce();
-            //_period = new PeriodQuerySerivce();
+            string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
+            if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
+            {
+                _university = new UniversityQuerySerivce();
+                _eduSystem = new EduSystemQuerySerivce();
+                _period = new PeriodQuerySerivce();
+            }
             InitializeComponent();
         }
 
