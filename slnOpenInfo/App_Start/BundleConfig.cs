@@ -102,8 +102,8 @@ namespace OpenData
                   "~/Static/udata/Content/adminBootstrap/Css/test.css",
                   "~/Static/udata/Content/adminBootstrap/Css/Skins/_all-skins.min.css",
                   "~/Static/udata/Content/adminBootstrap/jasny-bootstrap.css",
-                  "~/Static/udata/bower_components/font-awesome/css/font-awesome.min.css",
-                  "~/Static/udata/bower_components/Ionicons/css/ionicons.min.css"
+                  "~/Static/udata/css/font-awesome/css/font-awesome.min.css",
+                  "~/Static/udata/css/Ionicons/css/ionicons.min.css"
                   ));
 
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
