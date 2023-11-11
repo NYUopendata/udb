@@ -372,8 +372,6 @@ namespace ImportExcel
                 Additional = GetCellValue(datarow, headerRow, "系統補充"),
                 SchoolSystemType = GetCellValue(datarow, headerRow, "單位類別")
             };
-            if (string.IsNullOrEmpty(newEduSystem.SchoolSystemType))
-                throw new Exception("單位類別不可為空");
             bool isAdded = app.AddEduSystem(newEduSystem);
             if (!isAdded)
             {
