@@ -22,9 +22,9 @@
                     :::
                 </a>
                 網站尋覽列：
-                <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
-                <i class="fa fa-angle-double-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Notice", "Home")" title="訊息公告"><i class="fa fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+                <a href="@Url.Action("Index", "OpenData")" title="首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
+                <i class="glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Notice", "Home")" title="訊息公告"><i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i> 訊息公告</a>
             </div>
 
             <ul class="NoticeItem">
@@ -39,7 +39,7 @@
                     sHyperLink = "Home/Notice_Content?sNotice_Key=" + item.NOTICE_KEY;
 
                     <li>
-                        <i class="fa fa-link" aria-hidden="true"></i>
+                        <i class="glyphicon glyphicon-link" aria-hidden="true"></i>
                         <a href="@sHyperLink" aria-hidden="true" title=@sTitle.Replace(" ", "")>
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
                             @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)

@@ -97,43 +97,43 @@ namespace OpenData.Helpers.UI.Menu
                     switch (item.MenuItem.Text)
                     {
                         case "管理者功能":
-                            RootCss = "fa fa-edit";
+                            RootCss = "glyphicon glyphicon-edit";
                             break;
 
                         case "圖表分析":
-                            RootCss = "fa fa-pie-chart";
+                            RootCss = "glyphicon glyphicon-object-align-bottom";
                             break;
 
                         case "整合平台檢核功能":
-                            RootCss = "fa fa-laptop";
+                            RootCss = "glyphicon glyphicon-floppy-saved";
                             break;
 
                         case "一覽表檢核功能":
-                            RootCss = "fa fa-laptop";
+                            RootCss = "glyphicon glyphicon-floppy-saved";
                             break;
 
                         case "資訊公開表冊核章":
-                            RootCss = "fa fa-eye";
+                            RootCss = "glyphicon glyphicon-eye-open";
                             break;
 
                         case "校務統計表冊":
-                            RootCss = "fa fa-files-o";
+                            RootCss = "glyphicon glyphicon-duplicate";
                             break;
 
                         case "一覽表查詢":
-                            RootCss = "fa fa-files-o";
+                            RootCss = "glyphicon glyphicon-duplicate";
                             break;
 
                         case "整合平台檔案下載":
-                            RootCss = "fa fa-book";
+                            RootCss = "glyphicon glyphicon-book";
                             break;
 
                         case "一覽表檔案下載":
-                            RootCss = "fa fa-book";
+                            RootCss = "glyphicon glyphicon-book";
                             break;
 
                         case "相關連結":
-                            RootCss = "fa fa-link";
+                            RootCss = "glyphicon glyphicon-link";
                             break;
                     }
                     var liTag = new TagBuilder("li");
@@ -151,12 +151,12 @@ namespace OpenData.Helpers.UI.Menu
                                 var aTag = new TagBuilder("a");
                                 aTag.Attributes.Add("href", "#");
 
-                                aTag.InnerHtml = string.Format("<i class=\"{0}\"></i><span>{1}</span><span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span>", RootCss, item.MenuItem.Text);
+                                aTag.InnerHtml = string.Format("<i class=\"{0}\"></i><span>{1}</span><span class=\"pull-right-container\"><i class=\"glyphicon glyphicon-menu-left pull-right\"></i></span>", RootCss, item.MenuItem.Text);
                                 liTag.InnerHtml += aTag.ToString();
                             }
                             else
                             {
-                                liTag.InnerHtml = Helper.Encode(LinkExtensions.ActionLink(Helper, item.MenuItem.Text, item.MenuItem.ActionName, item.MenuItem.ControllerName ?? string.Empty, null, new { @class = " fa fa-link" }));
+                                liTag.InnerHtml = Helper.Encode(LinkExtensions.ActionLink(Helper, item.MenuItem.Text, item.MenuItem.ActionName, item.MenuItem.ControllerName ?? string.Empty, null, new { @class = " glyphicon glyphicon-link" }));
                             }
                         }
 
@@ -173,7 +173,7 @@ namespace OpenData.Helpers.UI.Menu
                         {
                             var aTag = new TagBuilder("a");
                             aTag.Attributes.Add("href", "#");
-                            aTag.InnerHtml = string.Format("<i class=\"{0}\"></i><span>{1}</span><span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span>", RootCss, item.MenuItem.Text);
+                            aTag.InnerHtml = string.Format("<i class=\"{0}\"></i><span>{1}</span><span class=\"pull-right-container\"><i class=\"glyphicon glyphicon-menu-left pull-right\"></i></span>", RootCss, item.MenuItem.Text);
                             liTag.InnerHtml = aTag.ToString();
                             //liTag.InnerHtml = Helper.Encode(System.Web.Mvc.Html.LinkExtensions.ActionLink(Helper, item.MenuItem.Text, item.MenuItem.ActionName, item.MenuItem.ControllerName ?? string.Empty));
                         }
@@ -198,13 +198,13 @@ namespace OpenData.Helpers.UI.Menu
                         liTag.AddCssClass("treeview");
                         var aTag = new TagBuilder("a");
                         aTag.Attributes.Add("href", "#");
-                        aTag.InnerHtml = string.Format("<i class=\"fa fa-plus\"></i>{0}<span class=\"pull-right-container\"><i class=\"fa fa-angle-left pull-right\"></i></span>", item.Text);
+                        aTag.InnerHtml = string.Format("<i class=\"glyphicon glyphicon-plus\"></i>{0}<span class=\"pull-right-container\"><i class=\"glyphicon glyphicon-menu-left pull-right\"></i></span>", item.Text);
                         liTag.InnerHtml += aTag.ToString();
                         liTag.InnerHtml += WirteHtmlString(item.ChildList);
                     }
                     else
                     {
-                        liTag.InnerHtml = Helper.Encode(LinkExtensions.ActionLink(Helper, item.Text, item.ActionName, item.ControllerName ?? string.Empty, null, new { @class = " fa fa-link" }));
+                        liTag.InnerHtml = Helper.Encode(LinkExtensions.ActionLink(Helper, item.Text, item.ActionName, item.ControllerName ?? string.Empty, null, new { @class = " glyphicon glyphicon-link" }));
                     }
                     if (!string.IsNullOrEmpty(item.ClientCallbackMethod))
                         liTag.InnerHtml = string.Format("<a href=\"javascript:;\" onclick=\"{1}\">{0}</a>", item.Text, item.ClientCallbackMethod);

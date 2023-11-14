@@ -9,7 +9,7 @@
 <div class="modal-body">
     <div class="alert alert-info alert-white rounded">
         <div class="icon">
-            <i class="fa fa-info-circle"></i>
+            <i class="glyphicon glyphicon-info-sign"></i>
         </div>
         <strong>@Model.Messages</strong>
     </div>
@@ -23,29 +23,29 @@
         {
             case ResultLevel.Info:
                 levelCss = "alert-info";
-                IconCss = "fa-info-circle";
+                IconCss = "glyphicon-info-sign";
                 break;
             case ResultLevel.Success:
                 levelCss = "alert-success";
-                IconCss = "fa fa-check";
+                IconCss = "glyphicon glyphicon-check";
                 break;
             case ResultLevel.Danger:
                 levelCss = "alert-danger";
-                IconCss = "fa-times-circle";
+                IconCss = "glyphicon-remove-sign";
                 break;
             case ResultLevel.Warning:
                 levelCss = "alert-warning";
-                IconCss = "fa fa-warning";
+                IconCss = "glyphicon-warning-sign";
                 break;
             default:
                 levelCss = "alert-info";
-                IconCss = "fa-info-circle";
+                IconCss = "glyphicon-info-sign";
                 break;
         }
 
         <div class="alert @levelCss alert-white rounded">
             <div class="icon">
-                <i class="fa @IconCss"></i>
+                <i class="glyphicon @IconCss"></i>
             </div>
             <strong>@row ：@item.Messages</strong>
         </div>
