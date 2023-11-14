@@ -347,6 +347,38 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdInternshipRightsProtectionViewModel>), typeof(ReadOnlyAppReportService<SirdInternshipRightsProtectionViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdInternshipRightsProtectionViewModel>), typeof(SirdInternshipRightsProtectionService));
 
+ 
+        
+        /* 112新表    2023/10/23 */
+            container.RegisterType<IReadOnlyReportModel<StatSuspendStudent_NewViewModel>, ReadOnlyReportModel<StatSuspendStudent_NewViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IStatSuspendStudent_New, StatSuspendStudent_New>();
+            container.RegisterType<IStatSuspendStudent_NewService, StatSuspendStudent_NewService>();
+            container.RegisterType<StatSuspendStudent_NewDefinitionCollection>(TypeLifetime.Transient);
+            container.RegisterType(typeof(IReadOnlyAppService<StatSuspendStudent_NewViewModel>), typeof(ReadOnlyAppReportService<StatSuspendStudent_NewViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatSuspendStudent_NewViewModel>), typeof(StatSuspendStudent_NewService));
+
+            container.RegisterType<IReadOnlyReportModel<StatUniversitySuspendStudent_NewViewModel>, ReadOnlyReportModel<StatUniversitySuspendStudent_NewViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IStatUniversitySuspendStudent_New, StatUniversitySuspendStudent_New>();
+            container.RegisterType<IStatUniversitySuspendStudent_NewService, StatUniversitySuspendStudent_NewService>();
+            container.RegisterType<StatUniversitySuspendStudent_NewDefinitionCollection>(TypeLifetime.Transient);
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversitySuspendStudent_NewViewModel>), typeof(ReadOnlyAppReportService<StatUniversitySuspendStudent_NewViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversitySuspendStudent_NewViewModel>), typeof(StatUniversitySuspendStudent_NewService));
+
+            container.RegisterType<IReadOnlyReportModel<StatDropOutStudent_NewViewModel>, ReadOnlyReportModel<StatDropOutStudent_NewViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IStatDropOutStudent_New, StatDropOutStudent_New>();
+            container.RegisterType<IStatDropOutStudent_NewService, StatDropOutStudent_NewService>();
+            container.RegisterType<StatDropOutStudent_NewDefinitionCollection>(TypeLifetime.Transient);
+            container.RegisterType(typeof(IReadOnlyAppService<StatDropOutStudent_NewViewModel>), typeof(ReadOnlyAppReportService<StatDropOutStudent_NewViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatDropOutStudent_NewViewModel>), typeof(StatDropOutStudent_NewService));
+
+
+            container.RegisterType<IReadOnlyReportModel<StatUniversityDropOutStudent_NewViewModel>, ReadOnlyReportModel<StatUniversityDropOutStudent_NewViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IStatUniversityDropOutStudent_New, StatUniversityDropOutStudent_New>();
+            container.RegisterType<IStatUniversityDropOutStudent_NewService, StatUniversityDropOutStudent_NewService>();
+            container.RegisterType<StatUniversityDropOutStudent_NewDefinitionCollection>(TypeLifetime.Transient);
+            container.RegisterType(typeof(IReadOnlyAppService<StatUniversityDropOutStudent_NewViewModel>), typeof(ReadOnlyAppReportService<StatUniversityDropOutStudent_NewViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<StatUniversityDropOutStudent_NewViewModel>), typeof(StatUniversityDropOutStudent_NewService));
+
         }
     }
 }

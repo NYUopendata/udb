@@ -1,0 +1,156 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.School.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<SirdRegularAdjunctTeacherRatioViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_Semester = "semester";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Category = "category";
+    string sWCAG_Compulsory = "compulsory";
+    string sWCAG_SemesterCount = "semesterCount";
+    string sWCAG_Courses = "courses";
+    string sWCAG_Low200 = "low200";
+    string sWCAG_Over200 = "over200";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+
+                    <th id="@sWCAG_Year" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_Semester" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SEMESTER)
+                    </th>
+                    <th id="@sWCAG_BuildType" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
+                        學制班別(日間)
+                    </th>
+                    <th id="@sWCAG_Category" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                        科目類別
+                    </th>
+                    <th id="@sWCAG_Compulsory" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                        必選修
+                    </th>
+                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                        每學期課程開課數
+                    </th>
+                    <th id="@sWCAG_Courses" class="text-center " colspan="2" style="vertical-align:middle">
+                        課程數
+                    </th>
+                </tr>
+                <tr>
+                    <th id="@sWCAG_Low200" headers="@sWCAG_Courses" class="text-center">
+                        上課人數達<br />
+                        100至199人
+                    </th>
+                    <th id="@sWCAG_Over200" headers="@sWCAG_Courses" class="text-center">
+                        上課人數達<br />
+                        200人以上
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" class="text-center" colspan="11">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_Semester" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_EduSystem" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                                </td>
+                                <td headers="@sWCAG_Category" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_5_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Compulsory" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.D_6_COUNT)
+                                </td>
+                                <td headers="@sWCAG_SemesterCount" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_7_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Courses @sWCAG_Low200" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_8_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Courses @sWCAG_Over200" class="text-right">
+                                    @string.Format("{0:#,##0.#####}", item.D_9_COUNT)
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+}
