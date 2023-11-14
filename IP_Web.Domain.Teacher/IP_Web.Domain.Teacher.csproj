@@ -53,6 +53,7 @@
     <Compile Include="OpenData\Interface\ISirdUniversityActualTeachingMoreThanBasicTeachHours.cs" />
     <Compile Include="OpenData\Interface\ISirdActualTeachingMoreThanBasicTeachHours.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityBasicTeachHours.cs" />
+    <Compile Include="OpenData\Interface\ISirdUniversityOutsideTeacherAndRate_New.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityPartTimeTeacherNotRehireReasons.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityPartTimeTeacherEmploymentSituation.cs" />
     <Compile Include="OpenData\Interface\ISirdUniversityReduceTeachingHours.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="OpenData\MoePrivateUniversityInsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\MoeUniversityOutsideRegularTeacherPayAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityNonRegularOutsideTeacherAndRate.cs" />
+    <Compile Include="OpenData\SirdUniversityOutsideTeacherAndRate_New.cs" />
     <Compile Include="OpenData\SirdUniversityPartTimeTeacherNotRehireReasons.cs" />
     <Compile Include="OpenData\SirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenData\SirdUniversityPartTimeTeacherEmploymentSituation.cs" />
@@ -135,6 +137,7 @@
     <Compile Include="ServiceLayer\Interface\ISirdUniversityBasicTeachHoursService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityFullTeacherLvUpAndRateService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityNonRegularOutsideTeacherAndRateService.cs" />
+    <Compile Include="ServiceLayer\Interface\ISirdUniversityOutsideTeacherAndRate_NewService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityPartTimeTeacherNotRehireReasonsService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\Interface\ISirdUniversityPartTimeTeacherEmploymentSituationService.cs" />
@@ -174,6 +177,7 @@
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityBasicTeachHoursParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityFullTeacherLvUpAndRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityNonRegularOutsideTeacherAndRateParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\SirdUniversityOutsideTeacherAndRate_NewParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityPartTimeTeacherNotRehireReasonsParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityOutsideTeacherAndRateParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\SirdUniversityPartTimeTeacherEmploymentSituationParameterRequest.cs" />
@@ -206,6 +210,7 @@
     <Compile Include="ServiceLayer\SirdUniversityBasicTeachHoursServiceService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityFullTeacherLvUpAndRateService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityNonRegularOutsideTeacherAndRateService.cs" />
+    <Compile Include="ServiceLayer\SirdUniversityOutsideTeacherAndRate_NewService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityPartTimeTeacherNotRehireReasonsService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityOutsideTeacherAndRateService.cs" />
     <Compile Include="ServiceLayer\SirdUniversityPartTimeTeacherEmploymentSituationService.cs" />
@@ -230,6 +235,7 @@
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityBasicTeachHoursDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityFullTeacherLvUpAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityNonRegularOutsideTeacherAndRateDefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\SirdUniversityOutsideTeacherAndRate_NewDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityPartTimeTeacherNotRehireReasonsDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityOutsideTeacherAndRateDefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\SirdUniversityPartTimeTeacherEmploymentSituationDefinitionCollection.cs" />
@@ -271,6 +277,7 @@
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityActualTeachingMoreThanBasicTeachHoursCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityBasicTeachHoursCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityFullTeacherLvUpAndRateCardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\SirdUniversityOutsideTeacherAndRate_NewCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityPartTimeTeacherNotRehireReasonsCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityOutsideTeacherAndRateCardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\SirdUniversityPartTimeTeacherEmploymentSituationCardModel.cs" />
@@ -300,6 +307,7 @@
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityBasicTeachHoursViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityFullTeacherLvUpAndRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityNonRegularOutsideTeacherAndRateViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\SirdUniversityOutsideTeacherAndRate_NewViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityPartTimeTeacherNotRehireReasonsViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityOutsideTeacherAndRateViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\SirdUniversityPartTimeTeacherEmploymentSituationViewModel.cs" />
