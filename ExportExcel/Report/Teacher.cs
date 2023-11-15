@@ -182,6 +182,9 @@ namespace ExportExcel.Report
                     case "SirdPrivateUniversityBackPay":
                         teacher.SirdPrivateUniversityBackPay();
                         break;
+                    case "SirdUniversityOutsideTeacherAndRate_New":
+                        teacher.SirdUniversityOutsideTeacherAndRate_New();
+                        break;
                 }
             }
         }
@@ -912,6 +915,30 @@ namespace ExportExcel.Report
             SirdUniversityActualTeachingMoreThanBasicTeachHoursDefinitionCollection DefinitionCollection = new SirdUniversityActualTeachingMoreThanBasicTeachHoursDefinitionCollection();
 
             var DataService = new SirdUniversityActualTeachingMoreThanBasicTeachHoursService(IServcie, reportDisplayFormService, DefinitionCollection);
+            MoneyUnit = DataService.MoneyUnit;
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void SirdUniversityOutsideTeacherAndRate_New()
+        {
+            ReportID = "SirdUniversityOutsideTeacherAndRate_New";
+            ISirdUniversityOutsideTeacherAndRate_New IServcie = new SirdUniversityOutsideTeacherAndRate_New();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdUniversityOutsideTeacherAndRate_NewDefinitionCollection DefinitionCollection = new SirdUniversityOutsideTeacherAndRate_NewDefinitionCollection();
+
+            var DataService = new SirdUniversityOutsideTeacherAndRate_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
             MoneyUnit = DataService.MoneyUnit;
             ExportBase(DataService);
 

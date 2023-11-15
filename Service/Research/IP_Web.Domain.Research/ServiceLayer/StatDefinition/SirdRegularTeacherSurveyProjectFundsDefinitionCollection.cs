@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"專任教師數：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「國立大學校務基金進用教學人員研究人員及工作人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師數，包括任教中、帶職帶薪、留職停薪及借調到政府單位、學校聘任之境內、外之專任教師，但不包括借調至他校或民間以及僅授課於「附設進修學院及附設進修專校」之專任教師。")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"2.  專任教師數以每年10月15日為資料統計基準日。例：學校承接「學術研究」計畫經費為105年度者，其專任教師數以當年度10月15日之資料統計數據呈現。"),
-                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root, "學術研究計畫經費-政府部門資助：","係指學校辦理學術研究計畫之經費來源為中央政府或地方政府資助，政府部門包含由行政院科技部所訂定之「中華民國科技機構名錄」之總統府及行政院各部會所屬科技機構部分，例如：中央研究院、教育部、經濟部、農委會、科技部…等。計畫經費細分調查各部會資助金額，其中包括教育部、科技部、經濟部、勞動部、農委會及其他。"),
+                new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root, "學術研究計畫經費-政府部門資助：","係指學校辦理學術研究計畫之經費來源為中央政府或地方政府資助，政府部門包含由國科會所訂定之「中華民國科技機構名錄」之總統府及行政院各部會所屬科技機構部分，例如：中央研究院、教育部、經濟部、農委會、國科會…等。計畫經費細分調查各部會資助金額，其中包括教育部、國科會、經濟部、勞動部、農委會及其他。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "學術研究計畫經費-企業部門資助：","係指學校辦理學術研究計畫之經費來源為企業部門資助，企業部門包括國營與民營企業。"),
                 new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root, "學術研究計畫經費-其他單位資助：","係指學校辦理學術研究計畫之經費來源為其他大專校院及其附設醫院和育成中心、法人機構、學會、專業學術團體及其他非營利機構、國外機構等資助，例如：財團法人工業技術研究院、各級醫療院所、農會、漁會、信用合作社等。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "學術研究計畫經費-學校自籌經費：","係指學校辦理學術研究計畫之經費來源為學校自籌經費，亦即學校自行提撥辦理經費，非向校外其他單位申請之經費。"),

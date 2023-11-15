@@ -210,6 +210,18 @@ namespace ExportExcel.Report
                     case "SirdInternshipRightsProtection":
                         student.SirdInternshipRightsProtection();
                         break;
+                    case "StatSuspendStudent_New":
+                        student.StatSuspendStudent_New();
+                        break;
+                    case "StatUniversitySuspendStudent_New":
+                        student.StatUniversitySuspendStudent_New();
+                        break;
+                    case "StatDropOutStudent_New":
+                        student.StatDropOutStudent_New();
+                        break;
+                    case "StatUniversityDropOutStudent_New":
+                        student.StatUniversityDropOutStudent_New();
+                        break;
                 }
             }
         }
@@ -1118,6 +1130,104 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 if (!isExportAll)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) );
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void StatSuspendStudent_New()
+        {
+            ReportID = "StatSuspendStudent_New";
+            IStatSuspendStudent_New IServcie = new StatSuspendStudent_New();
+            StatSuspendStudent_NewDefinitionCollection DefinitionCollection = new StatSuspendStudent_NewDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new StatSuspendStudent_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void StatUniversitySuspendStudent_New()
+        {
+            ReportID = "StatUniversitySuspendStudent_New";
+            IStatUniversitySuspendStudent_New IServcie = new StatUniversitySuspendStudent_New();
+            var DefinitionCollection = new StatUniversitySuspendStudent_NewDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new StatUniversitySuspendStudent_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void StatDropOutStudent_New()
+        {
+            ReportID = "StatDropOutStudent_New";
+            IStatDropOutStudent_New IServcie = new StatDropOutStudent_New();
+            var DefinitionCollection = new StatDropOutStudent_NewDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new StatDropOutStudent_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+        public void StatUniversityDropOutStudent_New()
+        {
+            ReportID = "StatUniversityDropOutStudent_New";
+            IStatUniversityDropOutStudent_New IServcie = new StatUniversityDropOutStudent_New();
+            var DefinitionCollection = new StatUniversityDropOutStudent_NewDefinitionCollection();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+
+            var DataService = new StatUniversityDropOutStudent_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else
