@@ -34,6 +34,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public override bool UsePartialEditPage => false;
 
         public override bool UsePartialDeletePage => false;
+
         public QcTeacherExpertiseController(
             IQcTeacherExpertiseService qcTeacherExpertiseService, ISysSequenceService sysSeqService)
             : base(qcTeacherExpertiseService, sysSeqService)
@@ -87,9 +88,15 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 FormModel.PageNumber = DefaultPageNumber;
             ///如應檢核工作全部完成，且無任何新的派單則顯示空
             if (!string.IsNullOrEmpty(CheckUniversity))
-                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals(CheckUniversity) && x.CHECK_STATUS.Equals("N")).OrderBy(x => x.RPT_SEQ).AsPagination(FormModel.PageNumber);
+                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals(CheckUniversity) && x.CHECK_STATUS.Equals("N"))
+                    .Where(x => x.TrxUser.Equals(userKey))
+                    .OrderBy(x => x.RPT_SEQ)
+                    .AsPagination(FormModel.PageNumber);
             else
-                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals("N") && x.CHECK_STATUS.Equals("N")).OrderBy(x => x.RPT_SEQ).AsPagination(FormModel.PageNumber);
+                FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals("N") && x.CHECK_STATUS.Equals("N"))
+                    .Where(x => x.TrxUser.Equals(userKey))
+                    .OrderBy(x => x.RPT_SEQ)
+                    .AsPagination(FormModel.PageNumber);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
@@ -125,8 +132,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public override IEnumerable<QcTeacherExpertiseViewModel> FilterExecuting(string Parameter)
         {
             QcTeacherExpertiseParameters parameters = ParameterTranslate.Deserialize<QcTeacherExpertiseParameters>(Parameter);
-            
-            IEnumerable<QcTeacherExpertiseViewModel> dataList = _qcTeacherExpertiseService.GetAll();
+            string userKey = HttpContext.User.GetUserKey();
+            IEnumerable<QcTeacherExpertiseViewModel> dataList = _qcTeacherExpertiseService.GetAll().Where(x => x.TrxUser == userKey);
             if (!string.IsNullOrEmpty(parameters.Token))
             {
                 ViewData["token"] = parameters.Token;
@@ -134,18 +141,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             if (!string.IsNullOrEmpty(parameters.Status))
                 dataList = dataList.Where(x => x.CHECK_STATUS == parameters.Status);
-            return dataList;
+            return dataList.OrderBy(x => x.RPT_SEQ);
         }
 
         public ActionResult AjaxCorrect(string qcTeacherKey, int page)
         {
             var command = new TeacherExpertiseValidatedCommand(qcTeacherKey, HttpContext.User.GetUserKey(), Request.UserHostAddress, Request.Url.Host);
-            var teacherExpertiseResult =_qcTeacherExpertiseService.ExptertiseValidated(command);
+            var teacherExpertiseResult = _qcTeacherExpertiseService.ExpertiseValidated(command);
             result.InnerResults.Add(teacherExpertiseResult);
             return Json(new { isok = true, Page = page });
         }
 
-        public ActionResult ValidateFinished(string universityKey,int page)
+        public ActionResult ValidateFinished(string universityKey, int page)
         {
             var command = new ValidateFinishedCommand(universityKey, HttpContext.User.GetUserKey(), Request.UserHostAddress, Request.Url.Host);
             var result = _qcTeacherExpertiseService.ValidateFinished(command);
@@ -157,7 +164,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             string userKey = HttpContext.User.GetUserKey();
             string CheckUniversity = GetValidateUniversityKey(userKey);
-            return Json(new { isok = true, Page = page,token= CheckUniversity });
+            return Json(new { isok = true, Page = page, token = CheckUniversity });
         }
     }
 }

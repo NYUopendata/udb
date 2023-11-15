@@ -108,7 +108,8 @@ namespace OpenData.Areas.Backend.Controllers.System
                 userTable = _sysUserService.GetAll();
             else
                 userTable = _sysUserService.GetAll(x => x.ACTIVE == Parameter.Authority);
-
+            if (Parameter.UserName!= null && Parameter.UserName.Length > 0)
+                userTable = userTable.Where(x =>x.USER_NAME.Contains(Parameter.UserName));
             if (Parameter.UserGroupList == null|| Parameter.UserGroupList.Length==0)
                 userMatchTable = _sysUserGroupMatchService.GetAll();
             else

@@ -66,17 +66,6 @@ namespace ImportExcel.UlistInputModel
         /// </summary>
         public EmploymentType EmploymentType { get; set; }
 
-        /// <summary>
-        /// 單位
-        /// </summary>
-        private string _Organ;
-
-        public string Organ
-        {
-            get { return _Organ; }
-            set { _Organ = value; }
-        }
-
         public HighestEducation HighestEducation { get; private set; }
 
         /// <summary>

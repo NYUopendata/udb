@@ -6,7 +6,7 @@
 }
 @section css
 {
-    <link href="~/Static/udata/Content/Select/bootstrap-select.css" type="text/css" rel="stylesheet">
+    <link href="~/Static/backend/Content/Select/bootstrap-select.css" type="text/css" rel="stylesheet">
 }
 @section MainContent
 {
@@ -22,7 +22,7 @@
     <div class="row" id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-    <script src="~/Static/udata/Scripts/Select/bootstrap-select.js"></script>
+    <script src="~/Static/backend/Scripts/Select/bootstrap-select.js"></script>
     <script type="text/javascript">
      $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
     $(function() {
@@ -36,9 +36,10 @@
             $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
             $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
             $('#PageSize').val($(this).data('value'));
-            if (Number.isInteger($(this).text())) {
+            if (Number.isInteger($('#PageSize').val())) {
                 AjaxPageSize();
             }
+            AjaxPageSize();
         });
 
         $(".pagination a").on("click", function (e) {

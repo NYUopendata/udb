@@ -43,7 +43,7 @@ namespace OpenData.Areas.Backend.Controllers
             if (string.IsNullOrEmpty(FileName))
                 return View("Index");
             FileName =$"{FileName}.{FileType}";
-            string Path = "Download\\OperationManual\\";
+            string Path = "Download\\staticFile\\OperationManual\\";
 
             Path = Path + FileName;
 

@@ -91,7 +91,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 case "助教":
                     return "Teaching Assistant";
                 default:
-                    return string.Empty;
+                    return value;
             }
         }
 

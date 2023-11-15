@@ -80,11 +80,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     {
                         FileName = CurrentFile.FileName;
                     }
+                    var fileSize = CurrentFile.ContentLength;
                     if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName)&& x.DATA_KEY== PrimaryKey).ToList().Count() > 0)
                         return Json(new { Success = false, message = "檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
-                    if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(3))
-                        return Json(new { Success = false, message = "上傳檔案僅限3個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
-                    if (CurrentFile.ContentLength > 2097152)
+                    if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(5))
+                        return Json(new { Success = false, message = "上傳檔案僅限5個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
+                    if (fileSize > 2097152)
                         return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
                     if (2097152 - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
                         return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
@@ -111,7 +112,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                         CurrentFilePath = Path.Combine(uploadFilePath, FileName);
                         CurrentFile.SaveAs(CurrentFilePath);
                     }
-                    AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath);
+                    AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath, fileSize);
                 }
                 return Json(new { Success = true, message = $"{FileName}已上傳成功"}, JsonRequestBehavior.AllowGet);
             }
@@ -119,23 +120,12 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             {
                 return Json(new { Success = false, message = $"{ex.InnerException}；{ex.Message }", JsonRequestBehavior.AllowGet });
             }
-
-            //if (file!=null)
-            //{
-            //    if (file.ContentLength > 0)
-            //    {
-            //    var fileName = Path.GetFileName(file.FileName);
-            //    var path = Path.Combine(Server.MapPath("~/FileUploads"), fileName);
-            //    file.SaveAs(path);
-            //    }
-            //}
-            //return RedirectToAction("Upload");
         }
 
         public void AddNewFile(ISysFileService SysFile
             , IQaOpendataStatAuditSignatureService QaOpendataStatAuditSignature
             , QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature
-            , string FileName, string FileNamePath)
+            , string FileName, string FileNamePath,int fileSize)
         {
             objQaOpendataStatAuditSignature.AUDIT_SIGNATURE_SERIAL_KEY += 1;
             objQaOpendataStatAuditSignature.HAVE_FILE = "Y";
@@ -153,6 +143,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             FileModel.FILE_ID = $"{FileModel.FILE_KEY}-SignatureFile";
             FileModel.FILE_NAME = FileName;
             FileModel.FILE_PATH = FileNamePath;
+            FileModel.FILE_SIZE = fileSize;
             FileModel.ACTIVE = "Y";
             FileModel.TRX_DATE = ISysSeqService.GetSysDateTime();
             FileModel.TRX_MODE = "AddNew";
@@ -161,7 +152,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             FileModel.LOCAL_HOST_IP = Request.UserHostAddress;
             FileModel.LOCAL_HOST_NAME = Request.Url.Host;
             result.InnerResults.Add(SysFile.Add(FileModel));
-            //return Json(new { Success = true, Page = 1 });
         }
 
         public override Result AfterConfirm(QaOpendataStatAuditSignatureViewModel obj, FormMode mode)

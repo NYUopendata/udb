@@ -66,6 +66,9 @@ namespace IP_Web.Domain.Common.Email
                     Attachment attachment = new Attachment(_emailNotification.DownloadFile);
                     mail.Attachments.Add(attachment);
                 }
+                mail.DeliveryNotificationOptions = DeliveryNotificationOptions.OnSuccess;
+                mail.Priority = MailPriority.High;
+                mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
                 try
                 {
                     SmtpClient smtpClient = new SmtpClient

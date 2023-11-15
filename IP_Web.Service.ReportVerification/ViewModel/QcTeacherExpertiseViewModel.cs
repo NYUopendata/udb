@@ -78,5 +78,7 @@ namespace IP_Web.Service.ReportVerification.ViewModel
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "是否驗證為必填欄位")]
         public string DATA_SOURCE { get; set; }
+
+        public string TrxUser { get; set; }
     }
 }

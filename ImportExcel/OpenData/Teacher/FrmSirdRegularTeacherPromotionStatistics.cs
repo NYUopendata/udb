@@ -161,7 +161,15 @@ namespace ImportExcel.OpenData.Teacher
                                 PromoionType = "AcademicWork";
                                 break;
 
-                            case "教學實務(技術報告)":
+                            case "專門著作(學術)":
+                                PromoionType = "AcademicWork-Academic";
+                                break;
+
+                            case "專門著作(教學實踐研究)":
+                                PromoionType = "AcademicWork-PedagogicalPractice";
+                                break;
+
+                            case "教學實踐研究(技術報告)":
                                 PromoionType = "Pedagogical";
                                 break;
 
@@ -169,15 +177,15 @@ namespace ImportExcel.OpenData.Teacher
                                 PromoionType = "Thesis";
                                 break;
 
-                            case "應用科技(技術報告)":
+                            case "技術研發(技術報告)":
                                 PromoionType = "AppliedTech";
                                 break;
 
-                            case "藝術作品(作品及成就)":
+                            case "文藝創作展演(作品及成就)":
                                 PromoionType = "ArtWork";
                                 break;
 
-                            case "體育成就(作品及成就)":
+                            case "體育競賽(作品及成就)":
                                 PromoionType = "Sports";
                                 break;
                         }

@@ -9,7 +9,7 @@ namespace IP_Web.Service.ReportVerification.Interface
 {
     public interface IQcTeacherExpertiseService : IService<QcTeacherExpertiseViewModel, QC_TEACHER_EXPERTISE, IQcTeacherExpertise>
     {
-        IResult ExptertiseValidated(TeacherExpertiseValidatedCommand command);
+        IResult ExpertiseValidated(TeacherExpertiseValidatedCommand command);
         IResult ValidateFinished(ValidateFinishedCommand command);
     }
 }

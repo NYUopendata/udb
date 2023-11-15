@@ -33,7 +33,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             if (value.ToLower() == "公立")
                 return "Public";
             if (value.ToLower() == "私立")
-                return "Public";
+                return "Private";
             return string.Empty;
         }
 

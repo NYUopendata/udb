@@ -201,6 +201,41 @@ namespace ImportExcel.OpenData
                         objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D24", FEE = cellValue});
                         continue;
                     }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)護理類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D25", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)衛生類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D26", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)家事類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D27", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)商業類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D28", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)農業與食品類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D29", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)餐旅類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D30", FEE = cellValue });
+                        continue;
+                    }
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("日間學制副學士班學雜費收費基準(五專後2年、二專)藝術與設計類"))
+                    {
+                        objRequirement.ClassificationList.Add(new Classification { CLASSIFICATION = "D31", FEE = cellValue });
+                        continue;
+                    }
                 }
                 #endregion Cell填值
 

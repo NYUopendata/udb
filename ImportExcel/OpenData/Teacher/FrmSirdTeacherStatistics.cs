@@ -73,8 +73,6 @@ namespace ImportExcel.OpenData
                 if (openFileDialog.FileName.Contains("技專"))
                     DataSource = "TVEDB";
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
-                //FileStream fs =  new FileStream(openFileDialog.FileName, FileMode.Open,
-                //             FileAccess.Read, FileShare.ReadWrite);
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -104,7 +102,6 @@ namespace ImportExcel.OpenData
             List<SIRD_TEACHER_STATISTICS> requirementList = new List<SIRD_TEACHER_STATISTICS>();
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -148,12 +145,6 @@ namespace ImportExcel.OpenData
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                         continue;
                     }
-                    //if (HeaderValue.Trim() == "學校名稱")
-                    //{
-                    //    objRequirement.UNIVERSITY_NAME = cellValue.ToString();
-                    //    UniName = cellValue.ToString();
-                    //    continue;
-                    //}
                     if (HeaderValue.Trim() == "姓名")
                     {
                         try
@@ -633,70 +624,10 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-                if(objRequirement.HIGHEST_DEPARTMENT.Equals("-")|| string.IsNullOrEmpty(objRequirement.HIGHEST_DEPARTMENT))
-                {
-                    Console.WriteLine($"{objRequirement.EXTERNAL_TEACHER_ID}");
-                }
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
-        }
-
-        public string CreateSql(SIRD_TEACHER_STATISTICS obj, string key)
-        {
-            string ExecuteSql = string.Format(@"INSERT INTO SIRD_TEACHER_STATISTICS
-(
-TEACHER_KEY
-,TEACHER_SERIAL_KEY
-,RPT_MST_KEY
-,DATA_SOURCE
-,UNIVERSITY_KEY
-,NAME,GENDER,BIRTH_DATE,NATION
-,POSITION,ISCED_ID,EXTERNAL_DEPARTMENT_ID,HOST_HIRES_ID,HOST_HIRES,GATHERS_HIRES_ID,GATHERS_HIRES,TEACHER_KIND
-,SUBJECT_CLASSIFICATION
-,EDU_RANK
-,CONTRACT_RANK
-,CONTRACT_ID
-,IN_OUT
-,TEMPORARILY
-,HIGHEST_BACKGROUND
-,HIGHEST_DEPARTMENT
-,HIGHEST_DEGREE
-,CLASS_HOUR
-,ELASTICITY_PAY
-,STATUS
-,ADJUNT_TEACHER_APPOINTMENT_STATUS
-,LANGUAGE_OF_TEACHING
-,QUALIFY
-,IS_BOOK,IS_MANAGER,ONLY_TEACHING_DCE,FIRST_FULL_A,HAVE_PERMANENT_JOB,IS_NATIVE
-,HAVE_DATA
-,ACTIVE
-,TRX_DATE
-,TRX_USER_KEY
-,TRX_USER_SERIAL_KEY,EXTERNAL_TEACHER_ID)
-VALUES
-('{0}','{1}','{2}','{3}'
-,'{4}',N'{5}','{6}','{7}','{8}'
-,'{9}','{10}','{11}','{12}','{13}','{14}'
-,N'{15}',N'{16}','{17}'
-,'{18}','{19}','{20}','{21}','{22}','{23}','{24}','{25}','{26}','{27}','{28}'
-,'{29}','{30}','{31}','{32}','{33}','{34}','{35}','{36}','{37}','{38}','{39}','{40}','{41}','{42}','{43}')",
-key
-, 1
-, obj.RPT_MST_KEY
-, obj.DATA_SOURCE
-, obj.UNIVERSITY_KEY
-, obj.NAME, obj.GENDER, obj.BIRTH_DATE, obj.NATION
-, obj.POSITION, obj.ISCED_ID, obj.EXTERNAL_DEPARTMENT_ID, obj.HOST_HIRES_ID, obj.HOST_HIRES, obj.GATHERS_HIRES_ID, obj.GATHERS_HIRES
-, obj.TEACHER_KIND, obj.SUBJECT_CLASSIFICATION, obj.EDU_RANK, obj.CONTRACT_RANK, obj.CONTRACT_ID, obj.IN_OUT, obj.TEMPORARILY
-, obj.HIGHEST_BACKGROUND, obj.HIGHEST_DEPARTMENT, obj.HIGHEST_DEGREE
-, obj.CLASS_HOUR, obj.ELASTICITY_PAY, obj.STATUS
-, obj.ADJUNT_TEACHER_APPOINTMENT_STATUS, obj.LANGUAGE_OF_TEACHING, obj.QUALIFY
-, obj.IS_BOOK, obj.IS_MANAGER, obj.ONLY_TEACHING_DCE, obj.FIRST_FULL_A, obj.HAVE_PERMANENT_JOB, obj.IS_NATIVE
-, 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1, obj.EXTERNAL_TEACHER_ID == null ? "N" : obj.EXTERNAL_TEACHER_ID);
-            return ExecuteSql;
         }
 
         public void Execute(IEnumerable<SIRD_TEACHER_STATISTICS> dataList)
@@ -722,10 +653,10 @@ key
                 dr["EXTERNAL_TEACHER_ID"] = data.EXTERNAL_TEACHER_ID ?? "N";
                 dr["NAME"] = data.NAME;
                 dr["GENDER"] = data.GENDER;
-                dr["BIRTH_DATE"] = data.BIRTH_DATE;
+                dr["BIRTH_DATE"] = data.BIRTH_DATE ?? "-";
                 dr["NATION"] = data.NATION;
                 dr["POSITION"] = data.POSITION;
-                dr["ISCED_ID"] = data.ISCED_ID ?? "-" ;
+                dr["ISCED_ID"] = data.ISCED_ID ?? "-";
                 dr["EXTERNAL_DEPARTMENT_ID"] = data.EXTERNAL_DEPARTMENT_ID ?? "N";
                 dr["HOST_HIRES_ID"] = data.HOST_HIRES_ID;
                 dr["HOST_HIRES"] = data.HOST_HIRES;
@@ -735,14 +666,14 @@ key
                 dr["SUBJECT_CLASSIFICATION"] = data.SUBJECT_CLASSIFICATION ?? "-";
                 dr["CONTRACT_RANK"] = data.CONTRACT_RANK;
                 dr["CONTRACT_ID"] = data.CONTRACT_ID ?? "-";
-                dr["EDU_RANK"] = data.EDU_RANK;
+                dr["EDU_RANK"] = data.EDU_RANK ?? "-";
                 dr["IN_OUT"] = data.IN_OUT;
                 dr["TEMPORARILY"] = data.TEMPORARILY ?? "-";
-                dr["HIGHEST_BACKGROUND"] = data.HIGHEST_BACKGROUND;
-                dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT??"-";
-                dr["HIGHEST_DEGREE"] = data.HIGHEST_DEGREE;
+                dr["HIGHEST_BACKGROUND"] = data.HIGHEST_BACKGROUND ?? "-";
+                dr["HIGHEST_DEPARTMENT"] = data.HIGHEST_DEPARTMENT ?? "-";
+                dr["HIGHEST_DEGREE"] = data.HIGHEST_DEGREE ?? "-";
                 dr["CLASS_HOUR"] = decimal.Parse(data.CLASS_HOUR);
-                dr["ELASTICITY_PAY"] = data.ELASTICITY_PAY;
+                dr["ELASTICITY_PAY"] = data.ELASTICITY_PAY ?? "-";
                 dr["STATUS"] = data.STATUS;
                 dr["ADJUNT_TEACHER_APPOINTMENT_STATUS"] = data.ADJUNT_TEACHER_APPOINTMENT_STATUS ?? "-";
                 dr["LANGUAGE_OF_TEACHING"] = data.LANGUAGE_OF_TEACHING ?? "-";
@@ -759,57 +690,50 @@ key
                 dr["TRX_USER_KEY"] = "Robot";
                 dr["TRX_USER_SERIAL_KEY"] = 1;
                 insertDataTable.Rows.Add(dr);
-                //lstsql.Add(CreateSql(data, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                 i++;
             }
-
             string Error = string.Empty;
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
         }
 
         private void MaxValueLengthList(IEnumerable<SIRD_TEACHER_STATISTICS> dataList)
         {
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.DATA_SOURCE)}：MaxLength={ dataList.Max(x => x.DATA_SOURCE.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.UNIVERSITY_KEY)}：MaxLength={ dataList.Max(x => x.UNIVERSITY_KEY.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_TEACHER_ID)}：MaxLength={ dataList.Max(x => x.EXTERNAL_TEACHER_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NAME)}：MaxLength={ dataList.Max(x => x.NAME?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GENDER)}：MaxLength={ dataList.Max(x => x.GENDER?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.BIRTH_DATE)}：MaxLength={ dataList.Max(x => x.BIRTH_DATE?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NATION)}：MaxLength={ dataList.Max(x => x.NATION?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.POSITION)}：MaxLength={ dataList.Max(x => x.POSITION?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ISCED_ID)}：MaxLength={ dataList.Max(x => x.ISCED_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_DEPARTMENT_ID)}：MaxLength={ dataList.Max(x => x.EXTERNAL_DEPARTMENT_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES_ID)}：MaxLength={ dataList.Max(x => x.HOST_HIRES_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES)}：MaxLength={ dataList.Max(x => x.HOST_HIRES?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES_ID)}：MaxLength={ dataList.Max(x => x.GATHERS_HIRES_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES)}：MaxLength={ dataList.Max(x => x.GATHERS_HIRES?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEACHER_KIND)}：MaxLength={ dataList.Max(x => x.TEACHER_KIND?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.SUBJECT_CLASSIFICATION)}：MaxLength={ dataList.Max(x => x.SUBJECT_CLASSIFICATION?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_RANK)}：MaxLength={ dataList.Max(x => x.CONTRACT_RANK?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_ID)}：MaxLength={ dataList.Max(x => x.CONTRACT_ID?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EDU_RANK)}：MaxLength={ dataList.Max(x => x.EDU_RANK?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IN_OUT)}：MaxLength={ dataList.Max(x => x.IN_OUT?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEMPORARILY)}：MaxLength={ dataList.Max(x => x.TEMPORARILY?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_BACKGROUND)}：MaxLength={ dataList.Max(x => x.HIGHEST_BACKGROUND?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEPARTMENT)}：MaxLength={ dataList.Max(x => x.HIGHEST_DEPARTMENT?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEGREE)}：MaxLength={ dataList.Max(x => x.HIGHEST_DEGREE?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CLASS_HOUR)}：MaxLength={ dataList.Max(x => x.CLASS_HOUR?.Length)}；Value={dataList.Max(x => x.CLASS_HOUR?.Length).Value}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ELASTICITY_PAY)}：MaxLength={ dataList.Max(x => x.ELASTICITY_PAY?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.STATUS)}：MaxLength={ dataList.Max(x => x.STATUS?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ADJUNT_TEACHER_APPOINTMENT_STATUS)}：MaxLength={ dataList.Max(x => x.ADJUNT_TEACHER_APPOINTMENT_STATUS?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.LANGUAGE_OF_TEACHING)}：MaxLength={ dataList.Max(x => x.LANGUAGE_OF_TEACHING?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.QUALIFY)}：MaxLength={ dataList.Max(x => x.QUALIFY?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_BOOK)}：MaxLength={ dataList.Max(x => x.IS_BOOK?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_MANAGER)}：MaxLength={ dataList.Max(x => x.IS_MANAGER?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ONLY_TEACHING_DCE)}：MaxLength={ dataList.Max(x => x.ONLY_TEACHING_DCE?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.FIRST_FULL_A)}：MaxLength={ dataList.Max(x => x.FIRST_FULL_A?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_NATIVE)}：MaxLength={ dataList.Max(x => x.IS_NATIVE?.Length)}");
-            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HAVE_DATA)}：MaxLength={ dataList.Max(x => x.HAVE_DATA?.Length)}");
-            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ACTIVE)}：MaxLength={ dataList.Max(x => x.ACTIVE?.Length)}");
-            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_DATE)}：MaxLength={ dataList.Max(x => x.TRX_DATE?.Length)}");
-            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_USER_KEY)}：MaxLength={ dataList.Max(x => x.TRX_USER_KEY?.Length)}");
-            //Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TRX_USER_SERIAL_KEY)}：MaxLength={ dataList.Max(x => x.TRX_USER_SERIAL_KEY.ToString()?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.DATA_SOURCE)}：MaxLength={dataList.Max(x => x.DATA_SOURCE.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.UNIVERSITY_KEY)}：MaxLength={dataList.Max(x => x.UNIVERSITY_KEY.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_TEACHER_ID)}：MaxLength={dataList.Max(x => x.EXTERNAL_TEACHER_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NAME)}：MaxLength={dataList.Max(x => x.NAME?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GENDER)}：MaxLength={dataList.Max(x => x.GENDER?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.BIRTH_DATE)}：MaxLength={dataList.Max(x => x.BIRTH_DATE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.NATION)}：MaxLength={dataList.Max(x => x.NATION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.POSITION)}：MaxLength={dataList.Max(x => x.POSITION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ISCED_ID)}：MaxLength={dataList.Max(x => x.ISCED_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EXTERNAL_DEPARTMENT_ID)}：MaxLength={dataList.Max(x => x.EXTERNAL_DEPARTMENT_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES_ID)}：MaxLength={dataList.Max(x => x.HOST_HIRES_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HOST_HIRES)}：MaxLength={dataList.Max(x => x.HOST_HIRES?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES_ID)}：MaxLength={dataList.Max(x => x.GATHERS_HIRES_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.GATHERS_HIRES)}：MaxLength={dataList.Max(x => x.GATHERS_HIRES?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEACHER_KIND)}：MaxLength={dataList.Max(x => x.TEACHER_KIND?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.SUBJECT_CLASSIFICATION)}：MaxLength={dataList.Max(x => x.SUBJECT_CLASSIFICATION?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_RANK)}：MaxLength={dataList.Max(x => x.CONTRACT_RANK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CONTRACT_ID)}：MaxLength={dataList.Max(x => x.CONTRACT_ID?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.EDU_RANK)}：MaxLength={dataList.Max(x => x.EDU_RANK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IN_OUT)}：MaxLength={dataList.Max(x => x.IN_OUT?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.TEMPORARILY)}：MaxLength={dataList.Max(x => x.TEMPORARILY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_BACKGROUND)}：MaxLength={dataList.Max(x => x.HIGHEST_BACKGROUND?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEPARTMENT)}：MaxLength={dataList.Max(x => x.HIGHEST_DEPARTMENT?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HIGHEST_DEGREE)}：MaxLength={dataList.Max(x => x.HIGHEST_DEGREE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.CLASS_HOUR)}：MaxLength={dataList.Max(x => x.CLASS_HOUR?.Length)}；Value={dataList.Max(x => x.CLASS_HOUR?.Length).Value}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ELASTICITY_PAY)}：MaxLength={dataList.Max(x => x.ELASTICITY_PAY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.STATUS)}：MaxLength={dataList.Max(x => x.STATUS?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ADJUNT_TEACHER_APPOINTMENT_STATUS)}：MaxLength={dataList.Max(x => x.ADJUNT_TEACHER_APPOINTMENT_STATUS?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.LANGUAGE_OF_TEACHING)}：MaxLength={dataList.Max(x => x.LANGUAGE_OF_TEACHING?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.QUALIFY)}：MaxLength={dataList.Max(x => x.QUALIFY?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_BOOK)}：MaxLength={dataList.Max(x => x.IS_BOOK?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_MANAGER)}：MaxLength={dataList.Max(x => x.IS_MANAGER?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.ONLY_TEACHING_DCE)}：MaxLength={dataList.Max(x => x.ONLY_TEACHING_DCE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.FIRST_FULL_A)}：MaxLength={dataList.Max(x => x.FIRST_FULL_A?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.IS_NATIVE)}：MaxLength={dataList.Max(x => x.IS_NATIVE?.Length)}");
+            Console.WriteLine($"{nameof(SIRD_TEACHER_STATISTICS.HAVE_DATA)}：MaxLength={dataList.Max(x => x.HAVE_DATA?.Length)}");
         }
 
         public DataTable Data()

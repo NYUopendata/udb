@@ -13,22 +13,24 @@ using IP_Web.Domain.ReportVerification.Interface;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
+using IP_Web.Service.System.Interface;
 
 namespace OpenData.Areas.Backend.Controllers.Verification
 {
     [Authorize]
     public class QcTExpertiseErrorController : DetailBaseController<QcTExpertiseErrorViewModel, QCT_EXPERTISE_ERROR, IQcTExpertiseError>
     {
-        private readonly IQcTExpertiseErrorService _qcTExpertiseErrorService;
         private readonly IQcTeacherExpertiseService _qcTeacherExpertiseService;
+        private readonly ISysSequenceService _seq;
 
         public QcTExpertiseErrorController(
             IQcTExpertiseErrorService qcTExpertiseErrorService
-            , IQcTeacherExpertiseService qcTeacherExpertiseService)
+            , IQcTeacherExpertiseService qcTeacherExpertiseService,
+            ISysSequenceService seq)
             : base(qcTExpertiseErrorService)
         {
-            _qcTExpertiseErrorService = qcTExpertiseErrorService;
             _qcTeacherExpertiseService = qcTeacherExpertiseService;
+            _seq = seq;
             FormModel.FormName = "學術專長錯誤項目設定";
             FormModel.ControllerName = "QcTExpertiseError";
             FormModel.DisplayForm = "_QcTExpertiseErrorList";
@@ -52,6 +54,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             objTeacherExpertise.QC_TEACHER_SERIAL_KEY += 1;
             objTeacherExpertise.CHECK_STATUS = "Y";
             objTeacherExpertise.TRX_MODE = "Modify";
+            objTeacherExpertise.TRX_DATE = _seq.GetSysDateTime();
             objTeacherExpertise.TRX_USER_KEY = HttpContext.User.GetUserKey();
             objTeacherExpertise.LOCAL_HOST_IP = Request.UserHostAddress;
             objTeacherExpertise.LOCAL_HOST_NAME = Request.Url.Host;

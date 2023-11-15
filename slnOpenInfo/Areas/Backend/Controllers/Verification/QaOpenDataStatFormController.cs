@@ -185,7 +185,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     return PartialView("_MessageBox", result);
             }
             var universityName = previewList.FirstOrDefault().AuditResult.Count == 0 ? "" : previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName;
-            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(110, universityName, "110年12月20日(一)下午16時", previewList);
+            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(111,universityName, "111年12月22日(四)下午17時", previewList);
             return View("_QaOpenDataStatFormPreview", auditResultViewModel);
         }
 

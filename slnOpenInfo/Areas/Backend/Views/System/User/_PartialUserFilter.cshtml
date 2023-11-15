@@ -28,6 +28,15 @@
             </div>
         </div>
         <hr />
+      
+        <div class="form-group">
+            <label class="control-label col-sm-2" for="userName">使用者名稱：</label>
+            <div class="col-sm-4">
+                <input class="form-control text-box single-line" id="userName" type="text" value="" />
+            </div>
+        </div>
+        <hr />
+
         <div class="form-group">
             <div class="col-sm-10 pull-right">
                 <div class="submit">
@@ -44,9 +53,11 @@
             var authority = $('#ddlauthorityList').selectpicker('val');
             var userGroupList = $('#ddluserGroupList').selectpicker('val');
             var pageSize = $("#PageSize").val();
+            var userName = $('#userName').val();
             parameters = JSON.stringify({
                  Authority: authority
                 , UserGroupList: userGroupList
+                , UserName: userName
                 , PageSize: 10
                 , PageNumber: pagenumber
             });

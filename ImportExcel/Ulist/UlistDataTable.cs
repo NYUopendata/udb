@@ -265,11 +265,8 @@ namespace ImportExcel.Ulist
             obj.Columns.Add("DET_WRONG_SERIAL_KEY", typeof(int));
             obj.Columns.Add("DATA_SOURCE");
             obj.Columns.Add("CUSTOMIEZ_UNIVERSITY_ID");
-            
             obj.Columns.Add("CUSTOMIEZ_COLLEGE_ID");
-            
             obj.Columns.Add("CUSTOMIEZ_DEPARTMENT_ID");
-            
             obj.Columns.Add("DEP_DET_ID");
             obj.Columns.Add("DEP_CLASS_NAME");
             obj.Columns.Add("DEP_DET_NAME");
@@ -318,8 +315,8 @@ namespace ImportExcel.Ulist
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
-            obj.Columns.Add("additional");
-            obj.Columns.Add("schoolsystemtype");
+            obj.Columns.Add("Additional");
+            obj.Columns.Add("SchoolSystemType");
             dc.AutoIncrement = true;
             return obj;
         }

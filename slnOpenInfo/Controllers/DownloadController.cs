@@ -81,7 +81,7 @@ namespace OpenData.Controllers
             var filename = $"{ IPContext.SBR_REPORT_DISPLAY.Where(x => x.REPORT_ID.Equals(ReportID)).Select(x => x.REPORT_NAME).FirstOrDefault() }.{ FileType}";
             ViewData["fileName"] = filename;
             
-            string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile\";
+            string filepath = AppDomain.CurrentDomain.BaseDirectory + $@"Download\staticFile";
             string FiletypeRegex = "(xlsx)|(csv)|(ods)";
 
             if (Regex.IsMatch(FileType, FiletypeRegex))
@@ -92,7 +92,7 @@ namespace OpenData.Controllers
                 string contentType = MimeMapping.GetMimeMapping(file);
 
                 if (!System.IO.File.Exists(file))
-                    return Content("檔案不存在，請與管理者連絡確認");
+                    return Content($"檔案不存在，請與管理者連絡確認{file}");
                 else
                     return File(file, contentType, filename);
 

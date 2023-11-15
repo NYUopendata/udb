@@ -36,9 +36,13 @@ namespace ImportExcel.Ulist
             foreach(var user in lists)
             {
                 
-                userService.PermissionReset(user.Id,"auto","auto");
-                //if(user.Id== "PrivateTest")
-                //    userService.SendPasswordMail(user.Id);
+                
+                if(user.UniversityName.Contains("空中")==false || user.UniversityName.Contains("測試")==false)
+                {
+                    userService.PermissionReset(user.Id, "auto", "auto");
+                    //if (user.Id == "PrivateTest")
+                    userService.SendPasswordMail(user.Id);
+                }
             }
             return true;
         }

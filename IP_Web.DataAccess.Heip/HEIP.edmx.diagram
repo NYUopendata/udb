@@ -77,9 +77,7 @@
         <EntityTypeShape EntityType="HEIPModel.STAT_ISCED" Width="1.5" PointX="25.375" PointY="42.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" Width="1.5" PointX="31.375" PointY="42.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW" Width="1.5" PointX="17.375" PointY="43.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW" Width="1.5" PointX="27.375" PointY="44.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW" Width="1.5" PointX="43.375" PointY="19.75" />
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW" Width="1.5" PointX="13.375" PointY="43.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW" Width="1.5" PointX="43.375" PointY="13.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW" Width="1.5" PointX="43.375" PointY="7.75" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW" Width="1.5" PointX="45.375" PointY="0.75" />

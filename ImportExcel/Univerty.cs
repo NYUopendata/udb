@@ -446,8 +446,8 @@ namespace ImportExcel
 
         public void AddSystem(SchoolSystem system)
         {
-            if (_systemList.Any(x => x.CUSTOMIEZ_SYSTEM_ID == system.CUSTOMIEZ_SYSTEM_ID
-             && x.Class_Name==system.Class_Name)==false)
+            //if (_systemList.Any(x => x.System_id == system.System_id
+            // && x.Class_Name==system.Class_Name)==false)
                 _systemList.Add(system);
         }
 

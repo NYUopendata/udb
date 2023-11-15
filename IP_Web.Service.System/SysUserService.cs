@@ -137,6 +137,7 @@ namespace IP_Web.Service.System
             AccountNotify PasswordNotify = new AccountNotify(
             new ContactInfo
             {
+             
                 JobTitle = objUser.JOB_TITLE,
                 Name = objUser.USER_NAME,
                 Subject = "大專校院校務資訊公開帳號通知",
@@ -144,7 +145,9 @@ namespace IP_Web.Service.System
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL.Trim(),
             });
-            PasswordNotify.ExpirationDate = "110年12月13日至110年12月20日下午16時";
+            if(string.IsNullOrEmpty(PasswordNotify.To))
+                PasswordNotify.To = "opendata@yuntech.edu.tw";
+            PasswordNotify.ExpirationDate = "111年12月12日至111年12月22日下午17時";
             return PasswordNotify;
         }
 
@@ -218,8 +221,10 @@ namespace IP_Web.Service.System
             objUser.USER_SERIAL_KEY++;
             objUser.PASSWORD = Password.EncryptPassWordSha256(PassWord);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
-            objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
-            objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
+            var ip = HttpContext.Current==null?"127.0.0.1": HttpContext.Current.Request.UserHostAddress;
+            objUser.LOCAL_HOST_IP = ip;
+            var hostName = HttpContext.Current == null ? "auto" : HttpContext.Current.Request.Url.Host;
+            objUser.LOCAL_HOST_NAME = hostName;
             objUser.ERROR_TIMES = 0;
             objUser.ACTIVE = "Y";
             return base.Update(objUser).Success;

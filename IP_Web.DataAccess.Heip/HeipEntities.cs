@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.DataAccess.Heip
 {
-    public partial class HEIPEntities
+    public partial class HEIPEntities 
     {
         public HEIPEntities(bool SetConfiguration) : base("name=HEIPEntities")
         {
@@ -17,7 +17,7 @@ namespace IP_Web.DataAccess.Heip
                 this.Configuration.AutoDetectChangesEnabled = false;
                 //產生Proxy object，用來處理關聯式資料消極式載入 Lazy Loading
                 this.Configuration.ProxyCreationEnabled = false;
-                //消極式載入
+                //消極式載入 
                 this.Configuration.LazyLoadingEnabled = false;
             }
         }

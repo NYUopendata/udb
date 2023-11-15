@@ -15,11 +15,8 @@ namespace IP_Web.DataAccess.IP
         public static IPEntities CurrentClient
         {
             get
-            {
-                //if (cClient == null)
-                //{
-                _Client = new IPEntities();
-                //}
+            {               
+                _Client = new IPEntities();               
                 return _Client;
             }
         }

@@ -36,6 +36,5 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> Other { get; set; }
         public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
-        public int seq { get; set; }
     }
 }

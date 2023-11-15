@@ -150,8 +150,8 @@ namespace ExportExcel
 			};
 
 			//var Exportpath = @"\\140.125.235.232\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\資訊公開\107年度\107.10期核章總表(更新時間：20181219)\10702";
-			var configPath = ConfigurationSettings.AppSettings["ExportPath"];
-			var Exportpath = $@"{configPath}\核章總表\{DateTime.Now.Year}";
+			var configPath = ConfigurationSettings.AppSettings["ExportVerifyPath"];
+			var Exportpath = $@"{configPath}";
 			var Logpath = Exportpath + @"\Log";
 			//var Exportpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\2020";			
 			//var Logpath = @"\\140.125.235.233\OpenInfo\03_每年檢核用\test\Log";
@@ -193,9 +193,9 @@ namespace ExportExcel
                 if (item.UNIVERSITY_TYPE != null)
                 {
                     if (item.UNIVERSITY_TYPE.Equals("Reg") || item.UNIVERSITY_TYPE.Equals("Rel"))
-                        path = Exportpath + @"\高教";
+                        path = Exportpath + @"\157間彙整總表\高教";
                     if (item.UNIVERSITY_TYPE.Equals("Tech"))
-                        path = Exportpath + @"\技職";
+                        path = Exportpath + @"\157間彙整總表\技職";
                 }
 				folder = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
 				tableName = item.STAT_UNIVERSITY_ID + "-" + item.UNIVERSITY_CHT_NAME;
@@ -208,7 +208,7 @@ namespace ExportExcel
                 ExcelObject.GemboxeExportExcel.WriteLogFile(path + "：" + item.UNIVERSITY_TYPE+""+ item.UNIVERSITY_CHT_NAME, Logpath);
               
 			}
-			ExportFile = ExcelObject.GemboxeExportExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "00_總表", Exportpath);
+			ExportFile = ExcelObject.GemboxeExportExcel.EntityToExcel(FilterData.OrderBy(x => x.STAT_UNIVERSITY_ID), ReportHeader, ReportColumn, "檢核總表", "總表", Exportpath);
 
 			System.Windows.MessageBox.Show("匯出完成");
 		}

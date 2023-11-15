@@ -36,6 +36,7 @@ namespace ImportExcel.OpenData
         private bool IsTest = false;
         private Stopwatch timer;
         private string ErrorPath;
+
         public FrmSirdTeacherResearchSponsor()
         {
             InitializeComponent();
@@ -101,6 +102,7 @@ namespace ImportExcel.OpenData
                     }
                     catch (Exception ex)
                     {
+                        Console.WriteLine(ex.Message);
                     }
                 }
                 timer.Stop();
@@ -126,15 +128,18 @@ namespace ImportExcel.OpenData
                 if (row.RowNum.Equals(0))
                     continue;
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
+
                 #region Cell填值
+
                 fileColumnMapping.CreateDataFormFile(contentHeader, row.Cells.Select(x => x.ToString()).ToArray());
+
                 #endregion Cell填值
+
                 //requirementList.Add(objRequirement);
             }
             Console.WriteLine($"file datas have readed  {timer.ElapsedMilliseconds}ms");
             report.AddDataRowRange(fileColumnMapping.DataList);
             Console.WriteLine($"file datas are validate begin  {timer.ElapsedMilliseconds}ms");
-
 
             Console.WriteLine($"file datas have validated   {timer.ElapsedMilliseconds}ms");
             Console.WriteLine($"datas start insert into datatable  {timer.ElapsedMilliseconds}ms");

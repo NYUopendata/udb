@@ -13,5 +13,7 @@ namespace IP_Web.Service.System.PageParameter
 
         public string[] UserGroupList { get; set; }
 
+
+        public string UserName { get; set; }
     }
 }
