@@ -1,12 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
-using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.Queries;
 using Infrastructure.Shared.Fake;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace Infrastructure.Shared.Primitive
@@ -14,13 +9,14 @@ namespace Infrastructure.Shared.Primitive
     public class UniversityInfo_Spec
     {
         private IUniversityQueryService _universityQueryService;
+
         public UniversityInfo_Spec()
         {
             _universityQueryService = new FakeUniversityQueryService();
         }
 
         [Fact]
-        [Trait("university","new")]
+        [Trait("university", "new")]
         public void Test_new_university()
         {
             string universityId = "0001";
@@ -37,7 +33,7 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("university","no_university")]
+        [Trait("university", "no_university")]
         public void Test_no_university()
         {
             var noUniversity = UniversityInfo.NoUniversity();
@@ -48,11 +44,11 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("university","not_exists")]
+        [Trait("university", "not_exists")]
         public void Test_error_when_id_does_not_exists()
         {
             var university = UniversityInfo.FromString("0002", _universityQueryService);
-            var error=university.Validate();
+            var error = university.Validate();
             var message = error.FirstOrDefault().Message;
 
             Assert.True(error.Count() > 0);
@@ -60,7 +56,7 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("university","old_university")]
+        [Trait("university", "old_university")]
         public void Test_error_when_id_was_old()
         {
             var university = UniversityInfo.FromString("0038", _universityQueryService);

@@ -1,39 +1,35 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Principal;
 using System.Text.RegularExpressions;
-using System.Web;
 using Infrastructure.File.Interface;
 using Infrastructure.FileReader;
-using IP_Web.DataAccess.Heip;
-using IP_Web.Domain.Entities.Report;
-using IP_Web.Domain.Entities.ReportDefinition;
-using IP_Web.Domain.Repository.Interface;
 using IP_Web.Domain.Student.OpenData;
 using IP_Web.Domain.Student.OpenData.Interface;
 using IP_Web.Domain.Student.ServiceLayer;
-using IP_Web.Domain.Student.ServiceLayer.Interface;
 using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
-using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Interface;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenInfoUnitTest.Infrastructure;
-
 
 namespace OpenInfoIntegrationTest
 {
     [TestClass]
     public class StudentUnitTest
     {
-      
         private string SystemName { get; set; }
+        private readonly ISirdCollegeGrandPeople _sirdCollegeGrand;
+        private readonly SirdCollegeGrandPeopleDefinitionCollection _sirdCollegeGrandPeopleDefinitionCollection;
+        private readonly IReportDisplayFormService _reportDisplayFormService;
 
         public StudentUnitTest()
         {
             new Initial().VirtualContext();
-            //new Initial().Service();     
+            ISirdCollegeGrandPeople _sirdCollegeGrand = new SirdCollegeGrandPeople();
+            _sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
+            _reportDisplayFormService = new ReportDisplayFormService();
+            //new Initial().Service();
         }
 
         /// <summary>
@@ -43,18 +39,19 @@ namespace OpenInfoIntegrationTest
         public void SirdCollegeGrandPeopleCheckSystem()
         {
             //學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)
-            //Arrang            
+            //Arrang
             SystemName = "二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專";
             string[] checkSystem = SystemName.Split('、');
-            ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
-            SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
             //Act
-            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).GetAll()
+            var Actual = new SirdCollegeGrandPeopleService(
+                _sirdCollegeGrand,
+                _reportDisplayFormService,
+                _sirdCollegeGrandPeopleDefinitionCollection)
+                .GetAll()
                .Any(x => !checkSystem.Contains(x.SYSTEM_NAME));
             //Assert
             Assert.IsFalse(Actual);
-
         }
 
         /// <summary>
@@ -68,14 +65,18 @@ namespace OpenInfoIntegrationTest
                 "畢業總人數-小計",  "畢業總人數-男",  "畢業總人數-女"})]
         public void SirdCollegeGrandPeopleCheckExportHearder(string[] checkdata)
         {
-            //Arrang  
+            //Arrang
             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
             //Act
-            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetHeader("",true);
+            var Actual = new SirdCollegeGrandPeopleService(
+                _sirdCollegeGrand,
+                _reportDisplayFormService,
+                _sirdCollegeGrandPeopleDefinitionCollection)
+                .ExportSheetHeader("", true);
 
-            //Assert       
+            //Assert
             for (int i = 0; i < checkdata.Count(); i++)
                 Assert.AreEqual(checkdata[i], Actual[i]);
         }
@@ -85,41 +86,43 @@ namespace OpenInfoIntegrationTest
                 "DEPARTMENT_GROUP","DEGREE_CHINESE_NAME","DEGREE_ENGLISH_NAME","DEGREE_ENGLISH_SHORT_NAME","GRADUATION_TOTAL_COUNT","GRADUATION_MALE_COUNT","GRADUATION_FEMALE_COUNT"})]
         public void SirdCollegeGrandPeopleCheckExportColumn(string[] checkdata)
         {
-            //Arrang  
+            //Arrang
             ISirdCollegeGrandPeople sirdCollegeGrand = new SirdCollegeGrandPeople();
             SirdCollegeGrandPeopleDefinitionCollection sirdCollegeGrandPeopleDefinitionCollection = new SirdCollegeGrandPeopleDefinitionCollection();
 
             //Act
-            var Actual = new SirdCollegeGrandPeopleService(sirdCollegeGrand, sirdCollegeGrandPeopleDefinitionCollection).ExportSheetColumn(true);
+            var Actual = new SirdCollegeGrandPeopleService(
+                _sirdCollegeGrand,
+                _reportDisplayFormService,
+                _sirdCollegeGrandPeopleDefinitionCollection)
+                .ExportSheetColumn(true);
 
-            //Assert       
+            //Assert
             for (int i = 0; i < checkdata.Count(); i++)
                 Assert.AreEqual(checkdata[i], Actual[i]);
         }
-               
-
-       
 
         [TestMethod]
-        [DataRow(new int[] { 0, 0, 0, 0, 0, 0, 149911,69142,80769,412,131,281,212,74,138})]
-        //[DynamicData(nameof(StatGraduateStudentReaderDBCount))]
+        [DataRow(new int[] { 0, 0, 0, 0, 0, 0, 149911, 69142, 80769, 412, 131, 281, 212, 74, 138 })]
         public void StatGraduateStudentReaderCsv(int[] countArray)
-        {       
-            IReportReader report = new ReportReader();          
+        {
+            IReportReader report = new ReportReader();
 
             string filePath = @"C:\01_Code\IP_Web.Git\OpenInfoUnitTest\FileDirectory\";
             filePath = Path.Combine(filePath + "Stu2-1.csv");
-            string[] sourceHeader = File.ReadAllLines(filePath).First().Split(',');
+            string[] sourceHeader = File
+                .ReadAllLines(filePath)
+                .First()
+                .Split(',');
 
             var data = File.ReadAllLines(filePath).Skip(1).Select(row => Regex.Split(row, ",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)"));
-            var selectHeader = new string[] { 
+            var selectHeader = new string[] {
                 "畢業生數-男","畢業生數-女",
                 "畢業生取得輔系資格人數-男","畢業生取得輔系資格人數-女",
                 "畢業生取得雙主修資格人數-男","畢業生取得雙主修資格人數-女"
                 };
 
             var ColumnsCountList = report.GetColumnSum(selectHeader, filePath);
-
 
             foreach (var selectColumn in selectHeader)
             {
@@ -135,10 +138,6 @@ namespace OpenInfoIntegrationTest
                 Assert.AreEqual(countArray[headerArrayNumber], sumColumn);
                 // Console.WriteLine(string.Format("{0}(sum)：{1}", selectColumn, sumColumn));
             }
-
-         
         }
-
     }
-    
 }

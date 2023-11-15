@@ -1,6 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Student.Shared;
 using ImportExcel.Queries;
 using Infrastructure.Shared.Fake;
+using IP_Web.Domain.System;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,13 +14,14 @@ namespace Infrastructure.Shared.Primitive
     public class EduSystem_Spec
     {
         private IEduSystemQueryService _eduSystemQuerySerivce;
+
         public EduSystem_Spec()
         {
             _eduSystemQuerySerivce = new FakeEduSystemQueryService();
         }
 
         [Fact]
-        [Trait("edusystem","new_edusystem_by_id")]
+        [Trait("edusystem", "new_edusystem_by_id")]
         public void Test_new_edusystem_by_id()
         {
             string eduSystemId = "RB1";
@@ -32,7 +34,7 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("edusystem","new_edusystem_by_name")]
+        [Trait("edusystem", "new_edusystem_by_name")]
         public void Test_new_edusystem_by_name()
         {
             string eduSystemName = "學士班";
@@ -45,7 +47,7 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("edusystem","no_edusystem")]
+        [Trait("edusystem", "no_edusystem")]
         public void Test_no_edusystem()
         {
             var edu = EduSystem.NoEduSystem();
@@ -57,7 +59,7 @@ namespace Infrastructure.Shared.Primitive
         }
 
         [Fact]
-        [Trait("edusystem","edusystem_not_exists")]
+        [Trait("edusystem", "edusystem_not_exists")]
         public void Test_error_when_edusystem_key_was_null()
         {
             string fakeEduSystemId = "RD10";
@@ -67,7 +69,7 @@ namespace Infrastructure.Shared.Primitive
             var error = edu.Validate();
             var message = error.FirstOrDefault().Message;
 
-            Assert.True(error.Count()>0);
+            Assert.True(error.Count() > 0);
             Assert.Contains("查無此學制資料", message);
         }
     }

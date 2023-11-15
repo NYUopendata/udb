@@ -19,7 +19,7 @@ namespace Ulist.UnitTests.Primitive
 
             var phone = Telecom.FromString(area_number, number, extension);
 
-            var errors=phone.Validate();
+            var errors = phone.Validate();
 
             Assert.NotNull(phone);
             Assert.True(errors.Count() == 0);
@@ -96,11 +96,9 @@ namespace Ulist.UnitTests.Primitive
         [InlineData("07", "8012008", "無分機號碼", true)]
         [InlineData("07", "3121101", "無分機號碼", true)]
         [InlineData("07", "6577711", "無分機號碼", true)]
-        public void Test_error_when_wrong_phone_format(string areaNumber,string number,string extension,bool result)
+        public void Test_error_when_wrong_phone_format(string areaNumber, string number, string extension, bool result)
         {
-            var phone = Telecom.FromString(areaNumber, number, extension);
-
-            var isCorrect = phone.IsCorrectFormat();
+            var isCorrect = Telecom.IsCorrectFormat(areaNumber, number);
 
             Assert.Equal(result, isCorrect);
         }

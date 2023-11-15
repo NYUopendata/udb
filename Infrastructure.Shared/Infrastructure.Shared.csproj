@@ -84,6 +84,10 @@
       <Project>{693BF86D-6EB2-4681-B3BB-81BD24ECAA56}</Project>
       <Name>ImportExcel</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
+      <Project>{BE47FB33-F35C-47FD-81B4-C0771B100D53}</Project>
+      <Name>IP_Web.Domain.System</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

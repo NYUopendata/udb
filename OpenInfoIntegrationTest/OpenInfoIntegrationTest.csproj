@@ -93,6 +93,10 @@
       <Project>{0BC450FA-76F7-4206-8A9A-CD5FCAF55689}</Project>
       <Name>IP_Web.Domain.Student</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87E5C060-8968-44E1-8117-40F646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />

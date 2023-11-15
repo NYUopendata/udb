@@ -127,7 +127,8 @@ namespace ImportExcel.OpenData.School
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UniversityId = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
+                        objRequirement.UniversityKey = Public.GetUniversityKey(
+                            objRequirement.UniversityId.ToString());
                     }
                     //課程資訊公開：COURSE
                     //採購案件公告：PURCHASE

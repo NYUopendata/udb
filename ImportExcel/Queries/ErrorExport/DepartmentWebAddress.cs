@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.Queries.ErrorExport
 {
-    public class DepartmentWebAddress : AbstractErrorItem<DepartmentWebAddressViewModel>
+    public class DepartmentWebAddressError : AbstractErrorItem<DepartmentWebAddressViewModel>
     {
         public override string[] Headers => new string[] { "校庫學校唯一識別碼","學校代碼", "學校名稱", "校庫學院唯一識別碼", "學院名稱",
             "校庫學系唯一識別碼", "學系代碼", "學系名稱", "學系網址", "可存取","錯誤原因","來源資料表" };

@@ -16,8 +16,10 @@ namespace Ulist.UnitTests.Entities
             string externalId = "0001";
             string name = "測試";
 
-            var organization = Organization.CreateNew(externalId,name);
-        }
+            var organization = Organization.CreateNew(externalId, name);
 
+            Assert.Equal(externalId, organization.CUSTOMIEZ_UNIVERSITY_ID);
+            Assert.Equal(name, organization.Univerty_Name);
+        }
     }
 }

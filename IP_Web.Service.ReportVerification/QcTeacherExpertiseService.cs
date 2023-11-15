@@ -58,8 +58,8 @@ namespace IP_Web.Service.ReportVerification
                              join swip in db.SWIP_ENTITY on sqcm.UNIVERSITY_KEY equals swip.ENTITY_KEY
                              where U.ACTIVE.Equals("N")
                              && swip.ENTITY_STATUS.Equals("QC")
-                             && p.YEAR.Equals(112)
-                             && Qct.CHECK_STATUS.Equals("N")
+                             //&& p.YEAR.Equals(112)
+                             //&& Qct.CHECK_STATUS.Equals("N")
                              && T.ACTIVE.Equals("N") && T.TEACHER_TYPE.Equals("Teacher")
                              orderby U.UNIVERSITY_ID, Qct.UNIT_NAME
                              select new QcTeacherExpertiseViewModel()
@@ -78,7 +78,7 @@ namespace IP_Web.Service.ReportVerification
                                  EXPERTISE = T.EXPERTISE,
                                  HIS_EXPERTISE = Qct.HIS_EXPERTISE,
                                  CHECK_STATUS = Qct.CHECK_STATUS,
-                                 TrxUser= sqcm.TRX_USER_KEY
+                                 TrxUser = sqcm.TRX_USER_KEY
                              })
                              .OrderBy(x => x.UNIVERSITY_ID).AsNoTracking();
                 resultTable = query.ToList();

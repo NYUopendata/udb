@@ -636,7 +636,7 @@ namespace ImportExcel
         private bool WebSiteIsValid(string website)
         {
             if (!string.IsNullOrEmpty(website))
-                if (website.Equals("無")) return true;
+                if (website.Contains("無")) return true;
                 else
                     return Uri.TryCreate(website, UriKind.Absolute, out Uri result);
             else

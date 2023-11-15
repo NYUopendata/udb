@@ -36,6 +36,7 @@ namespace ImportExcel.Ulist
         {
             InitializeComponent();
         }
+
         public FrmWebAddressError(string strGet)
         {
             InitializeComponent();
@@ -65,10 +66,12 @@ namespace ImportExcel.Ulist
                             var universityWebAddressError = ulistQueries.GetUniversityWebAddressError(university.UniversityKey, university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, universityWebAddressError);
                             break;
+
                         case "學系網址連結無效":
                             var departmentWebAddress = ulistQueries.GetDepartmentWebAddress(university.UniversityKey, university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, departmentWebAddress);
                             break;
+
                         case "行政單位及各類中心網址連結無效":
                             var unitWebAddressError = ulistQueries.GetUnitWebAddressError(university.UniversityKey, university.UniversityType);
                             CreateErrorSheet(ref wb, sheetName, unitWebAddressError);
@@ -88,32 +91,33 @@ namespace ImportExcel.Ulist
                 switch (university.UniversityType)
                 {
                     case "Tech":
-                        notification = new TechUlistErrorNotify(new ContactInfo
+                        notification = new UlistErrorNotify(new ContactInfo
                         {
                             JobTitle = "",
                             Name = user.Name,
-                            Subject = "大專校院一覽表針對【學校網址】檢核疑義通知",
+                            Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
                             Email = user.Email
-                        })
+                        }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "112年11月20日")
                         {
-                            To = "heipuser@yuntech.edu.tw",
-                            CC = "heipuser@yuntech.edu.tw",
+                            To = "opendata@yuntech.edu.tw",
+                            CC = "opendata@yuntech.edu.tw",
                             DownloadFile = filePath
                         };
                         break;
+
                     default:
-                        notification = new HedbUlistErrorNotify(new ContactInfo
+                        notification = new UlistErrorNotify(new ContactInfo
                         {
                             JobTitle = "",
                             Name = user.Name,
-                            Subject = "大專校院一覽表針對【學校網址】檢核疑義通知",
+                            Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
                             Email = user.Email
-                        })
+                        }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "112年11月20日下午5時止")
                         {
-                            To = "heipuser@yuntech.edu.tw",
-                            CC = "heipuser@yuntech.edu.tw",
+                            To = "opendata@yuntech.edu.tw",
+                            CC = "opendata@yuntech.edu.tw",
                             DownloadFile = filePath
                         };
                         break;
@@ -154,7 +158,6 @@ namespace ImportExcel.Ulist
                 dataRowIndex++;
             }
         }
-
 
         public void SqlExecute(DataTable data)
         {

@@ -14,11 +14,10 @@ namespace ImportExcel.Queries.ErrorExport
 
         private List<TViewModel> _rows;
 
-        public AbstractErrorItem()
-        {
-            _rows = new List<TViewModel>();
-        }
+        protected AbstractErrorItem() => _rows = new List<TViewModel>();
 
         public void AddError(TViewModel model) => _rows.Add(model);
+
+        public void AddErrors(IEnumerable<TViewModel> models) => _rows.AddRange(models);
     }
 }

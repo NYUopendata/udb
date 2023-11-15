@@ -58,11 +58,11 @@ namespace ImportExcel.OpenData.SystemSetting
             {
                 bool isDifferent = false;
                 SysUserViewModel selectedUser = userServier.GetAll(x => x.ORGAN_ID.Equals(user.ORGAN_ID)).FirstOrDefault();
-                if (selectedUser.USER_ID != user.USER_ID) isDifferent=true ;
+                if (selectedUser.USER_ID != user.USER_ID) isDifferent = true;
                 if (selectedUser.E_MAIL != user.E_MAIL) isDifferent = true;
                 if (selectedUser.TELEPHONE != user.TELEPHONE) isDifferent = true;
                 if (selectedUser.EXTENSION != user.EXTENSION) isDifferent = true;
-                if(isDifferent)
+                if (isDifferent)
                 {
                     selectedUser.USER_SERIAL_KEY = selectedUser.USER_SERIAL_KEY + 1;
                     selectedUser.USER_ID = user.USER_ID;
@@ -70,14 +70,14 @@ namespace ImportExcel.OpenData.SystemSetting
                     selectedUser.EXTENSION = user.EXTENSION;
                     selectedUser.E_MAIL = user.E_MAIL;
                     selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress();
-                    selectedUser.TRX_DATE = Seq.GetSysDateTime(); ;
+                    selectedUser.TRX_DATE = Seq.GetSysDateTime();
                     selectedUser.TRX_USER_KEY = "Robot";
                     selectedUser.TRX_USER_SERIAL_KEY = 1;
                     selectedUser.TRX_MODE = "Modify";
                     selectedUser.LOCAL_HOST_IP = FrmRptQueryImport.GetLocalIPAddress(); ;
                     selectedUser.LOCAL_HOST_NAME = Dns.GetHostName();
                     userServier.Update(selectedUser);
-                    Console.WriteLine($"學校代碼：{user.ORGAN_ID}；學校名稱：{user.ORGAN_NAME}；帳號{user.USER_ID}；聯絡電話{user.TELEPHONE}；分機：{user.EXTENSION}；電子信箱：{ user.E_MAIL}");
+                    Console.WriteLine($"學校代碼：{user.ORGAN_ID}；學校名稱：{user.ORGAN_NAME}；帳號{user.USER_ID}；聯絡電話{user.TELEPHONE}；分機：{user.EXTENSION}；電子信箱：{user.E_MAIL}");
                 }
             }
         }
@@ -175,11 +175,11 @@ namespace ImportExcel.OpenData.SystemSetting
                     {
                         PhoneNumber phone = new PhoneNumber();
                         if (cellValue.Contains("#"))
-                            phone = SplitPhoneToArray(cellValue.ToString(),'#');
+                            phone = SplitPhoneToArray(cellValue.ToString(), '#');
                         else if (cellValue.Contains("轉"))
                             phone = SplitPhoneToArray(cellValue.ToString(), '轉');
                         else
-                            phone = SplitPhoneToArray(cellValue.ToString()+" ",' ');
+                            phone = SplitPhoneToArray(cellValue.ToString() + " ", ' ');
                         objRequirement.TELEPHONE = phone.Phone;
                         objRequirement.EXTENSION = phone.Extension;
 
@@ -201,21 +201,24 @@ namespace ImportExcel.OpenData.SystemSetting
             Execute(requirementList);
             return true;
         }
+
         private struct PhoneNumber
         {
-            public string Phone { get;private set; }
-            public string Extension { get;private  set; }
+            public string Phone { get; private set; }
+            public string Extension { get; private set; }
 
-            internal PhoneNumber(string phone,string extension) 
+            internal PhoneNumber(string phone, string extension)
             {
                 Phone = phone;
                 Extension = extension;
             }
+
             public static PhoneNumber FromValue(string phone, string extension) => new PhoneNumber(phone, extension);
         }
+
         private PhoneNumber SplitPhoneToArray(string value, char separate)
         {
-            string[] phonelegths=value.ToString().Split(separate);
+            string[] phonelegths = value.ToString().Split(separate);
             return PhoneNumber.FromValue(phonelegths[0].ToString(), phonelegths[1]?.ToString().Trim());
         }
     }
