@@ -1,0 +1,242 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Student.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<StatSuspendStudent_NewViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa fa-download" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_Year = "year";
+    string sWCAG_BuildType = "buildType";
+    string sWCAG_UniversityType = "universityType";
+    string sWCAG_UniversityName = "universityName";
+    string sWCAG_IscedName = "iscedName";
+    string sWCAG_EduSystem = "eduSystem";
+    string sWCAG_Gender = "gender";
+    string sWCAG_StudentCount = "studentCount";
+    string sWCAG_Suspend = "suspend";
+    string sWCAG_SuspendTotal = sWCAG_Suspend + "Total";
+    string sWCAG_SuspendInjury = sWCAG_Suspend + "Injury";
+    string sWCAG_SuspendEconomic = sWCAG_Suspend + "Economic";
+    string sWCAG_SuspendStudy = sWCAG_Suspend + "Study";
+    string sWCAG_SuspendInclination = sWCAG_Suspend + "Inclination";
+    string sWCAG_SuspendWork = sWCAG_Suspend + "Work";
+    string sWCAG_SuspendPregnancy = sWCAG_Suspend + "Pregnancy";
+    string sWCAG_SuspendNursery = sWCAG_Suspend + "Nursery";
+    string sWCAG_SuspendMilitaryService = sWCAG_Suspend + "MilitaryService";
+    string sWCAG_SuspendGoAbroad = sWCAG_Suspend + "GoAbroad";
+    string sWCAG_SuspendThesis = sWCAG_Suspend + "Thesis";
+    string sWCAG_SuspendAdapt = sWCAG_Suspend + "Adapt";
+    string sWCAG_SuspendFamily = sWCAG_Suspend + "Family";
+    string sWCAG_SuspendExam = sWCAG_Suspend + "Exam";
+    string sWCAG_SuspendOverdue = sWCAG_Suspend + "Overdue";
+    string sWCAG_SuspendOthers = sWCAG_Suspend + "Others";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.YEAR)
+                    </th>
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+                    <th id="@sWCAG_IscedName" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
+                    </th>
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
+                    </th>
+                    <th id="@sWCAG_Gender" class="text-center" rowspan="2" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.GENDER_NAME)
+                    </th>
+                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="2" style="vertical-align:middle">
+                        在學學生數
+                    </th>
+                    <th id="@sWCAG_Suspend" class="text-center" colspan="16" style="vertical-align:middle">
+                        於學年底處於休學狀態之人數
+                    </th>
+                </tr>
+                <tr>
+                    <th id="@sWCAG_SuspendTotal" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendInjury" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendEconomic" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendStudy" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendInclination" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendWork" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendPregnancy" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_23_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendNursery" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_24_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendMilitaryService" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_32_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendGoAbroad" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_33_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendThesis" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_34_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendAdapt" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_35_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendFamily" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_36_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendExam" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendOverdue" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_39_COUNT)
+                    </th>
+                    <th id="@sWCAG_SuspendOthers" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_Year" class="text-center" colspan="23">無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+                                <td headers="@sWCAG_Year" class="text-right">
+                                    @Html.DisplayFor(modelItem => item.YEAR)
+                                </td>
+                                <td headers="@sWCAG_BuildType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityType" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+                                <td headers="@sWCAG_IscedName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.ISCED_NAME)
+                                </td>
+                                <td headers="@sWCAG_EduSystem" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                                </td>
+                                <td headers="@sWCAG_Gender" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.GENDER_NAME)
+                                </td>
+                                <td headers="@sWCAG_StudentCount" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_17_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendInjury" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_18_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendEconomic" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_19_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendStudy" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_20_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendInclination" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_21_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendWork" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_22_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendPregnancy" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_23_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendNursery" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_24_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendMilitaryService" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_32_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendGoAbroad" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_33_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendThesis" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_34_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendAdapt" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_35_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendFamily" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_36_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendExam" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_37_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendOverdue" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_39_COUNT)
+                                </td>
+                                <td headers="@sWCAG_Suspend @sWCAG_SuspendOthers" class="text-right">
+                                    @String.Format("{0:#,##0}", item.D_25_COUNT)
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+}
+@section DefinitionContent
+{
+}

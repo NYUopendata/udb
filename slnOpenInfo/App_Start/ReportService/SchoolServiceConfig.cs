@@ -146,6 +146,13 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdMemberOfTheBoardRelativesByBloodViewModel>), typeof(ReadOnlyAppReportService<SirdMemberOfTheBoardRelativesByBloodViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdMemberOfTheBoardRelativesByBloodViewModel>), typeof(SirdMemberOfTheBoardRelativesByBloodService));
 
+            container.RegisterType<IReadOnlyReportModel<SirdRegularAdjunctTeacherRatioViewModel>, ReadOnlyReportModel<SirdRegularAdjunctTeacherRatioViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdRegularAdjunctTeacherRatio, SirdRegularAdjunctTeacherRatio>();
+            container.RegisterType<ISirdRegularAdjunctTeacherRatioService, SirdRegularAdjunctTeacherRatioService>();
+            container.RegisterType<SirdRegularAdjunctTeacherRatioDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdRegularAdjunctTeacherRatioViewModel>), typeof(ReadOnlyAppReportService<SirdRegularAdjunctTeacherRatioViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdRegularAdjunctTeacherRatioViewModel>), typeof(SirdRegularAdjunctTeacherRatioService));
+
         }
     }
 }

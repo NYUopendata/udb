@@ -358,6 +358,7 @@
     <Compile Include="Controllers\Report\Research\SirdIntellectualPropertyUseController.cs" />
     <Compile Include="Controllers\Report\Research\SirdIndustryCooperativeResearchProjectController.cs" />
     <Compile Include="Controllers\Report\School\MoeTuitionsFeesWavierController.cs" />
+    <Compile Include="Controllers\Report\School\SirdRegularAdjunctTeacherRatioController.cs" />
     <Compile Include="Controllers\Report\School\SirdMemberOfTheBoardRelativesByBloodController.cs" />
     <Compile Include="Controllers\Report\School\SirdSchoolEstablishForeighnLanguageTeachingController.cs" />
     <Compile Include="Controllers\Report\School\SirdIRWebsiteListController.cs" />
@@ -385,6 +386,7 @@
     <Compile Include="Controllers\Report\Student\SirdJointDualDegreeCase108Controller.cs" />
     <Compile Include="Controllers\Report\Student\SirdJointDualDegreeStudent108Controller.cs" />
     <Compile Include="Controllers\Report\Student\SirdJointDualTransnationalDegree108Controller.cs" />
+    <Compile Include="Controllers\Report\Student\StatDropOutStudent_NewController.cs" />
     <Compile Include="Controllers\Report\Student\StatForeignGraduateStudent108Controller.cs" />
     <Compile Include="Controllers\Report\Student\StatForeignStudentGroupByIdentityController.cs" />
     <Compile Include="Controllers\Report\Student\SirdContinuingEducationAndExchangeStudentController.cs" />
@@ -404,6 +406,8 @@
     <Compile Include="Controllers\Report\Student\SirdFreshmanSourceController.cs" />
     <Compile Include="Controllers\Report\Student\StatForeignGraduateStudentController.cs" />
     <Compile Include="Controllers\Report\Student\SirdUniversityParticipationController.cs" />
+    <Compile Include="Controllers\Report\Student\StatSuspendStudent_NewController.cs" />
+    <Compile Include="Controllers\Report\Student\StatUniversityDropOutStudent_NewController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityForeignGraduateStudent108Controller.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityForeignGraduateStudentController.cs" />
     <Compile Include="Controllers\Report\Student\StatStudentOverseasHKController.cs" />
@@ -418,6 +422,7 @@
     <Compile Include="Controllers\Report\Student\StatUniversityDropOutStudentController.cs" />
     <Compile Include="Controllers\Report\Student\SirdUniversityAdjunctAssistantController.cs" />
     <Compile Include="Controllers\Report\Student\StatUniversityRegistrationRateController.cs" />
+    <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudent_NewController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeDropOutStatusController.cs" />
     <Compile Include="Controllers\Report\Student\StudbChineseDegreeSuspensionStatusController.cs" />
     <Compile Include="Controllers\Report\Student\StudbUniversityStudentSchoolAttendanceRateController.cs" />
@@ -425,6 +430,7 @@
     <Compile Include="Controllers\Report\Student\StatUniversitySuspendStudentController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdPrivateUniversityBackPayController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityBasicTeachHoursController.cs" />
+    <Compile Include="Controllers\Report\Teahcer\SirdUniversityOutsideTeacherAndRate_NewController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityReduceTeachingHoursController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdReduceTeachingHoursController.cs" />
     <Compile Include="Controllers\Report\Teahcer\SirdUniversityActualTeachingMoreThanBasicTeachHoursController.cs" />
@@ -2467,6 +2473,18 @@
     <Content Include="Views\Report\Teacher\_PartialSirdPrivateUniversityBackPayList.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdTuitionTollCollege_NewFilter.cshtml" />
     <Content Include="Views\Report\School\_PartialSirdTuitionTollCollege_NewList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatSuspendStudent_NewFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatSuspendStudent_NewList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatUniversitySuspendStudent_NewFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatUniversitySuspendStudent_NewList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatDropOutStudent_NewFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatDropOutStudent_NewList.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatUniversityDropOutStudent_NewFilter.cshtml" />
+    <Content Include="Views\Report\Student\_PartialStatUniversityDropOutStudent_NewList.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdRegularAdjunctTeacherRatioFilter.cshtml" />
+    <Content Include="Views\Report\School\_PartialSirdRegularAdjunctTeacherRatioList.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewFilter.cshtml" />
+    <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2808,8 +2826,8 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Areas\Backend\Views\Default\" />
-    <Folder Include="Static\udata\css\datatables.net-bs\css\" />
     <Folder Include="Static\udata\Content\adminBootstrap\Images\" />
+    <Folder Include="Static\udata\css\datatables.net-bs\css\" />
     <Folder Include="Uploads\" />
   </ItemGroup>
   <ItemGroup>

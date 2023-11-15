@@ -276,6 +276,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<SirdPrivateUniversityBackPayViewModel>), typeof(ReadOnlyAppReportService<SirdPrivateUniversityBackPayViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdPrivateUniversityBackPayViewModel>), typeof(SirdPrivateUniversityBackPayService));
 
+
+            //----------112/11/06新表冊:教11.編制外專任教師數及其比率(112年度) --------//
+            container.RegisterType<IReadOnlyReportModel<SirdUniversityOutsideTeacherAndRate_NewViewModel>, ReadOnlyReportModel<SirdUniversityOutsideTeacherAndRate_NewViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<ISirdUniversityOutsideTeacherAndRate_New, SirdUniversityOutsideTeacherAndRate_New>();
+            container.RegisterType<ISirdUniversityOutsideTeacherAndRate_NewService, SirdUniversityOutsideTeacherAndRate_NewService>();
+            container.RegisterType<SirdUniversityOutsideTeacherAndRate_NewDefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<SirdUniversityOutsideTeacherAndRate_NewViewModel>), typeof(ReadOnlyAppReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel>), typeof(SirdUniversityOutsideTeacherAndRate_NewService));
+
         }
     }
 }
