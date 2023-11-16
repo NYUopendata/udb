@@ -11,70 +11,70 @@ namespace OpenData
             BundleTable.EnableOptimizations = false;
 
             ///OpenData資料公開Jquery
-            bundles.Add(new StyleBundle("~/Static/js/Scripts/Jquery").Include(
-               "~/Static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
-               "~/Static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
-               "~/Static/js/Scripts/bootstrap.min.js",
-                "~/Static/js/Scripts/jquery.validate",                           //驗證欄位使用
-               "~/Static/js/Scripts/jquery",                                    //驗證欄位使用
-               "~/Static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
+            bundles.Add(new StyleBundle("~/static/js/Scripts/Jquery").Include(
+               "~/static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
+               "~/static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
+               "~/static/js/Scripts/bootstrap.min.js",
+                "~/static/js/Scripts/jquery.validate",                           //驗證欄位使用
+               "~/static/js/Scripts/jquery",                                    //驗證欄位使用
+               "~/static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
                 ));
 
             ///OpenData資訊公開Bootstrap Css樣式
             bundles.Add(new StyleBundle("~/Content/bootstrap").Include(
-                 "~/Static/css/Content/bootstrap.css",
-                  "~/Static/css/Content/bootstrap-theme.min.css"
+                 "~/static/css/Content/bootstrap.css",
+                  "~/static/css/Content/bootstrap-theme.min.css"
                 ));
 
             ///OpenData資訊公開Css樣式
-            bundles.Add(new StyleBundle("~/Static/css/Content/OpenDataCss").Include(
-                  "~/Static/css/Content/font-awesome.min.css",
-                  "~/Static/css/Content/OpenInfoStyle.css",
-                  "~/Static/css/Content/CustomizeBootstrap.css",
-                  "~/Static/css/Content/Query.css"
+            bundles.Add(new StyleBundle("~/static/css/Content/OpenDataCss").Include(
+                  "~/static/css/Content/font-awesome.min.css",
+                  "~/static/css/Content/OpenInfoStyle.css",
+                  "~/static/css/Content/CustomizeBootstrap.css",
+                  "~/static/css/Content/Query.css"
                 ));
 
             //左右項目JavaScript
             bundles.Add(new ScriptBundle("~/bundles/JS_scrolltabs").Include(
-                        "~/Static/js/Scripts/mousewheel.js",
-                        "~/Static/js/Scripts/scrolltabs.js"));
+                        "~/static/js/Scripts/mousewheel.js",
+                        "~/static/js/Scripts/scrolltabs.js"));
             ///CardList
             bundles.Add(new ScriptBundle("~/bundles/CardList").Include(
-                    "~/Static/js/Scripts/CardList/DisplayCard.js"));
+                    "~/static/js/Scripts/CardList/DisplayCard.js"));
 
             //資訊公開,自行開發的JavaScript
             bundles.Add(new ScriptBundle("~/bundles/OpenInfo_JQuery").Include(
-                        "~/Static/js/Scripts/01_Form_JQuery.js"));
+                        "~/static/js/Scripts/01_Form_JQuery.js"));
 
             //JS 外掛 (新版)
             bundles.Add(new ScriptBundle("~/bundles/JS_File").Include(
                        //2017/04/02
                        //必要JS檔案如下
                        //"~/Scripts/jquery-2.1.4.js",
-                       "~/Static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
-                       "~/Static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
-                       "~/Static/js/Scripts/bootstrap.min.js",
+                       "~/static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
+                       "~/static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
+                       "~/static/js/Scripts/bootstrap.min.js",
                        //"~/Scripts/bootstrap-multiselect.js",                //[新版]下拉選單,新舊無法同時使用
                        // "~/Scripts/jquery.multiselect.js",                     //[舊版]下拉選單 (速度較快,無過濾功能)
                        //"~/Scripts/jquery.wijmo-open.all.3.20143.59.min.js",   //Wijmo Dialog (只能在jquery-2.1.4.js執行)
-                       "~/Static/js/Scripts/jquery.validate",                           //驗證欄位使用
-                       "~/Static/js/Scripts/jquery",                                    //驗證欄位使用
-                       "~/Static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
+                       "~/static/js/Scripts/jquery.validate",                           //驗證欄位使用
+                       "~/static/js/Scripts/jquery",                                    //驗證欄位使用
+                       "~/static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
                        ));
 
             //CSS (新版)
             bundles.Add(new StyleBundle("~/Content/CSS_File").Include(
                       //2017/04/02
                       //必要CSS檔案如下
-                      "~/Static/css/Content/bootstrap.css",                      //放在01_New_CSS資料夾,filter的搜尋放大鏡和(X)圖示無法顯示.  使用bootstrap.min.css modal背景黑色無法呈現
-                      "~/Static/css/Content/bootstrap-theme.min.css",
+                      "~/static/css/Content/bootstrap.css",                      //放在01_New_CSS資料夾,filter的搜尋放大鏡和(X)圖示無法顯示.  使用bootstrap.min.css modal背景黑色無法呈現
+                      "~/static/css/Content/bootstrap-theme.min.css",
 
                       /*"~/Content/bootstrap-multiselect.css",*/         //[新版]下拉選單,新舊無法同時使用
                                                                          //"~/Content/jquery.multiselect.css",            //[舊版]下拉選單CSS  (速度較快,無過濾功能)
-                      "~/Static/css/Content/font-awesome.min.css",              //放在01_New_CSS資料夾,會抓不到 font-awesome.min.css
+                      "~/static/css/Content/font-awesome.min.css",              //放在01_New_CSS資料夾,會抓不到 font-awesome.min.css
                                                                                   //"~/Content/themes/aristo/jquery-wijmo.css",    //Wijmo Dialog(格式)
                                                                                   //"~/Content/jquery.wijmo-open.3.20143.59.css",  //Wijmo Dialog
-                      "~/Static/css/Content/OpenInfoStyle.css"                  //資訊公開自訂的CSS
+                      "~/static/css/Content/OpenInfoStyle.css"                  //資訊公開自訂的CSS
                       /*"~/Content/Org.css"*/                        //網站導覽CSS
 
                       //打開bootstrap.css,就有RWD功能,但原本DBsite.css格式會跑掉
@@ -94,30 +94,30 @@ namespace OpenData
                       ));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
-                       "~/Static/js/Scripts/jquery.validate*"));
+                       "~/static/js/Scripts/jquery.validate*"));
 
             bundles.Add(new StyleBundle("~/bundles/Css/Jasny").Include(
-                  "~/Static/css/Content/bootstrap.css",
-                  "~/Static/css/Content/adminBootstrap/slidebar.css",
-                  "~/Static/css/Content/adminBootstrap/Css/test.css",
-                  "~/Static/css/Content/adminBootstrap/Css/Skins/_all-skins.min.css",
-                  "~/Static/css/Content/adminBootstrap/jasny-bootstrap.css",
-                  "~/Static/css/font-awesome/css/font-awesome.min.css",
-                  "~/Static/css/Ionicons/css/ionicons.min.css"
+                  "~/static/css/Content/bootstrap.css",
+                  "~/static/css/Content/adminBootstrap/slidebar.css",
+                  "~/static/css/Content/adminBootstrap/Css/test.css",
+                  "~/static/css/Content/adminBootstrap/Css/Skins/_all-skins.min.css",
+                  "~/static/css/Content/adminBootstrap/jasny-bootstrap.css",
+                  "~/static/css/font-awesome/css/font-awesome.min.css",
+                  "~/static/css/Ionicons/css/ionicons.min.css"
                   ));
 
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
-                 "~/Static/js/Scripts/bootstrap.js",
-                 "~/Static/js/Scripts/adminBootstrap/jasny-bootstrap.js",
-                 "~/Static/js/Scripts/jquery-3.5.1.js",
-                 "~/Static/js/Scripts/jquery-ui-1.12.1.js",
+                 "~/static/js/Scripts/bootstrap.js",
+                 "~/static/js/Scripts/adminBootstrap/jasny-bootstrap.js",
+                 "~/static/js/Scripts/jquery-3.5.1.js",
+                 "~/static/js/Scripts/jquery-ui-1.12.1.js",
                      //"~/Scripts/jquery.validate.unobtrusive.js",
-                     "~/Static/js/Scripts/jquery.unobtrusive-ajax.js",
-                 "~/Static/js/Scripts/respond.js",
-                   "~/Static/js/Scripts/rpage.js",
-                   "~/Static/js/Scripts/jquery.validate.js",                           //驗證欄位使用
+                     "~/static/js/Scripts/jquery.unobtrusive-ajax.js",
+                 "~/static/js/Scripts/respond.js",
+                   "~/static/js/Scripts/rpage.js",
+                   "~/static/js/Scripts/jquery.validate.js",                           //驗證欄位使用
                                                                                           //"~/Scripts/jquery",                                    //驗證欄位使用
-                   "~/Static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
+                   "~/static/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
                        ));
         }
     }
