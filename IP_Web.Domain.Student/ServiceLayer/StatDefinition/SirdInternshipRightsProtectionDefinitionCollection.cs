@@ -22,7 +22,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Sub,"系所名稱：",OpenDataShardDefinition.DepartmentNameDescription),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Sub,"學制班別：",OpenDataShardDefinition.EduSystemDescription),
-                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"實習機構行業別：","係指實習機構對照行政院最新修訂「行業標準分類」(105年1月)之類型，包含【農、林、漁、牧業；礦業及土石採取業；製造業；電力及燃氣供應業；用水供應及污染整治業；營建工程業；批發及零售業；運輸及倉儲業；住宿及餐飲業；出版影音及資通訊業；金融及保險業；不動產業；專業、科學及技術服務業；支援服務業；公共行政及國防、強制性社會安全；教育業；醫療保健及社會工作服務業；藝術、娛樂及休閒服務業；其他服務業】。"),
+                new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Sub,"實習機構行業別：","係指實習機構對照行政院最新修訂「行業標準分類」之類型，包含【農、林、漁、牧業；礦業及土石採取業；製造業；電力及燃氣供應業；用水供應及污染整治業；營建工程業；批發及零售業；運輸及倉儲業；住宿及餐飲業；出版影音及資通訊業；金融及保險業；不動產業；專業、科學及技術服務業；支援服務業；公共行政及國防、強制性社會安全；教育業；醫療保健及社會工作服務業；藝術、娛樂及休閒服務業；其他服務業】。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Sub,"實習機構數：","係指學校系所當年度安排學生前往實習之機構數。"),
     
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"投保情形(人次)：","")

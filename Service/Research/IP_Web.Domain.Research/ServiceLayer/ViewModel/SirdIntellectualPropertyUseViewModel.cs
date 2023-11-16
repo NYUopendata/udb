@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.ViewModel
         //科技部 經濟部 中研院 其他部會
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "科技部")]
+        [Display(Name = "國科會")]
         public decimal Tech_Dollar { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
