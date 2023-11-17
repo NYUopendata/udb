@@ -67,8 +67,10 @@ namespace ExportExcel.Report
             StatisticalDefinition = export.ExportStatisticalDefinition(true);
             SheetHeader = export.ExportSheetHeader(ReportName,true);
             SheetColumn = export.ExportSheetColumn(true);
-            MoneyUnit = _reportService.MoneyUnit;
-            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");     
+            MoneyUnit = _reportService.MoneyUnit;       
+            HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
+            if (SheetColumn.Count() == 0 || SheetHeader.Count() == 0)
+                writeLog.Log($"{DateTime.Now}：ERROR-{ReportID}-{ReportName}||SheetHeader:{SheetHeader.Count()} ||SheetColumn:{SheetColumn.Count()}", path);
         }
         static SemaphoreSlim semLim = new SemaphoreSlim(3);
 
@@ -99,6 +101,7 @@ namespace ExportExcel.Report
 
             foreach (var report in ReportList)
             {
+                writeLog.Log($"{DateTime.Now}：report :{report} ", path);
                 switch (report)
                 {
                     case "StatStudent":

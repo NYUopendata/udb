@@ -68,6 +68,8 @@ namespace ExportExcel.Report
             SheetHeader = export.ExportSheetHeader(ReportName,false);
             SheetColumn = export.ExportSheetColumn(false);
             HttpContext.Current = FakeHttpContextManager.CreateHttpContext().SetIdentity("geust");
+            if (SheetColumn.Count() == 0 || SheetHeader.Count() == 0)
+                writeLog.Log($"{DateTime.Now}：ERROR-{ReportID}-{ReportName}||SheetHeader:{SheetHeader.Count()} ||SheetColumn:{SheetColumn.Count()}", path);
         }
 
         public async void DataExportToExcel<T>(IEnumerable<T> FilterData, bool isExportAll)
