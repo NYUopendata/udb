@@ -303,7 +303,7 @@ namespace OpenData.Controllers.ReportBase
         [DeleteFileAttribute]
         public ActionResult Download(string fileGuid, string fileName)
         {
-            if (string.IsNullOrWhiteSpace(fileName) || Regex.IsMatch(fileName, @"[/\\:]"))
+            if (string.IsNullOrWhiteSpace(fileName) || Regex.IsMatch(fileName, @"[\/\\:]"))
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest, "The file name contains invalid characters.");
 
             string exportPath = $@"{storagepath}{DateTime.Now.ToString("yyyyMMdd")}\{fileGuid}";
