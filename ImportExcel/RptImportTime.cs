@@ -471,21 +471,10 @@ namespace ImportExcel
                     FrmMoePartTimeStudentAssistant MoePartTimeStudentAssistant = new FrmMoePartTimeStudentAssistant();
                     MoePartTimeStudentAssistant.ProcessSummary();
                     break;
+
                 case "PaymentOfAcademic":
                     FrmPaymentOfAcademic paymentOfAcademic = new FrmPaymentOfAcademic();
                     paymentOfAcademic.ProcessSummary();
-                    break;
-                case "PrivateUniversityBackPay":
-                    FrmPrivateUniversityBackPay privateUniversityBackPay = new FrmPrivateUniversityBackPay();
-                    privateUniversityBackPay.ProcessSummary();
-                    break;
-                case "PrivateUniversityBackPay":
-                    FrmPrivateUniversityBackPay privateUniversityBackPay = new FrmPrivateUniversityBackPay();
-                    privateUniversityBackPay.ProcessSummary();
-                    break;
-                case "PrivateUniversityBackPay":
-                    FrmPrivateUniversityBackPay privateUniversityBackPay = new FrmPrivateUniversityBackPay();
-                    privateUniversityBackPay.ProcessSummary();
                     break;
 
                 case "PrivateUniversityBackPay":
