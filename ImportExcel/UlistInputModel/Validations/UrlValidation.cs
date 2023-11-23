@@ -12,84 +12,85 @@ namespace ImportExcel.UlistInputModel.Validations
     {
         private static HttpClient httpClient = new HttpClient();
         private SemaphoreSlim semaphore;
+        private Queue<(string id, string url)> urlQueue;
+        private readonly List<Task<(string id, string url, bool isAccessible)>> taskList;
+        private int batchSize;
 
-        // Constructor to set the maximum number of concurrent tasks
-        public UrlValidation()
+        public UrlValidation(int maxConcurrentRequests = 1, int size = 10)
         {
-            httpClient.Timeout = TimeSpan.FromSeconds(10);
+            batchSize = size;
+            semaphore = new SemaphoreSlim(maxConcurrentRequests);
+            httpClient.Timeout = TimeSpan.FromSeconds(3);
+            urlQueue = new Queue<(string id, string url)>();
+            taskList = new List<Task<(string id, string url, bool isAccessible)>>();
         }
 
         public void SetMaxCurrentRequests(int maxConcurrentRequests)
         {
-            semaphore = new SemaphoreSlim(maxConcurrentRequests);
+            if (!urlQueue.Any() && !taskList.Any()) // Check if processing is in progress
+            {
+                semaphore = new SemaphoreSlim(maxConcurrentRequests);
+            }
+            else
+            {
+                // Handle the case where processing is already in progress, e.g., throw an exception or log a warning
+            }
         }
 
-        // Check a single URL
+        public void SetBatchSize(int size)
+        {
+            batchSize = size;
+        }
+
+        public void AddUrl(string id, string url)
+        {
+            urlQueue.Enqueue((id, url));
+        }
+
+        public async Task<IEnumerable<(string id, string url, bool isAccessible)>> ValidateUrlsAsync()
+        {
+            var results = new List<(string id, string url, bool isAccessible)>();
+
+            while (urlQueue.Count > 0)
+            {
+                while (taskList.Count < batchSize && urlQueue.Count > 0)
+                {
+                    var (id, url) = urlQueue.Dequeue();
+                    taskList.Add(CheckUrlAccessibility(id, url));
+                }
+
+                var completedTasks = await Task.WhenAll(taskList);
+                results.AddRange(completedTasks);
+                taskList.Clear();
+            }
+
+            return results;
+        }
+
+        private async Task<(string id, string url, bool isAccessible)> CheckUrlAccessibility(string id, string url)
+        {
+            bool isAccessible = await IsUrlAccessible(url);
+            return (id, url, isAccessible);
+        }
+
         private async Task<bool> IsUrlAccessible(string url)
         {
             await semaphore.WaitAsync();
-
             try
             {
                 var response = await httpClient.GetAsync(url);
+                Console.WriteLine($"Url: {url}, Status: {response.StatusCode}");
                 return response.IsSuccessStatusCode;
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine($"Url: {url}, Exception: {ex.Message}");
                 return false;
             }
             finally
             {
                 semaphore.Release();
             }
-        }
-
-        public async Task<List<(string id, string url)>> ProcessUrlsInBatches(
-            IEnumerable<(string id, string url)> urlPairs
-            , int batchSize)
-        {
-            var tasks = new List<Task<bool>>();
-            var urlPairsInBatch = new List<(string id, string url)>();
-            var errorUrlPairs = new List<(string id, string url)>();
-
-            foreach (var (id, url) in urlPairs)
-            {
-                tasks.Add(IsUrlAccessible(url));
-                urlPairsInBatch.Add((id, url));
-
-                if (tasks.Count == batchSize)
-                {
-                    await ProcessBatch(tasks, urlPairsInBatch, errorUrlPairs);
-                    urlPairsInBatch.Clear();
-                }
-            }
-
-            if (tasks.Any())
-            {
-                await ProcessBatch(tasks, urlPairsInBatch, errorUrlPairs); // Process the last batch
-            }
-
-            return errorUrlPairs;
-        }
-
-        private async Task ProcessBatch(
-            List<Task<bool>> tasks
-            , List<(string id, string url)> urlPairsInBatch
-            , List<(string id, string url)> errorUrlPairs)
-        {
-            var results = await Task.WhenAll(tasks);
-            var urlResultPairs = urlPairsInBatch.Zip(results, (urlPair, result) => (urlPair, result));
-
-            foreach (var (urlPair, isAccessible) in urlResultPairs)
-            {
-                if (!isAccessible)
-                {
-                    errorUrlPairs.Add(urlPair);
-                }
-                // Additional logging or processing can be done here
-            }
-
-            tasks.Clear(); // Clear the batch
         }
     }
 }

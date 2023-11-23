@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.School;
+using ImportExcel.UlistInputModel.Validations;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -10,6 +11,7 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData.School
@@ -22,6 +24,7 @@ namespace ImportExcel.OpenData.School
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        private string fileDirectory;
 
         public FrmSirdOpenDataWebSiteList()
         {
@@ -65,13 +68,14 @@ namespace ImportExcel.OpenData.School
             };
             if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
-                if (!File.Exists(openFileDialog.FileName))
+                string filePath = openFileDialog.FileName;
+                if (!File.Exists(filePath))
                 {
                     return false;
                 }
+                fileDirectory = Path.GetDirectoryName(filePath);
                 FileStream fs = File.OpenRead(openFileDialog.FileName);
-                this.FileName = openFileDialog.FileName;
-
+                this.FileName = Path.GetFileName(openFileDialog.FileName);
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -100,9 +104,12 @@ namespace ImportExcel.OpenData.School
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<SirdOpenDataWebSiteList> requirementList = new List<SirdOpenDataWebSiteList>();
+            UrlValidation urlChecker = new UrlValidation();
+            // Set the number of concurrent requests
+            urlChecker.SetMaxCurrentRequests(10);
+            urlChecker.SetBatchSize(10);
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -117,41 +124,46 @@ namespace ImportExcel.OpenData.School
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
-                    string HeaderValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
-                    //學年度 學校代碼   學校名稱 學校財團法人名稱    類別 性別  姓名 本屆屆數    本屆任期起日 本屆任期迄日
-
-                    if (HeaderValue == "學年度")
+                    string headerValue = iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim();
+                    //學年度	學校代碼	學校名稱	課程資訊公開網址	採購案件公告網址	學校資訊公開網址
+                    if (headerValue == "學年度")
                     {
                         objRequirement.Year = cellValue.ToString();
                     }
-                    if (HeaderValue.Trim() == "學校代碼")
+                    if (headerValue.Trim() == "學校代碼")
                     {
                         objRequirement.UniversityId = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UniversityKey = Public.GetUniversityKey(
-                            objRequirement.UniversityId.ToString());
+                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId.ToString());
                     }
                     //課程資訊公開：COURSE
                     //採購案件公告：PURCHASE
                     //學校資訊公開：IR
-
+                    if (headerValue.Trim() == "學校名稱")
+                    {
+                        objRequirement.UniversityName = cellValue.ToString();
+                    }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("課程資訊公開網址"))
                     {
                         objRequirement.WebSiteList.Add(new WebSite { Category = "COURSE", WebAddress = cellValue });
+                        urlChecker.AddUrl(objRequirement.UniversityId, cellValue);
                         continue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("採購案件公告網址"))
                     {
                         objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE", WebAddress = cellValue });
+                        urlChecker.AddUrl(objRequirement.UniversityId, cellValue);
                         continue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("採購案件公告網址2"))
                     {
                         objRequirement.WebSiteList.Add(new WebSite { Category = "PURCHASE2", WebAddress = cellValue });
+                        urlChecker.AddUrl(objRequirement.UniversityId, cellValue);
                         continue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校資訊公開網址"))
                     {
                         objRequirement.WebSiteList.Add(new WebSite { Category = "IR", WebAddress = cellValue });
+                        urlChecker.AddUrl(objRequirement.UniversityId, cellValue);
                         continue;
                     }
                 }
@@ -175,8 +187,69 @@ namespace ImportExcel.OpenData.School
                 }
                 requirementList.Add(objRequirement);
             }
+            var inaccessibleUrls = Task.Run(() => urlChecker.ValidateUrlsAsync()).GetAwaiter().GetResult();
+
+            var errorData = requirementList
+           .Select(data => new
+           {
+               data.Year,
+               data.UniversityId,
+               data.UniversityName,
+               CurriculumUrl = data.WebSiteList.FirstOrDefault(w => w.Category == "COURSE")?.WebAddress ?? "",
+               ProcurementUrl = data.WebSiteList.FirstOrDefault(w => w.Category == "PURCHASE")?.WebAddress ?? "",
+               OpenDataUrl = data.WebSiteList.FirstOrDefault(w => w.Category == "IR")?.WebAddress ?? "",
+               ErrorMessage = string.Join(";\n", inaccessibleUrls
+               .Where(e => e.id == data.UniversityId && e.isAccessible is false)
+               .Select(e => $"{e.url}: {e.isAccessible}"))
+           })
+           .Where(data => !string.IsNullOrEmpty(data.ErrorMessage))
+           .ToList();
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(FileName);
+            string fileExtension = Path.GetExtension(FileName);
+            string errorReportPath = Path.Combine(fileDirectory, $"{fileNameWithoutExtension}問題.{fileExtension}");
+            CreateErrorReport(errorData, errorReportPath);
             Execute(requirementList);
             return true;
+        }
+
+        public void CreateErrorReport(IEnumerable<dynamic> errorData, string filePath)
+        {
+            IWorkbook workbook = new XSSFWorkbook();
+            ISheet sheet = workbook.CreateSheet("Error Report");
+
+            // Create header row
+            IRow headerRow = sheet.CreateRow(0);
+
+            string[] headers = new string[] { "學年度", "學校代碼", "學校名稱", "課程資訊公開網址", "採購案件公告網址", "學校資訊公開網址", "錯誤訊息" };
+            for (int i = 0; i < headers.Length; i++)
+            {
+                headerRow.CreateCell(i).SetCellValue(headers[i]);
+            }
+
+            int rowIndex = 1;
+            foreach (var item in errorData)
+            {
+                IRow row = sheet.CreateRow(rowIndex++);
+                row.CreateCell(0).SetCellValue(item.Year == null ? " " : item.Year);
+                row.CreateCell(1).SetCellValue(item.UniversityId == null ? " " : item.UniversityId);
+                row.CreateCell(2).SetCellValue(item.UniversityName == null ? " " : item.UniversityName);
+                row.CreateCell(3).SetCellValue(item.CurriculumUrl == null ? " " : item.CurriculumUrl);
+                row.CreateCell(4).SetCellValue(item.ProcurementUrl == null ? " " : item.ProcurementUrl);
+                row.CreateCell(5).SetCellValue(item.OpenDataUrl == null ? " " : item.OpenDataUrl);
+                row.CreateCell(6).SetCellValue(item.ErrorMessage == null ? " " : item.ErrorMessage);
+            }
+
+            //Auto - size columns
+            for (int i = 0; i < headers.Length; i++)
+            {
+                sheet.AutoSizeColumn(i);
+            }
+
+            // Write the workbook to a file
+            using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
+            {
+                workbook.Write(fileStream);
+            }
         }
 
         public void Execute(IEnumerable<SirdOpenDataWebSiteList> dataList)

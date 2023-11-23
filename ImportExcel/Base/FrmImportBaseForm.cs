@@ -20,7 +20,7 @@ using NPOI.XSSF.UserModel;
 
 namespace ImportExcel.Base
 {
-    public  partial class FrmImportBaseForm<TImportEntity> : Form, InputDataAction<TImportEntity>
+    public partial class FrmImportBaseForm<TImportEntity> : Form, InputDataAction<TImportEntity>
     {
         public string strAuto = "";
         private string YearType;
@@ -33,6 +33,7 @@ namespace ImportExcel.Base
         protected IUniversityQueryService _universityQuery;
         protected IPeriodQueryService _period;
         protected IEduSystemQueryService _edu;
+
         public FrmImportBaseForm()
         {
             _universityQuery = new UniversityQuerySerivce();
@@ -116,7 +117,7 @@ namespace ImportExcel.Base
             return true;
         }
 
-        public virtual ValueObject Read(int index,string header,string cell)
+        public virtual ValueObject Read(int index, string header, string cell)
         {
             if (Columns.ContainsKey(header))
                 return Columns[header](cell);
@@ -137,8 +138,8 @@ namespace ImportExcel.Base
                     foreach (var attr in attrs)
                     {
                         var actualHeader = attr.ConstructorArguments[0].Value.ToString();
-                        var pos =Array.IndexOf(contentHeaders, actualHeader);
-                        if(pos>=0)
+                        var pos = Array.IndexOf(contentHeaders, actualHeader);
+                        if (pos >= 0)
                             newValue = columnValues[pos].Trim('"').Trim();
                     }
                     var convertValue = TypeDescriptor.GetConverter(item.PropertyType).ConvertFrom(newValue);
@@ -171,11 +172,12 @@ namespace ImportExcel.Base
                 if (row.Cells.All(d => d.CellType == CellType.Blank)) break;
 
                 #region Cell填值
-                string PromoionType = string.Empty;
+
                 var values = row.Cells.Select(x => dataFormatter.FormatCellValue(x));
                 var headers = iheaderRow.Cells.Select(x => dataFormatter.FormatCellValue(x));
-                var command =CreateCommand(values.ToArray(), headers.ToArray(),true);
+                var command = CreateCommand(values.ToArray(), headers.ToArray(), true);
                 entities.Add(command);
+
                 #endregion Cell填值
             }
             Execute(entities);

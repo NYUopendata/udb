@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using System.IO;
 using Xunit.Abstractions;
 using System.Threading.Tasks;
+using System.Linq;
 
 namespace Ulist.UnitTests.Validations
 {
@@ -31,7 +32,7 @@ namespace Ulist.UnitTests.Validations
     public class UrlValidation_Spec
     {
         private readonly ITestOutputHelper _output;
-        private readonly UrlValidation urlChecker = new UrlValidation();
+        private static readonly UrlValidation urlChecker = new UrlValidation();
 
         public UrlValidation_Spec(ITestOutputHelper output)
         {
@@ -56,15 +57,16 @@ namespace Ulist.UnitTests.Validations
             //var filePath = GetTestDataFilePath("converted_data.json");
             //var jsonData = File.ReadAllText(filePath);
             //var departments = JsonConvert.DeserializeObject<List<DepartmentInfo>>(jsonData);
-
-            var errors = await urlChecker.ProcessUrlsInBatches(new List<(string id, string url)> { (id, url) }, 1);
-
-            if (errors.Count == 1)
+            urlChecker.SetBatchSize(10);
+            urlChecker.AddUrl(id, url);
+            var validationResults = await urlChecker.ValidateUrlsAsync();
+            var hasError = validationResults.Any(result => result.id == id && !result.isAccessible);
+            if (hasError)
                 _output.WriteLine("Test passed: Unaccessible URL detected.");
             else
                 _output.WriteLine("Test failed: Unaccessible URL not detected as expected.");
 
-            Assert.Equal(expectedIsError, errors.Count == 1);
+            Assert.Equal(expectedIsError, hasError);
         }
     }
 }
