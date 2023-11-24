@@ -22,12 +22,13 @@ namespace IP_Web.Service.System.Interface
 
         Task<List<SysUserAuthorizedFunctionViewModel>> GetAuthorizedUserFunctionList(Expression<Func<SYS_B_USER, bool>> whereCondition);
 
-        bool IsExistUser(string UserId, string Password);
+        bool IsExistUser(string UserId, string password);
 
         Result SendPasswordMail(string UserId);
 
         IResult PermissionReset(string UserId);
-        IResult PermissionReset(string UserId,string ip,string hostName);
+
+        IResult PermissionReset(string UserId, string ip, string hostName);
 
         Result SendAlarmNotify(string UserId);
 

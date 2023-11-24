@@ -8,10 +8,12 @@ namespace Infrastructure.Helper.Password.Interface
 {
     public interface IPasswordGenerator
     {
-        string GetRandomPassword(int length);
+        string AutoCreatePassword(int length = 8);
 
-        string AutoCreatePassword();
+        string EncryptPasswordSha256(string password);
 
-        string EncryptPassWordSha256(string Password);
+        string HashPassword(string password, HashType hashType = HashType.Default);
+
+        bool VerifyPassword(string password, string hashedPassword, HashType hashType);
     }
 }

@@ -1,4 +1,4 @@
-﻿using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,6 @@ namespace Infrastructure.Shared.Primitive
 {
     public class ContractRank_Spec
     {
-
         [Theory]
         [InlineData("教授", "Prof")]
         [InlineData("副教授", "AP")]
@@ -21,7 +20,7 @@ namespace Infrastructure.Shared.Primitive
         [InlineData("護理臨床指導教師", "Clinical Preceptors")]
         [InlineData("運動教練", "Coach")]
         [InlineData("助教", "Teaching Assistant")]
-        public void test_new_contract_rank(string value,string id)
+        public void test_new_contract_rank(string value, string id)
         {
             var rank = ContractRank.FromValue(value);
 

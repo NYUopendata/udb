@@ -8,69 +8,120 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Helper.Password
 {
+    public enum HashType
+    {
+        Default, // SHA256 will be used as the default
+        SHA256,
+        PBKDF2
+    }
+
     public class PasswordGenerator : IPasswordGenerator
     {
-        private RNGCryptoServiceProvider rngp = new RNGCryptoServiceProvider();
-        private readonly byte[] rb = new byte[4];
+        private const int SaltSize = 16; // 128 bit
+        private const int KeySize = 20; // 160 bit
+        private const int Iterations = 10000; // Number of iterations
+        private readonly Dictionary<HashType, Func<string, string>> hashFunctions;
+        private readonly Dictionary<HashType, Func<string, string, bool>> verifyFunctions;
+        private const string encryptCharacters = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-        /// <summary>
-        /// 產生一個非負數的亂數
-        /// </summary>
-        private int Next()
+        public PasswordGenerator()
         {
-            rngp.GetBytes(rb);
-            int value = BitConverter.ToInt32(rb, 0);
-            if (value < 0) value = -value;
-            return value;
-        }
-
-        /// <summary>
-        /// 產生一個非負數且最大值 max 以下的亂數
-        /// </summary>
-        /// <param name="max">最大值</param>
-        private int Next(int max)
-        {
-            rngp.GetBytes(rb);
-            int value = BitConverter.ToInt32(rb, 0);
-            value = value % (max + 1);
-            if (value < 0) value = -value;
-            return value;
-        }
-
-        /// <summary>
-        /// 產生一個非負數且最小值在 min 以上最大值在 max 以下的亂數
-        /// </summary>
-        /// <param name="min">最小值</param>
-        /// <param name="max">最大值</param>
-        private int Next(int min, int max)
-        {
-            int value = Next(max - min) + min;
-            return value;
-        }
-
-        public string GetRandomPassword(int length)
-        {
-            StringBuilder sb = new StringBuilder();
-            char[] chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
-            for (int i = 0; i < length; i++)
+            hashFunctions = new Dictionary<HashType, Func<string, string>>()
             {
-                sb.Append(chars[this.Next(chars.Length - 1)]);
+                { HashType.SHA256, EncryptPasswordSha256 },
+                { HashType.PBKDF2, HashPasswordWithPBKDF2 }
+            };
+
+            verifyFunctions = new Dictionary<HashType, Func<string, string, bool>>()
+            {
+                { HashType.SHA256, (password, hashed) => hashed == EncryptPasswordSha256(password) },
+                { HashType.PBKDF2, VerifyPasswordWithPBKDF2 }
+            };
+        }
+
+        private string GetRandomPassword(int length)
+        {
+            char[] chars = encryptCharacters.ToCharArray();
+            StringBuilder sb = new StringBuilder();
+
+            using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
+            {
+                byte[] data = new byte[4];
+                for (int i = 0; i < length; i++)
+                {
+                    rng.GetBytes(data);
+                    int value = BitConverter.ToInt32(data, 0) & int.MaxValue;
+                    sb.Append(chars[value % chars.Length]);
+                }
             }
-            string Password = sb.ToString();
-            return Password;
+
+            return sb.ToString();
         }
 
-        public string AutoCreatePassword()
+        public string AutoCreatePassword(int length = 8) => GetRandomPassword(length);
+
+        public string HashPassword(string password, HashType hashType = HashType.Default)
         {
-            PasswordGenerator password = new PasswordGenerator();
-            return password.GetRandomPassword(8);
+            if (hashType == HashType.Default)
+                hashType = HashType.SHA256;
+
+            return hashFunctions[hashType](password);
         }
 
-        public string EncryptPassWordSha256(string PassWord)
+        public bool VerifyPassword(string password, string hashedPassword, HashType hashType)
         {
-            SHA256 sha256 = new SHA256CryptoServiceProvider();
-            string Sha256Password = Convert.ToBase64String(sha256.ComputeHash(Encoding.Default.GetBytes(PassWord)));
-            return Sha256Password;
+            if (hashType == HashType.Default)
+                hashType = HashType.SHA256;
+
+            return verifyFunctions[hashType](password, hashedPassword);
+        }
+
+        public string EncryptPasswordSha256(string password)
+        {
+            using (SHA256 sha256 = new SHA256CryptoServiceProvider())
+            {
+                byte[] passwordBytes = Encoding.UTF8.GetBytes(password);
+                byte[] hash = sha256.ComputeHash(passwordBytes);
+                return Convert.ToBase64String(hash);
+            }
+        }
+
+        private string HashPasswordWithPBKDF2(string password)
+        {
+            using (var rng = new RNGCryptoServiceProvider())
+            {
+                byte[] salt = new byte[SaltSize];
+                rng.GetBytes(salt);
+
+                using (var pbkdf2 = new Rfc2898DeriveBytes(password, salt, Iterations))
+                {
+                    byte[] key = pbkdf2.GetBytes(KeySize);
+                    byte[] hashBytes = new byte[SaltSize + KeySize];
+                    Array.Copy(salt, 0, hashBytes, 0, SaltSize);
+                    Array.Copy(key, 0, hashBytes, SaltSize, KeySize);
+                    return Convert.ToBase64String(hashBytes);
+                }
+            }
+        }
+
+        private bool VerifyPasswordWithPBKDF2(string password, string storedHash)
+        {
+            byte[] hashBytes = Convert.FromBase64String(storedHash);
+            byte[] salt = new byte[SaltSize];
+            Array.Copy(hashBytes, 0, salt, 0, SaltSize);
+
+            using (var pbkdf2 = new Rfc2898DeriveBytes(password, salt, Iterations))
+            {
+                byte[] key = pbkdf2.GetBytes(KeySize);
+                for (int i = 0; i < KeySize; i++)
+                {
+                    if (hashBytes[i + SaltSize] != key[i])
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
         }
     }
 }
