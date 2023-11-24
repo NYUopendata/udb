@@ -94,6 +94,25 @@ namespace ImportExcel.OpenData.Teacher
             return true;
         }
 
+        private static readonly Dictionary<string, string> promotionTypeMap = new Dictionary<string, string>
+        {
+            { "專門著作", "AcademicWork" },
+            { "專門著作(學術)", "AcademicWork-Academic" },
+            { "專門著作(教學實踐研究)", "AcademicWork-PedagogicalPractice" },
+            { "教學實踐研究(技術報告)", "Pedagogical" },
+            { "學位論文(文憑送審)", "Thesis" },
+            { "技術研發(技術報告)", "AppliedTech" },
+            { "文藝創作展演(作品及成就)", "ArtWork" },
+            { "體育競賽(作品及成就)", "Sports" }
+        };
+
+        private static string GetPromotionType(string cellValue)
+        {
+            if (promotionTypeMap.TryGetValue(cellValue, out string promotionType))
+                return promotionType;
+            return "Unknown";
+        }
+
         public bool StudentImport(ISheet Sheet)
         {
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
@@ -111,7 +130,7 @@ namespace ImportExcel.OpenData.Teacher
                 #region Cell填值
 
                 SirdRegularTeacherPromotionStatistics objRequirement = new SirdRegularTeacherPromotionStatistics();
-                string PromoionType = string.Empty;
+                string promoionType = string.Empty;
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -146,50 +165,11 @@ namespace ImportExcel.OpenData.Teacher
                         }
                     }
                     //升等方式 申請升等人數  升等等級及人數
+
                     if (HeaderValue.Trim() == "升等方式")
                     {
-                        //專門著作:AcademicWork
-                        //教學實務(技術報告):Pedagogical
-                        //學位論文(文憑送審):Thesis
-                        //應用科技(技術報告):AppliedTech
-                        //藝術作品(作品及成就):ArtWork
-                        //體育成就(作品及成就):Sports
-
-                        switch (cellValue)
-                        {
-                            case "專門著作":
-                                PromoionType = "AcademicWork";
-                                break;
-
-                            case "專門著作(學術)":
-                                PromoionType = "AcademicWork-Academic";
-                                break;
-
-                            case "專門著作(教學實踐研究)":
-                                PromoionType = "AcademicWork-PedagogicalPractice";
-                                break;
-
-                            case "教學實踐研究(技術報告)":
-                                PromoionType = "Pedagogical";
-                                break;
-
-                            case "學位論文(文憑送審)":
-                                PromoionType = "Thesis";
-                                break;
-
-                            case "技術研發(技術報告)":
-                                PromoionType = "AppliedTech";
-                                break;
-
-                            case "文藝創作展演(作品及成就)":
-                                PromoionType = "ArtWork";
-                                break;
-
-                            case "體育競賽(作品及成就)":
-                                PromoionType = "Sports";
-                                break;
-                        }
-                        objRequirement.PromotionInfoList.Add(new PromotionInfo { Id = row.RowNum, PromotionType = PromoionType });
+                        promoionType = GetPromotionType(cellValue);
+                        objRequirement.PromotionInfoList.Add(new PromotionInfo { Id = row.RowNum, PromotionType = promoionType });
                     }
 
                     if (HeaderValue.Trim() == "申請升等人數")
@@ -201,15 +181,15 @@ namespace ImportExcel.OpenData.Teacher
                     }
                     if (HeaderValue.Trim() == "升等教授人數")
                     {
-                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = PromoionType, PromotionStatus = "B", Rank = "Prof.", Count = int.Parse(cellValue) });
+                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = promoionType, PromotionStatus = "B", Rank = "Prof.", Count = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "升等副教授人數")
                     {
-                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = PromoionType, PromotionStatus = "B", Rank = "A.P.", Count = int.Parse(cellValue) });
+                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = promoionType, PromotionStatus = "B", Rank = "A.P.", Count = int.Parse(cellValue) });
                     }
                     if (HeaderValue.Trim() == "升等助理教授人數")
                     {
-                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = PromoionType, PromotionStatus = "B", Rank = "Asst.Prof.", Count = int.Parse(cellValue) });
+                        objRequirement.PromotionInfoList.Add(new PromotionInfo { PromotionType = promoionType, PromotionStatus = "B", Rank = "Asst.Prof.", Count = int.Parse(cellValue) });
                     }
                 }
 
