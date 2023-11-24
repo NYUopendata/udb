@@ -1,7 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Student.Shared;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using Infrastructure.Shared.Fake;
-using IP_Web.Domain.System;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -21,6 +21,7 @@ using Infrastructure.Helper.Password;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
 using IP_Web.Service.System.Commands;
+using IP_Web.Domain.Entities.Users;
 
 namespace IP_Web.Service.System
 {
@@ -38,7 +39,7 @@ namespace IP_Web.Service.System
             ResultList = new Result();
         }
 
-        private IPasswordGenerator Password => new PasswordGenerator();
+        private IPasswordGenerator _passwordGenerator => new PasswordGenerator();
 
         private List<SysUserAuthorizedFunctionViewModel> _FilterResult;
 
@@ -119,7 +120,7 @@ namespace IP_Web.Service.System
 
         public Result SendPasswordMail(string UserId)
         {
-            string NewPassword = Password.AutoCreatePassword();
+            string NewPassword = _passwordGenerator.AutoCreatePassword();
             if (IsResetPassWordSuccess(UserId, NewPassword))
             {
                 ResultList.InnerResults.Add(new Result { Success = true, Level = ResultLevel.Success, Messages = "重設密碼成功" });
@@ -137,7 +138,6 @@ namespace IP_Web.Service.System
             AccountNotify PasswordNotify = new AccountNotify(
             new ContactInfo
             {
-             
                 JobTitle = objUser.JOB_TITLE,
                 Name = objUser.USER_NAME,
                 Subject = "大專校院校務資訊公開帳號通知",
@@ -145,9 +145,9 @@ namespace IP_Web.Service.System
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL.Trim(),
             });
-            if(string.IsNullOrEmpty(PasswordNotify.To))
+            if (string.IsNullOrEmpty(PasswordNotify.To))
                 PasswordNotify.To = "opendata@yuntech.edu.tw";
-            PasswordNotify.ExpirationDate = "111年12月12日至111年12月22日下午17時";
+            PasswordNotify.ExpirationDate = "112年12月12日至111年12月22日下午17時";
             return PasswordNotify;
         }
 
@@ -198,30 +198,33 @@ namespace IP_Web.Service.System
             return ResultList.InnerResults.Where(x => x.Success.Equals(false)).Count() == 0;
         }
 
-        public bool IsExistUser(string UserId, string Password)
+        public bool IsExistUser(string UserId, string password)
         {
-            bool IsExist = false;
-            if (base.GetAll().Any(x=>x.USER_ID.Equals(UserId) && x.ACTIVE=="Y"))
+            var user = base.GetAll().FirstOrDefault(x => x.USER_ID.Equals(UserId) && x.ACTIVE == "Y");
+            var isPasswordCorrect = false;
+            if (user != null)
             {
-                if(base.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(this.Password.EncryptPassWordSha256(Password)) && x.ACTIVE.Equals("Y")))
-                {
-                    IsExist = true;
-                }
-                else
-                {
+                // Verify the input password against the stored password hash
+                isPasswordCorrect = _passwordGenerator.VerifyPassword(password, user.PASSWORD, HashType.PBKDF2);
+                if (!isPasswordCorrect)
                     UpdateErrorTimes(UserId);
-                }
             }
-            return IsExist;
+            else
+            {
+                // Perform a dummy password check for timing attack mitigation
+                var dummyHashed = _passwordGenerator.HashPassword("dummy", HashType.PBKDF2);
+                _passwordGenerator.VerifyPassword(password, dummyHashed, HashType.PBKDF2);
+            }
+            return isPasswordCorrect;
         }
 
         private bool IsResetPassWordSuccess(string UserId, string PassWord)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID.Equals(UserId));
             objUser.USER_SERIAL_KEY++;
-            objUser.PASSWORD = Password.EncryptPassWordSha256(PassWord);
+            objUser.PASSWORD = _passwordGenerator.HashPassword(PassWord, HashType.PBKDF2);
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
-            var ip = HttpContext.Current==null?"127.0.0.1": HttpContext.Current.Request.UserHostAddress;
+            var ip = HttpContext.Current == null ? "127.0.0.1" : HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_IP = ip;
             var hostName = HttpContext.Current == null ? "auto" : HttpContext.Current.Request.Url.Host;
             objUser.LOCAL_HOST_NAME = hostName;
@@ -265,7 +268,7 @@ namespace IP_Web.Service.System
             return base.Update(objUser);
         }
 
-        public IResult PermissionReset(string UserId,string ip,string hostName)
+        public IResult PermissionReset(string UserId, string ip, string hostName)
         {
             Result InfoList = new Result();
             SysUserViewModel objUser = GetSingle(x => x.USER_ID.Equals(UserId));
@@ -283,11 +286,11 @@ namespace IP_Web.Service.System
         public bool UpdateErrorTimes(string userId)
         {
             SysUserViewModel objUser = base.GetSingle(x => x.USER_ID == userId && x.ACTIVE == "Y");
-            if (objUser.ERROR_TIMES<3)
+            if (objUser.ERROR_TIMES < 3)
             {
                 objUser.ERROR_TIMES++;
             }
-            if(objUser.ERROR_TIMES==3)
+            if (objUser.ERROR_TIMES == 3)
             {
                 objUser.ACTIVE = "N";
             }
@@ -296,7 +299,6 @@ namespace IP_Web.Service.System
             objUser.LOCAL_HOST_IP = HttpContext.Current.Request.UserHostAddress;
             objUser.LOCAL_HOST_NAME = HttpContext.Current.Request.Url.Host;
             return base.Update(objUser).Success;
-
         }
 
         public bool ClearErrorTimes(ClearLoginLockCommand command)
@@ -305,8 +307,8 @@ namespace IP_Web.Service.System
             objUser.ERROR_TIMES = 0;
             objUser.USER_SERIAL_KEY++;
             objUser.TRX_DATE = IPEntities.GetSysDateTime();
-            objUser.LOCAL_HOST_IP =command.IP;
-            objUser.LOCAL_HOST_NAME =command.HostName;
+            objUser.LOCAL_HOST_IP = command.IP;
+            objUser.LOCAL_HOST_NAME = command.HostName;
             return base.Update(objUser).Success;
         }
     }

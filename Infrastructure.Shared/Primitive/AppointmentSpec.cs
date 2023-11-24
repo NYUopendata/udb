@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.UlistInputModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,16 +9,16 @@ using Xunit;
 
 namespace Infrastructure.Shared.Primitive
 {
-    public class Organization_Spec
+    public class AppointmentSpec
     {
         [Theory]
-        [InlineData("In","in")]
-        [InlineData("Out","out")]
+        [InlineData("In", "in")]
+        [InlineData("Out", "out")]
         [InlineData("編制內", "in")]
         [InlineData("編制外", "out")]
-        public void test_new_when_from_value(string value,string expected)
+        public void test_new_when_from_value(string value, string expected)
         {
-            var organ = Organization.FromValue(value);
+            var organ = Appointment.FromValue(value);
 
             var errors = organ.Validate();
 
@@ -29,7 +30,7 @@ namespace Infrastructure.Shared.Primitive
         [Fact]
         public void test_error_when_value_is_empty()
         {
-            var organ = Organization.FromValue("");
+            var organ = Appointment.FromValue("");
 
             var errors = organ.Validate();
 

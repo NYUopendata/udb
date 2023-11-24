@@ -46,11 +46,12 @@
     <Compile Include="Fake\FakeNationQueryService.cs" />
     <Compile Include="Fake\FakePeriodQueryService.cs" />
     <Compile Include="Fake\FakeUniversityQueryService.cs" />
+    <Compile Include="Helper\Password\PasswordGeneratorSpec.cs" />
     <Compile Include="Primitive\ContractRank_Spec.cs" />
     <Compile Include="Primitive\EduSystem_Spec.cs" />
     <Compile Include="Primitive\Gender_Spec.cs" />
     <Compile Include="Primitive\Nation_Spec.cs" />
-    <Compile Include="Primitive\Organization_Spec.cs" />
+    <Compile Include="Primitive\AppointmentSpec.cs" />
     <Compile Include="Primitive\Period_Spec.cs" />
     <Compile Include="Primitive\Regular_Spec.cs" />
     <Compile Include="Primitive\TeacherType_Spec.cs" />
@@ -83,6 +84,10 @@
     <ProjectReference Include="..\ImportExcel\ImportExcel.csproj">
       <Project>{693BF86D-6EB2-4681-B3BB-81BD24ECAA56}</Project>
       <Name>ImportExcel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{F1D92ECE-48C3-44FA-B402-67DACC6373BB}</Project>
+      <Name>Infrastructure</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
       <Project>{BE47FB33-F35C-47FD-81B4-C0771B100D53}</Project>
