@@ -1,9 +1,0 @@
-﻿@functions
-{
-    public static string GetAntiForgeryToken()
-    {
-        string cookieToken, formToken;
-        AntiForgery.GetTokens(null, out cookieToken, out formToken);
-        return string.Concat(cookieToken, ":", formToken);
-    }
-}

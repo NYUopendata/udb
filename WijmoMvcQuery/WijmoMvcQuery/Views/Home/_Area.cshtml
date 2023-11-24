@@ -1,7 +1,0 @@
-﻿@using WijmoMvcQuery.Models
-@model IEnumerable<SSYS_COMBOBOX_LIST>
-
-@foreach (var item in Model.Where(c => c.DATA_TYPE == "AREA").OrderBy(c => c.SORTING_CODE))
-{
-    @Html.ActionLink(item.DATA_NAME, "AjaxQuery", "Query", new { QueryForm = "Area", Area = item.DATA_ID }, new { @class = "areaItem", title = item.DATA_NAME })
-}

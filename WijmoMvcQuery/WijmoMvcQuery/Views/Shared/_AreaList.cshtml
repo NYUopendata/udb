@@ -1,5 +1,0 @@
-﻿@using WijmoMvcQuery.Helpers
-@using WijmoMvcQuery.Models
-@model IEnumerable<SSYS_COMBOBOX_LIST>
-
-@Html.DropDownListFor(x => x.Single().DATA_ID, new SelectList(Model, "DATA_ID", "DATA_NAME"),"請選擇", new {id="CITY" })
