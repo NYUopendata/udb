@@ -24,8 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"學制班別：","係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"性別：","係指學生性別【男、女】。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"在學學生數：","")
-                .AddSubDefinition(10,DefinitionNodeType.Sub,"1.	本表105學年度之在學學生人數係以學校當學年度上、下學期各該學制班別有實質退學生人數者，始呈現該系(所)當學年之學生人數。")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"2.	本表106學年度起在學學生人數，係以各該學制班別當學年上學期(10月15日)正式學籍之在學學生【男、女】數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來台就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"),
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"本表在學學生人數係以各該學制班別當學年上學期(10月15日)正式學籍之在學學生【男、女】數，包括本國籍學生、僑生、外國學生(含雙聯學制學生)、大陸地區來台就讀之學位生等；但不包括選讀生、休退學生、學分班、交換生(非學位生)、保留入學資格或無學籍學生等。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"學期間退學人數：","")
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	學期間退學人數：係指於資料蒐集之學期內自請退學及勒令退學之人數。")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2.  各退學因素如下：")
@@ -50,7 +49,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(32,DefinitionNodeType.Sub,"1.	使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"   (1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
                 .AddSubDefinition(34,DefinitionNodeType.Sub,"   (2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。")
-                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	本表111學年起含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
                 new OpenDataDefinition().BuildRootNode(36,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13.學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-19退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
             };
           

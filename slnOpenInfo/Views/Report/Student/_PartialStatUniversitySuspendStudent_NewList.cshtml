@@ -53,47 +53,65 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-                    <th id="@sWCAG_Gender" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Gender" class="text-center" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.GENDER_NAME)
                     </th>
-                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="3" style="vertical-align:middle">
                         在學學生數
                     </th>
-                    <th id="@sWCAG_Suspend" class="text-center" colspan="16" style="vertical-align:middle">
+                    <th id="@sWCAG_Suspend" class="text-center" colspan="22" style="vertical-align:middle">
                         於學年底處於休學狀態之人數
                     </th>
                 </tr>
-                <tr>
-                    <th id="@sWCAG_SuspendTotal" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
+
+                <tr role="row">
+                    <th id="@sWCAG_SuspendTotal"  headers="@sWCAG_Suspend" rowspan="2" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
                     </th>
+
+                    <th id="" class="text-center" colspan="15" style="vertical-align:middle">
+                        學生自請休學原因
+                    </th>
+                    <th id="" class="text-center" colspan="3" style="vertical-align:middle">
+                        學校勒令休學原因
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="" class="text-center" style="vertical-align:middle">
+                        小計
+                    </th>
+
                     <th id="@sWCAG_SuspendInjury" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
                     </th>
                     <th id="@sWCAG_SuspendEconomic" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
                     </th>
+
+                    <th id="" class="text-center" style="vertical-align:middle">
+                        就讀學校、科系不符期待
+                    </th>
+
                     <th id="@sWCAG_SuspendStudy" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
                     </th>
-                    <th id="@sWCAG_SuspendInclination" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
-                    </th>
+
                     <th id="@sWCAG_SuspendWork" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
                     </th>
@@ -121,11 +139,21 @@
                     <th id="@sWCAG_SuspendExam" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
                     </th>
-                    <th id="@sWCAG_SuspendOverdue" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_39_COUNT)
-                    </th>
+
                     <th id="@sWCAG_SuspendOthers" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
+                    </th>
+                    
+                    <th id="" class="text-center" style="vertical-align:middle">
+                        小計
+                    </th>
+
+                    <th id="" class="text-center" style="vertical-align:middle">
+                        違反校規
+                    </th>
+
+                    <th id="" class="text-center" style="vertical-align:middle">
+                        其他
                     </th>
                 </tr>
             </thead>
@@ -135,7 +163,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td headers="@sWCAG_Year" class="text-center" colspan="23">
+                            <td headers="@sWCAG_Year" class="text-center" colspan="29">
                                 無相關統計資料
                             </td>
                         </tr>
@@ -178,9 +206,7 @@
                                 <td headers="@sWCAG_Suspend @sWCAG_SuspendStudy" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_20_COUNT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendInclination" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_21_COUNT)
-                                </td>
+
                                 <td headers="@sWCAG_Suspend @sWCAG_SuspendWork" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_22_COUNT)
                                 </td>
@@ -208,9 +234,7 @@
                                 <td headers="@sWCAG_Suspend @sWCAG_SuspendExam" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_37_COUNT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendOverdue" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_39_COUNT)
-                                </td>
+
                                 <td headers="@sWCAG_Suspend @sWCAG_SuspendOthers" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_25_COUNT)
                                 </td>

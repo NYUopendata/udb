@@ -30,7 +30,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root, "每期課程開課數：","係指學校每一期課程開課數。"),
                 new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root, "課程數-上課人數達100至199人：","係指學校每一學期開設之課程數中，該課程之實際上課人數達100至199人之課程數。"),
                 new OpenDataDefinition().BuildRootNode(16,DefinitionNodeType.Root, "課程數-上課人數達200人以上：","係指學校每一學期開設之課程數中，該課程之實際上課人數達200人以上之課程數。"),
-                new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計當學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

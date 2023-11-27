@@ -55,49 +55,49 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "小計")]
         public int D_8_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因學業成績
+        /// 退學人數-學業成績
         /// </summary>
-        [Display(Name = "因成績不佳或曠課時數過多")]
+        [Display(Name = "成績不佳或曠課時數過多")]
         public int D_9_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因操行成績
+        /// 退學人數-操行成績低於標準
         /// </summary>
-        [Display(Name = "因操行成績")]
+        [Display(Name = "操行成績低於標準")]
         public int D_10_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因志趣不合
+        /// 退學人數-志趣不合
         /// </summary>
-        [Display(Name = "因志趣不合")]
+        [Display(Name = "志趣不合")]
         public int D_11_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因逾期未註冊
+        /// 退學人數-逾期未註冊
         /// </summary>
-        [Display(Name = "因逾期未註冊")]
+        [Display(Name = "逾期未註冊")]
         public int D_12_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因休學逾期未復學
+        /// 退學人數-休學逾期未復學
         /// </summary>
-        [Display(Name = "因休學逾期未復學")]
+        [Display(Name = "休學逾期未復學")]
         public int D_13_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因懷孕
+        /// 退學人數-懷孕
         /// </summary>
-        [Display(Name = "因懷孕")]
+        [Display(Name = "懷孕")]
         public int D_14_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因育嬰
+        /// 退學人數-育嬰
         /// </summary>
-        [Display(Name = "因育嬰")]
+        [Display(Name = "育嬰")]
         public int D_15_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因病
+        /// 退學人數-病
         /// </summary>
-        [Display(Name = "因傷病")]
+        [Display(Name = "傷病")]
         public int D_16_COUNT { get; set; }
         /// <summary>
-        /// 退學人數-因工作需求
+        /// 退學人數-工作需求
         /// </summary>
-        [Display(Name = "因工作需求")]
+        [Display(Name = "工作")]
         public int D_17_COUNT { get; set; }
         /// <summary>
         /// 退學人數-其他
@@ -106,15 +106,15 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public int D_18_COUNT { get; set; }
 
 		/// <summary>
-		/// 至學期底總退學人數-因經濟困難
+		/// 至學期底總退學人數-經濟困難
 		/// </summary>
-		[Display(Name = "因經濟困難")]
+		[Display(Name = "經濟困難")]
 		public string D_19_COUNT { get; set; }
 
 		/// <summary>
-		/// 至學期底總退學人數-因生涯規劃
+		/// 至學期底總退學人數-生涯規劃
 		/// </summary>
-		[Display(Name = "因生涯規劃")]
+		[Display(Name = "生涯規劃")]
 		public string D_20_COUNT { get; set; }
 
 		[Display(Name = "有效資料")]

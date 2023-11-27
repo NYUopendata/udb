@@ -49,7 +49,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("備註：-33",31,DefinitionNodeType.Sub,"(1)	休學人數無法區分休學時間點，若學生於當年10月15日前辦理休學者，因學生數不包含當年10月15日前之休學生，可能產生休學人數高於在學學生人數的情形。")
                 .AddSelectedSubDefinition("備註：-33",32,DefinitionNodeType.Sub,"(2)	學校部分學制已不招新生，惟仍殘留以前學年休學尚未復學之學生，故可能產生無學生數，卻有休學人數的情況。")
 
-                 .AddSubDefinition(34,DefinitionNodeType.Sub,"2.	自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+                 .AddSubDefinition(34,DefinitionNodeType.Sub,"2. 本表110學年含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
 
                 new OpenDataDefinition().BuildRootNode(35,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學12. 學生休學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-1 休、退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年10月統計前一學年資料為基準。"),
             };

@@ -43,45 +43,57 @@
             <thead>
                 <tr role="row">
 
-                    <th id="@sWCAG_Year" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" width="6%" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" width="6%" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" width="6%" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" width="10%" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" width="10%" rowspan="3" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
+
+                    <th id="@sWCAG_EduSystem" class="text-center"  colspan="6"  width="11%" style="vertical-align:middle">
+                        全校課程數
+                    </th>
+                </tr>
+
+                <tr>
+                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" colspan="2" style="vertical-align:middle">
+                        專任教師授課數
+                    </th>
+
+                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" colspan="2" style="vertical-align:middle">
+                        兼任教師授課數
+                    </th>
+
                     <th id="@sWCAG_EduSystem" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
-                        學制班別(日間)
+                        由專任教師授課比率(%)
                     </th>
-                    <th id="@sWCAG_Category" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
-                        科目類別
-                    </th>
-                    <th id="@sWCAG_Compulsory" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
-                        必選修
-                    </th>
-                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
-                        每學期課程開課數
-                    </th>
-                    <th id="@sWCAG_Courses" class="text-center " colspan="2" style="vertical-align:middle">
-                        課程數
+
+                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
+                        由兼任教師授課比率(%)
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_Low200" headers="@sWCAG_Courses" class="text-center">
-                        上課人數達<br />
-                        100至199人
+                    <th id="@sWCAG_Compulsory" class="text-center" width="6%" style="vertical-align:middle">
+                        必修
                     </th>
-                    <th id="@sWCAG_Over200" headers="@sWCAG_Courses" class="text-center">
-                        上課人數達<br />
-                        200人以上
+                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" style="vertical-align:middle">
+                        選修
+                    </th>
+
+                    <th id="@sWCAG_Compulsory" class="text-center" width="6%" style="vertical-align:middle">
+                        必修
+                    </th>
+                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" style="vertical-align:middle">
+                        選修
                     </th>
                 </tr>
             </thead>

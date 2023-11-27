@@ -53,6 +53,10 @@
                     <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
+
+                    <th id="" class="text-center" rowspan="2" style="vertical-align:middle">
+                        教師類別
+                    </th>
                     <th id="@sWCAG_Count" class="text-center" rowspan="2" style="vertical-align:middle">
                         專任教師數<br />
                         (不含其他教師)
@@ -91,7 +95,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td headers="@sWCAG_Year" colspan="11">無相關統計資料</td>
+                            <td headers="@sWCAG_Year" class="text-center" colspan="12">無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -111,6 +115,8 @@
                                 <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
+                                <td headers="" class="text-left"> </td>
+
                                 <td headers="@sWCAG_Count" class="text-right">
                                     @String.Format("{0:#,##0}", item.D_5_COUNT)
                                 </td>
