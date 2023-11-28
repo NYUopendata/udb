@@ -11,57 +11,67 @@ namespace ImportExcel.OpenDataInputModel.Shared
     {
         public string Id { get; private set; }
 
-        public string Value { get;private set; }
+        public string Value { get; private set; }
 
-        protected ContractRank() { }
+        protected ContractRank()
+        { }
 
-        internal ContractRank(string id,string value)
+        internal ContractRank(string id, string value)
         {
             Id = id;
             Value = value;
         }
 
-        public static ContractRank FromValue(string value) => new ContractRank(TransferToId(value),value);
+        public static ContractRank FromValue(string value) => new ContractRank(TransferToId(value), value);
+
         /// <summary>
         /// 教授
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateProF() => new ContractRank("Prof", "教授");
+
         /// <summary>
         /// 副教授
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateAP() => new ContractRank("AP", "副教授");
+
         /// <summary>
         /// 助理教授
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateAsstProf() => new ContractRank("Asst Prof", "助理教授");
+
         /// <summary>
         /// 講師
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateInstructor() => new ContractRank("Instructor", "講師");
+
         /// <summary>
         /// 教官
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateMilitaryInstructor() => new ContractRank("Military Instructor", "教官");
+
         /// <summary>
         /// 護理教師
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateNursingTeacher() => new ContractRank("Nursing Teacher", "護理教師");
+
         /// <summary>
         /// 護理臨床指導教師
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateClinicalPreceptors() => new ContractRank("Clinical Preceptors", "護理臨床指導教師");
+
         /// <summary>
         /// 運動教練
         /// </summary>
         /// <returns></returns>
         public static ContractRank CreateCoach() => new ContractRank("Coach", "運動教練");
+
         /// <summary>
         /// 助教
         /// </summary>
@@ -74,24 +84,33 @@ namespace ImportExcel.OpenDataInputModel.Shared
             {
                 case "教授":
                     return "Prof";
+
                 case "副教授":
                     return "Associate Prof";
+
                 case "助理教授":
                     return "Assistant Prof";
+
                 case "講師":
                     return "Lecturer";
+
                 case "教官":
                     return "Military Instructor";
+
                 case "護理教師":
                     return "Nursing Teacher";
+
                 case "護理臨床指導教師":
                     return "Clinical Preceptors";
+
                 case "運動教練":
                     return "Coach";
+
                 case "助教":
                     return "Teaching Assistant";
+
                 default:
-                    return value;
+                    return string.Empty;
             }
         }
 

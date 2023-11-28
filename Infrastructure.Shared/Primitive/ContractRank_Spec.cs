@@ -12,9 +12,9 @@ namespace Infrastructure.Shared.Primitive
     {
         [Theory]
         [InlineData("教授", "Prof")]
-        [InlineData("副教授", "AP")]
-        [InlineData("助理教授", "Asst Prof")]
-        [InlineData("講師", "Instructor")]
+        [InlineData("副教授", "Associate Prof")]
+        [InlineData("助理教授", "Assistant Prof")]
+        [InlineData("講師", "Lecturer")]
         [InlineData("教官", "Military Instructor")]
         [InlineData("護理教師", "Nursing Teacher")]
         [InlineData("護理臨床指導教師", "Clinical Preceptors")]
