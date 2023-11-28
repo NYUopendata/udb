@@ -24,10 +24,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(1600, DefinitionNodeType.Sub, "1.	係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。")
                 .AddSubDefinition(1700, DefinitionNodeType.Sub, "2.	本欄資訊自112學年度起一般大學博士班依「大學校院博士班考試入學名額流用試辦計畫」為「核定後流用博士班」名額。");
 
-
-
-
-
         protected IStatDefinition ReservedRegistrationQuota => new OpenDataDefinition().BuildRootNode(1100, DefinitionNodeType.Root, "當學年度新生保留入學資格人數(B)：", "係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】；惟學生若屬於前學年度申請保留入學資格者，則不採計。");
         protected IStatDefinition NewStudentActualRegistrationQuota => new OpenDataDefinition().BuildRootNode(1200, DefinitionNodeType.Root, "當學年度總量內新生招生核定名額之實際註冊人數(C) ：", "")
                 .AddSubDefinition(1300, DefinitionNodeType.Sub, "1. 係指學校每年10月15日填報教育部總量內核定當學年度新生招生名額之【完成實際註冊程序之人數】，包括完成註冊之新生休學人數，但不包括各類外加名額人數、退學學生、當學年度新生保留入學資格者及前學年度新生保留入學資格之復學者。")
