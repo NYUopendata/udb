@@ -8,21 +8,22 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class UniversityInfo:ValueObject
+    public class UniversityInfo : ValueObject
     {
         public string BuildType { get; private set; }
         public string EducationSystem { get; private set; }
         public string Id { get; private set; }
-        public string Name { get; private  set; }
+        public string Name { get; private set; }
 
         public string Key => _key;
 
         private string _key;
         public bool Old { get; private set; }
 
-        protected UniversityInfo() { }
+        protected UniversityInfo()
+        { }
 
-        internal UniversityInfo(string build,string type, string key, string id,string name,bool old)
+        internal UniversityInfo(string build, string type, string key, string id, string name, bool old)
         {
             BuildType = build;
             EducationSystem = type;
@@ -34,14 +35,14 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public void UpdateName(string name) => Name = name;
 
-        public static UniversityInfo FromString(string id,IUniversityQueryService universityQuery)
+        public static UniversityInfo FromString(string id, IUniversityQueryService universityQuery)
         {
-            var info= universityQuery.Find(id.PadLeft(4, '0'));
-            if(info==null)
+            var info = universityQuery.Find(id.PadLeft(4, '0'));
+            if (info == null)
             {
                 return NoUniversity();
             }
-            return new UniversityInfo(info.BuildType,info.EducationSystem,info.Key,info.Id,info.Name,info.Old);
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.Key, info.Id, info.Name, info.Old);
         }
 
         public IEnumerable<ValidationResult> Validate()
@@ -49,8 +50,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(_key))
                 result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學校基本資料"));
-            //if (Old)
-            //    result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
+            if (Old)
+                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
             return result;
         }
 
@@ -63,8 +64,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
             yield return Id;
             yield return Name;
             yield return Key;
-    }
+        }
 
-        public static implicit operator string (UniversityInfo university)=>university._key;
+        public static implicit operator string(UniversityInfo university) => university._key;
     }
 }
