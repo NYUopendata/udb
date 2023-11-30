@@ -20,9 +20,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         protected IStatDefinition EduSystem => new OpenDataDefinition().BuildRootNode(700, DefinitionNodeType.Root, "學制班別：", "係指【五專、二專、二年制大學(二技)、學士班(含四技)、碩士班、博士班、附設進院、附設進專】。");
 
 
-        protected IStatDefinition NewStudentRegistrationQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "")
-                .AddSubDefinition(1600, DefinitionNodeType.Sub, "1.	係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。")
-                .AddSubDefinition(1700, DefinitionNodeType.Sub, "2.	本欄資訊自112學年度起一般大學博士班依「大學校院博士班考試入學名額流用試辦計畫」為「核定後流用博士班」名額。");
+        protected IStatDefinition StudentRegistrationQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "")
+                .AddSubDefinition(1700, DefinitionNodeType.Sub, "係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。");
 
         protected IStatDefinition ReservedRegistrationQuota => new OpenDataDefinition().BuildRootNode(1100, DefinitionNodeType.Root, "當學年度新生保留入學資格人數(B)：", "係指當學年度應入學就讀新生，可能因服兵役或其他…等特殊情況向學校申請【保留入學資格者】；惟學生若屬於前學年度申請保留入學資格者，則不採計。");
         protected IStatDefinition NewStudentActualRegistrationQuota => new OpenDataDefinition().BuildRootNode(1200, DefinitionNodeType.Root, "當學年度總量內新生招生核定名額之實際註冊人數(C) ：", "")
@@ -41,12 +40,9 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         {         
          
             AddVersion("Current", CreateTestVersionDefinition());
-
+            AddVersion("Test", TestVersionDefinition());
         }
 
-        protected IStatDefinition TestNewStudentRegisterQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "")
-                        .AddSubDefinition(1203, DefinitionNodeType.Sub, "1.	係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。")
-            .AddSubDefinition(1203, DefinitionNodeType.Sub, "2.	本欄資訊自112學年度起一般大學博士班依「大學校院博士班考試入學名額流用試辦計畫」為「核定後流用博士班」名額。");
 
         protected IStatDefinition TestNewStudentActualRegisterQuota => NewStudentActualRegistrationQuota;
   
@@ -57,8 +53,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
             .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1205, DefinitionNodeType.Root, "(2)	僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
             .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1206, DefinitionNodeType.Root, "(3)	港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
             .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1207, DefinitionNodeType.Root, "(4)	大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
-            .AddSubDefinition(1208, DefinitionNodeType.Sub, "2.	本欄資訊自109學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。")
-            .AddSubDefinition(1209, DefinitionNodeType.Sub, "3.	本欄資訊自112學年起增納「重點產業領域擴大招收僑生港澳學生及外國學生實施計畫」之「國際專修部-華語先修生」。");
+            .AddSubDefinition(1208, DefinitionNodeType.Sub, "2.	本欄資訊自109學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。");
+    
         protected IStatDefinition TestNewStudentRegistrationRate => new OpenDataDefinition().BuildRootNode(1300, DefinitionNodeType.Root, "當學年度新生註冊率(%)&D=〔(C+E)/(A-B+E)〕＊100％：", "")
                 .AddSubDefinition(1400, DefinitionNodeType.Sub, "1.  108學年以前新生註冊率係指學校【新生實際註冊人數(不含各類外加名額人數、保留入學資格者及退學者)／核定招生名額(不含各類外加名額人數、保留入學資格人數)】，同一系科所，不論分組或分部資料，均合併計算。")
                 .AddSubDefinition(1401, DefinitionNodeType.Sub, "2.	109 學年起新生註冊率：係指學校【新生實際註冊人數(含各類擴充，不含各類外加名額人數、保留入學資格者及退學者)+境外生實際註冊人數(E)／核定招生名額(不含各類外加名額人數、保留入學資格人數)+境外生實際註冊人數(E)】；另不論分組或分部資料，均合併計算。")
@@ -69,9 +65,50 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(1800, DefinitionNodeType.Sub, "1.	本表104學年度前以【各校日間部各學制之系科所】為公開對象；105學年度起將調整為【各校各學制之系科所】及【各校各學制】為公開對象。")
                 .AddSubDefinition(1900, DefinitionNodeType.Sub, "2.  103學年度技專校院部分系科所開放高中生申請入學，系統分別計算2種註冊率，1為不含高中生申請入學，2僅含高中生申請入學；104學年度起將不再呈現僅含高中生申請入學之註冊率；105學年度技專校院增納「附設進修學院」及「附設進修專校」註冊情形。")
                 .AddSubDefinition(2000, DefinitionNodeType.Sub, "3.	本表自109學年各學系新生註冊率納入實際註冊之境外新生人數進行統計計算。")       
-                .AddSubDefinition(2100, DefinitionNodeType.Sub, "4.	108/11/8「專科學校夜間部設立辦法」修正為「專科學校進修部設立變更停辦辦法」，依規定本部核定所設之專科進修學校及夜間部轉型為進修部，故自109學年度起無「附設進專」學制資料。");       
+                .AddSubDefinition(2100, DefinitionNodeType.Sub, "4.	108/11/8「專科學校夜間部設立辦法」修正為「專科學校進修部設立變更停辦辦法」，依規定本部核定所設之專科進修學校及夜間部轉型為進修部，故自109學年度起無「附設進專」學制資料。");
+
+
+        protected IStatDefinition TestNewStudentRegisterQuota => new OpenDataDefinition().BuildRootNode(800, DefinitionNodeType.Root, "當學年度總量內核定新生招生名額(A)：", "")
+                        .AddSubDefinition(1203, DefinitionNodeType.Sub, "1.	係指經教育部總量內核定當學年度各科系所【新生招生名額】，不包括各類外加名額及各類擴充名額。")
+            .AddSubDefinition(1203, DefinitionNodeType.Sub, "2.	本欄資訊自112學年度起一般大學博士班依「大學校院博士班考試入學名額流用試辦計畫」為「核定後流用博士班」名額。");
+
+
+        protected IStatDefinition TestNewForeignRegisterQuota => new OpenDataDefinition().BuildRootNode(1202, DefinitionNodeType.Root, "當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)", "")
+            .AddSubDefinition(1203, DefinitionNodeType.Sub, "1.	係指學校每年10月15日完成實際註冊之正式學籍之各學系【外國學生；僑生；港澳生；大陸地區學生】等境外(新生)學生人數。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1204, DefinitionNodeType.Root, "(1) 	外國學生：係指符合「外國學生來臺就學辦法」入學並具正式學籍之外國學生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1205, DefinitionNodeType.Root, "(2)	僑生：係指符合「僑生回國就學及輔導辦法」入學並具正式學籍之僑生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1206, DefinitionNodeType.Root, "(3)	港澳生：係指依「香港澳門居民來臺就學辦法」入學並具正式學籍之港澳學生。")
+            .AddSelectedSubDefinition("當學年度各學系境外(新生)學生實際註冊人數 (E) (109學年度新增)-1203", 1207, DefinitionNodeType.Root, "(4)	大陸地區來臺學生：係指依「大陸地區人民來臺就讀專科以上學校辦法」入學並具正式學籍之大陸地區學生。")
+            .AddSubDefinition(1208, DefinitionNodeType.Sub, "2.	本欄資訊自109學年起新增公布「境外學生之實際註冊人數」，但不包括以「一般升學管道」就學之境外學生(外國學生、僑生、港澳生、大陸地區學生)，因其名額屬「總量內新生招生名額」者。")
+            .AddSubDefinition(1209, DefinitionNodeType.Sub, "3.	本欄資訊自112學年起增納「重點產業領域擴大招收僑生港澳學生及外國學生實施計畫」之「國際專修部-華語先修生」。");
+
+
 
         private List<IStatDefinition> CreateTestVersionDefinition()
+        {
+            return new List<IStatDefinition>()
+            {
+                StatisticsDescription,
+                AcademicYear,
+                BuildType,
+                UniversityType,
+                UniversityName,
+                DepartmentName,
+                Dns,
+                EduSystem,
+                StudentRegistrationQuota,
+                ReservedRegistrationQuota,
+                TestNewStudentActualRegisterQuota,
+                ForeignRegisterQuota,
+                TestNewStudentRegistrationRate,
+                Feature,
+                TestComment,
+                Resource,
+            };
+        }
+
+
+        private List<IStatDefinition> TestVersionDefinition()
         {
             return new List<IStatDefinition>()
             {
@@ -86,7 +123,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 TestNewStudentRegisterQuota,
                 ReservedRegistrationQuota,
                 TestNewStudentActualRegisterQuota,
-                ForeignRegisterQuota,
+                TestNewForeignRegisterQuota,
                 TestNewStudentRegistrationRate,
                 Feature,
                 TestComment,
