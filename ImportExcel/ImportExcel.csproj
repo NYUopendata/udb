@@ -254,6 +254,7 @@
     <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
+    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
