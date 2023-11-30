@@ -55,7 +55,6 @@
     <Compile Include="Helper\Printer\Interface\IReportTemplatePrinter.cs" />
     <Compile Include="Helper\Printer\ReportTemplatePrinter.cs" />
     <Compile Include="Helper\Stat\LINQExtension.cs" />
-    <Compile Include="Helper\Validation\Attribute\PhoneCheckAttribute.cs" />
     <Compile Include="Helper\Validation\Common\CommonValidation.cs" />
     <Compile Include="DataAccess\Context\Config\BaseContext.cs" />
     <Compile Include="DataAccess\Context\ContextManager.cs" />
@@ -100,7 +99,6 @@
     <Compile Include="DataAccess\Repository\Interface\IAsyncRepository.cs" />
     <Compile Include="DataAccess\Repository\Interface\IReadOnlyRepository.cs" />
     <Compile Include="DataAccess\Repository\Interface\IRepository.cs" />
-    <Compile Include="Service\AppService.cs" />
     <Compile Include="Service\Interface\IAppService.cs" />
     <Compile Include="Service\Interface\IEditBaseService.cs" />
     <Compile Include="Service\Interface\IFormCommand.cs" />
