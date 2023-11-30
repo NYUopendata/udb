@@ -61,8 +61,6 @@
     <Compile Include="Entities\SridIntellectualProperty\API\Commands\CreateIntellectualPropertyFromFileCommandHandler.cs" />
     <Compile Include="Entities\SridIntellectualProperty\API\Model\IntellectualPropertyDto.cs" />
     <Compile Include="Entities\SridIntellectualProperty\API\Model\OrganizeItemDto.cs" />
-    <Compile Include="Entities\SridIntellectualProperty\Domain\IintellectualPropertyRepository.cs" />
-    <Compile Include="Entities\SridIntellectualProperty\Domain\IntellectualPropertyRepository.cs" />
     <Compile Include="FileOperation\AbstractFileMapping.cs" />
     <Compile Include="FileOperation\IFileMapping.cs" />
     <Compile Include="FileOperation\SirdResearchAuthorizationItem\ResearchAuthorizationFileMapping.cs" />

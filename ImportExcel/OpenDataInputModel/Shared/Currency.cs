@@ -7,14 +7,15 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class Currency : ValueObject
+    public sealed class Currency : ValueObject
     {
         public decimal Value { get; private set; }
-        protected Currency() { }
-        protected Currency(decimal value)
+
+        internal Currency(decimal value)
         {
             Value = value;
         }
+
         public static Currency Parse(decimal value) => new Currency(value);
 
         public static Currency Parse(string value)
@@ -31,7 +32,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public override IEnumerable<object> GetAtomicValues()
         {
-            throw new NotImplementedException();
+            yield return Value;
         }
     }
 }

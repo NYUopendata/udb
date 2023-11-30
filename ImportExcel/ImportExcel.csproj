@@ -257,6 +257,8 @@
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\ISpinOutAndCooperativeRepository.cs" />
+    <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\SpinOutAndCooperativeRepository.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\AggregateModel\StudentInternshipSituationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\BatchInsertStudentInternshipSituationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\CreateStudentInternshipSituationCommand.cs" />
@@ -395,7 +397,6 @@
     <Compile Include="Kernal\FileMapping\AbstractFileMapping.cs" />
     <Compile Include="Kernal\FileMapping\IFileMapping.cs" />
     <Compile Include="Mapping\SirdRegularTeacherPromotionStatisticsProfile.cs" />
-    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_SHEET.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_CASH_FLOWS_STATEMENT.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_FINANCIAL_RATIO.cs" />
@@ -2339,6 +2340,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\" />
+    <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\" />
+    <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\" />
     <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />

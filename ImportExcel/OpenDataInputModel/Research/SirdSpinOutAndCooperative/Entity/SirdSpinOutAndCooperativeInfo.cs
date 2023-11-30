@@ -1,5 +1,4 @@
-﻿
-using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,20 +12,19 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
         public string Id => $"{Year.Value}-MOE-r6-{University.Id}-{Category.Value}";
         public Count SerialNumber { get; }
         public AcademicYear Year { get; }
-        public UniversityInfo University { get;}
+        public UniversityInfo University { get; }
         public Count Category { get; }
-        public Count Count { get;}
+        public Count Count { get; }
         public Currency Investment { get; set; }
         public Currency FeedbackFund { get; set; }
         public IEnumerable<SirdSpinOutAndCooperativeEmployee> Employees => _employees.AsReadOnly();
-        private List<SirdSpinOutAndCooperativeEmployee> _employees;
+        private readonly List<SirdSpinOutAndCooperativeEmployee> _employees;
 
         internal SirdSpinOutAndCooperativeInfo()
         {
-
         }
 
-        internal SirdSpinOutAndCooperativeInfo( int index,AcademicYear year, UniversityInfo university, Count category, Count count, decimal investment, decimal feedbackFund):base(index)
+        internal SirdSpinOutAndCooperativeInfo(int index, AcademicYear year, UniversityInfo university, Count category, Count count, decimal investment, decimal feedbackFund) : base(index)
         {
             SerialNumber = 1;
             Year = year;
@@ -38,8 +36,8 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
             _employees = new List<SirdSpinOutAndCooperativeEmployee>();
         }
 
-        public static SirdSpinOutAndCooperativeInfo CreateNew(int index,AcademicYear year, UniversityInfo university, Count category, Count count, Currency investment, Currency feedbackFund)
-                => new SirdSpinOutAndCooperativeInfo(index,year, university, category, count, investment, feedbackFund);
+        public static SirdSpinOutAndCooperativeInfo CreateNew(int index, AcademicYear year, UniversityInfo university, Count category, Count count, Currency investment, Currency feedbackFund)
+                => new SirdSpinOutAndCooperativeInfo(index, year, university, category, count, investment, feedbackFund);
 
         public void AddEmployee(string employees, string value)
         {
@@ -49,7 +47,7 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
 
         public override void Validate()
         {
-            if(Count<0)
+            if (Count < 0)
                 AddError(ValidationResult.CreateNew(nameof(Count), "企業數小於0"));
             if (Investment < 0)
                 AddError(ValidationResult.CreateNew(nameof(Investment), "學校資源投入總金額小於0"));
@@ -57,7 +55,7 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
                 AddError(ValidationResult.CreateNew(nameof(Investment), "回饋金額小於0"));
             foreach (var employee in _employees)
             {
-                if (string.IsNullOrEmpty(employee.Empoyees))
+                if (string.IsNullOrEmpty(employee.Employees))
                     AddError(ValidationResult.CreateNew(nameof(Employees), $"第{RowIndex}資料列，組成人員錯誤格式"));
                 if (employee.Count < 0)
                     AddError(ValidationResult.CreateNew(nameof(employee.Count), $"{RowIndex}資料列,人數需大於0"));
@@ -66,7 +64,15 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
 
         public override IEnumerable<object> GetAtomicValues()
         {
-            throw new NotImplementedException();
+            yield return Id;
+            yield return SerialNumber;
+            yield return Year;
+            yield return University;
+            yield return Category;
+            yield return Count;
+            yield return Investment;
+            yield return FeedbackFund;
+            yield return Employees;
         }
     }
 }

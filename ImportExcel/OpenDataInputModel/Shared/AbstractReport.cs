@@ -10,7 +10,8 @@ namespace ImportExcel.OpenDataInputModel.Shared
     {
         void AddDataRow(TRow entity);
     }
-    public abstract class AbstractReport<TEntity>: IReport<TEntity>
+
+    public abstract class AbstractReport<TEntity> : IReport<TEntity>
     {
         public string Period { get; set; }
         public DataSource DataSource { get; set; }
@@ -19,16 +20,17 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public string ApprovedBy { get; set; }
         public string TrxDate { get; set; }
         public IEnumerable<TEntity> Rows => _rows.AsReadOnly();
-        public List<TEntity> _rows;
+        private readonly List<TEntity> _rows;
 
-        protected AbstractReport(string dataSource,string trxDate)
+        protected AbstractReport(string dataSource, string trxDate)
         {
-            DataSource=DataSource.FromValue(dataSource);
+            DataSource = DataSource.FromValue(dataSource);
             TrxDate = trxDate;
             _rows = new List<TEntity>();
         }
 
-        public void SetDataSource(string dataSource)=>DataSource = DataSource.FromValue(dataSource);
+        public void SetDataSource(string dataSource) => DataSource = DataSource.FromValue(dataSource);
+
         public void SetTrxDate(string date) => TrxDate = date;
 
         public void AddDataRow(TEntity entity)
