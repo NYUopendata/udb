@@ -12,7 +12,7 @@ namespace OpenData
 
             ///OpenData資料公開Jquery
             bundles.Add(new StyleBundle("~/static/js/Scripts/Jquery").Include(
-               "~/static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
+               "~/static/js/Scripts/jquery-3.7.1.min.js",                     //JQuery
                "~/static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
                "~/static/js/Scripts/bootstrap.min.js",
                 "~/static/js/Scripts/jquery.validate",                           //驗證欄位使用
@@ -51,7 +51,7 @@ namespace OpenData
                        //2017/04/02
                        //必要JS檔案如下
                        //"~/Scripts/jquery-2.1.4.js",
-                       "~/static/js/Scripts/jquery-3.5.1.min.js",                     //JQuery
+                       "~/static/js/Scripts/jquery-3.7.1.min.js",                     //JQuery
                        "~/static/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
                        "~/static/js/Scripts/bootstrap.min.js",
                        //"~/Scripts/bootstrap-multiselect.js",                //[新版]下拉選單,新舊無法同時使用
@@ -109,7 +109,7 @@ namespace OpenData
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
                  "~/static/js/Scripts/bootstrap.js",
                  "~/static/js/Scripts/adminBootstrap/jasny-bootstrap.js",
-                 "~/static/js/Scripts/jquery-3.5.1.js",
+                 "~/static/js/Scripts/jquery-3.7.1.js",
                  "~/static/js/Scripts/jquery-ui-1.12.1.js",
                      //"~/Scripts/jquery.validate.unobtrusive.js",
                      "~/static/js/Scripts/jquery.unobtrusive-ajax.js",

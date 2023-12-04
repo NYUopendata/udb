@@ -513,6 +513,11 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="static\js\Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.js" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.min.js" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.slim.min.js" />
     <Content Include="static\css\bower_components\font-awesome\css\font-awesome.css" />
     <Content Include="static\css\bower_components\font-awesome\css\font-awesome.min.css" />
     <Content Include="static\css\bower_components\font-awesome\HELP-US-OUT.txt" />
@@ -2125,11 +2130,8 @@
     <Content Include="Areas\Backend\Views\Verification\QaOpenDataStatForm\_QaOpenDataStatFormFilter.cshtml" />
     <Content Include="Areas\Backend\Views\Verification\QcTeacherExpertise\_QcTeacherExpertiseFilter.cshtml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="static\js\Scripts\jquery-3.5.1.intellisense.js" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.js" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.min.js" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.slim.js" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.slim.min.js" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="static\js\Scripts\jquery-3.7.1.min.map" />
     <Content Include="static\js\Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="static\js\Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="static\js\Scripts\jquery.validate.unobtrusive.js" />
@@ -2364,8 +2366,6 @@
     <Content Include="Views\Report\Student\_PartialSirdJointDualTransnationalDegree108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdJointDualDegreeCase108List.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdJointDualTransnationalDegree108Filter.cshtml" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.slim.min.map" />
-    <Content Include="static\js\Scripts\jquery-3.5.1.min.map" />
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisFilter.cshtml" />
     <Content Include="Views\Report\Student\_PartialSirdGraudatedMasterAndDoctorateThesisList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdFullTeacherArrearsList.cshtml" />
