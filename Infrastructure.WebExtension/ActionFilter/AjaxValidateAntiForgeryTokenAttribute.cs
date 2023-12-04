@@ -20,11 +20,6 @@ namespace Infrastructure.WebExtension.ActionFilter
                 {
                     ValidateRequestHeader(filterContext.HttpContext.Request);
                 }
-                //else
-                //{
-                //    filterContext.HttpContext.Response.StatusCode = 404;
-                //    filterContext.Result = new HttpNotFoundResult();
-                //}
             }
             catch (HttpAntiForgeryException e)
             {
@@ -36,7 +31,7 @@ namespace Infrastructure.WebExtension.ActionFilter
         {
             string cookieToken = request.Cookies.Get(AntiForgeryConfig.CookieName).Value;
             string formToken = String.Empty;
-            string tokenValue = request.Headers[AntiForgeryConfig.CookieName];
+            string tokenValue = request.Headers["RequestVerificationToken"];
             if (!String.IsNullOrEmpty(tokenValue))
             {
                 string[] tokens = tokenValue.Split(':');

@@ -172,9 +172,9 @@
             var $btn = $( ".btn btn-success" );
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
-                    data: {UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                    data: {UserId: UserId},
                     type: "POST",
-                    headers: { __RequestVerificationToken: AntiForgeryToken(),},
+                    headers: { __RequestVerificationToken: AntiForgeryToken(), },
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
@@ -207,7 +207,7 @@
             var $btn = $( ".btn btn-danger" );
                 $.ajax({
                     url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
-                    data: { UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                    data: { UserId: UserId},
                     headers: { __RequestVerificationToken: AntiForgeryToken(), },
                     type: "POST",
                     traditional: true,
@@ -243,7 +243,7 @@
             var $btn = $(".btn btn-success");
                     $.ajax({
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
-                        data: { UserId: UserId, __RequestVerificationToken: $('input[name=__RequestVerificationToken]').val() },
+                        data: { UserId: UserId},
                         type: "POST",
                         headers: { __RequestVerificationToken: AntiForgeryToken(), },
                         traditional: true,
