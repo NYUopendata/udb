@@ -59,6 +59,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 case FormMode.AddNew:
                     obj.PASSWORD = _passwordGenerator.AutoCreatePassword();
                     break;
+
                 case FormMode.Modify:
                     break;
             }
@@ -108,9 +109,9 @@ namespace OpenData.Areas.Backend.Controllers.System
                 userTable = _sysUserService.GetAll();
             else
                 userTable = _sysUserService.GetAll(x => x.ACTIVE == Parameter.Authority);
-            if (Parameter.UserName!= null && Parameter.UserName.Length > 0)
-                userTable = userTable.Where(x =>x.USER_NAME.Contains(Parameter.UserName));
-            if (Parameter.UserGroupList == null|| Parameter.UserGroupList.Length==0)
+            if (Parameter.UserName != null && Parameter.UserName.Length > 0)
+                userTable = userTable.Where(x => x.USER_NAME.Contains(Parameter.UserName));
+            if (Parameter.UserGroupList == null || Parameter.UserGroupList.Length == 0)
                 userMatchTable = _sysUserGroupMatchService.GetAll();
             else
                 userMatchTable = _sysUserGroupMatchService.GetAll(x => parameters.Contains(x.USER_GROUP_KEY));
@@ -122,17 +123,17 @@ namespace OpenData.Areas.Backend.Controllers.System
                     USER_KEY = c.USER_KEY,
                     USER_SERIAL_KEY = c.USER_SERIAL_KEY,
                     USER_ID = c.USER_ID,
-                    USER_NAME=c.USER_NAME,
-                    JOB_TITLE=c.JOB_TITLE,
-                    ORGAN_ID=c.ORGAN_ID,
-                    ORGAN_NAME=c.ORGAN_NAME,
-                    E_MAIL=c.E_MAIL,
-                    TELEPHONE=c.TELEPHONE,
-                    EXTENSION=c.EXTENSION,
-                    IP_ADR=c.IP_ADR,
-                    MOBILE_PHONE=c.MOBILE_PHONE,
-                    FIRST_TIME=c.FIRST_TIME,
-                    ACTIVE=c.ACTIVE
+                    USER_NAME = c.USER_NAME,
+                    JOB_TITLE = c.JOB_TITLE,
+                    ORGAN_ID = c.ORGAN_ID,
+                    ORGAN_NAME = c.ORGAN_NAME,
+                    E_MAIL = c.E_MAIL,
+                    TELEPHONE = c.TELEPHONE,
+                    EXTENSION = c.EXTENSION,
+                    IP_ADR = c.IP_ADR,
+                    MOBILE_PHONE = c.MOBILE_PHONE,
+                    FIRST_TIME = c.FIRST_TIME,
+                    ACTIVE = c.ACTIVE
                 }).ToList();
         }
 
