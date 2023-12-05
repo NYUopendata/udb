@@ -174,7 +174,7 @@
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {UserId: UserId},
                     type: "POST",
-                    headers: { __RequestVerificationToken: AntiForgeryToken(), },
+                   
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
@@ -208,7 +208,7 @@
                 $.ajax({
                     url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
                     data: { UserId: UserId},
-                    headers: { __RequestVerificationToken: AntiForgeryToken(), },
+                   
                     type: "POST",
                     traditional: true,
                     async: true,
@@ -245,7 +245,7 @@
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
                         data: { UserId: UserId},
                         type: "POST",
-                        headers: { __RequestVerificationToken: AntiForgeryToken(), },
+                       
                         traditional: true,
                         async: true,
                         success: function (htmlVal) {//執行成功的話

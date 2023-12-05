@@ -137,8 +137,7 @@ namespace OpenData.Areas.Backend.Controllers.System
                 }).ToList();
         }
 
-        [HttpPost]
-        [AjaxValidateAntiForgeryTokenAttribute]
+        [HttpPost]     
         public ActionResult PermissionReset(string UserId)
         {
             result = _sysUserService.PermissionReset(UserId) as Result;
@@ -153,7 +152,6 @@ namespace OpenData.Areas.Backend.Controllers.System
         }
 
         [HttpPost]
-        [AjaxValidateAntiForgeryTokenAttribute]
         public ActionResult SendMail(string UserId)
         {
             result = _sysUserService.SendPasswordMail(UserId);
@@ -167,8 +165,7 @@ namespace OpenData.Areas.Backend.Controllers.System
             return View(FormModel.DisplayForm, FormModel);
         }
 
-        [HttpPost]
-        [AjaxValidateAntiForgeryTokenAttribute]
+        [HttpPost]  
         public ActionResult SendAlarmNotify(string UserId)
         {
             result = _sysUserService.SendAlarmNotify(UserId);
