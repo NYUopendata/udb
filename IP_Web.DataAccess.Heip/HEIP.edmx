@@ -43,7 +43,7 @@
           <Property Name="LOCAL_HOST_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_AREA_NATION__REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_AREA_NATION__REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_AREA_NATION__REPORT_VIEW">
           <Key>
             <PropertyRef Name="AREA_ID" />
@@ -61,7 +61,7 @@
           <Property Name="NATION_ENG_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_111_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。-->
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_112_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -156,7 +156,9 @@
           <Property Name="ID_LEN" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo._SQLVIEW_OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -185,7 +187,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -217,7 +219,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -245,7 +247,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_BALANCE_OF_PAYMENTS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -272,7 +274,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -303,7 +305,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -346,7 +348,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_AND_MONITORING_INDICATTORR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -387,7 +389,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCE_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -426,7 +428,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -457,7 +459,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -499,7 +501,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCE_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -528,7 +530,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -562,7 +564,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -591,7 +593,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_AREA_AND_NATION' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_AREA_AND_NATION' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_AREA_AND_NATION">
           <Key>
             <PropertyRef Name="AREA_ID" />
@@ -610,7 +612,7 @@
           <Property Name="NATION_ENG_NAME" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_AREA_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_AREA_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_AREA_SCHOOL">
           <Key>
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -636,7 +638,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_CLASS_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_CLASS_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_CLASS_SCHOOL">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -667,7 +669,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_EDU_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_EDU_SCHOOL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SCHOOL">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -697,7 +699,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_EDU_SYSTEM' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_EDU_SYSTEM' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SYSTEM">
           <Key>
             <PropertyRef Name="SYSTEM_DET_KEY" />
@@ -712,7 +714,7 @@
           <Property Name="SEQ" Type="bigint" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4">
           <Key>
             <PropertyRef Name="SYSTEM_DET_KEY" />
@@ -727,8 +729,8 @@
           <Property Name="SEQ" Type="bigint" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 中的資料行 'LEVEL'。
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 中的資料行 'LEVEL'。
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_SBRD_STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -766,7 +768,7 @@
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
           <Key>
             <PropertyRef Name="UNIVERSITY_KEY" />
@@ -790,7 +792,7 @@
           <Property Name="IS_OLD" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_MOE_U_TUITIONS_FEES_WAVIER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -824,7 +826,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -856,7 +858,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -886,7 +888,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -907,18 +909,18 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="TEACHER_COUNT" Type="int" />
-          <Property Name="TOTAL_FUNDS" Type="decimal" Precision="12" Scale="0" />
-          <Property Name="SUBTTOTAL" Type="decimal" Precision="12" Scale="0" />
-          <Property Name="GOVERNMENT" Type="decimal" Precision="12" Scale="0" />
-          <Property Name="ENTERPRISE" Type="decimal" Precision="12" Scale="0" />
-          <Property Name="OTHER" Type="decimal" Precision="12" Scale="0" />
-          <Property Name="FUNDS_RATIO" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="TOTAL_FUNDS" Type="decimal" Precision="16" Scale="0" />
+          <Property Name="SUBTTOTAL" Type="decimal" Precision="16" Scale="0" />
+          <Property Name="GOVERNMENT" Type="decimal" Precision="16" Scale="0" />
+          <Property Name="ENTERPRISE" Type="decimal" Precision="16" Scale="0" />
+          <Property Name="OTHER" Type="decimal" Precision="16" Scale="0" />
+          <Property Name="FUNDS_RATIO" Type="decimal" Precision="16" Scale="2" />
           <Property Name="TEACHER_AVG_TOTAL_FUNDS" Type="decimal" Precision="20" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INTELLECTUAL_PROPERTY_USE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -941,7 +943,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -970,7 +972,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_PATENT_AND_AUTHORIZED_COUNT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -998,7 +1000,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1031,7 +1033,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1057,7 +1059,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1090,7 +1092,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1118,7 +1120,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_R_SIRD_UNIVERSITY_REGULAR_TEACHER_ACTIVITIES_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1145,7 +1147,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1186,7 +1188,7 @@
           <Property Name="UNIVERSITY_ID" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1234,7 +1236,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1278,7 +1280,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_FRESHMAN_SOURCE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="BUILD_TYPE_ID" />
@@ -1311,7 +1313,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1360,7 +1362,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1402,7 +1404,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1445,7 +1447,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1495,7 +1497,7 @@
           <Property Name="F_Female" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1530,7 +1532,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_PARTICIPATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1565,7 +1567,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="Year" />
@@ -1610,7 +1612,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1657,7 +1659,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1701,7 +1703,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1740,7 +1742,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1766,7 +1768,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1807,7 +1809,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTICIPATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1839,7 +1841,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1878,7 +1880,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_SIRD_UNIVERSITY_STUDENT_OUTSIDE_SCHOOL_TRAINING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1918,7 +1920,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -1965,7 +1967,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2019,7 +2021,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2074,7 +2076,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_KEY" />
@@ -2115,7 +2117,7 @@
           <Property Name="CHINA_FEMALE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2161,7 +2163,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2198,7 +2200,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2248,7 +2250,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2295,7 +2297,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2331,7 +2333,7 @@
           <Property Name="DATA_SOURCE" Type="nvarchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2371,7 +2373,7 @@
           <Property Name="DATA_SOURCE" Type="nvarchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2405,7 +2407,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2449,7 +2451,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2479,7 +2481,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2509,7 +2511,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_CASE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2548,7 +2550,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2594,7 +2596,7 @@
           <Property Name="F_Female" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2623,7 +2625,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2652,63 +2654,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
-        <EntityType Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="Year" />
-            <PropertyRef Name="University_ID" />
-            <PropertyRef Name="University_Kind" />
-            <PropertyRef Name="University_Type" />
-            <PropertyRef Name="University_Name" />
-            <PropertyRef Name="Department_ID" />
-            <PropertyRef Name="Department_Name" />
-            <PropertyRef Name="System_Name" />
-            <PropertyRef Name="Gender" />
-            <PropertyRef Name="Gender_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="HEIP_SYSTEM_ID" />
-            <PropertyRef Name="Factor1" />
-            <PropertyRef Name="Factor2" />
-            <PropertyRef Name="Factor3" />
-            <PropertyRef Name="Factor4" />
-            <PropertyRef Name="Factor5" />
-            <PropertyRef Name="Factor6" />
-            <PropertyRef Name="Factor7" />
-            <PropertyRef Name="Factor8" />
-            <PropertyRef Name="Factor_count" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="Year" Type="int" Nullable="false" />
-          <Property Name="University_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="University_Kind" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="University_Type" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="University_Name" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="Department_ID" Type="varchar" MaxLength="12" Nullable="false" />
-          <Property Name="Department_Name" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="System_Name" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="Gender" Type="varchar" MaxLength="800" Nullable="false" />
-          <Property Name="Gender_ID" Type="varchar" MaxLength="80" Nullable="false" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
-          <Property Name="Factor1" Type="int" Nullable="false" />
-          <Property Name="Factor2" Type="int" Nullable="false" />
-          <Property Name="Factor3" Type="int" Nullable="false" />
-          <Property Name="Factor4" Type="int" Nullable="false" />
-          <Property Name="Factor5" Type="int" Nullable="false" />
-          <Property Name="Factor6" Type="int" Nullable="false" />
-          <Property Name="Factor7" Type="int" Nullable="false" />
-          <Property Name="Factor8" Type="varchar" MaxLength="30" Nullable="false" />
-          <Property Name="Factor_count" Type="int" Nullable="false" />
-          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
-          <Property Name="SORTING_CODE" Type="int" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
-        </EntityType>
-        <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2745,7 +2691,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2782,7 +2728,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2819,7 +2765,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2853,7 +2799,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2904,7 +2850,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2938,7 +2884,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -2969,7 +2915,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3022,7 +2968,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3072,7 +3018,7 @@
           <Property Name="SORTING_CODE" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3110,7 +3056,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3156,7 +3102,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3204,7 +3150,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3252,7 +3198,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3290,7 +3236,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3328,7 +3274,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3369,7 +3315,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3410,7 +3356,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3443,7 +3389,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3480,7 +3426,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3549,7 +3495,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3599,7 +3545,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3641,7 +3587,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3685,7 +3631,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3729,7 +3675,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3773,7 +3719,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_YEAR_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3810,7 +3756,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_T_UNIVERSITY_TEACHER_STUDENT_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3839,7 +3785,7 @@
           <Property Name="RATIO" Type="decimal" Precision="5" Scale="2" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_LIBARY_BOOK_INFORMATION_FUNDING_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3875,7 +3821,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_LIBARY_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3924,7 +3870,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -3963,7 +3909,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4010,7 +3956,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4046,7 +3992,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4112,7 +4058,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4144,7 +4090,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4177,7 +4123,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4213,7 +4159,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_FULL_TEACHER_ARREARS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="Year" />
@@ -4239,7 +4185,7 @@
           <Property Name="Active" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4271,7 +4217,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4307,7 +4253,7 @@
           <Property Name="seq" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4348,7 +4294,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_REGULAR_RESEARCHERS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4387,7 +4333,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4419,7 +4365,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4452,7 +4398,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_NOT_REVIEWING_REASONS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4500,7 +4446,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4530,7 +4476,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_FULL_TEACHER_LVUP_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4541,9 +4487,9 @@
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
             <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="PROMOTION_TYPE_ID" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="PROMOTION_TYPE_ID" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -4553,8 +4499,8 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="D_5_COUNT" Type="varchar" MaxLength="2" Nullable="false" />
-          <Property Name="PROMOTION_TYPE_ID" Type="nvarchar" MaxLength="30" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="varchar" MaxLength="20" />
+          <Property Name="PROMOTION_TYPE_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="D_6_COUNT" Type="varchar" MaxLength="22" />
           <Property Name="D_7_COUNT" Type="int" />
           <Property Name="D_8_COUNT" Type="int" />
           <Property Name="D_9_COUNT" Type="int" />
@@ -4565,7 +4511,7 @@
           <Property Name="ACTIVE" Type="nvarchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_NON_REGULAR_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4621,7 +4567,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4666,7 +4612,7 @@
           <Property Name="seq" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4699,7 +4645,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4709,12 +4655,22 @@
             <PropertyRef Name="BUILD_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
             <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="D_5_COUNT" />
-            <PropertyRef Name="D_6_COUNT" />
-            <PropertyRef Name="D_7_COUNT" />
-            <PropertyRef Name="D_8_COUNT" />
-            <PropertyRef Name="D_9_COUNT" />
-            <PropertyRef Name="D_10_COUNT" />
+            <PropertyRef Name="REGULAR_TEACHER" />
+            <PropertyRef Name="TEACH_COUNT" />
+            <PropertyRef Name="TEACH_PROF" />
+            <PropertyRef Name="TEACH_AP" />
+            <PropertyRef Name="TEACH_ASST_PROF" />
+            <PropertyRef Name="TEACH_INSTRUCTOR" />
+            <PropertyRef Name="TECH_COUNT" />
+            <PropertyRef Name="TECH_PROF" />
+            <PropertyRef Name="TECH_AP" />
+            <PropertyRef Name="TECH_ASST_PROF" />
+            <PropertyRef Name="TECH_INSTRUCTOR" />
+            <PropertyRef Name="NON_REGULAR_COUNT" />
+            <PropertyRef Name="NON_REGULAR_PROF" />
+            <PropertyRef Name="NON_REGULAR_AP" />
+            <PropertyRef Name="NON_REGULAR_ASST_PROF" />
+            <PropertyRef Name="NON_REGULAR_INSTRUCTOR" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -4725,18 +4681,30 @@
           <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
-          <Property Name="D_5_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_7_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_8_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_9_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_10_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_11_COUNT" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="REGULAR_TEACHER" Type="int" Nullable="false" />
+          <Property Name="TEACH_COUNT" Type="int" Nullable="false" />
+          <Property Name="TEACH_PROF" Type="int" Nullable="false" />
+          <Property Name="TEACH_AP" Type="int" Nullable="false" />
+          <Property Name="TEACH_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="TEACH_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="TEACH_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="TECH_COUNT" Type="int" Nullable="false" />
+          <Property Name="TECH_PROF" Type="int" Nullable="false" />
+          <Property Name="TECH_AP" Type="int" Nullable="false" />
+          <Property Name="TECH_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="TECH_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="TECH_RATIO" Type="decimal" Precision="6" Scale="2" />
+          <Property Name="NON_REGULAR_COUNT" Type="int" Nullable="false" />
+          <Property Name="NON_REGULAR_PROF" Type="int" Nullable="false" />
+          <Property Name="NON_REGULAR_AP" Type="int" Nullable="false" />
+          <Property Name="NON_REGULAR_ASST_PROF" Type="int" Nullable="false" />
+          <Property Name="NON_REGULAR_INSTRUCTOR" Type="int" Nullable="false" />
+          <Property Name="NON_REGULAR_RATIO" Type="decimal" Precision="6" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4779,7 +4747,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4815,7 +4783,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4849,7 +4817,7 @@
           <Property Name="seq" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4886,7 +4854,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_REGULAR_RESEARCHERS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4919,7 +4887,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4947,7 +4915,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -4977,7 +4945,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5010,7 +4978,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5053,7 +5021,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5097,7 +5065,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5137,7 +5105,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_ASSISTANCES_FOR_STUDENT_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5170,7 +5138,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_COURSES_AND_RATIO_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5204,7 +5172,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_DIRECTOR_AND_SUPERVISOR_LIST_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5238,7 +5206,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_GRADUATE_EARN_REPORT_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_ID" />
@@ -5275,7 +5243,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_IR_WEBSITE_LIST_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5302,7 +5270,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5330,7 +5298,7 @@
           <Property Name="seq" Type="int" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_PRIVATE_BOARD_OF_DIRECTORS_INFORMATION_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5365,7 +5333,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_REQUIRED_ELECTIVE_SUBJECT_EARN_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5399,7 +5367,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_ESTABLISH_FOREIGHN_LANGUAGE_TEACHING_STASTIC_VIEW">
           <Key>
             <PropertyRef Name="UNIVERSITY_KEY" />
@@ -5434,7 +5402,7 @@
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_SCHOOL_FEES_CHARGES_STANDARDS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5471,7 +5439,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5502,7 +5470,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -5547,7 +5515,7 @@
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
         </EntityType>
         <!--產生期間發現錯誤:
-警告 6002: 資料表/檢視 'HEIP_111_PRODUCTION.dbo.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_U_STAT_SCHOOL_BUILDINGS_AND_AREA_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -7196,35 +7164,6 @@
     [OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW] AS [OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Year] AS [Year], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[University_ID] AS [University_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[University_Kind] AS [University_Kind], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[University_Type] AS [University_Type], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[University_Name] AS [University_Name], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Department_ID] AS [Department_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Department_Name] AS [Department_Name], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[System_Name] AS [System_Name], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Gender] AS [Gender], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Gender_ID] AS [Gender_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor1] AS [Factor1], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor2] AS [Factor2], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor3] AS [Factor3], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor4] AS [Factor4], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor5] AS [Factor5], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor6] AS [Factor6], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor7] AS [Factor7], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor8] AS [Factor8], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[Factor_count] AS [Factor_count], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
-    [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
-    FROM [dbo].[OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW] AS [OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW]</DefiningQuery>
-          </EntitySet>
           <EntitySet Name="OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -8526,13 +8465,25 @@
     [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
     [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_5_COUNT] AS [D_5_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_6_COUNT] AS [D_6_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_7_COUNT] AS [D_7_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_8_COUNT] AS [D_8_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_9_COUNT] AS [D_9_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_10_COUNT] AS [D_10_COUNT], 
-    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[D_11_COUNT] AS [D_11_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[REGULAR_TEACHER] AS [REGULAR_TEACHER], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_COUNT] AS [TEACH_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_PROF] AS [TEACH_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_AP] AS [TEACH_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_ASST_PROF] AS [TEACH_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_INSTRUCTOR] AS [TEACH_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TEACH_RATIO] AS [TEACH_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_COUNT] AS [TECH_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_PROF] AS [TECH_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_AP] AS [TECH_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_ASST_PROF] AS [TECH_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_INSTRUCTOR] AS [TECH_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[TECH_RATIO] AS [TECH_RATIO], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_COUNT] AS [NON_REGULAR_COUNT], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_PROF] AS [NON_REGULAR_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_AP] AS [NON_REGULAR_AP], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_ASST_PROF] AS [NON_REGULAR_ASST_PROF], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_INSTRUCTOR] AS [NON_REGULAR_INSTRUCTOR], 
+    [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[NON_REGULAR_RATIO] AS [NON_REGULAR_RATIO], 
     [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
     FROM [dbo].[OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW] AS [OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW]</DefiningQuery>
@@ -9108,7 +9059,6 @@
 					<EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_DEGREE_STUDENT_STATISTICS_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_NEW_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW" />
-					<EntitySet Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW" />
@@ -9180,7 +9130,6 @@
 					<EntitySet Name="OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" />
-					<EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW" />
@@ -9231,6 +9180,7 @@
           <EntitySet Name="OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW" />
           <EntitySet Name="OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -10213,60 +10163,6 @@
 					<Property Name="AREA" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="COOPERATION_SCHOOL" Type="Int32" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-				</EntityType>
-				<EntityType Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
-					<Key>
-						<PropertyRef Name="Year" />
-						<PropertyRef Name="University_ID" />
-						<PropertyRef Name="University_Kind" />
-						<PropertyRef Name="University_Type" />
-						<PropertyRef Name="University_Name" />
-						<PropertyRef Name="Department_ID" />
-						<PropertyRef Name="Department_Name" />
-						<PropertyRef Name="System_Name" />
-						<PropertyRef Name="Gender" />
-						<PropertyRef Name="Gender_ID" />
-						<PropertyRef Name="UNIVERSITY_TYPE_ID" />
-						<PropertyRef Name="BUILD_TYPE_ID" />
-						<PropertyRef Name="HEIP_SYSTEM_ID" />
-						<PropertyRef Name="Factor1" />
-						<PropertyRef Name="Factor2" />
-						<PropertyRef Name="Factor3" />
-						<PropertyRef Name="Factor4" />
-						<PropertyRef Name="Factor5" />
-						<PropertyRef Name="Factor6" />
-						<PropertyRef Name="Factor7" />
-						<PropertyRef Name="Factor8" />
-						<PropertyRef Name="Factor_count" />
-						<PropertyRef Name="ACTIVE" />
-						<PropertyRef Name="SORTING_CODE" />
-						<PropertyRef Name="UNIVERSITY_KEY" />
-					</Key>
-					<Property Name="Year" Type="Int32" Nullable="false" />
-					<Property Name="University_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="University_Kind" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="University_Type" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="University_Name" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-					<Property Name="Department_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-					<Property Name="Department_Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-					<Property Name="System_Name" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="Gender" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="Gender_ID" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="Factor1" Type="Int32" Nullable="false" />
-					<Property Name="Factor2" Type="Int32" Nullable="false" />
-					<Property Name="Factor3" Type="Int32" Nullable="false" />
-					<Property Name="Factor4" Type="Int32" Nullable="false" />
-					<Property Name="Factor5" Type="Int32" Nullable="false" />
-					<Property Name="Factor6" Type="Int32" Nullable="false" />
-					<Property Name="Factor7" Type="Int32" Nullable="false" />
-					<Property Name="Factor8" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
-					<Property Name="Factor_count" Type="Int32" Nullable="false" />
-					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-					<Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 				</EntityType>
 				<EntityType Name="OPENDATA_SIRD_U_TUITION_TOLL_MISCELLANEOUS_REPORT_VIEW">
@@ -12733,8 +12629,8 @@
 					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
 					<Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
-					<Property Name="PROMOTION_TYPE_ID" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
-					<Property Name="D_6_COUNT" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+					<Property Name="PROMOTION_TYPE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+					<Property Name="D_6_COUNT" Type="String" MaxLength="22" FixedLength="false" Unicode="false" />
 					<Property Name="D_7_COUNT" Type="Int32" />
 					<Property Name="D_8_COUNT" Type="Int32" />
 					<Property Name="D_9_COUNT" Type="Int32" />
@@ -12832,41 +12728,6 @@
 					<Property Name="D_13_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-				</EntityType>
-				<EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
-					<Key>
-						<PropertyRef Name="YEAR" />
-						<PropertyRef Name="UNIVERSITY_ID" />
-						<PropertyRef Name="BUILD_TYPE_ID" />
-						<PropertyRef Name="UNIVERSITY_TYPE_ID" />
-						<PropertyRef Name="BUILD_TYPE_NAME" />
-						<PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-						<PropertyRef Name="UNIVERSITY_NAME" />
-						<PropertyRef Name="D_5_COUNT" />
-						<PropertyRef Name="D_6_COUNT" />
-						<PropertyRef Name="D_7_COUNT" />
-						<PropertyRef Name="D_8_COUNT" />
-						<PropertyRef Name="D_9_COUNT" />
-						<PropertyRef Name="D_10_COUNT" />
-						<PropertyRef Name="ACTIVE" />
-						<PropertyRef Name="UNIVERSITY_KEY" />
-					</Key>
-					<Property Name="YEAR" Type="Int32" Nullable="false" />
-					<Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-					<Property Name="D_5_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_6_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_7_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_8_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_9_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_10_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_11_COUNT" Type="Decimal" Precision="6" Scale="2" />
-					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 				</EntityType>
 				<EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
 					<Key>
@@ -12987,12 +12848,12 @@
 					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
 					<Property Name="TEACHER_COUNT" Type="Int32" />
-					<Property Name="TOTAL_FUNDS" Type="Decimal" Precision="12" Scale="0" />
-					<Property Name="SUBTTOTAL" Type="Decimal" Precision="12" Scale="0" />
-					<Property Name="GOVERNMENT" Type="Decimal" Precision="12" Scale="0" />
-					<Property Name="ENTERPRISE" Type="Decimal" Precision="12" Scale="0" />
-					<Property Name="OTHER" Type="Decimal" Precision="12" Scale="0" />
-					<Property Name="FUNDS_RATIO" Type="Decimal" Precision="5" Scale="2" />
+					<Property Name="TOTAL_FUNDS" Type="Decimal" Precision="16" Scale="0" />
+					<Property Name="SUBTTOTAL" Type="Decimal" Precision="16" Scale="0" />
+					<Property Name="GOVERNMENT" Type="Decimal" Precision="16" Scale="0" />
+					<Property Name="ENTERPRISE" Type="Decimal" Precision="16" Scale="0" />
+					<Property Name="OTHER" Type="Decimal" Precision="16" Scale="0" />
+					<Property Name="FUNDS_RATIO" Type="Decimal" Precision="16" Scale="2" />
 					<Property Name="TEACHER_AVG_TOTAL_FUNDS" Type="Decimal" Precision="20" Scale="2" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
@@ -14511,6 +14372,63 @@
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="REGULAR_TEACHER" />
+            <PropertyRef Name="TEACH_COUNT" />
+            <PropertyRef Name="TEACH_PROF" />
+            <PropertyRef Name="TEACH_AP" />
+            <PropertyRef Name="TEACH_ASST_PROF" />
+            <PropertyRef Name="TEACH_INSTRUCTOR" />
+            <PropertyRef Name="TECH_COUNT" />
+            <PropertyRef Name="TECH_PROF" />
+            <PropertyRef Name="TECH_AP" />
+            <PropertyRef Name="TECH_ASST_PROF" />
+            <PropertyRef Name="TECH_INSTRUCTOR" />
+            <PropertyRef Name="NON_REGULAR_COUNT" />
+            <PropertyRef Name="NON_REGULAR_PROF" />
+            <PropertyRef Name="NON_REGULAR_AP" />
+            <PropertyRef Name="NON_REGULAR_ASST_PROF" />
+            <PropertyRef Name="NON_REGULAR_INSTRUCTOR" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="REGULAR_TEACHER" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_AP" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="TEACH_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="TECH_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="TECH_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECH_AP" Type="Int32" Nullable="false" />
+          <Property Name="TECH_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="TECH_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="TECH_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="NON_REGULAR_COUNT" Type="Int32" Nullable="false" />
+          <Property Name="NON_REGULAR_PROF" Type="Int32" Nullable="false" />
+          <Property Name="NON_REGULAR_AP" Type="Int32" Nullable="false" />
+          <Property Name="NON_REGULAR_ASST_PROF" Type="Int32" Nullable="false" />
+          <Property Name="NON_REGULAR_INSTRUCTOR" Type="Int32" Nullable="false" />
+          <Property Name="NON_REGULAR_RATIO" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
 		<!-- C-S mapping content -->
@@ -15207,37 +15125,6 @@
 								<ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
 								<ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
 								<ScalarProperty Name="YEAR" ColumnName="YEAR" />
-							</MappingFragment>
-						</EntityTypeMapping>
-					</EntitySetMapping>
-					<EntitySetMapping Name="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
-						<EntityTypeMapping TypeName="HEIPModel.OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
-							<MappingFragment StoreEntitySet="OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW">
-								<ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-								<ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-								<ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-								<ScalarProperty Name="Factor_count" ColumnName="Factor_count" />
-								<ScalarProperty Name="Factor8" ColumnName="Factor8" />
-								<ScalarProperty Name="Factor7" ColumnName="Factor7" />
-								<ScalarProperty Name="Factor6" ColumnName="Factor6" />
-								<ScalarProperty Name="Factor5" ColumnName="Factor5" />
-								<ScalarProperty Name="Factor4" ColumnName="Factor4" />
-								<ScalarProperty Name="Factor3" ColumnName="Factor3" />
-								<ScalarProperty Name="Factor2" ColumnName="Factor2" />
-								<ScalarProperty Name="Factor1" ColumnName="Factor1" />
-								<ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
-								<ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-								<ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-								<ScalarProperty Name="Gender_ID" ColumnName="Gender_ID" />
-								<ScalarProperty Name="Gender" ColumnName="Gender" />
-								<ScalarProperty Name="System_Name" ColumnName="System_Name" />
-								<ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
-								<ScalarProperty Name="Department_ID" ColumnName="Department_ID" />
-								<ScalarProperty Name="University_Name" ColumnName="University_Name" />
-								<ScalarProperty Name="University_Type" ColumnName="University_Type" />
-								<ScalarProperty Name="University_Kind" ColumnName="University_Kind" />
-								<ScalarProperty Name="University_ID" ColumnName="University_ID" />
-								<ScalarProperty Name="Year" ColumnName="Year" />
 							</MappingFragment>
 						</EntityTypeMapping>
 					</EntitySetMapping>
@@ -17169,28 +17056,6 @@
 							</MappingFragment>
 						</EntityTypeMapping>
 					</EntitySetMapping>
-					<EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
-						<EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
-							<MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
-								<ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-								<ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-								<ScalarProperty Name="D_11_COUNT" ColumnName="D_11_COUNT" />
-								<ScalarProperty Name="D_10_COUNT" ColumnName="D_10_COUNT" />
-								<ScalarProperty Name="D_9_COUNT" ColumnName="D_9_COUNT" />
-								<ScalarProperty Name="D_8_COUNT" ColumnName="D_8_COUNT" />
-								<ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
-								<ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
-								<ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
-								<ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-								<ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-								<ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-								<ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-								<ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-								<ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-								<ScalarProperty Name="YEAR" ColumnName="YEAR" />
-							</MappingFragment>
-						</EntityTypeMapping>
-					</EntitySetMapping>
 					<EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
 						<EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
 							<MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW">
@@ -18409,6 +18274,40 @@
                 <ScalarProperty Name="D_7_COUNT" ColumnName="D_7_COUNT" />
                 <ScalarProperty Name="D_6_COUNT" ColumnName="D_6_COUNT" />
                 <ScalarProperty Name="D_5_COUNT" ColumnName="D_5_COUNT" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="NON_REGULAR_RATIO" ColumnName="NON_REGULAR_RATIO" />
+                <ScalarProperty Name="NON_REGULAR_INSTRUCTOR" ColumnName="NON_REGULAR_INSTRUCTOR" />
+                <ScalarProperty Name="NON_REGULAR_ASST_PROF" ColumnName="NON_REGULAR_ASST_PROF" />
+                <ScalarProperty Name="NON_REGULAR_AP" ColumnName="NON_REGULAR_AP" />
+                <ScalarProperty Name="NON_REGULAR_PROF" ColumnName="NON_REGULAR_PROF" />
+                <ScalarProperty Name="NON_REGULAR_COUNT" ColumnName="NON_REGULAR_COUNT" />
+                <ScalarProperty Name="TECH_RATIO" ColumnName="TECH_RATIO" />
+                <ScalarProperty Name="TECH_INSTRUCTOR" ColumnName="TECH_INSTRUCTOR" />
+                <ScalarProperty Name="TECH_ASST_PROF" ColumnName="TECH_ASST_PROF" />
+                <ScalarProperty Name="TECH_AP" ColumnName="TECH_AP" />
+                <ScalarProperty Name="TECH_PROF" ColumnName="TECH_PROF" />
+                <ScalarProperty Name="TECH_COUNT" ColumnName="TECH_COUNT" />
+                <ScalarProperty Name="TEACH_RATIO" ColumnName="TEACH_RATIO" />
+                <ScalarProperty Name="TEACH_INSTRUCTOR" ColumnName="TEACH_INSTRUCTOR" />
+                <ScalarProperty Name="TEACH_ASST_PROF" ColumnName="TEACH_ASST_PROF" />
+                <ScalarProperty Name="TEACH_AP" ColumnName="TEACH_AP" />
+                <ScalarProperty Name="TEACH_PROF" ColumnName="TEACH_PROF" />
+                <ScalarProperty Name="TEACH_COUNT" ColumnName="TEACH_COUNT" />
+                <ScalarProperty Name="REGULAR_TEACHER" ColumnName="REGULAR_TEACHER" />
                 <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
                 <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />

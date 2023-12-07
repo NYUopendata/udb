@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             {
                 Year = m.Key.YEAR,
                 ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse(x.D_11_COUNT.ToString()))
+                Total = m.Sum(x => double.Parse(x.TEACH_RATIO.ToString()))
             }).ToList().OrderBy(p => p.Total);
             SirdUniversityOutsideTeacherAndRate_NewCardModel card = new SirdUniversityOutsideTeacherAndRate_NewCardModel(sumList, objectId);
             card.ReportName = "編制外專任教師比率";
