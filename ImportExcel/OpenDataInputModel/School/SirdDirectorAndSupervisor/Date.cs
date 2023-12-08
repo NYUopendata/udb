@@ -17,7 +17,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor
             Value = value;
         }
 
-        public static Date NoDate() => new Date("2021/10/15");
+        public static Date NoDate() => new Date("至法人清算完結日止");
 
         public static Date FromValue(string value)
         {
