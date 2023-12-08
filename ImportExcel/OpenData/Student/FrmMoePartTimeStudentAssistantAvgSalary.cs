@@ -130,6 +130,12 @@ namespace ImportExcel.OpenData.Student
                     DataSource = "HEDB";
                 if (openFileDialog.FileName.Contains("技專"))
                     DataSource = "TVEDB";
+                if (openFileDialog.FileName.Contains("統計處"))
+                    DataSource = "STAT";
+                if (openFileDialog.FileName.Contains("會計處"))
+                    DataSource = "ACCOUNTING";
+                if (openFileDialog.FileName.Contains("教育部"))
+                    DataSource = "MOE";
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
