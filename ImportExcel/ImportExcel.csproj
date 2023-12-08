@@ -260,6 +260,8 @@
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\ISpinOutAndCooperativeRepository.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\SpinOutAndCooperativeRepository.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateAssistantImplementationFlattenFormatCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\AggregateModel\StudentInternshipSituationReport.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\BatchInsertStudentInternshipSituationCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\Command\CreateStudentInternshipSituationCommand.cs" />
@@ -467,7 +469,6 @@
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\BatchMoePartTimeStudentAssistantCommandHandler.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommand.cs" />
-    <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Dto\MoePartTimeStudentAssistantDto.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantDetail.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Entity\AssistantImplementation.cs" />

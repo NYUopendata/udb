@@ -1,9 +1,12 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant;
+using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Command;
 using ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Entity;
 using IP_Web.DataAccess.IP;
+using IP_Web.Domain.Research.Kernal.Event;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
+using Org.BouncyCastle.Asn1.Ocsp;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -46,6 +49,7 @@ namespace ImportExcel.OpenData.Student
         {
             throw new NotImplementedException();
         }
+
         public DataTable Data()
         {
             DataTable obj = new DataTable();
@@ -68,10 +72,11 @@ namespace ImportExcel.OpenData.Student
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             return obj;
         }
+
         public void Execute(IEnumerable<MoePartTimeStudentAssistant> dataList)
         {
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Sum(x=>x.ImplementationList.Count()));
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Sum(x => x.ImplementationList.Count()));
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION";
             int i = 0;
@@ -86,7 +91,7 @@ namespace ImportExcel.OpenData.Student
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = data.UniversityKey;
                     dr["CATEGORY"] = impl.Category;
-                    dr["TYPE"] = impl.Type  ;
+                    dr["TYPE"] = impl.Type;
                     dr["COUNT"] = impl.Count;
                     dr["NT"] = impl.NT;
                     dr["HOUR"] = impl.Hour;
@@ -128,6 +133,12 @@ namespace ImportExcel.OpenData.Student
                     DataSource = "HEDB";
                 if (openFileDialog.FileName.Contains("技專"))
                     DataSource = "TVEDB";
+                if (openFileDialog.FileName.Contains("統計處"))
+                    DataSource = "STAT";
+                if (openFileDialog.FileName.Contains("會計處"))
+                    DataSource = "ACCOUNTING";
+                if (openFileDialog.FileName.Contains("教育部"))
+                    DataSource = "MOE";
                 workbook = new XSSFWorkbook(fs);
                 for (int i = 0; i < 1; i++)
                 {
@@ -165,7 +176,7 @@ namespace ImportExcel.OpenData.Student
                 #region Cell填值
 
                 MoePartTimeStudentAssistant objRequirement = new MoePartTimeStudentAssistant();
-                AssistantImplementation impl =AssistantImplementation.CreateNew();
+                var createAssistantImplementationCommand = new CreateAssistantImplementationFlattenFormatCommand();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -181,29 +192,153 @@ namespace ImportExcel.OpenData.Student
                     }
                     if (headerValue.Equals("學校名稱"))
                         objRequirement.UniversityName = cellValue;
-                    if (headerValue.Equals("助學金類別"))
+
+                    //工讀助學金純助學型人數
+                    //工讀助學金純助學型金額
+                    //工讀助學金純助學型時數
+                    //工讀助學金勞僱型人數
+                    //工讀助學金勞僱型金額
+                    //工讀助學金勞僱型時數
+                    //工讀助學金附服務負擔型人數
+                    //工讀助學金附服務負擔型金額
+                    //工讀助學金附服務負擔型時數
+                    //生活助學金純助學型人數
+                    //生活助學金純助學型金額
+                    //生活助學金純助學型時數
+                    //生活助學金附服務負擔型人數
+                    //生活助學金附服務負擔型金額
+                    //生活助學金附服務負擔型時數
+                    if (headerValue.Equals("工讀助學金純助學型人數"))
                     {
-                        impl.UpdateCategory(cellValue);
+                        createAssistantImplementationCommand.WorkStudyPureAssistanceNumber = int.Parse(cellValue);
+                        continue;
                     }
-                    if (headerValue.Equals("助學方式"))
+                    if (headerValue.Equals("工讀助學金純助學型金額"))
                     {
-                        impl.UpdateType(cellValue);
+                        createAssistantImplementationCommand.WorkStudyPureAssistanceAmount = decimal.Parse(cellValue);
+                        continue;
                     }
-                    if (headerValue.Equals("參與人數"))
+                    if (headerValue.Equals("工讀助學金純助學型時數"))
                     {
-                        impl.UpdateCount(int.Parse(cellValue));
+                        createAssistantImplementationCommand.WorkStudyPureAssistanceHours = decimal.Parse(cellValue);
+                        continue;
                     }
-                    if (headerValue.Equals("領取金額"))
+                    if (headerValue.Equals("工讀助學金勞僱型人數"))
                     {
-                        impl.UpdateNT(decimal.Parse(cellValue));
+                        createAssistantImplementationCommand.WorkStudyLaborEmploymentNumber = int.Parse(cellValue);
+                        continue;
                     }
-                    if (headerValue.Equals("服務(工作)時數"))
+                    if (headerValue.Equals("工讀助學金勞僱型金額"))
                     {
-                        impl.UpdateHour(decimal.Parse(cellValue));
+                        createAssistantImplementationCommand.WorkStudyLaborEmploymentAmount = decimal.Parse(cellValue);
+                        continue;
                     }
+                    if (headerValue.Equals("工讀助學金勞僱型時數"))
+                    {
+                        createAssistantImplementationCommand.WorkStudyLaborEmploymentHours = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("工讀助學金附服務負擔型人數"))
+                    {
+                        createAssistantImplementationCommand.WorkStudyServiceObligationNumber = int.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("工讀助學金附服務負擔型金額"))
+                    {
+                        createAssistantImplementationCommand.WorkStudyServiceObligationAmount = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("工讀助學金附服務負擔型時數"))
+                    {
+                        createAssistantImplementationCommand.WorkStudyServiceObligationHours = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金純助學型人數"))
+                    {
+                        createAssistantImplementationCommand.LivingPureAssistanceNumber = int.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金純助學型金額"))
+                    {
+                        createAssistantImplementationCommand.LivingPureAssistanceAmount = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金純助學型時數"))
+                    {
+                        createAssistantImplementationCommand.LivingPureAssistanceHours = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金附服務負擔型人數"))
+                    {
+                        createAssistantImplementationCommand.LivingServiceObligationNumber = int.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金附服務負擔型金額"))
+                    {
+                        createAssistantImplementationCommand.LivingServiceObligationAmount = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    if (headerValue.Equals("生活助學金附服務負擔型時數"))
+                    {
+                        createAssistantImplementationCommand.LivingServiceObligationHours = decimal.Parse(cellValue);
+                        continue;
+                    }
+                    //if (headerValue.Equals("助學金類別"))
+                    //{
+                    //    impl.UpdateCategory(cellValue);
+                    //}
+                    //if (headerValue.Equals("助學方式"))
+                    //{
+                    //    impl.UpdateType(cellValue);
+                    //}
+                    //if (headerValue.Equals("參與人數"))
+                    //{
+                    //    impl.UpdateCount(int.Parse(cellValue));
+                    //}
+                    //if (headerValue.Equals("領取金額"))
+                    //{
+                    //    impl.UpdateNT(decimal.Parse(cellValue));
+                    //}
+                    //if (headerValue.Equals("服務(工作)時數"))
+                    //{
+                    //    impl.UpdateHour(decimal.Parse(cellValue));
+                    //}
                 }
-                objRequirement.AddImplementation(impl);
+                objRequirement.AddImplementation("工讀助學金",
+                "純助學型",
+                createAssistantImplementationCommand.WorkStudyPureAssistanceNumber,
+                createAssistantImplementationCommand.WorkStudyPureAssistanceAmount,
+                createAssistantImplementationCommand.WorkStudyPureAssistanceHours);
+                objRequirement.AddImplementation(
+                    "工讀助學金",
+                    "勞僱型",
+                    createAssistantImplementationCommand.WorkStudyLaborEmploymentNumber,
+                    createAssistantImplementationCommand.WorkStudyLaborEmploymentAmount,
+                    createAssistantImplementationCommand.WorkStudyLaborEmploymentHours);
+                objRequirement.AddImplementation(
+                    "工讀助學金",
+                    "附服務負擔型",
+                    createAssistantImplementationCommand.WorkStudyServiceObligationNumber,
+                    createAssistantImplementationCommand.WorkStudyServiceObligationAmount,
+                    createAssistantImplementationCommand.WorkStudyServiceObligationHours);
+
+                objRequirement.AddImplementation(
+                    "生活助學金",
+                "純助學型",
+                    createAssistantImplementationCommand.LivingPureAssistanceNumber,
+                    createAssistantImplementationCommand.LivingPureAssistanceAmount,
+                    createAssistantImplementationCommand.LivingPureAssistanceHours);
+
+                objRequirement.AddImplementation(
+                    "生活助學金",
+                "附服務負擔型",
+                    createAssistantImplementationCommand.LivingServiceObligationNumber,
+                    createAssistantImplementationCommand.LivingServiceObligationAmount,
+                    createAssistantImplementationCommand.LivingServiceObligationHours);
+                //objRequirement.AddImplementation(impl);
+
                 #endregion Cell填值
+
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);

@@ -30,9 +30,15 @@ namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant
             _implementations = new List<AssistantImplementation>();
             _avgSalaries = new List<AvgSalary>();
         }
+
         public void AddEmploymentStituation(string assistantType, int count) => _rows.Add(AssistantDetail.FormValue(assistantType, count));
 
         public void AddImplementation(AssistantImplementation impl) => _implementations.Add(impl);
+
+        public void AddImplementation(string category, string type, int count, decimal nt, decimal hour)
+        {
+            _implementations.Add(AssistantImplementation.CreateNew(category, type, count, nt, hour));
+        }
 
         public void AddAvgSalary(AvgSalary salary) => _avgSalaries.Add(salary);
     }

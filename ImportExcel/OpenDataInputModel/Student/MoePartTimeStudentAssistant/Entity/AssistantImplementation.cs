@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Office.Interop.Word;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,23 +7,25 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Entity
 {
-    public class AssistantImplementation:ValueObject
+    public class AssistantImplementation : ValueObject
     {
-        public string Category { get; set; }
-        public string Type { get; set; }
-        public int Count { get; set; }
-        public decimal NT { get; set; }
-        public decimal Hour { get; set; }
-        internal AssistantImplementation()
+        public string Category { get; }
+        public string Type { get; }
+        public int Count { get; }
+        public decimal NT { get; }
+        public decimal Hour { get; }
+
+        internal AssistantImplementation(string category, string type, int count, decimal nt, decimal hour)
         {
+            Category = category;
+            Type = type;
+            Count = count;
+            NT = nt;
+            Hour = hour;
         }
 
-        public void UpdateCategory(string category) => Category = category;
-        public void UpdateType(string type) => Type = type;
-        public void UpdateCount(int count) => Count = count;
-        public void UpdateNT(decimal money) => NT = money;
-        public void UpdateHour(decimal hour) => Hour = hour;
-        public static AssistantImplementation CreateNew() => new AssistantImplementation();
+        public static AssistantImplementation CreateNew(string category, string type, int count, decimal nt, decimal hour)
+            => new AssistantImplementation(category, type, count, nt, hour);
 
         public override IEnumerable<object> GetAtomicValues()
         {
