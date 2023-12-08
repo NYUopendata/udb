@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -26,6 +27,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher
 
         [Display(Name = "學校識別碼")]
         public string UNIVERSITY_KEY { get; set; }
+
+        [Display(Name = "教師類別")]
+        public TeacherType TeacherType { get; set; }
 
         [Display(Name = "專任教師專任教師數(不含其他教師)")]
         public int REGULAR_TEACHER { get; set; }

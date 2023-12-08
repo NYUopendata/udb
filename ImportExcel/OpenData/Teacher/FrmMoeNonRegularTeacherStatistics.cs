@@ -133,7 +133,8 @@ namespace ImportExcel.OpenData.Teacher
                         objRequirement.UNIVERSITY_ID = cellValue;
                         objRequirement.UNIVERSITY_KEY = Public.GetUniversityKey(objRequirement.UNIVERSITY_ID);
                     }
-
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教師類別"))
+                        objRequirement.TeacherType = TeacherType.FromValue(cellValue);
                     //專任教師數(不含其它教師)	總數	編制外教授	編制外副教授	編制外助理教授	編制外講師	編制外專任教師比率
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教師數(不含其它教師)"))
                         objRequirement.REGULAR_TEACHER = int.Parse(cellValue);
@@ -175,6 +176,7 @@ namespace ImportExcel.OpenData.Teacher
                 dr["YEAR"] = data.YEAR;
                 dr["DATA_SOURCE"] = data.DATA_SOURCE;
                 dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
+                dr["TeacherType"] = data.TeacherType.Id;
                 dr["REGULAR_TEACHER"] = data.REGULAR_TEACHER;
                 dr["NON_REGULAR_PROF"] = data.NON_REGULAR_PROF;
                 dr["NON_REGULAR_AP"] = data.NON_REGULAR_AP;
@@ -216,6 +218,7 @@ namespace ImportExcel.OpenData.Teacher
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("TeacherType");
             return obj;
         }
     }
