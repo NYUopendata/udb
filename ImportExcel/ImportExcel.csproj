@@ -319,6 +319,10 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Entity\Position.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherTeachingHours\Entity\RegularTeacherTeachingHours.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdWorkingAfterRetirement\Entity\WorkingAfterRetirement.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\AggregateModel\StatTeacherSerialNumberReport.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Command\BatchInsertStatTeacherSerialNumberCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Command\CreateTeacherSerialNumberCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Entity\StatTeacherSerialNumber.cs" />
     <Compile Include="OpenData\Research\FrmSirdSpinOutAndCooperativeInfo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -384,6 +388,12 @@
     </Compile>
     <Compile Include="OpenData\Teacher\FrmRegularTeacherTeachingHoursGreaterThanRules.Designer.cs">
       <DependentUpon>FrmRegularTeacherTeachingHoursGreaterThanRules.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatTeacherSerialNumber.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Teacher\FrmStatTeacherSerialNumber.Designer.cs">
+      <DependentUpon>FrmStatTeacherSerialNumber.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Teacher\FrmWorkingAfterRetirement.cs">
       <SubType>Form</SubType>

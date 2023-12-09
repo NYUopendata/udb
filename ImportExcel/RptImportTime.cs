@@ -646,6 +646,11 @@ namespace ImportExcel
                     frmStatTeacherIntegation.ProcessSummary();
                     break;
 
+                case "StatTeacherSerialNumber":
+                    FrmStatTeacherSerialNumber frmStatTeacherSerialNumber = new FrmStatTeacherSerialNumber();
+                    frmStatTeacherSerialNumber.ProcessSummary();
+                    break;
+
                 case "STAT_TEACHER_STATISTICS":
                     FrmStatTeacherStatistics StatTeacherStatistics = new FrmStatTeacherStatistics
                     {

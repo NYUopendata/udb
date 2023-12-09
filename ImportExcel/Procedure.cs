@@ -63,8 +63,6 @@ namespace ImportExcel
                     public const string STAT_DROP_OUT_STUDENT_STATISTICS = "STAT_DROP_OUT_STUDENT_STATISTICS";
 
                     public const string StatStudentRetentionRateStatistics = "StatStudentRetentionRateStatistics";
-
-
                 }
 
                 public struct HedbAndTvedb
@@ -139,7 +137,7 @@ namespace ImportExcel
 
                 public struct Moe
                 {
-                    public const string  MoePartTimeStudentAssistant = "MoePartTimeStudentAssistant";
+                    public const string MoePartTimeStudentAssistant = "MoePartTimeStudentAssistant";
 
                     public const string MoePartTimeStudentAssistantImplementation = "MoePartTimeStudentAssistantImplementation";
 
@@ -157,8 +155,6 @@ namespace ImportExcel
 
                     public const string StudbFllowUpOfDropOutStudent = "StudbFllowUpOfDropOutStudent";
                     public const string StudbStudentStatistics = "StudbStudentStatistics";
-
-                  
                 }
             }
 
@@ -245,6 +241,11 @@ namespace ImportExcel
                     /// 專、兼任教師新版整合
                     /// </summary>
                     public const string StatTeacherIntegation = "StatTeacherIntegation";
+
+                    /// <summary>
+                    /// 教師流水號
+                    /// </summary>
+                    public const string StatTeacherSerialNumber = "StatTeacherSerialNumber";
                 }
 
                 public struct Moe
@@ -355,8 +356,6 @@ namespace ImportExcel
                     public const string MoeLectureInfo = "MoeLectureInfo";
 
                     public const string MemberOfTheBoardRelativeByBlood = nameof(MemberOfTheBoardRelativeByBlood);
-
-                    
                 }
             }
 
