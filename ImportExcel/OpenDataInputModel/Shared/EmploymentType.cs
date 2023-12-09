@@ -10,17 +10,22 @@ namespace ImportExcel.OpenDataInputModel.Shared
 {
     public class EmploymentType : ValueObject
     {
-        public string  Id { get; private set; }
+        public string Id { get; private set; }
 
         public string Value { get; private set; }
 
-        protected EmploymentType() { }
+        protected EmploymentType()
+        { }
 
-        internal EmploymentType(string id,string value)
+        internal EmploymentType(string id, string value)
         {
             Id = id;
             Value = value;
         }
+
+        public static EmploymentType FullTime() => EmploymentType.FromString("專任");
+
+        public static EmploymentType PartTime() => EmploymentType.FromString("兼任");
 
         public static EmploymentType NoRegular() => new EmploymentType();
 
@@ -30,12 +35,14 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         private static string TransferToId(string value)
         {
-            switch(value)
+            switch (value)
             {
                 case "專任":
                     return "Full";
+
                 case "兼任":
                     return "Part";
+
                 default:
                     return value;
             }
@@ -46,7 +53,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             var result = new List<ValidationResult>();
             if (string.IsNullOrEmpty(Value))
                 result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任不可為空"));
-            if(!Regex.IsMatch(Value,RegularPattern))
+            if (!Regex.IsMatch(Value, RegularPattern))
                 result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任無法轉換為正確代碼"));
             return result;
         }

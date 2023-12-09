@@ -1180,5 +1180,15 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Teacher.Moe.PrivateUniversityBackPay);
         }
+
+        private void button13_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Stat.StatTeacherSerialNumber);
+        }
+
+        private void button14_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Teacher.Moe.StatTeacherTeachingRatio);
+        }
     }
 }

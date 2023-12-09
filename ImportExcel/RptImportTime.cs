@@ -491,6 +491,11 @@ namespace ImportExcel
                     workingAfterRetirement.ProcessSummary();
                     break;
 
+                case "StatTeacherTeachingRatio":
+                    FrmStatTeacherTeachingRatio frmStatTeacherTeachingRatio = new FrmStatTeacherTeachingRatio();
+                    frmStatTeacherTeachingRatio.ProcessSummary();
+                    break;
+
                 case "MoePartTimeStudentAssistantImplementation":
                     FrmMoePartTimeStudentAssistantImplementation MoePartTimeStudentAssistantImplementation = new FrmMoePartTimeStudentAssistantImplementation();
                     MoePartTimeStudentAssistantImplementation.ProcessSummary();

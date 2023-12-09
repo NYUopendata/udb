@@ -48,6 +48,7 @@
             this.button81 = new System.Windows.Forms.Button();
             this.button80 = new System.Windows.Forms.Button();
             this.tabPage14 = new System.Windows.Forms.TabPage();
+            this.button13 = new System.Windows.Forms.Button();
             this.button153 = new System.Windows.Forms.Button();
             this.button152 = new System.Windows.Forms.Button();
             this.button151 = new System.Windows.Forms.Button();
@@ -146,6 +147,7 @@
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
+            this.button14 = new System.Windows.Forms.Button();
             this.tabPage16.SuspendLayout();
             this.tabPage15.SuspendLayout();
             this.tabPage14.SuspendLayout();
@@ -362,6 +364,7 @@
             // 
             // tabPage14
             // 
+            this.tabPage14.Controls.Add(this.button13);
             this.tabPage14.Controls.Add(this.button153);
             this.tabPage14.Controls.Add(this.button152);
             this.tabPage14.Controls.Add(this.button151);
@@ -399,6 +402,16 @@
             this.tabPage14.TabIndex = 13;
             this.tabPage14.Text = "資訊公開統計處資料";
             this.tabPage14.UseVisualStyleBackColor = true;
+            // 
+            // button13
+            // 
+            this.button13.Location = new System.Drawing.Point(236, 563);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(227, 50);
+            this.button13.TabIndex = 92;
+            this.button13.Text = "統計處提供教師流水號";
+            this.button13.UseVisualStyleBackColor = true;
+            this.button13.Click += new System.EventHandler(this.button13_Click_1);
             // 
             // button153
             // 
@@ -1146,7 +1159,7 @@
             // 
             // button64
             // 
-            this.button64.Font = new System.Drawing.Font("微軟正黑體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.button64.Font = new System.Drawing.Font("Microsoft JhengHei", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button64.Location = new System.Drawing.Point(3, 59);
             this.button64.Name = "button64";
             this.button64.Size = new System.Drawing.Size(227, 50);
@@ -1343,6 +1356,7 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.button14);
             this.tabPage1.Controls.Add(this.button12);
             this.tabPage1.Controls.Add(this.button11);
             this.tabPage1.Controls.Add(this.button10);
@@ -1494,6 +1508,17 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
+            // button14
+            // 
+            this.button14.Location = new System.Drawing.Point(705, 62);
+            this.button14.Name = "button14";
+            this.button14.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.button14.Size = new System.Drawing.Size(227, 50);
+            this.button14.TabIndex = 96;
+            this.button14.Text = "校17.專兼任教師授課比率";
+            this.button14.UseVisualStyleBackColor = true;
+            this.button14.Click += new System.EventHandler(this.button14_Click_1);
+            // 
             // AgentMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1636,5 +1661,7 @@
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button button13;
+        private System.Windows.Forms.Button button14;
     }
 }

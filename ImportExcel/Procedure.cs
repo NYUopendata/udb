@@ -277,7 +277,7 @@ namespace ImportExcel
 
                     public const string WorkingAfterRetirement = nameof(WorkingAfterRetirement);
 
-                   
+                    public const string StatTeacherTeachingRatio = nameof(StatTeacherTeachingRatio);
                 }
             }
 

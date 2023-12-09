@@ -260,6 +260,10 @@
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\ISpinOutAndCooperativeRepository.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\SpinOutAndCooperativeRepository.cs" />
+    <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\AggregateModel\TeacherTeachingRatioReport.cs" />
+    <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\BatchInsertTeacherTeachingRatioCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\CreateTeacherTeachingRatioCommand.cs" />
+    <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Entity\TeacherTeachingRatio.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateAssistantImplementationFlattenFormatCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\AggregateModel\StudentInternshipSituationReport.cs" />
@@ -334,6 +338,12 @@
     </Compile>
     <Compile Include="OpenData\School\FrmMemberOfTheBoardRelativeByBlood.Designer.cs">
       <DependentUpon>FrmMemberOfTheBoardRelativeByBlood.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenData\School\FrmStatTeacherTeachingRatio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\School\FrmStatTeacherTeachingRatio.Designer.cs">
+      <DependentUpon>FrmStatTeacherTeachingRatio.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenData\Student\FrmStudentInternshipInstitution.cs">
       <SubType>Form</SubType>
