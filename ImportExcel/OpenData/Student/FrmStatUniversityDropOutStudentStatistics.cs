@@ -249,74 +249,7 @@ namespace ImportExcel.OpenData
 
         private void SetStatDropOutStudentData(ref STAT_DROP_OUT_STUDENT_STATISTICS TargetData, string HeaderValue, int CellValue)
         {
-            TargetData.DetailFactor.Add(new FactorCount
-            {
-                //KEY = RowKey,
-                STUDENT_STATUS = GetStudentStatus(HeaderValue),
-                TERM = GetTermId(HeaderValue),
-                FACTOR = GetFactorId(HeaderValue),
-                COUNT = CellValue
-            });
-        }
-
-        private string GetStudentStatus(string HeaderValue)
-        {
-            string _Status = string.Empty;
-            if (HeaderValue.Trim().Contains("學生"))
-                _Status = "Normal";
-            if (HeaderValue.Trim().Contains("休學"))
-                _Status = "Suspend";
-            if (HeaderValue.Trim().Contains("退學"))
-                _Status = "DropOut";
-            if (string.IsNullOrEmpty(_Status))
-                _Status = "-";
-            return _Status;
-        }
-
-        private string GetTermId(string HeaderValue)
-        {
-            string _TermId = string.Empty;
-            if (HeaderValue.Trim().Contains("學期內新辦理"))
-                _TermId = "NEW";
-            if (HeaderValue.Trim().Contains("至學期底"))
-                _TermId = "TOTAL";
-            if (string.IsNullOrEmpty(_TermId))
-                _TermId = "-";
-            return _TermId;
-        }
-
-        private string GetFactorId(string HeaderValue)
-        {
-            string _FactorId = string.Empty;
-            if (HeaderValue.Trim().Contains("因學業成績"))
-                _FactorId = "001";
-            if (HeaderValue.Trim().Contains("因操行成績"))
-                _FactorId = "002";
-            if (HeaderValue.Trim().Contains("因志趣不合"))
-                _FactorId = "003";
-            if (HeaderValue.Trim().Contains("因逾期未註冊"))
-                _FactorId = "004";
-            if (HeaderValue.Trim().Contains("因休學逾期未復學"))
-                _FactorId = "005";
-            if (HeaderValue.Trim().Contains("因懷孕"))
-                _FactorId = "006";
-            if (HeaderValue.Trim().Contains("因育嬰"))
-                _FactorId = "007";
-            if (HeaderValue.Trim().Contains("因病"))
-                _FactorId = "011";
-            if (HeaderValue.Trim().Contains("因工作需求"))
-                _FactorId = "012";
-            if (HeaderValue.Trim().Contains("其他(不含死亡)"))
-                _FactorId = "008";
-            if (HeaderValue.Trim().Contains("因經濟困難"))
-                _FactorId = "013";
-            if (HeaderValue.Trim().Contains("因生涯規劃"))
-                _FactorId = "014";
-            if (HeaderValue.Trim().Contains("因傷病"))
-                _FactorId = "015";
-            if (string.IsNullOrEmpty(_FactorId))
-                _FactorId = "-";
-            return _FactorId;
+            TargetData.DetailFactor.Add(Factor.FromString(HeaderValue, CellValue));
         }
 
         public void Execute(IEnumerable<STAT_DROP_OUT_STUDENT_STATISTICS> dataList)
@@ -329,10 +262,6 @@ namespace ImportExcel.OpenData
             }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
-            //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
-            //int dataRowCount = dataList.FirstOrDefault().DetailFactor.Count();
-            //string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS";
@@ -341,8 +270,6 @@ namespace ImportExcel.OpenData
                 foreach (var student in data.DetailFactor)
                 {
                     DataRow dr = insertDataTable.NewRow();
-                    //dr["DROP_OUT_KEY"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
-                    //dr["DROP_OUT_SERIAL_KEY"] = 1;
                     dr["RPT_MST_KEY"] = data.RPT_MST_KEY;
                     dr["DATA_SOURCE"] = data.DATA_SOURCE;
                     dr["UNIVERSITY_KEY"] = data.UNIVERSITY_KEY;
@@ -352,13 +279,7 @@ namespace ImportExcel.OpenData
                     dr["IDENTITY_STATUS"] = student.STUDENT_STATUS;
                     dr["GENDER"] = data.GENDER;
                     dr["COUNT"] = student.COUNT;
-                    //dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    //dr["ACTIVE"] = Public.YN.N.ToString();
-                    //dr["TRX_DATE"] = IPEntities.GetSysDateTime();
-                    //dr["TRX_USER_KEY"] = "Robot";
-                    //dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
@@ -413,7 +334,6 @@ namespace ImportExcel.OpenData
                 SumaryDataTable.Rows.Add(dr);
                 RowIndex++;
             }
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(SumaryDataTable);
         }
 

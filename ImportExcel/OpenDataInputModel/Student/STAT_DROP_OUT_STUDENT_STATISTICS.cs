@@ -14,7 +14,7 @@ namespace ImportExcel.OpenDataInputModel
     {
         public STAT_DROP_OUT_STUDENT_STATISTICS()
         {
-            DetailFactor = new List<FactorCount>();
+            DetailFactor = new List<Factor>();
         }
         [Display(Name = "學年度")]
         public string YEAR;
@@ -46,6 +46,6 @@ namespace ImportExcel.OpenDataInputModel
         public string CLASS;
         
 
-        public List<FactorCount> DetailFactor;
+        public List<Factor> DetailFactor;
     }
 }

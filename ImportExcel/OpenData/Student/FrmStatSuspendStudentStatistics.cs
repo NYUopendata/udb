@@ -367,6 +367,102 @@ namespace ImportExcel.OpenData
                         SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
                         continue;
                     }
+                    //傷病學生自請休學原因至學期底總休學人數
+                    //經濟困難學生自請休學原因至學期底總休學人數
+                    //就讀學校、科系不符期待學生自請休學原因至學期底總休學人數
+                    //學業成績不佳學生自請休學原因至學期底總休學人數
+                    //工作學生自請休學原因至學期底總休學人數
+                    //懷孕學生自請休學原因至學期底總休學人數
+                    //育嬰學生自請休學原因至學期底總休學人數
+                    //兵役學生自請休學原因至學期底總休學人數
+                    //出國學生自請休學原因至學期底總休學人數
+                    //論文撰寫學生自請休學原因至學期底總休學人數
+                    //就學環境學生自請休學原因至學期底總休學人數
+                    //家務或家人照顧學生自請休學原因至學期底總休學人數
+                    //考試訓練學生自請休學原因至學期底總休學人數
+                    //其他學生自請休學原因至學期底總休學人數
+                    //違反校規學校勒令休學原因至學期底總休學人數
+                    //其他學校勒令休學原因至學期底總休學人數
+                    if (HeaderValue.Trim() == "傷病學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "經濟困難學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "就讀學校、科系不符期待學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "學業成績不佳學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "工作學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "懷孕學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "育嬰學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "兵役學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "出國學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "論文撰寫學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "就學環境學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "家務或家人照顧學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "考試訓練學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "其他學生自請休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "違反校規學校勒令休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
+                    if (HeaderValue.Trim() == "其他學校勒令休學原因至學期底總休學人數")
+                    {
+                        SetStatSuspendStudentData(ref objRequirement, HeaderValue, int.Parse(cellValue));
+                        continue;
+                    }
                 }
 
                 #endregion Cell填值
@@ -379,37 +475,7 @@ namespace ImportExcel.OpenData
 
         private void SetStatSuspendStudentData(ref STAT_SUSPEND_STUDENT_STATISTICS TargetData, string HeaderValue, int CellValue)
         {
-            TargetData.DetailFactor.Add(new FactorCount
-            {
-                STUDENT_STATUS = GetStudentStatus(HeaderValue),
-                TERM = GetTermId(HeaderValue),
-                FACTOR = GetFactorId(HeaderValue),
-                COUNT = CellValue
-            });
-        }
-
-        private string GetStudentStatus(string HeaderValue)
-        {
-            string _Status = string.Empty;
-            if (HeaderValue.Trim().Contains("學生"))
-                _Status = "Normal";
-            if (HeaderValue.Trim().Contains("休學"))
-                _Status = "Suspend";
-            if (string.IsNullOrEmpty(_Status))
-                _Status = "-";
-            return _Status;
-        }
-
-        private string GetTermId(string HeaderValue)
-        {
-            string _TermId = string.Empty;
-            if (HeaderValue.Trim().Contains("學期內新辦理"))
-                _TermId = "NEW";
-            if (HeaderValue.Trim().Contains("至學期底"))
-                _TermId = "TOTAL";
-            if (string.IsNullOrEmpty(_TermId))
-                _TermId = "-";
-            return _TermId;
+            TargetData.DetailFactor.Add(Factor.FromString(HeaderValue, CellValue));
         }
 
         private string GetFactorId(string HeaderValue)
@@ -461,9 +527,7 @@ namespace ImportExcel.OpenData
                 dataList.Where(x => x.YEAR.Equals(period.Year) && x.SEMESTER.Equals(period.Semester)).ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
-            int dataRowCount = dataList.FirstOrDefault().DetailFactor.Count();
+            int dataRowCount = dataList.FirstOrDefault().DetailFactor.Count;
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
@@ -485,6 +549,7 @@ namespace ImportExcel.OpenData
                     dr["TERM"] = student.TERM == null ? "-" : student.TERM;
                     dr["FACTOR"] = student.FACTOR == null ? "-" : student.FACTOR;
                     dr["CLASS"] = data.CLASS;
+                    dr["SUSPEND_STATUS"] = student.Applicants;
                     dr["IDENTITY_STATUS"] = student.STUDENT_STATUS;
                     dr["GENDER"] = data.GENDER;
                     dr["COUNT"] = student.COUNT;
@@ -494,13 +559,72 @@ namespace ImportExcel.OpenData
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
-            string Error = string.Empty;
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
+            Summarize(insertDataTable);
+        }
+
+        private void Summarize(DataTable dataTable)
+        {
+            var query = from t in dataTable.AsEnumerable()
+                        group t by new
+                        {
+                            RPT_MST_KEY = t.Field<string>("RPT_MST_KEY"),
+                            DATA_SOURCE = t.Field<string>("DATA_SOURCE"),
+                            UNIVERSITY_KEY = t.Field<string>("UNIVERSITY_KEY"),
+                            LEVEL = t.Field<string>("LEVEL"),
+                            DNS = t.Field<string>("DNS"),
+                            TERM = t.Field<string>("TERM"),
+                            FACTOR = t.Field<string>("FACTOR"),
+                            IDENTITY_STATUS = t.Field<string>("IDENTITY_STATUS"),
+                            SUSPEND_STATUS = t.Field<string>("SUSPEND_STATUS"),
+                            GENDER = t.Field<string>("GENDER"),
+                        } into StatUniversitySuspendStudent
+                        select new
+                        {
+                            StatUniversitySuspendStudent.Key.RPT_MST_KEY,
+                            StatUniversitySuspendStudent.Key.DATA_SOURCE,
+                            StatUniversitySuspendStudent.Key.UNIVERSITY_KEY,
+                            StatUniversitySuspendStudent.Key.LEVEL,
+                            StatUniversitySuspendStudent.Key.DNS,
+                            StatUniversitySuspendStudent.Key.TERM,
+                            StatUniversitySuspendStudent.Key.FACTOR,
+                            StatUniversitySuspendStudent.Key.IDENTITY_STATUS,
+                            StatUniversitySuspendStudent.Key.SUSPEND_STATUS,
+                            StatUniversitySuspendStudent.Key.GENDER,
+                            COUNT = StatUniversitySuspendStudent.Sum(n => n.Field<int>("COUNT"))
+                        };
+            DataTable summarize = SummarizeData();
+            int RowIndex = 0;
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", query.Count());
+            summarize.TableName = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
+            foreach (var row in query)
+            {
+                DataRow dr = summarize.NewRow();
+                dr["SUSPEND_KEY"] = key[RowIndex].Trim();
+                dr["SUSPEND_SERIAL_KEY"] = 1;
+                dr["RPT_MST_KEY"] = row.RPT_MST_KEY;
+                dr["DATA_SOURCE"] = row.DATA_SOURCE;
+                dr["UNIVERSITY_KEY"] = row.UNIVERSITY_KEY;
+                dr["LEVEL"] = row.LEVEL;
+                dr["DNS"] = row.DNS;
+                dr["TERM"] = row.TERM == null ? "-" : row.TERM;
+                dr["FACTOR"] = row.FACTOR == null ? "-" : row.FACTOR;
+                dr["SUSPEND_STATUS"] = row.SUSPEND_STATUS;
+                dr["IDENTITY_STATUS"] = row.IDENTITY_STATUS;
+                dr["GENDER"] = row.GENDER;
+                dr["COUNT"] = row.COUNT;
+                dr["HAVE_DATA"] = Public.YN.Y.ToString();
+                dr["ACTIVE"] = Public.YN.N.ToString();
+                dr["TRX_DATE"] = IPEntities.GetSysDateTime();
+                dr["TRX_USER_KEY"] = "Robot";
+                dr["TRX_USER_SERIAL_KEY"] = 1;
+                summarize.Rows.Add(dr);
+                RowIndex++;
+            }
+            Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(summarize);
         }
 
         public DataTable Data()
@@ -528,6 +652,33 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             obj.Columns.Add("CLASS");
             obj.Columns.Add("IDENTITY_STATUS");
+            obj.Columns.Add("SUSPEND_STATUS");
+            return obj;
+        }
+
+        public DataTable SummarizeData()
+        {
+            DataTable obj = new DataTable();
+            DataColumn dc = obj.Columns.Add("RPT_SEQ", typeof(int));
+            dc.AutoIncrement = true;
+            obj.Columns.Add("SUSPEND_KEY");
+            obj.Columns.Add("SUSPEND_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("DATA_SOURCE");
+            obj.Columns.Add("RPT_MST_KEY");
+            obj.Columns.Add("UNIVERSITY_KEY");
+            obj.Columns.Add("LEVEL");
+            obj.Columns.Add("DNS");
+            obj.Columns.Add("TERM");
+            obj.Columns.Add("FACTOR");
+            obj.Columns.Add("IDENTITY_STATUS");
+            obj.Columns.Add("GENDER");
+            obj.Columns.Add("COUNT", typeof(int));
+            obj.Columns.Add("HAVE_DATA");
+            obj.Columns.Add("ACTIVE");
+            obj.Columns.Add("TRX_DATE");
+            obj.Columns.Add("TRX_USER_KEY");
+            obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("SUSPEND_STATUS");
             return obj;
         }
     }

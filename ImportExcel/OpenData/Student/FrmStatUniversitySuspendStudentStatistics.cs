@@ -355,37 +355,7 @@ namespace ImportExcel.OpenData
 
         private void SetStatSuspendStudentData(ref STAT_SUSPEND_STUDENT_STATISTICS TargetData, string HeaderValue, int CellValue)
         {
-            TargetData.DetailFactor.Add(new FactorCount
-            {
-                STUDENT_STATUS = GetStudentStatus(HeaderValue),
-                TERM = GetTermId(HeaderValue),
-                FACTOR = GetFactorId(HeaderValue),
-                COUNT = CellValue
-            });
-        }
-
-        private string GetStudentStatus(string HeaderValue)
-        {
-            string _Status = string.Empty;
-            if (HeaderValue.Trim().Contains("學生"))
-                _Status = "Normal";
-            if (HeaderValue.Trim().Contains("休學"))
-                _Status = "Suspend";
-            if (string.IsNullOrEmpty(_Status))
-                _Status = "-";
-            return _Status;
-        }
-
-        private string GetTermId(string HeaderValue)
-        {
-            string _TermId = string.Empty;
-            if (HeaderValue.Trim().Contains("學期內新辦理"))
-                _TermId = "NEW";
-            if (HeaderValue.Trim().Contains("至學期底"))
-                _TermId = "TOTAL";
-            if (string.IsNullOrEmpty(_TermId))
-                _TermId = "-";
-            return _TermId;
+            TargetData.DetailFactor.Add(Factor.FromString(HeaderValue, CellValue));
         }
 
         private string GetFactorId(string HeaderValue)
@@ -423,7 +393,7 @@ namespace ImportExcel.OpenData
             //    _FactorId = "019";
             if (HeaderValue.Trim().Contains("因逾期未註冊、繳費、選課"))
                 _FactorId = "020";
-            
+
             if (string.IsNullOrEmpty(_FactorId))
                 _FactorId = "-";
             return _FactorId;
@@ -439,9 +409,7 @@ namespace ImportExcel.OpenData
             }
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
             int dataRowCount = dataList.FirstOrDefault().DetailFactor.Count();
-            //string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS";
@@ -465,11 +433,9 @@ namespace ImportExcel.OpenData
                     dr["COUNT"] = student.COUNT;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
                     dr["ACTIVE"] = Public.YN.N.ToString();
-                    //dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
