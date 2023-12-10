@@ -41,6 +41,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
 
 
+		[Display(Name = "教師類別")]
+		public string TEACHER_TYPE { get; set; }
+
+		[Display(Name = "教師類別")]
+		public string TEACHER_COUNT { get; set; }
+
 		[Display(Name = "教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
 		public int TEACH_PROF { get; set; }
