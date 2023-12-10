@@ -53,6 +53,9 @@
     <Compile Include="ACCOUNTING_WEB_ADDRESS_LOG.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
+    <Compile Include="C_SQLVIEW_OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW.cs">
+      <DependentUpon>HEIP.tt</DependentUpon>
+    </Compile>
     <Compile Include="HEIP.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

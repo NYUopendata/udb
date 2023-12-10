@@ -31,18 +31,24 @@
     string sWCAG_StudentCount = "studentCount";
     string sWCAG_DropOut = "dropOut";
     string sWCAG_DropOutTotal = sWCAG_DropOut + "Total";
-    string sWCAG_DropOutStudy = sWCAG_DropOut + "Study";
-    string sWCAG_DropOutConduct = sWCAG_DropOut + "Conduct";
-    string sWCAG_DropOutInclination = sWCAG_DropOut + "Inclination";
-    string sWCAG_DropOutUnregistered = sWCAG_DropOut + "Unregistered";
-    string sWCAG_DropOutNotReturn = sWCAG_DropOut + "NotReturn";
-    string sWCAG_DropOutPregnancy = sWCAG_DropOut + "Pregnancy";
-    string sWCAG_DropOutNursery = sWCAG_DropOut + "Nursery";
-    string sWCAG_DropOutInjury = sWCAG_DropOut + "Injury";
-    string sWCAG_DropOutWork = sWCAG_DropOut + "Work";
-    string sWCAG_DropOutEconomic = sWCAG_DropOut + "Economic";
-    string sWCAG_DropOutCareer = sWCAG_DropOut + "Career";
-    string sWCAG_DropOutOthers = sWCAG_DropOut + "Others";
+    string sWCAG_Expect = "Expect";
+    string sWCAG_SuspendInjury = "Injury";
+    string sWCAG_SuspendEconomic = "Economic";
+    string sWCAG_Work = "Work";
+    string sWCAG_Pregnant = "Pregnant";
+    string sWCAG_Parental = "Parental";
+    string sWCAG_Conscript = "MilitaryService";
+    string sWCAG_Abroad = "Abroad";
+    string sWCAG_Dissertation = "Dissertation";
+    string sWCAG_Environment = "Environment";
+    string sWCAG_Conduct = "Conduct";
+    string sWCAG_Overdue = "Overdue";
+
+    string sWCAG_Family = "Family";
+    string sWCAG_StuOther = "StuOther";
+    string sWCAG_SchSubTotal = "SchSubTotal";
+    string sWCAG_Resumed = "Resumed";
+    string sWCAG_SchOther = "SchOther";
 }
 
 @section ResultBodyContent
@@ -92,55 +98,60 @@
                         學校勒令退學
                     </th>
                 </tr>
-
                 <tr>
-                    <th id="@sWCAG_DropOutTotal" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
+                    <th id="@sWCAG_DropOutTotal" headers="@sWCAG_DropOutTotal" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.STU_SUBTOTAL)
                     </th>
 
-                    <th id="" class="text-center" style="vertical-align:middle">
-                        就讀學校、科系不符期待
+                    <th id="@sWCAG_Expect" headers="@sWCAG_Expect" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.EXPECT)
                     </th>
 
-                    <th id="@sWCAG_DropOutPregnancy" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
+                    <th id="@sWCAG_Pregnant" headers="@sWCAG_Pregnant" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.PREGNANT)
                     </th>
-                    <th id="@sWCAG_DropOutNursery" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_15_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutInjury" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutEconomic" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutWork" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutOthers" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
+                    <th id="@sWCAG_Parental" headers="@sWCAG_Parental" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.PARENTAL)
                     </th>
 
-                    <th id="" class="text-center" style="vertical-align:middle">
-                        小計
+                    <th id="@sWCAG_SuspendInjury" headers="@sWCAG_SuspendInjury" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.INJURIES)
+                    </th>
+                    <th id="@sWCAG_SuspendEconomic" headers="@sWCAG_SuspendEconomic" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ECONOMY)
                     </th>
 
-                    <th id="@sWCAG_DropOutStudy" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutConduct" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
+                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.WORK)
                     </th>
 
-                    <th id="@sWCAG_DropOutUnregistered" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_12_COUNT)
-                    </th>
-                    <th id="@sWCAG_DropOutNotReturn" headers="@sWCAG_DropOut" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
+                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.STU_OTHER)
                     </th>
 
-                    <th id="" class="text-center" style="vertical-align:middle">
-                        其他(不含開除學籍及死亡)
+                    <th id="@sWCAG_SchSubTotal" headers="@sWCAG_SchSubTotal" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SCH_SUBTOTAL)
+                    </th>
+
+                    <th id="@sWCAG_StuOther" headers="@sWCAG_StuOther" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.STUDIES)
+                    </th>
+
+                    <th id="@sWCAG_Conduct" headers="@sWCAG_Conduct" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.CONDUCT)
+                    </th>
+
+                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OVERDUE)
+                    </th>
+
+
+                    <th id="@sWCAG_Resumed" headers="@sWCAG_Resumed" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.RESUMED)
+                    </th>
+
+                    <th id="@sWCAG_SchOther" headers="@sWCAG_SchOther" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.SCH_OTHER)
                     </th>
                 </tr>
             </thead>
@@ -157,74 +168,82 @@
              {
                  foreach (var item in Model.DataList.ToList())
                  {
-                 <tr role="row">
-                     <td headers="@sWCAG_Year" class="text-right">
-                         @Html.DisplayFor(modelItem => item.YEAR)
-                     </td>
-                     <td headers="@sWCAG_Semester" class="text-right">
-                         @Html.DisplayFor(modelItem => item.SEMESTER)
-                     </td>
-                     <td headers="@sWCAG_BuildType" class="text-left">
-                         @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
-                     </td>
-                     <td headers="@sWCAG_UniversityType" class="text-left">
-                         @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
-                     </td>
-                     <td headers="@sWCAG_UniversityName" class="text-left">
-                         @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
-                     </td>
-                     <td headers="@sWCAG_EduSystem" class="text-left">
-                         @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
-                     </td>
-                     <td headers="@sWCAG_Gender" class="text-left">
-                         @Html.DisplayFor(modelItem => item.GENDER_NAME)
-                     </td>
-                     <td headers="@sWCAG_StudentCount" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_7_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutTotal" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_8_COUNT)
-                     </td>
+            <tr role="row">
+                <td headers="@sWCAG_Year" class="text-right">
+                    @Html.DisplayFor(modelItem => item.YEAR)
+                </td>
+                <td headers="@sWCAG_Semester" class="text-right">
+                    @Html.DisplayFor(modelItem => item.SEMESTER)
+                </td>
+                <td headers="@sWCAG_BuildType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityType" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+                <td headers="@sWCAG_EduSystem" class="text-left">
+                    @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
+                </td>
+                <td headers="@sWCAG_Gender" class="text-left">
+                    @Html.DisplayFor(modelItem => item.GENDER_NAME)
+                </td>
+                <td headers="@sWCAG_DropOutTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.S_TOTAL)
+                </td>
+                <td headers="@sWCAG_DropOutTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.STU_SUBTOTAL)
+                </td>
 
-                     <td headers="" class="text-right"></td>
+                <td headers="@sWCAG_Expect" class="text-right">
+                    @String.Format("{0:#,##0}", item.EXPECT)
+                </td>
+                <td headers="@sWCAG_Pregnant" class="text-right">
+                    @String.Format("{0:#,##0}", item.PREGNANT)
+                </td>
 
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutPregnancy" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_14_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutNursery" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_15_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutInjury" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_16_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutEconomic" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_19_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutWork" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_17_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutOthers" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_18_COUNT)
-                     </td>
+                <td headers="@sWCAG_SuspendInjury" class="text-right">
+                    @String.Format("{0:#,##0}", item.PARENTAL)
+                </td>
+                <td headers="@sWCAG_SuspendEconomic" class="text-right">
+                    @String.Format("{0:#,##0}", item.INJURIES)
+                </td>
 
-                     <td headers="" class="text-right"></td>
+                <td headers="@sWCAG_SuspendEconomic" class="text-right">
+                    @String.Format("{0:#,##0}", item.ECONOMY)
+                </td>
 
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutStudy" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_9_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutConduct" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_10_COUNT)
-                     </td>
+                <td headers="@sWCAG_Work" class="text-right">
+                    @String.Format("{0:#,##0}", item.WORK)
+                </td>
 
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutUnregistered" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_12_COUNT)
-                     </td>
-                     <td headers="@sWCAG_DropOut @sWCAG_DropOutNotReturn" class="text-right">
-                         @String.Format("{0:#,##0}", item.D_13_COUNT)
-                     </td>
-
-                     <td headers="" class="text-right"></td>
-                 </tr>
+                <td headers="@sWCAG_Work" class="text-right">
+                    @String.Format("{0:#,##0}", item.STU_OTHER)
+                </td>
+                <td headers="@sWCAG_Pregnant" class="text-right">
+                    @String.Format("{0:#,##0}", item.SCH_SUBTOTAL)
+                </td>
+                <td headers="@sWCAG_Parental" class="text-right">
+                    @String.Format("{0:#,##0}", item.STUDIES)
+                </td>
+                <td headers="@sWCAG_Conscript" class="text-right">
+                    @String.Format("{0:#,##0}", item.STUDIES)
+                </td>
+                <td headers="@sWCAG_Abroad" class="text-right">
+                    @String.Format("{0:#,##0}", item.CONDUCT)
+                </td>
+                <td headers="@sWCAG_Dissertation" class="text-right">
+                    @String.Format("{0:#,##0}", item.OVERDUE)
+                </td>
+                <td headers="@sWCAG_Environment" class="text-right">
+                    @String.Format("{0:#,##0}", item.RESUMED)
+                </td>
+                <td headers="@sWCAG_Family" class="text-right">
+                    @String.Format("{0:#,##0}", item.SCH_OTHER)
+                </td>
+            </tr>
                  }
              }
          }

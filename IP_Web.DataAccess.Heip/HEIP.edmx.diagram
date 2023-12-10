@@ -5,7 +5,7 @@
 		<!-- Diagram content (shape and connector positions) -->
 		<edmx:Diagrams>
 
-			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="61">
+			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="49">
 				<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="3.125" PointX="3.75" PointY="3.75" />
 
 				<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="88">
@@ -163,11 +163,12 @@
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW" Width="1.5" PointX="41.375" PointY="43.75" />
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="16.75" />
 				</Diagram>
-        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.8021750034774531" PointY="22.943258787944568" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="8.2797670700958772" PointY="27.705599246409534" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="3.1698705568769343" PointY="2.8111105872369886" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="10.625972348556841" PointY="24.314785625932174" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.682617171054062" PointY="17.535783388435739" />
+        <EntityTypeShape EntityType="HEIPModel.C_SQLVIEW_OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="2.18999500674661" PointY="11.263730501413219" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.88125429809152" PointY="17.047022156904927" />
 			</Diagram>
 		</edmx:Diagrams>
 	</edmx:Designer>
