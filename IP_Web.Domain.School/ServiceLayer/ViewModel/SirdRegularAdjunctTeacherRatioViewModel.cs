@@ -40,25 +40,32 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 		[Display(Name = "學制班別(日間)")]
 		public string HEIP_SYSTEM_NAME { get; set; }
 				
-        [Display(Name = "科目類別")]
-        public string D_5_COUNT { get; set; }
-		       
-        [Display(Name = "必選修")]
-        public string D_6_COUNT { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		[Display(Name = "每學期課程開課數")]
-		public int D_7_COUNT { get; set; }
+		[Display(Name = "專任教師授課數	-必修")]
+		public int Full_Teacher_Required { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		[Display(Name = "上課人數達100至199人")]
-		public int D_8_COUNT { get; set; }
+		[Display(Name = "專任教師授課數	-選修")]
+		public int Full_Teacher_Elective { get; set; }
 
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		[Display(Name = "上課人數達200人以上")]
-		public int D_9_COUNT { get; set; }
+		[Display(Name = "兼任教師授課數	-必修")]
+		public int Part_Teacher_Required { get; set; }
 
-		[Display(Name = "有效資料")]
+        [DisplayFormat(DataFormatString = "{0:0,0}")]
+        [Display(Name = "兼任教師授課數	-選修")]
+        public int Part_Teacher_Elective { get; set; }
+
+        [DisplayFormat(DataFormatString = "{0:0,0.0#}")]
+        [Display(Name = "由專任教師授課比率(%)")]
+        public decimal Full_Ratio { get; set; }
+
+        [DisplayFormat(DataFormatString = "{0:0,0.0#}")]
+        [Display(Name = "由兼任教師授課比率(%)")]
+        public decimal Part_Ratio { get; set; }
+
+        [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
 
         /// <summary>
