@@ -49,75 +49,76 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 
 
 		[Display(Name = "在學學生數")]
-		public int D_7_COUNT { get; set; }
-									
+		public int COUNT { get; set; }
+
+
 		/// <summary>
 		/// 退學人數-小計
 		/// </summary>
 		[Display(Name = "小計")]
-		public int D_8_COUNT { get; set; }
+		public int SUBTOTAL { get; set; }
 		/// <summary>
 		/// 退學人數-因學業成績
 		/// </summary>
 		[Display(Name = "因成績不佳或曠課時數過多")]
-		public int D_9_COUNT { get; set; }
+		public int STUDIES { get; set; }
 		/// <summary>
 		/// 退學人數-因操行成績
 		/// </summary>
 		[Display(Name = "因操行成績")]
-		public int D_10_COUNT { get; set; }
+		public int CONDUCT { get; set; }
 		/// <summary>
 		/// 退學人數-因志趣不合
 		/// </summary>
 		[Display(Name = "因志趣不合")]
-		public int D_11_COUNT { get; set; }
+		public int INCLINATION { get; set; }
 		/// <summary>
 		/// 退學人數-因逾期未註冊
 		/// </summary>
 		[Display(Name = "因逾期未註冊")]
-		public int D_12_COUNT { get; set; }
+		public int OVERDUE { get; set; }
 		/// <summary>
 		/// 退學人數-因休學逾期未復學
 		/// </summary>
 		[Display(Name = "因休學逾期未復學")]
-		public int D_13_COUNT { get; set; }
+		public int RESUMED { get; set; }
 		/// <summary>
 		/// 退學人數-因懷孕
 		/// </summary>
 		[Display(Name = "因懷孕")]
-		public int D_14_COUNT { get; set; }
+		public int PREGNANT { get; set; }
 		/// <summary>
 		/// 退學人數-因育嬰
 		/// </summary>
 		[Display(Name = "因育嬰")]
-		public int D_15_COUNT { get; set; }
+		public int PARENTAL { get; set; }
 		/// <summary>
 		/// 退學人數-因病
 		/// </summary>
 		[Display(Name = "因傷病")]
-		public int D_16_COUNT { get; set; }
+		public int INJURIES { get; set; }
 		/// <summary>
 		/// 退學人數-因工作需求
 		/// </summary>
 		[Display(Name = "因工作需求")]
-		public int D_17_COUNT { get; set; }
+		public int WORK { get; set; }
 		/// <summary>
 		/// 至學期底總退學人數-其他
 		/// </summary>
-		[Display(Name = "其他(不含死亡)")]
-		public int D_18_COUNT { get; set; }
+		[Display(Name = "因經濟困難")]
+		public int ECONOMY { get; set; }
 
 		/// <summary>
 		/// 至學期底總退學人數-因經濟困難
 		/// </summary>
-		[Display(Name = "因經濟困難")]
-		public string D_19_COUNT { get; set; }
+		[Display(Name = "因生涯規劃")]
+		public string CAREER { get; set; }
 
 		/// <summary>
 		/// 至學期底總退學人數-因生涯規劃
 		/// </summary>
-		[Display(Name = "因生涯規劃")]
-		public string D_20_COUNT { get; set; }
+		[Display(Name = "其他")]
+		public string OTHER { get; set; }
 
 
 		[Display(Name = "有效資料")]
