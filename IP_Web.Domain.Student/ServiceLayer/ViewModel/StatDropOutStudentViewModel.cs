@@ -106,7 +106,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// 至學期底總退學人數-其他
 		/// </summary>
 		[Display(Name = "因經濟困難")]
-		public int ECONOMY { get; set; }
+		public string ECONOMY { get; set; }
 
 		/// <summary>
 		/// 至學期底總退學人數-因經濟困難
@@ -118,7 +118,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// 至學期底總退學人數-因生涯規劃
 		/// </summary>
 		[Display(Name = "其他")]
-		public string OTHER { get; set; }
+		public int OTHER { get; set; }
 
 
 		[Display(Name = "有效資料")]

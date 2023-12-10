@@ -5361,8 +5361,8 @@
           <Property Name="Full_Teacher_Elective" Type="int" />
           <Property Name="Part_Teacher_Required" Type="int" />
           <Property Name="Part_Teacher_Elective" Type="int" />
-          <Property Name="Full_Ratio" Type="decimal" Precision="15" Scale="0" />
-          <Property Name="Part_Ratio" Type="decimal" Precision="15" Scale="0" />
+          <Property Name="Full_Ratio" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="Part_Ratio" Type="decimal" Precision="15" Scale="2" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -14402,8 +14402,8 @@
           <Property Name="Full_Teacher_Elective" Type="Int32" />
           <Property Name="Part_Teacher_Required" Type="Int32" />
           <Property Name="Part_Teacher_Elective" Type="Int32" />
-          <Property Name="Full_Ratio" Type="Decimal" Precision="15" Scale="0" />
-          <Property Name="Part_Ratio" Type="Decimal" Precision="15" Scale="0" />
+          <Property Name="Full_Ratio" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="Part_Ratio" Type="Decimal" Precision="15" Scale="2" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
