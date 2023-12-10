@@ -5,8 +5,8 @@
 		<!-- Diagram content (shape and connector positions) -->
 		<edmx:Diagrams>
 
-			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="70">
-				<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="3.125" PointX="4.625" PointY="6" />
+			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="61">
+				<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW" Width="3.125" PointX="3.75" PointY="3.75" />
 
 				<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="88">
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="0.83176357151556934" PointY="20.902222836810267" />
@@ -163,6 +163,12 @@
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW" Width="1.5" PointX="41.375" PointY="43.75" />
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW" Width="1.5" PointX="49.375" PointY="16.75" />
 				</Diagram>
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="9.8665811297793784" PointY="12.623404240525982" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.8021750034774531" PointY="22.943258787944568" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW" Width="1.5" PointX="8.2797670700958772" PointY="27.705599246409534" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="3.1698705568769343" PointY="2.8111105872369886" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" Width="1.5" PointX="0.727534560825459" PointY="13.704635760609357" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" Width="1.5" PointX="9.56671740932703" PointY="13.401545843762134" />
 			</Diagram>
 		</edmx:Diagrams>
 	</edmx:Designer>

@@ -30,22 +30,24 @@
     string sWCAG_Gender = "gender";
     string sWCAG_StudentCount = "studentCount";
     string sWCAG_Suspend = "suspend";
-    string sWCAG_SuspendTotal = sWCAG_Suspend + "Total";
-    string sWCAG_SuspendInjury = sWCAG_Suspend + "Injury";
-    string sWCAG_SuspendEconomic = sWCAG_Suspend + "Economic";
-    string sWCAG_SuspendStudy = sWCAG_Suspend + "Study";
-    string sWCAG_SuspendInclination = sWCAG_Suspend + "Inclination";
-    string sWCAG_SuspendWork = sWCAG_Suspend + "Work";
-    string sWCAG_SuspendPregnancy = sWCAG_Suspend + "Pregnancy";
-    string sWCAG_SuspendNursery = sWCAG_Suspend + "Nursery";
-    string sWCAG_SuspendMilitaryService = sWCAG_Suspend + "MilitaryService";
-    string sWCAG_SuspendGoAbroad = sWCAG_Suspend + "GoAbroad";
-    string sWCAG_SuspendThesis = sWCAG_Suspend + "Thesis";
-    string sWCAG_SuspendAdapt = sWCAG_Suspend + "Adapt";
-    string sWCAG_SuspendFamily = sWCAG_Suspend + "Family";
-    string sWCAG_SuspendExam = sWCAG_Suspend + "Exam";
-    string sWCAG_SuspendOverdue = sWCAG_Suspend + "Overdue";
-    string sWCAG_SuspendOthers = sWCAG_Suspend + "Others";
+    string sWCAG_SuspendTotal = "Total";
+    string sWCAG_SuspendInjury = "Injury";
+    string sWCAG_SuspendEconomic = "Economic";
+    string sWCAG_SuspendStudy = "Study";
+    string sWCAG_SuspendInclination = "Inclination";
+    string sWCAG_Work = "Work";
+    string sWCAG_Pregnant = "Pregnant";
+    string sWCAG_Parental = "Parental";
+    string sWCAG_Conscript = "MilitaryService";
+    string sWCAG_Abroad = "Abroad";
+    string sWCAG_Dissertation = "Dissertation";
+    string sWCAG_Adapt = "Adapt";
+    string sWCAG_Family = "Family";
+    string sWCAG_Exam = "Exam";
+    string sWCAG_Overdue = "Overdue";
+    string sWCAG_Others = "Others";
+
+    
 }
 
 @section ResultBodyContent
@@ -84,52 +86,52 @@
                 </tr>
                 <tr>
                     <th id="@sWCAG_SuspendTotal" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.TOTAL)
                     </th>
                     <th id="@sWCAG_SuspendInjury" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_18_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.INJURIES)
                     </th>
                     <th id="@sWCAG_SuspendEconomic" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_19_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.ECONOMY)
                     </th>
                     <th id="@sWCAG_SuspendStudy" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_20_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.STUDIES)
                     </th>
                     <th id="@sWCAG_SuspendInclination" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_21_COUNT)
+                        @Html.DisplayNameFor(model => model.Entity.INCLINATION)
                     </th>
-                    <th id="@sWCAG_SuspendWork" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_22_COUNT)
+                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.WORK)
                     </th>
-                    <th id="@sWCAG_SuspendPregnancy" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_23_COUNT)
+                    <th id="@sWCAG_Pregnant" headers="@sWCAG_Pregnant" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.PREGNANT)
                     </th>
-                    <th id="@sWCAG_SuspendNursery" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_24_COUNT)
+                    <th id="@sWCAG_Parental" headers="@sWCAG_Parental" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.PARENTAL)
                     </th>
-                    <th id="@sWCAG_SuspendMilitaryService" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_32_COUNT)
+                    <th id="@sWCAG_Conscript" headers="@sWCAG_Conscript" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.CONSCRIPT)
                     </th>
-                    <th id="@sWCAG_SuspendGoAbroad" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_33_COUNT)
+                    <th id="@sWCAG_Abroad" headers="@sWCAG_Abroad" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ABROAD)
                     </th>
-                    <th id="@sWCAG_SuspendThesis" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_34_COUNT)
+                    <th id="@sWCAG_Dissertation" headers="@sWCAG_Dissertation" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.DISSERTATION)
                     </th>
-                    <th id="@sWCAG_SuspendAdapt" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_35_COUNT)
+                    <th id="@sWCAG_Adapt" headers="@sWCAG_Adapt" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.ADAPT)
                     </th>
-                    <th id="@sWCAG_SuspendFamily" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_36_COUNT)
+                    <th id="@sWCAG_Family" headers="@sWCAG_Family" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.FAMILY)
                     </th>
-                    <th id="@sWCAG_SuspendExam" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_37_COUNT)
+                    <th id="@sWCAG_Exam" headers="@sWCAG_Exam" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.EXAM)
                     </th>
-                    <th id="@sWCAG_SuspendOverdue" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_39_COUNT)
+                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OVERDUE)
                     </th>
-                    <th id="@sWCAG_SuspendOthers" headers="@sWCAG_Suspend" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.D_25_COUNT)
+                    <th id="@sWCAG_Others" headers="@sWCAG_Others" class="text-center" style="vertical-align:middle">
+                        @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
                 </tr>
             </thead>
@@ -169,55 +171,55 @@
                                     @Html.DisplayFor(modelItem => item.GENDER_NAME)
                                 </td>
                                 <td headers="@sWCAG_StudentCount" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                    @String.Format("{0:#,##0}", item.COUNT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendTotal" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_17_COUNT)
+                                <td headers="@sWCAG_SuspendTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.TOTAL)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendInjury" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_18_COUNT)
+                                <td headers="@sWCAG_SuspendInjury" class="text-right">
+                                    @String.Format("{0:#,##0}", item.INJURIES)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendEconomic" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_19_COUNT)
+                                <td headers="@sWCAG_SuspendEconomic" class="text-right">
+                                    @String.Format("{0:#,##0}", item.ECONOMY)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendStudy" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_20_COUNT)
+                                <td headers="@sWCAG_SuspendStudy" class="text-right">
+                                    @String.Format("{0:#,##0}", item.STUDIES)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendInclination" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_21_COUNT)
+                                <td headers="@sWCAG_SuspendInclination" class="text-right">
+                                    @String.Format("{0:#,##0}", item.INCLINATION)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendWork" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_22_COUNT)
+                                <td headers="@sWCAG_Work" class="text-right">
+                                    @String.Format("{0:#,##0}", item.WORK)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendPregnancy" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_23_COUNT)
+                                <td headers="@sWCAG_Pregnant" class="text-right">
+                                    @String.Format("{0:#,##0}", item.PREGNANT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendNursery" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_24_COUNT)
+                                <td headers="@sWCAG_Parental" class="text-right">
+                                    @String.Format("{0:#,##0}", item.PARENTAL)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendMilitaryService" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_32_COUNT)
+                                <td headers="@sWCAG_Conscript" class="text-right">
+                                    @String.Format("{0:#,##0}", item.CONSCRIPT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendGoAbroad" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_33_COUNT)
+                                <td headers="@sWCAG_Abroad" class="text-right">
+                                    @String.Format("{0:#,##0}", item.ABROAD)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendThesis" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_34_COUNT)
+                                <td headers="@sWCAG_Dissertation" class="text-right">
+                                    @String.Format("{0:#,##0}", item.DISSERTATION)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendAdapt" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_35_COUNT)
+                                <td headers="@sWCAG_Adapt" class="text-right">
+                                    @String.Format("{0:#,##0}", item.ADAPT)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendFamily" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_36_COUNT)
+                                <td headers="@sWCAG_Family" class="text-right">
+                                    @String.Format("{0:#,##0}", item.FAMILY)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendExam" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_37_COUNT)
+                                <td headers="@sWCAG_Exam" class="text-right">
+                                    @String.Format("{0:#,##0}", item.EXAM)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendOverdue" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_39_COUNT)
+                                <td headers="@sWCAG_Overdue" class="text-right">
+                                    @String.Format("{0:#,##0}", item.OVERDUE)
                                 </td>
-                                <td headers="@sWCAG_Suspend @sWCAG_SuspendOthers" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_25_COUNT)
+                                <td headers="@sWCAG_Others" class="text-right">
+                                    @String.Format("{0:#,##0}", item.OTHER)
                                 </td>
                             </tr>
                         }

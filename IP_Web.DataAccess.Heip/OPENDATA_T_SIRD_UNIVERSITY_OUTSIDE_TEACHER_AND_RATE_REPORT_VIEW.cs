@@ -42,5 +42,12 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<decimal> NON_REGULAR_RATIO { get; set; }
         public string ACTIVE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public int TEACHER_COUNT { get; set; }
+        public int OUT_COUNT { get; set; }
+        public int OUT_PROF { get; set; }
+        public int OUT_AP { get; set; }
+        public int OUT_ASST_PROF { get; set; }
+        public int OUT_INSTRUCTOR { get; set; }
+        public Nullable<decimal> OUT_RATIO { get; set; }
     }
 }
