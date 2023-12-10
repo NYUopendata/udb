@@ -61,6 +61,11 @@ namespace IP_Web.Service.ReportBase
                                  STATUS= ReportDisplayForm.STATUS,
                              }).AsNoTracking();
                 resultTable = query.ToList();
+
+               
+                if(resultTable.Count().Equals(0))             
+                    Console.WriteLine(@$"SBR_REPORT_DISPLAY_FORM,不能為0");               
+
                 db.Dispose();
             }
             return resultTable;
