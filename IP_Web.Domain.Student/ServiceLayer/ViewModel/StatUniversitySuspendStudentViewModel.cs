@@ -44,185 +44,112 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// 在學學生數
         /// </summary>
         [Display(Name = "在學學生數")]
-        public int D_7_COUNT { get; set; }
+        public int COUNT { get; set; }
 
 
         /// <summary>
         /// 學期內新辦理休學人數-小計
         /// </summary>
         [Display(Name = "小計")]
-        public int D_8_COUNT { get; set; }
+        public int TOTAL { get; set; }
         /// <summary>
-        /// 學期內新辦理休學人數-因傷病
+        /// 學期內新辦理休學人數-因病
         /// </summary>
         [Display(Name = "因傷病")]
-        public int D_9_COUNT { get; set; }
+        [ColumnSequence(13)]
+        public int INJURIES { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因經濟困難
         /// </summary>
         [Display(Name = "因經濟困難")]
-        public int D_10_COUNT { get; set; }
+        [ColumnSequence(14)]
+        public int ECONOMY { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因學業成績
         /// </summary>
         [Display(Name = "因學業成績不佳")]
-        public int D_11_COUNT { get; set; }
+        [ColumnSequence(15)]
+        public int STUDIES { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因志趣不合
         /// </summary>
         [Display(Name = "因志趣不合")]
-        public int D_12_COUNT { get; set; }
+        [ColumnSequence(16)]
+        public int INCLINATION { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因工作需求
         /// </summary>
         [Display(Name = "因工作需求")]
-        public int D_13_COUNT { get; set; }
+        [ColumnSequence(17)]
+        public int WORK { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因懷孕
         /// </summary>
         [Display(Name = "因懷孕")]
-        public int D_14_COUNT { get; set; }
+        [ColumnSequence(18)]
+        public int PREGNANT { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-因育嬰
         /// </summary>
         [Display(Name = "因育嬰")]
-        public int D_15_COUNT { get; set; }
+        [ColumnSequence(19)]
+        public int PARENTAL { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-其他
         /// </summary>
         [Display(Name = "其他")]
-        public int D_16_COUNT { get; set; }
+        [ColumnSequence(26)]
+        public int OTHER { get; set; }
 
-		/// <summary>
-		/// 學期內新辦理休學人數-因兵役
-		/// </summary>
-		[Display(Name = "因兵役")]
-		public string D_26_COUNT { get; set; }
-
-		/// <summary>
-		/// 學期內新辦理休學人數-因出國
-		/// </summary>
-		[Display(Name = "因出國")]
-		public string D_27_COUNT { get; set; }
-
-		/// <summary>
-		/// 學期內新辦理休學人數-因論文
-		/// </summary>
-		[Display(Name = "因論文撰寫")]
-		public string D_28_COUNT { get; set; }
-
-		/// <summary>
-		/// 學期內新辦理休學人數-因適應不良
-		/// </summary>
-		[Display(Name = "因適應不良")]
-		public string D_29_COUNT { get; set; }
-
-		/// <summary>
-		/// 學期內新辦理休學人數-因家人傷病
-		/// </summary>
-		[Display(Name = "因家人傷病")]
-		public string D_30_COUNT { get; set; }
-
-		/// <summary>
-		/// 學期內新辦理休學人數-因考試訓練
-		/// </summary>
-		[Display(Name = "因考試訓練")]
-		public string D_31_COUNT { get; set; }
-
-
-		/// <summary>
-		/// 至學期底總休學人數-小計
-		/// </summary>
-		[Display(Name = "總計")]
-        public int D_17_COUNT { get; set; }
         /// <summary>
-        /// 至學期底總休學人數-因傷病
+        /// 學期內新辦理休學人數-因兵役
         /// </summary>
-        [Display(Name = "因傷病")]
-        public int D_18_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因經濟困難
-        /// </summary>
-        [Display(Name = "因經濟困難")]
-        public int D_19_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因學業成績
-        /// </summary>
-        [Display(Name = "因學業成績不佳")]
-        public int D_20_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因志趣不合
-        /// </summary>
-        [Display(Name = "因志趣不合")]
-        public int D_21_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因工作需求
-        /// </summary>
-        [Display(Name = "因工作需求")]
-        public int D_22_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因懷孕
-        /// </summary>
-        [Display(Name = "因懷孕")]
-        public int D_23_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-因育嬰
-        /// </summary>
-        [Display(Name = "因育嬰")]
-        public int D_24_COUNT { get; set; }
-        /// <summary>
-        /// 至學期底總休學人數-其他
-        /// </summary>
-        [Display(Name = "其他")]
-        public int D_25_COUNT { get; set; }
+        [Display(Name = "因兵役")]
+        [ColumnSequence(20)]
+        public string CONSCRIPT { get; set; }
 
-		/// <summary>
-		/// 至學期底總休學人數-因兵役
-		/// </summary>
-		[Display(Name = "因兵役")]
-		public string D_32_COUNT { get; set; }
+        /// <summary>
+        /// 學期內新辦理休學人數-因出國
+        /// </summary>
+        [Display(Name = "因出國")]
+        [ColumnSequence(21)]
+        public string ABROAD { get; set; }
 
-		/// <summary>
-		/// 至學期底總休學人數-因出國
-		/// </summary>
-		[Display(Name = "因出國")]
-		public string D_33_COUNT { get; set; }
+        /// <summary>
+        /// 學期內新辦理休學人數-因論文
+        /// </summary>
+        [Display(Name = "因論文")]
+        [ColumnSequence(22)]
+        public string DISSERTATION { get; set; }
 
-		/// <summary>
-		/// 至學期底總休學人數-因論文
-		/// </summary>
-		[Display(Name = "因論文撰寫")]
-		public string D_34_COUNT { get; set; }
+        /// <summary>
+        /// 學期內新辦理休學人數-因適應不良
+        /// </summary>
+        [Display(Name = "因適應不良")]
+        [ColumnSequence(23)]
+        public string ADAPT { get; set; }
 
-		/// <summary>
-		/// 至學期底總休學人數-因適應不良
-		/// </summary>
-		[Display(Name = "因適應不良")]
-		public string D_35_COUNT { get; set; }
+        /// <summary>
+        /// 學期內新辦理休學人數-因家人傷病
+        /// </summary>
+        [Display(Name = "因家人傷病")]
+        [ColumnSequence(24)]
+        public string FAMILY { get; set; }
 
-		/// <summary>
-		/// 至學期底總休學人數-因家人傷病
-		/// </summary>
-		[Display(Name = "因家人傷病")]
-		public string D_36_COUNT { get; set; }
+        /// <summary>
+        /// 學期內新辦理休學人數-因考試訓練
+        /// </summary>
+        [Display(Name = "因考試訓練")]
+        [ColumnSequence(25)]
+        public string EXAM { get; set; }
 
-		/// <summary>
+
+        /// <summary>
 		/// 至學期底總休學人數-因考試訓練
 		/// </summary>
-		[Display(Name = "因考試訓練")]
-		public string D_37_COUNT { get; set; }
+		[Display(Name = "因逾期未註冊、繳費、選課")]
+        public string OVERDUE { get; set; }
 
-        /// <summary>
-		/// 學期內新辦理休學人數-因逾期未註冊、繳費、選課
-		/// </summary>
-        [Display(Name = "因逾期未註冊、繳費、選課")]
-        public string D_38_COUNT { get; set; }
-
-        /// <summary>
-		/// 至學期底總休學人數-因逾期未註冊、繳費、選課
-		/// </summary>
-        [Display(Name = "因逾期未註冊、繳費、選課")]
-        public string D_39_COUNT { get; set; }
 
 
         [Display(Name = "有效資料")]
