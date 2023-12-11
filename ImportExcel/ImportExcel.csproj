@@ -1204,7 +1204,7 @@
     <Compile Include="Queries\OpenData\UniversityContactQueryService.cs" />
     <Compile Include="Queries\PeriodQuerySerivce.cs" />
     <Compile Include="Queries\ErrorExport\UlistErrorQueries.cs" />
-    <Compile Include="Queries\UniversityQuerySerivce.cs" />
+    <Compile Include="Queries\UniversityQueryService.cs" />
     <Compile Include="Queries\UserQueries.cs" />
     <Compile Include="StatExternalInputModel\StatISCED_F_Detial.cs" />
     <Compile Include="StatService\FrmStatISCED_FService.cs">
