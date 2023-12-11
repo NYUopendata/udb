@@ -21,10 +21,11 @@ namespace ExportExcel.Stage
         public static List<string> All => AllList();
 
         public static List<string> un_export_report = new List<string> {
+                "SirdUniversityOutsideTeacherAndRate",
                 "SirdUniversityOutsideTeacherAndRate_New",
                 "StatDropOutStudent_New",
                 "StatUniversityDropOutStudent_New",
-                "StatUniversitySuspendStudent_New",
+                //"StatUniversitySuspendStudent_New",
                 "StatSuspendStudent_New",
 
                 "SirdUniversityOutsideTeacherAndRate",

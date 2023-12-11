@@ -57,7 +57,7 @@ namespace ExportExcel.Stage
 
         public async void ExportUniversity()
         {            
-            var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")).ToList();
+            var Universitylist = IPContext.SBRD_UNIVERSITY_MTL.Where(x => x.UNIVERSITY_STATE.Equals("Current")&& !x.UNIVERSITY_TYPE.Equals("air")).ToList();
             if (check=="Y" & Universitys != null)
                 Universitylist = Universitylist.Where(c => Universitys.Contains(c.STAT_UNIVERSITY_ID)).ToList();
         
