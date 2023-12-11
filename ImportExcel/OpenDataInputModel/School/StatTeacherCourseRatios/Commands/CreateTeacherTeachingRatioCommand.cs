@@ -56,15 +56,14 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Commands
         public TeacherTeachingRatio Handle(CreateTeacherTeachingRatioCommand command)
         {
             var entity = new TeacherTeachingRatio(
-                               Period.FromString(command.Year, command.Semester, _period),
-                                              UniversityInfo.FromString(command.UniversityId, _university));
+                Period.FromString(command.Year, command.Semester, _period),
+                UniversityInfo.FromString(command.UniversityId, _university));
             entity.SetFullTimeTeacherTeachingRatio(command.FullTimeTeacherAllocationRatio);
             entity.SetPartTimeTeacherTeachingRatio(command.PartTimeTeacherAllocationRatio);
             entity.AddCourseTeachingAllocation(EmploymentType.FullTime(), CourseType.Required, command.FullTimeTeacherRequiredCourses);
             entity.AddCourseTeachingAllocation(EmploymentType.FullTime(), CourseType.Elective, command.FullTimeTeacherElectiveCourses);
             entity.AddCourseTeachingAllocation(EmploymentType.PartTime(), CourseType.Required, command.PartTimeTeacherRequiredCourses);
-            entity.AddCourseTeachingAllocation(EmploymentType.PartTime()
-                , CourseType.Elective, command.PartTimeTeacherRequiredCourses);
+            entity.AddCourseTeachingAllocation(EmploymentType.PartTime(), CourseType.Elective, command.PartTimeTeacherElectiveCourses);
             return entity;
         }
     }

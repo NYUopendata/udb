@@ -102,7 +102,7 @@ namespace ImportExcel.OpenData.School
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             var report = DirectorAndSupervisorReport
-                .CreateNew(new UniversityQuerySerivce(), Agent_Conn.ActiveucClient)
+                .CreateNew(new UniversityQueryService(), Agent_Conn.ActiveucClient)
                 .SetDataSource(DataSource);
 
             while (rows.MoveNext())

@@ -39,7 +39,7 @@ namespace ImportExcel
             string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
             if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
             {
-                _university = new UniversityQuerySerivce();
+                _university = new UniversityQueryService();
                 _eduSystem = new EduSystemQuerySerivce();
                 _period = new PeriodQuerySerivce();
             }
