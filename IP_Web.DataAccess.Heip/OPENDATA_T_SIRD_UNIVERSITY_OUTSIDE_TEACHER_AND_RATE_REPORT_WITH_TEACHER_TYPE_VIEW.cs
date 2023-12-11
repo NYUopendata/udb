@@ -22,6 +22,7 @@ namespace IP_Web.DataAccess.Heip
         public string UNIVERSITY_ID { get; set; }
         public string UNIVERSITY_NAME { get; set; }
         public int TEACHER_COUNT { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
         public string ACTIVE { get; set; }
         public int PROJECT_TOTAL { get; set; }
         public int PROJECT_PROF { get; set; }
