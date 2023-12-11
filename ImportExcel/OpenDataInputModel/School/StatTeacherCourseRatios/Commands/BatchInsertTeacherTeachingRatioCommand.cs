@@ -40,8 +40,8 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Commands
             dc.AutoIncrement = true;
             obj.Columns.Add("serial_number", typeof(int));
             obj.Columns.Add("id");
-            obj.Columns.Add("period_key");
             obj.Columns.Add("data_source");
+            obj.Columns.Add("period_key");
             obj.Columns.Add("university_key");
             obj.Columns.Add("full_time_teacher_teaching_ratio", typeof(decimal));
             obj.Columns.Add("part_time_teacher_teaching_ratio", typeof(decimal));
