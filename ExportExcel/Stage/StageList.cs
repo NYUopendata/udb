@@ -20,35 +20,61 @@ namespace ExportExcel.Stage
         
         public static List<string> All => AllList();
 
-      
+        public static List<string> un_export_report = new List<string> {
+                "SirdUniversityOutsideTeacherAndRate_New",
+                "StatDropOutStudent_New",
+                "StatUniversityDropOutStudent_New",
+                "StatUniversitySuspendStudent_New",
+                "StatSuspendStudent_New",
+
+                "SirdUniversityOutsideTeacherAndRate",
+                "StatDropOutStudent",
+                "StatUniversityDropOutStudent",
+                "StatSuspendStudent",
+                "StatUniversitySuspendStudent" 
+            
+            };
+
+
         public static List<string> FirstStageReportList()
        {
             var check = ConfigurationSettings.AppSettings["Check"];
             var exportList = ConfigurationSettings.AppSettings["ExportList"];
+
             if (check.Equals("Y"))
                 return SingleCheck.ReportList();
             else if (exportList.Equals("all"))
                 return AllList();
             else
-                return FirstStageList();                       
+                return FirstStageList();                      
                  
         }
 
         private static List<string> AllList()
         {
-            IPEntities IPContext = new IPEntities();
+            //var dataHandler = new RetrieveInactiveData("yourReportId", "yourActiveStatus");
+            //var inactiveData = dataHandler.RetrieveInactive().ToList();
+
+            IPEntities IPContext = new IPEntities();           
             var allList = IPContext.SBR_REPORT_DISPLAY.Join(IPContext.SBR_REPORT_GROUP, s => s.REPORT_GROUP_KEY, g => g.REPORT_GROUP_KEY,
-        ( s,g) => new
-        {
-            s.REPORT_ID,
-            s.REPORT_NAME,
-            g.GROUP_ID,
-            g.GROUP_NAME,
-            g.GROUP_TYPE            
-        }).Where(x => x.GROUP_TYPE.Equals("OpenData")&&!x.REPORT_ID.Equals("StatDropOutStudent"));
+            (s, g) => new
+            {
+                s.REPORT_ID,
+                s.REPORT_NAME,
+                g.GROUP_ID,
+                g.GROUP_NAME,
+                g.GROUP_TYPE
+            }).Where(x => x.GROUP_TYPE.Equals("OpenData") && !un_export_report.Contains(x.REPORT_ID));
 
             return allList.Select(x => x.REPORT_ID).ToList();
-           
+
+            //var temp= allList.Select(x => x.REPORT_ID).ToList();
+
+            //foreach (var item in temp)
+            //{
+            //    new RetrieveInactiveData(item, "n");
+            //}
+            //return inactiveData.Select(x=>x.ReportId).ToList();
         }
 
         
@@ -65,7 +91,7 @@ namespace ExportExcel.Stage
                s.REPORT_NAME,
                q.SECTION,
                q.CHECK_STATUS
-           }).Where(x => x.SECTION.Equals("First") && x.CHECK_STATUS.Equals("Processing"));
+           }).Where(x => x.SECTION.Equals("First") && x.CHECK_STATUS.Equals("Processing") && !un_export_report.Contains(x.REPORT_ID));
 
             writeLog.Log("第一階段檢核清單:" + "\n");
             foreach (var report in firstStageList)                  
