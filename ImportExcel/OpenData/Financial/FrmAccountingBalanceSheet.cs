@@ -1,6 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenData.Financial;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -156,7 +157,7 @@ namespace ImportExcel.OpenData
                     {
                         decimal count = 0;
                         count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.BALANCE_PERCENT = FinancialMethod.CalculateIncomePercent(count);
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(count).Value;
                     }
                 }
 
