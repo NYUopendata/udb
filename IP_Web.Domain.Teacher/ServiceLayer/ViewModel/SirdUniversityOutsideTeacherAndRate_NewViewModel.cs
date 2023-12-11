@@ -32,90 +32,88 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
 		
 		[Display(Name = "專任教師數(不含其他教師)")]
-		public string REGULAR_TEACHER { get; set; }
-
-		[Display(Name = "小計")]
-		public string TEACH_COUNT { get; set; }
-
-		[Display(Name = "有效資料")]
-        public string ACTIVE { get; set; }
-
-
-		[Display(Name = "教師類別")]
-		public string TEACHER_TYPE { get; set; }
-
-		[Display(Name = "教師類別")]
 		public string TEACHER_COUNT { get; set; }
 
+
+		[Display(Name = "小計")]
+		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		public int PROJECT_TOTAL { get; set; }
+
 		[Display(Name = "教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TEACH_PROF { get; set; }
+		public int PROJECT_PROF { get; set; }
 
 		[Display(Name = "副教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TEACH_AP { get; set; }
+		public int PROJECT_AP { get; set; }
 
 		[Display(Name = "助理教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TEACH_ASST_PROF { get; set; }
+		public int PROJECT_ASST_PROF { get; set; }
 
 		[Display(Name = "講師")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TEACH_INSTRUCTOR { get; set; }
+		public int PROJECT_INSTRUCTOR { get; set; }
 
 		[Display(Name = "比率")]
 		[DisplayFormat(DataFormatString = "{0:0,0.##}")]
-		public decimal TEACH_RATIO { get; set; }
+		public decimal PROJECT_RATIO { get; set; }
+
 
 
 		[Display(Name = "小計")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TECH_COUNT { get; set; }
+		public int TECHNICAL_TOTAL { get; set; }
 
 		[Display(Name = "教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TECH_PROF { get; set; }
+		public int TECHNICAL_PROF { get; set; }
 
 		[Display(Name = "副教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TECH_AP { get; set; }
+		public int TECHNICAL_AP { get; set; }
 
 		[Display(Name = "助理教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TECH_ASST_PROF { get; set; }
+		public int TECHNICAL_ASST_PROF { get; set; }
 
 		[Display(Name = "講師")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int TECH_INSTRUCTOR { get; set; }
+		public int TECHNICAL_INSTRUCTOR { get; set; }
 
 		[Display(Name = "比率")]
 		[DisplayFormat(DataFormatString = "{0:0,0.##}")]
-		public decimal TECH_RATIO { get; set; }
+		public decimal TECHNICAL_RATIO { get; set; }
 
 
 		[Display(Name = "小計")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int NON_REGULAR_COUNT { get; set; }
+		public int TECHNICAL_TEACHER_TOTAL { get; set; }
 
 		[Display(Name = "教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int NON_REGULAR_PROF { get; set; }
+		public int TECHNICAL_TEACHER_PROF { get; set; }
 
 		[Display(Name = "副教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int NON_REGULAR_AP { get; set; }
+		public int TECHNICAL_TEACHER_AP { get; set; }
 
 		[Display(Name = "助理教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int NON_REGULAR_ASST_PROF { get; set; }
+		public int TECHNICAL_TEACHER_ASST_PROF { get; set; }
 
 		[Display(Name = "講師")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int NON_REGULAR_INSTRUCTOR { get; set; }
+		public int TECHNICAL_TEACHER_INSTRUCTOR { get; set; }
 
 		[Display(Name = "比率")]
 		[DisplayFormat(DataFormatString = "{0:0,0.##}")]
-		public decimal NON_REGULAR_RATIO { get; set; }
+		public decimal TECHNICAL_TEACHER_RATIO { get; set; }
+
+
+
+		[Display(Name = "有效資料")]
+		public string ACTIVE { get; set; }
 
 	}
 }

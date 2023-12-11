@@ -82,60 +82,60 @@
 
                 <tr>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Total" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Total " class="text-center" style="vertical-align:middle">
-                        小計
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_TOTAL)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Prof" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Prof " class="text-center" style="vertical-align:middle">
-                        教授
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AP" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AP " class="text-center" style="vertical-align:middle">
-                        副教授
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_AP)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AsstProf" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AsstProf " class="text-center" style="vertical-align:middle">
-                        助理教授
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_ASST_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Lecturer" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Lecturer " class="text-center" style="vertical-align:middle">
-                        講師
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_INSTRUCTOR)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Rate" headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Rate " class="text-center" style="vertical-align:middle">
-                        比率
+                        @Html.DisplayNameFor(model => model.Entity.PROJECT_RATIO)
                     </th>
 
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_Total" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Total " class="text-center" style="vertical-align:middle">
-                        小計
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TOTAL)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_Prof" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Prof " class="text-center" style="vertical-align:middle">
-                        教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_AP" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_AP " class="text-center" style="vertical-align:middle">
-                        副教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_AP)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_AsstProf" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_AsstProf " class="text-center" style="vertical-align:middle">
-                        助理教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_ASST_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_Lecturer" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Lecturer " class="text-center" style="vertical-align:middle">
-                        講師
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_INSTRUCTOR)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_Tech @sWCAG_Rate" headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Rate " class="text-center" style="vertical-align:middle">
-                        比率
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_RATIO)
                     </th>
 
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Total" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Total " class="text-center" style="vertical-align:middle">
-                        小計
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_TOTAL)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Prof" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Prof " class="text-center" style="vertical-align:middle">
-                        教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AP" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AP " class="text-center" style="vertical-align:middle">
-                        副教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_AP)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AsstProf" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AsstProf " class="text-center" style="vertical-align:middle">
-                        助理教授
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_ASST_PROF)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Lecturer" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Lecturer " class="text-center" style="vertical-align:middle">
-                        講師
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_INSTRUCTOR)
                     </th>
                     <th id="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Rate" headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Rate " class="text-center" style="vertical-align:middle">
-                        比率
+                        @Html.DisplayNameFor(model => model.Entity.TECHNICAL_TEACHER_RATIO)
                     </th>
                 </tr>
 
@@ -169,66 +169,66 @@
                                 </td>
 
                                 <td headers="@sWCAG_Count" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.REGULAR_TEACHER)
+                                    @Html.DisplayFor(modelItem => item.TEACHER_COUNT)
                                 </td>
 
 
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Total" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_COUNT)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_TOTAL)
                                 </td>
 
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Prof" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TEACH_PROF)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AP" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TEACH_AP)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_AP)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_AsstProf" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TEACH_ASST_PROF)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_ASST_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Lecturer" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TEACH_INSTRUCTOR)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_INSTRUCTOR)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Teacher @sWCAG_Rate" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TEACH_RATIO)
+                                    @Html.DisplayFor(modelItem => item.PROJECT_RATIO)
                                 </td>
 
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Total" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_COUNT)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TOTAL)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Prof" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_PROF)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_AP" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_AP)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_AP)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_AsstProf" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_ASST_PROF)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_ASST_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Lecturer" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_INSTRUCTOR)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_INSTRUCTOR)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_Tech @sWCAG_Total" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.TECH_RATIO)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_RATIO)
                                 </td>
 
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Total" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_COUNT)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_TOTAL)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Prof" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_PROF)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AP" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_AP)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_AP)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_AsstProf" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_ASST_PROF)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_ASST_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Lecturer" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_INSTRUCTOR)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_INSTRUCTOR)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_TeacherTech @sWCAG_Rate" class="text-right">
-                                    @Html.DisplayFor(modelItem => item.NON_REGULAR_RATIO)
+                                    @Html.DisplayFor(modelItem => item.TECHNICAL_TEACHER_RATIO)
                                 </td>
 
 

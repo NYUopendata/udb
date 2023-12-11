@@ -16,7 +16,7 @@ using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdUniversityOutsideTeacherAndRate_NewService : ReadOnlyReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_NEW_REPORT_VIEW>
+    public class SirdUniversityOutsideTeacherAndRate_NewService : ReadOnlyReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_WITH_TEACHER_TYPE_VIEW>
         , ISirdUniversityOutsideTeacherAndRate_NewService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
@@ -90,7 +90,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
             {
                 Year = m.Key.YEAR,
                 ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse(x.TEACH_RATIO.ToString()))
+                Total = m.Sum(x => double.Parse(x.TEACHER_COUNT.ToString()))
             }).ToList().OrderBy(p => p.Total);
             SirdUniversityOutsideTeacherAndRate_NewCardModel card = new SirdUniversityOutsideTeacherAndRate_NewCardModel(sumList, objectId);
             card.ReportName = "編制外專任教師比率";
