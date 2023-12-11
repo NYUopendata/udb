@@ -121,8 +121,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         public string ACTIVE { get; set; }
         [Display(Name = "排序")]
         public int SORTING_CODE { get; set; }
+		[Display(Name = "因志趣不合")]
+		public int INCLINATION { get; set; }
 
-        public override bool UseGenerateValues => true;
+		[Display(Name = "因生涯規劃")]
+		public string CAREER { get; set; }
+		public override bool UseGenerateValues => true;
 
         public override IEnumerable<object> ManualFlattenValue()
         {
