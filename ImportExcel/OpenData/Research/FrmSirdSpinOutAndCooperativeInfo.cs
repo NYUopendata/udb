@@ -4,6 +4,7 @@ using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Aggregat
 using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Commands;
 using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Repository;
 using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -59,10 +60,43 @@ namespace ImportExcel.OpenData.Research
                 var entityHandle = new CreateSpinOutAndCooperativeCommandHandler(_universityQuery);
                 report.AddDataRow(entityHandle.Handle(command));
             }
+            FillInWithZero(report);
             var batchInsertCommand = new BatchInsertSpinOutAndCooperativeCommand(report);
             var repository = new SpinOutAndCooperativeRepository(Agent_Conn.ActiveucClient);
             var handler = new BatchInsertSpinOutAndCooperativeCommandHandler(repository);
             handler.Handle(batchInsertCommand);
+        }
+
+        public void FillInWithZero(SirdSpinOutAndCooperativeReport report)
+        {
+            var universityType = report.DataSource.Value == "HEDB" ? "高教" : "技職";
+            var universities = _universityQuery.UniversityList;
+            if (universityType == "技職")
+                universities = universities.Where(x => x.EducationSystem == "技專校院");
+            else
+                universities = universities.Where(x => x.EducationSystem != "技專校院");
+            foreach (var university in universities)
+            {
+                var exist = report.Rows.Any(x => x.University.Id == university.Id);
+                if (!exist)
+                {
+                    var command = new CreateSpinOutAndCooperativeCommand()
+                    {
+                        UniversityId = university.Id,
+                        UniversityName = university.Name,
+                        Year = "111",
+                        Count = "0",
+                        Investment = base.FileName.Contains("衍生企業") ? "0" : "",
+                        FeedbackFund = "0",
+                        PartTime = "0",
+                        Secondment = "0",
+                        Undergraduate = "0",
+                        Graduate = "0",
+                    };
+                    var entityHandle = new CreateSpinOutAndCooperativeCommandHandler(_universityQuery);
+                    report.AddDataRow(entityHandle.Handle(command));
+                }
+            }
         }
 
         public ValueObject ToYear(string value)
