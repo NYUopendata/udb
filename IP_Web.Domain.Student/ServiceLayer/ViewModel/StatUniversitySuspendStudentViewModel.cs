@@ -94,12 +94,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "因育嬰")]
         [ColumnSequence(19)]
         public int PARENTAL { get; set; }
-        /// <summary>
-        /// 學期內新辦理休學人數-其他
-        /// </summary>
-        [Display(Name = "其他")]
-        [ColumnSequence(26)]
-        public int OTHER { get; set; }
+
 
         /// <summary>
         /// 學期內新辦理休學人數-因兵役
@@ -150,7 +145,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "因逾期未註冊、繳費、選課")]
         public string OVERDUE { get; set; }
 
-
+        /// <summary>
+        /// 學期內新辦理休學人數-其他
+        /// </summary>
+        [Display(Name = "其他")]
+        [ColumnSequence(26)]
+        public int OTHER { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
