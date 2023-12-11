@@ -206,10 +206,14 @@
                 <td headers="@sWCAG_SuspendTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.COUNT)
                 </td>
+
+                <td headers="@sWCAG_SuspendTotal" class="text-right">
+                    @String.Format("{0:#,##0}", item.S_TOTAL)
+                </td>
                 <td headers="@sWCAG_SuspendTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.STU_SUBTOTAL)
                 </td>
-                
+
                 <td headers="@sWCAG_Expect" class="text-right">
                     @String.Format("{0:#,##0}", item.EXPECT)
                 </td>
@@ -241,9 +245,7 @@
                 <td headers="@sWCAG_Parental" class="text-right">
                     @String.Format("{0:#,##0}", item.STUDIES)
                 </td>
-                <td headers="@sWCAG_Conscript" class="text-right">
-                    @String.Format("{0:#,##0}", item.STUDIES)
-                </td>
+
                 <td headers="@sWCAG_Abroad" class="text-right">
                     @String.Format("{0:#,##0}", item.CONDUCT)
                 </td>
