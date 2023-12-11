@@ -189,6 +189,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [ColumnSequence(30)]
         public string SCH_OTHER { get; set; }
 
+        [Display(Name = "其他")]
+        [ColumnSequence(30)]
+        public string OTHER { get; set; }
+
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
         [Display(Name = "排序")]
