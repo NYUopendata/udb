@@ -25,7 +25,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
         public StatTeacherAppService()
         {
             _periodQuery = new PeriodQuerySerivce();
-            _universityQuery = new UniversityQuerySerivce();
+            _universityQuery = new UniversityQueryService();
             _statTeacherIntegations = new List<StatTeacherIntegation>();
         }
 

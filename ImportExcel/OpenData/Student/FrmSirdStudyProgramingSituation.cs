@@ -108,7 +108,7 @@ namespace ImportExcel.OpenData.Student
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            StudyProgramingSituationReport report = new StudyProgramingSituationReport(new UniversityQuerySerivce(),new EduSystemQuerySerivce());
+            StudyProgramingSituationReport report = new StudyProgramingSituationReport(new UniversityQueryService(),new EduSystemQuerySerivce());
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

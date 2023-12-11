@@ -40,7 +40,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudent>>();
             _stringSimilarityService = new LevenshteinDistanceService();
             _periodQuery = new PeriodQuerySerivce();
-            _universityQuery = new UniversityQuerySerivce();
+            _universityQuery = new UniversityQueryService();
             _eduSystemQuery = new EduSystemQuerySerivce();
             _stringSimilarityList = new Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>>();
             ErrorHeaders = new string[] { "學年度", "學期", "學校代碼", "學校名稱", "學院名稱", "學系代碼", "學系名稱", "學制代碼", "學制名稱", "國別代碼", "國別名稱", "中文名稱", "英文名稱", "出國進修、交流期間", "出國進修、交流期間名稱", "附設華語文中心", "男", "女", "原因" };

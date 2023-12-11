@@ -24,11 +24,11 @@ namespace ImportExcel.Base
     {
         public string strAuto = "";
         private string YearType;
-        private string FileName;
+        protected string FileName;
         protected string DataSource;
-        private ISheet _sheet;
+        protected ISheet _sheet;
         protected TImportEntity _entity;
-        private XSSFWorkbook workbook;
+        protected XSSFWorkbook workbook;
         protected Dictionary<string, Func<string, ValueObject>> Columns;
         protected IUniversityQueryService _universityQuery;
         protected IPeriodQueryService _period;
@@ -36,7 +36,7 @@ namespace ImportExcel.Base
 
         public FrmImportBaseForm()
         {
-            _universityQuery = new UniversityQuerySerivce();
+            _universityQuery = new UniversityQueryService();
             _period = new PeriodQuerySerivce();
             _edu = new EduSystemQuerySerivce();
             InitializeComponent();

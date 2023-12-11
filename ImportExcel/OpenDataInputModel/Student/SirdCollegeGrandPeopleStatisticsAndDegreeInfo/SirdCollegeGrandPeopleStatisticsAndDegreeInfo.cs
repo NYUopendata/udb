@@ -216,7 +216,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateUniversity(string id)
         {
-            University = UniversityInfo.FromString(id, UniversityQuerySerivce.ActiveService);
+            University = UniversityInfo.FromString(id, UniversityQueryService.ActiveService);
             return this;
         }
 

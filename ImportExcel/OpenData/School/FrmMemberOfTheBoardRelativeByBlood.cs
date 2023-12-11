@@ -105,7 +105,7 @@ namespace ImportExcel.OpenData.School
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            var report = MemberOfTheBoardRelativesByBloodReport.CreateNew(new UniversityQuerySerivce(), Agent_Conn.ActiveucClient);
+            var report = MemberOfTheBoardRelativesByBloodReport.CreateNew(new UniversityQueryService(), Agent_Conn.ActiveucClient);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

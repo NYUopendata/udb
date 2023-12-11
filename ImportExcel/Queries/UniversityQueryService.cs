@@ -16,7 +16,7 @@ namespace ImportExcel.Queries
         public string Name { get; private set; }
         public bool Old { get; private set; }
 
-        public UniversityViewModel(string buildType,string educationSystem,string key,string id,string name,string isOld)
+        public UniversityViewModel(string buildType, string educationSystem, string key, string id, string name, string isOld)
         {
             BuildType = buildType;
             EducationSystem = educationSystem;
@@ -30,18 +30,21 @@ namespace ImportExcel.Queries
     public interface IUniversityQueryService
     {
         UniversityViewModel Find(string id);
+
+        IEnumerable<UniversityViewModel> UniversityList { get; }
     }
 
-    public class UniversityQuerySerivce: IUniversityQueryService
+    public class UniversityQueryService : IUniversityQueryService
     {
-        private static UniversityQuerySerivce _service;
-        public static UniversityQuerySerivce ActiveService
+        private static UniversityQueryService _service;
+
+        public static UniversityQueryService ActiveService
         {
             get
             {
                 if (_service == null)
                 {
-                    _service = new UniversityQuerySerivce();
+                    _service = new UniversityQueryService();
                 }
                 return _service;
             }
@@ -50,7 +53,7 @@ namespace ImportExcel.Queries
         public IEnumerable<UniversityViewModel> UniversityList => _universityList.AsReadOnly();
         private List<UniversityViewModel> _universityList;
 
-        public UniversityQuerySerivce()
+        public UniversityQueryService()
         {
             _universityList = new List<UniversityViewModel>();
             Initial();
@@ -58,7 +61,7 @@ namespace ImportExcel.Queries
 
         private void Initial()
         {
-            string sql = $@"select 
+            string sql = $@"select
                                 sl.DATA_NAME as build_type,
                                 sl1.DATA_NAME as university_type,
                                 u.UNIVERSITY_KEY as university_key,
@@ -67,7 +70,8 @@ namespace ImportExcel.Queries
                                 u.is_old as is_old
                                 from SYS_B_UNIVERSITY u
                                 left join SSYS_COMBOBOX_LIST sl on u.UNIVERSITY_KIND=sl.DATA_ID and sl.DATA_TYPE='build_type'
-                                left join SSYS_COMBOBOX_LIST sl1 on u.UNIVERSITY_TYPE=sl1.DATA_ID and sl1.DATA_TYPE='university_type'";
+                                left join SSYS_COMBOBOX_LIST sl1 on u.UNIVERSITY_TYPE=sl1.DATA_ID and sl1.DATA_TYPE='university_type'
+                                where u.IS_OLD='N'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -83,6 +87,6 @@ namespace ImportExcel.Queries
         }
 
         public UniversityViewModel Find(string id)
-           => _universityList.Where(x => x.Id==id).FirstOrDefault();
+           => _universityList.Where(x => x.Id == id).FirstOrDefault();
     }
 }
