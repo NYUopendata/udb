@@ -52,6 +52,8 @@
     string sWCAG_SchSubTotal = "SchSubTotal";
     string sWCAG_Resumed = "Resumed";
     string sWCAG_SchOther = "SchOther";
+    string sWCAG_SuspendCount = "SuspendCount";
+    
 }
 
 @section ResultBodyContent
@@ -202,7 +204,7 @@
                     @Html.DisplayFor(modelItem => item.GENDER_NAME)
                 </td>
                 <td headers="@sWCAG_SuspendTotal" class="text-right">
-                    @String.Format("{0:#,##0}", item.S_TOTAL)
+                    @String.Format("{0:#,##0}", item.COUNT)
                 </td>
                 <td headers="@sWCAG_SuspendTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.STU_SUBTOTAL)

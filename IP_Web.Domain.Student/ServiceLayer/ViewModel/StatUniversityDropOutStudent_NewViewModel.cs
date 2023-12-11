@@ -75,7 +75,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// 退學人數-休學逾期未復學
 		/// </summary>
 		[Display(Name = "經濟困難")]
-		public string ECONOMY { get; set; }
+		public int ECONOMY { get; set; }
 		/// <summary>
 		/// 退學人數-懷孕
 		/// </summary>
@@ -105,7 +105,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總退學人數-經濟困難
 		/// </summary>
-		[Display(Name = "因逾期未註冊")]
+		[Display(Name = "逾期未註冊")]
 		public int OVERDUE { get; set; }
 
 		/// <summary>

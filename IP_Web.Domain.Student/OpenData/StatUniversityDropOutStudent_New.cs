@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.OpenData
 {
-    public class StatUniversityDropOutStudent_New : RepositoryBase<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudent_New
+    public class StatUniversityDropOutStudent_New : RepositoryBase<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW>, IStatUniversityDropOutStudent_New
     {
         public StatUniversityDropOutStudent_New()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.Student.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW, bool>> SearchFilters(OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

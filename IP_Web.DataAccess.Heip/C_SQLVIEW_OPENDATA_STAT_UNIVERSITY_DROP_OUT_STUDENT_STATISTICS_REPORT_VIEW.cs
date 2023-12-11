@@ -43,5 +43,19 @@ namespace IP_Web.DataAccess.Heip
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
+        public Nullable<int> COUNT { get; set; }
+        public Nullable<int> SUBTOTAL { get; set; }
+        public Nullable<int> STUDIES { get; set; }
+        public Nullable<int> CONDUCT { get; set; }
+        public Nullable<int> INCLINATION { get; set; }
+        public Nullable<int> OVERDUE { get; set; }
+        public Nullable<int> RESUMED { get; set; }
+        public Nullable<int> PREGNANT { get; set; }
+        public Nullable<int> PARENTAL { get; set; }
+        public Nullable<int> INJURIES { get; set; }
+        public Nullable<int> WORK { get; set; }
+        public Nullable<int> OTHER { get; set; }
+        public string ECONOMY { get; set; }
+        public string CAREER { get; set; }
     }
 }

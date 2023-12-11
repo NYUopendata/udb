@@ -15,7 +15,7 @@ using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class StatUniversityDropOutStudent_NewService : ReadOnlyReportService<StatUniversityDropOutStudent_NewViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatUniversityDropOutStudent_NewService
+    public class StatUniversityDropOutStudent_NewService : ReadOnlyReportService<StatUniversityDropOutStudent_NewViewModel, OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW>, IStatUniversityDropOutStudent_NewService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();

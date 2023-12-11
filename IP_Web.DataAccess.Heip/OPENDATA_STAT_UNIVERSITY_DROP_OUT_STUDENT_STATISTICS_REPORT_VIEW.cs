@@ -43,11 +43,5 @@ namespace IP_Web.DataAccess.Heip
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
-        public Nullable<int> S_TOTAL { get; set; }
-        public Nullable<int> STU_SUBTOTAL { get; set; }
-        public Nullable<int> EXPECT { get; set; }
-        public Nullable<int> STU_OTHER { get; set; }
-        public Nullable<int> SCH_SUBTOTAL { get; set; }
-        public Nullable<int> SCH_OTHER { get; set; }
     }
 }

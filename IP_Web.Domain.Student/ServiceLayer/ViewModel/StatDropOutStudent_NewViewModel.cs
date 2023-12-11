@@ -113,7 +113,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總退學人數-經濟困難
 		/// </summary>
-		[Display(Name = "因逾期未註冊")]
+		[Display(Name = "逾期未註冊")]
 		public int OVERDUE { get; set; }
 
 		/// <summary>
@@ -130,10 +130,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "排序")]
 		public int SORTING_CODE { get; set; }
 
-		[Display(Name = "因志趣不合")]
+		[Display(Name = "志趣不合")]
 		public int INCLINATION { get; set; }
 
-		[Display(Name = "因生涯規劃")]
+		[Display(Name = "生涯規劃")]
 		public string CAREER { get; set; }
 
 		public override bool UseGenerateValues => true;
