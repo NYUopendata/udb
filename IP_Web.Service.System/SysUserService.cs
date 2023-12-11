@@ -147,7 +147,7 @@ namespace IP_Web.Service.System
             });
             if (string.IsNullOrEmpty(PasswordNotify.To))
                 PasswordNotify.To = "opendata@yuntech.edu.tw";
-            PasswordNotify.ExpirationDate = "112年12月12日至111年12月22日下午17時";
+            PasswordNotify.ExpirationDate = "112年12月12日至112年12月21日下午17時";
             return PasswordNotify;
         }
 
