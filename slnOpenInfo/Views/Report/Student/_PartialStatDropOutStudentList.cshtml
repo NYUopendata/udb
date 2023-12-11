@@ -164,7 +164,9 @@
                                 <td headers="@sWCAG_Gender" class="text-left">
                                     @Html.DisplayFor(modelItem => item.GENDER_NAME)
                                 </td>
-
+                                <td headers="@sWCAG_DropOut @sWCAG_DropOutTotal" class="text-right">
+                                    @String.Format("{0:#,##0}", item.COUNT)
+                                </td>
                                 <td headers="@sWCAG_DropOut @sWCAG_DropOutTotal" class="text-right">
                                     @String.Format("{0:#,##0}", item.SUBTOTAL)
                                 </td>
