@@ -21,33 +21,14 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public int REGULAR_TEACHER { get; set; }
-        public int TEACH_COUNT { get; set; }
-        public int TEACH_PROF { get; set; }
-        public int TEACH_AP { get; set; }
-        public int TEACH_ASST_PROF { get; set; }
-        public int TEACH_INSTRUCTOR { get; set; }
-        public Nullable<decimal> TEACH_RATIO { get; set; }
-        public int TECH_COUNT { get; set; }
-        public int TECH_PROF { get; set; }
-        public int TECH_AP { get; set; }
-        public int TECH_ASST_PROF { get; set; }
-        public int TECH_INSTRUCTOR { get; set; }
-        public Nullable<decimal> TECH_RATIO { get; set; }
-        public int NON_REGULAR_COUNT { get; set; }
-        public int NON_REGULAR_PROF { get; set; }
-        public int NON_REGULAR_AP { get; set; }
-        public int NON_REGULAR_ASST_PROF { get; set; }
-        public int NON_REGULAR_INSTRUCTOR { get; set; }
-        public Nullable<decimal> NON_REGULAR_RATIO { get; set; }
-        public string ACTIVE { get; set; }
-        public string UNIVERSITY_KEY { get; set; }
         public int TEACHER_COUNT { get; set; }
-        public int OUT_COUNT { get; set; }
+        public int OUT_TOTAL { get; set; }
         public int OUT_PROF { get; set; }
         public int OUT_AP { get; set; }
         public int OUT_ASST_PROF { get; set; }
         public int OUT_INSTRUCTOR { get; set; }
         public Nullable<decimal> OUT_RATIO { get; set; }
+        public string ACTIVE { get; set; }
+        public string UNIVERSITY_KEY { get; set; }
     }
 }

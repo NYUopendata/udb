@@ -16,7 +16,7 @@ using IP_Web.Service.ReportBase.Interface;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
-    public class SirdUniversityOutsideTeacherAndRate_NewService : ReadOnlyReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_VIEW>
+    public class SirdUniversityOutsideTeacherAndRate_NewService : ReadOnlyReportService<SirdUniversityOutsideTeacherAndRate_NewViewModel, OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_NEW_REPORT_VIEW>
         , ISirdUniversityOutsideTeacherAndRate_NewService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;

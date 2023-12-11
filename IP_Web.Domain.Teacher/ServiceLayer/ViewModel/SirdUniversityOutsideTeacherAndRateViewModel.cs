@@ -32,42 +32,42 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 
         [Display(Name = "專任教師數(不含其他教師)")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_5_COUNT { get; set; }
+		public string TEACHER_COUNT { get; set; }
 
 		/// <summary>
 		/// 編制外專任教師數-教師總數總計
 		/// </summary>
 		[Display(Name = "總計")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_6_COUNT { get; set; }
+		public int OUT_TOTAL { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 教授
 		/// </summary>
 		[Display(Name = "教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_7_COUNT { get; set; }
+		public int OUT_PROF { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 副教授
 		/// </summary>
 		[Display(Name = "副教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_8_COUNT { get; set; }
+		public int OUT_AP { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 助理教授
 		/// </summary>
 		[Display(Name = "助理教授")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_9_COUNT { get; set; }
+		public int OUT_ASST_PROF { get; set; }
 
 		/// <summary> 
 		/// 編制外專任教師數-專案教學人員 講師
 		/// </summary>
 		[Display(Name = "講師")]
 		[DisplayFormat(DataFormatString = "{0:0,0}")]
-		public int D_10_COUNT { get; set; }
+		public int OUT_INSTRUCTOR { get; set; }
 				
 
 		/// <summary> 
@@ -75,7 +75,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 		/// </summary>
 		[Display(Name = "編制外專任教師數之比率(%)")]
 		[DisplayFormat(DataFormatString = "{0:0,0.##}")]
-		public decimal D_11_COUNT { get; set; }
+		public string OUT_RATIO { get; set; }
 
 		[Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

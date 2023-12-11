@@ -54,8 +54,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_Count" class="text-center" rowspan="2" style="vertical-align:middle">
-                        專任教師數<br />
-                        (不含其他教師)
+                        @Html.DisplayNameFor(model => model.Entity.TEACHER_COUNT)
                     </th>
                     <th id="@sWCAG_Outside" class="text-center" colspan="5" style="vertical-align:middle">
                         編制外(專案教學人員、專業技術人員、專業技術教師)專任教師數<br />
@@ -69,19 +68,19 @@
 
                 <tr>
                     <th id="@sWCAG_OutsideTotal" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
-                        總數
+                        @Html.DisplayNameFor(model => model.Entity.OUT_TOTAL)
                     </th>
                     <th id="@sWCAG_OutsideProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
-                        教授
+                        @Html.DisplayNameFor(model => model.Entity.OUT_PROF)
                     </th>
                     <th id="@sWCAG_OutsideAP" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
-                        副教授
+                        @Html.DisplayNameFor(model => model.Entity.OUT_AP)
                     </th>
                     <th id="@sWCAG_OutsideAsstProf" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
-                        助理教授
+                        @Html.DisplayNameFor(model => model.Entity.OUT_ASST_PROF)
                     </th>
                     <th id="@sWCAG_OutsideLecturer" headers="@sWCAG_Outside" class="text-center" style="vertical-align:middle">
-                        講師
+                        @Html.DisplayNameFor(model => model.Entity.OUT_INSTRUCTOR)
                     </th>
                 </tr>
             </thead>
@@ -112,25 +111,25 @@
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
                                 <td headers="@sWCAG_Count" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_5_COUNT)
+                                    @String.Format("{0:#,##0}", item.TEACHER_COUNT)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_OutsideTotal" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_6_COUNT)
+                                    @String.Format("{0:#,##0}", item.OUT_TOTAL)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_OutsideProf" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_7_COUNT)
+                                    @String.Format("{0:#,##0}", item.OUT_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_OutsideAP" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_8_COUNT)
+                                    @String.Format("{0:#,##0}", item.OUT_AP)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_OutsideAsstProf" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_9_COUNT)
+                                    @String.Format("{0:#,##0}", item.OUT_ASST_PROF)
                                 </td>
                                 <td headers="@sWCAG_Outside @sWCAG_OutsideLecturer" class="text-right">
-                                    @String.Format("{0:#,##0}", item.D_10_COUNT)
+                                    @String.Format("{0:#,##0}", item.OUT_INSTRUCTOR)
                                 </td>
                                 <td headers="@sWCAG_Rate" class="text-right">
-                                    @String.Format("{0:#,##0.###}", item.D_11_COUNT)
+                                    @String.Format("{0:#,##0.###}", item.OUT_RATIO)
                                 </td>
                             </tr>
                         }
