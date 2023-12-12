@@ -17,21 +17,22 @@ namespace ImportExcel.Queries.OpenData
 
         public UniversityContactViewModel()
         {
-
         }
 
-        public UniversityContactViewModel(string id,string name,string email,string universityId,string universityName)
+        public UniversityContactViewModel(string id, string name, string email, string universityId, string universityName)
         {
             Id = id;
             Name = name;
             Email = email;
-            UniversityId = id;
-            UniversityName = name;
+            UniversityId = universityId;
+            UniversityName = universityName;
         }
     }
+
     public class UniversityContactQueryService
     {
         private static UniversityContactQueryService _service;
+
         public static UniversityContactQueryService ActiveService
         {
             get
@@ -62,7 +63,7 @@ namespace ImportExcel.Queries.OpenData
 ,m.UNIVERSITY_CHT_NAME
 from SBRD_UNIVERSITY_MTL m
 left join sys_b_user u on u.ORGAN_ID=m.STAT_UNIVERSITY_ID
-where UNIVERSITY_STATE ='Current' and UNIVERSITY_TYPE !='air'";
+where UNIVERSITY_STATE ='Current' and UNIVERSITY_TYPE !='air' and m.STAT_UNIVERSITY_ID not in ('1159','1068')";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
