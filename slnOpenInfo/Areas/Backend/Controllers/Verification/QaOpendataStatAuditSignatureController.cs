@@ -29,6 +29,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         private readonly IQaOpendataStatAuditSignatureService _qaOpendataStatAuditSignatureService;
         private readonly IUniversityMtlService _universityMtlService;
         private readonly ISysFileService _sysFileService;
+        private readonly int FILE_MAX_LENGTH = 4194394;
 
         public QaOpendataStatAuditSignatureController(
             IQaOpendataStatAuditSignatureService qaOpendataStatAuditSignatureService
@@ -81,21 +82,21 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                         FileName = CurrentFile.FileName;
                     }
                     var fileSize = CurrentFile.ContentLength;
-                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName)&& x.DATA_KEY== PrimaryKey).ToList().Count() > 0)
+                    if (_sysFileService.GetAll(x => x.FILE_NAME.Equals(FileName) && x.DATA_KEY == PrimaryKey).ToList().Count() > 0)
                         return Json(new { Success = false, message = "檔案列表中已有相同的檔名" }, JsonRequestBehavior.AllowGet);
                     if (_sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Count().Equals(5))
                         return Json(new { Success = false, message = "上傳檔案僅限5個，請刪除檔案後再上傳" }, JsonRequestBehavior.AllowGet);
-                    if (fileSize > 2097152)
-                        return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
-                    if (2097152 - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
-                        return Json(new { Success = false, message = "上傳檔案容量限制2MB以內" }, JsonRequestBehavior.AllowGet);
+                    if (fileSize > FILE_MAX_LENGTH)
+                        return Json(new { Success = false, message = "上傳檔案容量限制4MB以內" }, JsonRequestBehavior.AllowGet);
+                    if (FILE_MAX_LENGTH - _sysFileService.GetAll(x => x.DATA_KEY.Equals(PrimaryKey)).ToList().Sum(x => x.FILE_SIZE) < 0)
+                        return Json(new { Success = false, message = "上傳檔案容量限制4MB以內" }, JsonRequestBehavior.AllowGet);
                     QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature = _qaOpendataStatAuditSignatureService.GetAll(x => x.AUDIT_SIGNATURE_KEY.Equals(PrimaryKey)).FirstOrDefault();
-                    string period = $"{ objQaOpendataStatAuditSignature.YEAR}{objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0')}";
+                    string period = $"{objQaOpendataStatAuditSignature.YEAR}{objQaOpendataStatAuditSignature.SEMESTER.ToString().PadLeft(2, '0')}";
                     string universityDirectoryName = $"{objQaOpendataStatAuditSignature.UNIVERSITY_ID}-{objQaOpendataStatAuditSignature.UNIVERSITY_NAME}";
                     string universityType = $"{objQaOpendataStatAuditSignature.UNIVERSITY_TYPE}";
                     if (universityType.Equals("Tech"))
                         universityType = "技職";
-                    if (universityType.Equals("Reg")||universityType.Equals("Rel"))
+                    if (universityType.Equals("Reg") || universityType.Equals("Rel"))
                         universityType = "高教";
                     string uploadFilePath = Path.Combine(Server.MapPath($"~/Uploads/{period}/{universityType}/{universityDirectoryName}"));
 
@@ -114,18 +115,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     }
                     AddNewFile(_sysFileService, _qaOpendataStatAuditSignatureService, objQaOpendataStatAuditSignature, FileName, CurrentFilePath, fileSize);
                 }
-                return Json(new { Success = true, message = $"{FileName}已上傳成功"}, JsonRequestBehavior.AllowGet);
+                return Json(new { Success = true, message = $"{FileName}已上傳成功" }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {
-                return Json(new { Success = false, message = $"{ex.InnerException}；{ex.Message }", JsonRequestBehavior.AllowGet });
+                return Json(new { Success = false, message = $"{ex.InnerException}；{ex.Message}", JsonRequestBehavior.AllowGet });
             }
         }
 
         public void AddNewFile(ISysFileService SysFile
             , IQaOpendataStatAuditSignatureService QaOpendataStatAuditSignature
             , QaOpendataStatAuditSignatureViewModel objQaOpendataStatAuditSignature
-            , string FileName, string FileNamePath,int fileSize)
+            , string FileName, string FileNamePath, int fileSize)
         {
             objQaOpendataStatAuditSignature.AUDIT_SIGNATURE_SERIAL_KEY += 1;
             objQaOpendataStatAuditSignature.HAVE_FILE = "Y";
@@ -178,7 +179,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         {
             Result BeforeAddorUpdateResult = new Result();
             ///Check
-            if(User.IsUniversity())
+            if (User.IsUniversity())
             {
                 BeforeAddorUpdateResult = CheckFinishStatus();
                 if (!BeforeAddorUpdateResult.Success)
@@ -192,7 +193,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
 
             List<string> SelectedUniversityList = ContextManager.GetObjectSet(new QA_OPENDATA_STAT_AUDIT_SIGNATURE(), ContextManager.DataAccessIP)
-                .Where(x => x.ACTIVE.Equals("Y",StringComparison.InvariantCulture) && x.ENTITY_STATUS.Equals("Processing", StringComparison.InvariantCulture))
+                .Where(x => x.ACTIVE.Equals("Y", StringComparison.InvariantCulture) && x.ENTITY_STATUS.Equals("Processing", StringComparison.InvariantCulture))
                 .Select(x => x.UNIVERSITY_KEY).ToList();
             var UnSelectedUniversityList = _universityMtlService.GetCurrentUniversityList().Where(x => !SelectedUniversityList.Contains(x.UNIVERSITY_KEY));
             ViewBag.comboUniversity = new SelectList(UnSelectedUniversityList, "UNIVERSITY_KEY", "UNIVERSITY_CHT_NAME");
@@ -206,11 +207,11 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (User.IsUniversity())
             {
                 string UniversityKey = User.GetUserGroupUniversity();
-                FormModel.DataList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY==UniversityKey).Where(x=>x.ENTITY_STATUS== "Processing").AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll().Where(x => x.OPENDATA_UNIVERSITY_KEY == UniversityKey).Where(x => x.ENTITY_STATUS == "Processing").AsPagination(base.PageIndex);
             }
             else
             {
-                FormModel.DataList = Service.GetAll(x => x.ACTIVE=="Y").Where(x => x.ENTITY_STATUS == "Processing").AsPagination(base.PageIndex);
+                FormModel.DataList = Service.GetAll(x => x.ACTIVE == "Y").Where(x => x.ENTITY_STATUS == "Processing").AsPagination(base.PageIndex);
             }
             InitialResult = CheckFinishStatus();
             if (InitialResult.InnerResults.Count == 0)

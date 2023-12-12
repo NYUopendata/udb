@@ -27,8 +27,10 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         private readonly IQaOpenDataCurrentStatusService _qaOpenDataCurrentStatusService;
         private readonly IQaOpenDataStatAuditResultService _qaOpenDataStatAuditResultService;
         private readonly ISysUserService _userService;
-        private readonly IUniversityMtlService _university ;
+        private readonly IUniversityMtlService _university;
         private readonly ISysSequenceService _seq;
+        private readonly int _validationYear = 112;
+        private readonly string _validationDeadline = "112年12月21日(四)下午17時";
 
         public QaOpenDataStatFormController(
             IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService
@@ -50,7 +52,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             FormModel.ControllerName = "QaOpenDataStatForm";
             FormModel.DisplayForm = "_QaOpenDataStatFormList";
             FormModel.FilterForm = "_QaOpenDataStatFormFilter";
-            FormModel.RptType = string.Empty;           
+            FormModel.RptType = string.Empty;
         }
 
         public override string AddNewForm => "QaOpenDataStatFormAddNew";
@@ -61,18 +63,18 @@ namespace OpenData.Areas.Backend.Controllers.Verification
 
         public override bool IsDetialEditForm => false;
 
-        private List<SYS_B_USER>  UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
+        private List<SYS_B_USER> UserList = ContextManager.GetObjectSet(new SYS_B_USER(), ContextManager.DataAccessIP).AsNoTracking().ToList();
         private List<SBRD_UNIVERSITY_MTL> UniversityList = ContextManager.GetObjectSet(new SBRD_UNIVERSITY_MTL(), ContextManager.DataAccessIP).AsNoTracking().ToList();
 
         public override Result Initial(FormDataRequest Parameter)
         {
             Result InitialResult = new Result();
             string UniversityKey = User.GetUserGroupUniversity();
-            if(User.IsUniversity())
+            if (User.IsUniversity())
             {
                 FormModel.DataList = _qaOpenDataStatFormAuditService
                     .GetProcessingAuditForm(User.GetUserKey())
-                    .Where(x => x.SECTION.Equals("First",StringComparison.InvariantCulture))
+                    .Where(x => x.SECTION.Equals("First", StringComparison.InvariantCulture))
                     .AsPagination(PageIndex, PageSize);
             }
             else
@@ -82,14 +84,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     FormModel.DataList = _qaOpenDataStatFormAuditService
                     .GetProcessingAuditForm(User.GetUserKey())
                     .AsPagination(PageIndex, PageSize);
-                } else
+                }
+                else
                 {
                     FormModel.DataList = _qaOpenDataStatFormAuditService
                     .GetProcessingAuditForm(User.GetUserKey())
                     .Where(x => x.REPORT_NAME.Contains(Parameter.FilterParameters))
                     .AsPagination(PageIndex, PageSize);
                 }
-                
             }
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
@@ -122,13 +124,13 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ///Check
 
             var comboPeriod = ContextManager.GetObjectSet(new SYS_B_PERIOD(), ContextManager.DataAccessIP)
-           .Where(x => x.ACTIVE=="Y")
+           .Where(x => x.ACTIVE == "Y")
           .Select(x => new { x.RPT_SEQ, x.PERIOD_KEY, PERIOD_NAME = x.YEAR + "-" + x.SEMESTER })
           .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
             ViewBag.ComboPeriod = new SelectList(comboPeriod, "PERIOD_KEY", "PERIOD_NAME");
             string[] displayType = { "Current", "Test" };
             var comboReport = ContextManager.GetObjectSet(new SBR_REPORT_DISPLAY(), ContextManager.DataAccessIP)
-            .Where(x => x.ACTIVE=="Y" && displayType.Contains(x.DISPLAY_ON_OPENDATA))
+            .Where(x => x.ACTIVE == "Y" && displayType.Contains(x.DISPLAY_ON_OPENDATA))
            .Select(x => new
            { x.RPT_SEQ, FORM_KEY = x.REPORT_DISPLAY_KEY, FORM_NAME = x.REPORT_NAME })
            .OrderBy(x => x.RPT_SEQ).AsNoTracking().ToList();
@@ -168,7 +170,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 DefinitionFindAssembly(definition.REPORT_ID, definition.GROUP_ID);
             }
 
-
             if (BeforeAddorUpdateResult.InnerResults.Count == 0)
                 BeforeAddorUpdateResult.Success = true;
             return BeforeAddorUpdateResult;
@@ -177,7 +178,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         public ActionResult Preview(FormDataRequest Parameter)
         {
             string UniversityKey = User.GetUserGroupUniversity();
-            IEnumerable<QaOpenDataStatFormAuditViewModel> previewList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).Where(x=>x.SECTION=="First");
+            IEnumerable<QaOpenDataStatFormAuditViewModel> previewList = _qaOpenDataStatFormAuditService.GetProcessingAuditForm(User.GetUserKey()).Where(x => x.SECTION == "First");
             if (User.IsUniversity())
             {
                 result = _qaOpenDataCurrentStatusService.GetUniversityAuditCurrentStatus(UniversityKey);
@@ -185,7 +186,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     return PartialView("_MessageBox", result);
             }
             var universityName = previewList.FirstOrDefault().AuditResult.Count == 0 ? "" : previewList.FirstOrDefault().AuditResult.FirstOrDefault().UniversityName;
-            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(111,universityName, "111年12月22日(四)下午17時", previewList);
+            AuditResultViewModel auditResultViewModel = new AuditResultViewModel(_validationYear, universityName, _validationDeadline, previewList);
             return View("_QaOpenDataStatFormPreview", auditResultViewModel);
         }
 
@@ -203,7 +204,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 targetObject.LOCAL_HOST_NAME = Request.Url.Host;
                 IResult result = _qaOpenDataStatFormAuditService.Update(targetObject);
             }
-            return Json(new { Page= Parameter.PageNumber , Success=result.Success,message=result.Messages});
+            return Json(new { Page = Parameter.PageNumber, Success = result.Success, message = result.Messages });
         }
 
         [HttpPost]
@@ -215,7 +216,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                 results.Success = false;
                 results.Add(new Result(false)
                 {
-                    Level= ResultLevel.Warning,
+                    Level = ResultLevel.Warning,
                     Messages = "請勾選一筆資料列"
                 });
                 results.Messages = "檢核完成";
@@ -255,37 +256,36 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
         }
 
-        public void DefinitionFindAssembly(string definitionID,string reportGroupID)
+        public void DefinitionFindAssembly(string definitionID, string reportGroupID)
         {
-            var definitionName = definitionID + "DefinitionCollection";            
+            var definitionName = definitionID + "DefinitionCollection";
             string targetClassName = $"IP_Web.Domain.{reportGroupID}.ServiceLayer.StatDefinition.{definitionName}";
-            Assembly targetAssembly =AppDomain.CurrentDomain.GetAssemblies()
-                .Where(x => x.GetName().Name.Equals($"IP_Web.Domain.{reportGroupID}",StringComparison.InvariantCulture)).FirstOrDefault();
+            Assembly targetAssembly = AppDomain.CurrentDomain.GetAssemblies()
+                .Where(x => x.GetName().Name.Equals($"IP_Web.Domain.{reportGroupID}", StringComparison.InvariantCulture)).FirstOrDefault();
             Type targetClassType = targetAssembly.GetType(targetClassName);
             var targetClassinstance = Activator.CreateInstance(targetClassType);
-            MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion", new Type[] { typeof(bool)});
+            MethodInfo targetMethodInfo = targetClassType.GetMethod("GetVersion", new Type[] { typeof(bool) });
             var result = targetMethodInfo.Invoke(targetClassinstance, new object[] { true });
             ViewData["Definition"] = result;
         }
 
         [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
-        {       
-            var universityId  =_userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
-            var universityName = universityId.Equals("AD")? "AllReports" : _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME ;
-            string fileName = $"{ universityName }.{fileType}";
-            string filePath = Server.MapPath($"~/Download/University/{ universityName }.{fileType}");
+        {
+            var universityId = _userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
+            var universityName = universityId.Equals("AD") ? "AllReports" : _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME;
+            string fileName = $"{universityName}.{fileType}";
+            string filePath = Server.MapPath($"~/Download/University/{universityName}.{fileType}");
             string contentType = "application/zip, application/octet-stream";
-            ViewData["fileName"] = $"{ user }.{ fileType}" ;
+            ViewData["fileName"] = $"{user}.{fileType}";
 
             if (!user.Equals(User.Identity.Name))
             {
                 return Content("非法的下載，你只能下載該校檔案");
             }
 
-       
             if (!universityId.Equals("N"))
-            {                
+            {
                 try
                 {
                     if (fileType.Equals("xlsx"))
@@ -296,7 +296,6 @@ namespace OpenData.Areas.Backend.Controllers.Verification
                     Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
 
                     return File(stream, contentType, fileName);
-
                 }
                 catch (Exception)
                 {
@@ -306,7 +305,5 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             else
                 return Content($"{user}查無ORGAN_ID學校對應ID:{universityId},煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
         }
-
-
     }
 }
