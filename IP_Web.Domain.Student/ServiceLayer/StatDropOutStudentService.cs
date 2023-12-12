@@ -121,7 +121,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                     Year = m.Key.YEAR,
                     Semester = m.Key.SEMESTER == 1 ? "上" : "下",
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Sum(x => x.COUNT)
+                    Total = m.Sum(x => x.SUBTOTAL)
                 }).ToList();
             StatDropOutStudentCardModel card = new StatDropOutStudentCardModel(sumList, objectId);
             card.ReportName = "退學人數";
