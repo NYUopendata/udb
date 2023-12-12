@@ -29,10 +29,23 @@ namespace IP_Web.DataAccess.Heip
         public string GENDER_NAME { get; set; }
         public string HEIP_SYSTEM_NAME { get; set; }
         public Nullable<int> COUNT { get; set; }
+        public Nullable<int> D_8_COUNT { get; set; }
+        public Nullable<int> D_9_COUNT { get; set; }
+        public Nullable<int> D_10_COUNT { get; set; }
+        public Nullable<int> D_11_COUNT { get; set; }
+        public Nullable<int> D_12_COUNT { get; set; }
+        public Nullable<int> D_13_COUNT { get; set; }
+        public Nullable<int> D_14_COUNT { get; set; }
+        public Nullable<int> D_15_COUNT { get; set; }
+        public Nullable<int> D_16_COUNT { get; set; }
+        public string D_26_COUNT { get; set; }
+        public string D_27_COUNT { get; set; }
+        public string D_28_COUNT { get; set; }
+        public string D_29_COUNT { get; set; }
+        public string D_30_COUNT { get; set; }
+        public string D_31_COUNT { get; set; }
+        public string D_38_COUNT { get; set; }
         public Nullable<int> TOTAL { get; set; }
-        public Nullable<int> S_TOTAL { get; set; }
-        public Nullable<int> STU_SUBTOTAL { get; set; }
-        public Nullable<int> SCH_SUBTOTAL { get; set; }
         public Nullable<int> INJURIES { get; set; }
         public Nullable<int> ECONOMY { get; set; }
         public Nullable<int> STUDIES { get; set; }
@@ -48,11 +61,6 @@ namespace IP_Web.DataAccess.Heip
         public string FAMILY { get; set; }
         public string EXAM { get; set; }
         public string OVERDUE { get; set; }
-        public Nullable<int> EXPECT { get; set; }
-        public Nullable<int> ENVIRONMENT { get; set; }
-        public Nullable<int> VIOLATE { get; set; }
-        public Nullable<int> STU_OTHER { get; set; }
-        public Nullable<int> SCH_OTHER { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

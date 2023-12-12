@@ -17,7 +17,7 @@ using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class StatSuspendStudent_NewService : ReadOnlyReportService<StatSuspendStudent_NewViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>, IStatSuspendStudent_NewService
+    public class StatSuspendStudent_NewService : ReadOnlyReportService<StatSuspendStudent_NewViewModel, OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW>, IStatSuspendStudent_NewService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();

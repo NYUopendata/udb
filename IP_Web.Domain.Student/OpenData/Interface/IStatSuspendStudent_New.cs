@@ -3,7 +3,7 @@ using IP_Web.DataAccess.Heip;
 
 namespace IP_Web.Domain.Student.OpenData.Interface
 {
-    public interface IStatSuspendStudent_New : IReadOnlyRepository<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW>
+    public interface IStatSuspendStudent_New : IReadOnlyRepository<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW>
     {
     }
 }
