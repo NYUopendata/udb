@@ -169,9 +169,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "學雜費收入占總收入比率")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.INCOME_PERCENT = Percent.Parse(count).Value;
+                        objRequirement.INCOME_PERCENT = Percent.Parse(cellValue).Value;
                     }
                 }
 
@@ -215,7 +213,7 @@ key
 , obj.TOTAL_INCOME
 , obj.INCOME_PERCENT
 , 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 

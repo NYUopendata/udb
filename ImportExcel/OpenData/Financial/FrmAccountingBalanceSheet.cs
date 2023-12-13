@@ -155,9 +155,7 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == "負債占資產比率")
                     {
-                        decimal count = 0;
-                        count = decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
-                        objRequirement.BALANCE_PERCENT = Percent.Parse(count).Value;
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue).Value;
                     }
                 }
 
@@ -201,7 +199,7 @@ key
 , obj.ASSETS
 , obj.BALANCE_PERCENT
 , 'Y'
-, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
