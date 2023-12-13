@@ -50,37 +50,36 @@ namespace ImportExcel
 
             public CreateTeacherInfoCommand()
             {
-
             }
 
-            public CreateTeacherInfoCommand(string dataSource, OperationStage stage,string year)
+            public CreateTeacherInfoCommand(string dataSource, OperationStage stage, string year)
             {
                 DataSource = dataSource;
                 Stage = stage;
-                Year=year;
+                Year = year;
             }
         }
 
         private enum OperationStage
         {
-            First,Second
+            First, Second
         }
 
         public bool ProcessSummary()
         {
             List<CreateTeacherInfoCommand> cmds = new List<CreateTeacherInfoCommand>()
             {
-                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"111")
-                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"111")
+                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"112")
+                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"112")
             };
-            foreach(var cmd in cmds)
+            foreach (var cmd in cmds)
             {
                 Import(cmd.DataSource, cmd.Stage, cmd.Year);
             }
             return true;
         }
 
-        private void Import(string dataSource,OperationStage stage,string year)
+        private void Import(string dataSource, OperationStage stage, string year)
         {
             string SQL = string.Format(@"SELECT * FROM (
             SELECT DISTINCT
