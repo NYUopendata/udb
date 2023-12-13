@@ -1,8 +1,0 @@
-﻿@model IEnumerable<IP_Web.HtmlHelp.MenuList>
-@using IP_Web.HtmlHelp
-                <div class="menu" id="menu1"  >
-                        @{@MvcHtmlString.Create(Html.Menu()
-                            .ClientId("navmenu-h")
-                            .AddRange(Model as System.Collections.Generic.List<MenuList>)
-                            .Render())}
-                </div>
