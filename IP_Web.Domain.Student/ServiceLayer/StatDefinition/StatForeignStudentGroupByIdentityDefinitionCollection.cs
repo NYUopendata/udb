@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                
                 new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "境外學位生總人數：", "係以學校當學年度各該學制班別之境外學位生總人數，包括外國學生、僑生、港澳生及大陸地區來臺學位生之在學學生人數之加總。"),
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "境外學位生數：", "")
-                  .AddSubDefinition(9,DefinitionNodeType.Sub,"1.	本表境外學位生數：包括學校【外國學生、僑生、港澳生、大陸地區來臺學位生】之【男、女】加總，不含境外專班之外國學生。")
+                  .AddSubDefinition(9,DefinitionNodeType.Sub,"1.	本表境外學位生數：包括學校【外國學生、僑生、港澳生、大陸地區來臺學位生】之【男、女】加總，不含境外專班之外國學生及國際專修部之學位先修生。")
                   .AddSubDefinition(9,DefinitionNodeType.Sub,"2.	外國學生(不含境外專班之外國學生)：")
                   .AddSubDefinition(9,DefinitionNodeType.Sub,"(1)	外國學生：係指未具僑生身分，依「外國學生來臺就學辦法」或依國內一般升學管道入學，並具正式學籍之外國學生。")
                   .AddSubDefinition(9,DefinitionNodeType.Sub,"(2)	雙聯學制外國學生係指國內各大學校院透過與國外大學建立學術合作關係簽訂合作合約，並符合「大學辦理國外學歷採認辦法」之相關規定者，且於二校當地修習學分數，累計須各達獲頒學位所需總學分數之1/3以上，同時符合「大學辦理國外學歷採認辦法」第6條修讀期間之規定，並由二校各頒或共頒合乎各校所遵行之教育法令之學位。")
