@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infrastructure.Helper.Domain.Interface;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,8 +12,9 @@ namespace ImportExcel.OpenDataInputModel.Shared
         void AddDataRow(TRow entity);
     }
 
-    public abstract class AbstractReport<TEntity> : IReport<TEntity>
+    public abstract class AbstractReport<TEntity> : IReport<TEntity>, IAggregateRoot
     {
+        public string RootId => "";
         public string Period { get; set; }
         public DataSource DataSource { get; set; }
         public string ImportType { get; set; }
