@@ -255,6 +255,8 @@
       <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
     </Compile>
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\AccountingBalanceOfPayments.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
@@ -264,6 +266,7 @@
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\BatchInsertTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\CreateTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Entity\TeacherTeachingRatio.cs" />
+    <Compile Include="OpenDataInputModel\Shared\YearType.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateAssistantImplementationFlattenFormatCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentInternshipSituation\AggregateModel\StudentInternshipSituationReport.cs" />
@@ -2362,9 +2365,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\" />
     <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\" />
-    <Folder Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\" />
     <Folder Include="OpenDataInputModel\Student\SataDepartmentRegistrationRate\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Student\SirdStudySituation\DomainEvent\" />
     <Folder Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\DomainEvent\" />

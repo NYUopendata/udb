@@ -21,15 +21,15 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static Percent Parse(decimal value) => new Percent(value);
 
-        public const string HavetoTime100PercentPattern = @"(^[1]{1}$)|(^0\.\d+$)|(^1\.\d+)";
-        public const string DoNotTimes100PercentPattern = @"^(?!^[0]{1}|^[1-9](\.\d)?$)\d{1,3}(\.\d+)?";
+        public const string HavetoTime100PercentPattern = @"(^[1]{1}$)|(^0\.\d{2,}$)|(^1\.\d{2,4}$)";
+        public const string DoNotTimes100PercentPattern = @"^(?!^[0]{1}|^[1-9](\.\d)?$)\d{1,3}(\.\d+)?|^0$";
 
         public static Percent Parse(string value)
         {
-            var doNotTimes100 = Regex.IsMatch(value, DoNotTimes100PercentPattern);
             var havetoTime100 = Regex.IsMatch(value, HavetoTime100PercentPattern);
+            var doNotTimes100 = Regex.IsMatch(value, DoNotTimes100PercentPattern);
             if (doNotTimes100 && havetoTime100)
-                throw new ArgumentException(nameof(value), "Count cannot transfer to decimal");
+                throw new ArgumentException(nameof(value), $"{value} Count cannot transfer to decimal");
             try
             {
                 return new Percent(TransferToPercent(decimal.Parse(value), havetoTime100));
