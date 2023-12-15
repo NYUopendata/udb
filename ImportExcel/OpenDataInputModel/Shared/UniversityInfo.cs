@@ -14,9 +14,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public string EducationSystem { get; private set; }
         public string Id { get; private set; }
         public string Name { get; private set; }
-
         public string Key => _key;
-
         private string _key;
         public bool Old { get; private set; }
 

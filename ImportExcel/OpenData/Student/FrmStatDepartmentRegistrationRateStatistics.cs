@@ -1,5 +1,4 @@
 ﻿using ImportExcel.Interface;
-using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.AppService;
 using ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.Command;
 using ImportExcel.Queries;
@@ -10,14 +9,9 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -27,6 +21,7 @@ namespace ImportExcel.OpenData
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         private DepartmentRegistrationRateAppService _service;
+
         public FrmStatDepartmentRegistrationRateStatistics(
             IUniversityQueryService university
             , IPeriodQueryService period
@@ -131,21 +126,21 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "科系代碼")
                         create.DepartmentId = cellValue.ToString();
                     if (HeaderValue.Trim() == "科系名稱")
-                        create.DepartmentName= cellValue.ToString();
+                        create.DepartmentName = cellValue.ToString();
                     if (HeaderValue.Trim() == "日夜別")
                         create.Dns = cellValue.ToString();
                     if (HeaderValue.Trim() == "等級別")
-                        create.Level= cellValue.ToString();
+                        create.Level = cellValue.ToString();
                     if (HeaderValue.Trim() == "系所招生特色說明")
-                        create.Comment = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'","''");
+                        create.Comment = cellValue.ToString().HtmlDecodeGenerateCorrectWord().Replace("'", "''");
                     if (HeaderValue.Trim() == "招生特色說明資訊網")
                         create.Url = cellValue.ToString();
                     if (HeaderValue.Trim() == "是否公布註冊率(1:公布 2:不公布)")
                         create.Published = cellValue.ToString();
                     if (HeaderValue.Trim() == "核定總量招生名額")
-                        create.AllowedStudent= cellValue.ToString();
+                        create.AllowedStudent = cellValue.ToString();
                     if (HeaderValue.Trim() == "新生保留入學資格人數")
-                        create.KeepQualification =cellValue.ToString();
+                        create.KeepQualification = cellValue.ToString();
                     if (HeaderValue.Trim() == "實際註冊人數")
                         create.Register = cellValue.ToString();
                     if (HeaderValue.Trim() == "境外新生實際註冊人數")
@@ -155,16 +150,17 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-                if(create.Published=="1")
+
+                if (create.Published == "1")
                     _service.AddRow(create);
             }
             var keys = IPEntities.GetsysKey("SEQ_RPT", _service.RowCount.Value);
             _service.BatchInsert(keys);
             return true;
         }
+
         public void Execute(IEnumerable<DepartmentRegistrationRateAppService> dataList)
         {
-
         }
     }
 }
