@@ -7,9 +7,10 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Shared.Fake
 {
-    public class FakeUniversityQueryService:IUniversityQueryService
+    public class FakeUniversityQueryService : IUniversityQueryService
     {
         private List<UniversityViewModel> _universityList;
+
         public FakeUniversityQueryService()
         {
             _universityList = new List<UniversityViewModel>()
@@ -18,6 +19,8 @@ namespace Infrastructure.Shared.Fake
                 new UniversityViewModel("公立","新竹教育大學","2","0038","國立新竹教育大學","Y")
             };
         }
+
+        public IEnumerable<UniversityViewModel> UniversityList => throw new NotImplementedException();
 
         public UniversityViewModel Find(string id)
             => _universityList.Where(x => x.Id == id).FirstOrDefault();
