@@ -26,16 +26,16 @@ namespace ImportExcel.Ulist
         public DocumentModel ExportUlistBook(string path)
         {
             DataTable UniversityList = GetUniversityList();
-            
+
             int fileItemSize = 10;
             int fileTotalItem = (int)Math.Ceiling(((double)UniversityList.Rows.Count) / fileItemSize);
-            for(int fileIndex=1; fileIndex <= fileTotalItem; fileIndex++)
+            for (int fileIndex = 1; fileIndex <= fileTotalItem; fileIndex++)
             {
                 DocumentDmodel.Sections.Clear();
                 int numberToSkip = (fileIndex - 1) * fileItemSize;
                 IEnumerable<DataRow> selectedDataRow = UniversityList.AsEnumerable().Skip(numberToSkip).Take(fileItemSize);
                 string firstFileId = selectedDataRow.FirstOrDefault()["ROWID"].ToString();
-                string lastFileId= selectedDataRow.LastOrDefault()["ROWID"].ToString();
+                string lastFileId = selectedDataRow.LastOrDefault()["ROWID"].ToString();
 
                 foreach (DataRow university in selectedDataRow)
                 {
@@ -68,7 +68,7 @@ namespace ImportExcel.Ulist
                     ItemCount++;
                 }
                 string[] filePath = path.Split('\\');
-                string NewfilePath =$@"{string.Join(@"\\", filePath.Take(filePath.Length - 1))}\\{firstFileId}-{lastFileId}.docx";
+                string NewfilePath = $@"{string.Join(@"\\", filePath.Take(filePath.Length - 1))}\\{firstFileId}-{lastFileId}.docx";
                 DocumentDmodel.Save(NewfilePath);
             }
 
@@ -410,7 +410,7 @@ namespace ImportExcel.Ulist
                     }
                     else
                         para = new Paragraph(DocumentDmodel, Value) { ParagraphFormat = new ParagraphFormat() { Alignment = ParagraphAlignment[ColumnIndex], Style = GetParagraphStyle("FontSize10") } };
-                    if(Header[ColumnIndex].ToString().Contains("職稱"))
+                    if (Header[ColumnIndex].ToString().Contains("職稱"))
                     {
                         if (Value.Contains("教務長"))
                             Value = "教務長";
@@ -471,13 +471,13 @@ ORDER BY UNIVERSITY_TYPE_SEQ,BUILD_TYPE_SEQ";
         {
             DataTable dt = new DataTable();
             string sql = $@"
-SELECT 
-CASE WHEN A.IS_AGENT ='Y' THEN '代理'+A.G_ORGAN ELSE A.G_ORGAN END AS ORGAN 
+SELECT
+CASE WHEN A.IS_AGENT ='Y' THEN '代理'+A.G_ORGAN ELSE A.G_ORGAN END AS ORGAN
 ,A.TEACHER_NAME
 ,A.PHONE
 ,A.EXTENSION
 ,A.FAX,A.EMAIL
-,A.IS_AGENT 
+,A.IS_AGENT
 
 FROM (
 SELECT A.G_ORGAN,A.TEACHER_NAME,A.EMAIL,A.PHONE,A.EXTENSION,A.FAX,A.SEQ,A.IS_AGENT FROM (
@@ -602,7 +602,9 @@ INNER JOIN SYS_B_COLLEGE C ON U.UNIVERSITY_KEY=C.UNIVERSITY_KEY
 inner join SYS_B_COLLEGE_GROUP cg on c.COLLEGE_KEY=cg.COLLEGE_KEY
 inner join SYS_B_DEPARTMENT d on cg.DEPARTMENT_KEY=d.DEPARTMENT_KEY
 inner join SYS_B_DEP_DET dd on d.DEPARTMENT_KEY=dd.DEPARTMENT_KEY
- WHERE U.UNIVERSITY_KEY='{UNIID}' AND U.IMPORT_TYPE='SECOND' and dd.STATUS='y'";
+ WHERE U.UNIVERSITY_KEY='{UNIID}' AND U.IMPORT_TYPE='SECOND' and dd.STATUS='y'
+ order by c.COLLEGE_KEY
+";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "SYS_B_COLLEGE");
             return dt;
         }
