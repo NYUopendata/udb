@@ -37,7 +37,15 @@
                     else
                     {
         <tr>
-            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+            <td>
+                <a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>
+                    @report.REPORT_NAME
+                    @if (@report.LINE_WRAP == "Y")
+                    {
+                        <br />@report.DATA_YEAR
+                    }
+                </a>
+            </td>
             @*<td>@report.COLLECTION_TIME</td>*@
             @if (StaticFile)
             {
@@ -65,15 +73,15 @@
             }
             else
             {
-            <td headers="xlsx" class="text-center">
-                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
-            </td>
-            <td headers="ods" class="text-center">
-                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
-            </td>
-            <td headers="csv" class="text-center">
-                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
-            </td>
+                <td headers="xlsx" class="text-center">
+                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                </td>
+                <td headers="ods" class="text-center">
+                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                </td>
+                <td headers="csv" class="text-center">
+                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                </td>
             }
 
         </tr>
