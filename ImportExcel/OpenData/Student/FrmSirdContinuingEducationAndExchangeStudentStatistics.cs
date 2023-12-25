@@ -3,6 +3,8 @@ using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.AppService;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
+using ImportExcel.Queries;
+using ImportExcel.Registry;
 using ImportExcel.Tool;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
@@ -15,6 +17,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel.OpenData
 {
@@ -29,14 +32,16 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        protected readonly IPeriodQueryService _periodQueryService;
         public FrmSirdContinuingEducationAndExchangeStudentStatistics()
         {
             InitializeComponent();
         }
 
-        public FrmSirdContinuingEducationAndExchangeStudentStatistics(string strGet)
+        public FrmSirdContinuingEducationAndExchangeStudentStatistics(
+            string strGet)
         {
+            _periodQueryService= UnityConfig.Container.Resolve<IPeriodQueryService>();
             InitializeComponent();
             this.strAuto = strGet;
         }
@@ -97,7 +102,7 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService();
+            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService(_periodQueryService);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

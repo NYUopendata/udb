@@ -34,7 +34,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public static Period FromString(string year, string semester, IPeriodQueryService periodQueryService)
         {
             var _semester = Transfer(semester);
-            var periodKey = periodQueryService.Find(year, _semester)?.Key;
+            var periodKey = periodQueryService.Find(year, _semester)?.PeriodKey;
             return new Period(year, _semester, periodKey);
          }
 

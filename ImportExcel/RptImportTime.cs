@@ -1,11 +1,13 @@
 ﻿using ImportExcel.HEIP.Research;
 using ImportExcel.HEIP.Teacher;
+using ImportExcel.Interface;
 using ImportExcel.OpenData;
 using ImportExcel.OpenData.Research;
 using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
 using ImportExcel.OpenData.SystemSetting;
 using ImportExcel.OpenData.Teacher;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
@@ -33,17 +35,22 @@ namespace ImportExcel
         private IUniversityQueryService _university;
         private IEduSystemQueryService _eduSystem;
         private IPeriodQueryService _period;
-
-        public RptImportTime()
+        private InputDataAction<STAT_STUDENT_STATISTICS> _statStudentStatistics;
+        public RptImportTime(
+            IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService,
+            InputDataAction<STAT_STUDENT_STATISTICS> FrmStatStudentStatistics
+            )
         {
             string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
             if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
             {
                 _university = new UniversityQueryService();
                 _eduSystem = new EduSystemQuerySerivce();
-                _period = new PeriodQuerySerivce();
+                _period = periodQueryService;
             }
             InitializeComponent();
+            _statStudentStatistics = FrmStatStudentStatistics;
         }
 
         #region Close Form
@@ -567,8 +574,8 @@ namespace ImportExcel
                     break;
 
                 case "STAT_STUDENT_STATISTICS":
-                    FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics(_university);
-                    STAT_STUDENT_STATISTICS.ProcessSummary();
+                    //FrmStatStudentStatistics STAT_STUDENT_STATISTICS = new FrmStatStudentStatistics(_university);
+                    _statStudentStatistics.ProcessSummary();
                     break;
 
                 case "STAT_FOREIGN_STUDENT_STATISTICS":

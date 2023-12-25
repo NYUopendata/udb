@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using NPOI.XSSF.UserModel;
 using System.IO;
 using NPOI.SS.UserModel;
+using ImportExcel.Queries;
 
 namespace ImportExcel
 {
@@ -30,11 +31,11 @@ namespace ImportExcel
         public const string strPlusChar = "||";
         public const string strIsNull = "NVL";
         public const string strGetSysHour = "TO_CHAR(SYSDATE,'HH24')";
-        public const String strGetSysDate = "TO_CHAR(SYSDATE,'yyyy/mm/dd')";
-        public const String strGetSysYesterday = "TO_CHAR(SYSDATE-1,'yyyy/mm/dd')";
-        public const String strGetSysTomorrow = "TO_CHAR(SYSDATE+1,'yyyy/mm/dd')";
-        public const String strGetSysDateTime = "TO_CHAR(SYSDATE,'yyyy/mm/dd HH24:mi:ss')";
-        public const String strWIPCustStatus = "CUST_STATUS IN ('Wait','Hold','Initial','Run','Idle','ProcessEnd','Out','FactoryTransfer','WaitOut')";
+        public const string strGetSysDate = "TO_CHAR(SYSDATE,'yyyy/mm/dd')";
+        public const string strGetSysYesterday = "TO_CHAR(SYSDATE-1,'yyyy/mm/dd')";
+        public const string strGetSysTomorrow = "TO_CHAR(SYSDATE+1,'yyyy/mm/dd')";
+        public const string strGetSysDateTime = "TO_CHAR(SYSDATE,'yyyy/mm/dd HH24:mi:ss')";
+        public const string strWIPCustStatus = "CUST_STATUS IN ('Wait','Hold','Initial','Run','Idle','ProcessEnd','Out','FactoryTransfer','WaitOut')";
         public DataTable BaseData;
         public Agent_Conn AC ;
         XSSFWorkbook workbook;
@@ -53,6 +54,7 @@ namespace ImportExcel
         {
             InitializeComponent();
             strAuto = strMode;
+            
         }
         #endregion
 

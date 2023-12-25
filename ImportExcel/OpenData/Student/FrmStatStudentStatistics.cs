@@ -31,18 +31,24 @@ namespace ImportExcel.OpenData
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-        private IUniversityQueryService _university;
-
-        public FrmStatStudentStatistics(IUniversityQueryService university)
+        protected readonly IPeriodQueryService _periodQueryService;
+        protected readonly IUniversityQueryService _universityQuery;
+        public FrmStatStudentStatistics(IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQuery)
         {
             InitializeComponent();
-            _university = university;
+            _periodQueryService = periodQueryService;
+            _universityQuery = universityQuery;
         }
 
-        public FrmStatStudentStatistics(string strGet)
+        public FrmStatStudentStatistics(string strGet,
+            IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQuery)
         {
             InitializeComponent();
             this.strAuto = strGet;
+            _periodQueryService = periodQueryService;
+            _universityQuery = universityQuery;
         }
 
         public bool Initial()
@@ -142,7 +148,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID).Key;
+                        objRequirement.UNIVERSITY_KEY = _universityQuery.Find(objRequirement.UNIVERSITY_ID).Key;
                         continue;
                     }
                     if (HeaderValue.Trim() == "科系代碼")
@@ -357,11 +363,9 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<STAT_STUDENT_STATISTICS> dataList)
         {
-            string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
+            string Mstkey = _periodQueryService.Find(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER).PeriodKey;
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            //dataList.ToList().ForEach(x => x.STATUS = "Normal");
-            //dataList.ToList().ForEach(x => x.STATUS = StudentStatus);
             int dataRowCount = dataList.FirstOrDefault().DetialStudentList.Count();
             List<string> lstsql = new List<string>();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
@@ -395,12 +399,10 @@ namespace ImportExcel.OpenData
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
                     insertDataTable.Rows.Add(dr);
-                    //lstsql.Add(CreateSql(data, student, key[i].Replace('[', ' ').Replace(']', ' ').Trim()));
                     i++;
                 }
             }
             string Error = string.Empty;
-            //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
             Stopwatch s = new Stopwatch();
             s.Start();//開始計時
             Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(insertDataTable);
@@ -422,7 +424,6 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("DEPARTMENT_NAME");
             obj.Columns.Add("LEVEL");
             obj.Columns.Add("DNS");
-
             obj.Columns.Add("STATUS");
             obj.Columns.Add("GRADE", typeof(int));
             obj.Columns.Add("GENDER");

@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using Dapper;
+using ImportExcel.Infrastructure;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -10,13 +12,15 @@ namespace ImportExcel.Queries
 {
     public class PeriodViewModel
     {
-        public string Key { get; private set; }
+        public string PeriodKey { get; private set; }
         public string Year { get; private set; }
         public string Semester { get; private set; }
 
+        public PeriodViewModel() { }
+
         public PeriodViewModel(string key,string year,string semester)
         {
-            Key = key;
+            PeriodKey = key;
             Year = year;
             Semester = semester;
         }
@@ -26,38 +30,30 @@ namespace ImportExcel.Queries
     {
         PeriodViewModel Find(string year, string semester);
     }
-    public class PeriodQuerySerivce: IPeriodQueryService
+    public class PeriodQueryService: IPeriodQueryService
     {
-        private static PeriodQuerySerivce _service;
-        public static PeriodQuerySerivce ActiveService
-        {
-            get
-            {
-                if (_service == null)
-                {
-                    _service = new PeriodQuerySerivce();
-                }
-                return _service;
-            }
-        }
-
         public IEnumerable<PeriodViewModel> PeriodList => _periodList.AsReadOnly();
         private List<PeriodViewModel> _periodList;
-
-        public PeriodQuerySerivce()
+        private UlistContext _ulistContext;
+        public PeriodQueryService(UlistContext ulistContext)
         {
             _periodList = new List<PeriodViewModel>();
+            _ulistContext = ulistContext;
             Initial();
         }
 
         private void Initial()
         {
-            string SQL = $@"select RPT_MST_KEY,YEAR,SEMESTER from SYS_RPT_MST";
-            DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(SQL, "");
-            foreach (DataRow dr in dt.Rows)
+            string SQL = $@"
+            select PERIOD_KEY as periodKey,
+            year,
+            SEMESTER 
+            from sys_b_period
+            order by periodKey";
+            using(var conn = _ulistContext.CreateConnection())
             {
-                _periodList.Add(new PeriodViewModel(dr["RPT_MST_KEY"].ToString(),dr["YEAR"].ToString(), dr["SEMESTER"].ToString()));
-            }
+                _periodList = conn.Query<PeriodViewModel>(SQL).ToList();
+            };
         }
 
         public PeriodViewModel Find(string year,string semester)

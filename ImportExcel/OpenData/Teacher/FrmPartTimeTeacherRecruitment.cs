@@ -16,6 +16,10 @@ namespace ImportExcel.OpenData.Teacher
 {
     public partial class FrmPartTimeTeacherRecruitment : FrmImportBaseForm<CreatePartTimeTeacherRecruitmentCommand>
     {
+        public FrmPartTimeTeacherRecruitment()
+        {
+            
+        }
         public override void Execute(IEnumerable<CreatePartTimeTeacherRecruitmentCommand> commands)
         {
             var report = new PartTimeTeacherRecruitmentReport(base.DataSource, IPEntities.GetSysDateTime());

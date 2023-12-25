@@ -34,12 +34,12 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         private IUniversityQueryService _universityQuery;
 
         private IEduSystemQueryService _eduSystemQuery;
-        public ContinuingEducationAndExchangeStudentsAppService()
+        public ContinuingEducationAndExchangeStudentsAppService(IPeriodQueryService periodQueryService)
         {
             _rows = new List<ContinuingEducationAndExchangeStudent>();
             _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudent>>();
             _stringSimilarityService = new LevenshteinDistanceService();
-            _periodQuery = new PeriodQuerySerivce();
+            _periodQuery = periodQueryService;
             _universityQuery = new UniversityQueryService();
             _eduSystemQuery = new EduSystemQuerySerivce();
             _stringSimilarityList = new Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>>();
@@ -113,8 +113,6 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         {
             if (issues.Count() > 0)
             {
-                //if(limit==90)
-                //    _issueList.AddRange(issues.Distinct());
                 var errorList = new List<ValidationResult>();
                 foreach (var issue in issues)
                 {

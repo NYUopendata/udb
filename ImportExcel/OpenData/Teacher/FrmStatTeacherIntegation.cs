@@ -2,6 +2,8 @@
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics;
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.AppService;
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.Models;
+using ImportExcel.Queries;
+using ImportExcel.Registry;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -17,6 +19,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel.OpenData.Teacher
 {
@@ -33,7 +36,7 @@ namespace ImportExcel.OpenData.Teacher
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private IPeriodQueryService _periodQueryService;
         public FrmStatTeacherIntegation()
         {
             InitializeComponent();
@@ -43,6 +46,7 @@ namespace ImportExcel.OpenData.Teacher
         {
             InitializeComponent();
             this.strAuto = strGet;
+            _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
         }
 
         public bool Check()
@@ -174,7 +178,7 @@ namespace ImportExcel.OpenData.Teacher
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            StatTeacherAppService service = new StatTeacherAppService();
+            StatTeacherAppService service = new StatTeacherAppService(_periodQueryService);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

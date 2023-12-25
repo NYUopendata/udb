@@ -1,18 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+﻿using ImportExcel.Interface;
+using ImportExcel.OpenDataInputModel;
+using ImportExcel.Queries;
+using ImportExcel.Registry;
+using System;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel
 {
     public partial class AgentMain : Form
     {
+        private IPeriodQueryService _periodQueryService;
+        private IUniversityQueryService _universityQueryService;
+        InputDataAction<STAT_STUDENT_STATISTICS> _frmStatStudentStatistics;
         public AgentMain()
         {
+            _periodQueryService= UnityConfig.Container.Resolve<IPeriodQueryService>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
+            _frmStatStudentStatistics = UnityConfig.Container.Resolve<InputDataAction<STAT_STUDENT_STATISTICS>>();
             InitializeComponent();
         }
 
@@ -23,10 +28,14 @@ namespace ImportExcel
 
         private void ProcRptImportTime(string SumType)
         {
-            RptImportTime fr = new RptImportTime
+            RptImportTime fr = new RptImportTime(
+                _periodQueryService,
+                _universityQueryService,
+                _frmStatStudentStatistics)
             {
                 strSumType = SumType
             };
+            fr.strSumType = SumType;
             fr.ShowDialog();
         }
 

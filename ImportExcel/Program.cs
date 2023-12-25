@@ -1,40 +1,25 @@
-﻿using IP_Web.DataAccess.IP;
+﻿using ImportExcel.Queries;
+using ImportExcel.Registry;
 using IP_Web.Domain.ReportVerification;
 using IP_Web.Service.ReportVerification;
 using IP_Web.Service.ReportVerification.ViewModel;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
-using Microsoft.Office.Core;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
 using System.Windows.Forms;
 
 namespace ImportExcel
 {
     internal static class Program
     {
-        //<summary>
-        //應用程式的主要進入點。
-        //</summary>
-        //[STAThread]
-        //private static void Main()
-        //{
-        //    Application.EnableVisualStyles();
-        //    Application.SetCompatibleTextRenderingDefault(false);
-        //    Application.Run(new Form1());
-        //}
-
         [STAThread]
         private static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            UnityConfig.RegisterComponents(); // Initialize Unity
             Agent_Conn agentConn = new Agent_Conn();
             try
             {

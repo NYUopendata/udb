@@ -36,8 +36,13 @@ namespace ImportExcel.Base
 
         public FrmImportBaseForm()
         {
+            
+        }
+
+        public FrmImportBaseForm(IPeriodQueryService periodQueryService)
+        {
             _universityQuery = new UniversityQueryService();
-            _period = new PeriodQuerySerivce();
+            _period = periodQueryService;
             _edu = new EduSystemQuerySerivce();
             InitializeComponent();
         }
