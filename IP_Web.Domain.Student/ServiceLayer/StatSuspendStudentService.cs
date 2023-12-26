@@ -109,7 +109,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     AddCondition(x => parameters.Gender.Contains(x.GENDER_ID));
             }
-            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            _FilterResult = _FilterResult.Where(x => x.YEAR < 111).OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
         }
