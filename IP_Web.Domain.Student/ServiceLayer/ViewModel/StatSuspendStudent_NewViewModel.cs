@@ -123,42 +123,42 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "兵役")]
         [ColumnSequence(21)]
-        public string CONSCRIPT { get; set; }
+        public int CONSCRIPT { get; set; }
 
         /// <summary>
         /// 學期內新辦理休學人數-出國
         /// </summary>
         [Display(Name = "出國")]
         [ColumnSequence(22)]
-        public string ABROAD { get; set; }
+        public int ABROAD { get; set; }
 
         /// <summary>
         /// 學期內新辦理休學人數-論文
         /// </summary>
         [Display(Name = "論文撰寫")]
         [ColumnSequence(23)]
-        public string DISSERTATION { get; set; }
+        public int DISSERTATION { get; set; }
 
         /// <summary>
         /// 學期內新辦理休學人數-適應不良
         /// </summary>
         [Display(Name = "就學環境")]
         [ColumnSequence(24)]
-        public string ENVIRONMENT { get; set; }
+        public int ENVIRONMENT { get; set; }
 
         /// <summary>
         /// 學期內新辦理休學人數-家人傷病
         /// </summary>
         [Display(Name = "家務或家人照顧")]
         [ColumnSequence(25)]
-        public string FAMILY { get; set; }
+        public int FAMILY { get; set; }
 
         /// <summary>
         /// 學期內新辦理休學人數-考試訓練
         /// </summary>
         [Display(Name = "考試訓練")]
         [ColumnSequence(26)]
-        public string EXAM { get; set; }
+        public int EXAM { get; set; }
 
 
         /// <summary>
@@ -166,32 +166,32 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// </summary>
         [Display(Name = "其他")]
         [ColumnSequence(27)]
-        public string STU_OTHER { get; set; }
+        public int STU_OTHER { get; set; }
 
         /// <summary>
         /// 學校勒令休學原因-小計
         /// </summary>
         [Display(Name = "小計")]
         [ColumnSequence(28)]
-        public string SCH_SUBTOTAL { get; set; }
+        public int SCH_SUBTOTAL { get; set; }
 
         /// <summary>
         /// 學校勒令休學原因-違反校規
         /// </summary>
         [Display(Name = "違反校規")]
         [ColumnSequence(29)]
-        public string VIOLATE { get; set; }
+        public int VIOLATE { get; set; }
 
         /// <summary>
         /// 學校勒令休學原因-其他
         /// </summary>
         [Display(Name = "其他")]
         [ColumnSequence(30)]
-        public string SCH_OTHER { get; set; }
+        public int SCH_OTHER { get; set; }
 
         [Display(Name = "其他")]
         [ColumnSequence(30)]
-        public string OTHER { get; set; }
+        public int OTHER { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
@@ -200,40 +200,70 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 
         public override bool UseGenerateValues => true;
 
+
+
+        [Display(Name = "D_9_COUNT")]
+        public int D_9_COUNT { get; set; }
+
+        [Display(Name = "D_10_COUNT")]
+        public int D_10_COUNT { get; set; }
+
+        [Display(Name = "D_11_COUNT")]
+        public int D_11_COUNT { get; set; }
+
+        [Display(Name = "D_12_COUNT")]
+        public int D_12_COUNT { get; set; }
+
+        [Display(Name = "D_13_COUNT")]
+        public int D_13_COUNT { get; set; }
+
+        [Display(Name = "D_14_COUNT")]
+        public int D_14_COUNT { get; set; }
+
+        [Display(Name = "D_15_COUNT")]
+        public int D_15_COUNT { get; set; }
+
+        [Display(Name = "D_16_COUNT")]
+        public int D_16_COUNT { get; set; }
+
+        [Display(Name = "D_26_COUNT")]
+        public int D_26_COUNT { get; set; }
+
+        [Display(Name = "D_27_COUNT")]
+        public int D_27_COUNT { get; set; }
+
+
+        [Display(Name = "D_28_COUNT")]
+        public int D_28_COUNT { get; set; }
+
+        [Display(Name = "D_29_COUNT")]
+        public int D_29_COUNT { get; set; }
+
+        [Display(Name = "D_30_COUNT")]
+        public int D_30_COUNT { get; set; }
+
+        [Display(Name = "D_31_COUNT")]
+        public int D_31_COUNT { get; set; }
+
+        [Display(Name = "D_38_COUNT")]
+        public int D_38_COUNT { get; set; }
+
+
+        [Display(Name = "TOTAL")]
+        public int TOTAL { get; set; }
+
+        [Display(Name = "OVERDUE")]
+        public int ADAPT { get; set; }
+
+
+        [Display(Name = "INCLINATION")]
+        public int INCLINATION { get; set; }
+
+        [Display(Name = "OVERDUE")]
+        public int OVERDUE { get; set; }
         public override IEnumerable<object> ManualFlattenValue()
         {
-            yield return YEAR;
-            yield return SEMESTER;
-            yield return BUILD_TYPE_NAME;
-            yield return UNIVERSITY_TYPE_NAME;
-            yield return UNIVERSITY_ID;
-            yield return UNIVERSITY_NAME;
-            yield return ISCED_ID;
-            yield return ISCED_NAME;
-            yield return HEIP_SYSTEM_NAME;
-            yield return GENDER_NAME;
-            yield return COUNT;
-            yield return S_TOTAL;
-            yield return STU_SUBTOTAL;
-
-            yield return INJURIES;
-            yield return ECONOMY;
-            yield return EXPECT;
-            
-            yield return STUDIES;
-            yield return WORK;
-            yield return PREGNANT;
-            yield return PARENTAL;
-            yield return CONSCRIPT;
-            yield return ABROAD;
-            yield return DISSERTATION;
-            yield return ENVIRONMENT;
-            yield return FAMILY;
-            yield return EXAM;
-            yield return STU_OTHER;
-            yield return SCH_SUBTOTAL;
-            yield return VIOLATE;
-            yield return SCH_OTHER;
+            throw new NotImplementedException();
         }
     }
 }
