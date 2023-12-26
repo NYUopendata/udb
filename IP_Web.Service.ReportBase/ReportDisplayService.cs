@@ -97,7 +97,8 @@ namespace IP_Web.Service.ReportBase
             var report = result ?
                 reports.Where(x => x.REPORT_ID.Equals(ControllerName) && x.DISPLAY_ON_OPENDATA.Equals("Current")).SingleOrDefault()
                 : reports.Where(x => x.REPORT_ID.Equals(ControllerName)).SingleOrDefault();
-            var combineReportName = string.IsNullOrEmpty(report.DATA_YEAR) ? report.REPORT_NAME : $"{report.REPORT_NAME}{report.DATA_YEAR}";
+            var combineReportName = string.IsNullOrEmpty(report.LINE_WRAP) ? report.REPORT_NAME : $"{report.REPORT_NAME.Split('#')[0]}{report.REPORT_NAME.Split('#')[1]}";
+            //var combineReportName = string.IsNullOrEmpty(report.DATA_YEAR) ? report.REPORT_NAME : $"{report.REPORT_NAME}{report.DATA_YEAR}";
             return combineReportName;
         }
     }
