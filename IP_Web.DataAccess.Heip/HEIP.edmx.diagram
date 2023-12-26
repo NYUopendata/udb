@@ -5,7 +5,7 @@
 		<!-- Diagram content (shape and connector positions) -->
 		<edmx:Diagrams>
 
-			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="109">
+			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="71">
 
 				<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="88">
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="0.83176357151556934" PointY="20.902222836810267" />
@@ -176,6 +176,7 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" Width="1.5" PointX="1.2264367533970795" PointY="25.414569672855812" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW" Width="1.5" PointX="11.111152499500268" PointY="18.587756672216464" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_ACCOUNTING_PRIVATE_INCOME_STATISTICS_REPORT_VIEW" Width="1.5" PointX="1.7059899259852198" PointY="13.304537719723088" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" Width="1.5" PointX="7.6303197162367029" PointY="8.5358351657799609" />
 			</Diagram>
 		</edmx:Diagrams>
 	</edmx:Designer>

@@ -40,10 +40,6 @@
             <td>
                 <a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>
                     @report.REPORT_NAME
-                    @if (@report.LINE_WRAP == "Y")
-                    {
-                        <br />@report.DATA_YEAR
-                    }
                 </a>
             </td>
             @*<td>@report.COLLECTION_TIME</td>*@
