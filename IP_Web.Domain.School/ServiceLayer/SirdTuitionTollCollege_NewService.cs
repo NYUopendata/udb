@@ -22,10 +22,10 @@ namespace IP_Web.Domain.School.ServiceLayer
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
         public SirdTuitionTollCollege_NewService(
-            ISirdTuitionTollCollege sirdTuitionTollCollege
+            ISirdTuitionTollCollege_New sirdTuitionTollCollege_New
               , IReportDisplayFormService reportDisplayFormService
             , SirdTuitionTollCollege_NewDefinitionCollection sirdTuitionTollCollege_NewDefinitionCollection
-            ) : base(sirdTuitionTollCollege, sirdTuitionTollCollege_NewDefinitionCollection)
+            ) : base(sirdTuitionTollCollege_New, sirdTuitionTollCollege_NewDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
