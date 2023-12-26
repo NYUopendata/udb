@@ -146,9 +146,6 @@
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');
         var universityList = $('#ddluniversityList').selectpicker('val');
-        var eduSystemList = $('#ddlEduSystem').selectpicker('val');
-        var subjectCategory = $('#ddlSubjectCategory').selectpicker('val');
-        var courseCategory = $('#ddlCourseCategory').selectpicker('val');
         var pageSize = $("#PageSize").val();
         parameters = JSON.stringify({
             Year: year
@@ -156,11 +153,8 @@
             , BuildType: buildType
             , UniversityType: universityType
             , UniversityList: universityList
-            , EduSystem: eduSystemList
             , PageSize: pageSize
             , PageNumber: pagenumber
-            , SubjectCategory: subjectCategory
-            , CourseCategory: courseCategory
         });
         return parameters;
     }
