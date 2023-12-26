@@ -77,28 +77,8 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         public StatSystemRegistrationRateDefinitionCollection()
         {
             AddVersion("Current", CreateCurrentVersionDefinition);
-            AddVersion("Test", TestVersionDefinition);
         }
-
-        private List<IStatDefinition> CreateCurrentVersionDefinition=>  new List<IStatDefinition>
-            {
-                StatisticsDescription,
-                AcademicYear,
-                BuildType,
-                UniversityType,
-                UniversityName,
-                Dns,
-                EduSystem,
-                StudentRegistrationQuota,
-                ReservedRegistrationQuota,
-                NewStudentActualRegistrationQuota,
-                ForeignRegisterQuota,
-                NewStudentRegistrationRate,
-                Feature,
-                Comment,
-                Resource,
-            };
-        private List<IStatDefinition> TestVersionDefinition => new List<IStatDefinition>
+        private List<IStatDefinition> CreateCurrentVersionDefinition => new List<IStatDefinition>
             {
                 StatisticsDescription,
                 AcademicYear,

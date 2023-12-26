@@ -38,9 +38,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         protected IStatDefinition Resource => new OpenDataDefinition().BuildRootNode(2200, DefinitionNodeType.Root, "資料來源 ：", "資料由【教育部高教司大學校院校務資料庫】之「學24.大學學系、所、學位學程核定招生名額「總量內新生註冊率」統計表」、【教育部技職司技專校院校務資料庫】之「報表2-1-3-1技專校院學系、所、學位學程核定招生名額總量內新生註冊率統計表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。");
         public StatDepartmentRegistrationRateDefinitionCollection()
         {         
-         
             AddVersion("Current", CreateTestVersionDefinition());
-            AddVersion("Test", TestVersionDefinition());
         }
 
 
@@ -85,30 +83,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
 
 
         private List<IStatDefinition> CreateTestVersionDefinition()
-        {
-            return new List<IStatDefinition>()
-            {
-                StatisticsDescription,
-                AcademicYear,
-                BuildType,
-                UniversityType,
-                UniversityName,
-                DepartmentName,
-                Dns,
-                EduSystem,
-                StudentRegistrationQuota,
-                ReservedRegistrationQuota,
-                TestNewStudentActualRegisterQuota,
-                ForeignRegisterQuota,
-                TestNewStudentRegistrationRate,
-                Feature,
-                TestComment,
-                Resource,
-            };
-        }
-
-
-        private List<IStatDefinition> TestVersionDefinition()
         {
             return new List<IStatDefinition>()
             {
