@@ -20,6 +20,10 @@ namespace ExportExcel.Stage
         
         public static List<string> All => AllList();
 
+        public static List<string> un_export_report_for_all=new List<string> {
+               "StatDropOutStudent",
+        };
+
         public static List<string> un_export_report = new List<string> {
                 
                 //"SirdUniversityOutsideTeacherAndRate_New",
@@ -65,7 +69,7 @@ namespace ExportExcel.Stage
                 g.GROUP_ID,
                 g.GROUP_NAME,
                 g.GROUP_TYPE
-            }).Where(x => x.GROUP_TYPE.Equals("OpenData") && !un_export_report.Contains(x.REPORT_ID));
+            }).Where(x => x.GROUP_TYPE.Equals("OpenData") && !un_export_report_for_all.Contains(x.REPORT_ID));
 
             return allList.Select(x => x.REPORT_ID).ToList();
 
