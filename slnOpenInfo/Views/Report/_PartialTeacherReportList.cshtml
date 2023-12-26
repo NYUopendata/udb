@@ -26,47 +26,58 @@
                 <tr>
                     <td>
                         <a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>
-                         @report.REPORT_NAME
-                        </a>
-                    </td>
-                @*<td>@report.COLLECTION_TIME</td>*@
-                @if (StaticFile)
-                {
-                    <!--NEW_xlsx    /download/udata/static_file/-->
-                    <td headers="xlsx" class="text-center">
-                        <a class="btn  btn-success" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".xlsx")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
-                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
-                        </a>
-                    </td>
 
-                    <!--NEW_ods-->
-                    <td headers="ods" class="text-center">
-                        <a class="btn  btn-primary" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".ods")" target="_blank" title="[下載 匯出為ods檔案格式]">
-                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+
+                            @if (@report.LINE_WRAP == "Y")
+                            {
+                                @report.REPORT_NAME.Split('#')[0]
+                                <br /> @report.REPORT_NAME.Split('#')[1]
+                            }
+                            else
+                            {
+                                @report.REPORT_NAME
+                            }
+
                         </a>
                     </td>
+                    @*<td>@report.COLLECTION_TIME</td>*@
+                    @if (StaticFile)
+                    {
+                        <!--NEW_xlsx    /download/udata/static_file/-->
+                        <td headers="xlsx" class="text-center">
+                            <a class="btn  btn-success" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".xlsx")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
+                                <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                            </a>
+                        </td>
 
-                    <!--NEW_csv-->
-                    <td headers="csv" class="text-center">
-                        <a class="btn  btn-warning" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".csv")" target="_blank" title="[下載 匯出為csv檔案格式]">
-                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
-                        </a>
-                    </td>
+                        <!--NEW_ods-->
+                        <td headers="ods" class="text-center">
+                            <a class="btn  btn-primary" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".ods")" target="_blank" title="[下載 匯出為ods檔案格式]">
+                                <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                            </a>
+                        </td>
 
-                }
-                else
-                {
-                    <td headers="xlsx" class="text-center">
-                        <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
-                    </td>
-                    <td headers="ods" class="text-center">
-                        <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
-                    </td>
-                    <td headers="csv" class="text-center">
-                        <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
-                    </td>
-                }
-            </tr>
+                        <!--NEW_csv-->
+                        <td headers="csv" class="text-center">
+                            <a class="btn  btn-warning" href="/download/udata/static_file/@string.Concat(report.REPORT_NAME,".csv")" target="_blank" title="[下載 匯出為csv檔案格式]">
+                                <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                            </a>
+                        </td>
+
+                    }
+                    else
+                    {
+                        <td headers="xlsx" class="text-center">
+                            <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                        </td>
+                        <td headers="ods" class="text-center">
+                            <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                        </td>
+                        <td headers="csv" class="text-center">
+                            <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                        </td>
+                    }
+                </tr>
                 }
                 else if (report.DEPLAY_ON_OPENDATA == "Test")
                 {

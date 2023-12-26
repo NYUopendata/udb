@@ -5,6 +5,7 @@
 @{
     Layout = "~/Views/Shared/_OpenDataShortLayout.cshtml";
     ViewBag.Title = Model.FormName;
+
 }
 @section css
 {
@@ -28,6 +29,8 @@
             <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })" title=@Model.RptType>@Model.RptType</a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index",@Model.ControllerName)" title=@Model.FormName.Replace(" ", "")>@Model.FormName</a>
+
+
         </div>
     </div>
     <div class="row">

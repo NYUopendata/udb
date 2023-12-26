@@ -25,7 +25,22 @@
                 if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
                 {
                  <tr>
-                     <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                     <td>
+                         <a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>
+
+
+                             @if (@report.LINE_WRAP == "Y")
+                             {
+                                 @report.REPORT_NAME.Split('#')[0]
+                                 <br /> @report.REPORT_NAME.Split('#')[1]
+                             }
+                             else
+                             {
+                                 @report.REPORT_NAME
+                             }
+
+                         </a>
+                     </td>
                      @*<td>@report.COLLECTION_TIME</td>*@
 
                      @if (StaticFile)
