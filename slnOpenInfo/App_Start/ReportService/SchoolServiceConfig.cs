@@ -33,14 +33,15 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType<SirdTuitionTollCollegeDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdTuitionTollCollegeViewModel>), typeof(ReadOnlyAppReportService<SirdTuitionTollCollegeViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdTuitionTollCollegeViewModel>), typeof(SirdTuitionTollCollegeService));
-
+            
             container.RegisterType<IReadOnlyReportModel<SirdTuitionTollCollege_NewViewModel>, ReadOnlyReportModel<SirdTuitionTollCollege_NewViewModel>>(TypeLifetime.Transient);
-            container.RegisterType<ISirdTuitionTollCollege, SirdTuitionTollCollege>();
+            container.RegisterType<ISirdTuitionTollCollege_New, SirdTuitionTollCollege_New>();
             container.RegisterType<ISirdTuitionTollCollege_NewService, SirdTuitionTollCollege_NewService>();
             container.RegisterType<SirdTuitionTollCollege_NewDefinitionCollection>();
             container.RegisterType(typeof(IReadOnlyAppService<SirdTuitionTollCollege_NewViewModel>), typeof(ReadOnlyAppReportService<SirdTuitionTollCollege_NewViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<SirdTuitionTollCollege_NewViewModel>), typeof(SirdTuitionTollCollege_NewService));
 
+        
             container.RegisterType<IReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>, ReadOnlyReportModel<SirdRequiredElectiveSubjectEarnViewModel>>(TypeLifetime.Transient);
             container.RegisterType<ISirdRequiredElectiveSubjectEarn, SirdRequiredElectiveSubjectEarn>();
             container.RegisterType<ISirdRequiredElectiveSubjectEarnService, SirdRequiredElectiveSubjectEarnService>();

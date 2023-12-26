@@ -74,6 +74,7 @@
     <Compile Include="OpenData\SirdDirectorAndSupervisorList.cs" />
     <Compile Include="OpenData\SirdCoursesAndRatio.cs" />
     <Compile Include="OpenData\SirdSchoolFeesChargesStandards.cs" />
+    <Compile Include="OpenData\SirdTuitionTollCollege_New.cs" />
     <Compile Include="OpenData\StatStudentDormitory.cs" />
     <Compile Include="OpenData\SirdGraduateEarn.cs" />
     <Compile Include="OpenData\SirdRequiredElectiveSubjectEarn.cs" />
