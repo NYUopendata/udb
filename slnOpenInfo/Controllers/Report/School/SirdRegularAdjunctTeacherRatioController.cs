@@ -53,24 +53,7 @@ namespace OpenData.Controllers.Report.School
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
             ViewBag.universityList = DropDownList.GetCurrentUniversityList();
-            ViewBag.heipEduSystemList = new SelectList(heipEduSystemList.ToList(), "HEIP_EDU_SYSTEM", "HEIP_EDU_SYSTEM_NAME");
-
             ViewBag.semesterList = DropDownList.GetSemesterList();
-            var subjectCategory = new SelectList(new List<SelectListItem>()
-            {
-                new SelectListItem {    Text ="專業科目", Value="專業科目" },
-                new SelectListItem {    Text ="共同科目", Value="共同科目" },
-                new SelectListItem {    Text ="通識科目", Value="通識科目" },
-            }, "Value", "Text");
-            ViewBag.SubjectCategory = subjectCategory;
-
-            var courseCategory = new SelectList(new List<SelectListItem>()
-            {
-                new SelectListItem {    Text ="必修", Value="必修" },
-                new SelectListItem {    Text ="選修", Value="選修" },
-            }, "Value", "Text");
-            ViewBag.CourseCategory = courseCategory;
-
             FormModel.Entity = new SirdRegularAdjunctTeacherRatioViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
