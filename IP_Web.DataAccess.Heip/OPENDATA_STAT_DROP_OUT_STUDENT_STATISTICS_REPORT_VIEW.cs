@@ -36,7 +36,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> SCH_SUBTOTAL { get; set; }
         public Nullable<int> STUDIES { get; set; }
         public Nullable<int> CONDUCT { get; set; }
-        public Nullable<int> EXPECT { get; set; }
+        public Nullable<int> INCLINATION { get; set; }
         public Nullable<int> OVERDUE { get; set; }
         public Nullable<int> RESUMED { get; set; }
         public Nullable<int> PREGNANT { get; set; }
@@ -46,7 +46,7 @@ namespace IP_Web.DataAccess.Heip
         public Nullable<int> OTHER { get; set; }
         public string ECONOMY { get; set; }
         public string CAREER { get; set; }
-        public Nullable<int> INCLINATION { get; set; }
+        public Nullable<int> EXPECT { get; set; }
         public Nullable<int> STU_OTHER { get; set; }
         public Nullable<int> SCH_OTHER { get; set; }
         public string ACTIVE { get; set; }

@@ -92,6 +92,9 @@ namespace ExportExcel.Report
                     case "SirdTuitionTollCollege":
                         school.SirdTuitionTollCollege();
                         break;
+                    case "SirdTuitionTollCollege_New":
+                        school.SirdTuitionTollCollege_New();
+                        break;
                     case "SirdRequiredElectiveSubjectEarn":
                         school.SirdRequiredElectiveSubjectEarn();
                         break;
@@ -143,6 +146,7 @@ namespace ExportExcel.Report
                     case "SirdRegularAdjunctTeacherRatio":
                         school.SirdRegularAdjunctTeacherRatio();
                         break;
+
                 }
             }
         }
@@ -152,6 +156,7 @@ namespace ExportExcel.Report
         {
             var reportList = new List<string>{
             "SirdTuitionTollCollege",
+            "SirdTuitionTollCollege_New",
             "SirdRequiredElectiveSubjectEarn",
             "SirdGraduateEarn",
             "StatLibary",
@@ -191,6 +196,31 @@ namespace ExportExcel.Report
                 int CurrentYear = FilterData.Max(x => x.YEAR);
                 if (!isExportAll)
                     FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey) );
+                DataExportToExcel(FilterData, isExportAll);
+            }
+            else
+                writeLog.Log($"{ReportID}...狀態{DataStatus},無資料匯出", path);
+        }
+
+        public void SirdTuitionTollCollege_New()
+        {
+            ReportID = "SirdTuitionTollCollege_New";
+            ISirdTuitionTollCollege_New IServcie = new SirdTuitionTollCollege_New();
+            IReportDisplayFormService reportDisplayFormService = new ReportDisplayFormService();
+            SirdTuitionTollCollege_NewDefinitionCollection DefinitionCollection = new SirdTuitionTollCollege_NewDefinitionCollection();
+
+            var DataService = new SirdTuitionTollCollege_NewService(IServcie, reportDisplayFormService, DefinitionCollection);
+
+            ExportBase(DataService);
+
+            var FilterData = DataService.FilterExecuting("", IsAudit);
+            var isData = FilterData.Any(x => x.ACTIVE.Contains(DataStatus));
+
+            if (isData)
+            {
+                int CurrentYear = FilterData.Max(x => x.YEAR);
+                if (!isExportAll)
+                    FilterData = FilterData.Where(x => x.UNIVERSITY_KEY.Equals(unitkey));
                 DataExportToExcel(FilterData, isExportAll);
             }
             else

@@ -25,8 +25,11 @@ namespace ExportExcel.Stage
                 //"SirdUniversityOutsideTeacherAndRate_New",
                 // "StatUniversitySuspendStudent_New",
                 // "StatUniversityDropOutStudent_New",
-                 "StatDropOutStudent_New",
-                  "StatSuspendStudent_New",
+                 //"StatDropOutStudent_New",
+                 // "StatSuspendStudent_New",
+                 //"StatOutlandStudent",
+                 "SirdTuitionTollCollege_New",
+                 "SirdUniversityOutsideTeacherAndRate_New"
                  //"StatGraduateStudent",
                  //"StatUniversityGraduateStudent"
 
