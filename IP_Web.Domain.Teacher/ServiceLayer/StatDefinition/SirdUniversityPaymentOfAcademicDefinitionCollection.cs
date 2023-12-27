@@ -20,19 +20,27 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeByPrivateDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"調整學術研究加給情形-是否調整：","係指學校前一學期內【是（包括配合軍公教員工待遇調整者）；否】有調整編制內專任教師學術研究加給。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"調整學術研究加給情形-是否調整：","係指學校前一學期內【是(包括配合軍公教員工待遇調整者)；否】有調整編制內專任教師學術研究加給。"),
 
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"調整學術研究加給情形-支給數額調整情形：","")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"1.	係指學校「調整」編制內專任教師之學術研究加給數額之情形，其調整情形為【調高；調低】（按：有1人調低，本欄即呈現為調低）。")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"2.	如學術研究加給無調整，本欄以「-」呈現。"),
 
-                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"調整學術研究加給情形-經教師協議同意調整：","")
-                .AddSubDefinition(11,DefinitionNodeType.Sub,"1.	全部完成：全部教師皆已完成協議且納入聘約。")
-                .AddSubDefinition(12,DefinitionNodeType.Sub,"2.	部分完成：僅有部分教師完成協議且納入聘約。")
-                .AddSubDefinition(13,DefinitionNodeType.Sub,"3.	全部未完成：全部教師皆未完成協議。")
-                .AddSubDefinition(14,DefinitionNodeType.Sub,"4.	如學術研究加給無調整，本欄以「-」呈現。"),
+                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"調整學術研究加給情形-經與教師協議，並納入聘約：","")
 
-                new OpenDataDefinition().BuildRootNode(15, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教6. 私立大專校院編制內專任教師待遇標準」、【教育部技職司技專校院校務資料庫】之「表1-20私立大專校院編制內專任教師待遇標準」產出，並由【教育部人事處】彙整提供，以每年3月及10月為統計當學期資料。" ),
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"1.  111學年度第1學期以前：")
+                .AddSubDefinition(12,DefinitionNodeType.Sub,"(1)全部同意：全部教師皆已同意且納入聘約。")
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"(2)部分同意：僅有部分教師已同意且納入聘約。")
+                .AddSubDefinition(14,DefinitionNodeType.Sub,"(3)全部不同意：全部教師皆不同意。")
+                .AddSubDefinition(15,DefinitionNodeType.Sub,"(4)如學術研究加給無調整，本欄以「-」呈現。")
+                
+                .AddSubDefinition(16,DefinitionNodeType.Sub,"2.	111學年度第2學期起調整為：")
+                .AddSubDefinition(17,DefinitionNodeType.Sub,"(1)全部完成：全部教師皆已完成協議且納入聘約。")
+                .AddSubDefinition(18,DefinitionNodeType.Sub,"(2)部分完成：僅有部分教師完成協議且納入聘約。")
+                .AddSubDefinition(19,DefinitionNodeType.Sub,"(3)全部未完成：全部教師皆未完成協議。")
+                .AddSubDefinition(20,DefinitionNodeType.Sub,"(4)如學術研究加給無調整，本欄以「-」呈現。"),
+
+                new OpenDataDefinition().BuildRootNode(21, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教6. 私立大專校院編制內專任教師待遇標準」、【教育部技職司技專校院校務資料庫】之「表1-20私立大專校院編制內專任教師待遇標準」產出，並由【教育部人事處】彙整提供，以每年3月及10月為統計當學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

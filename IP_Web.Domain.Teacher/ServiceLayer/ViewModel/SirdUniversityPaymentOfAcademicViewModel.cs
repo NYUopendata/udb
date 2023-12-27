@@ -38,7 +38,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
         public string adjustment { get; set; }
         [Display(Name = "支給數額調整情形")]
         public string payment { get; set; }
-        [Display(Name = "經教師協議同意調整")]
+        [Display(Name = "經與教師協議，並納入聘約")]
         public string agreement { get; set; }
 
 
