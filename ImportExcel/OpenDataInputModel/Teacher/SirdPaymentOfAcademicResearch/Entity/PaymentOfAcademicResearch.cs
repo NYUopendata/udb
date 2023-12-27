@@ -51,6 +51,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.E
                 case "全部不同意":
                     Agreement = "denied";
                     break;
+                case "全部完成":
+                    Agreement = "finished";
+                    break;
                 default:
                     Agreement = "-";
                     break;
