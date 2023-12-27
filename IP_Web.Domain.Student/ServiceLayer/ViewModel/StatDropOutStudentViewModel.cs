@@ -117,7 +117,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 至學期底總退學人數-因生涯規劃
 		/// </summary>
-		[Display(Name = "其他")]
+		[Display(Name = "其他(不含死亡)")]
 		public int OTHER { get; set; }
 
 
