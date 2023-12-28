@@ -18,6 +18,8 @@ namespace ExportExcel.Stage
             //匯出清單表冊
             List<string> ReportList = new List<string>()
             {
+                //"SirdUniversityPaymentOfAcademic",
+                "SirdUniversityFullTeacherLvUpAndRate"
                 //"AccountingPrivateCashFlowsStatement",
                 //"AccountingPrivateTuitionsFeesIncome",
                 //"AccountingPrivateBalanceSheet",
@@ -25,22 +27,22 @@ namespace ExportExcel.Stage
                 //"SirdUniversityOutsideTeacherAndRate_New",
                 // "StatUniversitySuspendStudent_New",
                 // "StatUniversityDropOutStudent_New",
-                 //"StatDropOutStudent_New",
+                //  "StatDropOutStudent_New",
+               
                  // "StatSuspendStudent_New",
                  //"StatOutlandStudent",
-                 "SirdTuitionTollCollege_New",
-                 "SirdUniversityOutsideTeacherAndRate_New"
+                 //"SirdTuitionTollCollege_New",
+                
                  //"StatGraduateStudent",
                  //"StatUniversityGraduateStudent"
 
                  //"StatUniversityDropOutStudent",
-                 //"StatUniversitySuspendStudent",
-                 //"StatDropOutStudent",
+                 //"StatUniversitySuspendStudent",           
                  //"StatSuspendStudent",
                  //"StatUniversityRegularTeacher"
 
                  //"SirdUniversityOutsideTeacherAndRate",
-                 //"SirdUniversityOutsideTeacherAndRate_New",
+             
                 //"StatDropOutStudent", //資料太龐大只能單匯
                 //"StatForeignStudentGroupByIdentity"
             };
