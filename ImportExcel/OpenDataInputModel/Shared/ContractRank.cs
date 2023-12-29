@@ -84,33 +84,26 @@ namespace ImportExcel.OpenDataInputModel.Shared
             {
                 case "教授":
                     return "Prof";
-
                 case "副教授":
                     return "Associate Prof";
-
                 case "助理教授":
                     return "Assistant Prof";
-
                 case "講師":
                     return "Lecturer";
-
                 case "教官":
                     return "Military Instructor";
-
                 case "護理教師":
                     return "Nursing Teacher";
-
                 case "護理臨床指導教師":
                     return "Clinical Preceptors";
-
                 case "運動教練":
                     return "Coach";
-
                 case "助教":
                     return "Teaching Assistant";
-
+                case "86年03月21日前之助教":
+                    return "Teaching Assistant before 86";
                 default:
-                    return string.Empty;
+                    return value;
             }
         }
 
