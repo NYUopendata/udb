@@ -54,6 +54,10 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHours
                 , UniversityInfo.FromString(request.UniversityId, _university)
                 , AcademicDepartment.FromString(request.IscedId, request.DepartmentName)
                 , ContractRank.FromValue(request.ContractRank));
+            if(entity.IsCollectionScope()==false)
+            {
+                return null;
+            }
             entity.AddReason("因課程修讀學生人數較多", request.Student);
             entity.AddReason("因帶領學生校外實習或課程安排", request.Internship);
             entity.AddReason("因帶領學生畢業專題或論文指導", request.Advisor);

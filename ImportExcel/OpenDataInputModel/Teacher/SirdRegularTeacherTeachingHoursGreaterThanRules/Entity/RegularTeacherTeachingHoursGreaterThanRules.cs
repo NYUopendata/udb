@@ -27,6 +27,19 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHours
             Rank = rank;
         }
 
+        public bool IsCollectionScope()
+        {
+            var collectionScope = new Dictionary<string, ContractRank>()
+            {
+                { "教授", ContractRank.CreateProF() },
+                { "副教授", ContractRank.CreateAP() },
+                { "助理教授", ContractRank.CreateAsstProf() },
+                { "講師", ContractRank.CreateInstructor() },
+            };
+            return collectionScope.ContainsKey(Rank.Value);
+        }
+            
+
         public static RegularTeacherTeachingHoursGreaterThanRules CreateNew(Period period, UniversityInfo university, AcademicDepartment department, ContractRank rank)
             => new RegularTeacherTeachingHoursGreaterThanRules(period, university, department, rank);
 
