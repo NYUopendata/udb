@@ -130,7 +130,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID).Key;
+                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID).UniversityKey;
                     }
                     if (HeaderValue.Trim() == "日夜別")
                     {

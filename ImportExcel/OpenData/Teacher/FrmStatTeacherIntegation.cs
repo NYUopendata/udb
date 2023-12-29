@@ -37,6 +37,7 @@ namespace ImportExcel.OpenData.Teacher
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         private IPeriodQueryService _periodQueryService;
+        private IUniversityQueryService _universityQueryService;
         public FrmStatTeacherIntegation()
         {
             InitializeComponent();
@@ -47,6 +48,7 @@ namespace ImportExcel.OpenData.Teacher
             InitializeComponent();
             this.strAuto = strGet;
             _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
         }
 
         public bool Check()
@@ -178,7 +180,7 @@ namespace ImportExcel.OpenData.Teacher
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            StatTeacherAppService service = new StatTeacherAppService(_periodQueryService);
+            StatTeacherAppService service = new StatTeacherAppService(_periodQueryService, _universityQueryService);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

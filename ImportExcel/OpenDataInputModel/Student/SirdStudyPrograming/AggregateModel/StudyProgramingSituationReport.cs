@@ -21,7 +21,8 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.AggregateMo
 
         private IUniversityQueryService _university;
         private IEduSystemQueryService _eduSystem;
-        public StudyProgramingSituationReport(IUniversityQueryService university,
+        public StudyProgramingSituationReport(
+            IUniversityQueryService university,
             IEduSystemQueryService eduSystem)
         {
             _rows = new List<StudyProgramingSituation>();

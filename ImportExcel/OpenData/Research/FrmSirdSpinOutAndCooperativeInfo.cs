@@ -77,13 +77,13 @@ namespace ImportExcel.OpenData.Research
                 universities = universities.Where(x => x.EducationSystem != "技專校院");
             foreach (var university in universities)
             {
-                var exist = report.Rows.Any(x => x.University.Id == university.Id);
+                var exist = report.Rows.Any(x => x.University.Id == university.UniversityId);
                 if (!exist)
                 {
                     var command = new CreateSpinOutAndCooperativeCommand()
                     {
-                        UniversityId = university.Id,
-                        UniversityName = university.Name,
+                        UniversityId = university.UniversityId,
+                        UniversityName = university.UniversityName,
                         Year = "111",
                         Count = "0",
                         Investment = base.FileName.Contains("衍生企業") ? "0" : "",

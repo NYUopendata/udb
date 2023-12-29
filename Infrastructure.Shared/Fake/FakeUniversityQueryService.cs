@@ -23,6 +23,6 @@ namespace Infrastructure.Shared.Fake
         public IEnumerable<UniversityViewModel> UniversityList => throw new NotImplementedException();
 
         public UniversityViewModel Find(string id)
-            => _universityList.Where(x => x.Id == id).FirstOrDefault();
+            => _universityList.Where(x => x.UniversityId == id).FirstOrDefault();
     }
 }

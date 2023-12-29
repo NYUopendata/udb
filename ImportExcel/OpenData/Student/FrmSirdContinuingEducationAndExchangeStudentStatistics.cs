@@ -33,6 +33,7 @@ namespace ImportExcel.OpenData
         private XSSFWorkbook workbook;
         private ISheet ISheet;
         protected readonly IPeriodQueryService _periodQueryService;
+        public readonly IUniversityQueryService _universityQueryService;
         public FrmSirdContinuingEducationAndExchangeStudentStatistics()
         {
             InitializeComponent();
@@ -42,6 +43,7 @@ namespace ImportExcel.OpenData
             string strGet)
         {
             _periodQueryService= UnityConfig.Container.Resolve<IPeriodQueryService>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
             InitializeComponent();
             this.strAuto = strGet;
         }
@@ -102,7 +104,7 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService(_periodQueryService);
+            ContinuingEducationAndExchangeStudentsAppService service = new ContinuingEducationAndExchangeStudentsAppService(_periodQueryService, _universityQueryService);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

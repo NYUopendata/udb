@@ -22,11 +22,13 @@ namespace ImportExcel.OpenData.Teacher
             foreach (var command in commands)
             {
                 var entityHandle = new CreateRegularTeacherTeachingHoursGreaterThanRulesCommandHandler(_universityQuery, _period);
-                report.AddDataRow(entityHandle.Handle(command));
+                var row = entityHandle.Handle(command);
+                if(row !=null)
+                    report.AddDataRow(row);
             }
-            var batchInsertcommand = new BatchInsertRegularTeacherTeachingHoursGreaterThanRulesCommand(report);
+            var batchInsertCommand = new BatchInsertRegularTeacherTeachingHoursGreaterThanRulesCommand(report);
             var handler = new BatchInsertRegularTeacherTeachingHoursGreaterThanRulesCommandCommandHandler(Agent_Conn.ActiveucClient);
-            handler.Handle(batchInsertcommand);
+            handler.Handle(batchInsertCommand);
         }
     }
 }

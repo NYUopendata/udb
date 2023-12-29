@@ -3,6 +3,7 @@ using ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming;
 using ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.AggregateModel;
 using ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.Command;
 using ImportExcel.Queries;
+using ImportExcel.Registry;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -18,6 +19,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel.OpenData.Student
 {
@@ -33,9 +35,10 @@ namespace ImportExcel.OpenData.Student
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private IUniversityQueryService _university;
         public FrmSirdStudyProgramingSituation()
         {
+            _university = UnityConfig.Container.Resolve<IUniversityQueryService>();
             InitializeComponent();
         }
 
@@ -108,7 +111,7 @@ namespace ImportExcel.OpenData.Student
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            StudyProgramingSituationReport report = new StudyProgramingSituationReport(new UniversityQueryService(),new EduSystemQuerySerivce());
+            StudyProgramingSituationReport report = new StudyProgramingSituationReport(_university, new EduSystemQuerySerivce());
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

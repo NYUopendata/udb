@@ -3,6 +3,7 @@ using ImportExcel.OpenDataInputModel.School;
 using ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.AggregateModel;
 using ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Command;
 using ImportExcel.Queries;
+using ImportExcel.Registry;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -13,6 +14,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel.OpenData.School
 {
@@ -24,10 +26,11 @@ namespace ImportExcel.OpenData.School
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private IUniversityQueryService _university;
         public FrmSirdDirectorAndSupervisorList()
         {
             InitializeComponent();
+            _university =UnityConfig.Container.Resolve<IUniversityQueryService>();
         }
 
         public FrmSirdDirectorAndSupervisorList(string strGet)
@@ -102,7 +105,7 @@ namespace ImportExcel.OpenData.School
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             var report = DirectorAndSupervisorReport
-                .CreateNew(new UniversityQueryService(), Agent_Conn.ActiveucClient)
+                .CreateNew(_university, Agent_Conn.ActiveucClient)
                 .SetDataSource(DataSource);
 
             while (rows.MoveNext())

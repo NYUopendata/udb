@@ -26,7 +26,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudyPrograming.Command
             entity.Semester = request.Semester;
             entity.UniversityId = request.UniversityId;
             entity.UniversityName = request.UniversityName;
-            entity.UniversityKey = _university.Find(request.UniversityId).Key;
+            entity.UniversityKey = _university.Find(request.UniversityId).UniversityKey;
             entity.DepartmentId = request.DepartmentId;
             entity.DepartmentName = request.DepartmentName;
             if (!string.IsNullOrEmpty(request.EduSystemId))

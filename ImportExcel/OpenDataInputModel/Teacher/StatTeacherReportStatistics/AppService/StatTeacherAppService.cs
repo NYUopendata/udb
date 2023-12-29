@@ -22,10 +22,12 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics.App
 
         private IUniversityQueryService _universityQuery;
 
-        public StatTeacherAppService(IPeriodQueryService periodQueryService)
+        public StatTeacherAppService(
+            IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService)
         {
             _periodQuery = periodQueryService;
-            _universityQuery = new UniversityQueryService();
+            _universityQuery = universityQueryService;
             _statTeacherIntegations = new List<StatTeacherIntegation>();
         }
 

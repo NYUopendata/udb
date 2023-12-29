@@ -42,10 +42,11 @@ namespace ImportExcel
             InputDataAction<STAT_STUDENT_STATISTICS> FrmStatStudentStatistics
             )
         {
+            _university = universityQueryService;
             string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
             if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
             {
-                _university = new UniversityQueryService();
+                
                 _eduSystem = new EduSystemQuerySerivce();
                 _period = periodQueryService;
             }

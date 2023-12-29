@@ -40,7 +40,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
             {
                 return NoUniversity();
             }
-            return new UniversityInfo(info.BuildType, info.EducationSystem, info.Key, info.Id, info.Name, info.Old);
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld);
         }
 
         public IEnumerable<ValidationResult> Validate()

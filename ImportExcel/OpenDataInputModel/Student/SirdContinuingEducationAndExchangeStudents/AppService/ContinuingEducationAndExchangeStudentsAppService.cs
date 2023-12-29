@@ -34,13 +34,15 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         private IUniversityQueryService _universityQuery;
 
         private IEduSystemQueryService _eduSystemQuery;
-        public ContinuingEducationAndExchangeStudentsAppService(IPeriodQueryService periodQueryService)
+        public ContinuingEducationAndExchangeStudentsAppService(
+            IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService)
         {
             _rows = new List<ContinuingEducationAndExchangeStudent>();
             _errors = new List<ErrorRow<ContinuingEducationAndExchangeStudent>>();
             _stringSimilarityService = new LevenshteinDistanceService();
             _periodQuery = periodQueryService;
-            _universityQuery = new UniversityQueryService();
+            _universityQuery = universityQueryService;
             _eduSystemQuery = new EduSystemQuerySerivce();
             _stringSimilarityList = new Dictionary<string, List<ErrorRow<ContinuingEducationAndExchangeStudent>>>();
             ErrorHeaders = new string[] { "學年度", "學期", "學校代碼", "學校名稱", "學院名稱", "學系代碼", "學系名稱", "學制代碼", "學制名稱", "國別代碼", "國別名稱", "中文名稱", "英文名稱", "出國進修、交流期間", "出國進修、交流期間名稱", "附設華語文中心", "男", "女", "原因" };

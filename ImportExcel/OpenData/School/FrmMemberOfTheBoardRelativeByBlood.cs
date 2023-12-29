@@ -3,6 +3,7 @@ using ImportExcel.OpenDataInputModel.School.SirdMemberOfTheBoardRelativesByBlood
 using ImportExcel.OpenDataInputModel.School.SirdMemberOfTheBoardRelativesByBlood.Commands;
 using ImportExcel.OpenDataInputModel.School.SirdMemberOfTheBoardRelativesByBlood.Entity;
 using ImportExcel.Queries;
+using ImportExcel.Registry;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -12,6 +13,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Unity;
 
 namespace ImportExcel.OpenData.School
 {
@@ -23,10 +25,11 @@ namespace ImportExcel.OpenData.School
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private IUniversityQueryService _university;
         public FrmMemberOfTheBoardRelativeByBlood()
         {
             InitializeComponent();
+            _university=UnityConfig.Container.Resolve<IUniversityQueryService>();
         }
 
         public FrmMemberOfTheBoardRelativeByBlood(string strGet)
@@ -105,7 +108,7 @@ namespace ImportExcel.OpenData.School
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            var report = MemberOfTheBoardRelativesByBloodReport.CreateNew(new UniversityQueryService(), Agent_Conn.ActiveucClient);
+            var report = MemberOfTheBoardRelativesByBloodReport.CreateNew(_university, Agent_Conn.ActiveucClient);
             while (rows.MoveNext())
             {
                 IRow row = (IRow)rows.Current;

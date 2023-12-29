@@ -29,7 +29,7 @@ namespace ImportExcel.Registry
             Container.RegisterType<InputDataAction<STAT_STUDENT_STATISTICS>, FrmStatStudentStatistics>();
             Container.RegisterType<ILogger, Logger<UlistContext>>();
             Container.RegisterType<UlistContext>();
-
+            Container.RegisterType<OpendataContext>();
             // ... register other services and interfaces
         }
     }

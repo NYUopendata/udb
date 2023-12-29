@@ -1,6 +1,7 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using ImportExcel.Queries;
+using ImportExcel.Registry;
 using ImportExcel.Tool;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -12,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Unity;
 
 namespace ImportExcel.OpenDataInputModel.Student
 {
@@ -28,7 +30,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         public IEnumerable<ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>> Errors => _errors.AsReadOnly();
 
         private readonly List<ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>> _errors;
-
+        
         public CollegeGrantedGraduatesDegreeStatistics()
         {
             _rows = new List<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>();
@@ -188,7 +190,7 @@ namespace ImportExcel.OpenDataInputModel.Student
         public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
 
         private readonly List<ValidationResult> _errors;
-
+        private readonly IUniversityQueryService _universityQueryService;
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel(int index)
         {
@@ -203,6 +205,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             MaleCount = Male.NoNumber();
             FemaleCount = Female.NoNumber();
             _errors = new List<ValidationResult>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
         }
 
         public static SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel NewRow(int index)
@@ -216,7 +219,7 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateUniversity(string id)
         {
-            University = UniversityInfo.FromString(id, UniversityQueryService.ActiveService);
+            University = UniversityInfo.FromString(id, _universityQueryService);
             return this;
         }
 

@@ -20,6 +20,6 @@ namespace StatTeacherReport.UnitTests.Fake
         }
 
         public UniversityViewModel Find(string id)
-            => _universityList.Where(x => x.Id == id).FirstOrDefault();
+            => _universityList.Where(x => x.UniversityId == id).FirstOrDefault();
     }
 }

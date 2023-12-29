@@ -43,7 +43,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Comman
             entity.Year = request.Year;
             entity.UniversityId = request.UniversityId;
             entity.UniversityName = request.UniversityName;
-            entity.UniversityKey = _university.Find(request.UniversityId).Key;
+            entity.UniversityKey = _university.Find(request.UniversityId).UniversityKey;
             entity.CorporateName = request.CorporateName;
             entity.JobTitle = JobTitle.FromValue(request.JobTitle).Id;
             entity.Gender = Gender.FromValue( request.Gender).Id;
