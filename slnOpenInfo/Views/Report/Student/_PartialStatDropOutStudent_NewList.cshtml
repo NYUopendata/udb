@@ -23,6 +23,8 @@
 @{
     //以符合無障礙sWCAG 使用 id &headers
     string sWCAG_Year = "year";
+    string sWCAG_Sch = "Sch";
+    string sWCAG_Stu = "Stu";
     string sWCAG_Semester = "semester";
     string sWCAG_BuildType = "buildType";
     string sWCAG_UniversityType = "universityType";
@@ -40,20 +42,18 @@
     string sWCAG_Work = "Work";
     string sWCAG_Pregnant = "Pregnant";
     string sWCAG_Parental = "Parental";
-    string sWCAG_Conscript = "MilitaryService";
-    string sWCAG_Abroad = "Abroad";
-    string sWCAG_Dissertation = "Dissertation";
-    string sWCAG_Environment = "Environment";
+
+
     string sWCAG_Conduct = "Conduct";
     string sWCAG_Overdue = "Overdue";
 
-    string sWCAG_Family = "Family";
     string sWCAG_StuOther = "StuOther";
     string sWCAG_SchSubTotal = "SchSubTotal";
     string sWCAG_Resumed = "Resumed";
     string sWCAG_SchOther = "SchOther";
-    string sWCAG_SuspendCount = "SuspendCount";
-    
+
+    string sWCAG_Studies  = "Studies";
+    string sWCAG_SubTotal = "SubTotal";
 }
 
 @section ResultBodyContent
@@ -96,20 +96,20 @@
 
 
                 <tr role="row">
-                    <th id="" headers="" rowspan="2" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SuspendTotal " headers="@sWCAG_SuspendTotal " rowspan="2" class="text-center" style="vertical-align:middle">
                         總計
                     </th>
 
-                    <th id="" class="text-center" colspan="8" style="vertical-align:middle">
+                    <th id="@sWCAG_Sch" class="text-center" colspan="8" style="vertical-align:middle">
                         學生自請退學
                     </th>
-                    <th id="" class="text-center" colspan="6" style="vertical-align:middle">
+                    <th id="@sWCAG_Stu" class="text-center" colspan="6" style="vertical-align:middle">
                         學校勒令退學
                     </th>
                 </tr>
 
                 <tr>
-                    <th id="@sWCAG_SuspendTotal" headers="@sWCAG_SuspendTotal" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SubTotal" headers="@sWCAG_SubTotal" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.STU_SUBTOTAL)
                     </th>
 
@@ -135,7 +135,7 @@
                         @Html.DisplayNameFor(model => model.Entity.WORK)
                     </th>
 
-                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_StuOther" headers="@sWCAG_StuOther" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.STU_OTHER)
                     </th>
 
@@ -210,7 +210,7 @@
                 <td headers="@sWCAG_SuspendTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.S_TOTAL)
                 </td>
-                <td headers="@sWCAG_SuspendTotal" class="text-right">
+                <td headers="@sWCAG_SubTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.STU_SUBTOTAL)
                 </td>
 
@@ -221,10 +221,10 @@
                     @String.Format("{0:#,##0}", item.PREGNANT)
                 </td>
 
-                <td headers="@sWCAG_SuspendInjury" class="text-right">
+                <td headers="@sWCAG_Parental" class="text-right">
                     @String.Format("{0:#,##0}", item.PARENTAL)
                 </td>
-                <td headers="@sWCAG_SuspendEconomic" class="text-right">
+                <td headers="@sWCAG_SuspendInjury" class="text-right">
                     @String.Format("{0:#,##0}", item.INJURIES)
                 </td>
 
@@ -236,26 +236,26 @@
                     @String.Format("{0:#,##0}", item.WORK)
                 </td>
 
-                <td headers="@sWCAG_Work" class="text-right">
+                <td headers="@sWCAG_StuOther" class="text-right">
                     @String.Format("{0:#,##0}", item.STU_OTHER)
                 </td>
                 <td headers="@sWCAG_Pregnant" class="text-right">
                     @String.Format("{0:#,##0}", item.SCH_SUBTOTAL)
                 </td>
-                <td headers="@sWCAG_Parental" class="text-right">
+                <td headers="@sWCAG_Studies" class="text-right">
                     @String.Format("{0:#,##0}", item.STUDIES)
                 </td>
 
-                <td headers="@sWCAG_Abroad" class="text-right">
+                <td headers="@sWCAG_Conduct" class="text-right">
                     @String.Format("{0:#,##0}", item.CONDUCT)
                 </td>
-                <td headers="@sWCAG_Dissertation" class="text-right">
+                <td headers="@sWCAG_Overdue" class="text-right">
                     @String.Format("{0:#,##0}", item.OVERDUE)
                 </td>
-                <td headers="@sWCAG_Environment" class="text-right">
+                <td headers="@sWCAG_Resumed" class="text-right">
                     @String.Format("{0:#,##0}", item.RESUMED)
                 </td>
-                <td headers="@sWCAG_Family" class="text-right">
+                <td headers="@sWCAG_SchSubTotal" class="text-right">
                     @String.Format("{0:#,##0}", item.SCH_OTHER)
                 </td>
             </tr>
