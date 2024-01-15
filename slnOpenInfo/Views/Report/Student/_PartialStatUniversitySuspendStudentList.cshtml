@@ -17,7 +17,6 @@
     string sWCAG_BuildType = "buildType";
     string sWCAG_UniversityType = "universityType";
     string sWCAG_UniversityName = "universityName";
-    string sWCAG_IscedName = "iscedName";
     string sWCAG_EduSystem = "eduSystem";
     string sWCAG_Gender = "gender";
     string sWCAG_StudentCount = "studentCount";
@@ -54,28 +53,30 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle;width:2%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle;width:4%">
+                        設<br>立<br>別
+                        @*@Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)*@
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle;width:9%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align: middle; min-width: 100px;">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align: middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
+                    <th id="@sWCAG_EduSystem" class="text-center" rowspan="2" style="vertical-align:middle;width:9%">
+                        學制班別
+                        @*@Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)*@
                     </th>
-                    <th id="@sWCAG_Gender" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Gender" class="text-center" rowspan="2" style="vertical-align:middle;width:4%">
                         @Html.DisplayNameFor(model => model.Entity.GENDER_NAME)
                     </th>
-                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="2" style="vertical-align:middle;width:6%">
                         在學學生數
                     </th>
-                    <th id="@sWCAG_Suspend" class="text-center" colspan="16" style="vertical-align:middle">
+                    <th id="@sWCAG_Suspend" class="text-center" colspan="16" style="vertical-align:middle;width:35%">
                         於學年底處於休學狀態之人數
                     </th>
                 </tr>
@@ -123,7 +124,8 @@
                         @Html.DisplayNameFor(model => model.Entity.EXAM)
                     </th>
                     <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.OVERDUE)
+                        因逾<br>期未<br>註冊<br>、繳<br>費、<br>選課
+                        @*@Html.DisplayNameFor(model => model.Entity.OVERDUE)*@
                     </th>
                     <th id="@sWCAG_Others" headers="@sWCAG_Others" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER)

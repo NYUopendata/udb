@@ -38,16 +38,16 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" style="vertical-align:middle;width:4%">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" style="vertical-align:middle;width:9%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle">
@@ -56,13 +56,13 @@
                     <th id="@sWCAG_IscedName" class="text-center w80px" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="@sWCAG_SystemName" class="text-center w120px" style="vertical-align:middle">
+                    <th id="@sWCAG_SystemName" class="text-center w120px" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.SYSTEM_NAME)
                     </th>
-                    <th id="@sWCAG_CompulsoryCredits" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_CompulsoryCredits" class="text-center" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.COMPULSORY_CREDITS)
                     </th>
-                    <th id="@sWCAG_ElectiveCredits" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ElectiveCredits" class="text-center" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.ELECTIVE_CREDITS)
                     </th>
                 </tr>
@@ -84,7 +84,7 @@
                                 <td headers="@sWCAG_Year" class="text-right">
                                     @Html.DisplayFor(modelItem => item.YEAR)
                                 </td>
-                                <td headers="@sWCAG_Semester" class="text-left">
+                                <td headers="@sWCAG_Semester" class="text-right">
                                     @Html.DisplayFor(modelItem => item.SEMESTER)
                                 </td>
                                 <td headers="@sWCAG_BuildType" class="text-left">

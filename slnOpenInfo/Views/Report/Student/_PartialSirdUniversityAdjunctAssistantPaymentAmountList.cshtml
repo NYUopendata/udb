@@ -39,63 +39,70 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align: middle;">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align: middle;">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align: middle; ">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align: middle; min-width: 105px">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center" rowspan="2" style="vertical-align: middle; min-width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.MONTH)
                     </th>
-                    <th id="@sWCAG_Thesis" class="text-center" colspan="6" style="vertical-align:middle">
+                    <th id="@sWCAG_Thesis" class="text-center" colspan="6" style="vertical-align: middle; width: 30%;">
                         獎助生月支領金額人數
                     </th>
-                    <th id="@sWCAG_Thesis" class="text-center" colspan="6" style="vertical-align:middle">
+                    <th id="@sWCAG_Thesis" class="text-center" colspan="6" style="vertical-align: middle; width: 30%;">
                         勞僱型學生兼任助理月支領金額人數
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_3K)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        月領3,000元以下
+                        @*@Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_3K)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_6K)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%; ">
+                        月領3,001~<br>6,000元以下
+                        @*@Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_6K)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_9K)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        月領6,001~<br>9,000元以下
+                        @*@Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_9K)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_9K_A_HALF)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        月領9,001~<br>基本工資一半以下
+                        @*@Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_9K_A_HALF)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_BASE_A_HALF)
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.AWARD_COLLAR_BASE)
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_3K)
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_6K)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        月領3,001~<br>6,000元以下
+                        @*@Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_6K)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_9K)
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        月領6,001~<br>9,000元以下
+                        @*@Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_9K)*@
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
+                        
                         @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_9K_A_HALF)
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_BASE_A_HALF)
                     </th>
-                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ThesisNumber" headers="@sWCAG_Thesis" class="text-center" style="vertical-align: middle; width: 5%;">
                         @Html.DisplayNameFor(model => model.Entity.LABOR_COLLAR_BASE)
                     </th>
 

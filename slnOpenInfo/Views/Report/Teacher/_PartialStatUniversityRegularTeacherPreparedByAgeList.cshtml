@@ -66,71 +66,68 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align: middle; width: 5%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align: middle; width: 5% ">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align: middle; width:7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 12%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 7% ">
                         @Html.DisplayNameFor(model => model.Entity.OFFICIAL_POST)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 11%">
                         @Html.DisplayNameFor(model => model.Entity.AGE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 5% ">
                         @Html.DisplayNameFor(model => model.Entity.TOTAL)
                     </th>
-                    <th id="@sWCAG_Full" class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Full" class="text-center " colspan="13" style="vertical-align:middle; width: 30%">
                         專任教師數
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle; width: 12%">
                         一般教師
                     </th>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align: middle; width: 12%">
                         專案教學人員
                     </th>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="4" style="vertical-align: middle; width: 14%">
                         專業技術人員及教師
                     </th>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " rowspan="2" style="vertical-align:middle">
-                        其他教師
+                    <th id="@sWCAG_OverAsstProf" class="text-center " rowspan="2" style="vertical-align:middle; width: 4%">
+                        其<br>他<br>教<br>師
                     </th>
 
                 </tr>
                 <tr>
-                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
-                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
-                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">教<br>授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">副<br>教<br>授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 3.5%">
+                        助<br>理<br>教<br>授
                     </th>
-                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align: middle; width: 3.5%">講<br>師</th>
 
-                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
-                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
-                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">教<br>授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">副<br>教<br>授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align: middle; width: 3.5%">
+                        助<br>理<br>教<br>授
                     </th>
-                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align: middle; width: 3.5%">講<br>師</th>
 
 
-                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
-                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
-                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">教<br>授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 4%">副<br>教<br>授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align: middle; width: 3.5%">
+                        助<br>理<br>教<br>授
                     </th>
-                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width: 3.5%">講<br>師</th>
                 </tr>
 
             </thead>

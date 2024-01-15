@@ -48,22 +48,22 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align: middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align: middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle; width: 6%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_TeacherType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_TeacherType" class="text-center" rowspan="3" style="vertical-align:middle; width: 9%">
                         @Html.DisplayNameFor(model => model.Entity.TEACHER_TYPE)
                     </th>
-                    <th id="@sWCAG_Pay" class="text-center " colspan="8" style="vertical-align:middle">
+                    <th id="@sWCAG_Pay" class="text-center " colspan="8" style="vertical-align: middle; width:60%">
                         編制外專任教師支給數額情形(單位：元)
                     </th>
                 </tr>
@@ -82,37 +82,29 @@
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_PayProfAvg" headers="@sWCAG_Pay @sWCAG_PayProf" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_PayProfAvg" headers="@sWCAG_Pay @sWCAG_PayProf" class="text-center " style="vertical-align: middle; width: 7%">
                         平均支給數額
                     </th>
-                    <th id="@sWCAG_PayProfRate" headers="@sWCAG_Pay @sWCAG_PayProf" class="text-center " style="vertical-align:middle">
-                        與公立學校<br />
-                        支給數額相較<br />
-                        之比率(%)
+                    <th id="@sWCAG_PayProfRate" headers="@sWCAG_Pay @sWCAG_PayProf" class="text-center " style="vertical-align:middle; width: 8%">
+                        與公立學校支給數額相較之比率(%)
                     </th>
-                    <th id="@sWCAG_PayAPAvg" headers="@sWCAG_Pay @sWCAG_PayAP" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_PayAPAvg" headers="@sWCAG_Pay @sWCAG_PayAP" class="text-center " style="vertical-align:middle; width: 7%">
                         平均支給數額
                     </th>
-                    <th id="@sWCAG_PayAPRate" headers="@sWCAG_Pay @sWCAG_PayAP" class="text-center " style="vertical-align:middle">
-                        與公立學校<br />
-                        支給數額相較<br />
-                        之比率(%)
+                    <th id="@sWCAG_PayAPRate" headers="@sWCAG_Pay @sWCAG_PayAP" class="text-center " style="vertical-align:middle; width: 8%">
+                        與公立學校支給數額相較之比率(%)
                     </th>
-                    <th id="@sWCAG_PayAsstProfAvg" headers="@sWCAG_Pay @sWCAG_PayAsstProf" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_PayAsstProfAvg" headers="@sWCAG_Pay @sWCAG_PayAsstProf" class="text-center " style="vertical-align:middle; width: 7%">
                         平均支給數額
                     </th>
-                    <th id="@sWCAG_PayAsstProfRate" headers="@sWCAG_Pay @sWCAG_PayAsstProf" class="text-center " style="vertical-align:middle">
-                        與公立學校<br />
-                        支給數額相較<br />
-                        之比率(%)
+                    <th id="@sWCAG_PayAsstProfRate" headers="@sWCAG_Pay @sWCAG_PayAsstProf" class="text-center " style="vertical-align:middle; width: 8%">
+                        與公立學校支給數額相較之比率(%)
                     </th>
-                    <th id="@sWCAG_PayLecturerAvg" headers="@sWCAG_Pay @sWCAG_PayLecturer" class="text-center " style="vertical-align:middle">
+                    <th id="@sWCAG_PayLecturerAvg" headers="@sWCAG_Pay @sWCAG_PayLecturer" class="text-center " style="vertical-align:middle; width: 7%">
                         平均支給數額
                     </th>
-                    <th id="@sWCAG_PayLecturerRate" headers="@sWCAG_Pay @sWCAG_PayLecturer" class="text-center " style="vertical-align:middle">
-                        與公立學校<br />
-                        支給數額相較<br />
-                        之比率(%)
+                    <th id="@sWCAG_PayLecturerRate" headers="@sWCAG_Pay @sWCAG_PayLecturer" class="text-center " style="vertical-align:middle; width: 8%">
+                        與公立學校支給數額相較之比率(%)
                     </th>
                 </tr>
             </thead>

@@ -55,22 +55,22 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align: middle; width: 6%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align: middle; width: 6% ">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align: middle; width: 7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle; width: 15%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_Unit" class="text-center styleDepName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Unit" class="text-center styleDepName" rowspan="3" style="vertical-align:middle; width: 15%">
                         單位名稱
                     </th>
-                    <th id="@sWCAG_Foreign" class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Foreign" class="text-center " colspan="13" style="vertical-align:middle;width:40%">
                         外籍專任教師數
                     </th>
                 </tr>
@@ -83,43 +83,43 @@
                     <th id="@sWCAG_ForeignOthers" headers="@sWCAG_Foreign" class="text-center" colspan="2" style="vertical-align:middle">其他教師</th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_ForeignTeacherTotal" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
+                    <th id="@sWCAG_ForeignTeacherTotal" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher" style="width: 4%">
                         總計
                     </th>
-                    <th id="@sWCAG_ForeignTeacherMale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
+                    <th id="@sWCAG_ForeignTeacherMale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignTeacherFemale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher">
+                    <th id="@sWCAG_ForeignTeacherFemale" headers="@sWCAG_Foreign @sWCAG_ForeignTeacher" style="width: 3%">
                         女
                     </th>
-                    <th id="@sWCAG_ForeignProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignProf">
+                    <th id="@sWCAG_ForeignProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignProf" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignProf">
+                    <th id="@sWCAG_ForeignProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignProf" style="width: 3%">
                         女
                     </th>
-                    <th id="@sWCAG_ForeignAPMale" headers="@sWCAG_Foreign @sWCAG_ForeignAP">
+                    <th id="@sWCAG_ForeignAPMale" headers="@sWCAG_Foreign @sWCAG_ForeignAP" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignAPFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAP">
+                    <th id="@sWCAG_ForeignAPFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAP" style="width: 3%">
                         女
                     </th>
-                    <th id="@sWCAG_ForeignAsstProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf">
+                    <th id="@sWCAG_ForeignAsstProfMale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignAsstProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf">
+                    <th id="@sWCAG_ForeignAsstProfFemale" headers="@sWCAG_Foreign @sWCAG_ForeignAsstProf" style="width: 3%">
                         女
                     </th>
-                    <th id="@sWCAG_ForeignLecturerMale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer">
+                    <th id="@sWCAG_ForeignLecturerMale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignLecturerFemale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer">
+                    <th id="@sWCAG_ForeignLecturerFemale" headers="@sWCAG_Foreign @sWCAG_ForeignLecturer" style="width: 3%">
                         女
                     </th>
-                    <th id="@sWCAG_ForeignOthersMale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers">
+                    <th id="@sWCAG_ForeignOthersMale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers" style="width: 3%">
                         男
                     </th>
-                    <th id="@sWCAG_ForeignOthersFemale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers">
+                    <th id="@sWCAG_ForeignOthersFemale" headers="@sWCAG_Foreign @sWCAG_ForeignOthers" style="width: 3%">
                         女
                     </th>
                 </tr>

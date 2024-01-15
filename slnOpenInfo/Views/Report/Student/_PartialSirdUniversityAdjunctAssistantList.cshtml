@@ -42,23 +42,24 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle;width:50px">
+                    <th id="@sWCAG_Year" class="text-center" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType"  class="text-center" style="vertical-align:middle;width:60px">
+                    <th id="@sWCAG_BuildType" class="text-center" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" style="vertical-align:middle;width:100px">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" style="vertical-align:middle;width:9%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle;width:200px">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle;width:35%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_Current" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.AWARD_STUDENTS)
+                        獎助生人數<br>(含研究獎助生、附服務負擔助學生)
                     </th>
-                    <th id="@sWCAG_Current"  class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.LABOR_STUDENTS)
+                    <th id="@sWCAG_Current" class="text-center" style="vertical-align:middle">
+                        勞僱型學生兼任助理人數<br>(含研究助理、教學助理、工讀生)
+
                     </th>
                 </tr>               
             </thead>

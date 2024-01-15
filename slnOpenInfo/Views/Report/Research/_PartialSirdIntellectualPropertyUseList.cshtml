@@ -40,24 +40,24 @@
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
-                <tr role="row valign">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align: middle; width: 5%">
                         年度
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align: middle; width: 6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle; width: 7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_Fund" class="text-center" colspan="4" style="vertical-align:middle">
+                    <th id="@sWCAG_Fund" class="text-center" colspan="4" style="vertical-align: middle; width: 40%">
                         須繳交科發基金之金額(單位：元)
                     </th>
-                    <th id="@sWCAG_NonTotal" class="text-center" rowspan="2" style="vertical-align:middle">
-                        不須繳交科發基金之金額(單位：元)
+                    <th id="@sWCAG_NonTotal" class="text-center" rowspan="2" style="vertical-align:middle; width: 15%">
+                        不須繳交科發基金<br>之金額(單位：元)
                     </th>
                 </tr>
                 <tr>
@@ -111,7 +111,7 @@
                                 <td headers="@sWCAG_Fund @sWCAG_ResearchTotal" class="text-right">
                                     @string.Format("{0:#,##0.#####}", item.Research_Total)
                                 </td>
-                                <td headers="@sWCAG_Fund @sWCAG_OtherTotal" class="text-right">
+                                <td headers="@sWCAG_Fund @sWCAG_OtherTotal" class="text-right" >
                                     @string.Format("{0:#,##0.#####}", item.Other_Total)
                                 </td>
                                 <td headers="@sWCAG_NonTotal" class="text-right">

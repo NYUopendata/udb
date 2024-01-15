@@ -66,37 +66,36 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle; width:6%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle; width:6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle; width:9%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align: middle; width:25%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle; width:6%">
                         @Html.DisplayNameFor(model => model.Entity.TEACH_TYPE)
                     </th>
                 
-                    <th id="@sWCAG_Full" class="text-center " colspan="5" style="vertical-align:middle">
+                    <th id="@sWCAG_Full" class="text-center " colspan="5" style="vertical-align: middle; width: 40%">
                         鐘點費支給數額適用日期及金額(單位：元)
                     </th>
                 </tr>             
                 <tr>
-                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align: middle; min-width: 80px ">
                         @Html.DisplayNameFor(model => model.Entity.DATE)
                     </th>
-                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">教授</th>
-                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">副教授</th>
-                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                    <th id="@sWCAG_FullProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width:6%">教授</th>
+                    <th id="@sWCAG_FullAP" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width:6%">副教授</th>
+                    <th id="@sWCAG_FullAsstProf" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width:6%">
+                        助理教授
                     </th>
-                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle">講師</th>
+                    <th id="@sWCAG_FullLecturer" headers="@sWCAG_Full" class="text-center" style="vertical-align:middle; width:6%">講師</th>
                 </tr>
 
             </thead>

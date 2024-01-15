@@ -62,30 +62,26 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align: middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="2" style="vertical-align:middle; width: 7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle; width: 12%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle">
-                        學制班別(日間)
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle; width: 8.5%">
+                        學制班別<br>(日間)
                     </th>
-                    <th id="@sWCAG_Nation" class="text-center" rowspan="2" style="vertical-align:middle">
-                        國家<br />
-                        (地區)別<br />
-                        (108.12新增)
+                    <th id="@sWCAG_Nation" class="text-center" rowspan="2" style="vertical-align:middle; width: 7%">
+                        國家(地區)別(108.12新增)
                     </th>
-                    <th id="@sWCAG_Area" class="text-center" rowspan="2" style="vertical-align:middle">
-                        國家<br />
-                        (地區)區域別<br />
-                        (108.12新增)
+                    <th id="@sWCAG_Area" class="text-center" rowspan="2" style="vertical-align:middle; width: 7%">
+                        國家(地區)區域別(108.12新增)
                     </th>
                     <th id="@sWCAG_All" class="text-center" colspan="3" style="vertical-align:middle">
                         畢業境外<br />
@@ -107,7 +103,7 @@
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_AllTotal" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_AllTotal" headers="@sWCAG_All" class="text-center" style="vertical-align:middle; width: 3%">
                         @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
                     </th>
                     <th id="@sWCAG_AllMale" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
@@ -116,7 +112,7 @@
                     <th id="@sWCAG_AllFemale" headers="@sWCAG_All" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
                     </th>
-                    <th id="@sWCAG_ForeignTotal" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ForeignTotal" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle; width: 3%">
                         @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
                     </th>
                     <th id="@sWCAG_ForeignMale" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
@@ -125,7 +121,7 @@
                     <th id="@sWCAG_ForeignFemale" headers="@sWCAG_Foreign" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
                     </th>
-                    <th id="@sWCAG_OverseasTotal" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_OverseasTotal" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle; width: 3%">
                         @Html.DisplayNameFor(model => model.Entity.D_11_COUNT)
                     </th>
                     <th id="@sWCAG_OverseasMale" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
@@ -134,7 +130,7 @@
                     <th id="@sWCAG_OverseasFemale" headers="@sWCAG_Overseas" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_13_COUNT)
                     </th>
-                    <th id="@sWCAG_HongKongTotal" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_HongKongTotal" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle; width: 3%">
                         @Html.DisplayNameFor(model => model.Entity.D_14_COUNT)
                     </th>
                     <th id="@sWCAG_HongKongMale" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
@@ -143,7 +139,7 @@
                     <th id="@sWCAG_HongKongFemale" headers="@sWCAG_HongKong" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.D_16_COUNT)
                     </th>
-                    <th id="@sWCAG_ChinaTotal" headers="@sWCAG_China" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ChinaTotal" headers="@sWCAG_China" class="text-center" style="vertical-align:middle; width: 3%">
                         @Html.DisplayNameFor(model => model.Entity.D_17_COUNT)
                     </th>
                     <th id="@sWCAG_ChinaMale" headers="@sWCAG_China" class="text-center" style="vertical-align:middle">

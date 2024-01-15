@@ -42,41 +42,41 @@
     <div class="table-responsive">
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
-                <tr role="row valign">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
+                <tr role="row">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle;width:4%">
                         年度
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center w120px" rowspan="2" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_TeacherCount" rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                    <th id="@sWCAG_TeacherCount" rowspan="2" class="col-sm-1" style="vertical-align:middle;width:8%">
                         @Html.DisplayNameFor(model => model.Entity.D_5_COUNT)
                     </th>
                     <th id="@sWCAG_ProjectFunding" class="text-center" colspan="4" style="vertical-align:middle">
                         學校承接「產學合作」計畫經費(單位：元)
                     </th>
-                    <th id="@sWCAG_TeacherAvgTotalFunds" rowspan="2" class="col-sm-1" style="vertical-align:middle">
+                    <th id="@sWCAG_TeacherAvgTotalFunds" rowspan="2" class="col-sm-1" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT)
                     </th>
                 </tr>
                 <tr>
 
-                    <th id="@sWCAG_Subttotal" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_Subttotal" headers="@sWCAG_ProjectFunding" class="text-center" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.D_6_COUNT)
                     </th>
-                    <th id="@sWCAG_Government" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_Government" headers="@sWCAG_ProjectFunding" class="text-center" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.D_7_COUNT)
                     </th>
-                    <th id="@sWCAG_Enterprise" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_Enterprise" headers="@sWCAG_ProjectFunding" class="text-center" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
                     </th>
-                    <th id="@sWCAG_Other" headers="@sWCAG_ProjectFunding" class="text-center">
+                    <th id="@sWCAG_Other" headers="@sWCAG_ProjectFunding" class="text-center" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
                 </tr>

@@ -63,103 +63,100 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align: middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align: middle;width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle;width: 7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_Part" class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Part" class="text-center" colspan="13" style="vertical-align: middle; width: 50%">
                         兼任教師數
                     </th>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center" colspan="3" rowspan="2" style="vertical-align: middle; width: 12%">
                         兼任助理教授<br />
                         以上人數
                     </th>
-                    <th id="@sWCAG_OverLecturer" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverLecturer" class="text-center" colspan="3" rowspan="2" style="vertical-align: middle; width: 12% ">
                         兼任講師<br />
                         以上人數
                     </th>
                 </tr>
                 <tr>
                     <th id="@sWCAG_PartTeacher" headers="@sWCAG_Part" class="text-center" colspan="3" style="vertical-align:middle">
-                        教師<br />
-                        總數
+                        教師總數
                     </th>
                     <th id="@sWCAG_PartProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">教授</th>
                     <th id="@sWCAG_PartAP" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
                     <th id="@sWCAG_PartAsstProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                        助理教授
                     </th>
                     <th id="@sWCAG_PartLecturer" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">講師</th>
                     <th id="@sWCAG_PartOthers" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
-                        其他<br />
-                        教師
+                        其他教師
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_PartTeacherTotal" headers="@sWCAG_Part @sWCAG_PartTeacher">
+                    <th id="@sWCAG_PartTeacherTotal" class="text-center" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         總計
                     </th>
-                    <th id="@sWCAG_PartTeacherMale" headers="@sWCAG_Part @sWCAG_PartTeacher">
+                    <th id="@sWCAG_PartTeacherMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         男
                     </th>
-                    <th id="@sWCAG_PartTeacherFemale" headers="@sWCAG_Part @sWCAG_PartTeacher">
+                    <th id="@sWCAG_PartTeacherFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartTeacher">
                         女
                     </th>
-                    <th id="@sWCAG_PartProfMale" headers="@sWCAG_Part @sWCAG_PartProf">
+                    <th id="@sWCAG_PartProfMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartProf">
                         男
                     </th>
-                    <th id="@sWCAG_PartProfFemale" headers="@sWCAG_Part @sWCAG_PartProf">
+                    <th id="@sWCAG_PartProfFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartProf">
                         女
                     </th>
-                    <th id="@sWCAG_PartAPMale" headers="@sWCAG_Part @sWCAG_PartAP">
+                    <th id="@sWCAG_PartAPMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartAP">
                         男
                     </th>
-                    <th id="@sWCAG_PartAPFemale" headers="@sWCAG_Part @sWCAG_PartAP">
+                    <th id="@sWCAG_PartAPFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartAP">
                         女
                     </th>
-                    <th id="@sWCAG_PartAsstProfMale" headers="@sWCAG_Part @sWCAG_PartAsstProf">
+                    <th id="@sWCAG_PartAsstProfMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartAsstProf">
                         男
                     </th>
-                    <th id="@sWCAG_PartAsstProfFemale" headers="@sWCAG_Part @sWCAG_PartAsstProf">
+                    <th id="@sWCAG_PartAsstProfFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartAsstProf">
                         女
                     </th>
-                    <th id="@sWCAG_PartLecturerMale" headers="@sWCAG_Part @sWCAG_PartLecturer">
+                    <th id="@sWCAG_PartLecturerMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartLecturer">
                         男
                     </th>
-                    <th id="@sWCAG_PartLecturerFemale" headers="@sWCAG_Part @sWCAG_PartLecturer">
+                    <th id="@sWCAG_PartLecturerFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartLecturer">
                         女
                     </th>
-                    <th id="@sWCAG_PartOthersMale" headers="@sWCAG_Part @sWCAG_PartOthers">
+                    <th id="@sWCAG_PartOthersMale" class="text-center" headers="@sWCAG_Part @sWCAG_PartOthers">
                         男
                     </th>
-                    <th id="@sWCAG_PartOthersFemale" headers="@sWCAG_Part @sWCAG_PartOthers">
+                    <th id="@sWCAG_PartOthersFemale" class="text-center" headers="@sWCAG_Part @sWCAG_PartOthers">
                         女
                     </th>
-                    <th id="@sWCAG_OverAsstProfTotal" headers="@sWCAG_OverAsstProf">
+                    <th id="@sWCAG_OverAsstProfTotal" class="text-center" headers="@sWCAG_OverAsstProf">
                         總計
                     </th>
-                    <th id="@sWCAG_OverAsstProfMale" headers="@sWCAG_OverAsstProf">
+                    <th id="@sWCAG_OverAsstProfMale" class="text-center" headers="@sWCAG_OverAsstProf">
                         男
                     </th>
-                    <th id="@sWCAG_OverAsstProfFemale" headers="@sWCAG_OverAsstProf">
+                    <th id="@sWCAG_OverAsstProfFemale" class="text-center" headers="@sWCAG_OverAsstProf">
                         女
                     </th>
-                    <th id="@sWCAG_OverLecturerTotal" headers="@sWCAG_OverLecturer">
+                    <th id="@sWCAG_OverLecturerTotal" class="text-center" headers="@sWCAG_OverLecturer">
                         總計
                     </th>
-                    <th id="@sWCAG_OverLecturerMale" headers="@sWCAG_OverLecturer">
+                    <th id="@sWCAG_OverLecturerMale" class="text-center" headers="@sWCAG_OverLecturer">
                         男
                     </th>
-                    <th id="@sWCAG_OverLecturerFemale" headers="@sWCAG_OverLecturer">
+                    <th id="@sWCAG_OverLecturerFemale" class="text-center" headers="@sWCAG_OverLecturer">
                         女
                     </th>
                 </tr>

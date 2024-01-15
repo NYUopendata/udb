@@ -59,10 +59,11 @@
                     <th id="@sWCAG_Year" class="text-center" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="2" style="vertical-align:middle;width: 4%;">
+                        設<br>立<br>別
+                        @*@Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)*@
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="2" style="vertical-align:middle;width: 4%;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
                     <th id="@sWCAG_UniversityName" class="text-center" rowspan="2" style="vertical-align: middle; min-width: 100px;">
@@ -71,7 +72,7 @@
                     <th id="@sWCAG_IscedName" class="text-center" rowspan="2" style="vertical-align: middle; min-width: 100px;">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="2" style="vertical-align:middle;width: 9%;">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
                     <th id="@sWCAG_Gender" class="text-center" rowspan="2" style="vertical-align:middle">
@@ -127,8 +128,9 @@
                     <th id="@sWCAG_Exam" headers="@sWCAG_Exam" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.EXAM)
                     </th>
-                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.OVERDUE)
+                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle;">
+                        @*@Html.DisplayNameFor(model => model.Entity.OVERDUE)*@
+                        因逾<br>期未<br>註冊<br>、繳<br>費、<br>選課
                     </th>
                     <th id="@sWCAG_Others" headers="@sWCAG_Others" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.OTHER)

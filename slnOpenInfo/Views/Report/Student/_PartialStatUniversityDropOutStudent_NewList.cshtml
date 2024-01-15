@@ -61,28 +61,28 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle; width: 2%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" rowspan="3" style="vertical-align:middle; width: 2%">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle; width: 4%">
+                        設<br>立<br>別
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle; width: 7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; min-width: 100px;">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align: middle; width: 10%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_EduSystem" class="text-center" rowspan="3" style="vertical-align: middle; width: 9%">
                         @Html.DisplayNameFor(model => model.Entity.HEIP_SYSTEM_NAME)
                     </th>
-                    <th id="@sWCAG_Gender" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Gender" class="text-center" rowspan="3" style="vertical-align:middle; width: 2%">
                         @Html.DisplayNameFor(model => model.Entity.GENDER_NAME)
                     </th>
-                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_StudentCount" class="text-center" rowspan="3" style="vertical-align:middle; width: 6%">
                         在學學生數
                     </th>
                     <th id="@sWCAG_DropOut" class="text-center" colspan="15" style="vertical-align:middle">
@@ -107,7 +107,7 @@
                         @Html.DisplayNameFor(model => model.Entity.STU_SUBTOTAL)
                     </th>
 
-                    <th id="@sWCAG_Expect" headers="@sWCAG_Expect" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Expect" headers="@sWCAG_Expect" class="text-center" style="vertical-align:middle; width: 4.5%">
                         @Html.DisplayNameFor(model => model.Entity.EXPECT)
                     </th>
 
@@ -122,14 +122,15 @@
                         @Html.DisplayNameFor(model => model.Entity.INJURIES)
                     </th>
                     <th id="@sWCAG_SuspendEconomic" headers="@sWCAG_SuspendEconomic" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.ECONOMY)
+                        @*@Html.DisplayNameFor(model => model.Entity.ECONOMY)*@
+                        經<br>濟<br>困<br>難
                     </th>
 
                     <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.WORK)
                     </th>
 
-                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Work" headers="@sWCAG_Work" class="text-center" style="vertical-align:middle; width: 2%">
                         @Html.DisplayNameFor(model => model.Entity.STU_OTHER)
                     </th>
 
@@ -137,24 +138,24 @@
                         @Html.DisplayNameFor(model => model.Entity.SCH_SUBTOTAL)
                     </th>
 
-                    <th id="@sWCAG_Studies" headers="@sWCAG_Studies" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Studies" headers="@sWCAG_Studies" class="text-center" style="vertical-align:middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.STUDIES)
                     </th>
 
-                    <th id="@sWCAG_Conduct" headers="@sWCAG_Conduct" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Conduct" headers="@sWCAG_Conduct" class="text-center" style="vertical-align:middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.CONDUCT)
                     </th>
 
-                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Overdue" headers="@sWCAG_Overdue" class="text-center" style="vertical-align:middle; width: 2%">
                         @Html.DisplayNameFor(model => model.Entity.OVERDUE)
                     </th>
 
 
-                    <th id="@sWCAG_Resumed" headers="@sWCAG_Resumed" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_Resumed" headers="@sWCAG_Resumed" class="text-center" style="vertical-align:middle; width: 4%">
                         @Html.DisplayNameFor(model => model.Entity.RESUMED)
                     </th>
 
-                    <th id="@sWCAG_SchOther" headers="@sWCAG_SchOther" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_SchOther" headers="@sWCAG_SchOther" class="text-center" style="vertical-align:middle; width: 4.5%">
                         @Html.DisplayNameFor(model => model.Entity.SCH_OTHER)
                     </th>
                 </tr>

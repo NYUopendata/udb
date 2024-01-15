@@ -46,36 +46,36 @@
                     <th id="@sWCAG_Year" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" width="4%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
                     <th id="@sWCAG_BuildType" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" width="9%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center" width="10%" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" width="25%" rowspan="2" style="vertical-align:middle">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center" width="11%" rowspan="2" style="vertical-align:middle">
-                        學制班別(日間)
+                    <th id="@sWCAG_EduSystem" class="text-center" width="9%" rowspan="2" style="vertical-align:middle">
+                        學制班別<br>(日間)
                     </th>
-                    <th id="@sWCAG_Category" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Category" class="text-center" width="7%" rowspan="2" style="vertical-align:middle">
                         科目類別
                     </th>
                     <th id="@sWCAG_Compulsory" class="text-center" width="6%" rowspan="2" style="vertical-align:middle">
                         必選修
                     </th>
-                    <th id="@sWCAG_SemesterCount" class="text-center col-sm-1" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_SemesterCount" class="text-center" width="7%" rowspan="2" style="vertical-align:middle">
                         每學期課程開課數
                     </th>
-                    <th id="@sWCAG_Courses" class="text-center " colspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_Courses" class="text-center" colspan="2" style="vertical-align:middle" width="20%">
                         課程數
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_Low200" headers="@sWCAG_Courses" class="text-center">
+                    <th id="@sWCAG_Low200" headers="@sWCAG_Courses" class="text-center"  ;width:4%>
                         上課人數達<br />
                         100至199人
                     </th>
@@ -117,10 +117,10 @@
                                 <td headers="@sWCAG_EduSystem" class="text-left">
                                     @Html.DisplayFor(modelItem => item.HEIP_SYSTEM_NAME)
                                 </td>
-                                <td headers="@sWCAG_Category" class="text-right">
+                                <td headers="@sWCAG_Category" class="text-left">
                                     @Html.DisplayFor(modelItem => item.D_5_COUNT)
                                 </td>
-                                <td headers="@sWCAG_Compulsory" class="text-right">
+                                <td headers="@sWCAG_Compulsory" class="text-left">
                                     @Html.DisplayFor(modelItem => item.D_6_COUNT)
                                 </td>
                                 <td headers="@sWCAG_SemesterCount" class="text-right">

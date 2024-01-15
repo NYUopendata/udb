@@ -64,48 +64,46 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle;width:6%">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle;width:7%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle;width:10%">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_Unit" class="text-center styleDepName" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Unit" class="text-center" rowspan="3" style="vertical-align:middle;width:10%">
                         單位名稱
                     </th>
-                    <th id="@sWCAG_Part" class="text-center " colspan="13" style="vertical-align:middle">
+                    <th id="@sWCAG_Part" class="text-center " colspan="13" style="vertical-align:middle;width:40%">
                         兼任教師數
                     </th>
-                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverAsstProf" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle;width:10%">
                         兼任助理教授<br />
                         以上人數
                     </th>
-                    <th id="@sWCAG_OverLecturer" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle">
+                    <th id="@sWCAG_OverLecturer" class="text-center " colspan="3" rowspan="2" style="vertical-align:middle;width:10%">
                         兼任講師<br />
                         以上人數
                     </th>
                 </tr>
                 <tr>
                     <th id="@sWCAG_PartTeacher" headers="@sWCAG_Part" class="text-center" colspan="3" style="vertical-align:middle">
-                        教師<br />
-                        總數
+                        教師總數
                     </th>
                     <th id="@sWCAG_PartProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">教授</th>
                     <th id="@sWCAG_PartAP" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">副教授</th>
                     <th id="@sWCAG_PartAsstProf" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
-                        助理<br />
-                        教授
+                        助理教授
+
                     </th>
                     <th id="@sWCAG_PartLecturer" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">講師</th>
                     <th id="@sWCAG_PartOthers" headers="@sWCAG_Part" class="text-center" colspan="2" style="vertical-align:middle">
-                        其他<br />
-                        教師
+                        其他教師
                     </th>
                 </tr>
                 <tr>

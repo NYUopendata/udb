@@ -47,34 +47,34 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Year" class="text-center" rowspan="3" style="vertical-align:middle;width: 4%;">
                         @Html.DisplayNameFor(model => model.Entity.YEAR)
                     </th>
-                    <th id="@sWCAG_Semester" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Semester" class="text-center" rowspan="3" style="vertical-align:middle;width: 4%;">
                         @Html.DisplayNameFor(model => model.Entity.SEMESTER)
                     </th>
-                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_BuildType" class="text-center" rowspan="3" style="vertical-align:middle;width: 4%;">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityType" class="text-center styleUniversityType" rowspan="3" style="vertical-align:middle" width="80">
+                    <th id="@sWCAG_UniversityType" class="text-center" rowspan="3" style="vertical-align:middle;width: 6%;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center styleUniversityName" rowspan="3" style="vertical-align:middle" width="120">
+                    <th id="@sWCAG_UniversityName" class="text-center" rowspan="3" style="vertical-align:middle;width: 10%;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
-                    <th id="@sWCAG_IscedName" class="text-center styleDepName" rowspan="3" style="vertical-align:middle" width="120">
+                    <th id="@sWCAG_IscedName" class="text-center styleDepName" rowspan="3" style="vertical-align:middle;width: 10%;">
                         @Html.DisplayNameFor(model => model.Entity.ISCED_NAME)
                     </th>
-                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="3" style="vertical-align:middle">
-                        學制班別(日間)
+                    <th id="@sWCAG_EduSystem" class="text-center styleEduSystem" rowspan="3" style="vertical-align:middle;width: 7.5%;">
+                        學制班別<br>(日間)
                     </th>
-                    <th id="@sWCAG_Nation" class="text-center" rowspan="3" style="vertical-align:middle">
-                        進修交流國家<br />
+                    <th id="@sWCAG_Nation" class="text-center" rowspan="3" style="vertical-align:middle;width:8%;">
+                        進修交流國家
                         (地區)別<br>
                     </th>
-                    <th id="@sWCAG_Area" class="text-center" rowspan="3" style="vertical-align:middle">
-                        進修交流國家(地區)<br />
-                        區域別
+                    <th id="@sWCAG_Area" class="text-center" rowspan="3" style="vertical-align:middle;width:8%;">
+                        進修交流國家(地區)區域別
+
                     </th>
                     <th id="@sWCAG_Exchange" class="text-center" colspan="6" style="vertical-align:middle">
                         本國學生出國進修交流
@@ -82,31 +82,29 @@
                 </tr>
                 <tr>
                     <th id="@sWCAG_ExchangeAtLeastOne" headers="@sWCAG_Exchange" class="text-center" colspan="3" style="vertical-align:middle">
-                        至少1學期(修讀學分)以上<br />
-                        人數
+                        至少1學期(修讀學分)以上人數
                     </th>
                     <th id="@sWCAG_ExchangeBelowOne" headers="@sWCAG_Exchange" class="text-center" colspan="3" style="vertical-align:middle">
-                        未滿1學期(修讀學分)<br />
-                        人數
+                        未滿1學期(修讀學分)人數
                     </th>
                 </tr>
                 <tr>
-                    <th id="@sWCAG_ExchangeAtLeastOneTotal" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeAtLeastOneTotal" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align:middle;width: 4%;">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT) @*小計model有錯位*@
                     </th>
-                    <th id="@sWCAG_ExchangeAtLeastOneMale" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeAtLeastOneMale" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align: middle; width: 4%; ">
                         @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
                     </th>
-                    <th id="@sWCAG_ExchangeAtLeastOneFemale" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeAtLeastOneFemale" headers="@sWCAG_Exchange @sWCAG_ExchangeAtLeastOne" class="text-center" style="vertical-align: middle; width: 4%; ">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
-                    <th id="@sWCAG_ExchangeBelowOneTotal" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeBelowOneTotal" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align: middle; width: 4%; ">
                         @Html.DisplayNameFor(model => model.Entity.D_10_COUNT) @*小計model有錯位*@
                     </th>
-                    <th id="@sWCAG_ExchangeBelowOneMale" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeBelowOneMale" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align: middle; width: 4%; ">
                         @Html.DisplayNameFor(model => model.Entity.D_8_COUNT)
                     </th>
-                    <th id="@sWCAG_ExchangeBelowOneFemale" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align:middle">
+                    <th id="@sWCAG_ExchangeBelowOneFemale" headers="@sWCAG_Exchange @sWCAG_ExchangeBelowOne" class="text-center" style="vertical-align: middle; width: 4%; ">
                         @Html.DisplayNameFor(model => model.Entity.D_9_COUNT)
                     </th>
                 </tr>
