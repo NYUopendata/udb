@@ -64,11 +64,12 @@
                     </th>
                 </tr>
                 <tr>
-                    @{int Year = 111;
+                    @{int Year = 112;
                         if (Model.DataList != null && Model.DataList.Count() > 0)
                         {
                             Year = Model.DataList.ToList().FirstOrDefault().YEAR;
                         }
+
                     }
                     <th id="@sWCAG_CountCurrent" headers="@sWCAG_Count" class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year)    </th>
                     <th id="@sWCAG_CountNearly1" headers="@sWCAG_Count" class="text-center" style="vertical-align:middle">@string.Format("{0}學年度", Year - 1)  </th>

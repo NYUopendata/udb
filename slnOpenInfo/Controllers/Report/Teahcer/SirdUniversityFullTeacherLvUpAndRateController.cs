@@ -61,11 +61,13 @@ namespace OpenData.Controllers.Report.Teahcer
             var promotionType = new SelectList(new List<SelectListItem>()
             {
                 new SelectListItem {    Text ="專門著作", Value="AcademicWork" },
-                new SelectListItem {    Text ="教學實務(技術報告)", Value="Pedagogical" },
+                new SelectListItem {    Text ="專門著作(學術)", Value="AcademicWork-Academic" },
+                new SelectListItem {    Text ="專門著作(教學實踐研究)", Value="AcademicWork-PedagogicalPractice" },
+                new SelectListItem {    Text ="教學實踐研究(技術報告)", Value="Pedagogical" },
                 new SelectListItem {    Text ="學位論文(文憑送審)", Value="Thesis" },
-                new SelectListItem {    Text ="應用科技(技術報告)", Value="AppliedTech" },
-                new SelectListItem {    Text ="藝術作品(作品及成就)", Value="ArtWork" },
-                new SelectListItem {    Text ="體育成就(作品及成就)", Value="Sports" },
+                new SelectListItem {    Text ="技術研發(技術報告)", Value="AppliedTech" },
+                new SelectListItem {    Text ="文藝創作展演(作品及成就)", Value="ArtWork" },
+                new SelectListItem {    Text ="體育競賽(作品及成就)", Value="Sports" },
             }, "Value", "Text");
             ViewBag.PromotionType = promotionType;
 
