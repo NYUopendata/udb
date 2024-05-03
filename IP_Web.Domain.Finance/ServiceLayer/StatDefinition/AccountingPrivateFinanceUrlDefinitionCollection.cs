@@ -24,7 +24,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"財務報表公告網址：","係指學校財務報表公告網址。"),
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"備註 ：",$"資料更新時間{GetFinUrlUpdateTime()}。" ),
+                new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "備註：","")
+
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.中州學校財團法人中州科技大學及和春技術學院分別於112年7月31日及112年5月10日停辦，該兩校網站已關閉。")
+                .AddSubDefinition(14,DefinitionNodeType.Sub,"2.台灣首府大學於112年7月31日停辦；大同技術學院、明道大學、環球科技大學及東方設計大學4校於113年7月31日停辦。"),
+
+                //new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"備註 ：",$"資料更新時間{GetFinUrlUpdateTime()}。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

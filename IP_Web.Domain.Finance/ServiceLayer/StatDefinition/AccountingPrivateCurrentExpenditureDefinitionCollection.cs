@@ -27,8 +27,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「千元」為統計單位。"),
               
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "備註：","")
-                 .AddSubDefinition(10,DefinitionNodeType.Sub,"1. 本表之各項金額數據以新臺幣「千元」為統計單位。")
-                 .AddSubDefinition(12,DefinitionNodeType.Sub,"2. 110學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮學校財團法人南榮科技大學、稻江科技暨管理學院、臺灣觀光學院等5校及110學年度決算尚未報送本部備查學校：和春技術學院1校。"),
+                 .AddSubDefinition(11,DefinitionNodeType.Sub,"111學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院等5校、決算退還請其重報尚未備查之台灣首府大學、南榮科技大學2校，及111學年度決算尚未報送本部備查學校：和春技術學院、明道大學2校。"),
 
             };
             AddVersion("Current", currentDefinitionList);
