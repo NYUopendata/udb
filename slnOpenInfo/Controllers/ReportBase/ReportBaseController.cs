@@ -125,7 +125,20 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            return ReadOnlyAppReportService.GetAll(Parameter);
+            string pattern = @"\b(?:select|from|or|where|join)\b";
+            MatchCollection matches = Regex.Matches(Parameter, pattern);
+
+            if (matches.Count > 0)
+            {
+                // 如果匹配到關鍵字，返回空集合
+                Console.WriteLine("輸入包含不法字元。");
+                return new List<TViewModel>();
+            }
+            else
+            {
+                // 如果沒有匹配到關鍵字，返回 ReadOnlyAppReportService.GetAll(Parameter) 的結果
+                return ReadOnlyAppReportService.GetAll(Parameter);
+            }
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);
@@ -234,6 +247,7 @@ namespace OpenData.Controllers.ReportBase
         public JsonResult Export(string FileType, string Parameter)
         {
             ViewData["fileName"] = this.FormName + "." + FileType;
+
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             //通知UI所撈的資料是否為空
             bool FilterDateResult = true;
