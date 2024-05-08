@@ -601,3 +601,12 @@ ul.list-group:after {
 	float: left;
 	margin-left:15px;
 }
+
+.new-ver{
+	background-color: #fff;
+}
+
+.my-0{
+	margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
