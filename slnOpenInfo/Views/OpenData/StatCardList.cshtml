@@ -41,24 +41,24 @@
             }
             else if (!string.IsNullOrEmpty(Model.Parameter.IscedName) && !Model.Parameter.IscedName.Equals("N"))
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Dep" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId = Model.Parameter.IscedId.Substring(0, 3) })">@(Model.Parameter.IscedName)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId = Model.Parameter.IscedId.Substring(0, 3) })" title="移至@(Model.Parameter.IscedName)學門">@(Model.Parameter.IscedName)學門</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("FindUniversityByISCED", "OpenData", new { ISCED = "ISCED", DiscplineId = Model.Parameter.IscedId.Substring(0, 3), DiscplineName = Model.Parameter.IscedName, ClassId = Model.Parameter.IscedId, ClassName = Model.Parameter.IscedName })">@(Model.Parameter.IscedName)細學類</a>
+                <a href="@Url.Action("FindUniversityByISCED", "OpenData", new { ISCED = "ISCED", DiscplineId = Model.Parameter.IscedId.Substring(0, 3), DiscplineName = Model.Parameter.IscedName, ClassId = Model.Parameter.IscedId, ClassName = Model.Parameter.IscedName })"  title="移至@(Model.Parameter.IscedName)細學類">@(Model.Parameter.IscedName)細學類</a>
             }
             else if (!string.IsNullOrEmpty(Model.Parameter.AreaId) && !Model.Parameter.AreaId.Equals("N"))
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Area" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Area" })  title="移至首頁(以地區查詢)""><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByArea", "OpenData", new { City_id = Model.Parameter.AreaId, City_name = Model.Parameter.AreaName })">@(Model.Parameter.AreaName)</a>
             }
             else
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "School" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "School" })"  title="移至首頁(以學校設立別查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
             }
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="#"> 統計資訊一覽</a>
+            <a href="#" title="統計資訊一覽"> 統計資訊一覽</a>
         </div>
     </div>
     <article>

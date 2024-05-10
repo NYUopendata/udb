@@ -49,7 +49,7 @@
                                     UNIVERSITY_ID = Param.UniversityId,
                                     UNIVERSITY_KEY=Param.UniversityKey,
 
-                                })">
+                                })"  title="統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
@@ -57,11 +57,11 @@
             }
             @if (Param.IscedId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" ><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })">@(IscednarrowName)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })" title="移至@(Model.Parameter.IscedName)學門">@(IscednarrowName)學門</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("FindUniversityByISCED","OpenData",new { DiscplineId=Param.IscedId.Substring(0, 3),DiscplineName="N",ClassId=Param.IscedId,ClassName=Param.IscedName })">@(Param.IscedName)細學類</a>
+                <a href="@Url.Action("FindUniversityByISCED","OpenData",new { DiscplineId=Param.IscedId.Substring(0, 3),DiscplineName="N",ClassId=Param.IscedId,ClassName=Param.IscedName })" title="@(Param.IscedName)細學類">@(Param.IscedName)細學類</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                         CardType = "ISCED",
@@ -70,7 +70,7 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     ISCED_NAME=Param.IscedName,
                     ISCED_ID=Param.IscedId
-                })">
+                })" title="統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
@@ -89,7 +89,7 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     HEIP_SYSTEM_NAME=Param.EduSystemName,
                     HEIP_SYSTEM_ID=Param.EduSystemId
-                })">
+                })" title="統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
@@ -108,7 +108,7 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     AREA_ID=Param.AreaId,
                     AREA_NAME=Param.AreaName
-                })">
+                })" title="統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
