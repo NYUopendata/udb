@@ -41,25 +41,24 @@
             @*<a href="@Url.Action("Index","OpenData")"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>*@
             @if (Param.IscedId == "N" && Param.EduSystemId == "N" && Param.AreaId == "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })" title="移至首頁(以學校設立別查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                                     CardType = "University",
                                     UNIVERSITY_NAME =Param.UniversityName,
                                     UNIVERSITY_ID = Param.UniversityId,
                                     UNIVERSITY_KEY=Param.UniversityKey,
-
-                                })"  title="統計資訊一覽">
+                                })" title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="#">@Model.FormName</a>
+                <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
             @if (Param.IscedId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" ><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })" title="移至@(Model.Parameter.IscedName)學門">@(IscednarrowName)學門</a>
+                <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })" title="@(IscednarrowName)學門">@(IscednarrowName)學門</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByISCED","OpenData",new { DiscplineId=Param.IscedId.Substring(0, 3),DiscplineName="N",ClassId=Param.IscedId,ClassName=Param.IscedName })" title="@(Param.IscedName)細學類">@(Param.IscedName)細學類</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
@@ -70,7 +69,7 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     ISCED_NAME=Param.IscedName,
                     ISCED_ID=Param.IscedId
-                })" title="統計資訊一覽">
+                })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
@@ -80,7 +79,7 @@
             {
                 <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})">@Param.EduSystemName</a>
+                <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})" title="移至 @Param.EduSystemName">@Param.EduSystemName</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "EduSystem",
@@ -89,17 +88,17 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     HEIP_SYSTEM_NAME=Param.EduSystemName,
                     HEIP_SYSTEM_ID=Param.EduSystemId
-                })" title="統計資訊一覽">
+                })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="#">@Model.FormName</a>
+                <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
             @if (Param.AreaId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })" title="移至首頁(以地區查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})">@(Param.AreaName)</a>
+                <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})" title="移至 @(Param.AreaName)">@(Param.AreaName)</a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "Area",
@@ -108,11 +107,11 @@
                                     UNIVERSITY_KEY=Param.UniversityKey,
                     AREA_ID=Param.AreaId,
                     AREA_NAME=Param.AreaName
-                })" title="統計資訊一覽">
+                })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
                 <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="#">@Model.FormName</a>
+                <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
         </div>
     </div>
