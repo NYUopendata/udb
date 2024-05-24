@@ -10,7 +10,7 @@ namespace OpenData.Helpers.Config
 	{
 		public void WriteLogFile(string message, string path)
 		{
-			//static object lockLog = new object();
+			//Static object lockLog = new object();
 			var lockLog = "";
 
 			DateTime date = DateTime.Now;
