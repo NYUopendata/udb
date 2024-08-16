@@ -86,16 +86,19 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdUniversityOutsideTeacherAndRate_NewViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
-            {
-                Year = m.Key.YEAR,
-                ObjectId = m.Key.UNIVERSITY_KEY,
-                Total = m.Sum(x => double.Parse(x.TEACHER_COUNT.ToString()))
+            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+                .SelectMany(m => new List<OpenDataSampleData>()
+                {
+                    OpenDataSampleData.FromValue(m.Key.YEAR,string.Empty,string.Empty,"Project",m.Key.UNIVERSITY_KEY,m.Sum(x => double.Parse(x.PROJECT_RATIO.ToString()))),
+                    OpenDataSampleData.FromValue(m.Key.YEAR,string.Empty,string.Empty,"Technical",m.Key.UNIVERSITY_KEY,m.Sum(x => double.Parse(x.TECHNICAL_RATIO.ToString()))),
+                    OpenDataSampleData.FromValue(m.Key.YEAR,string.Empty,string.Empty,"TechnicalTeacher",m.Key.UNIVERSITY_KEY,m.Sum(x => double.Parse(x.TECHNICAL_TEACHER_RATIO.ToString())))
             }).ToList().OrderBy(p => p.Total);
             SirdUniversityOutsideTeacherAndRate_NewCardModel card = new SirdUniversityOutsideTeacherAndRate_NewCardModel(sumList, objectId);
             card.ReportName = "編制外專任教師比率";
             card.UnitOfMeasurement = "%";
-            card.AddSampleData(sumList, objectId, "比率", "%");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Project")), objectId, "專案教學人員比率", "%");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("Technical")), objectId, "專業技術人員比率", "%");
+            card.AddSampleData(sumList.Where(x => x.ItemType.Equals("TechnicalTeacher")), objectId, "專業技術教師比率", "%");
             return card;
         }
     }
