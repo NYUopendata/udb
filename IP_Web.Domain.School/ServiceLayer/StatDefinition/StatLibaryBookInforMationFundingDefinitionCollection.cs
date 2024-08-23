@@ -19,7 +19,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"購買圖書經費：","")
-                .AddSubDefinition(6,DefinitionNodeType.Sub,"1. 購買圖書經費：包括全校購買圖書、非書資料、期刊...等館藏或購置電子資料庫之費用，並含分配給各系所之購買圖書資料費；其中國立大學經費以「年度」決算數計，私立大學校院以「學年度」決算數計。")
+                .AddSubDefinition(6,DefinitionNodeType.Sub,"1. 購買圖書經費：包括全校購買圖書、非書資料、期刊...等館藏或購置電子資料庫之費用，並含分配給各系所之購買圖書資料費；其中國立大學經費以「前一年度」決算數計，私立大學校院以「前一學年度」決算數計，故本表以歷史資料呈現。")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2. 若學校教師因獲得某專案研究計畫經費，該經費所購置之圖書屬於計畫使用，非屬學校圖書財產且未列入學校圖書編目，故不可列計該圖書經費。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "學生數：","係指資料包含資料標準日(10月15日)在學且有學籍之本國籍學生、僑生、外國籍學生與陸生在內；休退學、選讀生、學分班、交換生(非學位生)、保留入學資格或無學籍學生則不列入計算。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root, "近3學年度購買圖書經費之平均：","係指學校【近3學年度購買圖書經費之平均】。"),
