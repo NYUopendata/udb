@@ -15,7 +15,6 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度[歷史資料]：",OpenDataShardDefinition.AcademicYearDescription),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
