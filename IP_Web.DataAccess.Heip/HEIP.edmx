@@ -2441,9 +2441,9 @@
             <PropertyRef Name="HEIP_SYSTEM_ID" />
             <PropertyRef Name="D_5_COUNT" />
             <PropertyRef Name="D_6_COUNT" />
-            <PropertyRef Name="D_7_COUNT" />
             <PropertyRef Name="UNIVERSITY_KEY" />
             <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="D_7_COUNT" />
           </Key>
           <Property Name="YEAR" Type="int" Nullable="false" />
           <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
@@ -2456,7 +2456,7 @@
           <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
           <Property Name="D_5_COUNT" Type="int" Nullable="false" />
           <Property Name="D_6_COUNT" Type="int" Nullable="false" />
-          <Property Name="D_7_COUNT" Type="decimal" Precision="12" Scale="4" Nullable="false" />
+          <Property Name="D_7_COUNT" Type="decimal" Precision="6" Scale="2" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
@@ -4106,10 +4106,6 @@
             <PropertyRef Name="HEIP_SYSTEM_ID" />
             <PropertyRef Name="GENDER_ID" />
             <PropertyRef Name="GENDER_NAME" />
-            <PropertyRef Name="SUBTOTAL" />
-            <PropertyRef Name="INCLINATION" />
-            <PropertyRef Name="OTHER" />
-            <PropertyRef Name="CAREER" />
             <PropertyRef Name="ACTIVE" />
             <PropertyRef Name="UNIVERSITY_KEY" />
           </Key>
@@ -4126,19 +4122,15 @@
           <Property Name="GENDER_ID" Type="varchar" MaxLength="40" Nullable="false" />
           <Property Name="GENDER_NAME" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="COUNT" Type="int" />
-          <Property Name="SUBTOTAL" Type="int" Nullable="false" />
           <Property Name="STUDIES" Type="int" />
           <Property Name="CONDUCT" Type="int" />
-          <Property Name="INCLINATION" Type="int" Nullable="false" />
           <Property Name="OVERDUE" Type="int" />
           <Property Name="RESUMED" Type="int" />
           <Property Name="PREGNANT" Type="int" />
           <Property Name="PARENTAL" Type="int" />
           <Property Name="INJURIES" Type="int" />
           <Property Name="WORK" Type="int" />
-          <Property Name="OTHER" Type="int" Nullable="false" />
           <Property Name="ECONOMY" Type="int" />
-          <Property Name="CAREER" Type="int" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -4346,13 +4338,13 @@
           <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="800" Nullable="false" />
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="D_6_COUNT" Type="varchar" MaxLength="10" />
-          <Property Name="D_7_COUNT" Type="varchar" MaxLength="10" />
+          <Property Name="D_7_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_8_COUNT" Type="varchar" MaxLength="10" />
-          <Property Name="D_9_COUNT" Type="varchar" MaxLength="10" />
+          <Property Name="D_9_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_10_COUNT" Type="varchar" MaxLength="10" />
-          <Property Name="D_11_COUNT" Type="varchar" MaxLength="10" />
+          <Property Name="D_11_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="D_12_COUNT" Type="varchar" MaxLength="10" />
-          <Property Name="D_13_COUNT" Type="varchar" MaxLength="10" />
+          <Property Name="D_13_COUNT" Type="varchar" MaxLength="30" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
         </EntityType>
@@ -4767,7 +4759,7 @@
           <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
           <Property Name="D_5_COUNT" Type="varchar" MaxLength="2" Nullable="false" />
           <Property Name="PROMOTION_TYPE_ID" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="D_6_COUNT" Type="varchar" MaxLength="22" />
+          <Property Name="D_6_COUNT" Type="varchar" MaxLength="24" />
           <Property Name="D_7_COUNT" Type="int" />
           <Property Name="D_8_COUNT" Type="int" />
           <Property Name="D_9_COUNT" Type="int" />
@@ -8478,19 +8470,15 @@
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[GENDER_ID] AS [GENDER_ID], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[GENDER_NAME] AS [GENDER_NAME], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[COUNT] AS [COUNT], 
-    [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[SUBTOTAL] AS [SUBTOTAL], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[STUDIES] AS [STUDIES], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[CONDUCT] AS [CONDUCT], 
-    [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[INCLINATION] AS [INCLINATION], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[OVERDUE] AS [OVERDUE], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[RESUMED] AS [RESUMED], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[PREGNANT] AS [PREGNANT], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[PARENTAL] AS [PARENTAL], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[INJURIES] AS [INJURIES], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[WORK] AS [WORK], 
-    [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[OTHER] AS [OTHER], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[ECONOMY] AS [ECONOMY], 
-    [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[CAREER] AS [CAREER], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
@@ -9769,10 +9757,10 @@
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW" EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW" />
-          <EntitySet Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" />
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW" />
           <EntitySet Name="OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -12336,7 +12324,7 @@
 					<Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
 					<Property Name="D_5_COUNT" Type="Int32" Nullable="false" />
 					<Property Name="D_6_COUNT" Type="Int32" Nullable="false" />
-					<Property Name="D_7_COUNT" Type="Decimal" Nullable="false" Precision="12" Scale="4" />
+					<Property Name="D_7_COUNT" Type="Decimal" Nullable="false" Precision="6" Scale="2" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
 					<Property Name="SORTING_CODE" Type="Int32" />
@@ -12998,7 +12986,7 @@
 					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
 					<Property Name="D_5_COUNT" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
 					<Property Name="PROMOTION_TYPE_ID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="D_6_COUNT" Type="String" MaxLength="22" FixedLength="false" Unicode="false" />
+					<Property Name="D_6_COUNT" Type="String" MaxLength="24" FixedLength="false" Unicode="false" />
 					<Property Name="D_7_COUNT" Type="Int32" />
 					<Property Name="D_8_COUNT" Type="Int32" />
 					<Property Name="D_9_COUNT" Type="Int32" />
@@ -13056,13 +13044,13 @@
 					<Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
 					<Property Name="D_6_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-					<Property Name="D_7_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+					<Property Name="D_7_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
 					<Property Name="D_8_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-					<Property Name="D_9_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+					<Property Name="D_9_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
 					<Property Name="D_10_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-					<Property Name="D_11_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+					<Property Name="D_11_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
 					<Property Name="D_12_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-					<Property Name="D_13_COUNT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+					<Property Name="D_13_COUNT" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
 					<Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
 				</EntityType>
@@ -15140,61 +15128,6 @@
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="SEMESTER" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="HEIP_SYSTEM_ID" />
-            <PropertyRef Name="GENDER_ID" />
-            <PropertyRef Name="GENDER_NAME" />
-            <PropertyRef Name="SUBTOTAL" />
-            <PropertyRef Name="INCLINATION" />
-            <PropertyRef Name="OTHER" />
-            <PropertyRef Name="CAREER" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="GENDER_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
-          <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
-          <Property Name="COUNT" Type="Int32" />
-          <Property Name="SUBTOTAL" Type="Int32" Nullable="false" />
-          <Property Name="STUDIES" Type="Int32" />
-          <Property Name="CONDUCT" Type="Int32" />
-          <Property Name="INCLINATION" Type="Int32" Nullable="false" />
-          <Property Name="OVERDUE" Type="Int32" />
-          <Property Name="RESUMED" Type="Int32" />
-          <Property Name="PREGNANT" Type="Int32" />
-          <Property Name="PARENTAL" Type="Int32" />
-          <Property Name="INJURIES" Type="Int32" />
-          <Property Name="WORK" Type="Int32" />
-          <Property Name="OTHER" Type="Int32" Nullable="false" />
-          <Property Name="ECONOMY" Type="Int32" />
-          <Property Name="CAREER" Type="Int32" Nullable="false" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-          <Property Name="S_TOTAL" Type="Int32" />
-          <Property Name="STU_SUBTOTAL" Type="Int32" />
-          <Property Name="EXPECT" Type="Int32" />
-          <Property Name="STU_OTHER" Type="Int32" />
-          <Property Name="SCH_SUBTOTAL" Type="Int32" />
-          <Property Name="SCH_OTHER" Type="Int32" />
-        </EntityType>
         <EntityType Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -15351,6 +15284,53 @@
           <Property Name="SCH_OTHER" Type="Int32" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="GENDER_ID" />
+            <PropertyRef Name="GENDER_NAME" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="GENDER_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="COUNT" Type="Int32" />
+          <Property Name="STUDIES" Type="Int32" />
+          <Property Name="CONDUCT" Type="Int32" />
+          <Property Name="OVERDUE" Type="Int32" />
+          <Property Name="RESUMED" Type="Int32" />
+          <Property Name="PREGNANT" Type="Int32" />
+          <Property Name="PARENTAL" Type="Int32" />
+          <Property Name="INJURIES" Type="Int32" />
+          <Property Name="WORK" Type="Int32" />
+          <Property Name="ECONOMY" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="S_TOTAL" Type="Int32" />
+          <Property Name="STU_SUBTOTAL" Type="Int32" />
+          <Property Name="EXPECT" Type="Int32" />
+          <Property Name="STU_OTHER" Type="Int32" />
+          <Property Name="SCH_SUBTOTAL" Type="Int32" />
+          <Property Name="SCH_OTHER" Type="Int32" />
         </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
@@ -19330,47 +19310,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
-              <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
-                <ScalarProperty Name="SCH_OTHER" ColumnName="SCH_OTHER" />
-                <ScalarProperty Name="SCH_SUBTOTAL" ColumnName="SCH_SUBTOTAL" />
-                <ScalarProperty Name="STU_OTHER" ColumnName="STU_OTHER" />
-                <ScalarProperty Name="EXPECT" ColumnName="EXPECT" />
-                <ScalarProperty Name="STU_SUBTOTAL" ColumnName="STU_SUBTOTAL" />
-                <ScalarProperty Name="S_TOTAL" ColumnName="S_TOTAL" />
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="CAREER" ColumnName="CAREER" />
-                <ScalarProperty Name="ECONOMY" ColumnName="ECONOMY" />
-                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
-                <ScalarProperty Name="WORK" ColumnName="WORK" />
-                <ScalarProperty Name="INJURIES" ColumnName="INJURIES" />
-                <ScalarProperty Name="PARENTAL" ColumnName="PARENTAL" />
-                <ScalarProperty Name="PREGNANT" ColumnName="PREGNANT" />
-                <ScalarProperty Name="RESUMED" ColumnName="RESUMED" />
-                <ScalarProperty Name="OVERDUE" ColumnName="OVERDUE" />
-                <ScalarProperty Name="INCLINATION" ColumnName="INCLINATION" />
-                <ScalarProperty Name="CONDUCT" ColumnName="CONDUCT" />
-                <ScalarProperty Name="STUDIES" ColumnName="STUDIES" />
-                <ScalarProperty Name="SUBTOTAL" ColumnName="SUBTOTAL" />
-                <ScalarProperty Name="COUNT" ColumnName="COUNT" />
-                <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
-                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
-                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
-                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW">
               <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW">
@@ -19493,6 +19432,43 @@
                 <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
+              <MappingFragment StoreEntitySet="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW">
+                <ScalarProperty Name="SCH_OTHER" ColumnName="SCH_OTHER" />
+                <ScalarProperty Name="SCH_SUBTOTAL" ColumnName="SCH_SUBTOTAL" />
+                <ScalarProperty Name="STU_OTHER" ColumnName="STU_OTHER" />
+                <ScalarProperty Name="EXPECT" ColumnName="EXPECT" />
+                <ScalarProperty Name="STU_SUBTOTAL" ColumnName="STU_SUBTOTAL" />
+                <ScalarProperty Name="S_TOTAL" ColumnName="S_TOTAL" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="ECONOMY" ColumnName="ECONOMY" />
+                <ScalarProperty Name="WORK" ColumnName="WORK" />
+                <ScalarProperty Name="INJURIES" ColumnName="INJURIES" />
+                <ScalarProperty Name="PARENTAL" ColumnName="PARENTAL" />
+                <ScalarProperty Name="PREGNANT" ColumnName="PREGNANT" />
+                <ScalarProperty Name="RESUMED" ColumnName="RESUMED" />
+                <ScalarProperty Name="OVERDUE" ColumnName="OVERDUE" />
+                <ScalarProperty Name="CONDUCT" ColumnName="CONDUCT" />
+                <ScalarProperty Name="STUDIES" ColumnName="STUDIES" />
+                <ScalarProperty Name="COUNT" ColumnName="COUNT" />
+                <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
               </MappingFragment>
