@@ -102,7 +102,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [ColumnSequence(17)]
         public int STUDIES { get; set; }
 
-        [Display(Name = "工作需求")]
+        [Display(Name = "工作")]
         [ColumnSequence(18)]
         public int WORK { get; set; }
         /// <summary>
