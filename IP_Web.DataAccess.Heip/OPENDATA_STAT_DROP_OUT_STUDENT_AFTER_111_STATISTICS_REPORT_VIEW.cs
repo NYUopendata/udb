@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW
+    public partial class OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public int SEMESTER { get; set; }
@@ -29,27 +29,23 @@ namespace IP_Web.DataAccess.Heip
         public string HEIP_SYSTEM_NAME { get; set; }
         public string GENDER_ID { get; set; }
         public string GENDER_NAME { get; set; }
-        public Nullable<int> COUNT { get; set; }
-        public Nullable<int> SUBTOTAL { get; set; }
-        public Nullable<int> S_TOTAL { get; set; }
         public Nullable<int> STU_SUBTOTAL { get; set; }
         public Nullable<int> SCH_SUBTOTAL { get; set; }
         public Nullable<int> STUDIES { get; set; }
         public Nullable<int> CONDUCT { get; set; }
-        public Nullable<int> INCLINATION { get; set; }
         public Nullable<int> OVERDUE { get; set; }
         public Nullable<int> RESUMED { get; set; }
         public Nullable<int> PREGNANT { get; set; }
         public Nullable<int> PARENTAL { get; set; }
         public Nullable<int> INJURIES { get; set; }
         public Nullable<int> WORK { get; set; }
-        public Nullable<int> OTHER { get; set; }
-        public string ECONOMY { get; set; }
-        public string CAREER { get; set; }
+        public Nullable<int> ECONOMY { get; set; }
         public Nullable<int> EXPECT { get; set; }
         public Nullable<int> STU_OTHER { get; set; }
         public Nullable<int> SCH_OTHER { get; set; }
         public string ACTIVE { get; set; }
         public Nullable<int> SORTING_CODE { get; set; }
+        public Nullable<int> COUNT { get; set; }
+        public Nullable<int> S_TOTAL { get; set; }
     }
 }

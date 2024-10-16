@@ -46,82 +46,44 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		public string GENDER_NAME { get; set; }
 
 
-
-
-		[Display(Name = "在學學生數")]
-		public int COUNT { get; set; }
-
-		[Display(Name = "總計")]
-		public int S_TOTAL { get; set; }
-		/// <summary>
-		/// 退學人數-小計
-		/// </summary>
 		[Display(Name = "小計")]
 		public int STU_SUBTOTAL { get; set; }
-		/// <summary>
-		/// 退學人數-學業成績
-		/// </summary>
-		[Display(Name = "就讀學校、科系不符期待")]
-		public int EXPECT { get; set; }
-		/// <summary>
-		/// 退學人數-操行成績低於標準
-		/// </summary>
-		[Display(Name = "懷孕")]
-		public int PREGNANT { get; set; }
-		/// <summary>
-		/// 退學人數-志趣不合
-		/// </summary>
 
-		[Display(Name = "育嬰")]
-		public int PARENTAL { get; set; }
-		/// <summary>
-		/// 退學人數-逾期未註冊
-		/// </summary>
-		[Display(Name = "傷病")]
-		public int INJURIES { get; set; }
-		/// <summary>
-		/// 退學人數-休學逾期未復學
-		/// </summary>
-		[Display(Name = "經濟困難")]
-		public string ECONOMY { get; set; }
-		/// <summary>
-		/// 退學人數-懷孕
-		/// </summary>
-		[Display(Name = "工作")]
-		public int WORK { get; set; }
-		/// <summary>
-		/// 退學人數-育嬰
-		/// </summary>
-		[Display(Name = "其他(不含死亡)")]
-		public int STU_OTHER { get; set; }
-		/// <summary>
-		/// 退學人數-病
-		/// </summary>
 		[Display(Name = "小計")]
 		public int SCH_SUBTOTAL { get; set; }
-		/// <summary>
-		/// 退學人數-工作需求
-		/// </summary>
+
 		[Display(Name = "成績不佳或曠課時數過多")]
 		public int STUDIES { get; set; }
-		/// <summary>
-		/// 至學期底總退學人數-其他
-		/// </summary>
+
 		[Display(Name = "操行成績低於標準")]
 		public int CONDUCT { get; set; }
 
-		/// <summary>
-		/// 至學期底總退學人數-經濟困難
-		/// </summary>
 		[Display(Name = "逾期未註冊")]
 		public int OVERDUE { get; set; }
 
-		/// <summary>
-		/// 至學期底總退學人數-生涯規劃
-		/// </summary>
 		[Display(Name = "休學逾期未復學")]
 		public int RESUMED { get; set; }
 
+		[Display(Name = "懷孕")]
+		public int PREGNANT { get; set; }
+
+		[Display(Name = "育嬰")]
+		public int PARENTAL { get; set; }
+
+		[Display(Name = "傷病")]
+		public int INJURIES { get; set; }
+
+		[Display(Name = "工作")]
+		public int WORK { get; set; }
+
+		[Display(Name = "就讀學校、科系不符期待")]
+		public int EXPECT { get; set; }
+
+		[Display(Name = "經濟困難")]
+		public string ECONOMY { get; set; }
+
+		[Display(Name = "其他(不含死亡)")]
+		public int STU_OTHER { get; set; }
 		[Display(Name = "其他(不含開除學籍及死亡)")]
 		public int SCH_OTHER { get; set; }
 
@@ -130,11 +92,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		[Display(Name = "排序")]
 		public int SORTING_CODE { get; set; }
 
-		[Display(Name = "志趣不合")]
-		public int INCLINATION { get; set; }
+		[Display(Name = "在學學生數")]
+		public int COUNT { get; set; }
 
-		[Display(Name = "生涯規劃")]
-		public string CAREER { get; set; }
+		[Display(Name = "總計")]
+		public int S_TOTAL { get; set; }
 
 		public override bool UseGenerateValues => true;
 

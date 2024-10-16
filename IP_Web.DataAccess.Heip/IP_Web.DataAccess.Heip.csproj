@@ -222,7 +222,7 @@
     <Compile Include="OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
-    <Compile Include="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW.cs">
+    <Compile Include="OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW.cs">
       <DependentUpon>HEIP.tt</DependentUpon>
     </Compile>
     <Compile Include="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW.cs">
