@@ -3076,6 +3076,62 @@
           <Property Name="S_TOTAL" Type="int" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="GENDER_ID" />
+            <PropertyRef Name="GENDER_NAME" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="int" Nullable="false" />
+          <Property Name="SEMESTER" Type="int" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="varchar" MaxLength="4" Nullable="false" />
+          <Property Name="BUILD_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="varchar" MaxLength="12" />
+          <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="UNIVERSITY_NAME" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="ISCED_ID" Type="varchar" MaxLength="12" />
+          <Property Name="ISCED_NAME" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="nvarchar" MaxLength="12" />
+          <Property Name="GENDER_ID" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="GENDER_NAME" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="COUNT" Type="int" />
+          <Property Name="SUBTOTAL" Type="int" />
+          <Property Name="S_TOTAL" Type="int" />
+          <Property Name="STU_SUBTOTAL" Type="int" />
+          <Property Name="SCH_SUBTOTAL" Type="int" />
+          <Property Name="STUDIES" Type="int" />
+          <Property Name="CONDUCT" Type="int" />
+          <Property Name="INCLINATION" Type="int" />
+          <Property Name="OVERDUE" Type="int" />
+          <Property Name="RESUMED" Type="int" />
+          <Property Name="PREGNANT" Type="int" />
+          <Property Name="PARENTAL" Type="int" />
+          <Property Name="INJURIES" Type="int" />
+          <Property Name="WORK" Type="int" />
+          <Property Name="OTHER" Type="int" />
+          <Property Name="ECONOMY" Type="varchar" MaxLength="30" />
+          <Property Name="CAREER" Type="varchar" MaxLength="30" />
+          <Property Name="EXPECT" Type="int" />
+          <Property Name="STU_OTHER" Type="int" />
+          <Property Name="SCH_OTHER" Type="int" />
+          <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
+          <Property Name="SORTING_CODE" Type="int" />
+        </EntityType>
+        <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_112_PRODUCTION.dbo.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW">
           <Key>
@@ -7756,6 +7812,47 @@
     [OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW].[S_TOTAL] AS [S_TOTAL]
     FROM [dbo].[OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW] AS [OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[YEAR] AS [YEAR], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[SEMESTER] AS [SEMESTER], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[BUILD_TYPE_NAME] AS [BUILD_TYPE_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[BUILD_TYPE_ID] AS [BUILD_TYPE_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_ID] AS [UNIVERSITY_TYPE_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_TYPE_NAME] AS [UNIVERSITY_TYPE_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_ID] AS [UNIVERSITY_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[UNIVERSITY_NAME] AS [UNIVERSITY_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[ISCED_ID] AS [ISCED_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[ISCED_NAME] AS [ISCED_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[HEIP_SYSTEM_ID] AS [HEIP_SYSTEM_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[HEIP_SYSTEM_NAME] AS [HEIP_SYSTEM_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[GENDER_ID] AS [GENDER_ID], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[GENDER_NAME] AS [GENDER_NAME], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[COUNT] AS [COUNT], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[SUBTOTAL] AS [SUBTOTAL], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[S_TOTAL] AS [S_TOTAL], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[STU_SUBTOTAL] AS [STU_SUBTOTAL], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[SCH_SUBTOTAL] AS [SCH_SUBTOTAL], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[STUDIES] AS [STUDIES], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[CONDUCT] AS [CONDUCT], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[INCLINATION] AS [INCLINATION], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[OVERDUE] AS [OVERDUE], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[RESUMED] AS [RESUMED], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[PREGNANT] AS [PREGNANT], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[PARENTAL] AS [PARENTAL], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[INJURIES] AS [INJURIES], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[WORK] AS [WORK], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[OTHER] AS [OTHER], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[ECONOMY] AS [ECONOMY], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[CAREER] AS [CAREER], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[EXPECT] AS [EXPECT], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[STU_OTHER] AS [STU_OTHER], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[SCH_OTHER] AS [SCH_OTHER], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
+    [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE]
+    FROM [dbo].[OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW] AS [OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW" EntityType="Self.OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW].[YEAR] AS [YEAR], 
@@ -9754,6 +9851,7 @@
           <EntitySet Name="OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW" />
           <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -15322,6 +15420,60 @@
           <Property Name="COUNT" Type="Int32" />
           <Property Name="S_TOTAL" Type="Int32" />
         </EntityType>
+        <EntityType Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="SEMESTER" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="ISCED_NAME" />
+            <PropertyRef Name="HEIP_SYSTEM_ID" />
+            <PropertyRef Name="GENDER_ID" />
+            <PropertyRef Name="GENDER_NAME" />
+            <PropertyRef Name="ACTIVE" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="SEMESTER" Type="Int32" Nullable="false" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ISCED_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="HEIP_SYSTEM_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="HEIP_SYSTEM_NAME" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="GENDER_ID" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="GENDER_NAME" Type="String" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Name="COUNT" Type="Int32" />
+          <Property Name="SUBTOTAL" Type="Int32" />
+          <Property Name="S_TOTAL" Type="Int32" />
+          <Property Name="STU_SUBTOTAL" Type="Int32" />
+          <Property Name="SCH_SUBTOTAL" Type="Int32" />
+          <Property Name="STUDIES" Type="Int32" />
+          <Property Name="CONDUCT" Type="Int32" />
+          <Property Name="INCLINATION" Type="Int32" />
+          <Property Name="OVERDUE" Type="Int32" />
+          <Property Name="RESUMED" Type="Int32" />
+          <Property Name="PREGNANT" Type="Int32" />
+          <Property Name="PARENTAL" Type="Int32" />
+          <Property Name="INJURIES" Type="Int32" />
+          <Property Name="WORK" Type="Int32" />
+          <Property Name="OTHER" Type="Int32" />
+          <Property Name="ECONOMY" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CAREER" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="EXPECT" Type="Int32" />
+          <Property Name="STU_OTHER" Type="Int32" />
+          <Property Name="SCH_OTHER" Type="Int32" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" />
+        </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
 		<!-- C-S mapping content -->
@@ -19442,6 +19594,49 @@
                 <ScalarProperty Name="STUDIES" ColumnName="STUDIES" />
                 <ScalarProperty Name="SCH_SUBTOTAL" ColumnName="SCH_SUBTOTAL" />
                 <ScalarProperty Name="STU_SUBTOTAL" ColumnName="STU_SUBTOTAL" />
+                <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />
+                <ScalarProperty Name="HEIP_SYSTEM_ID" ColumnName="HEIP_SYSTEM_ID" />
+                <ScalarProperty Name="ISCED_NAME" ColumnName="ISCED_NAME" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="SEMESTER" ColumnName="SEMESTER" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW">
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="SCH_OTHER" ColumnName="SCH_OTHER" />
+                <ScalarProperty Name="STU_OTHER" ColumnName="STU_OTHER" />
+                <ScalarProperty Name="EXPECT" ColumnName="EXPECT" />
+                <ScalarProperty Name="CAREER" ColumnName="CAREER" />
+                <ScalarProperty Name="ECONOMY" ColumnName="ECONOMY" />
+                <ScalarProperty Name="OTHER" ColumnName="OTHER" />
+                <ScalarProperty Name="WORK" ColumnName="WORK" />
+                <ScalarProperty Name="INJURIES" ColumnName="INJURIES" />
+                <ScalarProperty Name="PARENTAL" ColumnName="PARENTAL" />
+                <ScalarProperty Name="PREGNANT" ColumnName="PREGNANT" />
+                <ScalarProperty Name="RESUMED" ColumnName="RESUMED" />
+                <ScalarProperty Name="OVERDUE" ColumnName="OVERDUE" />
+                <ScalarProperty Name="INCLINATION" ColumnName="INCLINATION" />
+                <ScalarProperty Name="CONDUCT" ColumnName="CONDUCT" />
+                <ScalarProperty Name="STUDIES" ColumnName="STUDIES" />
+                <ScalarProperty Name="SCH_SUBTOTAL" ColumnName="SCH_SUBTOTAL" />
+                <ScalarProperty Name="STU_SUBTOTAL" ColumnName="STU_SUBTOTAL" />
+                <ScalarProperty Name="S_TOTAL" ColumnName="S_TOTAL" />
+                <ScalarProperty Name="SUBTOTAL" ColumnName="SUBTOTAL" />
+                <ScalarProperty Name="COUNT" ColumnName="COUNT" />
                 <ScalarProperty Name="GENDER_NAME" ColumnName="GENDER_NAME" />
                 <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
                 <ScalarProperty Name="HEIP_SYSTEM_NAME" ColumnName="HEIP_SYSTEM_NAME" />

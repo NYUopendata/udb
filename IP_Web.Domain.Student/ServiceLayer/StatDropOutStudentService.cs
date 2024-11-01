@@ -17,7 +17,7 @@ using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class StatDropOutStudentService : ReadOnlyReportService<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW>, IStatDropOutStudentService
+    public class StatDropOutStudentService : ReadOnlyReportService<StatDropOutStudentViewModel, OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW>, IStatDropOutStudentService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
@@ -107,7 +107,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     AddCondition(x => parameters.Gender.Contains(x.GENDER_ID));
             }
-            _FilterResult = _FilterResult.Where(x => x.YEAR < 111).OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            _FilterResult = _FilterResult.Where(x => x.YEAR <111).OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
         }
