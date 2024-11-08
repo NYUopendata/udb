@@ -90,12 +90,14 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             if (!string.IsNullOrEmpty(CheckUniversity))
                 FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals(CheckUniversity) && x.CHECK_STATUS.Equals("N"))
                     .Where(x => x.TrxUser.Equals(userKey))
-                    .OrderBy(x => x.RPT_SEQ)
+                    .OrderBy(x => x.UNIVERSITY_ID)
+                    .ThenBy(x=>x.RPT_SEQ)
                     .AsPagination(FormModel.PageNumber);
             else
                 FormModel.DataList = Service.GetAll(x => x.UNIVERSITY_KEY.Equals("N") && x.CHECK_STATUS.Equals("N"))
                     .Where(x => x.TrxUser.Equals(userKey))
-                    .OrderBy(x => x.RPT_SEQ)
+                    .OrderBy(x => x.UNIVERSITY_ID)
+                    .ThenBy(x => x.RPT_SEQ)
                     .AsPagination(FormModel.PageNumber);
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
