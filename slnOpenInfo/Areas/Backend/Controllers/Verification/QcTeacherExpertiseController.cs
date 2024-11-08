@@ -143,7 +143,7 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             }
             if (!string.IsNullOrEmpty(parameters.Status))
                 dataList = dataList.Where(x => x.CHECK_STATUS == parameters.Status);
-            return dataList.OrderBy(x => x.RPT_SEQ);
+            return dataList.OrderBy(x=>x.UNIVERSITY_ID).ThenBy(x => x.RPT_SEQ);
         }
 
         public ActionResult AjaxCorrect(string qcTeacherKey, int page)
