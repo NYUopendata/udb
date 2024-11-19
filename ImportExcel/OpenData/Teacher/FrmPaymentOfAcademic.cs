@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreatePaymentOfAcademicResearchCommand> commands)
         {
-            var report = PaymentOfAcademicResearchReport.CreateNew(base.DataSource, IPEntities.GetSysDateTime());
+            var report = PaymentOfAcademicResearchReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreatePaymentOfAcademicResearchCommandHandler(_universityQuery,_period);

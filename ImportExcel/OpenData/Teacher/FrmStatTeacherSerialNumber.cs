@@ -20,7 +20,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreateTeacherSerialNumberCommand> commands)
         {
-            var report = new StatTeacherSerialNumberReport(base.DataSource, IPEntities.GetSysDateTime());
+            var report = new StatTeacherSerialNumberReport(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreateTeacherSerialNumberCommandHandler();

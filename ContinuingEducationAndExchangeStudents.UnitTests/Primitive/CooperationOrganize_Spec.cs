@@ -56,7 +56,7 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
             var error = organzie.Validate();
 
             Assert.True(error.Count()>0);
-            Assert.Contains(error, x => x.Message == message);
+            Assert.Contains(error, x => x.Description == message);
         }
     }
 }

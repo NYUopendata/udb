@@ -48,10 +48,10 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
                 ,AcademicDepartment.FromString(request.DepartmentId,request.DepartmentName)
                 ,StatEduSystem.FromString(request.Dns,request.Level)
                 , Features.FromString(request.Comment,request.Url)
-                ,Count.Parse(request.AllowedStudent)
-                ,Count.Parse(request.KeepQualification)
-                ,Count.Parse(request.ForeignRegister)
-                ,Count.Parse(request.Register)
+                ,Count.FromString(request.AllowedStudent)
+                ,Count.FromString(request.KeepQualification)
+                ,Count.FromString(request.ForeignRegister)
+                ,Count.FromString(request.Register)
                 ,Percent.Parse(request.RegisterPercent)
                 );
     }

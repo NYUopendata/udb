@@ -52,7 +52,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = yn.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "預設值為-，或值必須是Y 或 N");
+            Assert.Contains(errors, x => x.Description == "預設值為-，或值必須是Y 或 N");
         }
     }
 }

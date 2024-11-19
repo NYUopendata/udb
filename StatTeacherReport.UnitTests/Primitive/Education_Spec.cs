@@ -32,7 +32,7 @@ namespace StatTeacherReport.UnitTests.Primitive
             var errors = edu.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "學歷別不可為空");
+            Assert.Contains(errors, x => x.Description == "學歷別不可為空");
         }
 
         [Fact]
@@ -44,7 +44,7 @@ namespace StatTeacherReport.UnitTests.Primitive
             var errors = edu.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "學歷別無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "學歷別無法轉換為正確代碼");
         }
     }
 }

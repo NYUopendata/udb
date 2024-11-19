@@ -40,14 +40,14 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
                 AcademicDegree.FromValue(request.DegreeName)
                 : AcademicDegree.FromId(request.DegreeId))
                 .AddStudyDetail(nameof(request.MaleOfNativeStudent)
-                , Count.Parse(request.MaleOfNativeStudent)
-                , Count.Parse(request.MaleOfOppositeStudent)
-                , Count.Parse(request.MaleOfNativeStudentEarend)
-                , Count.Parse(request.MaleOfOppositeStudentEarend))
+                , request.MaleOfNativeStudent
+                , request.MaleOfOppositeStudent
+                , request.MaleOfNativeStudentEarend
+                , request.MaleOfOppositeStudentEarend)
                 .AddStudyDetail(nameof(request.FemaleOfNativeStudent)
-                , Count.Parse(request.FemaleOfNativeStudent)
-                , Count.Parse(request.FemaleOfOppositeStudent)
-                , Count.Parse(request.FemaleOfNatioveStudentEarend)
-                , Count.Parse(request.FemaleOfOppositeStudentEarend));
+                , request.FemaleOfNativeStudent
+                , request.FemaleOfOppositeStudent
+                , request.FemaleOfNatioveStudentEarend
+                , request.FemaleOfOppositeStudentEarend);
     }
 }

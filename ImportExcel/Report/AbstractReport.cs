@@ -1,18 +1,21 @@
-﻿using Infrastructure.Helper.Domain.Interface;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
+using Infrastructure.Helper.Domain.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Shared
+namespace ImportExcel.Report
 {
-    public interface IReport<TRow>
+    public interface IReport<TRow> : IValidate
     {
         void AddDataRow(TRow entity);
     }
 
     public abstract class AbstractReport<TEntity> : IReport<TEntity>, IAggregateRoot
+        where TEntity : IReportRow
     {
         public string RootId => "";
         public string Period { get; set; }
@@ -23,21 +26,30 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public string TrxDate { get; set; }
         public IEnumerable<TEntity> Rows => _rows.AsReadOnly();
         private readonly List<TEntity> _rows;
+        protected IEnumerable<IErrorResult> _errors => _errorResults.AsReadOnly();
+        private readonly List<IErrorResult> _errorResults;
 
         protected AbstractReport(string dataSource, string trxDate)
         {
-            DataSource = DataSource.FromValue(dataSource);
+            DataSource = DataSource.FromString(dataSource);
             TrxDate = trxDate;
             _rows = new List<TEntity>();
+            _errorResults = new List<IErrorResult>();
         }
-
-        public void SetDataSource(string dataSource) => DataSource = DataSource.FromValue(dataSource);
-
-        public void SetTrxDate(string date) => TrxDate = date;
 
         public void AddDataRow(TEntity entity)
         {
             _rows.Add(entity);
+        }
+
+        public IEnumerable<IErrorResult> Validate()
+        {
+            _rows.ForEach(row =>
+            {
+                IValidate validateRow = row as IValidate;
+                _errorResults.AddRange(validateRow.Validate());
+            });
+            return _errorResults;
         }
     }
 }

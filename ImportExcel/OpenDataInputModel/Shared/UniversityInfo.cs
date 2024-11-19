@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
@@ -43,13 +45,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld);
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(_key))
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學校基本資料"));
+                result.Add(ErrorResult.Validation(nameof(UniversityInfo), "查無此學校基本資料"));
             if (Old)
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
+                result.Add(ErrorResult.Validation(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
             return result;
         }
 

@@ -115,7 +115,7 @@ namespace Ulist.UnitTests.Entities
                 new Uri(url),
                 BriefHistory.FromString(briefHistory));
             var errors = universityInfo.Validate()
-                .Any(x => x.Message.Contains("每校至少一個校本部"));
+                .Any(x => x.Description.Contains("每校至少一個校本部"));
             Assert.True(errors);
         }
     }

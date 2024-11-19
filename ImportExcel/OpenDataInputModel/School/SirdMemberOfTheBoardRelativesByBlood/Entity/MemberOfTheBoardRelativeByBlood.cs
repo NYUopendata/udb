@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,15 +13,15 @@ namespace ImportExcel.OpenDataInputModel.School.SirdMemberOfTheBoardRelativesByB
         public AcademicYear Year { get; }
         public UniversityInfo University { get; }
         public Count Count { get;}
-        private List<ValidationResult> _errors;
-        public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
+        private List<IErrorResult> _errors;
+        public IEnumerable<IErrorResult> Errors => _errors.AsReadOnly();
 
         internal  MemberOfTheBoardRelativeByBlood(AcademicYear year, UniversityInfo university, Count count)
         {
             Year = year;
             University = university;
             Count = count;
-            _errors = new List<ValidationResult>();
+            _errors = new List<IErrorResult>();
         }
 
         public static MemberOfTheBoardRelativeByBlood CreateNew(AcademicYear year, UniversityInfo university, Count count)

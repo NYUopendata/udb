@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
 using ImportExcel.Tool;
 using System;
 using System.Collections.Generic;
@@ -33,19 +34,19 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public static implicit operator string (CooperationOrganize university)=>university.Name;
 
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(ChineseName))
-                errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(ChineseName), "對方學校(機構)中文名稱不可空白"));
             if (!new ValidateTool(ChineseName)
                 .HaveChinese()
                 .HaveNumber()
                 .HaveBracket()
                 .Validate())
-                errors.Add(ValidationResult.CreateNew(nameof(ChineseName), "對方學校(機構)中文名稱含有非法字元"));
+                errors.Add(ErrorResult.Validation(nameof(ChineseName), "對方學校(機構)中文名稱含有非法字元"));
             if (string.IsNullOrEmpty(EnglishName))
-                errors.Add(ValidationResult.CreateNew(nameof(EnglishName),"對方學校(機構)英文名稱不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(EnglishName),"對方學校(機構)英文名稱不可空白"));
             if (!new ValidateTool(EnglishName).HaveEnglish()
                 .HaveLatin()
                 .HaveNumber()
@@ -53,7 +54,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 .HaveSpace()
                 .HaveSymbol()
                 .Validate())
-                errors.Add(ValidationResult.CreateNew(nameof(EnglishName), "對方學校(機構)英文名稱含有非法字元"));
+                errors.Add(ErrorResult.Validation(nameof(EnglishName), "對方學校(機構)英文名稱含有非法字元"));
             return errors;
         }
 

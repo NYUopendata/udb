@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +12,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
     {
 
         public string Id => $"{Year.Value}-S20-{University.Id}-{Department.ISCED}-{Department.Name.GetHashCode()}-{System.Id}";
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public AcademicYear Year { get; }
         public UniversityInfo University { get; }
         public AcademicDepartment Department { get; }

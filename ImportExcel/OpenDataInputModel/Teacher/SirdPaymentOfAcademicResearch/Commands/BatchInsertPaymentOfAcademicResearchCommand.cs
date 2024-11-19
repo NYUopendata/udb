@@ -51,7 +51,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.C
             foreach (var data in request.Report.Rows)
             {
                     DataRow dr = insertDataTable.NewRow();
-                    dr["serial_number"] = data.SerialNumber.Value;
+                    dr["serial_number"] = data.SerialNumber;
                     dr["period_key"] = data.Period.Key;
                     dr["data_source"] = request.Report.DataSource.Value;
                     dr["university_key"] = data.University.Key;

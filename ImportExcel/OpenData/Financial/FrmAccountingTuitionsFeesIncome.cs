@@ -8,15 +8,9 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
@@ -28,7 +22,7 @@ namespace ImportExcel.OpenData
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
+        public string dataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public string YearType = string.Empty;
@@ -49,13 +43,7 @@ namespace ImportExcel.OpenData
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            DataSource = FinancialMethod.GetDataSource(FileName);
+            dataSource = DataSource.FromString(FileName).Id;
             YearType = FinancialMethod.GetYearType(FileName);
             return true;
         }
@@ -213,7 +201,7 @@ key
 , obj.TOTAL_INCOME
 , obj.INCOME_PERCENT
 , 'Y'
-, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
@@ -221,7 +209,7 @@ key
         {
             //string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             List<string> lstsql = new List<string>();
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());

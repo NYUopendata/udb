@@ -44,7 +44,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
 
         public JointDualDegreeStudentReport SetDataSource(string dataSource)
         {
-            DataSource = DataSource.FromValue(dataSource);
+            DataSource = DataSource.FromString(dataSource);
             return this;
         }
 

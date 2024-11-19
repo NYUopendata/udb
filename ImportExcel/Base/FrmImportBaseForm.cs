@@ -12,9 +12,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ImportExcel.Interface;
+using ImportExcel.Kernal;
+using ImportExcel.OpenData.Financial;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.Queries;
+using IP_Web.Domain.System.Interface;
+using IP_Web.Service.System.Interface;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 
@@ -25,7 +30,7 @@ namespace ImportExcel.Base
         public string strAuto = "";
         private string YearType;
         protected string FileName;
-        protected string DataSource;
+        protected string dataSource;
         protected ISheet _sheet;
         protected TImportEntity _entity;
         protected XSSFWorkbook workbook;
@@ -33,19 +38,21 @@ namespace ImportExcel.Base
         protected IUniversityQueryService _universityQuery;
         protected IPeriodQueryService _period;
         protected IEduSystemQueryService _edu;
-
+        protected ISysSequenceService _sysSequence;
         public FrmImportBaseForm()
         {
             
         }
 
-        public FrmImportBaseForm(
+        protected FrmImportBaseForm(
             IPeriodQueryService periodQueryService,
-            IUniversityQueryService universityQueryService)
+            IUniversityQueryService universityQueryService,
+            ISysSequenceService sysSequence)
         {
             _universityQuery = universityQueryService;
             _period = periodQueryService;
             _edu = new EduSystemQuerySerivce();
+            _sysSequence = sysSequence;
             InitializeComponent();
         }
 
@@ -67,20 +74,10 @@ namespace ImportExcel.Base
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            if (FileName.Contains("會計處"))
-                DataSource = "ACCOUNTING";
-            if (FileName.Contains("公校"))
-                YearType = "FY";
-            if (FileName.Contains("私校"))
-                YearType = "SY";
-            if (string.IsNullOrEmpty(DataSource))
-                DataSource = "MOE";
+            dataSource = DataSource.FromString(FileName).Id;
+            YearType = FinancialMethod.GetYearType(FileName);
+            if (string.IsNullOrEmpty(dataSource))
+                dataSource = "MOE";
             return true;
         }
 

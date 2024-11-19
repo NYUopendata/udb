@@ -1,4 +1,7 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.Report;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class AcademicYear:ValueObject
+    public class AcademicYear:ValueObject, IValidate
     {
         public int Value { get; private set; }
 
@@ -30,11 +33,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
             return new AcademicYear(int.Parse(value));
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (Value < 0)
-                result.Add(ValidationResult.CreateNew(nameof(Male), "數字不可小於0"));
+                result.Add(ErrorResult.Validation(nameof(Value), "數字不可小於0"));
             return result;
         }
 

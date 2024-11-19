@@ -51,7 +51,7 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Comm
                 , AcademicYear.FromValue(request.Year)
                 , UniversityInfo.FromString(request.UniversityId, _university)
                 , string.IsNullOrEmpty(request.Investment) ? 2 : 1
-                , Count.Parse(request.Count)
+                , Count.FromString(request.Count)
                 , Currency.Parse(string.IsNullOrEmpty(request.Investment)?"0":request.Investment)
                 , Currency.Parse(request.FeedbackFund));
             entity.AddEmployee("專任教師兼職", request.PartTime);

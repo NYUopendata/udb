@@ -15,4 +15,13 @@ namespace ImportExcel.OpenDataInputModel.Shared.Command
     {
         TReponse Handle(TRequest request);
     }
+    public interface IEventRequest
+    {
+
+    }
+
+    public interface IEventRequest<out TResponse> : IEventRequest
+    {
+
+    }
 }

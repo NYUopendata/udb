@@ -11,8 +11,8 @@ namespace ImportExcel.Queries
 {
     public class UlistErrorQueries
     {
-        private const int _year = 112;
-        private const string _trxDate = "2023/11/04";
+        private const int _year = 113;
+        private const string _trxDate = "2024/11/06";
 
         private string GetDataSource(string universityType) => universityType.Replace("'", "") == "Tech" ? "tvedb" : "hedb";
 
@@ -792,7 +792,7 @@ and a.WEB_ADDRESS!='本單位無專門網址'
 from DepartmentWebAddressError dwr
 left join SYS_B_UNIVERSITY u on dwr.UniversiName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -829,7 +829,7 @@ where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{university
 from UnitWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -862,7 +862,7 @@ from UniversityWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
 where p.YEAR={_year} and u.IMPORT_TYPE='first'
-and u.UNIVERSITY_KEY='{universityKey}'";
+and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {

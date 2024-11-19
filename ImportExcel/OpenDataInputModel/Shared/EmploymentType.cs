@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,13 +50,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             }
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任不可為空"));
+                result.Add(ErrorResult.Validation(nameof(EmploymentType), "專兼任不可為空"));
             if (!Regex.IsMatch(Value, RegularPattern))
-                result.Add(ValidationResult.CreateNew(nameof(EmploymentType), "專兼任無法轉換為正確代碼"));
+                result.Add(ErrorResult.Validation(nameof(EmploymentType), "專兼任無法轉換為正確代碼"));
             return result;
         }
 

@@ -1,5 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
-using ImportExcel.OpenDataInputModel.Student.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Queries;
 using StatTeacherReport.UnitTests.Fake;
@@ -42,8 +42,8 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.AggregateModel
             var organize = CooperationOrganize.FromString("測試大學", "test university");
             var category = ExchangeCategory.FromString("001");
             var learnChinese = YesOrNo.NoValue();
-            var male = Male.Create(1);
-            var female = Female.Create(2);
+            var male = Male.FromString("1");
+            var female = Female.FromString("2");
 
             var entity = ContinuingEducationAndExchangeStudent.CreateNew(rowIndex, period, university,
                 unit, eduSystem, nation, organize, category, learnChinese, male, female);
@@ -81,25 +81,25 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.AggregateModel
         {
             var entity = new ContinuingEducationAndExchangeStudent(1);
 
-            entity.AddError(ValidationResult.CreateNew("test", "add error"));
+            entity.AddError(ErrorResult.Validation("test", "add error"));
 
             Assert.True(entity.Errors.Count() > 0);
-            Assert.Contains(entity.Errors, x => x.Message == "add error");
+            Assert.Contains(entity.Errors, x => x.Description == "add error");
         }
 
         [Fact]
         [Trait("continuing_education_and_exchange_students", "add_errors")]
         public void Test_add_errors()
         {
-            var errorList = new List<ValidationResult>(){
-                ValidationResult.CreateNew("test1","test content1"),
-                ValidationResult.CreateNew("test2","test content2")
+            var errorList = new List<IErrorResult>(){
+                ErrorResult.Validation("test1","test content1"),
+                ErrorResult.Validation("test2","test content2")
             };
             var entity = new ContinuingEducationAndExchangeStudent(1);
-            entity.AddError(errorList);
+            entity.AddErrors(errorList);
 
             Assert.True(entity.Errors.Count()==2);
-            Assert.Contains(entity.Errors, x => x.Message.Contains("test content"));
+            Assert.Contains(entity.Errors, x => x.Description.Contains("test content"));
         }
     }
 }

@@ -11,6 +11,8 @@ using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.StatService;
 using ImportExcel.Ulist;
+using IP_Web.Domain.System;
+using IP_Web.Service.System.Interface;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -36,13 +38,16 @@ namespace ImportExcel
         private IEduSystemQueryService _eduSystem;
         private IPeriodQueryService _period;
         private InputDataAction<STAT_STUDENT_STATISTICS> _statStudentStatistics;
+        private ISysSequenceService _sysSequence;
         public RptImportTime(
             IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,
-            InputDataAction<STAT_STUDENT_STATISTICS> FrmStatStudentStatistics
+            InputDataAction<STAT_STUDENT_STATISTICS> FrmStatStudentStatistics,
+            ISysSequenceService sysSequence
             )
         {
             _university = universityQueryService;
+            _sysSequence = sysSequence;
             string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
             if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
             {
@@ -235,7 +240,8 @@ namespace ImportExcel
                     break;
 
                 case "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS":
-                    FrmSirdContinuingEducationAndExchangeStudentStatistics SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = new FrmSirdContinuingEducationAndExchangeStudentStatistics
+                    FrmSirdContinuingEducationAndExchangeStudentStatistics SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = new FrmSirdContinuingEducationAndExchangeStudentStatistics("")
+
                     {
                         strYear = cmbYear.Text.ToString(),
                         strSemester = cmbSemester.SelectedValue.ToString(),
@@ -610,7 +616,7 @@ namespace ImportExcel
                     break;
 
                 case "SirdSpinOutAndCooperative":
-                    FrmSirdSpinOutAndCooperativeInfo sirdSpinOutAndCooperativeInfo = new FrmSirdSpinOutAndCooperativeInfo();
+                    FrmSirdSpinOutAndCooperativeInfo sirdSpinOutAndCooperativeInfo = new FrmSirdSpinOutAndCooperativeInfo(_period, _university, _sysSequence);
                     sirdSpinOutAndCooperativeInfo.ProcessSummary();
                     break;
 
@@ -835,12 +841,7 @@ namespace ImportExcel
                     break;
 
                 case "ACCOUNTING_BALANCE_OF_PAYMENTS":
-                    FrmAccountingBalanceOfPayments AccountingBalanceOfPayments = new FrmAccountingBalanceOfPayments
-                    {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
-                        DynamicArgList = this.DynamicArgList
-                    };
+                    FrmAccountingBalanceOfPayments AccountingBalanceOfPayments = new FrmAccountingBalanceOfPayments(_period, _university,_sysSequence);
                     AccountingBalanceOfPayments.ProcessSummary();
                     break;
 

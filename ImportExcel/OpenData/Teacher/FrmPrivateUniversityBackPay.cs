@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreatePrivateUniversityBackPayCommand> commands)
         {
-            var report = PrivateUniversityBackPayReport.CreateNew(base.DataSource, IPEntities.GetSysDateTime());
+            var report = PrivateUniversityBackPayReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreatePrivateUniversityBackPayCommandHandler(_universityQuery);

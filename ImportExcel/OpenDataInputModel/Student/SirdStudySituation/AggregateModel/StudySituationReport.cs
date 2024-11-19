@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdStudySituation.Entity;
+using ImportExcel.Report;
 
 namespace ImportExcel.OpenDataInputModel.Student.SirdStudySituation.AggregateModel
 {

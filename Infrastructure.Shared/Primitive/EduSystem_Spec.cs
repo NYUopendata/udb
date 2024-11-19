@@ -66,7 +66,7 @@ namespace Infrastructure.Shared.Primitive
             var edu = EduSystem.FromId(fakeEduSystemId, _eduSystemQuerySerivce);
 
             var error = edu.Validate();
-            var message = error.FirstOrDefault().Message;
+            var message = error.FirstOrDefault().Description;
 
             Assert.True(error.Count() > 0);
             Assert.Contains("查無此學制資料", message);

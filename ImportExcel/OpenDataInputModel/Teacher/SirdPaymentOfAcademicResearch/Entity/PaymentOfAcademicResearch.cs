@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Entity;
 using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.E
 {
     public class PaymentOfAcademicResearch : ReportRow
     {
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public Period Period { get; }
         public UniversityInfo University { get; }
         public YesOrNo Adjustment { get; }

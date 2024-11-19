@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreateRegularTeacherTeachingHoursGreaterThanRulesCommand> commands)
         {
-            var report = RegularTeacherTeachingHoursGreaterThanRulesReport.CreateNew(base.DataSource, IPEntities.GetSysDateTime());
+            var report = RegularTeacherTeachingHoursGreaterThanRulesReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreateRegularTeacherTeachingHoursGreaterThanRulesCommandHandler(_universityQuery, _period);

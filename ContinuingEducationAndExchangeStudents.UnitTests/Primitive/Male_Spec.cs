@@ -14,12 +14,13 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
         [Trait("male","new")]
         public void Test_new_male()
         {
-            int count = 1;
-            var male = Male.Create(count);
+            string count = "1";
+            var expetedValue = int.Parse(count);
+            var male = Male.FromString(count);
             var errors=male.Validate();
 
             Assert.NotNull(male);
-            Assert.Equal(count, male.Value);
+            Assert.Equal(expetedValue, male.Count.Value);
             Assert.True(errors.Count() == 0);
         }
 
@@ -30,18 +31,18 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
             var male = Male.NoNumber();
 
             Assert.NotNull(male);
-            Assert.True(male.Value < 0);
+            Assert.True(male.Count.Value < 0);
         }
 
         [Fact]
         [Trait("male","validate")]
         public void Test_validate_when_count_less_than_0()
         {
-            var male = Male.Create(-10);
+            var male = Male.FromString("-10");
             var errors = male.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "數字不可小於0");
+            Assert.Contains(errors, x => x.Description == "數字不可小於0");
         }
     }
 }

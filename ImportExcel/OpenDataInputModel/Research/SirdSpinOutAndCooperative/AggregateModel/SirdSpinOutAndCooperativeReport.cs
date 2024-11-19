@@ -1,5 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Entity;
-using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,9 +1,5 @@
-﻿using Microsoft.Office.Interop.Word;
-using System;
+﻿using ImportExcel.Kernal;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.MoePartTimeStudentAssistant.Entity
 {

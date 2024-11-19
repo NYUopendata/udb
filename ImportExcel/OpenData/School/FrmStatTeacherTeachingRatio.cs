@@ -1,8 +1,6 @@
 ﻿using ImportExcel.Base;
 using ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.AggregateModel;
 using ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Commands;
-using ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.AggregateModel;
-using ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.Command;
 using IP_Web.DataAccess.IP;
 using System;
 using System.Collections.Generic;
@@ -20,7 +18,7 @@ namespace ImportExcel.OpenData.School
     {
         public override void Execute(IEnumerable<CreateTeacherTeachingRatioCommand> commands)
         {
-            var report = new TeacherTeachingRatioReport(base.DataSource, IPEntities.GetSysDateTime());
+            var report = new TeacherTeachingRatioReport(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreateTeacherTeachingRatioCommandHandler(_universityQuery, _period);

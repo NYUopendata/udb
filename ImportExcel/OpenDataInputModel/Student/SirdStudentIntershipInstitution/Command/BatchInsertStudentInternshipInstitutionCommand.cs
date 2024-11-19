@@ -74,7 +74,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
             foreach (var data in request.Report.Rows)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["serial_number"] = data.SerialNumber.Value;
+                dr["serial_number"] = data.SerialNumber;
                 dr["id"] = data.Id;
                 dr["year"] = data.Year.Value;
                 dr["data_source"] = request.Report.DataSource.Value;
@@ -92,7 +92,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
                 foreach (var equity in data.InternshipEquities)
                 {
                     DataRow child = insertChildTable.NewRow();
-                    child["serial_number"] = data.SerialNumber.Value;
+                    child["serial_number"] = data.SerialNumber;
                     child["internship_id"] = data.Id;
                     child["equity"] = equity.Id;
                     child["item"] = equity.Item;

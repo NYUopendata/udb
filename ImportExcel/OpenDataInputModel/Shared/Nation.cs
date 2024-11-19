@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -28,13 +30,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             yield return Name;
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Id))
-                result.Add(ValidationResult.CreateNew(nameof(Nation.Id), "國別代碼不可空白"));
+                result.Add(ErrorResult.Validation(nameof(Nation.Id), "國別代碼不可空白"));
             if (string.IsNullOrEmpty(Name))
-                result.Add(ValidationResult.CreateNew(nameof(Nation.Name), "國別名稱不可空白"));
+                result.Add(ErrorResult.Validation(nameof(Nation.Name), "國別名稱不可空白"));
             return result;
         }
     }

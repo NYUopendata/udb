@@ -39,7 +39,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = rank.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "聘書職級不可為空");
+            Assert.Contains(errors, x => x.Description == "聘書職級不可為空");
         }
 
         [Fact]
@@ -51,7 +51,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = rank.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "聘書職級無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "聘書職級無法轉換為正確代碼");
         }
     }
 }

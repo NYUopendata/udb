@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using ImportExcel.UlistInputModel.Domain.Entities;
 using System;
@@ -43,14 +44,14 @@ namespace ImportExcel.UlistInputModel.Domain.AggregateModels
 
 
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             errors.AddRange(Year?.Validate());
             errors.AddRange(University?.Validate());
             errors.AddRange(BriefHistory.Validate());
             if (! _locations.Any(x=>x.Category.Id== 0))
-                errors.Add(ValidationResult.CreateNew(nameof(Location), "每校至少一個校本部"));
+                errors.Add(ErrorResult.Validation(nameof(Location), "每校至少一個校本部"));
             foreach(var location in Locations)
             {
                 errors.AddRange(location.Validate());

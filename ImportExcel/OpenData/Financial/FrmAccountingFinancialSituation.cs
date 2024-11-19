@@ -1,5 +1,7 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.OpenData.Financial;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -26,7 +28,7 @@ namespace ImportExcel.OpenData
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
+        public string dataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public string YearType = string.Empty;
@@ -48,18 +50,8 @@ namespace ImportExcel.OpenData
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            if (FileName.Contains("會計處"))
-                DataSource = "ACCOUNTING";
-            if (FileName.Contains("公校"))
-                YearType = "FY";
-            if (FileName.Contains("私校"))
-                YearType = "SY";
+            dataSource = DataSource.FromString(FileName).Id;
+            YearType = FinancialMethod.GetYearType(FileName);
             return true;
         }
 
@@ -208,7 +200,7 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<ACCOUNTING_FINANCIAL_SITUATION> dataList)
         {
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
 
             int dataRowCount = dataList.FirstOrDefault().SituationList.Count();

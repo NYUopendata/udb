@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,11 +22,11 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
         public TeacherType TeacherType { get; private set; }
         public ContractRank Rank { get; private set; }
         public Gender Gender { get; private set; }
-        public Number Count { get; private set; }
+        public Count Count { get; private set; }
         public StatTeacherIntegation(int index) : base(index)
         {
         }
-        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,EmploymentType regular, Nation nation, Appointment appointment, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Number count)
+        public static StatTeacherIntegation CreateNew(int rowIndex, Period period, UniversityInfo university, AcademicDepartment department,EmploymentType regular, Nation nation, Appointment appointment, AgeGroup age, Education education, TeacherType teacherType, ContractRank rank, Gender gender, Count count)
             => new StatTeacherIntegation(rowIndex)
             {
                 Period=period,
@@ -44,18 +45,18 @@ namespace ImportExcel.OpenDataInputModel.Teacher.StatTeacherDetailStatistics
 
         public override void Validate()
         {
-            AddError(Period.Validate());
-            AddError(University.Validate());
-            AddError(Department.Validate());
-            AddError(Regular.Validate());
-            AddError(Nation.Validate());
-            AddError(Appointment.Validate());
-            AddError(Age.Validate());
-            AddError(Education.Validate());
-            AddError(TeacherType.Validate());
-            AddError(Rank.Validate());
-            AddError(Gender.Validate());
-            AddError(Count.Validate());
+            AddErrors(Period.Validate());
+            AddErrors(University.Validate());
+            AddErrors(Department.Validate());
+            AddErrors(Regular.Validate());
+            AddErrors(Nation.Validate());
+            AddErrors(Appointment.Validate());
+            AddErrors(Age.Validate());
+            AddErrors(Education.Validate());
+            AddErrors(TeacherType.Validate());
+            AddErrors(Rank.Validate());
+            AddErrors(Gender.Validate());
+            AddErrors(Count.Validate());
         }
 
         public override IEnumerable<object> GetAtomicValues()

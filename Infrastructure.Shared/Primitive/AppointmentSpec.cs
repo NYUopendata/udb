@@ -35,7 +35,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = organ.Validate();
 
             Assert.NotEmpty(errors);
-            Assert.Contains(errors, x => x.Message == "編制內外不可為空");
+            Assert.Contains(errors, x => x.Description == "編制內外不可為空");
         }
     }
 }

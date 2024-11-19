@@ -38,7 +38,7 @@ namespace IP_Web.Domain.Common.Email.Template
             return $@"
 <html>
 <head>
-    <title> 大專校院校務資訊公開 </title>
+    <title> 大專校院一覽表 </title>
 </head>
 <body>
 <p> 敬啟者 您好：</p>
@@ -58,7 +58,7 @@ namespace IP_Web.Domain.Common.Email.Template
         <td>Tel：05-5342601#5375</td>
     </tr>
     <tr>
-        <td>E-Mail：opendata@yuntech.edu.tw</td>
+        <td>E-Mail：heipuser@yuntech.edu.tw</td>
     </tr>
     <tr>
         <td>------------------------------------------------------------------</td>

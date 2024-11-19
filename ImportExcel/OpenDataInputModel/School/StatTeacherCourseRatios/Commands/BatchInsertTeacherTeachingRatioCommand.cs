@@ -77,7 +77,7 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Commands
             foreach (var data in request.Report.Rows)
             {
                 DataRow dr = ratio.NewRow();
-                dr["serial_number"] = data.SerialNumber.Value;
+                dr["serial_number"] = data.SerialNumber;
                 dr["id"] = data.Id;
                 dr["period_key"] = data.Period.Key;
                 dr["data_source"] = request.Report.DataSource.Value;
@@ -92,7 +92,7 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Commands
                 foreach (var details in data.CourseTeachingAllocations)
                 {
                     DataRow child = allocation.NewRow();
-                    child["serial_number"] = data.SerialNumber.Value;
+                    child["serial_number"] = data.SerialNumber;
                     child["teacher_course_id"] = data.Id;
                     child["teacher_type"] = details.EmploymentType.Id;
                     child["course_type"] = details.CourseType.ToString();

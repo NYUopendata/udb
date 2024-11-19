@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -31,12 +33,12 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static YesOrNo FromString(string value) => new YesOrNo(value);
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             string pattern = "^([YNyn是否-])$";
             if (!Regex.IsMatch(Value,pattern))
-                result.Add(ValidationResult.CreateNew(nameof(YesOrNo), "預設值為-，或值必須是Y 或 N"));
+                result.Add(ErrorResult.Validation(nameof(YesOrNo), "預設值為-，或值必須是Y 或 N"));
             return result;
         }
 

@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdWorkingAfterRetirement.Enti
                 Id = "vocational";
             if (value.Contains("研究人員"))
                 Id = "research";
-            Count = Count.Parse(count);
+            Count = Count.FromString(count);
         }
 
         public static Position FromString(string header, string value)

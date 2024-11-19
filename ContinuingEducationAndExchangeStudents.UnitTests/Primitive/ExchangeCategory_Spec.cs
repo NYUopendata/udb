@@ -78,7 +78,7 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
             var errors = category.Validate();
 
             Assert.True(errors.Count()>0);
-            Assert.Contains(errors, x => x.Message == "進修、交流期間為必填欄位");
+            Assert.Contains(errors, x => x.Description == "進修、交流期間為必填欄位");
         }
     }
 }

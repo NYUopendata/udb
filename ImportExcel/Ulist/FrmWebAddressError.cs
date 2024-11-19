@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.Queries.ErrorExport;
 using Infrastructure.Helper.Result;
@@ -81,7 +82,7 @@ namespace ImportExcel.Ulist
                 string filePath = string.Empty;
                 if (wb.NumberOfSheets > 0)
                 {
-                    filePath = $@"e:\ulistErrorReport\WebAddress\{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
+                    filePath = $@"d:\e\ulistErrorReport\WebAddress\{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
                     FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                     wb.Write(file);
                     file.Close();

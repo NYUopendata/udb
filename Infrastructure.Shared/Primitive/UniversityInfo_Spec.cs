@@ -49,7 +49,7 @@ namespace Infrastructure.Shared.Primitive
         {
             var university = UniversityInfo.FromString("0002", _universityQueryService);
             var error = university.Validate();
-            var message = error.FirstOrDefault().Message;
+            var message = error.FirstOrDefault().Description;
 
             Assert.True(error.Count() > 0);
             Assert.Contains("查無此學校基本資料", message);
@@ -61,7 +61,7 @@ namespace Infrastructure.Shared.Primitive
         {
             var university = UniversityInfo.FromString("0038", _universityQueryService);
             var error = university.Validate();
-            var message = error.FirstOrDefault().Message;
+            var message = error.FirstOrDefault().Description;
 
             Assert.True(error.Count() > 0);
             Assert.Contains("學校代碼已不在最新名單中", message);
