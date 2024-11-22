@@ -50,7 +50,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Valida
                         $"本屆任期迄日：{_entity.EndDate},本屆任期迄日超過現在日期4年後以上");
                 bool TodayIsBetweenBeginDateAndEndDate = false;
                 if (validateTime > beginDate)
-                    if (validateTime < endDate)
+                    if (validateTime <= endDate)
                         TodayIsBetweenBeginDateAndEndDate = true;
                 if (!TodayIsBetweenBeginDateAndEndDate)
                     Console.WriteLine($"姓名：{_entity.Name},類別：{_entity.JobTitle},學校代碼：{_entity.UniversityId},學校名稱:{_entity.UniversityName},本屆任期起日{_entity.BeginDate}," +
