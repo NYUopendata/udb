@@ -1,7 +1,9 @@
 ﻿using ImportExcel.Base;
 using ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHoursGreaterThanRules.AggregateModel;
 using ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHoursGreaterThanRules.Command;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
+using IP_Web.Service.System.Interface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +18,12 @@ namespace ImportExcel.OpenData.Teacher
 {
     public partial class FrmRegularTeacherTeachingHoursGreaterThanRules : FrmImportBaseForm<CreateRegularTeacherTeachingHoursGreaterThanRulesCommand>
     {
+        public FrmRegularTeacherTeachingHoursGreaterThanRules(IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService,
+            ISysSequenceService sysSequence) : base(periodQueryService, universityQueryService, sysSequence)
+        {
+
+        }
         public override void Execute(IEnumerable<CreateRegularTeacherTeachingHoursGreaterThanRulesCommand> commands)
         {
             var report = RegularTeacherTeachingHoursGreaterThanRulesReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
