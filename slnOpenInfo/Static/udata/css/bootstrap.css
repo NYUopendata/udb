@@ -5916,6 +5916,7 @@ button.list-group-item-danger.active:focus {
 }
 .close {
   float: right;
+  padding-left: 650px !important;
   font-size: 21px;
   font-weight: bold;
   line-height: 1;

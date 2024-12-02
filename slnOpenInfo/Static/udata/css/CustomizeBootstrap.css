@@ -15,3 +15,7 @@
   background-color: #d9edf7;
   border-color: #bce8f1;
 }
+
+.close {
+  padding-left: 650px !important;
+}
