@@ -38,7 +38,7 @@ namespace IP_Web.Service.Report
 
         public string ExportSheetFormName => _ReportDisplay.GetReportName(ServiceName);
 
-        public bool IsReportAuditOperator => _ReportOperator.IsReportAuditOperator(ExportSheetFormName, HttpContext.Current.User.Identity.Name);
+        public bool IsReportAuditOperator => _ReportOperator.IsReportAuditOperator(ServiceName, HttpContext.Current.User.Identity.Name);
 
         public string MoneyUnit => _IReportExport.MoneyUnit;
 
