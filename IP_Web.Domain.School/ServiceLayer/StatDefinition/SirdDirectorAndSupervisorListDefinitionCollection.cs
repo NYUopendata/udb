@@ -24,9 +24,9 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "性別：","係指學校董事長、董事、監察人、公益監察人之【男、女】別。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "姓名：","係指學校之【董事長、董事、監察人、公益監察人】之【姓名】。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root, "屆數：","係指學校之【董事】之屆數。董事之屆數：係指依私立學校法第17條規定，每屆任期為四年所計算之屆數。"),
-                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "任期起迄年月日：","係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學校財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。"),   
+                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "任期起迄年月日：","係指上述身分之【任期起迄年月日】。董事、監察人任期係指：依私立學校法第21條第1項、第23條第2項由法人主管機關核定之任期起迄年月日。公益監察人依學校財團法人公益監察人指派辦法第5條，由法人主管機關指派公益監察人之任期。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root, "備註：","110年中國文化大學110學年度董事會相關資料，由教育部111年1月17日臺教高(三)字第1110002391號函暨111年2月17日臺教高(三)字第1110013770號函核定彙整。"),
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊統計」以及【教育部技職司技專校院校務資料庫】之「表10-2.學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校25.私立學校董事、監察人名單及其任期資訊」以及【教育部技職司技專校院校務資料庫】之「表10-2 學校董事會暨財團法人現況明細表」提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

@@ -28,9 +28,10 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"本國學生出國進修、交流情形，亦即學生若獲得「行政院科技部補助博士生赴國外研究補助」、「跨國產學合作交流及專業人才培訓計畫補助」、「學海飛颺」、「學海惜珠」或其他計畫經費補助出國進修、交流(包括科學)研習營隊，不包括出國參與競賽交流、進行實習、雙聯學制或海外志工及雙聯學制學生。")
                 .AddSelectedSubDefinition("本國學生出國進修交流「至少1學期(修讀學分)」以上者及「未滿1學期(修讀學分)」者：-10",11,DefinitionNodeType.Root,"(1)本國學生出國進修、交流「至少1學期(修讀學分)」以上者：係指學校「日間學制」學生出國進修交流至少1學期以上(包括1學期者)，且修讀學分之【男、女】學生人數。")
                 .AddSelectedSubDefinition("本國學生出國進修交流「至少1學期(修讀學分)」以上者及「未滿1學期(修讀學分)」者：-10",12,DefinitionNodeType.Root,"(2)本國學生出國進修、交流「未滿1學期(修讀學分)」者：係指學校「日間學制」學生出國進修交流未滿1學期，且修讀學分之【男、女】學生人數。"),
-                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學8.本國學生出國進修、交流統計表」、【教育部技職司技專校院校務資料庫】之「表4-14.本國學生出國進修、交流人數統計表」提供，每年3月及10月統計前一學期資料。"),
+                new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學8.本國學生出國進修、交流」、【教育部技職司技專校院校務資料庫】之「表4-14 本國學生出國進修、交流人數統計表」提供，每年3月及10月統計前一學期資料。"),
             };
             AddVersion("Current", currentDefinitionList);
+
         }
     }
 }

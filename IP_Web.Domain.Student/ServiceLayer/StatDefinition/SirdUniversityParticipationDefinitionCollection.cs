@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"學生論文出版及展演活動：","係指【在學學生】論文以專書出版或出版在具匿名審查制度之期刊、研討會發表(壁報)論文篇數及人次或校外展演活動數及人次，並以出版日期或實際展演日期落於統計時間內為計算基準。本表項目不包含學位論文、畢業展覽、系所自辦之研究生論文研討會。"),
                 new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"在學學生出席國際會議人次：","係指【在學學生】出席國際會議之學生人次，主辦方為【臺灣地區(含臺澎金馬)；大陸、港、澳地區；其他地區】等，並以實際出席會議日期落於統計時間內為計算基準。"),
                 new OpenDataDefinition()
-                   .BuildRootNode(11, DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學19.學生參與競賽、論文出版等成效統計表」、【教育部技職司技專校院校務資料庫】之「表4-8-4.學生參與競賽、論文出版等成效統計表」提供，每年10月統計前一學年度資料。")
+                   .BuildRootNode(11, DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學19.學生參與競賽、論文出版等成效」、【教育部技職司技專校院校務資料庫】之「表4-8-4 學生參與競賽、論文出版等成效統計表」提供，每年10月統計前一學年度資料。")
             };
             AddVersion("Current", currentDefinitionList);
         }

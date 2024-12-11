@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"與國外及兩岸大學建立姊妹校數(109.02新增)：","係指學校與國外及兩岸大學簽訂締結姊妹校協議書，進行交流合作或學術研究之外國學校數。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"建立跨國學位合作(雙聯學制)學校數：","係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數。"),
                 new OpenDataDefinition().BuildRootNode(9,DefinitionNodeType.Root,"與國外及兩岸學校進行學術合作交流計畫之件數(109.02新增)：","係指學校與國外及兩岸學校進行學術合作交流計畫之件數。"),
-                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研8.學校辦理國際及兩岸學術交流活動統計表」、【教育部技職司技專校院校務資料庫】之「表4-12.雙聯學制學生人數統計表、表6-3.學校辦理國內及國際合作與交流資料表」提供，每年10月統計前一學年度資料。"),
+                new OpenDataDefinition().BuildRootNode(10,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研8.學校、研究學院辦理國際及兩岸學術交流活動」、【教育部技職司技專校院校務資料庫】之「表4-12 雙聯學制學生人數統計表、表6-3 學校辦理國內及國際合作與交流資料表」提供，每年10月統計前一學年度資料。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

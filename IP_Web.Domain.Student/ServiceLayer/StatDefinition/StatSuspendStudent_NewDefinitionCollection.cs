@@ -17,7 +17,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度[歷史資料]：",OpenDataShardDefinition.AcademicYearDescription),
-              
+
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription) ,
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
@@ -37,7 +37,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(20,DefinitionNodeType.Sub,"E.	工作：因工作而休學，惟因經濟因素選擇工作放棄學業者請歸入「經濟困難」;參與青年教育與就業儲蓄帳戶方案中之「青年就業領航計畫」者，請歸入本項。")
                 .AddSubDefinition(21,DefinitionNodeType.Sub,"F.	懷孕：懷孕、生(流)產之女性方可歸入此項。")
                 .AddSubDefinition(22,DefinitionNodeType.Sub,"G.	育嬰：父母因需照顧嬰幼兒子女而休學。")
-                .AddSubDefinition(23,DefinitionNodeType.Sub,"H.	兵役：欲先行入伍而休學。")
+                .AddSubDefinition(23,DefinitionNodeType.Sub,"H.	兵役：欲先行入伍而休學；112學年起納入依「大學校院學士班學生就學期間服役彈性修業實施指引」申請就學期間服役彈性修業之休學者。")
                 .AddSubDefinition(24,DefinitionNodeType.Sub,"I.	出國：留學、遊學、海外志工、移民等而休學。")
                 .AddSubDefinition(25,DefinitionNodeType.Sub,"J.	論文撰寫：囿於修業年限而辦理休學撰寫論文。")
                 .AddSubDefinition(26,DefinitionNodeType.Sub,"K.	就學環境：學校位置、氣候、設施、校地空間、校內人際關係等因素。")
@@ -51,11 +51,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(34,DefinitionNodeType.Sub,"1.	使用者如欲引用本表數據逕行計算各校各學制休學比率時，若該學制之在學人數甚少或有下列情形，可能造成休學比率失真，應予注意：")
                 .AddSelectedSubDefinition("備註：-34",34,DefinitionNodeType.Sub,"  (1)	休學人數無法區分休學時間點，若學生於當年10月15日前辦理休學者，因學生數不包含當年10月15日前之休學生，可能產生休學人數高於在學學生人數的情形。")
                 .AddSelectedSubDefinition("備註：-34",35,DefinitionNodeType.Sub,"  (2)	學校部分學制已不招新生，惟仍殘留以前學年休學尚未復學之學生，故可能產生無學生數，卻有休學人數的情況。")
-                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	本表111學年起含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	本表含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
 
-                new OpenDataDefinition().BuildRootNode(36,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學12.學生休學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-18 休學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年10月統計前一學年資料為基準。"),
+                new OpenDataDefinition().BuildRootNode(36,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學12.學生休學人數」、【教育部技職司技專校院校務資料庫】之「表4-18 休學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年10月統計前一學年資料為基準。"),
             };
-           
+
             AddVersion("Current", current109DefinitionList);
         }
     }

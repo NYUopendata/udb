@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
 
                  .AddSubDefinition(13,DefinitionNodeType.Sub,"1. 本表細數之和與總數或略有出入，係四捨五入關係。")
                  .AddSubDefinition(14,DefinitionNodeType.Sub,"2. 本表之各項金額數據以新臺幣「千元」為統計單位。")
-                 .AddSubDefinition(15,DefinitionNodeType.Sub,"3. 111學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院等5校、決算退還請其重報尚未備查之台灣首府大學、南榮科技大學2校，及111學年度決算尚未報送本部備查學校：和春技術學院、明道大學2校。"),
+                 .AddSubDefinition(15,DefinitionNodeType.Sub,"3.	112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學等3校。"),
 
                 new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };

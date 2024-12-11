@@ -36,7 +36,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSubDefinition(18,DefinitionNodeType.Sub,"(4)	其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。")
                 .AddSubDefinition(19,DefinitionNodeType.Sub,"3.	專任教師各職級係指學校依相關規定「聘任」之專任【教授、副教授、助理教授、講師】等職級。")
                 .AddSubDefinition(20,DefinitionNodeType.Sub,"4.	本表資料不包括僅授課於「附設進修學院及附設進修專校」之專任教師。"),
-                new OpenDataDefinition() { Seq = 21, NodeType = DefinitionNodeType.Root,Title = "資料來源：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師明細表」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」、「表1-1-3教師學歷資料表」產出，並由【教育部統計處】、【教育部高教司】、【教育部技職司】彙整提供，以每年10月15日為統計基準日。"},
+                new OpenDataDefinition() { Seq = 21, NodeType = DefinitionNodeType.Root,Title = "資料來源：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」、「表1-1-3 專任教師學歷資料表」產出，並由【教育部統計處】、【教育部高教司】、【教育部技職司】彙整提供，以每年10月15日為統計基準日。"},
                };
             AddVersion("Current", currentDefinitionList);
         }

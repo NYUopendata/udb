@@ -14,6 +14,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
+
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
@@ -35,7 +36,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"(2) 借閱人次：每年10月蒐集「前一學年度」圖書外借及館內借閱有辦理登記紀錄之人次(含紙本圖書及非書資料)。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"(3) 借閱冊次：每年10月蒐集「前一學年度」圖書外借及館內借閱有辦理登記紀錄之冊次(含紙本圖書及非書資料)。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"(4) 線上及光碟資料庫檢索人次：每年10月蒐集「前一學年度」檢索線上資料庫及光碟資料庫(含電子書及電子期刊)人次。"),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校6.學校圖書收藏冊數、非書資料及現期書報統計表、校7.圖書館服務及館際合作情形統計表」、【教育部技職司技專校院校務資料庫】之「表5-1學校各類圖書資料分布資料表」產出，並由【教育部統計處】提供，動態資料以上學年度資料為基準，靜態資料以每年10月15日之資料為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校6.學校圖書收藏冊數、非書資料及現期書報」、「校7.圖書館服務及館際合作情形」、【教育部技職司技專校院校務資料庫】之「表5-1 學校各類圖書資料分布資料表」產出，並由【教育部統計處】提供，動態資料以上學年度資料為基準，靜態資料以每年10月15日之資料為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

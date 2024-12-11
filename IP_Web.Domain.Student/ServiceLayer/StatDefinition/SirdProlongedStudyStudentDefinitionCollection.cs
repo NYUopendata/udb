@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("申請延長修業年限因素之學生人數：-11",17,DefinitionNodeType.Sub,"(6) 因出國學習因素：係指學生因出國當交換學生、交流訪問及雙聯學制等因素。")
                 .AddSelectedSubDefinition("申請延長修業年限因素之學生人數：-11",18,DefinitionNodeType.Sub,"(7)	因修讀教育學程(學分學程)因素：係指學生因修讀教育學程或其他學分學程等因素。(107學年度增蒐)")
                 .AddSelectedSubDefinition("申請延長修業年限因素之學生人數：-11",19,DefinitionNodeType.Sub,"(8) 其他因素：因病、因個人因素或非屬上述原因者歸之。"),
-                new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學26.日間學制學士班(含副學士)學生延長修業年限統計表」、【教育部技職司技專校院校務資料庫】之「表4-4-2.學生延長修業年限統計表」提供，並以每年10月15日為統計基準日。"),
+                new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學26.日間學制學士班(含副學士)學生延長修業年限」、【教育部技職司技專校院校務資料庫】之「表4-4-2 學生延長修業年限統計表」提供，並以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

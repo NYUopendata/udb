@@ -32,7 +32,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("就業輔導人員數 ：-13",15,DefinitionNodeType.Sub,"(2) 若為約聘僱之輔導人員其聘期連續達1年(含)以上，始得列計。")
                 .AddSelectedSubDefinition("就業輔導人員數 ：-13",16,DefinitionNodeType.Sub,"(3) 校內專任教師擔任就業輔導相關工作，將認列為「兼任」就業輔導人員。")
                 .AddSelectedSubDefinition("就業輔導人員數 ：-13",17,DefinitionNodeType.Sub,"(4) 學校軍訓教官、班級導師、工讀或臨時就業輔導人員，皆不列入統計。"),
-                new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「職3.學生輔導人員統計表」、【教育部技職司技專校院校務資料庫】之「表7-2 學校學生輔導資料表」提供，每年3月及10月統計前一學期資料。" ),
+                new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「職3.學生輔導人員」、【教育部技職司技專校院校務資料庫】之「表7-2 學校學生輔導資料表」提供，每年3月及10月統計前一學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

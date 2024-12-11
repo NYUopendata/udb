@@ -30,7 +30,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSubDefinition(13,DefinitionNodeType.Sub,"1. 專業選修實際開設學分數：係指前一學期該學制實際開設之專業選修總學分數。若為暑期開課之學分，則以「實際授課(開課)學年度」列計。")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"2. 學期選修學分實際開設數中，若屬於合開之課程，將以「實際開設課程」之學制認列，如無法區分實際開設之學制，則規為「高年級」學分數。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"3. 若為學院共同選修之開課學分數或重補修課程，皆不列計入。"),
-                new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校14.系所專業必、選修實際開設學分數統計表」、【教育部技職司技專校院校務資料庫】之「表3-5.實際開課結構統計表」提供，每年3月及10月統計前一學期資料。" ),
+                new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校14.系所專業必、選修實際開設學分數」、【教育部技職司技專校院校務資料庫】之「表3-5 實際開課結構統計表」提供，每年3月及10月統計前一學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

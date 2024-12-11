@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "教師聘書職級：","係指依學校「聘任」之【教授、副教授、助理教授、講師】等職級呈現。"),
 
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root,"專任教師減授授課原因之時數：","係指編制內專任教師減授授課原因之時數，其原因依據【兼任行政職或執行專案計畫；論文指導教授；教學、研究、服務績效卓著者；新進或擔任客、講座；課程安排因素；申請休假、進修或研究等；借調或合聘教師；其他】等類別呈現。"),
-                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教12. 專任教師減授授課時數資料」、【教育部技職司技專校院校務資料庫】之「表3-5-3專任教師減授時數調查表」產出，並由【教育部高教司】、【教育部技職司】彙整提供，以每年3月及10月統計當學期資料。" ),
+                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教12.專任教師實際授課時數低於規定職級之基本授課時數資料」、【教育部技職司技專校院校務資料庫】之「表3-5-3 專任教師減授時數調查表」產出，並由【教育部高教司】、【教育部技職司】彙整提供，以每年3月及10月統計當學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

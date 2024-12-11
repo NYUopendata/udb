@@ -31,7 +31,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root,"學校提供學生實際住宿之比率(%)E：","")
                 .AddSubDefinition(14,DefinitionNodeType.Sub,"1. 本表106學年度學校提供學生實際住宿之比率(%)E：係指【學生實際住宿人數(B+C)】除以【申請學校宿舍人數(A)】。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"2. 本表107學年度起學校提供學生實際住宿之比率(%)E：係指學校【學生實際住宿人數(B+C)】除以【學生實際住宿人數(B+C)+學生校外租屋人數(D)】。"),
-                new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校5.學校學生住宿狀況表」、【教育部技職司技專校院校務資料庫】之「表4-9-2學校學生住宿狀況資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校5.學校學生住宿狀況」、【教育部技職司技專校院校務資料庫】之「表4-9-2 學校學生住宿狀況資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

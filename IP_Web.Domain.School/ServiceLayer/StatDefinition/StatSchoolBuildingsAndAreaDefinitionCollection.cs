@@ -27,7 +27,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("校地面積總計：-8",10,DefinitionNodeType.Sub,"(2) 無法使用校地：係指山坡地….等。")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"2. 本表資料不包括學校附設醫院、農林畜牧作業組織(例如附設醫院、附設農場、附設林場)之場地及建築。")
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"3. 本統計以「平方公尺」為統計單位。"),
-                new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校2. 校地校舍面積明細表」、【教育部技職司技專校院校務資料庫】之「表8-5校地校舍面積統計表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校2.校地校舍面積」、【教育部技職司技專校院校務資料庫】之「表8-5 校地校舍面積統計表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

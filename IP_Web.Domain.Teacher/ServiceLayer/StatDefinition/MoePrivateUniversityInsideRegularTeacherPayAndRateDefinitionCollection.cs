@@ -24,7 +24,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	編制內專任教師支給數額之平均支給數額：係指學校聘任「編制內」包括【一般教師、專業技術人員與專業及技術教師】之各聘任職級之【教授、副教授、助理教授、講師(聘書職級)】本薪最低一級(依當年度10月各校填報之校務資料庫資料，所有學校編內專任教師本(年功)薪均與公立學校一致)及學術研究加給(依當年度10月填報之校務資料庫資料，現行學術研究加給支給總額除以支給人數)之合計月支數額。各校各職級教師如有未聘任情形(支給人數為0)，學術研究加給則以當年度10月填報校務資料庫之現行學術研究加給支給數額規定數額計算。")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"3.	與公立學校支給數額相較之比率(%)：係指學校編制內各職級教師【平均支給數額】占【公立學校支給數額】之比率，計算後之數值超過100％者，將以100呈現，其中「公立學校」支給數額，簡述如下：")
                 .AddSelectedSubDefinition("編制內專任教師支給數額情形：-9",10,DefinitionNodeType.Sub,"(1)	係依公立大專校院編制內各職級教師【教授、副教授、助理教授、講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。")
-                .AddSelectedSubDefinition("編制內專任教師支給數額情形：-9",11,DefinitionNodeType.Sub,"(2)	依教育部111年2月9日臺教人(四)字第1110012826B號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授104,210元；副教授83,920元；助理教授73,640元；講師60,480元。"),
+                .AddSelectedSubDefinition("編制內專任教師支給數額情形：-9",11,DefinitionNodeType.Sub,"(2)	依教育部113年1月10日臺教人(四)字第1130001912C號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授115,270元；副教授92,610元；助理教授81,250元；講師62,930元。"),
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部人事處】、【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。" ),
                  new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"備註 ：",OpenDataShardDefinition.RemarksCurrency ),
             };
