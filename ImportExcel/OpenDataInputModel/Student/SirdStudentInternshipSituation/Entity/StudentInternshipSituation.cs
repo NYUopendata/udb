@@ -57,7 +57,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
         public void AddTotalHour(string header,string value)
         {
             var id = ToInternshipPeriod(header);
-            _hours.Add(TotalHour.FromString(id, value));
+            _hours.Add(TotalHour.FromString(id, value,2));
         }
 
         public void AddPeriodStat(string header,string value)
