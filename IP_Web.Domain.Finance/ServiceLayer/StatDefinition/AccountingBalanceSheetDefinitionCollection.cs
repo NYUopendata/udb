@@ -27,8 +27,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("負債占總資產比率(%)：-9",10,DefinitionNodeType.Sub,"(1) 負債占總資產比率是表示負債總額在資產總額中的比重，是測度學校總資產中由債權人提供資金比率的大小。其比率愈高，學校的財務結構愈不安全；比率愈小愈穩健。")
                 .AddSelectedSubDefinition("負債占總資產比率(%)：-9",11,DefinitionNodeType.Sub,"(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root, "備註：","")
-                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學，爰國立清華大學數據包括原國立新竹教育大學資料。")
-                .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學為107年2月1日合併為國立高雄科技大學，爰106年度數據仍以合併前情形分開列示；107年度國立高雄科技大學數據為3校合併後之數據。")
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學。")
+                .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學於107年2月1日合併為國立高雄科技大學。")
                 .AddSubDefinition(15,DefinitionNodeType.Sub,"3.	本表之各項金額數據以新臺幣「千元」為統計單位。另本表不包括臺北市立大學資訊。"),
                 new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
