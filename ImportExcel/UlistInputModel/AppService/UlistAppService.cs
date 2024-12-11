@@ -93,6 +93,8 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public bool AddCollege(AddCollegeCommand college)
         {
+            if (UniversityList.ContainsKey(college.ExternalId) == false)
+                return false;
             var newCollege = new College()
             {
                 CUSTOMIEZ_UNIVERSITY_ID = college.ExternalId
@@ -240,7 +242,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = collegeManager.ExternalId;
             teacher.CollegeId = collegeManager.CollegeId;
             teacher.CollegeName = collegeManager.CollegeName;
-
+            if(UniversityList.ContainsKey(collegeManager.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[collegeManager.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
@@ -265,7 +268,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = collegeTeacher.ExternalId;
             teacher.CollegeId = collegeTeacher.CollegeId;
             teacher.CollegeName = collegeTeacher.CollegeName;
-
+            if (UniversityList.ContainsKey(collegeTeacher.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[collegeTeacher.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
@@ -292,7 +296,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeName = departmentManager.CollegeName;
             teacher.ExternalDepartmentId = departmentManager.ExternalDepartmentId;
             teacher.DepartmentName = departmentManager.DepartmentName;
-
+            if (UniversityList.ContainsKey(departmentManager.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[departmentManager.ExternalId].AddTeacher(Objective.Department, teacher);
         }
 
@@ -319,7 +324,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeName = departmentTeacher.CollegeName;
             teacher.ExternalDepartmentId = departmentTeacher.ExternalDepartmentId;
             teacher.DepartmentName = departmentTeacher.DepartmentName;
-
+            if (UniversityList.ContainsKey(departmentTeacher.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[departmentTeacher.ExternalId].AddTeacher(Objective.Department, teacher);
         }
     }
