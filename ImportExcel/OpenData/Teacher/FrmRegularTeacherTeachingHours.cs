@@ -18,12 +18,6 @@ namespace ImportExcel.OpenData.Teacher
 {
     public partial class FrmRegularTeacherTeachingHours : FrmImportBaseForm<CreateRegularTeacherTeachingHoursCommand>
     {
-        public FrmRegularTeacherTeachingHours(IPeriodQueryService periodQueryService,
-            IUniversityQueryService universityQueryService,
-            ISysSequenceService sysSequence) : base(periodQueryService, universityQueryService, sysSequence)
-        {
-
-        }
         public override void Execute(IEnumerable<CreateRegularTeacherTeachingHoursCommand> commands)
         {
             var report = RegularTeacherTeachingHoursReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());

@@ -40,6 +40,8 @@ namespace ImportExcel.OpenData.Teacher
         private IUniversityQueryService _universityQueryService;
         public FrmStatTeacherIntegation()
         {
+            _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
             InitializeComponent();
         }
 
@@ -47,8 +49,7 @@ namespace ImportExcel.OpenData.Teacher
         {
             InitializeComponent();
             this.strAuto = strGet;
-            _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
-            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
+            
         }
 
         public bool Check()

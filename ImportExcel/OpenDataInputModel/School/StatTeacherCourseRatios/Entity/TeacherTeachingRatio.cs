@@ -40,7 +40,7 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Entity
 
     public class TeacherTeachingRatio : ReportRow
     {
-        public string Id => $"{Period.Year.Value}-S20-{University.Id}";
+        public string Id => $"{Period.Year.Value}-S20-{University.Id}-{Period.Semester}";
         public int SerialNumber { get; }
         public Period Period { get; }
         public UniversityInfo University { get; }

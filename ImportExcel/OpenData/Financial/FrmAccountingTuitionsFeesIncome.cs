@@ -156,9 +156,10 @@ namespace ImportExcel.OpenData
                         }
                     }
                     if (HeaderValue.Trim() == "學雜費收入占總收入比率")
-                    {
                         objRequirement.INCOME_PERCENT = Percent.Parse(cellValue).Value;
-                    }
+
+                    if (HeaderValue.Trim() == "學雜費收入占總收入比率%")
+                        objRequirement.INCOME_PERCENT = Percent.Parse(cellValue, false).Value;
                 }
 
                 #endregion Cell填值

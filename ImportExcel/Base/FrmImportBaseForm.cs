@@ -3,25 +3,24 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using ImportExcel.Interface;
 using ImportExcel.Kernal;
 using ImportExcel.OpenData.Financial;
-using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.Queries;
+using ImportExcel.Registry;
+using IP_Web.Domain.System;
 using IP_Web.Domain.System.Interface;
 using IP_Web.Service.System.Interface;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
+using Unity;
 
 namespace ImportExcel.Base
 {
@@ -41,7 +40,11 @@ namespace ImportExcel.Base
         protected ISysSequenceService _sysSequence;
         public FrmImportBaseForm()
         {
-            
+            _universityQuery = UnityConfig.Container.Resolve<IUniversityQueryService>();;
+            _period = UnityConfig.Container.Resolve<IPeriodQueryService>(); ;
+            _sysSequence = UnityConfig.Container.Resolve<ISysSequenceService>();
+            _edu = new EduSystemQuerySerivce();
+            InitializeComponent();
         }
 
         protected FrmImportBaseForm(

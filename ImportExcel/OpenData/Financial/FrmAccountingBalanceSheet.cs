@@ -143,9 +143,9 @@ namespace ImportExcel.OpenData
                         objRequirement.ASSETS = count;
                     }
                     if (HeaderValue.Trim() == "負債占資產比率")
-                    {
-                        objRequirement.BALANCE_PERCENT = decimal.Parse(cellValue);
-                    }
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue);
+                    if (HeaderValue.Trim() == "負債占資產比率%")
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue,false);
                 }
 
                 #endregion Cell填值

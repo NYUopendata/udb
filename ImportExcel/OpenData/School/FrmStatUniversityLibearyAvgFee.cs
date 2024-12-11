@@ -139,7 +139,7 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 2}學年度購買圖書經費")
                     {
-                        objRequirement.CURRENT_BOOK_FEE = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.CURRENT_BOOK_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 2}學年度學生數")
@@ -150,13 +150,13 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 2}學年度每生平均圖書經費")
                     {
-                        objRequirement.CURRENT_STUDENT_AVG_FEE = int.Parse(Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0).ToString());
+                        objRequirement.CURRENT_STUDENT_AVG_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
 
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 3}學年度購買圖書經費")
                     {
-                        objRequirement.NEARLY_1_BOOK_FEE = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.NEARLY_1_BOOK_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 3}學年度學生數")
@@ -167,13 +167,13 @@ namespace ImportExcel.OpenData
 
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 3}學年度每生平均圖書經費")
                     {
-                        objRequirement.NEARLY_1_STUDENT_AVG_FEE = int.Parse(Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0).ToString());
+                        objRequirement.NEARLY_1_STUDENT_AVG_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
 
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 4}學年度購買圖書經費")
                     {
-                        objRequirement.NEARLY_2_BOOK_FEE = int.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign);
+                        objRequirement.NEARLY_2_BOOK_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 4}學年度學生數")
@@ -183,12 +183,12 @@ namespace ImportExcel.OpenData
                     }
                     if (HeaderValue.Trim() == $"{int.Parse(objRequirement.YEAR) - 4}學年度每生平均圖書經費")
                     {
-                        objRequirement.NEARLY_2_STUDENT_AVG_FEE = int.Parse(Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0).ToString());
+                        objRequirement.NEARLY_2_STUDENT_AVG_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
                     if (HeaderValue.Trim() == "近3學年度圖書經費之平均")
                     {
-                        objRequirement.NEARLY_3_BOOK_FEE = int.Parse(Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero).ToString());
+                        objRequirement.NEARLY_3_BOOK_FEE = Math.Round(decimal.Parse(cellValue.ToString(), NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 0, MidpointRounding.AwayFromZero);
                         continue;
                     }
                 }
@@ -255,17 +255,17 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("YEAR");
             obj.Columns.Add("DATA_SOURCE");
             obj.Columns.Add("UNIVERSITY_KEY");
-            obj.Columns.Add("CURRENT_BOOK_FEE", typeof(int));
+            obj.Columns.Add("CURRENT_BOOK_FEE", typeof(decimal));
             obj.Columns.Add("CURRENT_STUDENT_COUNT", typeof(int));
-            obj.Columns.Add("CURRENT_STUDENT_AVG_FEE", typeof(int));
+            obj.Columns.Add("CURRENT_STUDENT_AVG_FEE", typeof(decimal));
 
-            obj.Columns.Add("NEARLY_1_BOOK_FEE", typeof(int));
+            obj.Columns.Add("NEARLY_1_BOOK_FEE", typeof(decimal));
             obj.Columns.Add("NEARLY_1_STUDENT_COUNT", typeof(int));
-            obj.Columns.Add("NEARLY_1_STUDENT_AVG_FEE", typeof(int));
+            obj.Columns.Add("NEARLY_1_STUDENT_AVG_FEE", typeof(decimal));
 
-            obj.Columns.Add("NEARLY_2_BOOK_FEE", typeof(int));
+            obj.Columns.Add("NEARLY_2_BOOK_FEE", typeof(decimal));
             obj.Columns.Add("NEARLY_2_STUDENT_COUNT", typeof(int));
-            obj.Columns.Add("NEARLY_2_STUDENT_AVG_FEE", typeof(int));
+            obj.Columns.Add("NEARLY_2_STUDENT_AVG_FEE", typeof(decimal));
 
             obj.Columns.Add("NEARLY_3_BOOK_FEE", typeof(decimal));
             obj.Columns.Add("HAVE_DATA");

@@ -148,6 +148,8 @@ namespace ImportExcel.OpenData.Teacher
                         objRequirement.NON_REGULAR_ASST_PROF = int.Parse(cellValue);
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外講師"))
                         objRequirement.NON_REGULAR_INSTRUCTOR = int.Parse(cellValue);
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教師比率%"))
+                        objRequirement.NON_REGULAR_RATIO = Percent.Parse(cellValue,false).Value.ToString();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("編制外專任教師比率"))
                         objRequirement.NON_REGULAR_RATIO = Percent.Parse(cellValue).Value.ToString();
                 }
