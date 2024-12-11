@@ -346,7 +346,7 @@ namespace ImportExcel
                     break;
 
                 case "RegularTeacherReducingTeachingHours":
-                    FrmRegularTeacherReducingTeachingHours regularTeacherReducingTeachingHours = new FrmRegularTeacherReducingTeachingHours(_period,_university,_sysSequence);
+                    FrmRegularTeacherReducingTeachingHours regularTeacherReducingTeachingHours = new FrmRegularTeacherReducingTeachingHours();
                     regularTeacherReducingTeachingHours.ProcessSummary();
                     break;
 
@@ -401,7 +401,7 @@ namespace ImportExcel
                     break;
 
                 case "RegularTeacherTeachingHoursGreaterThanRules":
-                    FrmRegularTeacherTeachingHoursGreaterThanRules regularTeacherTeachingHoursGreaterThanRules = new FrmRegularTeacherTeachingHoursGreaterThanRules(_period,_university,_sysSequence);
+                    FrmRegularTeacherTeachingHoursGreaterThanRules regularTeacherTeachingHoursGreaterThanRules = new FrmRegularTeacherTeachingHoursGreaterThanRules();
                     regularTeacherTeachingHoursGreaterThanRules.ProcessSummary();
                     break;
 
@@ -556,8 +556,7 @@ namespace ImportExcel
                     break;
 
                 case "RegularTeacherTeachingHours":
-                    FrmRegularTeacherTeachingHours RegularTeacherTeachingHours 
-                        = new FrmRegularTeacherTeachingHours(_period,_university,_sysSequence);
+                    FrmRegularTeacherTeachingHours RegularTeacherTeachingHours = new FrmRegularTeacherTeachingHours();
                     RegularTeacherTeachingHours.ProcessSummary();
                     break;
 
