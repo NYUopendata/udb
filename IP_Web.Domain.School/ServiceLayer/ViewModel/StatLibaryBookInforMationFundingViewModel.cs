@@ -30,7 +30,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
                 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "購買圖書經費")]
-        public int D_5_COUNT { get; set; }
+        public decimal D_5_COUNT { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "學生數")]
