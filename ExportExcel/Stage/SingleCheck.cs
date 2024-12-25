@@ -19,7 +19,7 @@ namespace ExportExcel.Stage
             List<string> ReportList = new List<string>()
             {
                 //"SirdUniversityPaymentOfAcademic",
-                "SirdUniversityFullTeacherLvUpAndRate"
+                "SirdUniversityUnqualifiedAcadDirector"
                 //"AccountingPrivateCashFlowsStatement",
                 //"AccountingPrivateTuitionsFeesIncome",
                 //"AccountingPrivateBalanceSheet",
