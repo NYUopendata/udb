@@ -71,6 +71,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Context\DapperContext.cs" />
+    <Compile Include="Context\OperationContext.cs" />
+    <Compile Include="Context\ReportContext.cs" />
     <Compile Include="Entities\ReportColumn\Interface\IReportColumn.cs" />
     <Compile Include="Entities\ReportDefinition\EnumerableExtensions.cs" />
     <Compile Include="Entities\ReportDefinition\DefinitionExtensions.cs" />

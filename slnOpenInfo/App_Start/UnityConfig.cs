@@ -24,6 +24,10 @@ using IP_Web.Domain.ReportVerification;
 using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.Domain.ReportBase.Interface;
 using IP_Web.Domain.ReportBase;
+using System.Data;
+using Unity.Injection;
+using System.Configuration;
+using System.Data.SqlClient;
 
 namespace OpenData
 {
@@ -39,6 +43,8 @@ namespace OpenData
             container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
 
             container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
+            container.RegisterFactory<IDbConnection>(c =>
+            new SqlConnection(ConfigurationManager.ConnectionStrings["IP_Conn"].ConnectionString));
             //container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
             container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
             container.RegisterType<HeipSignInManager>();
