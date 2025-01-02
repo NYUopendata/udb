@@ -250,7 +250,7 @@ namespace ImportExcel.OpenData
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             int dataRowCount = dataList.FirstOrDefault().ClassificationList.Count();
             List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", 100 * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "MOE_TUITION_FEE_STANDARD";
