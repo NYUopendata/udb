@@ -93,6 +93,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdSpinOutAndCooperativeEmployeesViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(x=>x.category.Equals(2))
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {

@@ -92,6 +92,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdDerivativesViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(x=>x.category.Equals(1))
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
