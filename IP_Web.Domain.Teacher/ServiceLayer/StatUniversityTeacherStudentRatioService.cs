@@ -13,6 +13,7 @@ using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using System;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -89,7 +90,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Average(x => double.Parse(x.RATIO.ToString()))
+                    Total = Math.Round(m.Average(x => double.Parse(x.RATIO.ToString())), 2, MidpointRounding.AwayFromZero)
                 }).ToList().OrderBy(p => p.Total);
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
             card.ReportName = "日間生師比";
