@@ -92,7 +92,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Sum(x => double.Parse(x.INCOME_PERCENT.ToString()))
+                    Total = m.Average(x => double.Parse(x.INCOME_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
             AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel(sumList, objectId);
             card.ReportName = "學雜費收入占總收入之比率";
