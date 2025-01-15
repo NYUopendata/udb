@@ -88,7 +88,7 @@ namespace IP_Web.Domain.School.ServiceLayer
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "beneficiary",Total=m.Sum(x => x.VULNERABLE_TOTAL) },
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse(x.VULNERABLE_FINANCIAL_AD_RATE.ToString())) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Average(x => double.Parse(x.VULNERABLE_FINANCIAL_AD_RATE.ToString())) },
                 }).ToList();
             SirdAssistancesForStudentCardModel card = new SirdAssistancesForStudentCardModel(sumList, objectId);
             card.ReportName = "獲弱勢學生助學計畫補助之受惠學生人數比率";

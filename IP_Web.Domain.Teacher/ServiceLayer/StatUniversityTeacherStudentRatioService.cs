@@ -89,7 +89,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Sum(x => double.Parse(x.RATIO.ToString()))
+                    Total = m.Average(x => double.Parse(x.RATIO.ToString()))
                 }).ToList().OrderBy(p => p.Total);
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
             card.ReportName = "日間生師比";

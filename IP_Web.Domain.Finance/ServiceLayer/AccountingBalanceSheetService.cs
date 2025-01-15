@@ -91,7 +91,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Sum(x => double.Parse(x.BALANCE_PERCENT.ToString()))
+                    Total = m.Average(x => double.Parse(x.BALANCE_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
             card.ReportName = "負債占總資產比率";
