@@ -13,6 +13,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using System;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -92,7 +93,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Average(x => double.Parse(x.INCOME_PERCENT.ToString()))
+                    Total = Math.Round(m.Average(x => double.Parse(x.INCOME_PERCENT.ToString())), 2, MidpointRounding.AwayFromZero)
                 }).ToList().OrderBy(p => p.Total);
             AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel(sumList, objectId);
             card.ReportName = "學雜費收入占總收入之比率";

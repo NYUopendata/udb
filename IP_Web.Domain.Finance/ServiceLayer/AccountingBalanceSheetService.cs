@@ -13,6 +13,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using System;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -91,7 +92,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = m.Average(x => double.Parse(x.BALANCE_PERCENT.ToString()))
+                    Total = Math.Round(m.Average(x => double.Parse(x.BALANCE_PERCENT.ToString())), 2, MidpointRounding.AwayFromZero)
                 }).ToList().OrderBy(p => p.Total);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
             card.ReportName = "負債占總資產比率";
