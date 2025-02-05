@@ -14,6 +14,7 @@ using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using System;
+using System.Text.RegularExpressions;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -90,7 +91,8 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = Math.Round(m.Average(x => double.Parse(x.RATIO.ToString())), 2, MidpointRounding.AwayFromZero)
+                    Total = double.Parse( Math.Round((m.Sum(x => x.STUDENT_COUNT) / (double)m.Sum(x => x.TEACHER_COUNT)) * 100, 2, MidpointRounding.AwayFromZero).ToString())
+
                 }).ToList().OrderBy(p => p.Total);
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
             card.ReportName = "日間生師比";

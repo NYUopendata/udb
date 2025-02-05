@@ -92,7 +92,11 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = Math.Round(m.Average(x => double.Parse(x.BALANCE_PERCENT.ToString())),2, MidpointRounding.AwayFromZero)
+                    Total =  double.Parse(
+                             Math.Round(
+                                m.Sum(x => x.LIABILITIES)/m.Sum(x => x.ASSETS) * 100
+                                ,2,MidpointRounding.AwayFromZero).ToString()
+                                )
                 }).ToList().OrderBy(p => p.Total);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
             card.ReportName = "負債占總資產比率";

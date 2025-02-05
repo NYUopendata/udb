@@ -96,12 +96,12 @@ namespace IP_Web.Domain.Research.ServiceLayer
                         Year = m.Key.YEAR,
                         ObjectId = m.Key.UNIVERSITY_KEY,
                         ItemType = "Ratio",
-                        Total=Math.Round(m.Average(x => double.Parse( x.FUNDS_RATIO.ToString())), 2, MidpointRounding.AwayFromZero) },
+                        Total=double.Parse(Math.Round(m.Sum(x=>x.SUBTTOTAL)/m.Sum(x=>x.TOTAL_FUNDS)*100, 2, MidpointRounding.AwayFromZero).ToString())},
                     new OpenDataSampleData{ 
                         Year = m.Key.YEAR,
                         ObjectId = m.Key.UNIVERSITY_KEY,
                         ItemType = "Avg",
-                        Total=Math.Round(m.Average(x => double.Parse( x.TEACHER_AVG_TOTAL_FUNDS.ToString())), 2, MidpointRounding.AwayFromZero) },
+                        Total=double.Parse(Math.Round(m.Sum(x=>x.TOTAL_FUNDS)/m.Sum(x=>x.TEACHER_COUNT), MidpointRounding.AwayFromZero).ToString())},
                 }).ToList();
             SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel(sumList, objectId);
             card.ReportName = "學校承接各單位資助計畫經費";
