@@ -88,15 +88,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
+                .Where(x => x.UNIVERSITY_ID != "1077")
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total =  double.Parse(
-                             Math.Round(
-                                m.Sum(x => x.LIABILITIES)/m.Sum(x => x.ASSETS) * 100
-                                ,2,MidpointRounding.AwayFromZero).ToString()
-                                )
+                    Total = m.Sum(x => double.Parse(x.BALANCE_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
             AccountingBalanceSheetCardModel card = new AccountingBalanceSheetCardModel(sumList, objectId);
             card.ReportName = "負債占總資產比率";

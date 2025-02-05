@@ -89,12 +89,12 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
+                .Where(x => x.UNIVERSITY_ID != "1077")
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = double.Parse(Math.Round((m.Sum(x=>x.TUITION_INCOME)/m.Sum(x=>x.TOTAL_INCOME))*100,2,
-                    MidpointRounding.AwayFromZero).ToString())
+                    Total = m.Sum(x => double.Parse(x.INCOME_PERCENT.ToString()))
                 }).ToList().OrderBy(p => p.Total);
             AccountingTuitionsFeesIncomeCardModel card = new AccountingTuitionsFeesIncomeCardModel(sumList, objectId);
             card.ReportName = "學雜費收入占總收入之比率";

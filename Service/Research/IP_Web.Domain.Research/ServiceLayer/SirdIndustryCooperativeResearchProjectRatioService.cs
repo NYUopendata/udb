@@ -87,21 +87,14 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(x => x.UNIVERSITY_ID != "1077")
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>double.Parse( x.TOTAL_FUNDS.ToString())) },
+                      new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>double.Parse( x.TOTAL_FUNDS.ToString())) },
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Project",Total=m.Sum(x => double.Parse( x.SUBTTOTAL.ToString())) },
-                    new OpenDataSampleData{ 
-                        Year = m.Key.YEAR,
-                        ObjectId = m.Key.UNIVERSITY_KEY,
-                        ItemType = "Ratio",
-                        Total=double.Parse(Math.Round(m.Sum(x=>x.SUBTTOTAL)/m.Sum(x=>x.TOTAL_FUNDS)*100, 2, MidpointRounding.AwayFromZero).ToString())},
-                    new OpenDataSampleData{ 
-                        Year = m.Key.YEAR,
-                        ObjectId = m.Key.UNIVERSITY_KEY,
-                        ItemType = "Avg",
-                        Total=double.Parse(Math.Round(m.Sum(x=>x.TOTAL_FUNDS)/m.Sum(x=>x.TEACHER_COUNT), MidpointRounding.AwayFromZero).ToString())},
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse( x.FUNDS_RATIO.ToString())) },
+                        new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Avg",Total=m.Sum(x => double.Parse( x.TEACHER_AVG_TOTAL_FUNDS.ToString())) },
                 }).ToList();
             SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel(sumList, objectId);
             card.ReportName = "學校承接各單位資助計畫經費";

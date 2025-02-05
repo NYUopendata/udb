@@ -86,12 +86,13 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatUniversityTeacherStudentRatioViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(x => x.UNIVERSITY_ID != "1077")
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
-                    Total = double.Parse( Math.Round((m.Sum(x => x.STUDENT_COUNT) / (double)m.Sum(x => x.TEACHER_COUNT)) * 100, 2, MidpointRounding.AwayFromZero).ToString())
+                    Total = m.Sum(x => double.Parse(x.RATIO.ToString()))
 
                 }).ToList().OrderBy(p => p.Total);
             StatUniversityTeacherStudentRatioCardModel card = new StatUniversityTeacherStudentRatioCardModel(sumList, objectId);
