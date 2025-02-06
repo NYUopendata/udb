@@ -13,6 +13,7 @@ using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -21,6 +22,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdAssistancesForStudentResourceViewModel> _currentStateSpecification;
         public SirdAssistancesForStudentResourceService(
             ISirdAssistancesForStudentResource sirdAssistancesForStudentResource
               , IReportDisplayFormService reportDisplayFormService
@@ -29,6 +31,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdAssistancesForStudentResourceViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)

@@ -21,6 +21,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatSchoolBuildingsAndAreaViewModel> _currentStateSpecification;
         public StatSchoolBuildingsAndAreaService(
             IStatSchoolBuildingsAndArea statSchoolBuildingsAndArea
               , IReportDisplayFormService reportDisplayFormService

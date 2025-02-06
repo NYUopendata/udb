@@ -13,6 +13,7 @@ using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -21,6 +22,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdDirectorAndSupervisorListViewModel> _currentStateSpecification;
         public SirdDirectorAndSupervisorListService(
             ISirdDirectorAndSupervisorList sirdDirectorAndSupervisorList
               , IReportDisplayFormService reportDisplayFormService
