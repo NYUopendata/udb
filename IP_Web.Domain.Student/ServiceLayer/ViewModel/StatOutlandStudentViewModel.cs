@@ -5,10 +5,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class StatOutlandStudentViewModel : AbstractViewModel
+    public class StatOutlandStudentViewModel : AbstractViewModel, IHasUniversityId
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
