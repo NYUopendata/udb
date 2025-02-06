@@ -28,6 +28,7 @@ using System.Data;
 using Unity.Injection;
 using System.Configuration;
 using System.Data.SqlClient;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace OpenData
 {
@@ -62,8 +63,7 @@ namespace OpenData
             
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Transient);
             container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Transient);
-
-            
+            container.RegisterType(typeof(CurrentStateSpecification<>), TypeLifetime.Singleton);
 
             #region ���x
 

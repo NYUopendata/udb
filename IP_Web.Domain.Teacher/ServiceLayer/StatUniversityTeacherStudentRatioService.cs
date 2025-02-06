@@ -15,6 +15,7 @@ using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using System;
 using System.Text.RegularExpressions;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatUniversityTeacherStudentRatioViewModel> _currentStateSpecification;
         public StatUniversityTeacherStudentRatioService(
             IStatUniversityTeacherStudentRatio statUniversityTeacherStudentRatio
              , IReportDisplayFormService reportDisplayFormService
@@ -31,6 +33,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StatUniversityTeacherStudentRatioViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -86,7 +89,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatUniversityTeacherStudentRatioViewModel> source, string objectId)
         {
             var sumList = source
-                .Where(x => x.UNIVERSITY_ID != "1077")
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
                 {
