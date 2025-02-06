@@ -14,6 +14,7 @@ using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         protected List<string> reportDisplayFormList = new List<string>();
         private ISirdSpinOutAndCooperativeEmployees _sirdSpinOutAndCooperativeEmployees;
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdSpinOutAndCooperativeEmployeesViewModel> _currentStateSpecification;
         public SirdSpinOutAndCooperativeEmployeesService(
             ISirdSpinOutAndCooperativeEmployees sirdSpinOutAndCooperativeEmployees
              , IReportDisplayFormService reportDisplayFormService

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Service.ReportBase.Specifications;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Research.ServiceLayer.ViewModel
 {
-    public class SirdSpinOutAndCooperativeEmployeesViewModel
+    public class SirdSpinOutAndCooperativeEmployeesViewModel: IHasUniversityId
     {
         [Display(Name = "年度")]
         public int YEAR { get; set; }
