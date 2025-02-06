@@ -21,6 +21,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<AccountingPrivateBalanceOfPaymentsViewModel> _currentStateSpecification;
         public AccountingPrivateBalanceOfPaymentsService(
             IAccountingPrivateBalanceOfPayments accountingPrivateBalanceOfPayments
             , IReportDisplayFormService reportDisplayFormService

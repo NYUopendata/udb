@@ -13,6 +13,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<AccountingPublicFinancialStatusFollowUpViewModel> _currentStateSpecification;
         public AccountingPublicFinancialStatusFollowUpService(
             IAccountingPublicFinancialStatusFollowUp accountingPublicFinancialStatusFollowUp
                 , IReportDisplayFormService reportDisplayFormService
