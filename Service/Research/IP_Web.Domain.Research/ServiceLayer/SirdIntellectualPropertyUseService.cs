@@ -31,6 +31,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdIntellectualPropertyUseViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -87,6 +88,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdIntellectualPropertyUseViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
