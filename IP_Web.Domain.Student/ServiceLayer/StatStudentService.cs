@@ -13,6 +13,7 @@ using IP_Web.Service.ReportBase;
 using IP_Web.Service.ReportBase.Interface;
 using System.Collections.Generic;
 using System.Linq;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatStudentViewModel> _currentStateSpecification;
         public StatStudentService(
             IStatStudent statStudent
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StatStudentViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -96,6 +99,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             ///Create OrignalSampleSource
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.ISCED_ID, x.HEIP_SYSTEM_ID })
                 .Select(m => new OpenDataSampleData
                 {
