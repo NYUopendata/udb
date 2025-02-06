@@ -13,6 +13,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -30,6 +31,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<AccountingPrivateBalanceOfPaymentsViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -88,6 +90,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<AccountingPrivateBalanceOfPaymentsViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
