@@ -90,6 +90,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdDirectorAndSupervisorListViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
                 {

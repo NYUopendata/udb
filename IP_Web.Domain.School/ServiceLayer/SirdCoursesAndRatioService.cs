@@ -99,7 +99,9 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdCoursesAndRatioViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Sumary",Total=m.Sum(x => double.Parse(x.D_7_COUNT.ToString())) },

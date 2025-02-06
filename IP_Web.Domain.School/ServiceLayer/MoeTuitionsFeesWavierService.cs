@@ -88,7 +88,10 @@ namespace IP_Web.Domain.School.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<MoeTuitionsFeesWavierViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR,x.SEMESTER, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            var sumList = source 
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR,x.SEMESTER, x.UNIVERSITY_KEY })
+                .Select(m => new OpenDataSampleData
             {
                 Year = m.Key.YEAR,
                 Semester = m.Key.SEMESTER == 1 ? "上" : "下",
