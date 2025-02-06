@@ -14,6 +14,7 @@ using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using System;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdIndustryCooperativeResearchProjectRatioViewModel> _currentStateSpecification;
         public SirdIndustryCooperativeResearchProjectRatioService(
             ISirdIndustryCooperativeResearchProjectRatio sirdIndustryCooperativeResearchProjectRatio
              , IReportDisplayFormService reportDisplayFormService
@@ -31,6 +33,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdIndustryCooperativeResearchProjectRatioViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -87,21 +90,14 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdIndustryCooperativeResearchProjectRatioViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
-                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>double.Parse( x.TOTAL_FUNDS.ToString())) },
+                      new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x =>double.Parse( x.TOTAL_FUNDS.ToString())) },
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Project",Total=m.Sum(x => double.Parse( x.SUBTTOTAL.ToString())) },
-                    new OpenDataSampleData{ 
-                        Year = m.Key.YEAR,
-                        ObjectId = m.Key.UNIVERSITY_KEY,
-                        ItemType = "Ratio",
-                        Total=Math.Round(m.Average(x => double.Parse( x.FUNDS_RATIO.ToString())), 2, MidpointRounding.AwayFromZero) },
-                    new OpenDataSampleData{ 
-                        Year = m.Key.YEAR,
-                        ObjectId = m.Key.UNIVERSITY_KEY,
-                        ItemType = "Avg",
-                        Total=Math.Round(m.Average(x => double.Parse( x.TEACHER_AVG_TOTAL_FUNDS.ToString())), 2, MidpointRounding.AwayFromZero) },
+                    new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Ratio",Total=m.Sum(x => double.Parse( x.FUNDS_RATIO.ToString())) },
+                        new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Avg",Total=m.Sum(x => double.Parse( x.TEACHER_AVG_TOTAL_FUNDS.ToString())) },
                 }).ToList();
             SirdIndustryCooperativeResearchProjectRatioCardModel card = new SirdIndustryCooperativeResearchProjectRatioCardModel(sumList, objectId);
             card.ReportName = "學校承接各單位資助計畫經費";

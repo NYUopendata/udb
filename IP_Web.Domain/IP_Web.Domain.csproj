@@ -155,6 +155,8 @@
     <Compile Include="Service\Report\ReadOnlyReportBaseService.cs" />
     <Compile Include="Service\Report\ReadOnlyReportService.cs" />
     <Compile Include="Service\Report\ReportViewService.cs" />
+    <Compile Include="Specifications\ISpecification.cs" />
+    <Compile Include="Specifications\SpecificationBase.cs" />
     <Compile Include="ViewModel\AbstractViewModel.cs" />
     <Compile Include="ViewModel\ColumnSequence.cs" />
     <Compile Include="ViewModel\IFlattenValue.cs" />
