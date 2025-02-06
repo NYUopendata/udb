@@ -14,6 +14,7 @@ using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatSuspendStudent_NewViewModel> _currentStateSpecification;
         public StatSuspendStudent_NewService(
             IStatSuspendStudent_New StatSuspendStudent_New
              , IReportDisplayFormService reportDisplayFormService
@@ -31,6 +33,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StatSuspendStudent_NewViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -118,6 +121,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatSuspendStudent_NewViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
                 .Select(m => new OpenDataSampleData
                 {
