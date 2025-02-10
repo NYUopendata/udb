@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Service.ReportBase.Specifications;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,8 +8,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 {
-    public class SirdSchoolFeesChargesStandardsViewModel
-	{
+    public class SirdSchoolFeesChargesStandardsViewModel : IHasUniversityId
+    {
         [Display(Name = "學年度")]
         public string YEAR { get; set; }
         [Display(Name = "學期")]
