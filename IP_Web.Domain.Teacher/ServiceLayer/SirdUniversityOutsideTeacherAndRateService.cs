@@ -13,6 +13,7 @@ using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdUniversityOutsideTeacherAndRateViewModel> _currentStateSpecification;
         public SirdUniversityOutsideTeacherAndRateService(
             ISirdUniversityOutsideTeacherAndRate sirdUniversityOutsideTeacherAndRate
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdUniversityOutsideTeacherAndRateViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -86,7 +89,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdUniversityOutsideTeacherAndRateViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
             {
                 Year = m.Key.YEAR,
                 ObjectId = m.Key.UNIVERSITY_KEY,

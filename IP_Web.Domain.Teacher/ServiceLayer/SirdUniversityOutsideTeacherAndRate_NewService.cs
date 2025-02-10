@@ -13,6 +13,7 @@ using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdUniversityOutsideTeacherAndRate_NewViewModel> _currentStateSpecification;
         public SirdUniversityOutsideTeacherAndRate_NewService(
             ISirdUniversityOutsideTeacherAndRate_New SirdUniversityOutsideTeacherAndRate_New
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdUniversityOutsideTeacherAndRate_NewViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -86,7 +89,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdUniversityOutsideTeacherAndRate_NewViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     OpenDataSampleData.FromValue(m.Key.YEAR,string.Empty,string.Empty,"Project",m.Key.UNIVERSITY_KEY,m.Sum(x => double.Parse(x.PROJECT_RATIO.ToString()))),
