@@ -13,6 +13,7 @@ using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -21,6 +22,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdPatentAndAuthorizedCountRatioViewModel> _currentStateSpecification;
         public SirdPatentAndAuthorizedCountRatioService(
             ISirdPatentAndAuthorizedCountRatio sirdPatentAndAuthorizedCountRatio
              , IReportDisplayFormService reportDisplayFormService
@@ -29,6 +31,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdPatentAndAuthorizedCountRatioViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -85,6 +88,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdPatentAndAuthorizedCountRatioViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
