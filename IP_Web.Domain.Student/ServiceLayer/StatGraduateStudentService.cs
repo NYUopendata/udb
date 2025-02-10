@@ -14,6 +14,7 @@ using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatGraduateStudentViewModel> _currentStateSpecification;
         public StatGraduateStudentService(
             IStatGraduateStudent statGraduateStudent
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StatGraduateStudentViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -113,7 +116,9 @@ namespace IP_Web.Domain.Student.ServiceLayer
             //var sumList = source
             //    .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
             //    .Select(m => new OpenDataSampleData { Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, Total = m.Sum(x => x.D_6_COUNT) }).ToList().OrderBy(p => p.Total);
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Total",Total=m.Sum(x => x.D_6_COUNT) },
