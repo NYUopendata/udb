@@ -13,6 +13,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -21,6 +22,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<AccountingPublicFinanceRatioViewModel> _currentStateSpecification;
         public AccountingPublicFinanceRatioService(
             IAccountingPublicFinanceRatio accountingPublicFinanceRatio
                 , IReportDisplayFormService reportDisplayFormService
@@ -84,6 +86,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<AccountingPublicFinanceRatioViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
