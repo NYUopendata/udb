@@ -96,7 +96,10 @@ namespace IP_Web.Domain.School.ServiceLayer
                     ItemType = m.Key.CITY,
                     Total = m.Sum(x => double.Parse(x.RESIDENCE_PERCENT.ToString()))
                 }).ToList();
-            string[] cityList = sumList.Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
+  
+
+            string[] cityList = sumList                
+                .Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
             StatStudentDormitoryCardModel card = new StatStudentDormitoryCardModel(sumList, objectId);
             card.ReportName = "提供學生住宿比率";
             card.UnitOfMeasurement = "%";
