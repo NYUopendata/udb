@@ -592,6 +592,9 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.eot" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.ttf" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.woff" />
