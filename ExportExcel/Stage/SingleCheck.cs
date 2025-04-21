@@ -18,8 +18,17 @@ namespace ExportExcel.Stage
             //匯出清單表冊
             List<string> ReportList = new List<string>()
             {
+                "StatUniversityRegularTeacherYearRatio","SirdUniversityFullTeacherLvUpAndRate"
+
                 //"SirdUniversityPaymentOfAcademic",
-                "SirdUniversityUnqualifiedAcadDirector"
+
+                //"SirdProlongedStudyStudent","SirdJointDualDegreeCase108","SirdJointDualDegreeStudent108","SirdJointDualTransnationalDegree108","SirdUniversityParticipation",
+
+                //"SirdUniversityTeacherStudentRatio","SirdUniversityRegularTeacherYearRatio","SirdUniversityFullTeacherLvUpAndRate",  "SirdPatentAndAuthorizedCountRatio","SirdIntellectualPropertyUse","SirdRegularTeacherSurveyProjectFunds",
+
+                //"SirdSchoolFeesChargesStandards","SirdTuitionTollCollege_New",  "SirdRequiredElectiveSubjectEarn",  "SirdGraduateEarn",   "SirdCoursesAndRatio",
+
+                //"StatLibary", "StatLibaryBookInforMationFunding",  "StatSchoolBuildingsAndArea",  "SirdAssistancesForStudent",   "MoeTuitionsFeesWavier",  "SirdDirectorAndSupervisorList", "SirdIRWebsiteList",   "SirdSchoolEstablishForeighnLanguageTeaching"
                 //"AccountingPrivateCashFlowsStatement",
                 //"AccountingPrivateTuitionsFeesIncome",
                 //"AccountingPrivateBalanceSheet",
@@ -47,8 +56,31 @@ namespace ExportExcel.Stage
                 //"StatForeignStudentGroupByIdentity"
             };
 
+            //ReportList= SeccondReport();
+
             return ReportList;
         }
+
+
+       
+        public static List<string> SeccondReport()
+        {
+            List<string> ReportList = new List<string>()
+            {
+                //"SirdUniversityPaymentOfAcademic",
+
+                "SirdProlongedStudyStudent","SirdJointDualDegreeCase108","SirdJointDualDegreeStudent108","SirdJointDualTransnationalDegree108","SirdUniversityParticipation",
+
+                "SirdUniversityTeacherStudentRatio","SirdUniversityRegularTeacherYearRatio","SirdUniversityFullTeacherLvUpAndRate",  "SirdPatentAndAuthorizedCountRatio","SirdIntellectualPropertyUse","SirdRegularTeacherSurveyProjectFunds",
+                  "StatUniversityRegularTeacherYearRatio",
+                "SirdSchoolFeesChargesStandards","SirdTuitionTollCollege_New",  "SirdRequiredElectiveSubjectEarn",  "SirdGraduateEarn",   "SirdCoursesAndRatio",
+
+                "StatLibary", "StatLibaryBookInforMationFunding",  "StatSchoolBuildingsAndArea",  "SirdAssistancesForStudent",   "MoeTuitionsFeesWavier",  "SirdDirectorAndSupervisorList", "SirdIRWebsiteList",   "SirdSchoolEstablishForeighnLanguageTeaching", 
+            };
+                return ReportList;
+        }
+
+
 
         public static List<string> UniversityList()
         {
