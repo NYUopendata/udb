@@ -24,9 +24,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "本期餘絀：","凡學校該學年度賸餘或短絀者屬之。"),
                 new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "累積餘絀：","凡學校截至本期止累積之賸餘或累積之短絀，與會計政策變動及前期錯誤更正累積影響數等屬之。(108首次新增)"),
 
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "備註：","")
-                .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	本表之各項金額數據以新臺幣「千元」為統計單位。")
-                .AddSubDefinition(8,DefinitionNodeType.Sub,"2.	111學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院等5校、決算退還請其重報尚未備查之台灣首府大學、南榮科技大學2校，及111學年度決算尚未報送本部備查學校：和春技術學院、明道大學2校。"),
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "備註：","112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學3校。"),
                 new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
             };
             AddVersion("Current", currentDefinitionList);
