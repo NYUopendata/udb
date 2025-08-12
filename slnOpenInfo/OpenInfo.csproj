@@ -2518,6 +2518,7 @@
     <Content Include="Views\Report\School\_PartialSirdRegularAdjunctTeacherRatioList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewList.cshtml" />
+    <Content Include="Views\Report\_PartialEvaluationReportList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

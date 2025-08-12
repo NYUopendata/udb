@@ -76,6 +76,10 @@ namespace OpenData.Controllers.Report
                     detailReport.partialReportListPage = "_PartialFinanceReportList";
                     break;
 
+                case "校務評鑑":
+                    detailReport.partialReportListPage = "_PartialEvaluationReportList";
+                    break;
+                    
                 default:
                     break;
             }
