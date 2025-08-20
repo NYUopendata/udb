@@ -69,11 +69,6 @@
         <div class="col-md-12">
             <div class="panel panel-info">
                 <div id="iSearch" class="panel-heading ">
-                    <div class="index-ac-div-style">
-                        <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
-                            :::
-                        </a>
-                    </div>
                     <p class="quick-search-style">
                         <i class="glyphicon glyphicon-search"></i>快速搜尋
 
@@ -101,7 +96,13 @@
             @*TabPage*@
             <div class="panel with-nav-tabs panel-info">
                 <div class="CustomizePanel-Heading">
+
                     <ul id="Query_Tab" class="nav nav-tabs">
+                        <li class="Container_Brick">
+                            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">
+                            :::
+                        </a>
+                        </li>
                         @if (default_rate_page)
                         {
                             <li id="Dep">
