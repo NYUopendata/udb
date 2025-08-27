@@ -120,6 +120,7 @@ namespace OpenData
             TeacherServiceConfig.RegisterService(container);
             SchoolServiceConfig.RegisterService(container);
             ResearchServiceConfig.RegisterService(container);
+            EvaluationServiceConfig.RegisterService(container);
             PublicAccountingServiceConfig.RegisterService(container);
             PrivateAccountingServiceConfig.RegisterService(container);
 

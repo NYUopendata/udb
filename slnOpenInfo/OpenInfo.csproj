@@ -367,6 +367,7 @@
     <Compile Include="App_Start\ReportService\ResearchServiceConfig.cs" />
     <Compile Include="App_Start\ReportService\SchoolServiceConfig.cs" />
     <Compile Include="App_Start\ReportService\StudentServiceConfig.cs" />
+    <Compile Include="App_Start\ReportService\EvaluationServiceConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\StartupAuth.cs" />
     <Compile Include="App_Start\ReportService\TeacherServiceConfig.cs" />
@@ -405,6 +406,7 @@
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\MasterFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle1Controller.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceOfPaymentsController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceRatioAndMonitoringIndicatorController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceUrlController.cs" />
@@ -2519,6 +2521,8 @@
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewList.cshtml" />
     <Content Include="Views\Report\_PartialEvaluationReportList.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle1Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle1List.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2907,6 +2911,10 @@
     <ProjectReference Include="..\IP_Web.Domain.Common\IP_Web.Domain.Common.csproj">
       <Project>{69e26f9f-fa45-4b9e-bbb6-e0fd55989496}</Project>
       <Name>IP_Web.Domain.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Evaluation\IP_Web.Domain.Evaluation.csproj">
+      <Project>{a7e50ae1-c800-451e-84d3-e266c75dfb8d}</Project>
+      <Name>IP_Web.Domain.Evaluation</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>

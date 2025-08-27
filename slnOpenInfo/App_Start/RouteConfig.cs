@@ -133,7 +133,7 @@ namespace OpenData
             routes.MapRoute(
                 name: "Report",
                 url: "udata/DetailReportList/{RptType}/{controller}/Index",
-                defaults: new { action = "Index", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                defaults: new { action = "Index", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///下拉選單更新
             routes.MapRoute(
@@ -141,22 +141,22 @@ namespace OpenData
                 url: "udata/DetailReportList/{RptType}/{controller}/CreateUniversityList",
                 defaults: new { action = "CreateUniversityList", id = UrlParameter.Optional }, constraints: new
                 {
-                    RptType = "(學生類|教職類|校務類|研究類|財務類)"
+                    RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)"
                     ,
                     action = "(CreateUniversityList)"
                 }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///表冊查詢
             routes.MapRoute(
                 name: "ReportFilter",
                 url: "udata/DetailReportList/{RptType}/{controller}/Filter",
-                defaults: new { action = "Filter", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                defaults: new { action = "Filter", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
             ///表冊分頁
             routes.MapRoute(
                 name: "ReportPaging",
                 url: "udata/DetailReportList/{RptType}/{controller}/Page",
-                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///表冊下載
             routes.MapRoute(
@@ -168,7 +168,7 @@ namespace OpenData
                     ,
                     action = "(Export)"
                 }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///表冊下載
             routes.MapRoute(
@@ -176,11 +176,11 @@ namespace OpenData
                 url: "udata/DetailReportList/{RptType}/{controller}/Download/",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, constraints: new
                 {
-                    RptType = "(學生類|教職類|校務類|研究類|財務類)"
+                    RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)"
                     ,
                     action = "(Download)"
                 }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///歷史資訊
             routes.MapRoute(

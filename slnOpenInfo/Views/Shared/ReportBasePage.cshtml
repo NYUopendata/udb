@@ -36,13 +36,13 @@
     <div class="row">
         @if (!string.IsNullOrEmpty(Model.FilterForm))
         {
-            @Html.Partial(Model.FilterForm, Model)
+           @Html.Partial(Model.FilterForm, Model)
         }
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
     <div class="row" id="replacetarget">
-        @Html.Partial(Model.DisplayForm, Model)
+        @*@Html.Partial(Model.DisplayForm, Model)*@
     </div>
     <div class="row well">
         @if (Model.DefinitionCollection != null)
