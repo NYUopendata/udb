@@ -12,7 +12,8 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Evaluation.OpenData
 {
-    public class InstitutionalEvaluationCycle1 : RepositoryBase<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>, IInstitutionalEvaluationCycle1
+    public class InstitutionalEvaluationCycle1 : RepositoryBase<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW>
+        , IInstitutionalEvaluationCycle1
     {
         public InstitutionalEvaluationCycle1()
             : this(new HeipContextFactory())
@@ -24,22 +25,22 @@ namespace IP_Web.Domain.Evaluation.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, bool>> SearchFilters(OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW, bool>> SearchFilters(OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

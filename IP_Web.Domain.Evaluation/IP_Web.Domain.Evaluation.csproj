@@ -51,7 +51,7 @@
     <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle1ParameterRequest.cs" />
     <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle1DefinitionCollection.cs" />
     <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle1CardModel.cs" />
-    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycleViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle1ViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
@@ -98,5 +98,6 @@
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

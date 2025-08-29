@@ -8,8 +8,9 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.PageParameter
 {
     public class InstitutionalEvaluationCycle1ParameterRequest : ParameterRequest
     {
-        public string[] ComputationYear { get; set; }
+        public string[] Year { get; set; }
         public string[] BuildType { get; set; }
+
         public string[] UniversityType { get; set; }
         public string[] UniversityList { get; set; }
 

@@ -4,7 +4,7 @@
 @using OpenData.Helpers.UI.Pagination
 @using IP_Web.Domain.Report.WebExtension.Interface;
 @using IP_Web.Domain.Evaluation.ServiceLayer.ViewModel;
-@model IReadOnlyReportModel<InstitutionalEvaluationCycleViewModel>
+@model IReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel>
 
 @section ResultheadingContent
 {
@@ -20,8 +20,6 @@
 }
 
 @{
-    string separate = "、";
-
     //以符合無障礙sWCAG 使用 id &headers
     string sWCAG_BuildType = "buildType";
     string sWCAG_UniversityType = "universityType";
@@ -45,7 +43,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                     <th id="@sWCAG_Url" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.URL)
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
                 </tr>
             </thead>
@@ -73,17 +71,9 @@
                                 <td headers="@sWCAG_UniversityName" class="text-left">
                                     @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
-                                <td headers="@sWCAG_Url" class="text-right">
-                                    @if (item.URL.IndexOf("*") != -1)
-                                    {
-                                        <a href="@Html.DisplayFor(modelItem => item.URL.Split('*')[0])" title="網站連結1" target="_blank" style="word-break:break-all;width:50px">網站連結1</a>
-                                        @separate
-                                        <a href="@Html.DisplayFor(modelItem => item.URL.Split('*')[1])" title="網站連結2" target="_blank" style="word-break:break-all;width:50px">網站連結2</a>
-                                    }
-                                    else
-                                    {
-                                        <a href="@Html.DisplayFor(modelItem => item.URL)" title="網站連結" target="_blank" style="word-break:break-all;width:50px">網站連結</a>
-                                    }
+
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
                                 </td>
                             </tr>
                         }

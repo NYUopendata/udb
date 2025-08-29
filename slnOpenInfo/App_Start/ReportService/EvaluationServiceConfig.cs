@@ -20,12 +20,12 @@ namespace OpenData.App_Start.ReportService
     {
         public static void RegisterService(IUnityContainer container)
         {
-            container.RegisterType<IReadOnlyReportModel<InstitutionalEvaluationCycleViewModel>, ReadOnlyReportModel<InstitutionalEvaluationCycleViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel>, ReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel>>(TypeLifetime.Transient);
             container.RegisterType<IInstitutionalEvaluationCycle1, InstitutionalEvaluationCycle1>();
             container.RegisterType<IInstitutionalEvaluationCycle1Service, InstitutionalEvaluationCycle1Service>();
             container.RegisterType<InstitutionalEvaluationCycle1DefinitionCollection>();
-            container.RegisterType(typeof(IReadOnlyAppService<InstitutionalEvaluationCycleViewModel>), typeof(ReadOnlyAppReportService<InstitutionalEvaluationCycleViewModel>));
-            container.RegisterType(typeof(IReadOnlyReportService<InstitutionalEvaluationCycleViewModel>), typeof(InstitutionalEvaluationCycle1Service));
+            container.RegisterType(typeof(IReadOnlyAppService<InstitutionalEvaluationCycle1ViewModel>), typeof(ReadOnlyAppReportService<InstitutionalEvaluationCycle1ViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<InstitutionalEvaluationCycle1ViewModel>), typeof(InstitutionalEvaluationCycle1Service));
 
         }
     }

@@ -8,16 +8,13 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
 {
-    public class InstitutionalEvaluationCycleViewModel : IHasUniversityId
+    public class InstitutionalEvaluationCycle1ViewModel : IHasUniversityId
     {
         [Display(Name = "年度")]
         public int YEAR { get; set; }
 
         [Display(Name = "學校代碼")]
         public string UNIVERSITY_ID { get; set; }
-
-        [Display(Name = "學校識別碼")]
-        public string UNIVERSITY_KEY { get; set; }
 
         [Display(Name = "公私立代碼")]
         public string BUILD_TYPE_ID { get; set; }
@@ -34,11 +31,25 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
-        [Display(Name = "財務報表公告網址")]
-        public string URL { get; set; }
 
-        [Display(Name = "異動時間")]
-        public string TRX_DATE { get; set; }
+        [Display(Name = "學校識別碼")]
+        public string UNIVERSITY_KEY { get; set; }
+
+
+        [Display(Name = "學校自我定位")]
+        public string POSITIONING { get; set; }
+
+        [Display(Name = "校務治理與經營")]
+        public string GOVERNANCE { get; set; }
+
+        [Display(Name = "教學與學習資源")]
+        public string TEACHING { get; set; }
+
+        [Display(Name = "績效與社會責任")]
+        public string PERFORMANCE { get; set; }
+
+        [Display(Name = "持續改善與品質保證機制")]
+        public string IMPROVEMENT { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

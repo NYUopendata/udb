@@ -18,22 +18,21 @@ using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Evaluation.ServiceLayer
 {
-    public class InstitutionalEvaluationCycle1Service : ReadOnlyReportService<InstitutionalEvaluationCycleViewModel, OPENDATA_ACCOUNTING_FINANCE_URL_REPORT_VIEW>
-        , IInstitutionalEvaluationCycle1Service
+    public class InstitutionalEvaluationCycle1Service : ReadOnlyReportService<InstitutionalEvaluationCycle1ViewModel, OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW>, IInstitutionalEvaluationCycle1Service
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
-        private readonly CurrentStateSpecification<InstitutionalEvaluationCycleViewModel> _currentStateSpecification;
+        private readonly CurrentStateSpecification<InstitutionalEvaluationCycle1ViewModel> _currentStateSpecification;
         public InstitutionalEvaluationCycle1Service(
-            IInstitutionalEvaluationCycle1 iInstitutionalEvaluationCycle1
-            , IReportDisplayFormService reportDisplayFormService
+            IInstitutionalEvaluationCycle1 institutionalEvaluationCycle1
+              , IReportDisplayFormService reportDisplayFormService
             , InstitutionalEvaluationCycle1DefinitionCollection institutionalEvaluationCycle1DefinitionCollection
-            ) : base(iInstitutionalEvaluationCycle1, institutionalEvaluationCycle1DefinitionCollection)
+            ) : base(institutionalEvaluationCycle1, institutionalEvaluationCycle1DefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
-            _currentStateSpecification = new CurrentStateSpecification<InstitutionalEvaluationCycleViewModel>();
+            _currentStateSpecification = new CurrentStateSpecification<InstitutionalEvaluationCycle1ViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -62,16 +61,17 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
         public override string MoneyUnit => string.Empty;
 
-        public override IEnumerable<InstitutionalEvaluationCycleViewModel> FilterExecuting(string Parameter, bool IsAudit)
+        public override IEnumerable<InstitutionalEvaluationCycle1ViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
             if (IsAudit)
                 AddCondition(x => x.ACTIVE.Equals("N"));
             else
                 AddCondition(x => x.ACTIVE.Equals("Y"));
-            AddCondition(x => x.BUILD_TYPE_ID.Equals("Public"));
             if (!string.IsNullOrEmpty(Parameter))
             {
                 InstitutionalEvaluationCycle1ParameterRequest parameters = ParameterTranslate.Deserialize<InstitutionalEvaluationCycle1ParameterRequest>(Parameter);
+                if (parameters.Year != null && parameters.Year.Length > 0)
+                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
@@ -81,25 +81,13 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
-            // _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
-            _FilterResult = _FilterResult.OrderBy(x => x.UNIVERSITY_ID);
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
 
-        public string GetFinUrlUpdateTime()
+        public StatCardModel BuildSampleData(IEnumerable<InstitutionalEvaluationCycle1ViewModel> source, string objectId)
         {
-            TaiwanCalendar cal = new TaiwanCalendar();
-            string sUpdateTime = GetAll().Where(x => x.BUILD_TYPE_ID.Contains("Public")).Max(x => x.TRX_DATE);
-
-            DateTime datetime = DateTime.Parse(sUpdateTime);
-            sUpdateTime = $"{cal.GetYear(datetime)}年{datetime.Month}月{datetime.Day}日";
-
-            return sUpdateTime;
-        }
-
-        public StatCardModel BuildSampleData(IEnumerable<InstitutionalEvaluationCycleViewModel> source, string objectId)
-        {
-            var sumList = source
+           var sumList = source
                          .Where(_currentStateSpecification.IsSatisfiedBy)
                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                          .Select(m => new OpenDataSampleData
@@ -112,9 +100,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
             InstitutionalEvaluationCycle1CardModel card = new InstitutionalEvaluationCycle1CardModel(sumList, objectId);
             card.ShowCurrentPeriod = false;
-            card.ReportName = "國立學校財務公告網址";
-            //card.UnitOfMeasurement = "人";
-            //card.AddSampleData(sumList, objectId, "人數", "人");
+            card.ReportName = "大學校院校務評鑑第一週期(100年)認可結果";
             return card;
         }
     }

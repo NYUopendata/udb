@@ -15,13 +15,13 @@ using System.Web.Mvc;
 
 namespace OpenData.Controllers.Report.Evaluation
 {
-    public class InstitutionalEvaluationCycle1Controller : ReportBaseController<InstitutionalEvaluationCycleViewModel>
+    public class InstitutionalEvaluationCycle1Controller : ReportBaseController<InstitutionalEvaluationCycle1ViewModel>
     {
         public InstitutionalEvaluationCycle1Controller(
-            IInstitutionalEvaluationCycle1Service iInstitutionalEvaluationCycle1Service
-            , IReadOnlyAppService<InstitutionalEvaluationCycleViewModel> readOnlyReportService
-            , IStatCardAppService<InstitutionalEvaluationCycleViewModel> statCardAppService
-            , IReadOnlyReportModel<InstitutionalEvaluationCycleViewModel> formModel
+            IInstitutionalEvaluationCycle1Service institutionalEvaluationCycle1Service
+            , IReadOnlyAppService<InstitutionalEvaluationCycle1ViewModel> readOnlyReportService
+            , IStatCardAppService<InstitutionalEvaluationCycle1ViewModel> statCardAppService
+            , IReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel> formModel
             , InstitutionalEvaluationCycle1DefinitionCollection institutionalEvaluationCycle1DefinitionCollection
             ) : base(readOnlyReportService, statCardAppService, formModel)
         {
@@ -34,7 +34,7 @@ namespace OpenData.Controllers.Report.Evaluation
 
         public override string CardForm => "_PartialInstitutionalEvaluationCycle1Card";
 
-        public override IEnumerable<InstitutionalEvaluationCycleViewModel> FilterExecuting(string Parameter)
+        public override IEnumerable<InstitutionalEvaluationCycle1ViewModel> FilterExecuting(string Parameter)
         {
             //取得財4更新時間
             //ViewBag.UpdateTime = EvaluationUrl.GetFinUrlUpdateTime();
@@ -48,10 +48,9 @@ namespace OpenData.Controllers.Report.Evaluation
             ViewBag.PeriodList = new SelectList(PeriodList.ToList(), "YEAR");
             ViewBag.BuildTypeList = SystemComboBoxList.GetBuildTypeList();
             ViewBag.universityTypeList = SystemComboBoxList.GetUniversityTypeList();
-            ViewBag.universityList = DropDownList.GetPublicUniversityList();
-            //ViewBag.UpdateTime = EvaluationUrl.GetFinUrlUpdateTime();
+            ViewBag.universityList = DropDownList.GetPrivateCurrentUniversityList();
 
-            FormModel.Entity = new InstitutionalEvaluationCycleViewModel();
+            FormModel.Entity = new InstitutionalEvaluationCycle1ViewModel();
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
