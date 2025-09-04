@@ -117,6 +117,8 @@
           <Property Name="SCH_SUBTOTAL" Type="int" />
           <Property Name="SCH_OTHER" Type="int" />
         </EntityType>
+        <!--產生期間發現錯誤:
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_113_PRODUCTION.dbo.STAT_ISCED' 中的資料行 'LEVEL'。-->
         <EntityType Name="STAT_ISCED">
           <Key>
             <PropertyRef Name="RPT_SEQ" />
@@ -124,7 +126,6 @@
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ISCED_F_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ISCED_F_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="LEVEL" Type="hierarchyid" Nullable="false" />
           <Property Name="ISCED_CURRENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PARENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PATH" Type="nvarchar" MaxLength="50" />
@@ -783,6 +784,7 @@
           <Property Name="SEQ" Type="bigint" />
         </EntityType>
         <!--產生期間發現錯誤:
+警告 6005: 目標 Entity Framework 版本目前不支援資料型別 'hierarchyid'; 已排除資料表 'HEIP_113_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 中的資料行 'LEVEL'。
 警告 6002: 資料表/檢視 'HEIP_113_PRODUCTION.dbo.OPENDATA_B_SBRD_STAT_ISCED' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
         <EntityType Name="OPENDATA_B_SBRD_STAT_ISCED">
           <Key>
@@ -804,7 +806,6 @@
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ISCED_F_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ISCED_F_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="LEVEL" Type="hierarchyid" />
           <Property Name="ISCED_CURRENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PARENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PATH" Type="nvarchar" MaxLength="50" />
@@ -6434,7 +6435,6 @@
     [OPENDATA_B_SBRD_STAT_ISCED].[RPT_SEQ] AS [RPT_SEQ], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_F_KEY] AS [ISCED_F_KEY], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_F_SERIAL_KEY] AS [ISCED_F_SERIAL_KEY], 
-    [OPENDATA_B_SBRD_STAT_ISCED].[LEVEL] AS [LEVEL], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_CURRENT_ID] AS [ISCED_CURRENT_ID], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_PARENT_ID] AS [ISCED_PARENT_ID], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_PATH] AS [ISCED_PATH], 
@@ -10100,7 +10100,7 @@
 					<Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
 					<Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="LEVEL" Type="HierarchyId" />
+
 				</EntityType>
 				<EntityType Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
 					<Key>
@@ -11463,7 +11463,7 @@
 					<Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
 					<Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="LEVEL" Type="HierarchyId" Nullable="false" />
+
 				</EntityType>
 				<EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
 					<Key>
@@ -15727,7 +15727,6 @@
 					<EntitySetMapping Name="OPENDATA_B_SBRD_STAT_ISCED">
 						<EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED">
 							<MappingFragment StoreEntitySet="OPENDATA_B_SBRD_STAT_ISCED">
-								<ScalarProperty Name="LEVEL" ColumnName="LEVEL" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
 								<ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
 								<ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
@@ -16727,7 +16726,6 @@
 					<EntitySetMapping Name="STAT_ISCED">
 						<EntityTypeMapping TypeName="HEIPModel.STAT_ISCED">
 							<MappingFragment StoreEntitySet="STAT_ISCED">
-								<ScalarProperty Name="LEVEL" ColumnName="LEVEL" />
                 <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
 								<ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
 								<ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
