@@ -43,14 +43,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycle2.cs" />
     <Compile Include="OpenData\InstitutionalEvaluationCycle1.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycle2.cs" />
     <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycle1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycle2Service.cs" />
     <Compile Include="ServiceLayer\InstitutionalEvaluationCycle1Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycle2Service.cs" />
     <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycle1Service.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle2ParameterRequest.cs" />
     <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle1ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle2DefinitionCollection.cs" />
     <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle1DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle2CardModel.cs" />
     <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle1CardModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle2ViewModel.cs" />
     <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle1ViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
