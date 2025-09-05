@@ -34,6 +34,13 @@ namespace OpenData.App_Start.ReportService
             container.RegisterType(typeof(IReadOnlyAppService<InstitutionalEvaluationCycle2ViewModel>), typeof(ReadOnlyAppReportService<InstitutionalEvaluationCycle2ViewModel>));
             container.RegisterType(typeof(IReadOnlyReportService<InstitutionalEvaluationCycle2ViewModel>), typeof(InstitutionalEvaluationCycle2Service));
 
+            container.RegisterType<IReadOnlyReportModel<InstitutionalEvaluationCycle3ViewModel>, ReadOnlyReportModel<InstitutionalEvaluationCycle3ViewModel>>(TypeLifetime.Transient);
+            container.RegisterType<IInstitutionalEvaluationCycle3, InstitutionalEvaluationCycle3>();
+            container.RegisterType<IInstitutionalEvaluationCycle3Service, InstitutionalEvaluationCycle3Service>();
+            container.RegisterType<InstitutionalEvaluationCycle3DefinitionCollection>();
+            container.RegisterType(typeof(IReadOnlyAppService<InstitutionalEvaluationCycle3ViewModel>), typeof(ReadOnlyAppReportService<InstitutionalEvaluationCycle3ViewModel>));
+            container.RegisterType(typeof(IReadOnlyReportService<InstitutionalEvaluationCycle3ViewModel>), typeof(InstitutionalEvaluationCycle3Service));
+
         }
     }
 }

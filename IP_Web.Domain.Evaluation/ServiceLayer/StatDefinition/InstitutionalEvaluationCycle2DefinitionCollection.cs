@@ -48,8 +48,8 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.StatDefinition
                 .AddSubDefinition(28,DefinitionNodeType.Sub,"B.各種處理方式均以評鑑結果正式公布日起1年為改善期。")
                 .AddSubDefinition(29,DefinitionNodeType.Sub,"C.追蹤評鑑或再評鑑通過後，有效期間為本次6年評鑑循環剩餘時間。"),
 
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"備註：","若對於本表公告資訊有相關疑義或建議者，請逕洽財團法人高等教育評鑑中心基金會， 電話：(02)3343-1200；服務信箱：service@heeact.edu.tw。"),
-                new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"資料來源 ：","本表公布資訊，將由【財團法人高等教育評鑑中心基金會】彙整提供，若有相關問題可洽詢該會。" ),
+                new OpenDataDefinition().BuildRootNode(30,DefinitionNodeType.Root,"備註：","若對於本表公告資訊有相關疑義或建議者，請逕洽財團法人高等教育評鑑中心基金會， 電話：(02)3343-1200；服務信箱：service@heeact.edu.tw。"),
+                new OpenDataDefinition().BuildRootNode(31, DefinitionNodeType.Root,"資料來源 ：","本表公布資訊，將由【財團法人高等教育評鑑中心基金會】彙整提供，若有相關問題可洽詢該會。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }
