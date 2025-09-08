@@ -36,10 +36,10 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         public string UNIVERSITY_KEY { get; set; }
 
 
-        [Display(Name = "學校自我定位")]
+        [Display(Name = "評鑑結果 or認可結果")]
         public string POSITIONING { get; set; }
 
-        [Display(Name = "校務治理與經營")]
+        [Display(Name = "有效期間")]
         public string GOVERNANCE { get; set; }
 
         [Display(Name = "教學與學習資源")]
