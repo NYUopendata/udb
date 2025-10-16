@@ -15,7 +15,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.StatDefinition
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
-                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"設立別：","係指【查核年度】為篩選條件。"),
+                new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root, "大學校院校務評鑑：","")
                 .AddSubDefinition(3,DefinitionNodeType.Sub,"1.依據大學法第5規定(略以)教育部為促進大學發展，設置財團法人高等教育評鑑中心基金會(簡稱高評中心)定期辦理大學評鑑，並公告結果，作為學校調整發展之依據；其評鑑應符合多元與專業原則，相關辦法由教育部訂定。")
                 .AddSubDefinition(4,DefinitionNodeType.Sub,"2.大學校院校務評鑑以改善並確保教育品質為出發點，期待藉由各校自我評鑑及實地訪評，確認是否每一項功能運作達成學校設立宗旨與目標，協助學校自我定位、發現優劣勢並強化發展特色，促進自我改進為目的。"),

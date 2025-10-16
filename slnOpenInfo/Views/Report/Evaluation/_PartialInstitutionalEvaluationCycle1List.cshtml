@@ -32,45 +32,50 @@
     string sWCAG_Teaching = "teaching";
     string sWCAG_Performance = "performance";
     string sWCAG_Improvement = "improvement";
+
+    string sWCAG_Remark = "remark";
 }
 
 @section ResultBodyContent
 {
     <div class="table-responsive">
-        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align:middle" rowspan="2" style="width: 40%;">
+                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align:middle" rowspan="2" style="width: 20px;">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle" rowspan="2" style="width: 100%;">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align:middle" rowspan="2" style="width: 150px;">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-                    <th id="@sWCAG_Result_100" class="text-center " colspan="5" style="vertical-align:middle">
+                    <th id="@sWCAG_Result_100" class="text-center " colspan="6" style="vertical-align:middle">
                         第一週期(100年)認可結果
                     </th>
                 </tr>
                 <tr role="row">
-                    <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         @Html.DisplayNameFor(model => model.Entity.POSITIONING)
                     </th>
 
-                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
                     </th>
 
-                    <th id="@sWCAG_Teaching" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Teaching" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         @Html.DisplayNameFor(model => model.Entity.TEACHING)
                     </th>
 
-                    <th id="@sWCAG_Performance" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Performance" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         @Html.DisplayNameFor(model => model.Entity.PERFORMANCE)
                     </th>
 
-                    <th id="@sWCAG_Improvement" class="text-center" style="vertical-align:middle;max-width: 30px;">
+                    <th id="@sWCAG_Improvement" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         持續改善與<br>
                         品質保證機制
+                    </th>
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        備註
                     </th>
                 </tr>
             </thead>
@@ -80,7 +85,7 @@
                     if (Model.DataList.Count() == 0)
                     {
                         <tr role="row">
-                            <td headers="@sWCAG_BuildName" class="text-center" colspan="7">查無相關統計資料</td>
+                            <td headers="@sWCAG_BuildName" class="text-center" colspan="8">查無相關統計資料</td>
                         </tr>
                     }
                     else
@@ -117,6 +122,8 @@
                                     @Html.DisplayFor(modelItem => item.IMPROVEMENT)
                                 </td>
 
+                                <td headers="@sWCAG_Improvement" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.IMPROVEMENT)
                             </tr>
                         }
                     }
