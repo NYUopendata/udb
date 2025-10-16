@@ -31,6 +31,8 @@
     string sWCAG_Teaching = "teaching";
     string sWCAG_Performance = "performance";
     string sWCAG_Improvement = "improvement";
+
+    string sWCAG_Remark = "remark";
 }
 
 @section ResultBodyContent
@@ -46,7 +48,7 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-                    <th id="@sWCAG_Result_100" class="text-center " colspan="5" style="vertical-align:middle">
+                    <th id="@sWCAG_Result_100" class="text-center " colspan="6" style="vertical-align:middle">
                         第二週期(106至107年)認可結果
                     </th>
                 </tr>
@@ -65,6 +67,10 @@
 
                     <th id="@sWCAG_Improvement" class="text-center" style="vertical-align:middle;max-width: 30px;">
                         @Html.DisplayNameFor(model => model.Entity.IMPROVEMENT)
+                    </th>
+
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        備註
                     </th>
                 </tr>
             </thead>
@@ -105,7 +111,8 @@
                                 <td headers="@sWCAG_Improvement" class="text-left">
                                     @Html.DisplayFor(modelItem => item.IMPROVEMENT)
                                 </td>
-
+                                <td headers="@sWCAG_Remark" class="text-left">
+                                </td>      
                             </tr>
                         }
                     }
