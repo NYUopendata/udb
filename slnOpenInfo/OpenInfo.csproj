@@ -410,6 +410,7 @@
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\MasterFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycleTech1Controller.cs" />
     <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle3Controller.cs" />
     <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle2Controller.cs" />
     <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle1Controller.cs" />
@@ -2533,6 +2534,8 @@
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle2List.cshtml" />
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle3Filter.cshtml" />
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle3List.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech1Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech1List.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
