@@ -45,17 +45,13 @@
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-                    <th id="@sWCAG_Result_100" class="text-center " colspan="3" style="vertical-align:middle">
+                    <th id="@sWCAG_Result_100" class="text-center " colspan="2" style="vertical-align:middle">
                         第三週期(112至114年)評鑑認可結果
                     </th>
                 </tr>
                 <tr role="row">
                     <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 30px;">
                         @Html.DisplayNameFor(model => model.Entity.POSITIONING)
-                    </th>
-
-                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 30px;">
-                        @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
                     </th>
 
                     <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
@@ -88,10 +84,6 @@
 
                                 <td headers="@sWCAG_Positioning" class="text-left">
                                     @Html.DisplayFor(modelItem => item.POSITIONING)
-                                </td>
-
-                                <td headers="@sWCAG_Governance" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.GOVERNANCE)
                                 </td>
 
                                 <td headers="@sWCAG_Remark" class="text-left">

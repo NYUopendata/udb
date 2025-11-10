@@ -36,7 +36,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         public string UNIVERSITY_KEY { get; set; }
 
 
-        [Display(Name = "評鑑結果 or認可結果")]
+        [Display(Name = "評鑑認可結果")]
         public string POSITIONING { get; set; }
 
         [Display(Name = "有效期間")]
