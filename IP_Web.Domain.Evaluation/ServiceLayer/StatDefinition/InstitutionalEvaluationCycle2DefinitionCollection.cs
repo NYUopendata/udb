@@ -20,9 +20,8 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.StatDefinition
                 .AddSubDefinition(3,DefinitionNodeType.Sub,"1.依據大學法第5條規定(略以)教育部為促進大學發展，設置財團法人高等教育評鑑中心基金會(簡稱高評中心)定期辦理大學評鑑，並公告結果，作為學校調整發展之依據；其評鑑應符合多元與專業原則，相關辦法由教育部訂定。")
                 .AddSubDefinition(4,DefinitionNodeType.Sub,"2.大學校院校務評鑑以改善並確保教育品質為出發點，期待藉由各校自我評鑑及實地訪評，確認是否每一項功能運作達成學校設立宗旨與目標，協助學校自我定位、發現優劣勢並強化發展特色，促進自我改進為目的。"),
 
-
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "大學校院校務評鑑第二週期(106至107年)","")
-                .AddSubDefinition(6,DefinitionNodeType.Sub,"1.大學校院校務評鑑第二週期(106至107年)：延續第一週期大學校務評鑑宗旨，透過自我評鑑與專家訪評，檢視校務治理、教學、研究、服務及學生學習成果，確保學校符合設立宗旨與目標。評鑑採專業認可模式，尊重各校自我定位，避免量化排名，並強調 PDCA 品質循環，以推動持續改進。評鑑除展現辦學成效與特色，亦要求善盡社會責任，並提供高等教育發展建議，作為政策制定依據(詳細內容請參閱高評中心大學校院校務評鑑第二週期(106年至107年)實施計畫，請參閱附件)。")
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"大學校院校務評鑑第二週期(106至107年)","")
+                .AddSubDefinition(new OpenDataDefinition{ Seq=6, NodeType =DefinitionNodeType.Sub, Content ="1.大學校院校務評鑑第二週期(106至107年)：延續第一週期大學校務評鑑宗旨，透過自我評鑑與專家訪評，檢視校務治理、教學、研究、服務及學生學習成果，確保學校符合設立宗旨與目標。評鑑採專業認可模式，尊重各校自我定位，避免量化排名，並強調 PDCA 品質循環，以推動持續改進。評鑑除展現辦學成效與特色，亦要求善盡社會責任，並提供高等教育發展建議，作為政策制定依據(詳細內容請參閱高評中心大學校院校務評鑑第二週期(106年至107年)實施計畫，請參閱/link/)。" ,AttachedName="附件",AttachedLink =OpenDataShardDefinition.EvaluationListPdf})
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2.本表公布大學校院校務評鑑第二週期(106至107年) 採分年(2年)評鑑，並僅公布教育部高等教育司所屬一般大學及宗教研修學院共75校為主(不包括國立空中大學及高雄市立空中大學)。"),
 
                  new OpenDataDefinition().BuildRootNode(8,DefinitionNodeType.Root, "大學校院校務評鑑第二週期(106至107年)指標及認可結果","")

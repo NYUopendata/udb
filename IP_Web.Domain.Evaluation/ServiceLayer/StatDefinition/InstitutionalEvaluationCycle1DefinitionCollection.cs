@@ -20,10 +20,10 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.StatDefinition
                 .AddSubDefinition(3,DefinitionNodeType.Sub,"1.依據大學法第5條規定(略以)教育部為促進大學發展，設置財團法人高等教育評鑑中心基金會(簡稱高評中心)定期辦理大學評鑑，並公告結果，作為學校調整發展之依據；其評鑑應符合多元與專業原則，相關辦法由教育部訂定。")
                 .AddSubDefinition(4,DefinitionNodeType.Sub,"2.大學校院校務評鑑以改善並確保教育品質為出發點，期待藉由各校自我評鑑及實地訪評，確認是否每一項功能運作達成學校設立宗旨與目標，協助學校自我定位、發現優劣勢並強化發展特色，促進自我改進為目的。"),
 
-
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "大學校院校務評鑑第一週期(100年)","")
-                .AddSubDefinition(6,DefinitionNodeType.Sub,"1.大學校院校務評鑑第一週期(100年)：以改善並確保教育品質為出發點，目的在確認是否每一項功能運作有助於達成學校之設立宗旨與目標，協助學校自我定位、發現優劣勢並強化發展特色，促進自我改進(詳細內容請參閱高評中心大學校院校務評鑑第一週期(100年)實施計畫，請參閱附件)。")
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"大學校院校務評鑑第一週期(100年)","")
+                .AddSubDefinition(new OpenDataDefinition{ Seq=6, NodeType =DefinitionNodeType.Sub, Content ="1.大學校院校務評鑑第一週期(100年)：以改善並確保教育品質為出發點，目的在確認是否每一項功能運作有助於達成學校之設立宗旨與目標，協助學校自我定位、發現優劣勢並強化發展特色，促進自我改進(詳細內容請參閱高評中心大學校院校務評鑑第一週期(100年)實施計畫，請參閱/link/)。" ,AttachedName="附件",AttachedLink =OpenDataShardDefinition.EvaluationListPdf})
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"2.本表公布大學校院校務評鑑第一週期(100年)對象，以教育部高等教育司所屬一般大學共71校為主(不包括國立空中大學及高雄市立空中大學)。"),
+
 
                  new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root, "大學校院校務評鑑第一週期(100年)指標及認可結果","")
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"1.大學校院校務評鑑第一週期(100年)指標，共分為5大評鑑項目，簡述如下：")
