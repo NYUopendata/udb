@@ -71,8 +71,8 @@ namespace ImportExcel
         {
             List<CreateTeacherInfoCommand> cmds = new List<CreateTeacherInfoCommand>()
             {
-                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"113")
-                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"113")
+                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"114")
+                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"114")
             };
             foreach (var cmd in cmds)
             {
