@@ -129,13 +129,22 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 foreach (var item in subItems)
                 {
                     var pTag = new TagBuilder("p");
-                    pTag.InnerHtml = item.Content + AttachedLink(item.AttachedName, item.AttachedLink);
+
+                    // 新增這裡的判斷邏輯，與上層一致
+                    var content = string.IsNullOrEmpty(item.AttachedLink)
+                        ? item.Content
+                        : item.Content.Replace("/link/", AttachedLink(item.AttachedName, item.AttachedLink));
+
+                    pTag.InnerHtml = content;
                     ColumnContent += pTag.ToString();
+
+                    // 若有更深層的子項目，遞迴處理
                     if (item.DefinitionList.Count > 0)
                         ColumnContent += WirteSubDefinition(item.DefinitionList);
                 }
                 return ColumnContent.ToString();
             }
+
         }
     }
 }

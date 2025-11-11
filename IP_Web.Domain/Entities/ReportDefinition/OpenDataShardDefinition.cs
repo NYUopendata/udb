@@ -32,5 +32,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public static string NactionListPdf => "https://udb.moe.edu.tw/udata/Download/NationList/%E9%99%84%E9%8C%84%E5%9C%8B%E5%88%A5%E5%9C%B0%E5%8D%80%E4%BB%A3%E7%A2%BC";
     
+        public static string EvaluationListPdf => "https://udb.moe.edu.tw/udata/Download/NationList/%E9%99%84%E9%8C%84%E5%9C%8B%E5%88%A5%E5%9C%B0%E5%8D%80%E4%BB%A3%E7%A2%BC";
+
     }
 }
