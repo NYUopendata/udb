@@ -29,6 +29,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSubDefinition(12,DefinitionNodeType.Sub,"4.	本表資料不包括僅授課於「附設進修學院及附設進修專校」之兼任教師。"),
                 new OpenDataDefinition() { Seq = 13, NodeType = DefinitionNodeType.Root,Title = "兼任助理教授以上人數：", Content="係指學校依相關規定聘任之兼任【教授、副教授、助理教授】之教師人數加總。"},
                 new OpenDataDefinition() { Seq = 14, NodeType = DefinitionNodeType.Root,Title = "兼任講師以上人數 ：", Content="係指學校依相關規定聘任之兼任【教授、副教授、助理教授、講師】之教師人數加總。"},
+                new OpenDataDefinition() { Seq = 14, NodeType = DefinitionNodeType.Root,Title = "備註 ：", Content="本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"},
                 new OpenDataDefinition() { Seq = 15, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" },
             };
             AddVersion("Current", currentDefinitionList);

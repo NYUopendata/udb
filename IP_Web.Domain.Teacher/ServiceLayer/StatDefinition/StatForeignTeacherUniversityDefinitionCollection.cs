@@ -27,7 +27,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 "若外籍教師符合就業服務法第48條規定，與中華民國境內設有戶籍之國民結婚且獲居留者，則不論有無工作證均可計入。")
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"3. 各職級外籍專任教師數：係指學校依相關規定「聘任」之外籍專任【教授、副教授、助理教授、講師、其他教師】等職級之【男、女】人數。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"4.  其他教師：係指學校專任軍訓教官、護理教師、運動教練、86年3月21日前之助教、護理臨床指導教師及其他不具有教授、副教授、助理教授、講師等名義之教師。另資料自106學年起包括運動教練。")
-                .AddSubDefinition(10,DefinitionNodeType.Sub,"5.	本表資料不包括學校聘任來自於大陸、香港、澳門等地區之專任境外教師及僅授課於「附設進修學院及附設進修專校」之專任境外教師。"),
+                .AddSubDefinition(11,DefinitionNodeType.Sub,"5.	本表資料不包括學校聘任來自於大陸、香港、澳門等地區之專任境外教師及僅授課於「附設進修學院及附設進修專校」之專任境外教師。"),
+                new OpenDataDefinition().BuildRootNode(12 , DefinitionNodeType.Root, "備註：", "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"),
+
                 new OpenDataDefinition() { Seq = 13, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" },
             };
             AddVersion("Current", currentDefinitionList);
