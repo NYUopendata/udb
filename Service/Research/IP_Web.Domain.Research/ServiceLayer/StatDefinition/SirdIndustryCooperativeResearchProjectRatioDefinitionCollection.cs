@@ -36,8 +36,10 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(20,DefinitionNodeType.Root, "承接計畫總經費佔全校總經費比率(%)：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】占【全校總經費】之比率。"),
                 new OpenDataDefinition().BuildRootNode(21,DefinitionNodeType.Root, "專任教師每師平均承接計畫總經費：","係指學校承接【政府部門、企業部門及其他單位資助「各類計畫」總經費】除以【全校專任教師數】。"),
 
-                new OpenDataDefinition().BuildRootNode(23, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「研9.學校、研究學院承接產學計畫經費」、【教育部技職司技專校院校務資料庫】之「表14-1 學校承接產學計畫經費與全校總經費資料表」提供，並以每年3月統計前一年度資料為主，其中專任教師數以前一年度10月15日為資料統計基準日。" ),
-                new OpenDataDefinition().BuildRootNode(24,DefinitionNodeType.Root, "備註：","本表之各項金額數據以新臺幣「元」為統計單位。"),
+                new OpenDataDefinition().BuildRootNode(22, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「研9.學校、研究學院承接產學計畫經費」、【教育部技職司技專校院校務資料庫】之「表14-1 學校承接產學計畫經費與全校總經費資料表」提供，並以每年3月統計前一年度資料為主，其中專任教師數以前一年度10月15日為資料統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(23,DefinitionNodeType.Root,"備註","")
+                .AddSubDefinition(24,DefinitionNodeType.Sub,"1.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。")
+                .AddSubDefinition(25,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
             AddVersion("Current", currentDefinitionList);
 
