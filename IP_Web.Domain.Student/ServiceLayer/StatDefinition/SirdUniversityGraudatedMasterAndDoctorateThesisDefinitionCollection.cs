@@ -30,7 +30,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                     .AddSubDefinition(122,DefinitionNodeType.Sub,"1.	碩士學位考試委員應對碩士學位學生之研究領域有專門研究，並應具備(1)現任或曾任教授、副教授、助理教授；(2)中央研究院院士、現任或曾任中央研究院研究員、副研究員、助研究員；(3)獲有博士學位，且在學術上著有成就；(4)研究領域屬於稀少性、特殊性學科或屬專業實務，且在學術或專業上著有成就。」等資格者。")
                     .AddSubDefinition(123,DefinitionNodeType.Sub,"2.	博士學位考試委員應對博士學位候選人之研究領域有專門研究，並具備(1)現任或曾任教授、副教授；(2)中央研究院院士、現任或曾任中央研究院研究員、副研究員；(3)獲有博士學位，且在學術上著有成就；(4)研究領域屬於稀少性或特殊性學科，且在學術或專業上著有成就。」等資格者。")
                     .AddSubDefinition(124,DefinitionNodeType.Sub,"3.	另碩士學位、博士學位考試委員，若屬於「(3)獲有博士學位，且在學術上著有成就；(4)研究領域屬於稀少性或特殊性學科，且在學術或專業上著有成就。」者，其遴聘資格認定基準，由辦理學位授予之各系、所、院務會議或學位學程事務會議定之。"),
-
+                 new OpenDataDefinition().BuildRootNode(125 , DefinitionNodeType.Root, "備註：", "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"),
                 new OpenDataDefinition().BuildRootNode(130 , DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學20-3.畢業碩、博士學位論文資料」、【教育部技職司技專校院校務資料庫】之「表4-1-6畢業碩、博士學位論文資料統計表」提供，並以每年10月統計前一學年度畢業生資訊。")
             };
             AddVersion("Current", currentDefinitionList);
