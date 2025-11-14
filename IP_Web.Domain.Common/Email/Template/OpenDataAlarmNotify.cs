@@ -12,7 +12,7 @@ namespace IP_Web.Domain.Common.Email.Template
     {
         private string _To { get; set; }
 
-        public string To
+        public string From
         {
             get
             {
@@ -64,7 +64,7 @@ namespace IP_Web.Domain.Common.Email.Template
 
         public string DownloadFile { get; set; }
 
-        public string Email => _view.Email;
+        public string To => _view.Email;
 
         public string UnitKey { get; set; }
 
