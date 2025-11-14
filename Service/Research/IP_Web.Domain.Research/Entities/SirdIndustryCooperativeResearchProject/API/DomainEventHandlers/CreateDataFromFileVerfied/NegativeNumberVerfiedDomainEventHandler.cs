@@ -25,6 +25,7 @@ namespace IP_Web.Domain.Research.Entities.SirdIndustryCooperativeResearchProject
         {
              await Task.Run(()=> {
                  var negativeNumberData = notification.ResearchProjects.Where(x => x.ResearchProjects.Any(project => project.Dollar < 0)).ToList();
+                 _errorList = new ValidationResult();
                  if (negativeNumberData.Count > 0)
                  {
                      foreach (var errorData in negativeNumberData)

@@ -69,7 +69,7 @@ namespace ImportExcel.Ulist
             UniversityWebAddressError universityWebAddressErrorList = new UniversityWebAddressError();
             DepartmentWebAddressError departmentWebAddressErrorList = new DepartmentWebAddressError();
             UnitWebAddressError unitWebAddressErrorList = new UnitWebAddressError();
-            var selectedUniversity = universityList.Where(x => x.UniversityType == "Tech");
+            var selectedUniversity = universityList.Where(x => x.UniversityType != "Tech");
             foreach (var university in selectedUniversity)
             {
                 IWorkbook wb = new XSSFWorkbook();
@@ -239,7 +239,7 @@ namespace ImportExcel.Ulist
             string filePath = string.Empty;
             if (wb.NumberOfSheets > 0)
             {
-                filePath = $@"{_rootErrorPath}tvedb_total.xlsx";
+                filePath = $@"{_rootErrorPath}hedb_total.xlsx";
                 FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                 wb.Write(file);
                 file.Close();
@@ -261,9 +261,9 @@ namespace ImportExcel.Ulist
                         Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                         Account = "",
                         Email = user.Email
-                    }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "113年11月20日")
+                    }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "114年11月19日下午5時止")
                     {
-                        To = "opendata@yuntech.edu.tw",
+                        From = "opendata@yuntech.edu.tw",
                         DownloadFile = filePath
                     };
                     break;
@@ -274,10 +274,10 @@ namespace ImportExcel.Ulist
                         Name = user.Name,
                         Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                         Account = "",
-                        Email = "heipuser@yuntech.edu.tw"
-                    }, "校務基本資料庫資訊網", @"https://udb.moe.edu.tw/", "113年11月20日")
+                        Email = "eric19850514@hotmail.com"
+                    }, "校務基本資料庫資訊網", @"https://udb.moe.edu.tw/", "114年11月19日下午5時止")
                     {
-                        To = "opendata@yuntech.edu.tw",
+                        From = "opendata@yuntech.edu.tw",
                         DownloadFile = filePath
                     };
                     break;
@@ -289,9 +289,9 @@ namespace ImportExcel.Ulist
                         Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                         Account = "",
                         Email = user.Email
-                    }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "113年11月20日下午5時止")
+                    }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "114年11月19日下午5時止")
                     {
-                        To = "opendata@yuntech.edu.tw",
+                        From = "opendata@yuntech.edu.tw",
                         DownloadFile = filePath
                     };
                     break;
