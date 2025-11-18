@@ -1,9 +1,11 @@
 ﻿using IP_Web.Domain.Entities.Report;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace IP_Web.Domain.Entities.ReportDefinition
 {
@@ -90,5 +92,186 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             var definitionList = ExportDefinition(GetVersion(isAuthenticated));
             return definitionList.Select(x => x.Title + x.Content).ToArray();
         }
+
+        /// <summary>
+        /// 從 JSON 檔案載入定義
+        /// </summary>
+        /// <param name="jsonFilePath">JSON 檔案路徑</param>
+        /// <param name="version">版本名稱，預設為 "Current"</param>
+        public void LoadFromJson(string jsonFilePath, string version = "Current")
+        {
+            if (!File.Exists(jsonFilePath))
+                throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
+
+            string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
+            var jsonDefinitions = JsonConvert.DeserializeObject<List<StatDefinitionJson>>(jsonContent);
+
+            if (jsonDefinitions == null || !jsonDefinitions.Any())
+                throw new ArgumentException("JSON 檔案內容無效或為空");
+
+            var definitionList = ConvertJsonToDefinitions(jsonDefinitions);
+            AddVersion(version, definitionList);
+        }
+
+        /// <summary>
+        /// 從 JSON 字串載入定義
+        /// </summary>
+        /// <param name="jsonContent">JSON 內容字串</param>
+        /// <param name="version">版本名稱，預設為 "Current"</param>
+        public void LoadFromJsonString(string jsonContent, string version = "Current")
+        {
+            if (string.IsNullOrWhiteSpace(jsonContent))
+                throw new ArgumentException("JSON 內容不能為空");
+
+            var jsonDefinitions = JsonConvert.DeserializeObject<List<StatDefinitionJson>>(jsonContent);
+
+            if (jsonDefinitions == null || !jsonDefinitions.Any())
+                throw new ArgumentException("JSON 內容無效或為空");
+
+            var definitionList = ConvertJsonToDefinitions(jsonDefinitions);
+            AddVersion(version, definitionList);
+        }
+
+        /// <summary>
+        /// 將定義匯出為 JSON 檔案
+        /// </summary>
+        /// <param name="version">要匯出的版本</param>
+        /// <param name="outputPath">輸出檔案路徑</param>
+        public void ExportToJson(string version, string outputPath)
+        {
+            var definitions = GetVersion(version);
+            if (definitions == null)
+                throw new ArgumentException($"找不到版本：{version}");
+
+            var jsonDefinitions = ConvertDefinitionsToJson(definitions);
+            string jsonContent = JsonConvert.SerializeObject(jsonDefinitions, Formatting.Indented);
+            File.WriteAllText(outputPath, jsonContent, Encoding.UTF8);
+        }
+
+        /// <summary>
+        /// 將 JSON 物件轉換為 IStatDefinition 列表
+        /// </summary>
+        private List<IStatDefinition> ConvertJsonToDefinitions(List<StatDefinitionJson> jsonDefinitions)
+        {
+            var result = new List<IStatDefinition>();
+
+            foreach (var jsonDef in jsonDefinitions)
+            {
+                var definition = CreateDefinitionFromJson(jsonDef);
+                result.Add(definition);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 遞迴建立定義物件
+        /// </summary>
+        private IStatDefinition CreateDefinitionFromJson(StatDefinitionJson jsonDef)
+        {
+            var definition = new OpenDataDefinition
+            {
+                Seq = jsonDef.Seq,
+                NodeType = jsonDef.NodeType,
+                Title = jsonDef.Title,
+                Content = jsonDef.Content,
+                AttachedLink = jsonDef.AttachedLink,
+                AttachedName = jsonDef.AttachedName,
+                EntityID = jsonDef.EntityID ?? jsonDef.Title,
+                FaterNode = jsonDef.FaterNode
+            };
+
+            // 遞迴處理子定義
+            if (jsonDef.Children != null && jsonDef.Children.Any())
+            {
+                foreach (var child in jsonDef.Children)
+                {
+                    var childDefinition = CreateDefinitionFromJson(child);
+                    definition.AddSubDefinition(childDefinition);
+                }
+            }
+
+            return definition;
+        }
+
+        /// <summary>
+        /// 將 IStatDefinition 列表轉換為 JSON 物件
+        /// </summary>
+        private List<StatDefinitionJson> ConvertDefinitionsToJson(List<IStatDefinition> definitions)
+        {
+            var result = new List<StatDefinitionJson>();
+
+            foreach (var def in definitions)
+            {
+                var jsonDef = ConvertDefinitionToJson(def);
+                result.Add(jsonDef);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 遞迴轉換定義物件為 JSON
+        /// </summary>
+        private StatDefinitionJson ConvertDefinitionToJson(IStatDefinition definition)
+        {
+            var jsonDef = new StatDefinitionJson
+            {
+                Seq = definition.Seq,
+                NodeType = definition.NodeType,
+                Title = definition.Title,
+                Content = definition.Content,
+                AttachedLink = definition.AttachedLink,
+                AttachedName = definition.AttachedName,
+                EntityID = definition.EntityID,
+                FaterNode = definition.FaterNode
+            };
+
+            // 遞迴處理子定義
+            if (definition.DefinitionList != null && definition.DefinitionList.Any())
+            {
+                jsonDef.Children = new List<StatDefinitionJson>();
+                foreach (var child in definition.DefinitionList)
+                {
+                    var childJson = ConvertDefinitionToJson(child);
+                    jsonDef.Children.Add(childJson);
+                }
+            }
+
+            return jsonDef;
+        }
+    }
+
+    /// <summary>
+    /// JSON 序列化用的定義類別
+    /// </summary>
+    public class StatDefinitionJson
+    {
+        [JsonProperty("seq")]
+        public int Seq { get; set; }
+
+        [JsonProperty("nodeType")]
+        public DefinitionNodeType NodeType { get; set; }
+
+        [JsonProperty("title")]
+        public string Title { get; set; }
+
+        [JsonProperty("content")]
+        public string Content { get; set; }
+
+        [JsonProperty("attachedLink")]
+        public string AttachedLink { get; set; }
+
+        [JsonProperty("attachedName")]
+        public string AttachedName { get; set; }
+
+        [JsonProperty("entityId")]
+        public string EntityID { get; set; }
+
+        [JsonProperty("faterNode")]
+        public string FaterNode { get; set; }
+
+        [JsonProperty("children")]
+        public List<StatDefinitionJson> Children { get; set; }
     }
 }

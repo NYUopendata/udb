@@ -2,6 +2,7 @@
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +12,64 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
     public class StatStudentDefinitionCollection : DefinitionCollection
     {
         public StatStudentDefinitionCollection()
+        {
+            try
+            {
+                // 從 JSON 檔案載入定義
+                string jsonFilePath = GetJsonFilePath();
+                
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath, "Current");
+                }
+                else
+                {
+                    // 如果 JSON 檔案不存在，使用預設的硬編碼定義
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                // 發生錯誤時使用預設定義
+                Console.WriteLine($"載入 JSON 定義失敗: {ex.Message}，使用預設定義。");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        /// <summary>
+        /// 取得 JSON 檔案路徑
+        /// </summary>
+        private string GetJsonFilePath()
+        {
+            // 取得當前執行目錄
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            
+            // 嘗試多個可能的路徑
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", "StatStudent.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", "StatStudent.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", "StatStudent.json"),
+                @"C:\code\udb\slnOpenInfo\Static\udata\json\StatStudent.json"
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath))
+                {
+                    return fullPath;
+                }
+            }
+
+            // 如果都找不到，返回第一個路徑（會在後續處理中使用預設定義）
+            return possiblePaths[0];
+        }
+
+        /// <summary>
+        /// 載入預設的硬編碼定義（作為備用方案）
+        /// </summary>
+        private void LoadDefaultDefinitions()
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
@@ -37,8 +96,6 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                    .BuildRootNode(16, DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學1.正式學籍在學學生人數」、【教育部技職司技專校院校務資料庫】之「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。")
             };
             AddVersion("Current", currentDefinitionList);
-
         }
-
     }
 }
