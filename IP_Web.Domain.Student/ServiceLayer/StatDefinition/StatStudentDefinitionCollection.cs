@@ -2,6 +2,7 @@
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -41,16 +42,18 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
         /// </summary>
         private string GetJsonFilePath()
         {
+            // 從 AppSettings 或環境變數取得年度，預設為 113
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            
             // 取得當前執行目錄
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
             
             // 嘗試多個可能的路徑
             string[] possiblePaths = new[]
             {
-                Path.Combine(baseDirectory, "Static", "udata", "json", "StatStudent.json"),
-                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", "StatStudent.json"),
-                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", "StatStudent.json"),
-                @"C:\code\udb\slnOpenInfo\Static\udata\json\StatStudent.json"
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "學生類", "StatStudent.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "學生類", "StatStudent.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "學生類", "StatStudent.json")
             };
 
             foreach (var path in possiblePaths)
