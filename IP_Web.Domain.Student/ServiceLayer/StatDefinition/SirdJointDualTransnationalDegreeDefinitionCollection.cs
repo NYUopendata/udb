@@ -2,6 +2,8 @@
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +13,45 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
     public class SirdJointDualTransnationalDegreeDefinitionCollection : DefinitionCollection
     {
         public SirdJointDualTransnationalDegreeDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath, "Current");
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"載入 JSON 定義失敗: {ex.Message}，使用預設定義。");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "學生類", "SirdJointDualTransnationalDegree.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "學生類", "SirdJointDualTransnationalDegree.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "學生類", "SirdJointDualTransnationalDegree.json")
+            };
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {

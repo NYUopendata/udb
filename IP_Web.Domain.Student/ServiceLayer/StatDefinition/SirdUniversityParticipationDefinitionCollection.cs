@@ -1,6 +1,8 @@
 ﻿using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +13,46 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
     public class SirdUniversityParticipationDefinitionCollection : DefinitionCollection
     {
         public SirdUniversityParticipationDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath, "Current");
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loading JSON definition failed: {ex.Message}, using default definitions.");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "學生類", "SirdUniversityParticipation.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "學生類", "SirdUniversityParticipation.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "學生類", "SirdUniversityParticipation.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {
@@ -27,6 +69,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                    .BuildRootNode(11, DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學19.學生參與競賽、論文出版等成效」、【教育部技職司技專校院校務資料庫】之「表4-8-4 學生參與競賽、論文出版等成效統計表」提供，每年10月統計前一學年度資料。")
             };
             AddVersion("Current", currentDefinitionList);
+        
         }
     }
 }
