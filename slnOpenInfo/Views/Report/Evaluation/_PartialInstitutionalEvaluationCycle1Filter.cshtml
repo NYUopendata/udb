@@ -1,0 +1,109 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutFormFilteEvaluationCycle.cshtml";
+}
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Evaluation.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel>
+
+@section FormheadingContent
+{
+    <h2 class="panel-title">@Model.FormName</h2>
+}
+
+@Html.AntiForgeryToken()
+@section FilterContent
+{
+ 
+
+}
+
+@section FilterScriptContent
+{
+    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.js"></script>
+    <script type="text/javascript">
+    $(function () {
+        $.ajaxSetup({ cache: false });
+        $('#QueryData').on("focusin", treegridFocusin);
+        $('#QueryData').on("focusout", treegridFocusout);
+    });
+
+    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    $('#ddlUniversityType').on('changed.bs.select', function (e) {
+        var buildType = ["PUBLIC"];
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
+            data:
+                {
+                    BuildType: buildType,
+                    UniversityType: universityType
+                },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetargetComboBox').html(htmlVal);
+                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+                $('#ddluniversityList').selectpicker(
+                  {
+                      selectAllText: "全選", deselectAllText: "取消全選",
+                      countSelectedText: function (num) {
+                          if (num == 1) {
+                              return "{0} 間學校";
+                          } else {
+                              return "{0} 間學校";
+                          }
+                      }
+                  });
+            }
+        });
+    });
+    $('#ddlBuildTypeList').on('changed.bs.select', function (e) {
+        var buildType = $('#ddlBuildTypeList').selectpicker('val');
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("CreateUniversityList", Model.ControllerName)',
+            data:
+                {
+                    UniversityType: universityType
+                },
+            traditional: true,
+            async: true,
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
+                $('#replacetargetComboBox').html(htmlVal);
+                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
+            }
+        });
+    });
+    function GetFilterValue(pagenumber)
+    {
+        var year = $('#ddlYearList').selectpicker('val');
+        var universityType = $('#ddlUniversityType').selectpicker('val');
+        var universityList = $('#ddluniversityList').selectpicker('val');
+        var pageSize = $("#PageSize").val();
+        parameters = JSON.stringify({
+            Year: year
+            , UniversityType: universityType
+            , UniversityList: universityList
+            , PageSize: pageSize
+            , PageNumber: pagenumber
+        });
+        return parameters;
+    }
+
+    function treegridFocusin(e) {
+        $(this).on('keydown', (e) => {
+            if (e.keyCode === 13) {
+                $("#QueryData").trigger("click");
+            }
+        });
+    }
+
+    function treegridFocusout(e) {
+        $(this).off('keydown');
+    }
+    </script>
+}

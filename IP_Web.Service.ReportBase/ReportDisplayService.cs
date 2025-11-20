@@ -23,7 +23,7 @@ namespace IP_Web.Service.ReportBase
 
         public ReportDisplayService() : base(new ReportDisplay(), new ReportDisplayLog())
         {
-            GroupType = "OpenData";
+            GroupType = "OpenData,OpendataInstitutionalEvaluation";
         }
 
         public ReportDisplayService(string groupType) : base(new ReportDisplay(), new ReportDisplayLog())
@@ -44,9 +44,10 @@ namespace IP_Web.Service.ReportBase
             List<ReportDisplayViewModel> resultTable;
             using (IPEntities db = (IPEntities)ContextManager.GetObjectContext(ContextManager.DataAccessIP))
             {
+                var groupTypes = GroupType.Split(',');
                 var query = (from ReportDisplay in db.SBR_REPORT_DISPLAY.Where(whereCondition)
                              join ReportGroup in db.SBR_REPORT_GROUP on ReportDisplay.REPORT_GROUP_KEY equals ReportGroup.REPORT_GROUP_KEY
-                             where ReportDisplay.ACTIVE.Equals("Y") && ReportGroup.GROUP_TYPE.Equals(GroupType)
+                             where ReportDisplay.ACTIVE.Equals("Y") && groupTypes.Contains(ReportGroup.GROUP_TYPE)
                              orderby ReportGroup.RPT_SEQ, ReportDisplay.REPORT_SEQ
                              select new ReportDisplayViewModel()
                              {

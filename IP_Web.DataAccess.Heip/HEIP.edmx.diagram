@@ -5,7 +5,7 @@
 		<!-- Diagram content (shape and connector positions) -->
 		<edmx:Diagrams>
 
-			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="61">
+			<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="44">
 
 				<Diagram DiagramId="2aacdb189d71432a80c9d57414a9570d" Name="Diagram1" ZoomLevel="88">
 					<EntityTypeShape EntityType="HEIPModel.OPENDATA_SIRD_U_TUITION_TOLL_COLLEGE_REPORT_VIEW" Width="1.5" PointX="0.83176357151556934" PointY="20.902222836810267" />
@@ -179,6 +179,9 @@
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" Width="1.5" PointX="5.6075807984953654" PointY="0.46594262144805054" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW" Width="1.5" PointX="1.0589211830212366" PointY="13.526993951539971" />
         <EntityTypeShape EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" Width="1.5" PointX="6.5127926070768352" PointY="16.772742219629112" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE1_REPORT_VIEW" Width="1.5" PointX="3.2975606542534943" PointY="11.497747560729156" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE2_REPORT_VIEW" Width="1.5" PointX="5.0081211593971222" PointY="20.038317197951635" />
+        <EntityTypeShape EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE3_REPORT_VIEW" Width="1.5" PointX="7.3973686617786854" PointY="25.963280540873892" />
 			</Diagram>
 		</edmx:Diagrams>
 	</edmx:Designer>

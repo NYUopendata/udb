@@ -18,6 +18,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
         public static string BuildTypeByPrivateDescription => "係指【私立】大專校院等分類。";
         public static string BuildTypeDescription => "係指【公立、私立】大專校院等分類。";
         public static string UniversityTypeDescription => "係指【一般大學、技專校院、宗教研修學院】等。";
+        public static string UniversityFinancialTypeDescription => "係指【一般大學、技專校院】等。";
         public static string UniversityNameDescription => "係指【學校校名】。";
 
         public static string UnitNameDescription => "係指【學校院、系、所、學位學程、行政單位部門、處、室、各中心】之名稱。";
@@ -32,5 +33,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public static string NactionListPdf => "https://udb.moe.edu.tw/udata/Download/NationList/%E9%99%84%E9%8C%84%E5%9C%8B%E5%88%A5%E5%9C%B0%E5%8D%80%E4%BB%A3%E7%A2%BC";
     
+        public static string EvaluationListPdf => "https://udb.moe.edu.tw/udata/Download/NationList/%E9%99%84%E9%8C%84%E5%9C%8B%E5%88%A5%E5%9C%B0%E5%8D%80%E4%BB%A3%E7%A2%BC";
+
     }
 }

@@ -42,7 +42,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(25,DefinitionNodeType.Sub,"J.	論文撰寫：囿於修業年限而辦理休學撰寫論文。")
                 .AddSubDefinition(26,DefinitionNodeType.Sub,"K.	就學環境：學校位置、氣候、設施、校地空間、校內人際關係等因素。")
                 .AddSubDefinition(27,DefinitionNodeType.Sub,"L.	家務或家人照顧：處理家務或家人傷病、年邁(幼)需予照顧。")
-                .AddSubDefinition(28,DefinitionNodeType.Sub,"M.	考試訓練：準備研究所、公職、就業、證照考試或參加職業訓練。")
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"M.	考試訓練：準備研究所、公職、就業、證照考試或參加培訓、職業訓練等。")
                 .AddSubDefinition(29,DefinitionNodeType.Sub,"N.	其他：非屬上述原因之自請休學者，如所缺學分課程未開課、參與青年教育與就業儲蓄帳戶方案中之「青年體驗學習計畫」等。")
                 .AddSubDefinition(30,DefinitionNodeType.Sub,"   (2) 學校勒令休學原因：")
                 .AddSubDefinition(31,DefinitionNodeType.Sub,"A.	違反校規：學生行為違反學生獎懲辦法等規定，經學生獎懲委員會或學生事務委員會等會議決議而予休學者。")

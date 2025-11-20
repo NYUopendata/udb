@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
   <Import Project="..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props" Condition="Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props')" />
   <Import Project="..\packages\Microsoft.Testing.Extensions.Telemetry.1.1.0\build\netstandard2.0\Microsoft.Testing.Extensions.Telemetry.props" Condition="Exists('..\packages\Microsoft.Testing.Extensions.Telemetry.1.1.0\build\netstandard2.0\Microsoft.Testing.Extensions.Telemetry.props')" />
   <Import Project="..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.props" Condition="Exists('..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.props')" />
@@ -155,6 +156,9 @@
     </Reference>
     <Reference Include="Microsoft.Owin.Security.Twitter, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Owin.Security.Twitter.4.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.160.1000.6\lib\net462\Microsoft.SqlServer.Types.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Testing.Extensions.Telemetry, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Testing.Extensions.Telemetry.1.1.0\lib\netstandard2.0\Microsoft.Testing.Extensions.Telemetry.dll</HintPath>
@@ -367,6 +371,7 @@
     <Compile Include="App_Start\ReportService\ResearchServiceConfig.cs" />
     <Compile Include="App_Start\ReportService\SchoolServiceConfig.cs" />
     <Compile Include="App_Start\ReportService\StudentServiceConfig.cs" />
+    <Compile Include="App_Start\ReportService\EvaluationServiceConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\StartupAuth.cs" />
     <Compile Include="App_Start\ReportService\TeacherServiceConfig.cs" />
@@ -405,6 +410,11 @@
     <Compile Include="Controllers\ReportBase\MasterBaseController.cs" />
     <Compile Include="Controllers\ReportBase\MasterFormBaseController.cs" />
     <Compile Include="Controllers\ReportBase\ReportBaseController.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycleTech2Controller.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycleTech1Controller.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle3Controller.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle2Controller.cs" />
+    <Compile Include="Controllers\Report\Evaluation\InstitutionalEvaluationCycle1Controller.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateBalanceOfPaymentsController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceRatioAndMonitoringIndicatorController.cs" />
     <Compile Include="Controllers\Report\Finance\AccountingPrivateFinanceUrlController.cs" />
@@ -2518,6 +2528,17 @@
     <Content Include="Views\Report\School\_PartialSirdRegularAdjunctTeacherRatioList.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewFilter.cshtml" />
     <Content Include="Views\Report\Teacher\_PartialSirdUniversityOutsideTeacherAndRate_NewList.cshtml" />
+    <Content Include="Views\Report\_PartialEvaluationReportList.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle1Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle1List.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle2Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle2List.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle3Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycle3List.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech1Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech1List.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2Filter.cshtml" />
+    <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2List.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -2907,6 +2928,10 @@
       <Project>{69e26f9f-fa45-4b9e-bbb6-e0fd55989496}</Project>
       <Name>IP_Web.Domain.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Evaluation\IP_Web.Domain.Evaluation.csproj">
+      <Project>{a7e50ae1-c800-451e-84d3-e266c75dfb8d}</Project>
+      <Name>IP_Web.Domain.Evaluation</Name>
+    </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>
       <Name>IP_Web.Domain.Finance</Name>
@@ -3023,6 +3048,7 @@
     <Error Condition="!Exists('..\packages\Microsoft.Testing.Extensions.Telemetry.1.1.0\build\netstandard2.0\Microsoft.Testing.Extensions.Telemetry.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Testing.Extensions.Telemetry.1.1.0\build\netstandard2.0\Microsoft.Testing.Extensions.Telemetry.props'))" />
     <Error Condition="!Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props'))" />
     <Error Condition="!Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
   </Target>
   <Import Project="..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.targets" Condition="Exists('..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.targets')" />
   <Import Project="..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets" Condition="Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets')" />

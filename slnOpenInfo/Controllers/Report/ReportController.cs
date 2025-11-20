@@ -18,7 +18,13 @@ namespace OpenData.Controllers.Report
         public ActionResult ReportCategories()
         {
             IReportGroupService ReportGroups = new RptGeoupService();
-            return View(ReportGroups.GetReportGroupList("OpenData"));
+
+            var openDataGroups = ReportGroups.GetReportGroupList("OpenData");
+            var evaluationGroups = ReportGroups.GetReportGroupList("OpendataInstitutionalEvaluation");
+
+            var mergedGroups = openDataGroups.Concat(evaluationGroups).ToList();
+
+            return View(mergedGroups);
         }
        
 
@@ -39,7 +45,8 @@ namespace OpenData.Controllers.Report
 
             detailReport.ReportList = (from reportdisplay in reportDisplayTable
                                        join reportgroup in reportGroupTable on reportdisplay.REPORT_GROUP_KEY equals reportgroup.REPORT_GROUP_KEY
-                                       where reportgroup.GROUP_TYPE.Contains("OpenData") && reportgroup.GROUP_NAME.Contains(RptType)
+                                       where (reportgroup.GROUP_TYPE.Contains("OpenData") ||
+                                              reportgroup.GROUP_TYPE.Contains("OpendataInstitutionalEvaluation")) && reportgroup.GROUP_NAME.Contains(RptType)
                                        orderby reportdisplay.REPORT_SEQ
                                        select new ReportViewModel
                                        {
@@ -76,6 +83,10 @@ namespace OpenData.Controllers.Report
                     detailReport.partialReportListPage = "_PartialFinanceReportList";
                     break;
 
+                case "校務評鑑":
+                    detailReport.partialReportListPage = "_PartialEvaluationReportList";
+                    break;
+                    
                 default:
                     break;
             }

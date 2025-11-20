@@ -1202,5 +1202,10 @@ namespace ImportExcel
         {
             ProcRptImportTime(Procedure.OpenData.Teacher.Moe.StatTeacherTeachingRatio);
         }
+
+        private void button15_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Evaluation.InstituionalEvaluation);
+        }
     }
 }

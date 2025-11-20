@@ -115,6 +115,7 @@
     <Compile Include="ExcelObject\Config.cs" />
     <Compile Include="ExportReport.cs" />
     <Compile Include="Report\Research.cs" />
+    <Compile Include="Report\Evaluation.cs" />
     <Compile Include="Report\School.cs" />
     <Compile Include="Report\Finance.cs" />
     <Compile Include="Report\Teacher.cs" />
@@ -181,6 +182,10 @@
     <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
       <Project>{A32342B1-DFF9-4467-A2EF-F9801EA84F86}</Project>
       <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Evaluation\IP_Web.Domain.Evaluation.csproj">
+      <Project>{a7e50ae1-c800-451e-84d3-e266c75dfb8d}</Project>
+      <Name>IP_Web.Domain.Evaluation</Name>
     </ProjectReference>
     <ProjectReference Include="..\IP_Web.Domain.Finance\IP_Web.Domain.Finance.csproj">
       <Project>{a8fed459-840f-4edb-9504-117a2eb6dfd9}</Project>

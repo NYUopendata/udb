@@ -36,7 +36,7 @@
     <div class="row">
         @if (!string.IsNullOrEmpty(Model.FilterForm))
         {
-            @Html.Partial(Model.FilterForm, Model)
+           @Html.Partial(Model.FilterForm, Model)
         }
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })

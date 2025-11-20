@@ -2,6 +2,7 @@
 using ImportExcel.HEIP.Teacher;
 using ImportExcel.Interface;
 using ImportExcel.OpenData;
+using ImportExcel.OpenData.Evaluation;
 using ImportExcel.OpenData.Research;
 using ImportExcel.OpenData.School;
 using ImportExcel.OpenData.Student;
@@ -843,6 +844,10 @@ namespace ImportExcel
                 case "ACCOUNTING_BALANCE_OF_PAYMENTS":
                     FrmAccountingBalanceOfPayments AccountingBalanceOfPayments = new FrmAccountingBalanceOfPayments(_period, _university,_sysSequence);
                     AccountingBalanceOfPayments.ProcessSummary();
+                    break;
+                case "InstituionalEvaluation":
+                    FrmInstituionalEvaluation instituionalEvaluation = new FrmInstituionalEvaluation(_period, _university, _sysSequence);
+                    instituionalEvaluation.ProcessSummary();
                     break;
 
                 case "HRSSV7":
