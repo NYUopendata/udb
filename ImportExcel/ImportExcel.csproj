@@ -330,6 +330,10 @@
     <Compile Include="Kernal\Event\IInternalRequestHandler.cs" />
     <Compile Include="Kernal\Seed\AbstractEntity.cs" />
     <Compile Include="Kernal\Seed\AggregateRoot.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\BatchInsertInstituionalEvaluationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\CreateInstituionalEvaluationCommand.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluation.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluationReport.cs" />
     <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\BatchInsertAccountBalanceOfPaymentCommand.cs" />
@@ -408,6 +412,12 @@
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Command\BatchInsertStatTeacherSerialNumberCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Command\CreateTeacherSerialNumberCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\StatTeacherSN\Entity\StatTeacherSerialNumber.cs" />
+    <Compile Include="OpenData\Evaluation\FrmInstituionalEvaluation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OpenData\Evaluation\FrmInstituionalEvaluation.Designer.cs">
+      <DependentUpon>FrmInstituionalEvaluation.cs</DependentUpon>
+    </Compile>
     <Compile Include="OpenData\Research\FrmSirdSpinOutAndCooperativeInfo.cs">
       <SubType>Form</SubType>
     </Compile>

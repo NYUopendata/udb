@@ -474,6 +474,11 @@ namespace ImportExcel
                     public const string ACCOUNTING_BALANCE_OF_PAYMENTS = "ACCOUNTING_BALANCE_OF_PAYMENTS";
                 }
             }
+
+            public struct Evaluation
+            {
+                public const string InstituionalEvaluation = "InstituionalEvaluation";
+            }
         }
 
         #region
