@@ -19,7 +19,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大專校院等分類。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"受查範圍(學年度)：","學校受查之財務狀況資料學年度，係於每年8月1日開始，至次年7月31日終了，並以年度開始日之中華民國紀元年次為其會計年度名稱。"),
+                new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root,"受查範圍(學年度)：","學校受查之財務狀況資料學年度，係於每年8月1日開始，至次年7月31日終了，並以年度開始日之中華民國紀元年次為其學年度名稱。"),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "未發現重大異常情形：","本部對該校財務狀況抽查未發現重大異常，且未違反相關規定。"),
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root, "須持續追蹤改善：","")
                 .AddSubDefinition(8,DefinitionNodeType.Sub,"1.	交易循環：依營運活動之交易類型加以區分。")
