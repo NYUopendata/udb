@@ -1008,7 +1008,127 @@ if ($errorCount -eq 0) {
 - ✅ 包含複雜 4 層巢狀結構
 - ⚠️ 最後 8 個檔案使用基礎模板，待後續補充
 
-### Q8: 批次轉換後如何驗證？
+### Q8: PowerShell 批次腳本的 Here-String 語法問題如何避免？
+
+**答**：PowerShell 批次腳本中的 Here-String (@"..."@) 經常出現語法錯誤，建議改用替代方案。
+
+**常見錯誤**：
+
+```powershell
+# ❌ 容易出錯的 Here-String 方式
+$newConstructor = @"
+        public $className()
+        {
+            // ... C# 程式碼
+        }
+"@
+
+# 錯誤訊息：
+# - '(' 後面必須是運算式
+# - 字串遺漏結尾字元
+# - 原始程式文字中有無法辨識的語彙基元
+```
+
+**問題原因**：
+1. PowerShell 變數展開與 C# 語法衝突（如 `$var`、`{}`）
+2. Here-String 中的特殊字元（括號、引號）解析問題
+3. 多層巢狀結構導致邊界識別困難
+4. 不同 PowerShell 版本的 Here-String 行為差異
+
+**解決方案 1：使用 multi_replace_string_in_file 工具**（推薦）
+
+```text
+不使用 PowerShell 批次腳本，直接使用 Copilot 的 multi_replace_string_in_file 工具：
+
+優點：
+- 無 PowerShell 語法問題
+- 可同時處理多個檔案
+- 準確的字串匹配和替換
+- 自動處理 UTF-8 編碼
+- 有錯誤檢查和回報
+
+使用方式：
+1. 讀取需要轉換的檔案內容
+2. 準備轉換前後的程式碼片段
+3. 調用 multi_replace_string_in_file 一次處理多個檔案
+```
+
+**解決方案 2：逐個檔案手動轉換**
+
+```powershell
+# 不使用 Here-String，逐個檔案處理
+$files = Get-ChildItem "path\to\files" -Filter "*.cs"
+
+foreach ($file in $files) {
+    $content = Get-Content $file.FullName -Raw -Encoding UTF8
+    
+    # 方法 A：使用簡單的字串替換
+    $content = $content -replace 'public OriginalConstructor\(\)', 'public NewConstructor() { LoadFromJson(); }'
+    
+    # 方法 B：讀取範本檔案
+    $template = Get-Content "template.txt" -Raw
+    $content = $content -replace 'OLD_PATTERN', $template
+    
+    # 寫回檔案
+    [System.IO.File]::WriteAllText($file.FullName, $content, [System.Text.Encoding]::UTF8)
+}
+```
+
+**解決方案 3：分離範本檔案**
+
+```powershell
+# 將 C# 程式碼範本存為獨立檔案
+# template_constructor.cs
+$templateFile = "c:\temp\template_constructor.cs"
+$template = Get-Content $templateFile -Raw
+
+# 在腳本中使用
+$newContent = $content -replace 'OLD_CONSTRUCTOR_PATTERN', $template
+```
+
+**解決方案 4：使用陣列串接**（適用於簡單情況）
+
+```powershell
+# 使用陣列和 -join 避免 Here-String
+$lines = @(
+    '        public ClassName()',
+    '        {',
+    '            LoadFromJson();',
+    '        }'
+)
+$newConstructor = $lines -join "`n"
+```
+
+**實務建議**：
+
+| 情況 | 建議方案 | 理由 |
+|------|----------|------|
+| 檔案數 < 5 | 使用 multi_replace_string_in_file | 最可靠，無語法問題 |
+| 檔案數 5-20 | 分批使用 multi_replace | 可並行處理，效率高 |
+| 檔案數 > 20 | 分離範本檔案 + PowerShell | 避免 Here-String，用外部檔案 |
+| 複雜轉換 | multi_replace_string_in_file | 準確性最高 |
+
+**經驗教訓（校務類案例）**：
+
+```powershell
+# ❌ 嘗試使用 Here-String 批次腳本
+# 結果：語法錯誤無法執行
+.\batch_update_school.ps1
+.\batch_update_school_v2.ps1
+# 錯誤：'(' 後面必須是運算式、字串遺漏結尾字元
+
+# ✅ 改用 multi_replace_string_in_file
+# 結果：順利完成 19 個檔案轉換
+```
+
+**預防措施**：
+1. **優先使用工具**：Copilot 的 multi_replace 工具最可靠
+2. **測試先行**：批次腳本先在 1-2 個檔案測試
+3. **分離複雜邏輯**：將 C# 範本存為外部檔案
+4. **避免 Here-String**：除非是簡單的純文字內容
+5. **版本控制**：轉換前先 commit，便於回滾
+
+### Q9: 批次轉換後如何驗證？
 
 **答**：使用 grep 搜尋檢查。
 
