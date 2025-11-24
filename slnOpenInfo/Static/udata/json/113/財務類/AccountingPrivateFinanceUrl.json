@@ -1,0 +1,69 @@
+{
+  "version": "Current",
+  "definitions": [
+    {
+      "seq": 0,
+      "nodeType": "Root",
+      "title": "統計說明",
+      "content": "",
+      "children": []
+    },
+    {
+      "seq": 2,
+      "nodeType": "Root",
+      "title": "設立別：",
+      "content": "係指【私立】大專校院等分類。",
+      "children": []
+    },
+    {
+      "seq": 3,
+      "nodeType": "Root",
+      "title": "學校類別：",
+      "content": "係指【一般大學；技專校院】等分類。",
+      "children": []
+    },
+    {
+      "seq": 4,
+      "nodeType": "Root",
+      "title": "學校名稱：",
+      "content": "係指【學校校名】。",
+      "children": []
+    },
+    {
+      "seq": 5,
+      "nodeType": "Root",
+      "title": "財務報表公告網址：",
+      "content": "係指學校財務報表公告網址。",
+      "children": []
+    },
+    {
+      "seq": 6,
+      "nodeType": "Root",
+      "title": "備註：",
+      "content": "",
+      "children": [
+        {
+          "seq": 7,
+          "nodeType": "Sub",
+          "title": "1.中州學校財團法人中州科技大學及和春技術學院分別於112年7月31日及112年5月10日停辦，該兩校網站已關閉。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 8,
+          "nodeType": "Sub",
+          "title": "2.台灣首府大學於112年7月31日停辦；大同技術學院、明道大學、環球科技大學及東方設計大學4校於113年7月31日停辦，其中環球科技大學及東方設計大學兩校網站已關閉。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "nodeType": "Root",
+      "title": "資料來源 ：",
+      "content": "資料由【教育部會計處】提供。",
+      "children": []
+    }
+  ]
+}

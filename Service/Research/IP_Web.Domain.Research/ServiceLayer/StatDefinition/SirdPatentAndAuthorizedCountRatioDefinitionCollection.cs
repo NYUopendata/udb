@@ -2,6 +2,8 @@
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +13,46 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
     public class SirdPatentAndAuthorizedCountRatioDefinitionCollection : DefinitionCollection
     {
         public SirdPatentAndAuthorizedCountRatioDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath("SirdPatentAndAuthorizedCountRatio");
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // Fallback to default definitions if JSON loading fails
+            }
+
+            LoadDefaultDefinitions();
+        }
+
+        private string GetJsonFilePath(string fileName)
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string[] possiblePaths = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "研究類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "json", academicYear, "研究類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, academicYear, "研究類", $"{fileName}.json")
+            };
+
+            foreach (string path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
             List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
             {

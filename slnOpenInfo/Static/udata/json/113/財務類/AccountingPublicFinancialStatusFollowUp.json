@@ -1,0 +1,47 @@
+{
+  "version": "Current",
+  "definitions": [
+    {
+      "seq": 0,
+      "nodeType": "Root",
+      "title": "統計說明",
+      "content": "",
+      "children": []
+    },
+    {
+      "seq": 1,
+      "nodeType": "Root",
+      "title": "查核年度：",
+      "content": "係指【查核年度】為篩選條件。",
+      "children": []
+    },
+    {
+      "seq": 2,
+      "nodeType": "Root",
+      "title": "設立別：",
+      "content": "係指【國立】大專校院等分類。",
+      "children": []
+    },
+    {
+      "seq": 3,
+      "nodeType": "Root",
+      "title": "學校類別：",
+      "content": "係指【一般大學；技專校院】等分類。",
+      "children": []
+    },
+    {
+      "seq": 4,
+      "nodeType": "Root",
+      "title": "學校名稱：",
+      "content": "係指【學校校名】。",
+      "children": []
+    },
+    {
+      "seq": 11,
+      "nodeType": "Root",
+      "title": "資料來源 ：",
+      "content": "資料由【教育部會計處】提供，以會計處每年抽查之資料為基礎公告。",
+      "children": []
+    }
+  ]
+}

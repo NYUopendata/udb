@@ -1,0 +1,47 @@
+{
+  "version": "Current",
+  "definitions": [
+    {
+      "seq": 0,
+      "nodeType": "Root",
+      "title": "統計說明",
+      "content": "",
+      "children": []
+    },
+    {
+      "seq": 1,
+      "nodeType": "Root",
+      "title": "學年度：",
+      "content": "係指學校之財務狀況資料學年度，係於每年8月1日開始，至次年7月31日終了，並以年度開始日之中華民國紀元年次為其會計年度名稱。",
+      "children": []
+    },
+    {
+      "seq": 2,
+      "nodeType": "Root",
+      "title": "設立別：",
+      "content": "係指【私立】大專校院等分類。",
+      "children": []
+    },
+    {
+      "seq": 3,
+      "nodeType": "Root",
+      "title": "學校類別：",
+      "content": "係指【一般大學；技專校院】等分類。",
+      "children": []
+    },
+    {
+      "seq": 4,
+      "nodeType": "Root",
+      "title": "學校名稱：",
+      "content": "係指【學校校名】。",
+      "children": []
+    },
+    {
+      "seq": 49,
+      "nodeType": "Root",
+      "title": "資料來源 ：",
+      "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
+      "children": []
+    }
+  ]
+}
