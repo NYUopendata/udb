@@ -68,9 +68,11 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root, "畢業授予學位中文名稱/英文名稱：", "係指各系、所、學位學程授予畢業學生之【授予學位】之【中文、英文名稱(含英文簡稱)】。"),
                 new OpenDataDefinition().BuildRootNode(10, DefinitionNodeType.Root, "畢業總人數：", "係指前一學年度之畢業學生【男、女】總人數，亦即畢業於學校之正式學籍本國學生(含原住民)、外國學生、大陸地區來臺就讀學生、僑生、港澳生等畢業生人數，包括「附設進修專校及附設進修學院」等二類學制班別之畢業生人數，但不包括國立臺北商業大學附設空中進修學院及國立臺中科技大學附設空中進修學院。"),
 
-                new OpenDataDefinition().BuildRootNode(11, DefinitionNodeType.Root, "備註：", "自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+                new OpenDataDefinition().BuildRootNode(11,DefinitionNodeType.Root,"備註：","")
+                .AddSubDefinition(12,DefinitionNodeType.Sub,"1.自111學年起公布前一學年度(110學年)停辦學校之本表資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。")
+                .AddSubDefinition(13,DefinitionNodeType.Sub,"2.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"),
 
-                new OpenDataDefinition().BuildRootNode(12 , DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學20-2.畢業授予學位之中英文名稱及人數」、【教育部技職司技專校院校務資料庫】之「表4-1畢業授予學位名稱及人數資料表」提供，並以每年10月統計前一學年度畢業生資訊。")
+                new OpenDataDefinition().BuildRootNode(14 , DefinitionNodeType.Root, "資料來源：", "資料由【教育部高教司大學校院校務資料庫】之「學20-2.畢業授予學位之中英文名稱及人數」、【教育部技職司技專校院校務資料庫】之「表4-1畢業授予學位名稱及人數資料表」提供，並以每年10月統計前一學年度畢業生資訊。")
             };
             AddVersion("Current", currentDefinitionList);
         }

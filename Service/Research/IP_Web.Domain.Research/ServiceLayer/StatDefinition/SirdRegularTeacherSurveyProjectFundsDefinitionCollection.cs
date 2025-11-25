@@ -71,7 +71,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(13,DefinitionNodeType.Root, "專任教師每師平均-承接政府、企業及其他部門資助學術研究計畫經費：","係指學校獲【政府部門、企業部門及其他單位資助「學術研究計畫」總經費】除以【全校專任教師數】。"),
                 new OpenDataDefinition().BuildRootNode(14,DefinitionNodeType.Root, "專任教師每師平均-承接學校自籌補助學術研究計畫經費：","係指學校【自籌「學術研究計畫」總經費】除以【全校專任教師數】。"),
                 new OpenDataDefinition().BuildRootNode(16, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「研4.學校學術研究計畫成效」、【教育部技職司技專校院校務資料庫】之「表1-8 教師承接政府部門計畫案、產學計畫案及技術服務案資料表」、「表6-2 非由教師承接之產學合作資料表」提供，並以每年3月統計前一年度資料為主，其中專任教師數以前一年度10月15日為資料統計基準日。" ),
-                new OpenDataDefinition().BuildRootNode(17, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
+                new OpenDataDefinition().BuildRootNode(17,DefinitionNodeType.Root,"備註","")
+                .AddSubDefinition(18,DefinitionNodeType.Sub,"1.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。")
+                .AddSubDefinition(19,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
             AddVersion("Current", currentDefinitionList);
         }

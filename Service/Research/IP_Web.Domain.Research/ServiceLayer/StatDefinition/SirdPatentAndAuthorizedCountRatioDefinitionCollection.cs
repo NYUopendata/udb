@@ -82,7 +82,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(24,DefinitionNodeType.Sub,"3.  在該年度學校為權利人(權利人為教師個人者不列入計算)之期間內，以合約為佐證資料而能證明該期間內有授權事實者，方可列計。")
                 .AddSubDefinition(25,DefinitionNodeType.Sub,"4.  該項專利或新品種為合作研究案之成果，其權利為學校與廠商所共有，且於合作研究案結束後，該廠商願意另外支付該項專利或新品種之衍生運用金(包括但不限於簽約金、授權金、權利金、衍生利益金、股權(優先認定市場公開價值，其次為面值)等)，則該項專利或新品種視為已授權。")
                 .AddSubDefinition(26,DefinitionNodeType.Sub,"5.  簽訂合約之內容須有技術移轉條款方可列計。"),
-                new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研12.專利、新品種、授權件數」、【教育部技職司技專校院校務資料庫】之「表14-4 專利、新品種、授權件數表」、「表1-12 教師專利/新品種資料表」、「表1-16.教師技術移轉或授權資料表」提供，並以每年3月統計前一年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(27, DefinitionNodeType.Root,"資料來源","資料由【教育部高教司大學校院校務資料庫】之「研12.專利、新品種、授權件數」、【教育部技職司技專校院校務資料庫】之「表14-4 專利、新品種、授權件數表」、「表1-12 教師專利/新品種資料表」、「表1-16.教師技術移轉或授權資料表」提供，並以每年3月統計前一年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(28, DefinitionNodeType.Root,"備註","本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。" ),
+
             };
             AddVersion("Current", currentDefinitionList);
         }

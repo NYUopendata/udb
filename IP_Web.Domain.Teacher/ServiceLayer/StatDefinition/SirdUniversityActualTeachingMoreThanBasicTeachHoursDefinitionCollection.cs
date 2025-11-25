@@ -62,10 +62,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
                 new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root, "教師聘書職級：","係指依學校「聘任」之【教授、副教授、助理教授、講師】等職級呈現。"),
-
-
                 new OpenDataDefinition().BuildRootNode(7,DefinitionNodeType.Root,"實際授課時數大於規定職級基本授課時數之人次：","係指編制內專任教師實際授課時數大於規定職級基本授課時數之人次，其原因依據【因課程修讀學生人數較多；因帶領學生校外實習或課程安排；因帶領學生畢業專題或論文指導；其他】等類別呈現。"),
-                new OpenDataDefinition().BuildRootNode(8, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教11. 專任教師實際授課時數大於規定職級之基本授課時數資料」、【教育部技職司技專校院校務資料庫】之「表3-5-2 專任教師實際授課時數大於規定職級之基本授課時數調查表」產出，並由【教育部高教司】、【教育部技職司 】彙整提供，以每年3月及10月統計當學期資料。" ),
+                new OpenDataDefinition().BuildRootNode(8 , DefinitionNodeType.Root, "備註：", "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"),
+                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教11. 專任教師實際授課時數大於規定職級之基本授課時數資料」、【教育部技職司技專校院校務資料庫】之「表3-5-2 專任教師實際授課時數大於規定職級之基本授課時數調查表」產出，並由【教育部高教司】、【教育部技職司 】彙整提供，以每年3月及10月統計當學期資料。" ),
             };
             AddVersion("Current", currentDefinitionList);
         

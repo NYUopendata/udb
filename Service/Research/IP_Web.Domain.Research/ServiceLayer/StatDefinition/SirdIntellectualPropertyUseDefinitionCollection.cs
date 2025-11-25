@@ -78,7 +78,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(563,DefinitionNodeType.Sub,"(3)	產品：學校會計上認列價格或公開售價。")
                 ,
                 new OpenDataDefinition().BuildRootNode(600, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研13.各種智慧財產權衍生運用總金額」、【教育部技職司技專校院校務資料庫】之「表14-5 各種智慧財產權衍生運用總金額表」提供，並以每年3月統計前一年度資料為主。" ),
-                new OpenDataDefinition().BuildRootNode(700, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
+                new OpenDataDefinition().BuildRootNode(700,DefinitionNodeType.Root,"備註","")
+                .AddSubDefinition(710,DefinitionNodeType.Sub,"1.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。")
+                .AddSubDefinition(720,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
 
             AddVersion("Current", current109DefinitionList);

@@ -68,15 +68,12 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("日間學制學生數 ：-9",11,DefinitionNodeType.Sub,"(2)	技專校院「七年一貫」學制之前5年(後二年歸屬為「二技」)。"),
                 new OpenDataDefinition().BuildRootNode(12,DefinitionNodeType.Root,"日間專任教師(含助教)： ","")
                  .AddSubDefinition(13,DefinitionNodeType.Sub,"1.	專任教師：係指學校依據「教師法」、「教育人員任用條例」、「大學聘任專業技術人員擔任教學辦法」、「專科以上學校進用編制外專任教學人員實施原則」、「專科學校專業及技術教師遴聘辦法」、「學校教職員退休條例」、「學校法人及其所屬私立學校教職員退休撫卹離職資遣條例」、「公立專科以上學校辦理教授副教授延長服務案件處理要點」、學校制定「專任教師基本授課時數」等相關規定聘任之專任教師人數，包括任教中、帶職帶薪、留職停薪及借調到政府單位、學校聘任之境內、外之專任教師，但不包括借調至他校或民間之專任教師。")
-                   .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	日間學制專任教師數係指授課於日間學制【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】之專任教師人數；不包括僅授課於進修學制(含在職)【二專(進修)、學士班(進修)、碩士班(在職)、附設進院、附設進專】之專任教師。"),
-               
-                
-
-                new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root,"日間生師比 ：","")
+                   .AddSubDefinition(14,DefinitionNodeType.Sub,"2.	日間學制專任教師數係指授課於日間學制【二專(日間)、五專、學士班(日間)、碩士班(日間)、博士班】之專任教師人數；不包括僅授課於進修學制(含在職)【二專(進修)、學士班(進修)、碩士班(在職)、附設進院、附設進專】之專任教師。"),      
+                 new OpenDataDefinition().BuildRootNode(15,DefinitionNodeType.Root,"日間生師比 ：","")
                 .AddSubDefinition(16,DefinitionNodeType.Sub,"1.	日間生師比＝【日間學制學生數】/【日間學制專任教師數】。")
                 .AddSubDefinition(17,DefinitionNodeType.Sub,"2.	「福智學校財團法人福智佛教學院」經本部核定立案並於113學年度辦理春季班招生（第2學期/114年2月入學)，故本表無該校113學年度日間學制生師比資訊。"),
-
-                new OpenDataDefinition() { Seq = 13, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、「學1.正式學籍在學學生人數」及【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」、「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" },
+                new OpenDataDefinition() { Seq = 18, NodeType = DefinitionNodeType.Root,Title = "備註 ：", Content="本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"},
+                new OpenDataDefinition() { Seq = 19, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、「學1.正式學籍在學學生人數」及【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」、「表4-2 各年級實際在學學生人數」產出，並由【教育部統計處】彙整提供，以每年10月15日為統計基準日。" },
             };
             AddVersion("Current", currentDefinitionList);
         

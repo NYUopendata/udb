@@ -62,12 +62,11 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
 
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任教師人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內符合「教師法」、「教育人員任用條例」、「 專科以上學校教師資格審定辦法」、「專科學校專業及技術教師遴聘辦法」或「大學聘任專業技術人員擔任教學辦法」之相關規定者之人數。" ),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任職員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內職員之人數。" ),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"再任私立學校人數-再任專任研究人員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內依「大學研究人員聘任辦法」聘任之研究人員人數。" ),
-
-
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師」、「職1.職技人員」、「職5.專任研究人員及博士後研究人員」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」、「表1-14 職技資料表」、「表1-15公私立大專校院專任研究人員」產出，並由【教育部人事處】彙整提供，以每年10月15日為統計基準日。" ),
+                new OpenDataDefinition().BuildRootNode(5, DefinitionNodeType.Root,"再任私立學校人數-再任專任教師人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內符合「教師法」、「教育人員任用條例」、「 專科以上學校教師資格審定辦法」、「專科學校專業及技術教師遴聘辦法」或「大學聘任專業技術人員擔任教學辦法」之相關規定者之人數。" ),
+                new OpenDataDefinition().BuildRootNode(6, DefinitionNodeType.Root,"再任私立學校人數-再任專任職員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內職員之人數。" ),
+                new OpenDataDefinition().BuildRootNode(7, DefinitionNodeType.Root,"再任私立學校人數-再任專任研究人員人數 ：","係指自各級教育階段之公立學校、政府機關及其附屬機構與公立醫療院所等機關退休且領有退休金(俸)後，再至私立學校任專任編制內依「大學研究人員聘任辦法」聘任之研究人員人數。" ),
+                new OpenDataDefinition().BuildRootNode(8 , DefinitionNodeType.Root, "備註：", "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"),
+                new OpenDataDefinition().BuildRootNode(9, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「教1. 專兼任教師」、「職1.職技人員」、「職5.專任研究人員及博士後研究人員」、【教育部技職司技專校院校務資料庫】之「表1-1教師基本資料表」、「表1-14 職技資料表」、「表1-15公私立大專校院專任研究人員」產出，並由【教育部人事處】彙整提供，以每年10月15日為統計基準日。" ),
             };
             AddVersion("Current", currentDefinitionList);
         

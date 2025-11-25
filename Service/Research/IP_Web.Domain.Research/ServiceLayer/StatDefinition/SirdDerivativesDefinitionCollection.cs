@@ -85,7 +85,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
 
                 new OpenDataDefinition().BuildRootNode(22,DefinitionNodeType.Root,"資料來源：","資料由【教育部高教司大學校院校務資料庫】之「研22. 學校衍生企業」、【教育部技職司技專校院校務資料庫】之「表14-11學校衍生企業明細表」產出，並由【教育部高教司】、【教育部技職司】彙整提供，以每年3月統計前一年度資料為主。"),
 
-                new OpenDataDefinition().BuildRootNode(23, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
+                new OpenDataDefinition().BuildRootNode(23,DefinitionNodeType.Root,"備註","")
+                .AddSubDefinition(24,DefinitionNodeType.Sub,"1.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。")
+                .AddSubDefinition(25,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
             AddVersion("Current", currentDefinitionList);
         }
