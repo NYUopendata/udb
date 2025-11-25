@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
 
         private void LoadDefaultDefinitions()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition() { Seq = 0, NodeType = DefinitionNodeType.Root,Title = "統計說明", },
                 new OpenDataDefinition() {Seq = 1, NodeType = DefinitionNodeType.Root, Title = "學年度：", Content=OpenDataShardDefinition.AcademicYearDescription  },

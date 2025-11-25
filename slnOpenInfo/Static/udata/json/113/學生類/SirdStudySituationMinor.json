@@ -3,61 +3,61 @@
   "definitions": [
     {
       "seq": 0,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "統計說明",
       "content": ""
     },
     {
       "seq": 1,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學年度[歷史資料]：",
       "content": "學年度起訖時間以8月1日開始至翌年7月31日止。"
     },
     {
       "seq": 2,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學期：",
       "content": "係指【第1學期、第2學期】。"
     },
     {
       "seq": 3,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "設立別：",
       "content": "係指【公立、私立】。"
     },
     {
       "seq": 4,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學校類別：",
       "content": "係指【一般大學、技專校院(包括技術學院及專科學校)】。"
     },
     {
       "seq": 5,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學校名稱：",
       "content": "學校正式校名。"
     },
     {
       "seq": 6,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "系所名稱：",
       "content": "係指【學校系、所、學位學程】之名稱。"
     },
     {
       "seq": 7,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學制班別：",
       "content": "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
     },
     {
       "seq": 8,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "修讀輔系人次：",
       "content": "係指學生經行政單位或系所登記確認為具修讀輔系之【男、女】身份者，包括在學學生以前申請通過者(未達修業期滿)及新申請通過者之人次(含跨校修讀輔系者)，但不包括中途放棄及已修畢者。"
     },
     {
       "seq": 9,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "資料來源 ：",
       "content": "資料由【教育部高教司大學校院校務資料庫】之「學9.校際選課、輔系、雙主修及學分學程學生」、【教育部技職司技專校院校務資料庫】之「表4-6 在學學生修讀輔系、雙主修、學分學程及校際選課人次資料表」提供，每年3月及10月統計前一學期資料。"
     }

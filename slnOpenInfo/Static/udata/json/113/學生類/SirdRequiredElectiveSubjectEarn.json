@@ -3,101 +3,101 @@
   "definitions": [
     {
       "seq": 0,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "統計說明",
       "content": ""
     },
     {
       "seq": 1,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學年度[歷史資料]：",
       "content": "學年度起訖時間以8月1日開始至翌年7月31日止。"
     },
     {
       "seq": 2,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學期：",
       "content": "係指【第1學期、第2學期】。"
     },
     {
       "seq": 3,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "設立別：",
       "content": "係指【公立、私立】。"
     },
     {
       "seq": 4,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學校類別：",
       "content": "係指【一般大學、技專校院(包括技術學院及專科學校)】。"
     },
     {
       "seq": 5,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學校名稱：",
       "content": "學校正式校名。"
     },
     {
       "seq": 6,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "系所名稱：",
       "content": "係指【學校系、所、學位學程】之名稱。"
     },
     {
       "seq": 7,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "學制班別(日間)：",
       "content": "係指本國籍日間【二專(日間)、五專、學士班(日間)】等學制班別；其中學士班(日間)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
     },
     {
       "seq": 8,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "專業必修實際開設學分數：",
       "content": "",
       "children": [
         {
           "seq": 9,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "1. 專業必修實際開設學分數：係指前一學期該學制實際開設之專業必修總學分數。若為暑期開課之學分，則以「實際授課(開課)學年度」列計。"
         },
         {
           "seq": 10,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "2. 學期必修學分實際開設數中，若屬於合開之課程，將以「實際開設課程」之學制認列，如無法區分實際開設之學制，則規為「高年級」學分數。"
         },
         {
           "seq": 11,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "3. 若為學院共同必修之開課學分數或重補修課程，皆不列計入。"
         }
       ]
     },
     {
       "seq": 12,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "專業選修實際開設學分數：",
       "content": "",
       "children": [
         {
           "seq": 13,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "1. 專業選修實際開設學分數：係指前一學期該學制實際開設之專業選修總學分數。若為暑期開課之學分，則以「實際授課(開課)學年度」列計。"
         },
         {
           "seq": 14,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "2. 學期選修學分實際開設數中，若屬於合開之課程，將以「實際開設課程」之學制認列，如無法區分實際開設之學制，則規為「高年級」學分數。"
         },
         {
           "seq": 15,
-          "nodeType": "Sub",
+          "nodeType": 1,
           "title": "3. 若為學院共同選修之開課學分數或重補修課程，皆不列計入。"
         }
       ]
     },
     {
       "seq": 16,
-      "nodeType": "Root",
+      "nodeType": 0,
       "title": "資料來源 ：",
       "content": "資料由【教育部高教司大學校院校務資料庫】之「校14.系所專業必、選修實際開設學分數」、【教育部技職司技專校院校務資料庫】之「表3-5 實際開課結構統計表」提供，每年3月及10月統計前一學期資料。"
     }

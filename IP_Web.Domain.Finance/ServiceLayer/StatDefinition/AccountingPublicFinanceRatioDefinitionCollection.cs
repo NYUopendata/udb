@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
 
         private void LoadDefaultDefinitions()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度：","係指學校決算經費之【年度】，國立學校會計年度，於每年1月1日開始，至同年12月31日止。"),

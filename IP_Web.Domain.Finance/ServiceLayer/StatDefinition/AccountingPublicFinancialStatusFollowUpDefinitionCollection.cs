@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
 
         private void LoadDefaultDefinitions()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"查核年度：","係指【查核年度】為篩選條件。"),
