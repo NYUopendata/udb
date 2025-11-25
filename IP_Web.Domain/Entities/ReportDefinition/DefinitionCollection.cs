@@ -104,13 +104,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
 
             string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
-            var jsonDefinitions = JsonConvert.DeserializeObject<List<StatDefinitionJson>>(jsonContent);
-
-            if (jsonDefinitions == null || !jsonDefinitions.Any())
-                throw new ArgumentException("JSON 檔案內容無效或為空");
-
-            var definitionList = ConvertJsonToDefinitions(jsonDefinitions);
-            AddVersion(version, definitionList);
+            LoadFromJsonString(jsonContent, version);
         }
 
         /// <summary>
@@ -123,13 +117,39 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             if (string.IsNullOrWhiteSpace(jsonContent))
                 throw new ArgumentException("JSON 內容不能為空");
 
-            var jsonDefinitions = JsonConvert.DeserializeObject<List<StatDefinitionJson>>(jsonContent);
+            List<StatDefinitionJson> jsonDefinitions = null;
+            string versionFromJson = version;
+
+            // 嘗試解析為新格式（包含 version 包裝）
+            try
+            {
+                var wrapper = JsonConvert.DeserializeObject<StatDefinitionJsonWrapper>(jsonContent);
+                if (wrapper != null && wrapper.Definitions != null && wrapper.Definitions.Any())
+                {
+                    jsonDefinitions = wrapper.Definitions;
+                    // 使用 JSON 中的版本資訊（如果有的話）
+                    if (!string.IsNullOrWhiteSpace(wrapper.Version))
+                    {
+                        versionFromJson = wrapper.Version;
+                    }
+                }
+            }
+            catch
+            {
+                // 如果解析包裝格式失敗，繼續嘗試舊格式
+            }
+
+            // 如果新格式解析失敗，嘗試舊格式（直接陣列）
+            if (jsonDefinitions == null)
+            {
+                jsonDefinitions = JsonConvert.DeserializeObject<List<StatDefinitionJson>>(jsonContent);
+            }
 
             if (jsonDefinitions == null || !jsonDefinitions.Any())
                 throw new ArgumentException("JSON 內容無效或為空");
 
             var definitionList = ConvertJsonToDefinitions(jsonDefinitions);
-            AddVersion(version, definitionList);
+            AddVersion(versionFromJson, definitionList);
         }
 
         /// <summary>
@@ -273,5 +293,17 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         [JsonProperty("children")]
         public List<StatDefinitionJson> Children { get; set; }
+    }
+
+    /// <summary>
+    /// JSON 檔案包裝類別（包含版本資訊）
+    /// </summary>
+    public class StatDefinitionJsonWrapper
+    {
+        [JsonProperty("version")]
+        public string Version { get; set; }
+
+        [JsonProperty("definitions")]
+        public List<StatDefinitionJson> Definitions { get; set; }
     }
 }
