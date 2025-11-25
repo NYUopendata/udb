@@ -1,6 +1,8 @@
 ﻿using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,7 +14,46 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
     {
         public SirdUniversityRegularTeacherClassHourDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath, "Current");
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loading JSON definition failed: {ex.Message}, using default definitions.");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "教職類",  "SirdUniversityRegularTeacherClassHour.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "教職類",  "SirdUniversityRegularTeacherClassHour.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "教職類",  "SirdUniversityRegularTeacherClassHour.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        { var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition() { Seq = 0, NodeType = DefinitionNodeType.Root,Title = "統計說明", },
                 new OpenDataDefinition() {Seq = 1, NodeType = DefinitionNodeType.Root, Title = "學年度：", Content=OpenDataShardDefinition.AcademicYearDescription  },
@@ -30,6 +71,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
                 new OpenDataDefinition() { Seq = 12, NodeType = DefinitionNodeType.Root,Title = "資料來源 ：", Content="資料由【教育部統計處】、【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」、「表3-5 實際開課結構統計表」提供，以每年10月15日為統計基準日。" },
             };
             AddVersion("Current", currentDefinitionList);
+        
         }
     }
 }

@@ -2,6 +2,8 @@
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +14,47 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
     {
         public AccountingPrivateFinancialStatusFollowUpDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath("AccountingPrivateFinancialStatusFollowUp");
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // Fallback to default definitions if JSON loading fails
+            }
+
+            LoadDefaultDefinitions();
+        }
+
+        private string GetJsonFilePath(string fileName)
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string[] possiblePaths = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, academicYear, "財務類", $"{fileName}.json")
+            };
+
+            foreach (string path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"查核年度：","係指【查核年度】為篩選條件。"),

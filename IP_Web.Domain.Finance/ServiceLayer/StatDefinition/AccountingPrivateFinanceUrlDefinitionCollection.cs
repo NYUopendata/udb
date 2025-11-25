@@ -3,7 +3,9 @@ using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 
 namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
@@ -16,7 +18,47 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
         {
             _accountingFinanceUrl = accountingFinanceUrl;
 
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath("AccountingPrivateFinanceUrl");
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // Fallback to default definitions if JSON loading fails
+            }
+
+            LoadDefaultDefinitions();
+        }
+
+        private string GetJsonFilePath(string fileName)
+        {
+            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string[] possiblePaths = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, academicYear, "財務類", $"{fileName}.json")
+            };
+
+            foreach (string path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(2,DefinitionNodeType.Root,"設立別：","係指【私立】大專校院等分類。"),

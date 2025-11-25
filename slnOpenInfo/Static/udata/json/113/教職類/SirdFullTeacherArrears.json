@@ -1,0 +1,35 @@
+{
+  "version": "Current",
+  "definitions": [
+    {
+      "seq": 0,
+      "nodeType": 0,
+      "title": "統計說明",
+      "content": ""
+    },
+    {
+      "seq": 1,
+      "nodeType": 0,
+      "title": "學年度",
+      "content": "係指教育階段之起訖，自當年8月1日起至次年7月31日止(如109學年度係指109年8月1日至110年7月31日止)。"
+    },
+    {
+      "seq": 2,
+      "nodeType": 0,
+      "title": "設立別：",
+      "content": "係指學校隸屬單位為【私立】。"
+    },
+    {
+      "seq": 3,
+      "nodeType": 0,
+      "title": "學校類別：",
+      "content": "係指學校隸屬單位為【一般大學、技專校院】。"
+    },
+    {
+      "seq": 4,
+      "nodeType": 0,
+      "title": "學校名稱：",
+      "content": "係指該學校之名稱。"
+    }
+  ]
+}

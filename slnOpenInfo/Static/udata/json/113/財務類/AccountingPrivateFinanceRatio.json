@@ -1,0 +1,328 @@
+{
+  "version": "Current",
+  "definitions": [
+    {
+      "seq": 0,
+      "nodeType": 0,
+      "title": "統計說明",
+      "content": "",
+      "children": []
+    },
+    {
+      "seq": 1,
+      "nodeType": 0,
+      "title": "學年度：",
+      "content": "係指學校之財務狀況資料學年度，係於每年8月1日開始，至次年7月31日終了，並以年度開始日之中華民國紀元年次為其會計年度名稱。",
+      "children": []
+    },
+    {
+      "seq": 2,
+      "nodeType": 0,
+      "title": "設立別：",
+      "content": "係指【私立】大專校院等分類。",
+      "children": []
+    },
+    {
+      "seq": 3,
+      "nodeType": 0,
+      "title": "學校類別：",
+      "content": "係指【一般大學；技專校院】等分類。",
+      "children": []
+    },
+    {
+      "seq": 4,
+      "nodeType": 0,
+      "title": "學校名稱：",
+      "content": "係指【學校校名】。",
+      "children": []
+    },
+    {
+      "seq": 5,
+      "nodeType": 0,
+      "title": "累積餘絀比率(%)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 6,
+          "nodeType": 1,
+          "title": "1. 指標公式：（累積餘絀+未指定用途權益基金）/總資產。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 7,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率係在衡量學校長期獲利能力，比率愈高，表示學校財務狀況較佳，相對能承受的風險較高。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 8,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：高到低排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "nodeType": 0,
+      "title": "資產效益比率(%)(原本期餘絀比率)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 10,
+          "nodeType": 1,
+          "title": "1.\t指標公式：本期餘絀/平均總資產。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 11,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率主要係評估學校運用總資產所產生之總體收益能力。比率愈高，表示學校財務狀況較佳，可承受之財務風險程度相對較高。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 12,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：高到低排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "nodeType": 0,
+      "title": "現金流量比率(%)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 10,
+          "nodeType": 1,
+          "title": "1.\t指標公式：營運活動現金流量/流動負債。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 11,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率是用於分析學校以營運業務產生現金賸餘償還流動負債之能力高低。該數據如果為負數，顯示學校營運活動產生現金短絀，償還流動負債另需仰賴投資活動或融資活動現金挹注。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 12,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：高到低排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "nodeType": 0,
+      "title": "速動比率(%)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 14,
+          "nodeType": 1,
+          "title": "1.\t指標公式：（流動資產-材料-預付款項）/流動負債。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 15,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率係分析學校流動負債由流動性較高之流動資產償還之能力，此指標比流動比率更能體現償還短期債務能力，該比率愈高，對短期償債人較有保障。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 16,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：高到低排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "nodeType": 0,
+      "title": "負債變動率(%)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 18,
+          "nodeType": 1,
+          "title": "1.\t指標公式：（總負債期末餘額-總負債期初餘額）/總負債期初餘額。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 19,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率主要衡量學校負債變動情形，該比率如果為正數，顯示學校整體負債較前一年度增加，日後償付額度加大。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 20,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：低到高排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "nodeType": 0,
+      "title": "學雜費收入變動率(%)：",
+      "content": "",
+      "children": [
+        {
+          "seq": 22,
+          "nodeType": 1,
+          "title": "1. 指標公式：（本學年度學雜費收入-上學年度學雜費收入）/上學年度學雜費收入。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 23,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該比率是用來分析學校營運之主要收入來源變動情況。該數據如果為負數，顯示學校營運收入呈下滑現象，營運風險將上升。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 24,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：高到低排序。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "nodeType": 0,
+      "title": "舉債指數：",
+      "content": "",
+      "children": [
+        {
+          "seq": 26,
+          "nodeType": 1,
+          "title": "1. 指標公式：（貨幣性負債-貨幣性資產）／扣減不動產支出前現金餘絀。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 27,
+          "nodeType": 1,
+          "title": "2.  指標定義說明：該指標僅作為評估學校融資之必要性與辦理相關作業之依據，避免學校過度舉債，致影響校務之運作及發展，不涉債務清償之保證效力。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 28,
+          "nodeType": 1,
+          "title": "3.  燈號依比值排序方式：不排序。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 29,
+          "nodeType": 1,
+          "title": "4.  (1)應於借款前，專案報本部核定後 始得辦理：Ｘ＞5、Ｘ＜0",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 30,
+          "nodeType": 1,
+          "title": "(2)應於借款後一個月內專案報本部備查：0＜Ｘ≦5",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 31,
+          "nodeType": 1,
+          "title": "(3)無須報本部核定或備查：X＝0。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "nodeType": 0,
+      "title": "備註：",
+      "content": "",
+      "children": [
+        {
+          "seq": 33,
+          "nodeType": 1,
+          "title": "1.指標燈號標準：",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 34,
+          "nodeType": 1,
+          "title": "●綠燈：指標比率數值位於前20百分位數者",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 35,
+          "nodeType": 1,
+          "title": "●藍燈：指標比率數值介於20-40百分位數者",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 36,
+          "nodeType": 1,
+          "title": "●黃燈：指標比率數值介於40-60百分位數者",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 37,
+          "nodeType": 1,
+          "title": "●橙燈：指標比率數值介於60-80百分位數者",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 38,
+          "nodeType": 1,
+          "title": "●紅燈：指標比率數值介於80-100百分位數者。",
+          "content": "",
+          "children": []
+        },
+        {
+          "seq": 40,
+          "nodeType": 1,
+          "title": "2.為提升財務指標對私校財務變化敏感程度之反應及考量私校得設立附屬機構之特殊性，故修正本表冊公告之財務相關比率，最新公告之財務指標請詳見財2-11。",
+          "content": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "nodeType": 0,
+      "title": "資料來源 ：",
+      "content": "資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。",
+      "children": []
+    }
+  ]
+}
