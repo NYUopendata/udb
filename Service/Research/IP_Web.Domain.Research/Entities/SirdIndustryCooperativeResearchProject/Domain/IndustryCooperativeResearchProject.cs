@@ -24,6 +24,8 @@ namespace IP_Web.Domain.Research.Entities.SirdIndustryCooperativeResearchProject
 
         public string UniversityKey { get; set; }
 
+        public string RepresentativeUnit { get; private set; }
+
         public IReadOnlyCollection<ResearchProject> ResearchProjects => _researchProjects.AsReadOnly();
         private List<ResearchProject> _researchProjects { get; set; }
         public IndustryCooperativeResearchProject()
@@ -31,12 +33,13 @@ namespace IP_Web.Domain.Research.Entities.SirdIndustryCooperativeResearchProject
             _researchProjects = new List<ResearchProject>();
         }
 
-        public IndustryCooperativeResearchProject(string year, string universityId, string universityName, @ResearchProject researchProject=null) : this()
+        public IndustryCooperativeResearchProject(string year, string universityId, string universityName,string unit, @ResearchProject researchProject=null) : this()
         {
             Year = year;
             UniversityId = universityId;
             UniversityName = universityName;
-            if(researchProject!=null)
+            RepresentativeUnit = unit;
+            if (researchProject!=null)
                 AddResearchProject(researchProject);
         }
 

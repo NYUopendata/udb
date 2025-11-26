@@ -158,6 +158,7 @@ namespace ImportExcel.OpenData
             ,DATA_SOURCE
             ,YEAR
             ,UNIVERSITY_KEY
+            ,REPRESENTATIVE_UNIT
             ,FUND_CATEGORY
             ,PROJECT_CATEGORY
             ,NT
@@ -169,12 +170,13 @@ namespace ImportExcel.OpenData
             VALUES
             ('{0}','{1}','{2}','{3}'
             ,'{4}','{5}','{6}','{7}','{8}'
-            ,'{9}','{10}','{11}','{12}')",
+            ,'{9}','{10}','{11}','{12}','{13}')",
 key
 , 1
 , obj.DataSource
 , obj.Year
 , obj.UniversityKey
+, obj.RepresentativeUnit
 , detial.FundCategoryId
 , detial.ProjectCategoryId
 , detial.Dollar
