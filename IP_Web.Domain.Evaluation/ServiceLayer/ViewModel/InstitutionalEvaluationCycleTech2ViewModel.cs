@@ -31,27 +31,37 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
+        [Display(Name = "週期名稱")]
+        public int CYCLE_START { get; set; }
+
+        [Display(Name = "週期結束日")]
+        public int CYCLE_END { get; set; }
+
+        [Display(Name = "週期排序")]
+        public int CYCLE_SEQ { get; set; }
+
+        [Display(Name = "校務治理與發展策略")]
+        public string GOVERNANCE_STRATEGY { get; set; }
+
+        [Display(Name = "教師教學品質之確保與支援")]
+        public string TEACHING_QUALITY { get; set; }
+
+        [Display(Name = "學生學習品質之確保與成效提升")]
+        public string LEARNING_QUALITY { get; set; }
+
+        [Display(Name = "自我改善與精進")]
+        public string SELF_IMPROVEMENT { get; set; }
+
+        [Display(Name = "備註")]
+        public string REMARK { get; set; }
+
+        [Display(Name = "有效資料")]
+        public string ACTIVE { get; set; }
 
         [Display(Name = "學校識別碼")]
         public string UNIVERSITY_KEY { get; set; }
 
-
-        [Display(Name = "校務經營與發展")]
-        public string POSITIONING { get; set; }
-
-        [Display(Name = "課程與教學")]
-        public string GOVERNANCE { get; set; }
-
-        [Display(Name = "學生學習確保與成效")]
-        public string TEACHING { get; set; }
-
-        [Display(Name = "校務經營績效與自我改善")]
-        public string PERFORMANCE { get; set; }
-
-        [Display(Name = "持續改善與品質保證機制")]
-        public string IMPROVEMENT { get; set; }
-
-        [Display(Name = "備註")]
-        public string ACTIVE { get; set; }
+        [Display(Name = "學制排序")]
+        public int SORTING_CODE { get; set; }
     }
 }

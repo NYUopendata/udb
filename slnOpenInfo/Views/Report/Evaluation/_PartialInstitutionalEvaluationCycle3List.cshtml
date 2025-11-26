@@ -26,8 +26,7 @@
 
     string sWCAG_Result_100 = "result_100";
 
-    string sWCAG_Positioning = "positioning";
-    string sWCAG_Governance = "governance";
+    string sWCAG_Evaluation_result = "Evaluation_result";
 
     string sWCAG_Remark = "remark";
 }
@@ -50,8 +49,8 @@
                     </th>
                 </tr>
                 <tr role="row">
-                    <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 30px;">
-                        @Html.DisplayNameFor(model => model.Entity.POSITIONING)
+                    <th id="@sWCAG_Evaluation_result" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                        @Html.DisplayNameFor(model => model.Entity.EVALUATION_RESULT)
                     </th>
 
                     <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
@@ -82,11 +81,12 @@
                                 </td>
 
 
-                                <td headers="@sWCAG_Positioning" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.POSITIONING)
+                                <td headers="@sWCAG_Evaluation_result" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.EVALUATION_RESULT)
                                 </td>
 
                                 <td headers="@sWCAG_Remark" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.REMARK)
                                 </td>  
                             </tr>
                         }

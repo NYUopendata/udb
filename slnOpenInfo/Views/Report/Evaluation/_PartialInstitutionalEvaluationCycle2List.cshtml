@@ -28,9 +28,9 @@
 
     string sWCAG_Governance = "governance";
 
-    string sWCAG_Teaching = "teaching";
-    string sWCAG_Performance = "performance";
-    string sWCAG_Improvement = "improvement";
+    string sWCAG_Resources = "resources";
+    string sWCAG_Effectiveness = "effectiveness";
+    string sWCAG_Sustainability = "sustainability";
 
     string sWCAG_Remark = "remark";
 }
@@ -57,16 +57,16 @@
                         @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
                     </th>
 
-                    <th id="@sWCAG_Teaching" class="text-center" style="vertical-align: middle; max-width: 30px;">
-                        @Html.DisplayNameFor(model => model.Entity.TEACHING)
+                    <th id="@sWCAG_Resources" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                        @Html.DisplayNameFor(model => model.Entity.RESOURCES)
                     </th>
 
-                    <th id="@sWCAG_Performance" class="text-center" style="vertical-align: middle; max-width: 30px;">
-                        @Html.DisplayNameFor(model => model.Entity.PERFORMANCE)
+                    <th id="@sWCAG_Effectiveness" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                        @Html.DisplayNameFor(model => model.Entity.EFFECTIVENESS)
                     </th>
 
-                    <th id="@sWCAG_Improvement" class="text-center" style="vertical-align:middle;max-width: 30px;">
-                        @Html.DisplayNameFor(model => model.Entity.IMPROVEMENT)
+                    <th id="@sWCAG_Sustainability" class="text-center" style="vertical-align:middle;max-width: 30px;">
+                        @Html.DisplayNameFor(model => model.Entity.SUSTAINABILITY)
                     </th>
 
                     <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
@@ -100,18 +100,19 @@
                                     @Html.DisplayFor(modelItem => item.GOVERNANCE)
                                 </td>
 
-                                <td headers="@sWCAG_Teaching" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.TEACHING)
+                                <td headers="@sWCAG_Resources" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.RESOURCES)
                                 </td>
 
-                                <td headers="@sWCAG_Performance" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.PERFORMANCE)
+                                <td headers="@sWCAG_Effectiveness" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.EFFECTIVENESS)
                                 </td>
 
-                                <td headers="@sWCAG_Improvement" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.IMPROVEMENT)
+                                <td headers="@sWCAG_Sustainability" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.SUSTAINABILITY)
                                 </td>
                                 <td headers="@sWCAG_Remark" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.REMARK) 
                                 </td>      
                             </tr>
                         }

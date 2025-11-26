@@ -26,11 +26,11 @@
 
     string sWCAG_Result_100 = "result_100";
 
-    string sWCAG_Positioning = "positioning";
-    string sWCAG_Governance = "governance";
+    string sWCAG_Governance_strategy = "governance_strategy";
+    string sWCAG_Teaching_quality = "teaching_quality";
 
-    string sWCAG_Teaching = "teaching";
-    string sWCAG_Performance = "performance";
+    string sWCAG_Learning_quality = "learning_quality";
+    string sWCAG_Self_improvement = "self_improvement";
     string sWCAG_Improvement = "improvement";
 
     string sWCAG_Remark = "remark";
@@ -54,26 +54,22 @@
                     </th>
                 </tr>
                 <tr role="row">
-                    <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 40px;">
-                        @Html.DisplayNameFor(model => model.Entity.POSITIONING)
+                    <th id="@sWCAG_Governance_strategy" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        @Html.DisplayNameFor(model => model.Entity.GOVERNANCE_STRATEGY)
                     </th>
 
-                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 40px;">
-                        @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
+                    <th id="@sWCAG_Teaching_quality" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        @Html.DisplayNameFor(model => model.Entity.TEACHING_QUALITY)
                     </th>
 
-                    <th id="@sWCAG_Teaching" class="text-center" style="vertical-align: middle; max-width: 40px;">
-                        @Html.DisplayNameFor(model => model.Entity.TEACHING)
+                    <th id="@sWCAG_Learning_quality" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        @Html.DisplayNameFor(model => model.Entity.LEARNING_QUALITY)
                     </th>
 
-                    <th id="@sWCAG_Performance" class="text-center" style="vertical-align: middle; max-width: 40px;">
-                        @Html.DisplayNameFor(model => model.Entity.PERFORMANCE)
+                    <th id="@sWCAG_Self_improvement" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                        @Html.DisplayNameFor(model => model.Entity.SELF_IMPROVEMENT)
                     </th>
 
-                    <th id="@sWCAG_Improvement" class="text-center" style="vertical-align: middle; max-width: 40px;">
-                        持續改善與<br>
-                        品質保證機制
-                    </th>
                     <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
                         備註
                     </th>
@@ -102,27 +98,24 @@
                                 </td>
 
 
-                                <td headers="@sWCAG_Positioning" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.POSITIONING)
+                                <td headers="@sWCAG_Governance_strategy" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.GOVERNANCE_STRATEGY)
                                 </td>
 
-                                <td headers="@sWCAG_Governance" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.GOVERNANCE)
+                                <td headers="@sWCAG_Teaching_quality" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.TEACHING_QUALITY)
                                 </td>
 
-                                <td headers="@sWCAG_Teaching" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.TEACHING)
+                                <td headers="@sWCAG_Learning_quality" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.LEARNING_QUALITY)
                                 </td>
 
-                                <td headers="@sWCAG_Performance" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.PERFORMANCE)
-                                </td>
-
-                                <td headers="@sWCAG_Improvement" class="text-left">
-                                    @Html.DisplayFor(modelItem => item.IMPROVEMENT)
+                                <td headers="@sWCAG_Self_improvement" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.SELF_IMPROVEMENT)
                                 </td>
 
                                 <td headers="@sWCAG_Remark" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.REMARK)
                                 </td>                  
                             </tr>
                         }

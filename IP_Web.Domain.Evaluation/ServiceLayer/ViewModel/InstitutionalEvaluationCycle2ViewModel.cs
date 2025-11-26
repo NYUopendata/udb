@@ -31,27 +31,39 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
+        [Display(Name = "週期名稱")]
+        public int CYCLE_START { get; set; }
 
-        [Display(Name = "學校識別碼")]
-        public string UNIVERSITY_KEY { get; set; }
+        [Display(Name = "週期結束日")]
+        public int CYCLE_END { get; set; }
 
-
-        [Display(Name = "學校自我定位")]
-        public string POSITIONING { get; set; }
+        [Display(Name = "週期排序")]
+        public int CYCLE_SEQ { get; set; }
 
         [Display(Name = "校務治理與經營")]
         public string GOVERNANCE { get; set; }
 
+
         [Display(Name = "校務資源與支持系統")]
-        public string TEACHING { get; set; }
+        public string RESOURCES { get; set; }
 
         [Display(Name = "辦學成效")]
-        public string PERFORMANCE { get; set; }
+        public string EFFECTIVENESS { get; set; }
 
         [Display(Name = "自我改善與永續發展")]
-        public string IMPROVEMENT { get; set; }
+        public string SUSTAINABILITY { get; set; }
+
+        [Display(Name = "備註")]
+        public string REMARK { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
+
+        [Display(Name = "學校識別碼")]
+        public string UNIVERSITY_KEY { get; set; }
+
+        [Display(Name = "學制排序")]
+        public int SORTING_CODE { get; set; }
+
     }
 }

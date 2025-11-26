@@ -12,7 +12,7 @@ namespace IP_Web.DataAccess.Heip
     using System;
     using System.Collections.Generic;
     
-    public partial class OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE3_REPORT_VIEW
+    public partial class OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
     {
         public int YEAR { get; set; }
         public string UNIVERSITY_ID { get; set; }
@@ -21,11 +21,14 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public string POSITIONING { get; set; }
+        public int CYCLE_START { get; set; }
+        public int CYCLE_END { get; set; }
+        public int CYCLE_SEQ { get; set; }
         public string GOVERNANCE { get; set; }
-        public string TEACHING { get; set; }
-        public string PERFORMANCE { get; set; }
-        public string IMPROVEMENT { get; set; }
+        public string RESOURCES { get; set; }
+        public string EFFECTIVENESS { get; set; }
+        public string SUSTAINABILITY { get; set; }
+        public string REMARK { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
