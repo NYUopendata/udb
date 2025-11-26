@@ -1,0 +1,164 @@
+{
+    "report_id": "SirdSpinOutAndCooperativeEmployees",
+    "report_name": "研7.學校合作企業新事業部門-以「校」統計",
+    "version": "Test",
+    "definitions": [
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "統計說明",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "年度[歷史資料]：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "設立別：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "學校類別：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "學校名稱：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "合作企業新事業部門總數：",
+            "seq": null
+        },
+        {
+            "nodeType": 0,
+            "content": null,
+            "seq": null,
+            "children": [
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                }
+            ],
+            "title": "合作企業新事業部門回饋學校之總金額："
+        },
+        {
+            "nodeType": 0,
+            "content": null,
+            "seq": null,
+            "children": [
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                }
+            ],
+            "title": "合作企業新事業部門組成人員："
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "資料來源：",
+            "seq": null
+        },
+        {
+            "nodeType": 0,
+            "content": null,
+            "seq": null,
+            "children": [
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                }
+            ],
+            "title": "備註"
+        }
+    ]
+}
