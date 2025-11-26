@@ -31,10 +31,14 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
         [Display(Name = "學校名稱")]
         public string UNIVERSITY_NAME { get; set; }
 
+        [Display(Name = "週期名稱")]
+        public int CYCLE_START { get; set; }
 
-        [Display(Name = "學校識別碼")]
-        public string UNIVERSITY_KEY { get; set; }
+        [Display(Name = "週期結束日")]
+        public int CYCLE_END { get; set; }
 
+        [Display(Name = "週期排序")]
+        public int CYCLE_SEQ { get; set; }
 
         [Display(Name = "學校自我定位")]
         public string POSITIONING { get; set; }
@@ -53,5 +57,11 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
+
+        [Display(Name = "學校識別碼")]
+        public string UNIVERSITY_KEY { get; set; }
+
+        [Display(Name = "學制排序")]
+        public int SORTING_CODE { get; set; }
     }
 }

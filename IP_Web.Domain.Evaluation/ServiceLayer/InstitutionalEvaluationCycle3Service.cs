@@ -18,7 +18,7 @@ using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Evaluation.ServiceLayer
 {
-    public class InstitutionalEvaluationCycle3Service : ReadOnlyReportService<InstitutionalEvaluationCycle3ViewModel, OPENDATA_MOE_INSTITUTIONAL_EVALUATION_CYCLE3_REPORT_VIEW>, IInstitutionalEvaluationCycle3Service
+    public class InstitutionalEvaluationCycle3Service : ReadOnlyReportService<InstitutionalEvaluationCycle3ViewModel, OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW>, IInstitutionalEvaluationCycle3Service
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
