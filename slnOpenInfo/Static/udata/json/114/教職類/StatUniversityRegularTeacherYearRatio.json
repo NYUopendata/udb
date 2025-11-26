@@ -62,8 +62,22 @@
         {
             "seq": 10,
             "nodeType": 0,
-            "title": "備註：",
-            "content": "大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。"
+            "title": "備註 ",
+            "content": "",
+            "children": [
+                {
+                    "seq": 11,
+                    "nodeType": 1,
+                    "title": "1.大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。",
+                    "content": ""
+                },
+                {
+                    "seq": 12,
+                    "nodeType": 1,
+                    "title": "2.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
+                    "content": ""
+                }
+            ]
         },
         {
             "seq": 11,

@@ -97,7 +97,21 @@
             "seq": 17,
             "nodeType": 0,
             "title": "備註：",
-            "content": "大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。"
+            "content": "",
+            "children": [
+                {
+                    "seq": 18,
+                    "nodeType": 1,
+                    "title": "1.\t本表107學年度僅統計學校日間學制學士班以下在學學生就學穩定率；自108學年度起增加蒐集進修學制學士班以下就學穩定率。",
+                    "content": ""
+                },
+                {
+                    "seq": 19,
+                    "nodeType": 1,
+                    "title": "2.\t大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。",
+                    "content": ""
+                }
+            ]
         },
         {
             "seq": 18,
