@@ -1,165 +1,167 @@
 {
-  "version": "Current",
-  "definitions": [
-    {
-      "seq": 0,
-      "nodeType": 0,
-      "title": "統計說明",
-      "content": ""
-    },
-    {
-      "seq": 1,
-      "nodeType": 0,
-      "title": "學年度：",
-      "content": "係指教育階段之起訖，自當年8月1日起至次年7月31日止(如109學年度係指109年8月1日至110年7月31日止)。"
-    },
-    {
-      "seq": 2,
-      "nodeType": 0,
-      "title": "設立別：",
-      "content": "係指學校隸屬單位為【公立、私立】。"
-    },
-    {
-      "seq": 3,
-      "nodeType": 0,
-      "title": "學校類別：",
-      "content": "係指學校隸屬單位為【一般大學、技專校院】。"
-    },
-    {
-      "seq": 4,
-      "nodeType": 0,
-      "title": "學校名稱：",
-      "content": "係指該學校之名稱。"
-    },
-    {
-      "seq": 6,
-      "nodeType": 0,
-      "title": "兼任教師類別：",
-      "content": "",
-      "children": [
+    "report_id": "SirdUniversityAdjunctTeacherAppointedReasons",
+    "report_name": "教14.兼任教師聘任情形-以「校」統計",
+    "version": "Current",
+    "definitions": [
         {
-          "seq": 7,
-          "nodeType": 1,
-          "title": "1.\t兼任教師【具本職】者，係依「專科以上學校兼任教師聘任辦法」規定，包含下列情形",
-          "content": ""
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明",
+            "content": ""
         },
         {
-          "seq": 8,
-          "nodeType": 1,
-          "title": "(1)\t具軍人保險被保險人身分者。",
-          "content": ""
+            "seq": 1,
+            "nodeType": 0,
+            "title": "學年度：",
+            "content": "係指教育階段之起訖，自當年8月1日起至次年7月31日止(如109學年度係指109年8月1日至110年7月31日止)。"
         },
         {
-          "seq": 9,
-          "nodeType": 1,
-          "title": "(2)\t具公教人員保險被保險人身分者。",
-          "content": ""
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指學校隸屬單位為【公立、私立】。"
         },
         {
-          "seq": 10,
-          "nodeType": 1,
-          "title": "(3)\t具農民健康保險被保險人身分者。",
-          "content": ""
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指學校隸屬單位為【一般大學、技專校院】。"
         },
         {
-          "seq": 11,
-          "nodeType": 1,
-          "title": "(4)\t具勞工保險身分之下列全部時間工作者：",
-          "content": ""
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指該學校之名稱。"
         },
         {
-          "seq": 12,
-          "nodeType": 1,
-          "title": "A.\t以機關學校為投保單位：機關學校專任有給人員。",
-          "content": ""
+            "seq": 6,
+            "nodeType": 0,
+            "title": "兼任教師類別：",
+            "content": "",
+            "children": [
+                {
+                    "seq": 7,
+                    "nodeType": 1,
+                    "title": "1.\t兼任教師【具本職】者，係依「專科以上學校兼任教師聘任辦法」規定，包含下列情形",
+                    "content": ""
+                },
+                {
+                    "seq": 8,
+                    "nodeType": 1,
+                    "title": "(1)\t具軍人保險被保險人身分者。",
+                    "content": ""
+                },
+                {
+                    "seq": 9,
+                    "nodeType": 1,
+                    "title": "(2)\t具公教人員保險被保險人身分者。",
+                    "content": ""
+                },
+                {
+                    "seq": 10,
+                    "nodeType": 1,
+                    "title": "(3)\t具農民健康保險被保險人身分者。",
+                    "content": ""
+                },
+                {
+                    "seq": 11,
+                    "nodeType": 1,
+                    "title": "(4)\t具勞工保險身分之下列全部時間工作者：",
+                    "content": ""
+                },
+                {
+                    "seq": 12,
+                    "nodeType": 1,
+                    "title": "A.\t以機關學校為投保單位：機關學校專任有給人員。",
+                    "content": ""
+                },
+                {
+                    "seq": 13,
+                    "nodeType": 1,
+                    "title": "B.\t非以機關學校為投保單位：",
+                    "content": ""
+                },
+                {
+                    "seq": 14,
+                    "nodeType": 1,
+                    "title": "a.\t公、民營事業、機構之全部時間受僱者。",
+                    "content": ""
+                },
+                {
+                    "seq": 15,
+                    "nodeType": 1,
+                    "title": "b.\t雇主或自營業主。",
+                    "content": ""
+                },
+                {
+                    "seq": 16,
+                    "nodeType": 1,
+                    "title": "c.\t專門職業及技術人員自行執業者。",
+                    "content": ""
+                },
+                {
+                    "seq": 17,
+                    "nodeType": 1,
+                    "title": "(5)\t已依相關退休(職、伍)法規，支(兼)領退休(職、伍)給與人員。",
+                    "content": ""
+                },
+                {
+                    "seq": 18,
+                    "nodeType": 1,
+                    "title": "2.\t兼任教師【未具本職】係指不具前揭【具本職兼任教師】之資格者。",
+                    "content": ""
+                }
+            ]
         },
         {
-          "seq": 13,
-          "nodeType": 1,
-          "title": "B.\t非以機關學校為投保單位：",
-          "content": ""
+            "seq": 19,
+            "nodeType": 0,
+            "title": "前一學期兼任教師聘任人數(A)：",
+            "content": "係指前一學期之【具本職兼任教師、未具本職兼任教師】人數。"
         },
         {
-          "seq": 14,
-          "nodeType": 1,
-          "title": "a.\t公、民營事業、機構之全部時間受僱者。",
-          "content": ""
+            "seq": 20,
+            "nodeType": 0,
+            "title": "當學期兼任教師聘任人數：",
+            "content": "",
+            "children": [
+                {
+                    "seq": 21,
+                    "nodeType": 1,
+                    "title": "係指當學期之【具本職兼任教師、未具本職兼任教師】人數。",
+                    "content": ""
+                },
+                {
+                    "seq": 22,
+                    "nodeType": 1,
+                    "title": "1.\t再聘(B)：係指前一學期兼任教師至當學期學校仍持續聘任於原聘任系所，或從原聘任系所轉至另一系所者。",
+                    "content": ""
+                },
+                {
+                    "seq": 23,
+                    "nodeType": 1,
+                    "title": "2.\t新聘(C)：係指當學期兼任教師非連續聘任者，或專任教師依教師聘任辦法轉為兼任教師者。",
+                    "content": ""
+                },
+                {
+                    "seq": 24,
+                    "nodeType": 1,
+                    "title": "3.\t小計(D=B+C)：係指學校當學期【再聘；新聘】兼任教師之小計。",
+                    "content": ""
+                },
+                {
+                    "seq": 25,
+                    "nodeType": 1,
+                    "title": "4.\t不予再聘(E=A-B)：係指前一學期為學校聘任之兼任教師，至當學期不予再聘者。",
+                    "content": ""
+                }
+            ]
         },
         {
-          "seq": 15,
-          "nodeType": 1,
-          "title": "b.\t雇主或自營業主。",
-          "content": ""
-        },
-        {
-          "seq": 16,
-          "nodeType": 1,
-          "title": "c.\t專門職業及技術人員自行執業者。",
-          "content": ""
-        },
-        {
-          "seq": 17,
-          "nodeType": 1,
-          "title": "(5)\t已依相關退休(職、伍)法規，支(兼)領退休(職、伍)給與人員。",
-          "content": ""
-        },
-        {
-          "seq": 18,
-          "nodeType": 1,
-          "title": "2.\t兼任教師【未具本職】係指不具前揭【具本職兼任教師】之資格者。",
-          "content": ""
+            "seq": 26,
+            "nodeType": 0,
+            "title": "資料來源：",
+            "content": "資料由【教育部高教司大學校院校務資料庫】之「教4.兼任教師聘任情形」、【教育部技職司技專校院校務資料庫】之「表 1-1-1.技專校院兼任教師聘任情形統計表」產出，並由【教育部人事處】、【教育部高教司】、【教育部技職司】彙整提供，並以每年10月15日為統計基準日。"
         }
-      ]
-    },
-    {
-      "seq": 19,
-      "nodeType": 0,
-      "title": "前一學期兼任教師聘任人數(A)：",
-      "content": "係指前一學期之【具本職兼任教師、未具本職兼任教師】人數。"
-    },
-    {
-      "seq": 20,
-      "nodeType": 0,
-      "title": "當學期兼任教師聘任人數：",
-      "content": "",
-      "children": [
-        {
-          "seq": 21,
-          "nodeType": 1,
-          "title": "係指當學期之【具本職兼任教師、未具本職兼任教師】人數。",
-          "content": ""
-        },
-        {
-          "seq": 22,
-          "nodeType": 1,
-          "title": "1.\t再聘(B)：係指前一學期兼任教師至當學期學校仍持續聘任於原聘任系所，或從原聘任系所轉至另一系所者。",
-          "content": ""
-        },
-        {
-          "seq": 23,
-          "nodeType": 1,
-          "title": "2.\t新聘(C)：係指當學期兼任教師非連續聘任者，或專任教師依教師聘任辦法轉為兼任教師者。",
-          "content": ""
-        },
-        {
-          "seq": 24,
-          "nodeType": 1,
-          "title": "3.\t小計(D=B+C)：係指學校當學期【再聘；新聘】兼任教師之小計。",
-          "content": ""
-        },
-        {
-          "seq": 25,
-          "nodeType": 1,
-          "title": "4.\t不予再聘(E=A-B)：係指前一學期為學校聘任之兼任教師，至當學期不予再聘者。",
-          "content": ""
-        }
-      ]
-    },
-    {
-      "seq": 26,
-      "nodeType": 0,
-      "title": "資料來源：",
-      "content": "資料由【教育部高教司大學校院校務資料庫】之「教4.兼任教師聘任情形」、【教育部技職司技專校院校務資料庫】之「表 1-1-1.技專校院兼任教師聘任情形統計表」產出，並由【教育部人事處】、【教育部高教司】、【教育部技職司】彙整提供，並以每年10月15日為統計基準日。"
-    }
-  ]
+    ]
 }

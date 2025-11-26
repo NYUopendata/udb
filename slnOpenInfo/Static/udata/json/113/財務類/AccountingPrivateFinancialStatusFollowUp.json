@@ -1,47 +1,49 @@
 {
-  "version": "Current",
-  "definitions": [
-    {
-      "seq": 0,
-      "nodeType": 0,
-      "title": "統計說明",
-      "content": "",
-      "children": []
-    },
-    {
-      "seq": 1,
-      "nodeType": 0,
-      "title": "查核年度：",
-      "content": "係指【查核年度】為篩選條件。",
-      "children": []
-    },
-    {
-      "seq": 2,
-      "nodeType": 0,
-      "title": "設立別：",
-      "content": "係指【私立】大專校院等分類。",
-      "children": []
-    },
-    {
-      "seq": 3,
-      "nodeType": 0,
-      "title": "學校類別：",
-      "content": "係指【一般大學；技專校院】等分類。",
-      "children": []
-    },
-    {
-      "seq": 4,
-      "nodeType": 0,
-      "title": "學校名稱：",
-      "content": "係指【學校校名】。",
-      "children": []
-    },
-    {
-      "seq": 17,
-      "nodeType": 0,
-      "title": "資料來源 ：",
-      "content": "資料由【教育部會計處】提供，以會計師每年抽查私立各校財務狀況之執行協議程序報告書為基礎，且以高等教育司、技術及職業教育司每年追蹤各私校就會計師抽查其財務狀況結果之改善情形為基礎公告。",
-      "children": []
-    }
-  ]
+    "report_id": "AccountingPrivateFinancialStatusFollowUp",
+    "report_name": "財2-9.查核私立各校財務狀況結果及追蹤辦理情形-以「校」統計",
+    "version": "Current",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明",
+            "content": "",
+            "children": []
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "查核年度：",
+            "content": "係指【查核年度】為篩選條件。",
+            "children": []
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【私立】大專校院等分類。",
+            "children": []
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指【一般大學；技專校院】等分類。",
+            "children": []
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指【學校校名】。",
+            "children": []
+        },
+        {
+            "seq": 17,
+            "nodeType": 0,
+            "title": "資料來源 ：",
+            "content": "資料由【教育部會計處】提供，以會計師每年抽查私立各校財務狀況之執行協議程序報告書為基礎，且以高等教育司、技術及職業教育司每年追蹤各私校就會計師抽查其財務狀況結果之改善情形為基礎公告。",
+            "children": []
+        }
+    ]
 }

@@ -1,0 +1,106 @@
+{
+    "report_id": "StatRegularTeacher",
+    "report_name": "教1-1.專任教師數-以「系(所)」統計",
+    "version": "Test",
+    "definitions": [
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "統計說明",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "學年度：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "設立別：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "學校類別：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "學校名稱：",
+            "seq": null
+        },
+        {
+            "nodeType": 0,
+            "content": null,
+            "seq": null,
+            "children": [
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                },
+                {
+                    "content": null,
+                    "nodeType": 1,
+                    "children": [],
+                    "title": null,
+                    "seq": null
+                }
+            ],
+            "title": "專任教師數 ："
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "專任助理教授以上人數：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "專任講師以上人數 ：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "備註 ：",
+            "seq": null
+        },
+        {
+            "content": null,
+            "nodeType": 0,
+            "children": [],
+            "title": "資料來源 ：",
+            "seq": null
+        }
+    ]
+}

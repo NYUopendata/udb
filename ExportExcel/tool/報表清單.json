@@ -1,0 +1,42 @@
+[
+  {
+    "report_id": "StatStudent",
+    "category": "學生類",
+    "db_view": "OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW",
+    "view_model": "StatStudentViewModel",
+    "view_model_path": "IP_Web.Domain.Student/ServiceLayer/ViewModel/StatStudentViewModel.cs",
+    "description": "學1-1.正式學籍在學學生人數-以「系(所)」統計"
+  },
+  {
+    "report_id": "StatGraduateStudent",
+    "category": "學生類",
+    "db_view": "OPENDATA_STAT_GRADUATE_STUDENT_REPORT_VIEW",
+    "view_model": "StatGraduateStudentViewModel",
+    "view_model_path": "IP_Web.Domain.Student/ServiceLayer/ViewModel/StatGraduateStudentViewModel.cs",
+    "description": "學2-1.應屆畢業生人數-以「系(所)」統計"
+  },
+  {
+    "report_id": "StatUniversityStudent",
+    "category": "學生類",
+    "db_view": "OPENDATA_STAT_UNIVERSITY_STUDENT_REPORT_VIEW",
+    "view_model": "StatUniversityStudentViewModel",
+    "view_model_path": "IP_Web.Domain.Student/ServiceLayer/ViewModel/StatUniversityStudentViewModel.cs",
+    "description": "學3-1.正式學籍在學學生人數-以「校」統計"
+  },
+  {
+    "report_id": "StatTeacher",
+    "category": "教職類",
+    "db_view": "OPENDATA_STAT_TEACHER_REPORT_VIEW",
+    "view_model": "StatTeacherViewModel",
+    "view_model_path": "IP_Web.Domain.Teacher/ServiceLayer/ViewModel/StatTeacherViewModel.cs",
+    "description": "教1-1.專任教師人數-以「系(所)」統計"
+  },
+  {
+    "report_id": "StatLibary",
+    "category": "校務類",
+    "db_view": "OPENDATA_STAT_LIBARY_REPORT_VIEW",
+    "view_model": "StatLibaryViewModel",
+    "view_model_path": "IP_Web.Domain.School/ServiceLayer/ViewModel/StatLibaryViewModel.cs",
+    "description": "校1-1.圖書館藏書統計"
+  }
+]
