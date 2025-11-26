@@ -35,6 +35,7 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
                     itemType = "otherComment";
                 if (data.Kind == "其他合計金額" || data.Kind == "其他-合計金額")
                     itemType = "otherDollar";
+                insertData.SetRepresentativeUnit(data.RepresentativeUnit);
                 foreach (var item in data.OrganizeList)
                 {
                     switch (itemType)
