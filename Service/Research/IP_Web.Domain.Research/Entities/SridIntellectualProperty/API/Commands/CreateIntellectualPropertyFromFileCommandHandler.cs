@@ -25,7 +25,7 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.API.Commands
             bool otherDataisExist = false;
             foreach (var data in request.IntellectualPropertys)
             {
-                insertData = Report.Where(x => x.UniversityId == data.UniversityId && x.KindId == "Other").FirstOrDefault();
+                insertData = Report.Where(x => x.UniversityId == data.UniversityId && x.RepresentativeUnit==data.RepresentativeUnit && x.KindId == "Other").FirstOrDefault();
                 otherDataisExist = insertData != null;
                 if(!otherDataisExist)
                     insertData = IntellectualPropertyOperation.New(data.Year, data.UniversityId, data.UniversityName, data.Kind);
