@@ -4,181 +4,181 @@
     "version": "Test",
     "definitions": [
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "統計說明",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "年度[歷史資料]：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "設立別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校類別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校名稱：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "專任教師數："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "承接產學合作計畫經費-政府部門資助："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "承接產學合作計畫經費-企業部門資助 ："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "承接產學合作計畫經費-其他單位資助經費："
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "專任教師每師平均承接「產學合作」計畫經費 ：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "資料來源 ：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "備註 ：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "備註"

@@ -4,187 +4,187 @@
     "version": "Test",
     "definitions": [
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "統計說明",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "年度[歷史資料]：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "設立別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校類別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校名稱：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "衍生企業數：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "衍生企業資本額組成之學校資源投入總金額："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "衍生企業回饋學校之總金額："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "衍生企業組成人員："
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "資料來源：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "備註"

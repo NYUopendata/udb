@@ -4,103 +4,103 @@
     "version": "Test",
     "definitions": [
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "統計說明",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學年度：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "設立別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校類別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校名稱：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "兼任教師數 ："
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "兼任助理教授以上人數：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "兼任講師以上人數 ：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "備註 ：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "資料來源 ：",
-            "seq": null
+            "seq": 0
         }
     ]
 }

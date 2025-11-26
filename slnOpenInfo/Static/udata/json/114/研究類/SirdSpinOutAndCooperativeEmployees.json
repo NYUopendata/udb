@@ -4,158 +4,158 @@
     "version": "Test",
     "definitions": [
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "統計說明",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "年度[歷史資料]：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "設立別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校類別：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "學校名稱：",
-            "seq": null
+            "seq": 0
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "合作企業新事業部門總數：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "合作企業新事業部門回饋學校之總金額："
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "合作企業新事業部門組成人員："
         },
         {
-            "content": null,
+            "content": "",
             "nodeType": 0,
             "children": [],
             "title": "資料來源：",
-            "seq": null
+            "seq": 0
         },
         {
             "nodeType": 0,
-            "content": null,
-            "seq": null,
+            "content": "",
+            "seq": 0,
             "children": [
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 },
                 {
-                    "content": null,
+                    "content": "",
                     "nodeType": 1,
                     "children": [],
                     "title": null,
-                    "seq": null
+                    "seq": 0
                 }
             ],
             "title": "備註"
