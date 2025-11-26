@@ -1,4 +1,4 @@
 server=140.125.243.100
 database=IP_114_PRODUCTION
-username=loyc
-password=qwer%TGB
+username=
+password=
