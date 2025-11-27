@@ -63,24 +63,8 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
         public override IEnumerable<InstitutionalEvaluationCycleTech1ViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            if (IsAudit)
-                AddCondition(x => x.ACTIVE.Equals("N"));
-            else
-                AddCondition(x => x.ACTIVE.Equals("Y"));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                InstitutionalEvaluationCycleTech1ParameterRequest parameters = ParameterTranslate.Deserialize<InstitutionalEvaluationCycleTech1ParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            }
+            AddCondition(x => x.ACTIVE.Equals("N"));
+
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
@@ -100,7 +84,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
             InstitutionalEvaluationCycleTech1CardModel card = new InstitutionalEvaluationCycleTech1CardModel(sumList, objectId);
             card.ShowCurrentPeriod = false;
-            card.ReportName = "大學校院校務評鑑第一週期(100年)認可結果";
+            card.ReportName = "技專校院校務評鑑新週期-第一週期(108至112學年度)評鑑結果";
             return card;
         }
     }
