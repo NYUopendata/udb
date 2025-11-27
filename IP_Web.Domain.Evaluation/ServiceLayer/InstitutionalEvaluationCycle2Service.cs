@@ -63,24 +63,8 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
         public override IEnumerable<InstitutionalEvaluationCycle2ViewModel> FilterExecuting(string Parameter, bool IsAudit)
         {
-            if (IsAudit)
-                AddCondition(x => x.ACTIVE.Equals("N"));
-            else
-                AddCondition(x => x.ACTIVE.Equals("Y"));
-            if (!string.IsNullOrEmpty(Parameter))
-            {
-                InstitutionalEvaluationCycle2ParameterRequest parameters = ParameterTranslate.Deserialize<InstitutionalEvaluationCycle2ParameterRequest>(Parameter);
-                if (parameters.Year != null && parameters.Year.Length > 0)
-                    AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
-                if (parameters.BuildType != null && parameters.BuildType.Length > 0)
-                    AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
-                if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
-                    AddCondition(x => parameters.UniversityType.Contains(x.UNIVERSITY_TYPE_ID));
-                if (parameters.UniversityList != null && parameters.UniversityList.Length > 0)
-                    AddCondition(x => parameters.UniversityList.Contains(x.UNIVERSITY_KEY));
-                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
-            }
+            AddCondition(x => x.ACTIVE.Equals("N"));
+
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
@@ -100,7 +84,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
 
             InstitutionalEvaluationCycle2CardModel card = new InstitutionalEvaluationCycle2CardModel(sumList, objectId);
             card.ShowCurrentPeriod = false;
-            card.ReportName = "大學校院校務評鑑第一週期(100年)認可結果";
+            card.ReportName = "大學校院校務評鑑第二週期(106至107年)認可結果";
             return card;
         }
     }
