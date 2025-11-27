@@ -293,6 +293,16 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         [JsonProperty("children")]
         public List<StatDefinitionJson> Children { get; set; }
+
+        /// <summary>
+        /// 子定義列表（別名支援，與 Children 等效）
+        /// </summary>
+        [JsonProperty("subDefinitions")]
+        public List<StatDefinitionJson> SubDefinitions
+        {
+            get => Children;
+            set => Children = value;
+        }
     }
 
     /// <summary>
