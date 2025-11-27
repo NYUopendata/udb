@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "編制外專任教師支給數額情形：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -56,7 +56,7 @@
                     "nodeType": 1,
                     "title": "2.與公立學校支給數額相較之比率：係指學校編制外各職級教師【平均支給數額】占【公立學校支給數額】之比率，計算後之數值超過100％者，將以100呈現，其中「公立學校」支給數額，簡述如下：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 11,
                             "nodeType": 1,

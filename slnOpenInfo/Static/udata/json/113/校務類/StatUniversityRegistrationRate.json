@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "當學年度全校總量內核定新生招生名額(A)：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 8,
                     "nodeType": 1,
@@ -67,7 +67,7 @@
             "nodeType": 0,
             "title": "當學年度全校總量內新生招生核定名額之實際註冊人數(C) ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 13,
                     "nodeType": 1,
@@ -95,7 +95,7 @@
             "nodeType": 0,
             "title": "當學年度全校境外(新生)學生實際註冊人數(D)(107學年度新增)：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 16,
                     "nodeType": 1,
@@ -123,7 +123,7 @@
             "nodeType": 0,
             "title": "當學年度全校新生註冊率(%)&E=〔(C+D)/(A-B+D)〕*100％：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 21,
                     "nodeType": 1,
@@ -167,7 +167,7 @@
             "nodeType": 0,
             "title": "備註：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 29,
                     "nodeType": 1,

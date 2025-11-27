@@ -50,7 +50,7 @@
             "nodeType": 0,
             "title": "學費收費基準：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,
@@ -82,7 +82,7 @@
             "nodeType": 0,
             "title": "備註：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 14,
                     "nodeType": 1,

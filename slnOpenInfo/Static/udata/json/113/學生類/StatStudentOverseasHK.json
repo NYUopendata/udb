@@ -50,7 +50,7 @@
             "nodeType": 0,
             "title": "僑生：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,
@@ -68,7 +68,7 @@
             "nodeType": 0,
             "title": "港澳生：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,

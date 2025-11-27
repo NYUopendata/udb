@@ -32,7 +32,7 @@
             "nodeType": 0,
             "title": "購買圖書經費：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 6,
                     "nodeType": 1,

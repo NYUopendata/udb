@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "各職級外籍專任教師數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,

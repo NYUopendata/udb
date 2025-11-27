@@ -50,13 +50,13 @@
             "nodeType": 0,
             "title": "校地面積總計：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 8,
                     "nodeType": 1,
                     "title": "1. 係指【可使用校地、無法使用校地】面積，並以現有使用面積列計，包括租借入者，不包括租借出者。",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 9,
                             "nodeType": 1,

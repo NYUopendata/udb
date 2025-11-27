@@ -64,7 +64,7 @@
             "nodeType": 0,
             "title": "境外學位生數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,

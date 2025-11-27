@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "編制內專任教師每週基本規定授課時數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,

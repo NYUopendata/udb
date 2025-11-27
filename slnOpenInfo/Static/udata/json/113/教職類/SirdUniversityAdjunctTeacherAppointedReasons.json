@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "兼任教師類別：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -124,7 +124,7 @@
             "nodeType": 0,
             "title": "當學期兼任教師聘任人數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 21,
                     "nodeType": 1,

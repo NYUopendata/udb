@@ -8,42 +8,42 @@
             "nodeType": 0,
             "title": "統計說明",
             "content": "",
-            "children": []
+            "subDefinitions": []
         },
         {
             "seq": 1,
             "nodeType": 0,
             "title": "學年度：",
             "content": "係指【學年度】為篩選條件。",
-            "children": []
+            "subDefinitions": []
         },
         {
             "seq": 2,
             "nodeType": 0,
             "title": "設立別：",
             "content": "係指【私立】大專校院等分類。",
-            "children": []
+            "subDefinitions": []
         },
         {
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
             "content": "係指【一般大學；技專校院】等分類。",
-            "children": []
+            "subDefinitions": []
         },
         {
             "seq": 4,
             "nodeType": 0,
             "title": "學校名稱：",
             "content": "係指【學校校名】。",
-            "children": []
+            "subDefinitions": []
         },
         {
             "seq": 13,
             "nodeType": 0,
             "title": "資料來源 ：",
             "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
-            "children": []
+            "subDefinitions": []
         }
     ]
 }

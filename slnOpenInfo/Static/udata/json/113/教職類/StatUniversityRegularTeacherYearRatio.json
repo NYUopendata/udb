@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "專任教師人數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -64,7 +64,7 @@
             "nodeType": 0,
             "title": "備註 ",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 11,
                     "nodeType": 1,

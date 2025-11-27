@@ -50,7 +50,7 @@
             "nodeType": 0,
             "title": "一年級學生實際住宿情形：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 8,
                     "nodeType": 1,
@@ -88,7 +88,7 @@
             "nodeType": 0,
             "title": "學校提供一年級學生實際住宿之比率(%)E：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 14,
                     "nodeType": 1,

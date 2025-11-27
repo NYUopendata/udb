@@ -62,7 +62,7 @@
             "nodeType": 0,
             "title": "合作學校國家(地區)區域別：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 10,
                     "nodeType": 1,

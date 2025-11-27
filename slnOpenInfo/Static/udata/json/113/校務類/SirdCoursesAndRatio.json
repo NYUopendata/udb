@@ -50,7 +50,7 @@
             "nodeType": 0,
             "title": "科目類別：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,

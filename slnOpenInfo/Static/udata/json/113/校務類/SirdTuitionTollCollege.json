@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "日間學制學士班：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -58,7 +58,7 @@
             "nodeType": 0,
             "title": "日間學制副學士：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 10,
                     "nodeType": 1,

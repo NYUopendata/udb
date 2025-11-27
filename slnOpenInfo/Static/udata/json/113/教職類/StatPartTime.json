@@ -42,13 +42,13 @@
             "nodeType": 0,
             "title": "兼任教師數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
                     "title": "1.\t兼任教師：係指學校依據「教師法」、「教育人員任用條例」及下列條件之一者，且依學校程序完成聘任之【男、女】兼任教師。",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 8,
                             "nodeType": 1,

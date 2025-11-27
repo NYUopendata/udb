@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "兼任教師聘任情形：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -74,7 +74,7 @@
                     "nodeType": 1,
                     "title": "6.\t具本職：指依「專科以上學校兼任教師聘任辦法」第20條規定辦理，包含下列情形之一：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 13,
                             "nodeType": 1,
@@ -98,7 +98,7 @@
                             "nodeType": 1,
                             "title": "    (4)具勞工保險身分之下列全部時間工作者：",
                             "content": "",
-                            "children": [
+                            "subDefinitions": [
                                 {
                                     "seq": 17,
                                     "nodeType": 1,
@@ -110,7 +110,7 @@
                                     "nodeType": 1,
                                     "title": "        B.非以機關學校為投保單位：",
                                     "content": "",
-                                    "children": [
+                                    "subDefinitions": [
                                         {
                                             "seq": 19,
                                             "nodeType": 1,

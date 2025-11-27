@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "是否積欠專任教師薪資情形：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 6,
                     "nodeType": 1,

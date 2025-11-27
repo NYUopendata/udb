@@ -44,7 +44,7 @@
             "nodeType": 1,
             "title": "該學年度至學期底總休學人數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,

@@ -74,7 +74,7 @@
             "nodeType": 0,
             "title": "學位論文不公開件數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 111,
                     "nodeType": 1,
@@ -92,7 +92,7 @@
             "nodeType": 0,
             "title": "學位論文考試委員人次：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 121,
                     "nodeType": 1,

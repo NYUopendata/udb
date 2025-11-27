@@ -56,7 +56,7 @@
             "nodeType": 0,
             "title": "畢業通識/共同學分數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,

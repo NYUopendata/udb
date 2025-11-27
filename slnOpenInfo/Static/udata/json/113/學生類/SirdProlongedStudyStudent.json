@@ -56,7 +56,7 @@
             "nodeType": 0,
             "title": "申請延長修業年限因素之學生人數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 10,
                     "nodeType": 1,

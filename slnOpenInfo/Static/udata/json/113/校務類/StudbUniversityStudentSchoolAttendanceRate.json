@@ -37,14 +37,14 @@
             "seq": 7,
             "nodeType": 0,
             "title": "學制班別：",
-            "content": "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班、附設進院、附設進專】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
+            "content": "係指【二專(日間)、二專(進修)、五專、學士班(日間)、學士班(進修)、碩士班(日間)、碩士在職專班、博士班】；其中學士班(日間)及學士班(進修)包含大學四年制(或四技)、大學二年制(或二技)及學士後第二專長學位學程。"
         },
         {
             "seq": 8,
             "nodeType": 0,
             "title": "前一學年度錄取1年級在學學生人數(A)：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,
@@ -62,7 +62,7 @@
             "nodeType": 0,
             "title": "當學年度2年級在學學生數(B)：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 12,
                     "nodeType": 1,
@@ -80,7 +80,7 @@
             "nodeType": 0,
             "title": "前一學年度學生就學穩定率(C)(C=B/A)*100％：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 15,
                     "nodeType": 1,
@@ -98,7 +98,7 @@
             "nodeType": 0,
             "title": "備註：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 18,
                     "nodeType": 1,

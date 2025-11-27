@@ -50,7 +50,7 @@
             "nodeType": 0,
             "title": "境外學位生數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 9,
                     "nodeType": 1,
@@ -60,7 +60,7 @@
                     "seq": 10,
                     "nodeType": 1,
                     "content": "2.\t外國學生(不含境外專班之外國學生)：",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 11,
                             "nodeType": 1,

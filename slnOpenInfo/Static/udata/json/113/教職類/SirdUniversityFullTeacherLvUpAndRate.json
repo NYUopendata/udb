@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "專任教師升等方式：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -100,7 +100,7 @@
             "nodeType": 0,
             "title": "專任教師申請升等之人數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 16,
                     "nodeType": 1,

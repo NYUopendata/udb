@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "編制內外 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 6,
                     "nodeType": 1,
@@ -64,7 +64,7 @@
             "nodeType": 0,
             "title": "專任教師數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 10,
                     "nodeType": 1,

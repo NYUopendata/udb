@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "日間學制學生數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -56,7 +56,7 @@
                     "nodeType": 1,
                     "title": "3.\t本表「五專(含七)」包括五專及七年一貫制，其中「七年一貫」係指：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 10,
                             "nodeType": 1,
@@ -78,7 +78,7 @@
             "nodeType": 0,
             "title": "日間專任教師(含助教)： ",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 13,
                     "nodeType": 1,
@@ -98,7 +98,7 @@
             "nodeType": 0,
             "title": "日間生師比 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 16,
                     "nodeType": 1,
