@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "學術主管不符合聘任資格且未改善之單位名稱：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,

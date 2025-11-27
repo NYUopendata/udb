@@ -44,7 +44,7 @@
             "nodeType": 0,
             "title": "編制外專任教師各職級人數(不含其他教師)及其比率：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,

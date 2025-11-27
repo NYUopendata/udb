@@ -38,7 +38,7 @@
             "nodeType": 0,
             "title": "專任教師平均每週授課時數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
