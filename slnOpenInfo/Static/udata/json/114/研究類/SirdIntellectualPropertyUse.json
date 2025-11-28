@@ -1,13 +1,13 @@
 {
     "report_id": "SirdIntellectualPropertyUse",
     "report_name": "研4.學校各種智慧財產權衍生運用總金額-以「校」統計",
-    "version": "Test",
+    "version": "Current",
     "definitions": [
         {
             "seq": 0,
             "nodeType": 0,
             "title": "統計說明",
-            "content": "",
+            "content": "本表統計學校各種智慧財產權衍生運用總金額，僅計算屬於學校所有之智慧財產權，教師個人所有者不列入。智慧財產權衍生運用金額包括簽約金、授權金、權利金、衍生利益金、股權、技術移轉金等，並依合約生效日為統計基準。",
             "subDefinitions": []
         },
         {
