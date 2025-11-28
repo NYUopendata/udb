@@ -228,8 +228,8 @@ def create_comparison_html(original_text, new_text, report_name, output_dir):
 
 def main():
     """主程式"""
-    report_name = "SirdRegularTeacherClassHour"
-    category = "教職類"
+    report_name = "MoeTuitionsFeesWavier"
+    category = "校務類"
     
     print("=" * 80)
     print(f"驗證報表：{report_name}")
