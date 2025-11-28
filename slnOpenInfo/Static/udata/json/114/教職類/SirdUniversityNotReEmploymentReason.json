@@ -1,0 +1,41 @@
+{
+    "version": "Current",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明",
+            "content": ""
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "學年度：",
+            "content": "係指【學年度】為篩選條件。"
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【公立、私立】大專校院等分類。"
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指學校隸屬單位為【一般大學、技專校院】。"
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指該學校之名稱。"
+        },
+        {
+            "seq": 5,
+            "nodeType": 0,
+            "title": "資料來源：",
+            "content": "資料由教育部相關單位彙整提供。"
+        }
+    ]
+}

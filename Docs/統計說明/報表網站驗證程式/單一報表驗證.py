@@ -228,8 +228,18 @@ def create_comparison_html(original_text, new_text, report_name, output_dir):
 
 def main():
     """主程式"""
-    report_name = "MoeTuitionsFeesWavier"
-    category = "校務類"
+    import sys
+    if len(sys.argv) > 1:
+        report_name = sys.argv[1]
+    else:
+        report_name = "SirdAssistancesForStudent"
+    # 自動判斷類別
+    if "Moe" in report_name or "Sird" in report_name:
+        category = "教職類"
+    elif "Stat" in report_name:
+        category = "教職類"
+    else:
+        category = "校務類"
     
     print("=" * 80)
     print(f"驗證報表：{report_name}")
