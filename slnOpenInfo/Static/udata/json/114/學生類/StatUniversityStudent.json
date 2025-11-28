@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityStudent",
     "report_name": "學1-2.正式學籍在學學生人數-以「校(含學制班別)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -48,7 +48,8 @@
                     "seq": 7,
                     "nodeType": 1,
                     "content": "2.\t本表「五專(含七)」包括五專及七年一貫制，其中「七年一貫」係指：",
-                    "subDefinitions": [
+                    "subDefinitions": 
+                    [
                         {
                             "seq": 8,
                             "nodeType": 1,

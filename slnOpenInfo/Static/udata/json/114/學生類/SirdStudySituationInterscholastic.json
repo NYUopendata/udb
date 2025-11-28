@@ -1,7 +1,7 @@
 {
     "report_id": "SirdStudySituationInterscholastic",
     "report_name": "學6.修讀校際選課人次-以「系(所)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -60,7 +60,13 @@
         {
             "seq": 9,
             "nodeType": 0,
-            "title": "資料來源 ：",
+            "title": "備註：",
+            "content": "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"
+        },
+        {
+            "seq": 10,
+            "nodeType": 0,
+            "title": "資料來源：",
             "content": "資料由【教育部高教司大學校院校務資料庫】之「學9.校際選課、輔系、雙主修及學分學程學生」、【教育部技職司技專校院校務資料庫】之「表4-6 在學學生修讀輔系、雙主修、學分學程及校際選課人次資料表」提供，每年3月及10月統計前一學期資料。"
         }
     ]
