@@ -15,12 +15,12 @@
             "title": "學年度：",
             "content": "係指【學年度】為篩選條件。"
         },
-        {
-            "seq": 3,
-            "nodeType": 0,
-            "title": "設立別：",
-            "content": "係指【公立、私立】大專校院等分類。"
-        },
+      {
+        "seq": 3,
+        "nodeType": 0,
+        "title": "設立別：",
+        "content": "係指【私立】大專校院等分類。"
+      },
         {
             "seq": 4,
             "nodeType": 0,
