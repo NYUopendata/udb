@@ -5,11 +5,34 @@
 
 import sys
 import os
+import re
 
 sys.path.insert(0, os.path.dirname(__file__))
 
 from db_service import DatabaseConnection, DatabaseConfig, ReportDataService
 from excel_generator import ExcelGenerator, DefinitionLoader
+
+
+def clean_filename(filename: str) -> str:
+    """
+    清理檔名，移除不適合的特殊字符
+    
+    Args:
+        filename: 原始檔名
+        
+    Returns:
+        清理後的檔名
+    """
+    # 移除不適合檔名的字符
+    filename = re.sub(r'[<>:"/\\|?*]', '_', filename)
+    # 移除連續的空白和特殊字符
+    filename = re.sub(r'[\s_]+', '_', filename)
+    # 移除前後的下劃線
+    filename = filename.strip('_')
+    # 限制長度
+    if len(filename) > 100:
+        filename = filename[:100]
+    return filename
 
 
 def load_config():
@@ -150,7 +173,7 @@ def get_report_headers_from_db(report_id: str, app_config):
         return None
 
 
-def query_evaluation_data(db_connection, db_view: str, limit: int = 1000):
+def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, university_id: str = None):
     """
     查詢校務評鑑資料
     
@@ -158,18 +181,61 @@ def query_evaluation_data(db_connection, db_view: str, limit: int = 1000):
         db_connection: 資料庫連接
         db_view: 視圖名稱
         limit: 最大筆數
+        university_id: 學校ID（可選）
         
     Returns:
         資料列表
     """
-    query = f"""
-    SELECT TOP {limit} *
-    FROM {db_view}
-    ORDER BY UNIVERSITY_ID
-    """
+    if university_id:
+        query = f"""
+        SELECT TOP {limit} *
+        FROM {db_view}
+        WHERE UNIVERSITY_ID = ?
+        ORDER BY UNIVERSITY_ID
+        """
+        results = db_connection.execute_query(query, (university_id,))
+    else:
+        query = f"""
+        SELECT TOP {limit} *
+        FROM {db_view}
+        ORDER BY UNIVERSITY_ID
+        """
+        results = db_connection.execute_query(query)
     
-    results = db_connection.execute_query(query)
     return results
+
+
+def get_university_list():
+    """
+    取得學校清單
+    
+    Returns:
+        學校清單（包含 UNIVERSITY_ID, UNIVERSITY_NAME）
+    """
+    print("📋 步驟 0: 查詢學校清單...")
+    
+    app_config = load_config()
+    config = load_db_config(app_config)
+    if not config:
+        return None
+    
+    try:
+        with DatabaseConnection(config) as db:
+            query = """
+            SELECT UNIVERSITY_ID, UNIVERSITY_NAME
+            FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
+            GROUP BY UNIVERSITY_ID, UNIVERSITY_NAME
+            ORDER BY UNIVERSITY_ID
+            """
+            
+            results = db.execute_query(query)
+            print(f"   找到 {len(results)} 所學校")
+            
+            return results
+            
+    except Exception as e:
+        print(f"❌ 查詢學校清單失敗: {e}")
+        return None
 
 
 # 校務評鑑報表定義
@@ -242,7 +308,7 @@ def get_evaluation_json_path(report_id: str, config: dict = None):
     return os.path.join(os.path.dirname(__file__), json_dir, json_filename)
 
 
-def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = "output"):
+def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = "output", university_id: str = None):
     """
     生成校務評鑑報表
     
@@ -250,6 +316,7 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         report_id: 報表 ID
         limit: 查詢資料筆數限制
         output_dir: 輸出目錄
+        university_id: 學校ID（可選）
     """
     print("=" * 80)
     print(f"  校務評鑑報表生成 - {report_id}")
@@ -338,8 +405,11 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
                 headers = [report_info['name']] + actual_columns
             
             # 查詢實際資料
-            print(f"\n   正在查詢資料 (TOP {limit})...")
-            data = query_evaluation_data(db, report_info['view'], limit)
+            if university_id:
+                print(f"\n   正在查詢學校 {university_id} 的資料 (TOP {limit})...")
+            else:
+                print(f"\n   正在查詢資料 (TOP {limit})...")
+            data = query_evaluation_data(db, report_info['view'], limit, university_id)
             
             print(f"   查詢到 {len(data)} 筆資料")
             
@@ -415,7 +485,17 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         
         # 儲存
         os.makedirs(output_dir, exist_ok=True)
-        output_path = os.path.join(output_dir, f"{report_id}_evaluation_report.xlsx")
+        
+        if university_id:
+            # 使用中文報表名稱作為檔名（不加學校ID前綴）
+            clean_report_name = clean_filename(report_info['name'])
+            output_filename = f"{clean_report_name}.xlsx"
+        else:
+            # 使用中文報表名稱作為檔名
+            clean_report_name = clean_filename(report_info['name'])
+            output_filename = f"{clean_report_name}.xlsx"
+            
+        output_path = os.path.join(output_dir, output_filename)
         generator.save(output_path)
         
         print("✅ Excel 生成成功\n")
@@ -461,6 +541,109 @@ def generate_all_evaluation_reports(limit: int = 1000, output_dir: str = "output
             print(f"❌ {report_id} 處理失敗: {e}\n")
     
     print("🎉 所有報表處理完成！")
+
+
+def generate_university_reports(university_id: str, limit: int = 1000, base_output_dir: str = "output"):
+    """
+    生成單學校所有校務評鑑報表
+    
+    Args:
+        university_id: 學校ID
+        limit: 查詢資料筆數限制  
+        base_output_dir: 基本輸出目錄
+    """
+    print("=" * 80)
+    print(f"  生成學校 {university_id} 的所有校務評鑑報表")
+    print("=" * 80)
+    print()
+    
+    # 先查詢學校名稱
+    universities = get_university_list()
+    if not universities:
+        print("❌ 無法取得學校清單")
+        return
+    
+    university_info = next((u for u in universities if u['UNIVERSITY_ID'] == university_id), None)
+    if not university_info:
+        print(f"❌ 找不到學校 ID: {university_id}")
+        return
+    
+    university_name = university_info['UNIVERSITY_NAME']
+    folder_name = f"{university_id}-{university_name}"
+    university_output_dir = os.path.join(base_output_dir, folder_name)
+    
+    print(f"🏠 學校: {university_name}")
+    print(f"📁 輸出目錄: {university_output_dir}")
+    print()
+    
+    # 建立目錄
+    os.makedirs(university_output_dir, exist_ok=True)
+    
+    success_count = 0
+    total_count = len(EVALUATION_REPORTS)
+    
+    for report_id, info in EVALUATION_REPORTS.items():
+        print(f"🔄 正在處理: {report_id} - {info['name']}")
+        try:
+            generate_evaluation_report(report_id, limit, university_output_dir, university_id)
+            print(f"   ✅ 成功\n")
+            success_count += 1
+        except Exception as e:
+            print(f"   ❌ 失敗: {e}\n")
+    
+    print("=" * 80)
+    print("  生成結果摘要")
+    print("=" * 80)
+    print()
+    print(f"🏠 學校: {university_name} ({university_id})")
+    print(f"📁 輸出目錄: {os.path.abspath(university_output_dir)}")
+    print(f"📊 成功報表: {success_count}/{total_count}")
+    print()
+
+
+def generate_all_university_reports(limit: int = 1000, base_output_dir: str = "output"):
+    """
+    生成所有學校的校務評鑑報表
+    
+    Args:
+        limit: 查詢資料筆數限制
+        base_output_dir: 基本輸出目錄
+    """
+    print("=" * 80)
+    print("  批量生成所有學校的校務評鑑報表")
+    print("=" * 80)
+    print()
+    
+    # 取得學校清單
+    universities = get_university_list()
+    if not universities:
+        print("❌ 無法取得學校清單")
+        return
+    
+    total_universities = len(universities)
+    success_universities = 0
+    
+    for i, university in enumerate(universities, 1):
+        university_id = university['UNIVERSITY_ID']
+        university_name = university['UNIVERSITY_NAME']
+        
+        print(f"🔄 [{i}/{total_universities}] 處理學校: {university_name} ({university_id})")
+        
+        try:
+            generate_university_reports(university_id, limit, base_output_dir)
+            success_universities += 1
+            print(f"✅ 學校 {university_name} 處理完成\n")
+        except Exception as e:
+            print(f"❌ 學校 {university_name} 處理失敗: {e}\n")
+    
+    print("=" * 80)
+    print("  整體結果摘要")
+    print("=" * 80)
+    print()
+    print(f"🏠 處理學校: {success_universities}/{total_universities}")
+    print(f"📁 輸出目錄: {os.path.abspath(base_output_dir)}")
+    print()
+    print("🎉 所有學校處理完成！")
 
 
 def main():

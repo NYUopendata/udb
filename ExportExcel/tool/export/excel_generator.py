@@ -157,7 +157,6 @@ class ExcelGenerator:
             raise ValueError("definitions 不能為空")
         
         current_row = 1
-        data_initial_row = 0
         
         # CSV 格式不需要標題列
         if file_type != "csv":
@@ -176,7 +175,6 @@ class ExcelGenerator:
                 self.ws.cell(2, len(columns)).value = money_unit
             
             current_row = 3
-            data_initial_row = current_row
         
         # 建立表頭列
         for i, header in enumerate(headers[1:], start=1):
@@ -218,9 +216,11 @@ class ExcelGenerator:
         self._set_column_widths(len(columns))
         
         # 建立統計說明
-        stats_row = len(data) + data_initial_row
-        if stats_row == data_initial_row:
-            # 無資料時顯示訊息
+        # 修正：統計說明應該在所有資料行之後
+        # current_row 現在指向下一行（資料結束後的第一行）
+        stats_row = current_row
+        if len(data) == 0:
+            # 無資料時顯示訊息  
             self.ws.merge_cells(
                 start_row=stats_row,
                 start_column=1,
