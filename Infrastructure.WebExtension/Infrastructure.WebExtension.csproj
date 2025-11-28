@@ -98,6 +98,9 @@
     <PackageReference Include="Microsoft.AspNet.WebPages">
       <Version>3.2.7</Version>
     </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.3</Version>
+    </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
