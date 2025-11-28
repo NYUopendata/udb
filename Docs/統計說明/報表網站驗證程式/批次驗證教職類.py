@@ -274,15 +274,15 @@ def validate_report(report_name, correct_dir, diff_dir, error_dir):
     
     # 生成比對報告
     filename = create_comparison_html(original_text or '', new_text or '', report_name, output_dir)
-    rel_path = os.path.relpath(filename, Path(__file__).parent)
-    print(f"   📄 報告：{rel_path}")
+    # 使用絕對路徑（因為可能是網路路徑）
+    print(f"   📄 報告：{filename}")
     
     return {
         'report_name': report_name,
         'status': status,
         'original_length': len(original_text) if original_text else 0,
         'new_length': len(new_text) if new_text else 0,
-        'html_file': rel_path
+        'html_file': filename
     }
 
 def main():

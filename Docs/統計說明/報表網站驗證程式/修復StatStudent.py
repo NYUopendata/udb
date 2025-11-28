@@ -20,7 +20,7 @@ def fix_statudent_json(file_path):
         {
             "seq": 0,
             "nodeType": 0,
-            "title": "113統計說明" if "113" in file_path else "114統計說明",
+            "title": "統計說明",
             "content": ""
         },
         {
