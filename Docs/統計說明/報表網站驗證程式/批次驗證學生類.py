@@ -17,14 +17,14 @@ def fetch_page_content(url, retries=2):
     
     for attempt in range(retries):
         try:
-            response = requests.get(url, timeout=60)
+            response = requests.get(url, timeout=15)
             response.raise_for_status()
             response.encoding = 'utf-8'
             return response.text
         except Exception as e:
             if attempt < retries - 1:
                 print(f"      ⚠️ 第 {attempt + 1} 次嘗試失敗，重試中...")
-                time.sleep(3)
+                time.sleep(2)
             else:
                 print(f"      ❌ 錯誤：{e}")
                 return None
@@ -318,8 +318,27 @@ def main():
     print(f"   ⚠️  差異報告：{diff_dir}")
     print(f"   ❌ 錯誤報告：{error_dir}")
     
+    # ⚠️ 只驗證有問題的報表（根據最新驗證結果）
+    # 如需驗證所有報表，請將 USE_FULL_LIST 改為 True
+    USE_FULL_LIST = False
+    
+    # 有差異或錯誤的報表清單（來自 20251128_082904 驗證結果）
+    error_reports = [
+        "StatDepartmentRegistrationRate",
+        "StatSuspendStudent_New",
+        "StatUniversitySuspendStudent_New",
+        "SirdJointDualDegreeStudent108",
+        "SirdJointDualTransnationalDegree108",
+        "SirdGraudatedMasterAndDoctorateThesis",
+        "SirdUniversityGraudatedMasterAndDoctorateThesis",
+        "SirdUniversityPartTimeStipendSituation",
+        "SirdUniversityAdjunctAssistantPaymentAmount",
+        "SirdInternshipRightsProtection",
+        "SirdJointDualDegreeStudent",  # 錯誤的報表
+    ]
+    
     # 學生類報表清單（完整版）
-    student_reports = [
+    all_student_reports = [
         # 基本統計
         "StatStudent",
         "StatStudentChina",
@@ -389,7 +408,15 @@ def main():
         "StatForeignStudentGroupByIdentity"
     ]
     
-    print(f"\n共有 {len(student_reports)} 個報表待驗證")
+    # 根據設定選擇要驗證的報表清單
+    student_reports = all_student_reports if USE_FULL_LIST else error_reports
+    
+    if USE_FULL_LIST:
+        print(f"\n🔍 驗證模式：完整驗證")
+    else:
+        print(f"\n🔍 驗證模式：僅驗證有問題的報表")
+    
+    print(f"📋 共有 {len(student_reports)} 個報表待驗證")
     
     results = []
     
