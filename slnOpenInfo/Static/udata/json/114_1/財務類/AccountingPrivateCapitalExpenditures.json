@@ -1,0 +1,63 @@
+{
+    "report_id": "AccountingPrivateCapitalExpenditures",
+    "report_name": "財2-8.私立學校各項資本支出情形-以「校」統計",
+    "version": "Current",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明",
+            "content": "",
+            "subDefinitions": []
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "學年度：",
+            "content": "係指【學年度】為篩選條件。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【私立】大專校院等分類。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指【一般大學；技專校院】等分類。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指【學校校名】。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 5,
+            "nodeType": 0,
+            "title": "各項資本支出情形：",
+            "content": "係指機械儀器及設備、圖書及博物、無形資產、土地及土地改良物、房屋及建築、其他動產及不動產合計。自107學年度起配合「學校財團法人及所設私立學校會計制度之一致規定」修正，無形資產項下包含發展中之無形資產項目、其他動產及不動產項下包含生物資產、投資性不動產項目。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "112學年度資料不含112學年度起已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮科技大學、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院、春技術學院、中州科技大學、台灣首府大學等9校。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 7,
+            "nodeType": 0,
+            "title": "資料來源 ：",
+            "content": "資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。",
+            "subDefinitions": []
+        }
+    ]
+}

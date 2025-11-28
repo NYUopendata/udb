@@ -1,0 +1,63 @@
+{
+    "report_id": "AccountingPrivateCurrentExpenditure",
+    "report_name": "財2-7.私立學校各項經常支出情形-以「校」統計",
+    "version": "Current",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明",
+            "content": "",
+            "subDefinitions": []
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "學年度：",
+            "content": "係指【學年度】為篩選條件。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【私立】大專校院等分類。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指【一般大學；技專校院】等分類。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指【學校校名】。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 5,
+            "nodeType": 0,
+            "title": "各項經常支出情形：",
+            "content": "",
+            "subDefinitions": []
+        },
+        {
+            "seq": 9,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學3校。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 12,
+            "nodeType": 0,
+            "title": "資料來源 ：",
+            "content": "資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。",
+            "subDefinitions": []
+        }
+    ]
+}
