@@ -13,32 +13,32 @@
             "seq": 1,
             "nodeType": 0,
             "title": "學年度：",
-            "content": "係指教育階段之起訖，自當年8月1日起至次年7月31日止(如109學年度係指109年8月1日至110年7月31日止)。"
+            "content": "係指【學年度】為篩選條件。"
         },
         {
             "seq": 2,
             "nodeType": 0,
             "title": "設立別：",
-            "content": "係指學校隸屬單位為【公立、私立】。"
+            "content": "係指【公立、私立】大專校院等分類。"
         },
         {
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指學校隸屬單位為【一般大學、技專校院】。"
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。"
         },
         {
             "seq": 4,
             "nodeType": 0,
             "title": "學校名稱：",
-            "content": "係指【學校校名】，本表以最新學年學校名稱為主呈現。"
+            "content": "係指【學校校名】。"
         },
         {
             "seq": 6,
             "nodeType": 0,
             "title": "專任教師人數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -62,8 +62,22 @@
         {
             "seq": 10,
             "nodeType": 0,
-            "title": "備註：",
-            "content": "大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。"
+            "title": "備註 ",
+            "content": "",
+            "subDefinitions": [
+                {
+                    "seq": 11,
+                    "nodeType": 1,
+                    "title": "1.大專校院學校升格改制等異動資訊，請逕至教育部統計處網站(https://depart.moe.edu.tw/ED4500/Default.aspx)→學校基本資料→各級學校名錄→歷年各級學校名錄及異動一覽表參考。",
+                    "content": ""
+                },
+                {
+                    "seq": 12,
+                    "nodeType": 1,
+                    "title": "2.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
+                    "content": ""
+                }
+            ]
         },
         {
             "seq": 11,

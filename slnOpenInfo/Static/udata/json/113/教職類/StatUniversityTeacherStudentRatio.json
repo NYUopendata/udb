@@ -13,32 +13,32 @@
             "seq": 1,
             "nodeType": 0,
             "title": "學年度：",
-            "content": "係指教育階段之起訖，自當年8月1日起至次年7月31日止(如109學年度係指109年8月1日至110年7月31日止)。"
+            "content": "係指【學年度】為篩選條件。"
         },
         {
             "seq": 2,
             "nodeType": 0,
             "title": "設立別：",
-            "content": "係指學校隸屬單位為【公立、私立】。"
+            "content": "係指【公立、私立】大專校院等分類。"
         },
         {
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指學校隸屬單位為【一般大學、技專校院】。"
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。"
         },
         {
             "seq": 4,
             "nodeType": 0,
             "title": "學校名稱：",
-            "content": "係指該學校之名稱。"
+            "content": "係指【學校校名】。"
         },
         {
             "seq": 6,
             "nodeType": 0,
             "title": "日間學制學生數 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
@@ -56,7 +56,7 @@
                     "nodeType": 1,
                     "title": "3.\t本表「五專(含七)」包括五專及七年一貫制，其中「七年一貫」係指：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 10,
                             "nodeType": 1,
@@ -78,7 +78,7 @@
             "nodeType": 0,
             "title": "日間專任教師(含助教)： ",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 13,
                     "nodeType": 1,
@@ -98,7 +98,7 @@
             "nodeType": 0,
             "title": "日間生師比 ：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 16,
                     "nodeType": 1,

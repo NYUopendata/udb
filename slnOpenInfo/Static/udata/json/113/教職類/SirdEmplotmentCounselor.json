@@ -19,38 +19,38 @@
             "seq": 2,
             "nodeType": 0,
             "title": "學期：",
-            "content": "係指【第1學期、第2學期】；其中第1學期(指8月1日至次年1月31日)、第2學期(指當年2月1日至7月31日)。"
+            "content": "係指各學年度上、下學期，上學期為1；下學期為2。"
         },
         {
             "seq": 3,
             "nodeType": 0,
             "title": "設立別：",
-            "content": "係指學校隸屬單位為【公立、私立】。"
+            "content": "係指【公立、私立】大專校院等分類。"
         },
         {
             "seq": 4,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指學校隸屬單位為【一般大學、技專校院】。"
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。"
         },
         {
             "seq": 5,
             "nodeType": 0,
             "title": "學校名稱：",
-            "content": "係指該學校之名稱。"
+            "content": "係指【學校校名】。"
         },
         {
             "seq": 6,
             "nodeType": 0,
             "title": "輔導人員數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 7,
                     "nodeType": 1,
                     "title": "輔導人員：係指學校聘任「具專業證照」之【專任、兼任】輔導人員(以「員額」統計)，其工作內容主要為協助發展性輔導、介入性輔導或處遇性輔導之三級輔導，其中：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 8,
                             "nodeType": 1,
@@ -84,13 +84,13 @@
             "nodeType": 0,
             "title": "就業輔導人員數：",
             "content": "",
-            "children": [
+            "subDefinitions": [
                 {
                     "seq": 13,
                     "nodeType": 1,
                     "title": "就業輔導人員數：係指學校聘任「具專業證照」擔任就業輔導室(組)或生涯發展室(組)…等單位之就業輔導人員(以「員額」統計)，其中：",
                     "content": "",
-                    "children": [
+                    "subDefinitions": [
                         {
                             "seq": 14,
                             "nodeType": 1,
