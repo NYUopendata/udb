@@ -293,7 +293,8 @@ def main():
     
     # 建立輸出目錄（加上時間戳記）
     timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    base_dir = Path(__file__).parent / "比對報告_教職類" / timestamp
+    network_base = Path(r"\\140.125.180.162\OpenInfo\01_系統\08_資訊公開驗證")
+    base_dir = network_base / "比對報告_教職類" / timestamp
     base_dir.mkdir(parents=True, exist_ok=True)
     
     # 建立子目錄：正確、差異、錯誤
