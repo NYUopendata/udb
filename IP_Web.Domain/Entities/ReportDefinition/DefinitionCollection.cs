@@ -63,7 +63,35 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             {
                 foreach (var item in definitionList)
                 {
-                    definition.Add($"{item.Title}{item.Content}");
+                    // 組合標題和內容
+                    // 對於subDefinitions,如果Title已包含完整內容且Content為空,則只輸出Title
+                    // 如果Title和Content都有內容,則合併輸出
+                    string output;
+                    if (!string.IsNullOrEmpty(item.Content))
+                    {
+                        output = $"{item.Title}{item.Content}";
+                    }
+                    else if (!string.IsNullOrEmpty(item.Title))
+                    {
+                        output = item.Title;
+                    }
+                    else
+                    {
+                        output = string.Empty;
+                    }
+                    
+                    // 處理附件連結
+                    if (!string.IsNullOrEmpty(item.AttachedLink) && !string.IsNullOrEmpty(item.AttachedName))
+                    {
+                        output = $"{output}\n{item.AttachedName}";
+                    }
+                    
+                    if (!string.IsNullOrEmpty(output))
+                    {
+                        definition.Add(output);
+                    }
+                    
+                    // 遞迴處理子定義
                     ExportDefinition(item.DefinitionList, ref definition);
                 }
             }
@@ -293,6 +321,16 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         [JsonProperty("children")]
         public List<StatDefinitionJson> Children { get; set; }
+
+        /// <summary>
+        /// 子定義列表（別名支援，與 Children 等效）
+        /// </summary>
+        [JsonProperty("subDefinitions")]
+        public List<StatDefinitionJson> SubDefinitions
+        {
+            get => Children;
+            set => Children = value;
+        }
     }
 
     /// <summary>
