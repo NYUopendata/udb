@@ -1,7 +1,7 @@
 {
     "report_id": "SirdRegularTeacherClassHour",
     "report_name": "教4-1.專任教師每週授課時數-以「系(所)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -76,6 +76,13 @@
                     "content": "5.  專任教師平均每週授課時數：係指學校各系(所)教師【各該職級每週授課時數加總】除以【各該職級之教師總人數】之平均。"
                 }
             ]
+        },
+        {
+            "seq": 21,
+            "nodeType": 0,
+            "title": "備註 ：",
+            "content": "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
+            "subDefinitions": []
         },
         {
             "seq": 7,

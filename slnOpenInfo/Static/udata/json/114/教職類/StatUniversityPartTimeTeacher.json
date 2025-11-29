@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityPartTimeTeacher",
     "report_name": "教2-2.兼任教師數-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -101,6 +101,13 @@
             "nodeType": 0,
             "title": "兼任講師以上人數 ：",
             "content": "係指學校依相關規定聘任之兼任【教授、副教授、助理教授、講師】之教師人數加總。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 21,
+            "nodeType": 0,
+            "title": "備註 ：",
+            "content": "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
             "subDefinitions": []
         },
         {

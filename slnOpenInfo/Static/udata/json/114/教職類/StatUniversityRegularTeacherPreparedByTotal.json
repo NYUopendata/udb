@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityRegularTeacherPreparedByTotal",
     "report_name": "教1-3.專任教師數-以「校(編制內外)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -127,8 +127,15 @@
                 }
             ]
         },
-        {
+         {
             "seq": 21,
+            "nodeType": 0,
+            "title": "備註 ：",
+            "content": "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 22,
             "nodeType": 0,
             "title": "資料來源：",
             "content": "資料由【教育部高教司大學校院校務資料庫】之「教1.專兼任教師」、【教育部技職司技專校院校務資料庫】之「表1-1 教師基本資料表」產出，並由【教育部統計處】、【教育部高教司】、【教育部技職司】彙整提供，以每年10月15日為統計基準日。"
