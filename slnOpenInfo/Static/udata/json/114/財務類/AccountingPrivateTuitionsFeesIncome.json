@@ -1,7 +1,7 @@
 {
     "report_id": "AccountingPrivateTuitionsFeesIncome",
     "report_name": "財2-2.私立學校學雜費收入占總收入比率-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -28,7 +28,7 @@
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指【一般大學；技專校院】等分類。",
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。",
             "subDefinitions": []
         },
         {
@@ -39,9 +39,53 @@
             "subDefinitions": []
         },
         {
-            "seq": 13,
+            "seq": 5,
             "nodeType": 0,
-            "title": "資料來源 ：",
+            "title": "學雜費收入：",
+            "content": "係指學校【學雜費收入】，為私立學校決算「收支餘絀表」之「學雜費收入」。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "總收入：",
+            "content": "係指學校【總收入】，為私立學校決算「收支餘絀表」之「各項收入(經常門) [不含財產交易賸餘]」加「現金收支概況表」之「出售資產現金收入(資本門)」。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 7,
+            "nodeType": 0,
+            "title": "學雜費收入占總收入之比率(%)：",
+            "content": "係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，顯示學校越容易受學生招生情形，影響學校整體收入。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 8,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "",
+            "subDefinitions": [
+                {
+                    "seq": 8.1,
+                    "nodeType": 1,
+                    "content": "1. 本表細數之和與總數或略有出入，係四捨五入關係。"
+                },
+                {
+                    "seq": 8.2,
+                    "nodeType": 1,
+                    "content": "2. 本表之各項金額數據以新臺幣「千元」為統計單位。"
+                },
+                {
+                    "seq": 8.3,
+                    "nodeType": 1,
+                    "content": "3. 112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學等3校。"
+                }
+            ]
+        },
+        {
+            "seq": 9,
+            "nodeType": 0,
+            "title": "資料來源：",
             "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
             "subDefinitions": []
         }

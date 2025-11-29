@@ -1,7 +1,7 @@
 {
     "report_id": "AccountingTuitionsFeesIncome",
     "report_name": "財1-2.國立學校學雜費收入占總收入比率-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -28,7 +28,7 @@
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指【一般大學；技專校院】等分類。",
+            "content": "係指【一般大學、技專校院】等。",
             "subDefinitions": []
         },
         {
@@ -39,9 +39,64 @@
             "subDefinitions": []
         },
         {
-            "seq": 12,
+            "seq": 5,
             "nodeType": 0,
-            "title": "資料來源 ：",
+            "title": "學雜費收入：",
+            "content": "係指國立學校【學雜費收入】，其中不包括學雜費減免金額。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "總收入：",
+            "content": "係指國立學校【業務總收入】，為學校收支餘絀決算表之「業務收入」與「業務外收入」之合計數。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 7,
+            "nodeType": 0,
+            "title": "學雜費收入占總收入之比率(%)：",
+            "content": "係指學校【學雜費收入占總收入比率】，係指學校收入來源中，仰賴學雜費收入之比率，其比率愈高，將顯示學校越容易受學生招生情形，影響學校整體收入。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 8,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "",
+            "subDefinitions":
+            [
+                {
+                    "seq": 9,
+                    "nodeType": 1,
+                    "content": "1. 國立清華大學及國立新竹教育大學於105年11月1日合併為國立清華大學。"
+                },
+                {
+                    "seq": 10,
+                    "nodeType": 1,
+                    "content": "2. 國立高雄第一科技大學、國立高雄海洋科技大學及國立高雄應用科技大學於107年2月1日合併為國立高雄科技大學。"
+                },
+                {
+                    "seq": 11,
+                    "nodeType": 1,
+                    "content": "3. 國立陽明大學及國立交通大學於110年2月1日合併為國立陽明交通大學。"
+                },
+                {
+                    "seq": 12,
+                    "nodeType": 1,
+                    "content": "4. 本表以新臺幣「千元」及「%」為統計單位。"
+                },
+                {
+                    "seq": 13,
+                    "nodeType": 1,
+                    "content": "5. 本表之各項數據皆含附設實驗國民小學及國家重點領域研究學院。另本表不包括臺北市立大學資訊。"
+                }
+            ]
+        },
+        {
+            "seq": 15,
+            "nodeType": 0,
+            "title": "資料來源：",
             "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
             "subDefinitions": []
         }
