@@ -752,21 +752,21 @@
     <Content Include="Static\udata\json\113\財務類\AccountingTuitionsFeesIncome.json" />
     <Content Include="Static\udata\json\114\學生類\SirdCollegeGrandPeople.json" />
     <Content Include="Static\udata\json\114\學生類\SirdContinuingEducationAndExchangeStudent108.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdFreshmanSource.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdGraduateEarn.json" />
+
+
     <Content Include="Static\udata\json\114\學生類\SirdGraudatedMasterAndDoctorateThesis.json" />
     <Content Include="Static\udata\json\114\學生類\SirdInternshipRightsProtection.json" />
     <Content Include="Static\udata\json\114\學生類\SirdInternshipSituation.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeCase.json" />
+
     <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeCase108.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeStudent.json" />
+
     <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeStudent108.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdJointDualTransnationalDegree.json" />
+
     <Content Include="Static\udata\json\114\學生類\SirdJointDualTransnationalDegree108.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdParticipation.json" />
+
     <Content Include="Static\udata\json\114\學生類\SirdProlongedStudyStudent.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdRequiredElectiveSubjectEarn.json" />
-    <Content Include="Static\udata\json\114\學生類\SirdStudentOutsideSchoolTraining.json" />
+
+
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationDoubleMajor.json" />
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationInterscholastic.json" />
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationMinor.json" />
@@ -778,7 +778,7 @@
     <Content Include="Static\udata\json\114\學生類\StatDepartmentRegistrationRate.json" />
     <Content Include="Static\udata\json\114\學生類\StatDropOutStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatDropOutStudent.json" />
-    <Content Include="Static\udata\json\114\學生類\StatForeignGraduateStudent.json" />
+
     <Content Include="Static\udata\json\114\學生類\StatForeignGraduateStudent108.json" />
     <Content Include="Static\udata\json\114\學生類\StatForeignStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatForeignStudentGroupByIdentity.json" />
@@ -792,29 +792,29 @@
     <Content Include="Static\udata\json\114\學生類\StatSystemRegistrationRate.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityDropOutStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityDropOutStudent.json" />
-    <Content Include="Static\udata\json\114\學生類\StatUniversityForeignGraduateStudent.json" />
+
     <Content Include="Static\udata\json\114\學生類\StatUniversityForeignGraduateStudent108.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityGraduateStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversitySuspendStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversitySuspendStudent.json" />
-    <Content Include="Static\udata\json\114\學生類\StudbChineseDegreeDropOutStatus.json" />
-    <Content Include="Static\udata\json\114\學生類\StudbChineseDegreeSuspensionStatus.json" />
+
+
     <Content Include="Static\udata\json\114\教職類\MoePrivateUniversityInsideRegularTeacherPayAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\MoeUniversityOutsideRegularTeacherPayAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\SirdActualTeachingMoreThanBasicTeachHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdEmplotmentCounselor.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdFullTeacherArrears.json" />
+
     <Content Include="Static\udata\json\114\教職類\SirdPrivateUniversityBackPay.json" />
     <Content Include="Static\udata\json\114\教職類\SirdReduceTeachingHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdRegularTeacherClassHour.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityActualTeachingMoreThanBasicTeachHours.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdUniversityAdjunctTeacherAppointedReasons.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdUniversityAdjunctTeacherNotRenewingReasons.json" />
+
+
     <Content Include="Static\udata\json\114\教職類\SirdUniversityBasicTeachHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityFullTeacherLvUpAndRate.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdUniversityNonRegularOutsideTeacherAndRate.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdUniversityNotReEmploymentReason.json" />
+
+
     <Content Include="Static\udata\json\114\教職類\SirdUniversityOutsideTeacherAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityOutsideTeacherAndRate_New.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityPartTimeTeacherEmploymentSituation.json" />
@@ -822,7 +822,7 @@
     <Content Include="Static\udata\json\114\教職類\SirdUniversityPaymentOfAcademic.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityReduceTeachingHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityRegularTeacherClassHour.json" />
-    <Content Include="Static\udata\json\114\教職類\SirdUniversityResearchBonusesAndTeacherSalaries.json" />
+
     <Content Include="Static\udata\json\114\教職類\SirdUniversityRetirePrivateSchool.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityUnqualifiedAcadDirector.json" />
     <Content Include="Static\udata\json\114\教職類\StatForeignTeacher.json" />
@@ -867,6 +867,7 @@
     <Content Include="Static\udata\json\114\校務類\SirdCoursesAndRatio.json" />
     <Content Include="Static\udata\json\114\校務類\SirdDirectorAndSupervisorList.json" />
     <Content Include="Static\udata\json\114\校務類\SirdIRWebsiteList.json" />
+    <Content Include="Static\udata\json\114\校務類\SirdGraduateEarn.json" />
     <Content Include="Static\udata\json\114\校務類\SirdMemberOfTheBoardRelativesByBlood.json" />
     <Content Include="Static\udata\json\114\校務類\SirdRegularAdjunctTeacherRatio.json" />
     <Content Include="Static\udata\json\114\校務類\SirdSchoolEstablishForeighnLanguageTeaching.json" />
