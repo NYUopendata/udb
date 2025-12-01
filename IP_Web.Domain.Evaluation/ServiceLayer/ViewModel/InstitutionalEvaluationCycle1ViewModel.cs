@@ -10,7 +10,7 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
 {
     public class InstitutionalEvaluationCycle1ViewModel : IHasUniversityId
     {
-        [Display(Name = "年度")]
+        [Display(Name = "學年度")]
         public int YEAR { get; set; }
 
         [Display(Name = "學校代碼")]
@@ -54,6 +54,9 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer.ViewModel
 
         [Display(Name = "持續改善與品質保證機制")]
         public string IMPROVEMENT { get; set; }
+
+        [Display(Name = "備註")]
+        public string REMARK { get; set; }
 
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }

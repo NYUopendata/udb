@@ -34,12 +34,6 @@
             "content": "係指【學校校名】。"
         },
         {
-            "seq": 5,
-            "nodeType": 0,
-            "title": "系所名稱：",
-            "content": "係指【學校系、所、學位學程】之名稱。"
-        },
-        {
             "seq": 6,
             "nodeType": 0,
             "title": "學制班別：",

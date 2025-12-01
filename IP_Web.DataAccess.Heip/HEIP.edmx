@@ -878,6 +878,7 @@
           <Property Name="TEACHING" Type="nvarchar" MaxLength="250" />
           <Property Name="PERFORMANCE" Type="nvarchar" MaxLength="250" />
           <Property Name="IMPROVEMENT" Type="nvarchar" MaxLength="250" />
+          <Property Name="REMARK" Type="nvarchar" MaxLength="250" />
           <Property Name="ACTIVE" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="SORTING_CODE" Type="int" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="varchar" MaxLength="12" Nullable="false" />
@@ -6556,6 +6557,7 @@
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[TEACHING] AS [TEACHING], 
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[PERFORMANCE] AS [PERFORMANCE], 
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[IMPROVEMENT] AS [IMPROVEMENT], 
+    [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[REMARK] AS [REMARK], 
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[SORTING_CODE] AS [SORTING_CODE], 
     [OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW].[UNIVERSITY_KEY] AS [UNIVERSITY_KEY]
@@ -10061,11 +10063,11 @@
           <EntitySet Name="OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW" />
-          <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" />
+          <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -15652,41 +15654,6 @@
           <Property Name="SORTING_CODE" Type="Int32" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
-          <Key>
-            <PropertyRef Name="YEAR" />
-            <PropertyRef Name="UNIVERSITY_ID" />
-            <PropertyRef Name="BUILD_TYPE_ID" />
-            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
-            <PropertyRef Name="BUILD_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
-            <PropertyRef Name="UNIVERSITY_NAME" />
-            <PropertyRef Name="CYCLE_START" />
-            <PropertyRef Name="CYCLE_END" />
-            <PropertyRef Name="CYCLE_SEQ" />
-            <PropertyRef Name="ACTIVE" />
-            <PropertyRef Name="SORTING_CODE" />
-            <PropertyRef Name="UNIVERSITY_KEY" />
-          </Key>
-          <Property Name="YEAR" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
-          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
-          <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
-          <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
-          <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
-          <Property Name="POSITIONING" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="GOVERNANCE" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="TEACHING" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="PERFORMANCE" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IMPROVEMENT" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
-          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW">
           <Key>
             <PropertyRef Name="YEAR" />
@@ -15819,6 +15786,42 @@
           <Property Name="TEACHING_QUALITY" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="LEARNING_QUALITY" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="SELF_IMPROVEMENT" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="REMARK" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
+          <Key>
+            <PropertyRef Name="YEAR" />
+            <PropertyRef Name="UNIVERSITY_ID" />
+            <PropertyRef Name="BUILD_TYPE_ID" />
+            <PropertyRef Name="UNIVERSITY_TYPE_ID" />
+            <PropertyRef Name="BUILD_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_TYPE_NAME" />
+            <PropertyRef Name="UNIVERSITY_NAME" />
+            <PropertyRef Name="CYCLE_START" />
+            <PropertyRef Name="CYCLE_END" />
+            <PropertyRef Name="CYCLE_SEQ" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="SORTING_CODE" />
+            <PropertyRef Name="UNIVERSITY_KEY" />
+          </Key>
+          <Property Name="YEAR" Type="Int32" Nullable="false" />
+          <Property Name="UNIVERSITY_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="UNIVERSITY_TYPE_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BUILD_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_TYPE_NAME" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="false" />
+          <Property Name="UNIVERSITY_NAME" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="CYCLE_START" Type="Int32" Nullable="false" />
+          <Property Name="CYCLE_END" Type="Int32" Nullable="false" />
+          <Property Name="CYCLE_SEQ" Type="Int32" Nullable="false" />
+          <Property Name="POSITIONING" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="GOVERNANCE" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TEACHING" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="PERFORMANCE" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IMPROVEMENT" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="REMARK" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
@@ -19967,30 +19970,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
-            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
-              <MappingFragment StoreEntitySet="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
-                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
-                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
-                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-                <ScalarProperty Name="IMPROVEMENT" ColumnName="IMPROVEMENT" />
-                <ScalarProperty Name="PERFORMANCE" ColumnName="PERFORMANCE" />
-                <ScalarProperty Name="TEACHING" ColumnName="TEACHING" />
-                <ScalarProperty Name="GOVERNANCE" ColumnName="GOVERNANCE" />
-                <ScalarProperty Name="POSITIONING" ColumnName="POSITIONING" />
-                <ScalarProperty Name="CYCLE_SEQ" ColumnName="CYCLE_SEQ" />
-                <ScalarProperty Name="CYCLE_END" ColumnName="CYCLE_END" />
-                <ScalarProperty Name="CYCLE_START" ColumnName="CYCLE_START" />
-                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
-                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
-                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
-                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
-                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
-                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW">
             <EntityTypeMapping TypeName="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW">
               <MappingFragment StoreEntitySet="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW">
@@ -20071,6 +20050,31 @@
                 <ScalarProperty Name="LEARNING_QUALITY" ColumnName="LEARNING_QUALITY" />
                 <ScalarProperty Name="TEACHING_QUALITY" ColumnName="TEACHING_QUALITY" />
                 <ScalarProperty Name="GOVERNANCE_STRATEGY" ColumnName="GOVERNANCE_STRATEGY" />
+                <ScalarProperty Name="CYCLE_SEQ" ColumnName="CYCLE_SEQ" />
+                <ScalarProperty Name="CYCLE_END" ColumnName="CYCLE_END" />
+                <ScalarProperty Name="CYCLE_START" ColumnName="CYCLE_START" />
+                <ScalarProperty Name="UNIVERSITY_NAME" ColumnName="UNIVERSITY_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_NAME" ColumnName="UNIVERSITY_TYPE_NAME" />
+                <ScalarProperty Name="BUILD_TYPE_NAME" ColumnName="BUILD_TYPE_NAME" />
+                <ScalarProperty Name="UNIVERSITY_TYPE_ID" ColumnName="UNIVERSITY_TYPE_ID" />
+                <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
+                <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
+              <MappingFragment StoreEntitySet="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW">
+                <ScalarProperty Name="UNIVERSITY_KEY" ColumnName="UNIVERSITY_KEY" />
+                <ScalarProperty Name="SORTING_CODE" ColumnName="SORTING_CODE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="REMARK" ColumnName="REMARK" />
+                <ScalarProperty Name="IMPROVEMENT" ColumnName="IMPROVEMENT" />
+                <ScalarProperty Name="PERFORMANCE" ColumnName="PERFORMANCE" />
+                <ScalarProperty Name="TEACHING" ColumnName="TEACHING" />
+                <ScalarProperty Name="GOVERNANCE" ColumnName="GOVERNANCE" />
+                <ScalarProperty Name="POSITIONING" ColumnName="POSITIONING" />
                 <ScalarProperty Name="CYCLE_SEQ" ColumnName="CYCLE_SEQ" />
                 <ScalarProperty Name="CYCLE_END" ColumnName="CYCLE_END" />
                 <ScalarProperty Name="CYCLE_START" ColumnName="CYCLE_START" />
