@@ -45,7 +45,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         public List<IStatDefinition> GetVersion(string version)
         {
-            return _versionList.Where(x => x.Key.Equals(version)).SingleOrDefault().Value;
+            return _versionList.TryGetValue(version, out var definitions) ? definitions : new List<IStatDefinition>();
         }
 
         public List<IStatDefinition> GetVersion(bool isAuthenticated)
@@ -54,7 +54,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             if (isAuthenticated)
                 if (_versionList.Keys.Contains("Test"))
                     version = "Test";
-            return _versionList.Where(x => x.Key.Equals(version)).SingleOrDefault().Value;
+            return _versionList.TryGetValue(version, out var definitions) ? definitions : new List<IStatDefinition>();
         }
 
         public void ExportDefinition(List<IStatDefinition> definitionList, ref List<string> definition)
