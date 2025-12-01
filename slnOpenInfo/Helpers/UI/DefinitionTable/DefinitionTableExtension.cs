@@ -48,8 +48,15 @@ namespace OpenData.Helpers.UI.DefinitionTable
 
             public string Render()
             {
+                // 檢查 definitionList 是否為空
+                if (definitionList == null || !definitionList.Any())
+                {
+                    return "<h2>統計說明</h2><p>無統計說明資料</p>";
+                }
+
                 TagBuilder hr2 = new TagBuilder("h2");
-                hr2.InnerHtml = definitionList.Skip(0).Take(1).SingleOrDefault().Title;
+                var firstDefinition = definitionList.Skip(0).Take(1).SingleOrDefault();
+                hr2.InnerHtml = firstDefinition?.Title ?? "統計說明";
                 var tableTag = new TagBuilder("table");
                 tableTag.MergeAttribute("id", Id ?? string.Empty);
                 tableTag.MergeAttribute("class", Css ?? string.Empty);
@@ -63,16 +70,19 @@ namespace OpenData.Helpers.UI.DefinitionTable
                 var tbodyTag = new TagBuilder("tbody");
                 foreach (var item in definitionList.Skip(1))
                 {
+                    // 加入 null 檢查
+                    if (item == null) continue;
+
                     var contentRow = new TagBuilder("tr");
                     var ColumnTitle = new TagBuilder("td");
                     var ColumnContent = new TagBuilder("td");
 
-                    if (item.DefinitionList.Count() == 0)
+                    if (item.DefinitionList?.Count() == 0 || item.DefinitionList == null)
                     {
                         ColumnTitle.InnerHtml = TitleWordBreak(item.Title);
                         var content = string.IsNullOrEmpty(item.AttachedLink)?
-                            item.Content:
-                            item.Content.Replace("/link/",AttachedLink(item.AttachedName, item.AttachedLink));
+                            (item.Content ?? string.Empty):
+                            (item.Content?.Replace("/link/",AttachedLink(item.AttachedName, item.AttachedLink)) ?? string.Empty);
                          ColumnContent.InnerHtml =$"<p>{content}</p>";
                         contentRow.InnerHtml += ColumnTitle.ToString();
                         contentRow.InnerHtml += ColumnContent.ToString();
@@ -95,6 +105,10 @@ namespace OpenData.Helpers.UI.DefinitionTable
 
             private string TitleWordBreak(string title)
             {
+                // 加入 null 和空字串檢查
+                if (string.IsNullOrEmpty(title))
+                    return "<p></p>";
+
                 string breakContent = string.Empty;
                 if (title.Contains("&"))
                 {
@@ -125,24 +139,28 @@ namespace OpenData.Helpers.UI.DefinitionTable
 
             private string WirteSubDefinition(List<IStatDefinition> subItems)
             {
+                // 加入 null 檢查
+                if (subItems == null || !subItems.Any())
+                    return string.Empty;
+
                 string ColumnContent = string.Empty;
                 foreach (var item in subItems)
                 {
                     var pTag = new TagBuilder("p");
 
                     // 新增這裡的判斷邏輯，與上層一致
-                    var content = string.IsNullOrEmpty(item.AttachedLink)
-                        ? item.Content
-                        : item.Content.Replace("/link/", AttachedLink(item.AttachedName, item.AttachedLink));
+                    var content = string.IsNullOrEmpty(item?.AttachedLink)
+                        ? (item?.Content ?? string.Empty)
+                        : (item?.Content?.Replace("/link/", AttachedLink(item.AttachedName, item.AttachedLink)) ?? string.Empty);
 
                     pTag.InnerHtml = content;
                     ColumnContent += pTag.ToString();
 
                     // 若有更深層的子項目，遞迴處理
-                    if (item.DefinitionList.Count > 0)
+                    if (item?.DefinitionList?.Count > 0)
                         ColumnContent += WirteSubDefinition(item.DefinitionList);
                 }
-                return ColumnContent.ToString();
+                return ColumnContent;
             }
 
         }
