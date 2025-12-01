@@ -23,7 +23,7 @@ namespace IP_Web.Service.ReportBase
 
         public ReportDisplayService() : base(new ReportDisplay(), new ReportDisplayLog())
         {
-            GroupType = "OpenData,OpendataInstitutionalEvaluation";
+            GroupType = "OpenData";
         }
 
         public ReportDisplayService(string groupType) : base(new ReportDisplay(), new ReportDisplayLog())
