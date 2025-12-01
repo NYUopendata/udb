@@ -48,10 +48,13 @@ class DefinitionLoader:
         with open(json_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         
-        # 支援兩種格式
+        # 支援多種格式
         if "definitions" in data:
-            # Wrapper 格式
+            # 標準格式 (小寫)
             definitions = data["definitions"]
+        elif "Definitions" in data:
+            # 舊格式 (大寫)
+            definitions = data["Definitions"]
         elif isinstance(data, list):
             # Array 格式
             definitions = data
@@ -61,12 +64,20 @@ class DefinitionLoader:
         # 轉換為字串列表
         result = []
         for item in definitions:
-            # 支援兩種欄位名稱格式
-            # 格式 1: nodeTitle, nodeContent (DefinitionCollection 格式)
-            # 格式 2: title, content (簡化格式)
-            title = item.get("nodeTitle") or item.get("title", "")
-            content = item.get("nodeContent") or item.get("content", "")
-            result.append(f"{title}{content}")
+            # 支援多種欄位名稱格式
+            # 格式 1: title, content (標準格式)
+            # 格式 2: nodeTitle, nodeContent (DefinitionCollection 格式)
+            # 格式 3: Content (校務評鑑舊格式)
+            title = item.get("title") or item.get("nodeTitle", "")
+            content = item.get("content") or item.get("nodeContent") or item.get("Content", "")
+            
+            # 如果有 title，組合 title + content，否則只用 content
+            if title and content:
+                result.append(f"{title}{content}")
+            elif title:
+                result.append(title)
+            elif content:
+                result.append(content)
         
         return result
     
@@ -146,7 +157,6 @@ class ExcelGenerator:
             raise ValueError("definitions 不能為空")
         
         current_row = 1
-        data_initial_row = 0
         
         # CSV 格式不需要標題列
         if file_type != "csv":
@@ -165,7 +175,6 @@ class ExcelGenerator:
                 self.ws.cell(2, len(columns)).value = money_unit
             
             current_row = 3
-            data_initial_row = current_row
         
         # 建立表頭列
         for i, header in enumerate(headers[1:], start=1):
@@ -190,17 +199,13 @@ class ExcelGenerator:
                     cell.value = "●"
                     cell.font = Font(color=self._color_name_to_hex(str(value)))
                 else:
-                    cell.value = value
+                    # 所有資料都以文字格式儲存，保留前置零等格式
+                    cell.value = str(value) if value is not None else ""
+                    # 設定為文字格式
+                    cell.number_format = '@'
                 
                 # 設定邊框
                 self._apply_border(current_row, col_idx)
-                
-                # 設定數字格式
-                self._apply_number_format(
-                    cell, 
-                    value, 
-                    headers[col_idx] if col_idx < len(headers) else ""
-                )
             
             current_row += 1
         
@@ -211,9 +216,11 @@ class ExcelGenerator:
         self._set_column_widths(len(columns))
         
         # 建立統計說明
-        stats_row = len(data) + data_initial_row
-        if stats_row == data_initial_row:
-            # 無資料時顯示訊息
+        # 修正：統計說明應該在所有資料行之後
+        # current_row 現在指向下一行（資料結束後的第一行）
+        stats_row = current_row
+        if len(data) == 0:
+            # 無資料時顯示訊息  
             self.ws.merge_cells(
                 start_row=stats_row,
                 start_column=1,
@@ -236,14 +243,20 @@ class ExcelGenerator:
             output_path: 輸出路徑
             file_type: 檔案類型 (xlsx/csv)
         """
-        os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        
-        if file_type == "csv":
-            self._save_as_csv(output_path)
-        else:
-            self.wb.save(output_path)
-        
-        print(f"檔案已儲存: {output_path}")
+        try:
+            os.makedirs(os.path.dirname(output_path), exist_ok=True)
+            
+            if file_type == "csv":
+                self._save_as_csv(output_path)
+            else:
+                self.wb.save(output_path)
+            
+            print(f"檔案已儲存: {output_path}")
+        except Exception as e:
+            print(f"❌ 儲存檔案失敗: {e}")
+            import traceback
+            traceback.print_exc()
+            raise
     
     def _save_as_csv(self, output_path: str):
         """儲存為 CSV 格式"""
@@ -295,14 +308,35 @@ class ExcelGenerator:
         if value is None or value == "":
             return
         
+        # 處理 Decimal 類型
+        from decimal import Decimal
+        if isinstance(value, Decimal):
+            # 如果是整數，轉為 int
+            if value == int(value):
+                cell.value = int(value)
+                cell.number_format = '#,##0'
+                return
+            else:
+                cell.value = float(value)
+                cell.number_format = '#,##0.#####'
+                return
+        
         value_str = str(value)
         
         # 嘗試轉換為數字
         try:
             if '.' in value_str:
                 num_value = float(value_str.replace(',', ''))
+                # 檢查是否為整數值的小數
+                if num_value == int(num_value):
+                    cell.value = int(num_value)
+                    cell.number_format = '#,##0'
+                    return
             else:
                 num_value = int(value_str.replace(',', ''))
+                cell.value = num_value
+                cell.number_format = '#,##0'
+                return
             
             # 根據表頭決定格式
             if "千元" in header:
@@ -311,9 +345,6 @@ class ExcelGenerator:
                 cell.number_format = '#,##0.00###'
             elif "註冊率" in self.form_name:
                 cell.number_format = '#,##0.00###'
-            elif '.00' in value_str:
-                cell.value = int(num_value)
-                cell.number_format = '#,##0'
             else:
                 cell.number_format = '#,##0.#####'
         except (ValueError, TypeError):
