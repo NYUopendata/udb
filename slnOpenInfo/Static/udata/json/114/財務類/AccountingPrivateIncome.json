@@ -1,7 +1,7 @@
 {
     "report_id": "AccountingPrivateIncome",
     "report_name": "財2-6.私立學校各項收入情形-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

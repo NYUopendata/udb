@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityRegularTeacherYearRatio",
     "report_name": "教6.近3學年度專任教師數增減比率-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -31,7 +31,7 @@
             "seq": 4,
             "nodeType": 0,
             "title": "學校名稱：",
-            "content": "係指【學校校名】。"
+            "content": "係指【學校校名】，本表以最新學年學校名稱為主呈現。"
         },
         {
             "seq": 6,

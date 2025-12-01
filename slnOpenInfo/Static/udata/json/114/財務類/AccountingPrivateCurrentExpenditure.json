@@ -1,7 +1,7 @@
 {
-    "report_id": "AccountingPrivateCurrentExpenditure",
+    "report_id": "AccountingPrivateTestExpenditure",
     "report_name": "財2-7.私立學校各項經常支出情形-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
