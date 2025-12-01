@@ -29,6 +29,7 @@ namespace IP_Web.DataAccess.Heip
         public string TEACHING { get; set; }
         public string PERFORMANCE { get; set; }
         public string IMPROVEMENT { get; set; }
+        public string REMARK { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }
