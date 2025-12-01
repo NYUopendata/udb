@@ -1,7 +1,7 @@
 {
     "report_id": "StudbChineseDegreeSuspensionStatus",
     "report_name": "學13-3.日間學士班以下本國籍休學學生後續狀態-以「校(含學制班別)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
