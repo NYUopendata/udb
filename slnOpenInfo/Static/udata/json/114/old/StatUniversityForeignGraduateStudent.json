@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityForeignGraduateStudent",
     "report_name": "學3-6.境外畢業生數-以「校(含學制班別)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

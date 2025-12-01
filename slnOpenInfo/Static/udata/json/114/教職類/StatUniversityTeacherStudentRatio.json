@@ -1,7 +1,7 @@
 {
     "report_id": "StatUniversityTeacherStudentRatio",
     "report_name": "教5.日間學制生師比-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

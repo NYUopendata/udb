@@ -1,7 +1,7 @@
 {
     "report_id": "SirdCoursesAndRatio",
     "report_name": "校4.日間學士班以下學校課程授課人數及其比率-以「校(含學制班別)」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

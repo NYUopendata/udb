@@ -1,7 +1,7 @@
 {
     "report_id": "StatDropOutStudent",
     "report_name": "學14-1.退學人數-以「系(所)」統計#(110學年度以前)",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

@@ -1,7 +1,7 @@
 {
     "report_id": "SirdDirectorAndSupervisorList",
     "report_name": "校13.私立學校法人董事、監察人名單及其任期資訊-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

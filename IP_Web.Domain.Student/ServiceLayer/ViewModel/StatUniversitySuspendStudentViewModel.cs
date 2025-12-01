@@ -113,7 +113,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         /// <summary>
         /// 學期內新辦理休學人數-因論文
         /// </summary>
-        [Display(Name = "因論文")]
+        [Display(Name = "因論文撰寫")]
         [ColumnSequence(22)]
         public string DISSERTATION { get; set; }
 
