@@ -20,9 +20,8 @@ namespace OpenData.Controllers.Report
             IReportGroupService ReportGroups = new RptGeoupService();
 
             var openDataGroups = ReportGroups.GetReportGroupList("OpenData");
-            var evaluationGroups = ReportGroups.GetReportGroupList("OpendataInstitutionalEvaluation");
 
-            var mergedGroups = openDataGroups.Concat(evaluationGroups).ToList();
+            var mergedGroups = openDataGroups.Concat(openDataGroups).ToList();
 
             return View(mergedGroups);
         }
