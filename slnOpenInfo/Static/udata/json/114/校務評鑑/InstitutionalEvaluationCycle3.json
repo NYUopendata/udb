@@ -1,8 +1,8 @@
 {
     "report_id": "InstitutionalEvaluationCycle3",
     "report_name": "大學校院校務評鑑-第三週期(113至118學年度)評鑑結果",
-    "version": "Current",
-    "definitions": [
+    "version": "Test",
+   "definitions": [
         {
             "seq": 0,
             "nodeType": 0,

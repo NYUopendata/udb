@@ -1,7 +1,7 @@
 {
     "report_id": "StatSuspendStudent",
     "report_name": "學13-1.於學年底處於休學狀態之人數-以「系(所)」統計#(110學年度以前)",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,

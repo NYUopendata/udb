@@ -1,5 +1,7 @@
 {
-    "version": "Current",
+    "report_id": "SirdJointDualDegreeCase",
+    "report_name": "疑似多餘檔案確認後刪除",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
