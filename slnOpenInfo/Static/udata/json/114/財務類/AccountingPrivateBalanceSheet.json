@@ -1,7 +1,7 @@
 {
     "report_id": "AccountingPrivateBalanceSheet",
     "report_name": "財2-3.私立學校負債占總資產比率-以「校」統計",
-    "version": "Current",
+    "version": "Test",
     "definitions": [
         {
             "seq": 0,
@@ -28,7 +28,7 @@
             "seq": 3,
             "nodeType": 0,
             "title": "學校類別：",
-            "content": "係指【一般大學；技專校院】等分類。",
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。",
             "subDefinitions": []
         },
         {
@@ -39,9 +39,74 @@
             "subDefinitions": []
         },
         {
-            "seq": 16,
+            "seq": 5,
             "nodeType": 0,
-            "title": "資料來源 ：",
+            "title": "負債金額：",
+            "content": "係指【負債金額】，亦即負債總額扣除應付代管資產。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "總資產金額：",
+            "content": "係指【總資產金額】，亦即資產總額扣除代管資產淨額。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 7,
+            "nodeType": 0,
+            "title": "負債占總資產比率(%)：",
+            "content": "",
+            "subDefinitions": [
+                {
+                    "seq": 7.1,
+                    "nodeType": 1,
+                    "content": "1. 負債占總資產比率＝（負債總額－應付代管資產）／（資產總額－代管資產淨額）"
+                },
+                {
+                    "seq": 7.2,
+                    "nodeType": 1,
+                    "content": "2. 說明："
+                },
+                {
+                    "seq": 7.3,
+                    "nodeType": 1,
+                    "content": "(1) 負債占總資產比率是表示負債總額在資產總額中的比重，是測度學校總資產中由債權人提供資金比率的大小。其比率愈高，學校的財務結構愈不安全；比率愈小愈穩健。"
+                },
+                {
+                    "seq": 7.4,
+                    "nodeType": 1,
+                    "content": "(2) 因代管資產非屬學校財產，應付代管資產非屬學校負債，故予以扣除。"
+                }
+            ]
+        },
+        {
+            "seq": 8,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "",
+            "subDefinitions": [
+                {
+                    "seq": 8.1,
+                    "nodeType": 1,
+                    "content": "1. 本表細數之和與總數或略有出入，係四捨五入關係。"
+                },
+                {
+                    "seq": 8.2,
+                    "nodeType": 1,
+                    "content": "2. 本表之各項金額數據以新臺幣「千元」為統計單位。"
+                },
+                {
+                    "seq": 8.3,
+                    "nodeType": 1,
+                    "content": "3. 112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學等3校。"
+                }
+            ]
+        },
+        {
+            "seq": 9,
+            "nodeType": 0,
+            "title": "資料來源：",
             "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
             "subDefinitions": []
         }
