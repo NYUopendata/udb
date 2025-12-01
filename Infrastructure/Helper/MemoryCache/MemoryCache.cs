@@ -47,6 +47,26 @@ namespace Infrastructure.Helper.MemoryCache
                 HttpContext.Current.Cache.Remove(cacheID);
         }
 
+        public void ClearAll()
+        {
+            HttpContext.Current.ClearError();
+            var cache = HttpContext.Current.Cache;
+            var keys = new System.Collections.Generic.List<string>();
+            var enumerator = cache.GetEnumerator();
+            while (enumerator.MoveNext())
+            {
+                var key = enumerator.Key as string;
+                if (!string.IsNullOrEmpty(key))
+                {
+                    keys.Add(key);
+                }
+            }
+            foreach (var key in keys)
+            {
+                cache.Remove(key);
+            }
+        }
+
         /// <summary>
         /// Sql指令
         /// </summary>
