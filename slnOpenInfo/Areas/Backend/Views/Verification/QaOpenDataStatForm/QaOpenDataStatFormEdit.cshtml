@@ -187,14 +187,18 @@
             type: "POST",
             cache: true,
             traditional: true,
-            async: false,
+            async: true,
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+            },
+            error: function(xhr, status, error) {
+                console.log('分頁Ajax錯誤:', error, 'URL:', ajaxUrl);
             }
         });
     }
+    
     //顯示筆數Ajax
     function AjaxPageSize() {
         var PageSize = $("#PageSize").val();
@@ -218,7 +222,7 @@
                 handledropdown();
             }
         });
-        }
+    }
 
          //匯出
     function ExportFile(exportType) {
