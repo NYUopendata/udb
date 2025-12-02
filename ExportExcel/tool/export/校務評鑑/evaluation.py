@@ -1,40 +1,17 @@
 """
-校務評鑑報表生成工具 - 支援按學校匯出
+校務評鑑報表生成工具
 從資料庫查詢校務評鑑資料並匯出 Excel 檔案
 """
 
 import sys
 import os
+import re
 
-sys.path.insert(0, os.path.dirname(__file__))
+# 將父目錄加入路徑以使用共用模組
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from db_service import DatabaseConnection, DatabaseConfig, ReportDataService
 from excel_generator import ExcelGenerator, DefinitionLoader
-import re
-from datetime import datetime
-from evaluation import EVALUATION_REPORTS
-
-
-def get_export_path(config_dict: dict) -> str:
-    """
-    取得匯出路徑，並替換日期變數
-    
-    Args:
-        config_dict: 配置字典
-        
-    Returns:
-        實際的匯出路徑
-    """
-    export_base_path = config_dict.get('EXPORT_BASE_PATH', 'output')
-    
-    # 如果包含日期變數，則替換為當前日期
-    if '{yyyyMMdd}' in export_base_path:
-        current_date = datetime.now().strftime('%Y%m%d')
-        export_path = export_base_path.replace('{yyyyMMdd}', current_date)
-    else:
-        export_path = export_base_path
-        
-    return export_path
 
 
 def clean_filename(filename: str) -> str:
@@ -59,34 +36,12 @@ def clean_filename(filename: str) -> str:
     return filename
 
 
-def get_export_path(config_dict: dict) -> str:
-    """
-    取得匯出路徑，並替換日期變數
-    
-    Args:
-        config_dict: 配置字典
-        
-    Returns:
-        實際的匯出路徑
-    """
-    export_base_path = config_dict.get('EXPORT_BASE_PATH', 'output')
-    
-    # 如果包含日期變數，則替換為當前日期
-    if '{yyyyMMdd}' in export_base_path:
-        current_date = datetime.now().strftime('%Y%m%d')
-        export_path = export_base_path.replace('{yyyyMMdd}', current_date)
-    else:
-        export_path = export_base_path
-        
-    return export_path
-
-
 def load_config():
     """載入配置檔案"""
     config_dict = {}
     
-    # 載入 env 配置檔
-    env_file = "config.env"
+    # 載入 env 配置檔（從父目錄）
+    env_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config.env")
     if os.path.exists(env_file):
         print(f"📋 載入配置檔案: {env_file}")
         with open(env_file, 'r', encoding='utf-8') as f:
@@ -153,49 +108,6 @@ def load_ip_db_config(app_config):
         username=app_config.get('DATABASE_USERNAME', ''),
         password=app_config.get('DATABASE_PASSWORD', '')
     )
-
-
-def get_university_list():
-    """
-    取得學校清單
-    
-    Returns:
-        學校清單（包含 UNIVERSITY_ID, UNIVERSITY_NAME）
-    """
-    print("📋 步驟 0: 查詢學校清單...")
-    
-    app_config = load_config()
-    config = load_db_config(app_config)
-    if not config:
-        return None
-    
-    try:
-        with DatabaseConnection(config) as db:
-            # 查詢所有類型的學校（一般大學 + 技專校院）
-            query = """
-            SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            FROM (
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME  
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW
-            ) AS ALL_UNIVERSITIES
-            GROUP BY UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            ORDER BY UNIVERSITY_ID
-            """
-            
-            results = db.execute_query(query)
-            print(f"   找到 {len(results)} 所學校")
-            
-            return results
-            
-    except Exception as e:
-        print(f"❌ 查詢學校清單失敗: {e}")
-        return None
 
 
 def get_report_headers_from_db(report_id: str, app_config):
@@ -294,6 +206,39 @@ def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, univer
     return results
 
 
+def get_university_list():
+    """
+    取得學校清單
+    
+    Returns:
+        學校清單（包含 UNIVERSITY_ID, UNIVERSITY_NAME）
+    """
+    print("📋 步驟 0: 查詢學校清單...")
+    
+    app_config = load_config()
+    config = load_db_config(app_config)
+    if not config:
+        return None
+    
+    try:
+        with DatabaseConnection(config) as db:
+            query = """
+            SELECT UNIVERSITY_ID, UNIVERSITY_NAME
+            FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
+            GROUP BY UNIVERSITY_ID, UNIVERSITY_NAME
+            ORDER BY UNIVERSITY_ID
+            """
+            
+            results = db.execute_query(query)
+            print(f"   找到 {len(results)} 所學校")
+            
+            return results
+            
+    except Exception as e:
+        print(f"❌ 查詢學校清單失敗: {e}")
+        return None
+
+
 # 校務評鑑報表定義
 EVALUATION_REPORTS = {
     'InstitutionalEvaluationCycle1': {
@@ -324,6 +269,23 @@ EVALUATION_REPORTS = {
 }
 
 
+def load_config():
+    """載入配置檔案"""
+    config_dict = {}
+    
+    # 載入 env 配置檔（從父目錄）
+    env_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config.env")
+    if os.path.exists(env_file):
+        with open(env_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#') and '=' in line:
+                    key, value = line.split('=', 1)
+                    config_dict[key] = value
+    
+    return config_dict
+
+
 def get_evaluation_json_path(report_id: str, config: dict = None):
     """
     取得校務評鑑 JSON 檔案路徑
@@ -347,28 +309,20 @@ def get_evaluation_json_path(report_id: str, config: dict = None):
     return os.path.join(os.path.dirname(__file__), json_dir, json_filename)
 
 
-def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = None, university_id: str = None):
+def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = "output", university_id: str = None):
     """
     生成校務評鑑報表
     
     Args:
         report_id: 報表 ID
         limit: 查詢資料筆數限制
-        output_dir: 輸出目錄（如果為None則使用配置的網路路徑）
+        output_dir: 輸出目錄
         university_id: 學校ID（可選）
     """
     print("=" * 80)
-    if university_id:
-        print(f"  校務評鑑報表生成 - {report_id} (學校: {university_id})")
-    else:
-        print(f"  校務評鑑報表生成 - {report_id}")
+    print(f"  校務評鑑報表生成 - {report_id}")
     print("=" * 80)
     print()
-    
-    # 如果沒有指定輸出目錄，使用配置的網路路徑
-    if output_dir is None:
-        app_config = load_config()
-        output_dir = get_export_path(app_config)
     
     # 1. 檢查報表定義
     if report_id not in EVALUATION_REPORTS:
@@ -538,7 +492,7 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
             clean_report_name = clean_filename(report_info['name'])
             output_filename = f"{clean_report_name}.xlsx"
         else:
-            # 使用中文報表名稱作為檔名  
+            # 使用中文報表名稱作為檔名
             clean_report_name = clean_filename(report_info['name'])
             output_filename = f"{clean_report_name}.xlsx"
             
@@ -559,8 +513,6 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
     print("=" * 80)
     print()
     print(f"📋 報表名稱: {report_info['name']}")
-    if university_id:
-        print(f"🏠 學校ID: {university_id}")
     print(f"📊 表頭欄位: {len(columns)} 個")
     print(f"📦 資料筆數: {len(data)} 筆")
     print(f"📝 統計說明: {len(definitions)} 條")
@@ -568,26 +520,17 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
     print()
 
 
-def generate_all_evaluation_reports(limit: int = 1000, output_dir: str = None):
+def generate_all_evaluation_reports(limit: int = 1000, output_dir: str = "output"):
     """
-    生成所有校務評鑑報表（不分學校的統合報表）
+    生成所有校務評鑑報表
     
     Args:
         limit: 查詢資料筆數限制
-        output_dir: 輸出目錄（如果為None則使用配置的網路路徑 + AllReports）
+        output_dir: 輸出目錄
     """
     print("=" * 80)
     print("  批量生成所有校務評鑑報表")
     print("=" * 80)
-    print()
-    
-    # 如果沒有指定輸出目錄，使用配置的網路路徑 + AllReports
-    if output_dir is None:
-        app_config = load_config()
-        base_path = get_export_path(app_config)
-        output_dir = os.path.join(base_path, "AllReports")
-    
-    print(f"📁 統合報表匯出路徑: {output_dir}")
     print()
     
     for report_id, info in EVALUATION_REPORTS.items():
@@ -601,24 +544,19 @@ def generate_all_evaluation_reports(limit: int = 1000, output_dir: str = None):
     print("🎉 所有報表處理完成！")
 
 
-def generate_university_reports(university_id: str, limit: int = 1000, base_output_dir: str = None):
+def generate_university_reports(university_id: str, limit: int = 1000, base_output_dir: str = "output"):
     """
     生成單學校所有校務評鑑報表
     
     Args:
         university_id: 學校ID
         limit: 查詢資料筆數限制  
-        base_output_dir: 基本輸出目錄（如果為None則使用配置的網路路徑）
+        base_output_dir: 基本輸出目錄
     """
     print("=" * 80)
     print(f"  生成學校 {university_id} 的所有校務評鑑報表")
     print("=" * 80)
     print()
-    
-    # 如果沒有指定輸出目錄，使用配置的網路路徑
-    if base_output_dir is None:
-        app_config = load_config()
-        base_output_dir = get_export_path(app_config)
     
     # 先查詢學校名稱
     universities = get_university_list()
@@ -632,40 +570,20 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
         return
     
     university_name = university_info['UNIVERSITY_NAME']
-    university_type = university_info['UNIVERSITY_TYPE_NAME']
     folder_name = f"{university_id}-{university_name}"
     university_output_dir = os.path.join(base_output_dir, folder_name)
     
     print(f"🏠 學校: {university_name}")
-    print(f"🏫 學校類型: {university_type}")
     print(f"📁 輸出目錄: {university_output_dir}")
     print()
     
     # 建立目錄
     os.makedirs(university_output_dir, exist_ok=True)
     
-    # 根據學校類型決定要匯出的報表
-    if '技專校院' in university_type or '科技大學' in university_name or '技術學院' in university_name:
-        # 技專校院只匯出技專相關報表
-        reports_to_process = {
-            k: v for k, v in EVALUATION_REPORTS.items() 
-            if k.startswith('InstitutionalEvaluationCycleTech')
-        }
-        print(f"🏫 技專校院 - 匯出技專相關報表: {list(reports_to_process.keys())}")
-    else:
-        # 一般大學匯出一般大學相關報表
-        reports_to_process = {
-            k: v for k, v in EVALUATION_REPORTS.items() 
-            if not k.startswith('InstitutionalEvaluationCycleTech')
-        }
-        print(f"🏫 一般大學 - 匯出一般大學相關報表: {list(reports_to_process.keys())}")
-    
-    print()
-    
     success_count = 0
-    total_count = len(reports_to_process)
+    total_count = len(EVALUATION_REPORTS)
     
-    for report_id, info in reports_to_process.items():
+    for report_id, info in EVALUATION_REPORTS.items():
         print(f"🔄 正在處理: {report_id} - {info['name']}")
         try:
             generate_evaluation_report(report_id, limit, university_output_dir, university_id)
@@ -684,25 +602,17 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     print()
 
 
-def generate_all_university_reports(limit: int = 1000, base_output_dir: str = None):
+def generate_all_university_reports(limit: int = 1000, base_output_dir: str = "output"):
     """
     生成所有學校的校務評鑑報表
     
     Args:
         limit: 查詢資料筆數限制
-        base_output_dir: 基本輸出目錄（如果為None則使用配置的網路路徑）
+        base_output_dir: 基本輸出目錄
     """
     print("=" * 80)
     print("  批量生成所有學校的校務評鑑報表")
     print("=" * 80)
-    print()
-    
-    # 如果沒有指定輸出目錄，使用配置的網路路徑
-    if base_output_dir is None:
-        app_config = load_config()
-        base_output_dir = get_export_path(app_config)
-    
-    print(f"📁 匯出基礎路徑: {base_output_dir}")
     print()
     
     # 取得學校清單
@@ -745,56 +655,24 @@ def main():
         print("校務評鑑報表生成工具")
         print()
         print("使用方式:")
-        print("  python evaluation.py [report_id] [limit]                    # 生成單個報表")
-        print("  python evaluation.py all [limit]                            # 生成所有報表")
-        print("  python evaluation.py university [university_id] [limit]     # 生成單學校所有報表")
-        print("  python evaluation.py all_universities [limit]              # 生成所有學校報表")
-        print("  python evaluation.py list_universities                     # 顯示學校清單")
+        print("  python evaluation.py [報表ID] [筆數]")
+        print("  python evaluation.py all [筆數]        # 生成所有報表")
         print()
         print("範例:")
-        print("  python evaluation.py InstitutionalEvaluationCycle1")
-        print("  python evaluation.py all 500")
-        print("  python evaluation.py university 0001 100")
-        print("  python evaluation.py all_universities")
-        print("  python evaluation.py list_universities")
+        print("  python evaluation.py InstitutionalEvaluationCycleTech2")
+        print("  python evaluation.py InstitutionalEvaluationCycle1 500")
+        print("  python evaluation.py all")
         print()
         print("可用報表:")
         for report_id, info in EVALUATION_REPORTS.items():
             print(f"  {report_id}: {info['name']}")
         return
     
-    command = sys.argv[1]
-    
-    if command == "all":
+    if sys.argv[1] == "all":
         limit = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
         generate_all_evaluation_reports(limit)
-        
-    elif command == "university":
-        if len(sys.argv) < 3:
-            print("❌ 請指定學校ID")
-            print("使用: python evaluation.py university [university_id] [limit]")
-            return
-        
-        university_id = sys.argv[2]
-        limit = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
-        generate_university_reports(university_id, limit)
-        
-    elif command == "all_universities":
-        limit = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
-        generate_all_university_reports(limit)
-        
-    elif command == "list_universities":
-        universities = get_university_list()
-        if universities:
-            print("學校清單:")
-            for university in universities:
-                print(f"  {university['UNIVERSITY_ID']}: {university['UNIVERSITY_NAME']}")
-        else:
-            print("❌ 無法取得學校清單")
-            
     else:
-        # 單個報表
-        report_id = command
+        report_id = sys.argv[1]
         limit = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
         generate_evaluation_report(report_id, limit)
 

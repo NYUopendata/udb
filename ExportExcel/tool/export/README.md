@@ -1,40 +1,54 @@
-# 校務評鑑報表匯出工具
+# 報表匯出工具集
 
-本工具用於從資料庫查詢校務評鑑資料並匯出為 Excel 檔案，支援按學校分類匯出和統合報表匯出。
+本工具集用於從資料庫查詢各類報表資料並匯出為 Excel 檔案。提供模組化設計，支援多種報表類型。
+
+## 工具架構
+
+### 核心共用模組
+- **db_service.py**：資料庫連接和查詢服務
+- **excel_generator.py**：Excel 檔案生成器
+- **config.env**：統一配置檔案
+
+### 報表類別
+
+#### 📊 校務評鑑報表 (`校務評鑑/`)
+支援一般大學和技專校院的校務評鑑報表匯出
+- 按學校類型智能匯出
+- 動態表頭對應
+- 支援統合和分校匯出
+
+#### 🔧 其他報表類型
+（可擴展其他報表類別）
 
 ## 功能特色
 
-- 🏫 **按學校類型智能匯出**：自動識別一般大學和技專校院，匯出對應的評鑑報表
+- 🏗️ **模組化設計**：核心功能共用，報表類型分離
 - 📊 **動態表頭對應**：從 `SBR_REPORT_DISPLAY_FORM` 資料表動態載入表頭定義
 - 🗂️ **中文檔名**：使用中文報表名稱作為檔案名稱，清楚易讀
 - 🌐 **網路路徑匯出**：支援匯出到指定的網路共享路徑
 - 📅 **日期自動化**：路徑中的日期變數 `{yyyyMMdd}` 自動替換為當前日期
 - 📈 **統計說明整合**：自動載入並加入統計說明到 Excel 檔案
 
-## 支援的評鑑報表
-
-### 一般大學（3張報表）
-- **大學校院校務評鑑第一週期(100年)認可結果**
-- **大學校院校務評鑑第二週期(106至107年)認可結果**
-- **大學校院校務評鑑第三週期(112至114年)評鑑認可結果**
-
-### 技專校院（2張報表）
-- **技專校院校務評鑑新週期-第一週期(108至112學年度)評鑑結果**
-- **技專校院校務評鑑新週期-第二週期(113至117學年度)評鑑結果**
-
 ## 檔案結構
 
 ```
-evaluation_university.py    # 主程式：按學校匯出校務評鑑報表
-evaluation.py               # 原始程式：統合校務評鑑報表匯出
-config.env                  # 配置檔案
-db_service.py               # 資料庫服務
-excel_generator.py          # Excel 生成器
+db_service.py               # 資料庫連接和查詢服務（共用）
+excel_generator.py          # Excel 檔案生成器（共用）
+config.env                  # 統一配置檔案
+test_excel.py              # 測試檔案
+check_tech_reports.py      # 檢查工具
+
+校務評鑑/                   # 校務評鑑報表專用
+├── evaluation_university.py    # 按學校匯出校務評鑑報表
+├── evaluation.py               # 統合校務評鑑報表匯出
+└── README.md                   # 校務評鑑專用說明
+
+[其他報表類別]/             # 未來可擴展的其他報表類型
 ```
 
 ## 配置設定
 
-在 `config.env` 中設定：
+在 `config.env` 中設定共用配置：
 
 ```env
 # 資料庫配置
@@ -50,54 +64,102 @@ EXPORT_BASE_PATH=\\140.125.180.162\OpenInfo\03_每年檢核用\{yyyyMMdd}\loyc\v
 # JSON 統計說明檔案路徑
 JSON_BASE_PATH=../../../slnOpenInfo/Static/udata/json
 ACADEMIC_YEAR=114
-EVALUATION_CATEGORY=校務評鑑
 ```
 
-## 使用方法
+## 使用各類報表工具
 
-### 1. 匯出特定學校的報表
+### 校務評鑑報表
+請參考 `校務評鑑/README.md` 詳細說明
 
 ```bash
-# 匯出國立政治大學的所有校務評鑑報表（限制10筆資料）
+# 進入校務評鑑目錄
+cd 校務評鑑
+
+# 匯出特定學校的校務評鑑報表
 python evaluation_university.py university 0001 10
 
-# 匯出國立臺灣科技大學的技專校院報表（限制5筆資料）
-python evaluation_university.py university 0022 5
-```
-
-### 2. 匯出所有學校的報表
-
-```bash
-# 匯出所有學校的校務評鑑報表（每種報表限制100筆資料）
+# 匯出所有學校的校務評鑑報表
 python evaluation_university.py all_universities 100
 ```
 
-### 3. 匯出統合報表（不分學校）
+## 共用模組說明
 
-```bash
-# 匯出所有校務評鑑統合報表（每種報表限制50筆資料）
-python evaluation_university.py all 50
+### DatabaseConnection & DatabaseConfig
+```python
+from db_service import DatabaseConnection, DatabaseConfig
+
+# 建立資料庫配置
+config = DatabaseConfig(
+    server='140.125.243.100',
+    database='HEIP_114_PRODUCTION',
+    username='loyc',
+    password='qwer%TGB'
+)
+
+# 使用資料庫連接
+with DatabaseConnection(config) as db:
+    results = db.execute_query("SELECT * FROM table_name")
 ```
 
-## 輸出目錄結構
+### ExcelGenerator
+```python
+from excel_generator import ExcelGenerator, DefinitionLoader
 
-### 按學校匯出
-```
-\\140.125.180.162\OpenInfo\03_每年檢核用\20251128\loyc\v1\
-├── 0001-國立政治大學\
-│   ├── 大學校院校務評鑑第一週期(100年)認可結果.xlsx
-│   ├── 大學校院校務評鑑第二週期(106至107年)認可結果.xlsx
-│   └── 大學校院校務評鑑第三週期(112至114年)評鑑認可結果.xlsx
-├── 0022-國立臺灣科技大學\
-│   ├── 技專校院校務評鑑新週期-第一週期(108至112學年度)評鑑結果.xlsx
-│   └── 技專校院校務評鑑新週期-第二週期(113至117學年度)評鑑結果.xlsx
-└── ...
+# 建立 Excel 生成器
+generator = ExcelGenerator("報表名稱")
+
+# 生成 Excel 檔案
+wb = generator.generate_excel(
+    data=data,
+    headers=headers,
+    columns=columns,
+    definitions=definitions,
+    file_type="xlsx",
+    money_unit=""
+)
+
+# 儲存檔案
+generator.save("output.xlsx")
 ```
 
-### 統合報表
+## 新增其他報表類型
+
+1. 在主目錄建立新的報表類別資料夾
+2. 複製校務評鑑的程式架構
+3. 修改報表定義和資料來源
+4. 更新該類別的 README.md
+5. 使用共用的 db_service 和 excel_generator
+
+## 注意事項
+
+1. **模組化設計**：各報表類型獨立在自己的資料夾中，使用共用的核心模組
+2. **路徑引用**：子資料夾中的程式會自動引用父目錄的共用模組和配置檔案
+3. **配置統一**：所有報表類型共用一個 `config.env` 配置檔案
+4. **擴展性**：可以輕鬆新增其他報表類型而不影響現有功能
+
+## 開發指南
+
+### 新增報表類型步驟：
+1. 建立新的報表類別資料夾（例如：`學生報表/`）
+2. 複製校務評鑑的檔案架構作為範本
+3. 修改報表定義、資料來源和查詢邏輯
+4. 更新該類別的 README.md 說明
+5. 在檔案開頭正確設定路徑以使用共用模組：
+   ```python
+   # 將父目錄加入路徑以使用共用模組
+   sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+   
+   from db_service import DatabaseConnection, DatabaseConfig
+   from excel_generator import ExcelGenerator
+   ```
+
+### 共用配置檔案引用：
+```python
+# 引用父目錄的 config.env
+env_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config.env")
 ```
-\\140.125.180.162\OpenInfo\03_每年檢核用\20251128\loyc\v1\AllReports\
-├── 大學校院校務評鑑第一週期(100年)認可結果.xlsx
+
+這樣的架構確保了代碼的模組化、可維護性和擴展性。
 ├── 大學校院校務評鑑第二週期(106至107年)認可結果.xlsx
 ├── 大學校院校務評鑑第三週期(112至114年)評鑑認可結果.xlsx
 ├── 技專校院校務評鑑新週期-第一週期(108至112學年度)評鑑結果.xlsx
