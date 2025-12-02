@@ -170,7 +170,7 @@
         function AjaxPaging(page) {
         page = page.split("&");
             var pageSize = $("#PageSize").val();
-            var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/PartialRead';
+            var ajaxUrl = '@Url.Action("PartialRead", Model.Entity.REPORT_ID, new { Area = "" })';
             
             $.ajax({
                 //url:'/DetailReportList/學生類/StatStudent/Page',
@@ -183,18 +183,22 @@
             type: "POST",
             cache: true,
             traditional: true,
-            async: false,
+            async: true,
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+            },
+            error: function(xhr, status, error) {
+                console.log('分頁Ajax錯誤:', error, 'URL:', ajaxUrl);
             }
         });
     }
+    
     //顯示筆數Ajax
     function AjaxPageSize() {
         var PageSize = $("#PageSize").val();
-        var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Read';
+        var ajaxUrl = '@Url.Action("Read", Model.Entity.REPORT_ID, new { Area = "" })';
         
         $.ajax({
             url: ajaxUrl,
@@ -213,13 +217,13 @@
                 handledropdown();
             }
         });
-        }
+    }
 
          //匯出
     function ExportFile(exportType) {
         $('#DataProcessModal').modal('show');
         
-        var exportUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Export';
+        var exportUrl = '@Url.Action("Export", Model.Entity.REPORT_ID, new { Area = "" })';
         
         $.ajax({
             url: exportUrl,
@@ -236,9 +240,7 @@
                     if (data.fileResult == false)
                         $('#ExportNoData').modal('show');
                     //use window.location.href for redirect to download action for download the file
-                    var downloadUrl = "/Backend/" + "@Model.Entity.REPORT_ID" + "/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
-                    
-                    window.location.href = downloadUrl;
+                    window.location.href = "@Url.RouteUrl(new { Controller = Model.Entity.REPORT_ID, Action = "Download", Area = "" })?fileGuid=" + data.handle + "&filename=" + data.fileName;
 
                 }
                 //+ '&filename=' + response.FileName;
