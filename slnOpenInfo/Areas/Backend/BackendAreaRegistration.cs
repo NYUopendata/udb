@@ -25,7 +25,12 @@ namespace OpenData.Areas.Backend
                     "OpenData.Areas.Backend.Controllers.System",
                     "OpenData.Areas.Backend.Controllers.ReportBaseSet",
                     "OpenData.Areas.Backend.Controllers",
-                    "OpenData.Controllers.ReportBase"
+                    "OpenData.Controllers.ReportBase",
+                    "OpenData.Controllers.Report.Student", 
+                    "OpenData.Controllers.Report.Teacher", 
+                    "OpenData.Controllers.Report.School", 
+                    "OpenData.Controllers.Report.Research", 
+                    "OpenData.Controllers.Report.Finance"
                 }
             );
 
@@ -52,7 +57,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/Export",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, 
                 constraints: new { action = "(Export)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.ReportBase" }
             );
 
             ///表冊下載
@@ -61,7 +66,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/Download",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, 
                 constraints: new { action = "(Download)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.ReportBase" }
             );
         }
     }
