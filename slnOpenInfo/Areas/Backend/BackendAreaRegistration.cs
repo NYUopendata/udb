@@ -14,53 +14,55 @@ namespace OpenData.Areas.Backend
 
         public override void RegisterArea(AreaRegistrationContext context) 
         {
-            // 最具體的路由要放在前面 - Report Controllers的各種Action
+            // Backend默認路由 - 必須放在最前面
+            context.MapRoute(
+                "Backend_default",
+                "Backend/{controller}/{action}/{id}",
+                new { action = "Index", id = UrlParameter.Optional },
+                namespaces: new[] { 
+                    "OpenData.Areas.Backend.Controllers.Verification",
+                    "OpenData.Areas.Backend.Controllers.Account", 
+                    "OpenData.Areas.Backend.Controllers.System",
+                    "OpenData.Areas.Backend.Controllers.ReportBaseSet",
+                    "OpenData.Areas.Backend.Controllers",
+                    "OpenData.Controllers.ReportBase"
+                }
+            );
+
+            // Report Controllers的特殊路由
             context.MapRoute(
                 "AuditReportPaging",
                 "Backend/{controller}/Read",
-                new { action = "Read", id = UrlParameter.Optional }
-                , constraints: new{action = "(Read)" }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
-
+                new { action = "Read", id = UrlParameter.Optional },
+                constraints: new{action = "(Read)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
             );
 
             context.MapRoute(
                 "AuditReportPartialPaging",
                 "Backend/{controller}/PartialRead",
-                new { action = "PartialRead", id = UrlParameter.Optional }
-                , constraints: new{action = "(PartialRead)" }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
-
+                new { action = "PartialRead", id = UrlParameter.Optional },
+                constraints: new{action = "(PartialRead)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
             );
 
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportExport",
                 url: "Backend/{controller}/Export",
-                defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
-                {
-                    action = "(Export)"
-                }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+                defaults: new { action = "Export", id = UrlParameter.Optional }, 
+                constraints: new { action = "(Export)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
+            );
 
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportDownloadFile",
                 url: "Backend/{controller}/Download",
-                defaults: new { action = "Download", id = UrlParameter.Optional }, constraints: new
-                {
-                    action = "(Download)"
-                }
-                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
-
-            // Backend默認路由 - 放在最後
-            context.MapRoute(
-                "Backend_default",
-                "Backend/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }
-
+                defaults: new { action = "Download", id = UrlParameter.Optional }, 
+                constraints: new { action = "(Download)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
             );
-
         }
     }
 }
