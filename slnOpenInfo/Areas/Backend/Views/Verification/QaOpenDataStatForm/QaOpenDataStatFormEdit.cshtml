@@ -130,7 +130,9 @@
     <script type="text/javascript">
         $(function () {
             $.ajaxSetup({ cache: false });
-            alert('當前頁面完整路徑: ' + window.location.href);
+            //alert('當前頁面完整路徑: ' + window.location.href);
+            var readUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Read';
+          //  alert('Read 完整路徑: ' + window.location.protocol + '//' + window.location.host + readUrl);
             handledropdown();
             //handlebutton();
         });
@@ -171,8 +173,8 @@
         function AjaxPaging(page) {
         page = page.split("&");
             var pageSize = $("#PageSize").val();
-            var ajaxUrl = '/Backend/StatGraduateStudent/PartialRead';
-            alert('AjaxPaging 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
+            var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/PartialRead';
+            //alert('AjaxPaging 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
             
             $.ajax({
                 //url:'/DetailReportList/學生類/StatStudent/Page',
@@ -196,8 +198,8 @@
     //顯示筆數Ajax
     function AjaxPageSize() {
         var PageSize = $("#PageSize").val();
-        var ajaxUrl = '/Backend/StatGraduateStudent/Read';
-        alert('AjaxPageSize 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
+        var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Read';
+        //alert('AjaxPageSize 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
         
         $.ajax({
             url: ajaxUrl,
@@ -222,8 +224,8 @@
     function ExportFile(exportType) {
         $('#DataProcessModal').modal('show');
         
-        var exportUrl = '/Backend/StatGraduateStudent/Export';
-        alert('Export 完整路徑: ' + window.location.protocol + '//' + window.location.host + exportUrl);
+        var exportUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Export';
+        //alert('Export 完整路徑: ' + window.location.protocol + '//' + window.location.host + exportUrl);
         
         $.ajax({
             url: exportUrl,
@@ -236,13 +238,13 @@
             async: true,
             success: function (data) {
                 //執行
-                alert('Export 回傳資料: ' + JSON.stringify(data));
+                //alert('Export 回傳資料: ' + JSON.stringify(data));
                 if (data.handle != "") {
                     if (data.fileResult == false)
                         $('#ExportNoData').modal('show');
                     //use window.location.href for redirect to download action for download the file
-                    var downloadUrl = "/Backend/StatGraduateStudent/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
-                    alert('Download 完整路徑: ' + window.location.protocol + '//' + window.location.host + downloadUrl);
+                    var downloadUrl = "/Backend/" + "@Model.Entity.REPORT_ID" + "/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                    //alert('Download 完整路徑: ' + window.location.protocol + '//' + window.location.host + downloadUrl);
                     window.location.href = downloadUrl;
 
                 }
