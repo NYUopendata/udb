@@ -14,6 +14,7 @@ namespace OpenData.Areas.Backend
 
         public override void RegisterArea(AreaRegistrationContext context) 
         {
+            // 最具體的路由要放在前面 - Report Controllers的各種Action
             context.MapRoute(
                 "Backend_default",
                 "Backend/{controller}/{action}/{id}",
@@ -68,7 +69,7 @@ namespace OpenData.Areas.Backend
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportExport",
-                url: "{controller}/Export",
+                url: "Backend/{controller}/Export",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
                 {
                     action = "(Export)"
@@ -78,7 +79,7 @@ namespace OpenData.Areas.Backend
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportDownloadFile",
-                url: "{controller}/Download",
+                url: "Backend/{controller}/Download",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, constraints: new
                 {
                     action = "(Download)"
