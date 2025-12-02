@@ -305,5 +305,21 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             else
                 return Content($"{user}查無ORGAN_ID學校對應ID:{universityId},煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
         }
+
+        /// <summary>
+        /// 代理方法：轉發到前台Report Controllers的Read方法
+        /// </summary>
+        public ActionResult ProxyReportRead(string reportId, string filterParameters)
+        {
+            // 使用完整路徑強制調用Backend路由
+            var url = $"/Backend/{reportId}/Read";
+            
+            // 這裡可以使用HttpClient或其他方式來調用前台Controller
+            // 或者直接返回一個包含iframe的View來載入前台內容
+            var iframeUrl = $"/Backend/{reportId}/Read?FilterParameters={filterParameters}";
+            ViewBag.IframeUrl = iframeUrl;
+            
+            return PartialView("_ProxyReportRead");
+        }
     }
 }

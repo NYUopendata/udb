@@ -14,18 +14,21 @@ namespace OpenData.Areas.Backend
 
         public override void RegisterArea(AreaRegistrationContext context) 
         {
+            // 最具體的路由要放在前面 - Report Controllers的各種Action
             context.MapRoute(
-                "Backend_default",
-                "Backend/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }
+                "AuditReportPaging",
+                "Backend/{controller}/Read",
+                new { action = "Read", id = UrlParameter.Optional }
+                , constraints: new{action = "(Read)" }
+                , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
 
             );
 
             context.MapRoute(
-                "AuditReportPaging",
-                "{controller}/Read",
-                new { action = "Read", id = UrlParameter.Optional }
-                , constraints: new{action = "(Read)" }
+                "AuditReportPartialPaging",
+                "Backend/{controller}/PartialRead",
+                new { action = "PartialRead", id = UrlParameter.Optional }
+                , constraints: new{action = "(PartialRead)" }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" }
 
             );
@@ -33,7 +36,7 @@ namespace OpenData.Areas.Backend
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportExport",
-                url: "{controller}/Export",
+                url: "Backend/{controller}/Export",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
                 {
                     action = "(Export)"
@@ -43,12 +46,20 @@ namespace OpenData.Areas.Backend
             ///表冊下載
             context.MapRoute(
                 name: "AuditReportDownloadFile",
-                url: "{controller}/Download",
+                url: "Backend/{controller}/Download",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, constraints: new
                 {
                     action = "(Download)"
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance" });
+
+            // Backend默認路由 - 放在最後
+            context.MapRoute(
+                "Backend_default",
+                "Backend/{controller}/{action}/{id}",
+                new { action = "Index", id = UrlParameter.Optional }
+
+            );
 
         }
     }
