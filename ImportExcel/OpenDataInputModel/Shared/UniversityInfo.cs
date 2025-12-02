@@ -37,7 +37,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 
         public static UniversityInfo FromString(string id, IUniversityQueryService universityQuery)
         {
-            var info = universityQuery.Find(id.PadLeft(4, '0'));
+            var info = universityQuery.Find(id.PadLeft(4, '0'),false);
             if (info == null)
             {
                 return NoUniversity();
