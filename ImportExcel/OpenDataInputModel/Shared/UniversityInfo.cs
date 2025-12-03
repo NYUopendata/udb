@@ -19,11 +19,12 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public string Key => _key;
         private string _key;
         public bool Old { get; private set; }
+        public string State { get; private set; }
 
         protected UniversityInfo()
         { }
 
-        internal UniversityInfo(string build, string type, string key, string id, string name, bool old)
+        internal UniversityInfo(string build, string type, string key, string id, string name, bool old, string state)
         {
             BuildType = build;
             EducationSystem = type;
@@ -31,18 +32,29 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Id = id;
             Name = name;
             Old = old;
+            State = state;
         }
 
         public void UpdateName(string name) => Name = name;
 
         public static UniversityInfo FromString(string id, IUniversityQueryService universityQuery)
         {
-            var info = universityQuery.Find(id.PadLeft(4, '0'));
+            var info = universityQuery.Find(id.PadLeft(4, '0'), false);
             if (info == null)
             {
                 return NoUniversity();
             }
-            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld);
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld, info.State);
+        }
+
+        // Allow passing the result of IUniversityQueryService.Find directly
+        public static UniversityInfo FromString(UniversityViewModel info)
+        {
+            if (info == null)
+            {
+                return NoUniversity();
+            }
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld, info.State);
         }
 
         public IEnumerable<IErrorResult> Validate()
