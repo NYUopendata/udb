@@ -151,12 +151,12 @@ namespace OpenData
             routes.MapRoute(
                 name: "ReportFilter",
                 url: "udata/DetailReportList/{RptType}/{controller}/Filter",
-                defaults: new { action = "Filter", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
+                defaults: new { action = "Filter", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
             ///表冊分頁
             routes.MapRoute(
                 name: "ReportPaging",
                 url: "udata/DetailReportList/{RptType}/{controller}/Page",
-                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
+                defaults: new { action = "Read", id = UrlParameter.Optional }, constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)" }, namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
             ///表冊下載
             routes.MapRoute(
@@ -164,7 +164,7 @@ namespace OpenData
                 url: "udata/DetailReportList/{RptType}/{controller}/Export",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, constraints: new
                 {
-                    RptType = "(學生類|教職類|校務類|研究類|財務類)"
+                    RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)"
                     ,
                     action = "(Export)"
                 }
