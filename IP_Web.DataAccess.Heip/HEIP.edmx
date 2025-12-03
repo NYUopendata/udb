@@ -124,7 +124,6 @@
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ISCED_F_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ISCED_F_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="LEVEL" Type="hierarchyid" Nullable="false" />
           <Property Name="ISCED_CURRENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PARENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PATH" Type="nvarchar" MaxLength="50" />
@@ -804,7 +803,6 @@
           <Property Name="RPT_SEQ" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ISCED_F_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="ISCED_F_SERIAL_KEY" Type="int" Nullable="false" />
-          <Property Name="LEVEL" Type="hierarchyid" />
           <Property Name="ISCED_CURRENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PARENT_ID" Type="nvarchar" MaxLength="50" />
           <Property Name="ISCED_PATH" Type="nvarchar" MaxLength="50" />
@@ -820,6 +818,7 @@
           <Property Name="TRX_DATE" Type="varchar" MaxLength="19" Nullable="false" />
           <Property Name="TRX_USER_KEY" Type="varchar" MaxLength="12" Nullable="false" />
           <Property Name="TRX_USER_SERIAL_KEY" Type="int" Nullable="false" />
+          <Property Name="LEVEL_BIN" Type="varbinary" MaxLength="892" />
         </EntityType>
         <!--產生期間發現錯誤:
 警告 6002: 資料表/檢視 'HEIP_114_PRODUCTION.dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
@@ -6509,7 +6508,6 @@
     [OPENDATA_B_SBRD_STAT_ISCED].[RPT_SEQ] AS [RPT_SEQ], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_F_KEY] AS [ISCED_F_KEY], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_F_SERIAL_KEY] AS [ISCED_F_SERIAL_KEY], 
-    [OPENDATA_B_SBRD_STAT_ISCED].[LEVEL] AS [LEVEL], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_CURRENT_ID] AS [ISCED_CURRENT_ID], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_PARENT_ID] AS [ISCED_PARENT_ID], 
     [OPENDATA_B_SBRD_STAT_ISCED].[ISCED_PATH] AS [ISCED_PATH], 
@@ -6524,7 +6522,8 @@
     [OPENDATA_B_SBRD_STAT_ISCED].[ACTIVE] AS [ACTIVE], 
     [OPENDATA_B_SBRD_STAT_ISCED].[TRX_DATE] AS [TRX_DATE], 
     [OPENDATA_B_SBRD_STAT_ISCED].[TRX_USER_KEY] AS [TRX_USER_KEY], 
-    [OPENDATA_B_SBRD_STAT_ISCED].[TRX_USER_SERIAL_KEY] AS [TRX_USER_SERIAL_KEY]
+    [OPENDATA_B_SBRD_STAT_ISCED].[TRX_USER_SERIAL_KEY] AS [TRX_USER_SERIAL_KEY], 
+    [OPENDATA_B_SBRD_STAT_ISCED].[LEVEL_BIN] AS [LEVEL_BIN]
     FROM [dbo].[OPENDATA_B_SBRD_STAT_ISCED] AS [OPENDATA_B_SBRD_STAT_ISCED]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="OPENDATA_B_SBRD_UNIVERSITY_MTL" EntityType="Self.OPENDATA_B_SBRD_UNIVERSITY_MTL" store:Type="Views" store:Schema="dbo">
@@ -9910,7 +9909,6 @@
 					<EntitySet Name="OPENDATA_B_EDU_SCHOOL" EntityType="HEIPModel.OPENDATA_B_EDU_SCHOOL" />
 					<EntitySet Name="OPENDATA_B_EDU_SYSTEM" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM" />
 					<EntitySet Name="OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" EntityType="HEIPModel.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4" />
-					<EntitySet Name="OPENDATA_B_SBRD_STAT_ISCED" EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" />
 					<EntitySet Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_CASE_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_R_SIRD_INTERNATIONAL_AND_CORSS_STRAIT_SEMINAR_REPORT_VIEW" />
@@ -9952,7 +9950,6 @@
 					<EntitySet Name="ACCOUNTING_WEB_ADDRESS_LOG" EntityType="HEIPModel.ACCOUNTING_WEB_ADDRESS_LOG" />
 					<EntitySet Name="SYS_B_UNIVERSITY" EntityType="HEIPModel.SYS_B_UNIVERSITY" />
 					<EntitySet Name="OPENDATA_AREA_NATION__REPORT_VIEW" EntityType="HEIPModel.OPENDATA_AREA_NATION__REPORT_VIEW" />
-					<EntitySet Name="STAT_ISCED" EntityType="HEIPModel.STAT_ISCED" />
 					<EntitySet Name="OPENDATA_B_SBRD_UNIVERSITY_MTL" EntityType="HEIPModel.OPENDATA_B_SBRD_UNIVERSITY_MTL" />
 					<EntitySet Name="OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW" />
 					<EntitySet Name="OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_T_SIRD_UNIVERSITY_NOT_RE_EMPLOYMENT_REASON_REPORT_VIEW" />
@@ -10068,6 +10065,8 @@
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW" />
           <EntitySet Name="OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" EntityType="HEIPModel.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW" />
+          <EntitySet Name="STAT_ISCED" EntityType="HEIPModel.STAT_ISCED" />
+          <EntitySet Name="OPENDATA_B_SBRD_STAT_ISCED" EntityType="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED" />
 				</EntityContainer>
 				<EntityType Name="OPENDATA_B_AREA_AND_NATION">
 					<Key>
@@ -10192,44 +10191,6 @@
 					<Property Name="DNS" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
 					<Property Name="SYSTEM_NAME" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
 					<Property Name="SEQ" Type="Int64" />
-				</EntityType>
-				<EntityType Name="OPENDATA_B_SBRD_STAT_ISCED">
-					<Key>
-						<PropertyRef Name="RPT_SEQ" />
-						<PropertyRef Name="ISCED_F_KEY" />
-						<PropertyRef Name="ISCED_F_SERIAL_KEY" />
-						<PropertyRef Name="ISCED_ID" />
-						<PropertyRef Name="CHT_NAME" />
-						<PropertyRef Name="ENG_NAME" />
-						<PropertyRef Name="FILED_TYPE" />
-						<PropertyRef Name="COMMENT" />
-						<PropertyRef Name="ISCED_VER" />
-						<PropertyRef Name="GENCODE" />
-						<PropertyRef Name="ACTIVE" />
-						<PropertyRef Name="TRX_DATE" />
-						<PropertyRef Name="TRX_USER_KEY" />
-						<PropertyRef Name="TRX_USER_SERIAL_KEY" />
-					</Key>
-					<Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-					<Property Name="ISCED_F_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-					<Property Name="ISCED_F_SERIAL_KEY" Type="Int32" Nullable="false" />
-					<Property Name="ISCED_CURRENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_PARENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_PATH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_LEVEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="CHT_NAME" Type="String" Nullable="false" MaxLength="35" FixedLength="false" Unicode="true" />
-					<Property Name="ENG_NAME" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="true" />
-					<Property Name="FILED_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
-					<Property Name="COMMENT" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_VER" Type="Int32" Nullable="false" />
-					<Property Name="GENCODE" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
-					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="LEVEL" Type="HierarchyId" />
-
 				</EntityType>
 				<EntityType Name="OPENDATA_R_SIRD_FULL_TEACHER_AND_FOREIGN_EXPERT_ACAD_EXCHANGE_REPORT_VIEW">
 					<Key>
@@ -11569,31 +11530,6 @@
 					<Property Name="NATION_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
 					<Property Name="NATION_CHT_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
 					<Property Name="NATION_ENG_NAME" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-				</EntityType>
-				<EntityType Name="STAT_ISCED">
-					<Key>
-						<PropertyRef Name="RPT_SEQ" />
-					</Key>
-					<Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-					<Property Name="ISCED_F_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-					<Property Name="ISCED_F_SERIAL_KEY" Type="Int32" Nullable="false" />
-					<Property Name="ISCED_CURRENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_PARENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_PATH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_LEVEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-					<Property Name="CHT_NAME" Type="String" Nullable="false" MaxLength="35" FixedLength="false" Unicode="true" />
-					<Property Name="ENG_NAME" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="true" />
-					<Property Name="FILED_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
-					<Property Name="COMMENT" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
-					<Property Name="ISCED_VER" Type="Int32" Nullable="false" />
-					<Property Name="GENCODE" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
-					<Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
-					<Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
-          <Property Name="LEVEL" Type="HierarchyId" Nullable="false" />
-
 				</EntityType>
 				<EntityType Name="OPENDATA_B_SBRD_UNIVERSITY_MTL">
 					<Key>
@@ -15827,6 +15763,66 @@
           <Property Name="SORTING_CODE" Type="Int32" Nullable="false" />
           <Property Name="UNIVERSITY_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="STAT_ISCED">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ISCED_F_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ISCED_F_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="ISCED_CURRENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_PARENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_PATH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_LEVEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CHT_NAME" Type="String" Nullable="false" MaxLength="35" FixedLength="false" Unicode="true" />
+          <Property Name="ENG_NAME" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="true" />
+          <Property Name="FILED_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_VER" Type="Int32" Nullable="false" />
+          <Property Name="GENCODE" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OPENDATA_B_SBRD_STAT_ISCED">
+          <Key>
+            <PropertyRef Name="RPT_SEQ" />
+            <PropertyRef Name="ISCED_F_KEY" />
+            <PropertyRef Name="ISCED_F_SERIAL_KEY" />
+            <PropertyRef Name="ISCED_ID" />
+            <PropertyRef Name="CHT_NAME" />
+            <PropertyRef Name="ENG_NAME" />
+            <PropertyRef Name="FILED_TYPE" />
+            <PropertyRef Name="COMMENT" />
+            <PropertyRef Name="ISCED_VER" />
+            <PropertyRef Name="GENCODE" />
+            <PropertyRef Name="ACTIVE" />
+            <PropertyRef Name="TRX_DATE" />
+            <PropertyRef Name="TRX_USER_KEY" />
+            <PropertyRef Name="TRX_USER_SERIAL_KEY" />
+          </Key>
+          <Property Name="RPT_SEQ" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ISCED_F_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="ISCED_F_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="ISCED_CURRENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_PARENT_ID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_PATH" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_LEVEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_ID" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CHT_NAME" Type="String" Nullable="false" MaxLength="35" FixedLength="false" Unicode="true" />
+          <Property Name="ENG_NAME" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="true" />
+          <Property Name="FILED_TYPE" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+          <Property Name="COMMENT" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
+          <Property Name="ISCED_VER" Type="Int32" Nullable="false" />
+          <Property Name="GENCODE" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="ACTIVE" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_DATE" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_KEY" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="TRX_USER_SERIAL_KEY" Type="Int32" Nullable="false" />
+          <Property Name="LEVEL_BIN" Type="Binary" MaxLength="892" FixedLength="false" />
+        </EntityType>
 			</Schema>
 		</edmx:ConceptualModels>
 		<!-- C-S mapping content -->
@@ -15922,31 +15918,6 @@
 								<ScalarProperty Name="LV" ColumnName="LV" />
 								<ScalarProperty Name="SCHOOL_SYSTEM" ColumnName="SCHOOL_SYSTEM" />
 								<ScalarProperty Name="SYSTEM_DET_KEY" ColumnName="SYSTEM_DET_KEY" />
-							</MappingFragment>
-						</EntityTypeMapping>
-					</EntitySetMapping>
-					<EntitySetMapping Name="OPENDATA_B_SBRD_STAT_ISCED">
-						<EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED">
-							<MappingFragment StoreEntitySet="OPENDATA_B_SBRD_STAT_ISCED">
-                <ScalarProperty Name="LEVEL" ColumnName="LEVEL" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-								<ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-								<ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-								<ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-								<ScalarProperty Name="GENCODE" ColumnName="GENCODE" />
-								<ScalarProperty Name="ISCED_VER" ColumnName="ISCED_VER" />
-								<ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
-								<ScalarProperty Name="FILED_TYPE" ColumnName="FILED_TYPE" />
-								<ScalarProperty Name="ENG_NAME" ColumnName="ENG_NAME" />
-								<ScalarProperty Name="CHT_NAME" ColumnName="CHT_NAME" />
-								<ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
-								<ScalarProperty Name="ISCED_LEVEL" ColumnName="ISCED_LEVEL" />
-								<ScalarProperty Name="ISCED_PATH" ColumnName="ISCED_PATH" />
-								<ScalarProperty Name="ISCED_PARENT_ID" ColumnName="ISCED_PARENT_ID" />
-								<ScalarProperty Name="ISCED_CURRENT_ID" ColumnName="ISCED_CURRENT_ID" />
-								<ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
-								<ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
-								<ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
 							</MappingFragment>
 						</EntityTypeMapping>
 					</EntitySetMapping>
@@ -16922,31 +16893,6 @@
 								<ScalarProperty Name="AREA_ENG_NAME" ColumnName="AREA_ENG_NAME" />
 								<ScalarProperty Name="AREA_CHT_NAME" ColumnName="AREA_CHT_NAME" />
 								<ScalarProperty Name="AREA_ID" ColumnName="AREA_ID" />
-							</MappingFragment>
-						</EntityTypeMapping>
-					</EntitySetMapping>
-					<EntitySetMapping Name="STAT_ISCED">
-						<EntityTypeMapping TypeName="HEIPModel.STAT_ISCED">
-							<MappingFragment StoreEntitySet="STAT_ISCED">
-                <ScalarProperty Name="LEVEL" ColumnName="LEVEL" />
-                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
-								<ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
-								<ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
-								<ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
-								<ScalarProperty Name="GENCODE" ColumnName="GENCODE" />
-								<ScalarProperty Name="ISCED_VER" ColumnName="ISCED_VER" />
-								<ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
-								<ScalarProperty Name="FILED_TYPE" ColumnName="FILED_TYPE" />
-								<ScalarProperty Name="ENG_NAME" ColumnName="ENG_NAME" />
-								<ScalarProperty Name="CHT_NAME" ColumnName="CHT_NAME" />
-								<ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
-								<ScalarProperty Name="ISCED_LEVEL" ColumnName="ISCED_LEVEL" />
-								<ScalarProperty Name="ISCED_PATH" ColumnName="ISCED_PATH" />
-								<ScalarProperty Name="ISCED_PARENT_ID" ColumnName="ISCED_PARENT_ID" />
-								<ScalarProperty Name="ISCED_CURRENT_ID" ColumnName="ISCED_CURRENT_ID" />
-								<ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
-								<ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
-								<ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
 							</MappingFragment>
 						</EntityTypeMapping>
 					</EntitySetMapping>
@@ -20085,6 +20031,55 @@
                 <ScalarProperty Name="BUILD_TYPE_ID" ColumnName="BUILD_TYPE_ID" />
                 <ScalarProperty Name="UNIVERSITY_ID" ColumnName="UNIVERSITY_ID" />
                 <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STAT_ISCED">
+            <EntityTypeMapping TypeName="HEIPModel.STAT_ISCED">
+              <MappingFragment StoreEntitySet="STAT_ISCED">
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="GENCODE" ColumnName="GENCODE" />
+                <ScalarProperty Name="ISCED_VER" ColumnName="ISCED_VER" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="FILED_TYPE" ColumnName="FILED_TYPE" />
+                <ScalarProperty Name="ENG_NAME" ColumnName="ENG_NAME" />
+                <ScalarProperty Name="CHT_NAME" ColumnName="CHT_NAME" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="ISCED_LEVEL" ColumnName="ISCED_LEVEL" />
+                <ScalarProperty Name="ISCED_PATH" ColumnName="ISCED_PATH" />
+                <ScalarProperty Name="ISCED_PARENT_ID" ColumnName="ISCED_PARENT_ID" />
+                <ScalarProperty Name="ISCED_CURRENT_ID" ColumnName="ISCED_CURRENT_ID" />
+                <ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
+                <ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OPENDATA_B_SBRD_STAT_ISCED">
+            <EntityTypeMapping TypeName="HEIPModel.OPENDATA_B_SBRD_STAT_ISCED">
+              <MappingFragment StoreEntitySet="OPENDATA_B_SBRD_STAT_ISCED">
+                <ScalarProperty Name="LEVEL_BIN" ColumnName="LEVEL_BIN" />
+                <ScalarProperty Name="TRX_USER_SERIAL_KEY" ColumnName="TRX_USER_SERIAL_KEY" />
+                <ScalarProperty Name="TRX_USER_KEY" ColumnName="TRX_USER_KEY" />
+                <ScalarProperty Name="TRX_DATE" ColumnName="TRX_DATE" />
+                <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+                <ScalarProperty Name="GENCODE" ColumnName="GENCODE" />
+                <ScalarProperty Name="ISCED_VER" ColumnName="ISCED_VER" />
+                <ScalarProperty Name="COMMENT" ColumnName="COMMENT" />
+                <ScalarProperty Name="FILED_TYPE" ColumnName="FILED_TYPE" />
+                <ScalarProperty Name="ENG_NAME" ColumnName="ENG_NAME" />
+                <ScalarProperty Name="CHT_NAME" ColumnName="CHT_NAME" />
+                <ScalarProperty Name="ISCED_ID" ColumnName="ISCED_ID" />
+                <ScalarProperty Name="ISCED_LEVEL" ColumnName="ISCED_LEVEL" />
+                <ScalarProperty Name="ISCED_PATH" ColumnName="ISCED_PATH" />
+                <ScalarProperty Name="ISCED_PARENT_ID" ColumnName="ISCED_PARENT_ID" />
+                <ScalarProperty Name="ISCED_CURRENT_ID" ColumnName="ISCED_CURRENT_ID" />
+                <ScalarProperty Name="ISCED_F_SERIAL_KEY" ColumnName="ISCED_F_SERIAL_KEY" />
+                <ScalarProperty Name="ISCED_F_KEY" ColumnName="ISCED_F_KEY" />
+                <ScalarProperty Name="RPT_SEQ" ColumnName="RPT_SEQ" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
