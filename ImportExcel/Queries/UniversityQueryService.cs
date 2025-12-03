@@ -67,7 +67,7 @@ namespace ImportExcel.Queries
                                 left join SSYS_COMBOBOX_LIST sl on u.UNIVERSITY_KIND=sl.DATA_ID and sl.DATA_TYPE='build_type'
                                 left join SSYS_COMBOBOX_LIST sl1 on u.UNIVERSITY_TYPE=sl1.DATA_ID and sl1.DATA_TYPE='university_type'
                                 left join OPENDATA_B_SBRD_UNIVERSITY_MTL m on u.UNIVERSITY_ID=m.STAT_UNIVERSITY_ID
-                                where u.IS_OLD='N'";
+                                where u.ACTIVE='Y'";
             using (var conn = _opendataContext.CreateConnection())
             {
                 _universityList = conn.Query<UniversityViewModel>(sql).ToList();
@@ -78,7 +78,9 @@ namespace ImportExcel.Queries
         {
             if (IsCurrent)
             {
-                return _universityList.FirstOrDefault(x => x.UniversityId == id && x.State.ToUpper() == "CURRENT");
+                return _universityList.FirstOrDefault(x => x.UniversityId == id
+                    && x.State?.ToUpper() == "CURRENT"
+                    && x.IsOld is false);
             }
             else
             {
