@@ -27,7 +27,7 @@ namespace OpenData.Areas.Backend
                     "OpenData.Areas.Backend.Controllers",
                     "OpenData.Controllers.ReportBase",
                     "OpenData.Controllers.Report.Student", 
-                    "OpenData.Controllers.Report.Teacher", 
+                    "OpenData.Controllers.Report.Teahcer", 
                     "OpenData.Controllers.Report.School", 
                     "OpenData.Controllers.Report.Research", 
                     "OpenData.Controllers.Report.Finance",
@@ -41,7 +41,7 @@ namespace OpenData.Areas.Backend
                 "Backend/{controller}/Read",
                 new { action = "Read", id = UrlParameter.Optional },
                 constraints: new{action = "(Read)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" }
             );
 
             context.MapRoute(
@@ -49,7 +49,7 @@ namespace OpenData.Areas.Backend
                 "Backend/{controller}/PartialRead",
                 new { action = "PartialRead", id = UrlParameter.Optional },
                 constraints: new{action = "(PartialRead)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" }
             );
 
             ///表冊下載
@@ -58,7 +58,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/Export",
                 defaults: new { action = "Export", id = UrlParameter.Optional }, 
                 constraints: new { action = "(Export)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
             );
 
             ///表冊下載
@@ -67,7 +67,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/Download",
                 defaults: new { action = "Download", id = UrlParameter.Optional }, 
                 constraints: new { action = "(Download)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
             );
 
             // 偵錯方法支援
@@ -76,7 +76,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/TestExport",
                 defaults: new { action = "TestExport", id = UrlParameter.Optional },
                 constraints: new { action = "(TestExport)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
             );
 
             context.MapRoute(
@@ -84,7 +84,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/DebugExportInfo", 
                 defaults: new { action = "DebugExportInfo", id = UrlParameter.Optional },
                 constraints: new { action = "(DebugExportInfo)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
             );
 
             context.MapRoute(
@@ -92,7 +92,7 @@ namespace OpenData.Areas.Backend
                 url: "Backend/{controller}/DebugDataInfo",
                 defaults: new { action = "DebugDataInfo", id = UrlParameter.Optional },
                 constraints: new { action = "(DebugDataInfo)" },
-                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teacher", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation", "OpenData.Controllers.ReportBase" }
             );
         }
     }

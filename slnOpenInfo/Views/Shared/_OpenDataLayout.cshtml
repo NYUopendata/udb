@@ -235,13 +235,19 @@
                 traditional: true,
                 async: true,
                 success: function (data) {
-                    //執行
-                    if (data.handle != "") {
+                    $('#DataProcessModal').modal('hide');
+                    
+                    //檢查是否有錯誤
+                    if (data.success === false || !data.handle || !data.fileName) {
+                        alert(data.message || '匯出失敗，請稍後再試或聯絡管理員');
+                        return;
+                    }
+                    
+                    //執行下載
+                    if (data.handle && data.fileName) {
                         //use window.location.href for redirect to download action for download the file
                         window.location.href = "/udata"+"/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     }
-
-                    $('#DataProcessModal').modal('hide');
                 },
                 error: function (jqXHR, exception) {
                     $('#DataProcessModal').modal('hide');
