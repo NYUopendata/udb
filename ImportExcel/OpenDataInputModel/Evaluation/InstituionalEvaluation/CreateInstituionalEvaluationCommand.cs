@@ -41,8 +41,9 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation
         }
         public InstituionalEvaluationRows Handle(CreateInstituionalEvaluationCommand request)
         {
-            var university = UniversityInfo.FromString(request.UniversityId, _university);
-            var data = InstituionalEvaluation.CreateNew(university, request.Start,request.End,
+            var entity = _university.Find(request.UniversityId,false);
+            var university = UniversityInfo.FromString(entity);
+            var data = InstituionalEvaluation.CreateNew(university,request.UniversityName, request.Start,request.End,
                                  request.Seq, request.Item,request.Value);
             var row = new InstituionalEvaluationRows(0, data);
             return row;
