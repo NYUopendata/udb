@@ -52,6 +52,7 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("name");
             return obj;
         }
         public void Handle(BatchInsertInstituionalEvaluationCommand request)
@@ -70,6 +71,7 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation
                 dr["cycle_seq"] = data.Row.Cycle.Seq;
                 dr["data_source"] = request.Report.DataSource.Id;
                 dr["university_key"] = data.Row.University.Key;
+                dr["name"] = data.Row.Name;
                 dr["category"] = data.Row.Item.Name;
                 dr["value"] = data.Row.Item.Value;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();

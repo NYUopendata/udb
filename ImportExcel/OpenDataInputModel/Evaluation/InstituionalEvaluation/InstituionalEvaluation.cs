@@ -65,22 +65,26 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation
     public class InstituionalEvaluation : ValueObject
     {
         public UniversityInfo University { get; }
+
+        public string Name { get; }
         public Cycle Cycle { get; }
         public EvaluationItem Item { get; }
 
-        internal InstituionalEvaluation(UniversityInfo university, int start,int end,int seq,string name,string value)
+        internal InstituionalEvaluation(UniversityInfo university,string name, int start,int end,int seq,string itemName,string value)
         {
             University = university;
+            Name = name;
             Cycle = new Cycle(start,end,seq);
-            Item = new EvaluationItem(name,value);
+            Item = new EvaluationItem(itemName, value);
         }
 
-        public static InstituionalEvaluation CreateNew(UniversityInfo university, int start, int end, int seq, string name, string value)
-            => new InstituionalEvaluation(university, start, end, seq, name, value);
+        public static InstituionalEvaluation CreateNew(UniversityInfo university,string name, int start, int end, int seq, string itemName, string value)
+            => new InstituionalEvaluation(university, name, start, end, seq, itemName, value);
 
         public override IEnumerable<object> GetAtomicValues()
         {
             yield return University;
+            yield return Name;
             yield return Cycle;
             yield return Item;
         }
