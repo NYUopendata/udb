@@ -62,8 +62,11 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
         public override string MoneyUnit => string.Empty;
 
         public override IEnumerable<InstitutionalEvaluationCycle1ViewModel> FilterExecuting(string Parameter, bool IsAudit)
-        {
-            AddCondition(x => x.ACTIVE.Equals("N"));
+        {        
+            if (IsAudit)
+                AddCondition(x => x.ACTIVE.Equals("N"));
+            else
+                AddCondition(x => x.ACTIVE.Equals("Y"));
 
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;

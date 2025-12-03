@@ -32,7 +32,7 @@ namespace IP_Web.Domain.Evaluation.OpenData
 
         public override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW, bool>> GetFilters()
         {
-            return x => x.ACTIVE.Equals("N");
+            return x => x.ACTIVE.Equals("Y");
         }
 
         public override Expression<Func<OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW, bool>> SearchFilters(OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW obj)
