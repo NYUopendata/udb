@@ -46,7 +46,7 @@ namespace OpenData.Controllers.Report.Evaluation
 
             // 取得資料，例如 _service 或直接 ReadOnlyAppReportService
             var dataList = ReadOnlyAppReportService.GetAll(null)
-                           .Where(x => x.ACTIVE.Equals("N"))
+                           .Where(x => x.ACTIVE.Equals("Y"))
                            .OrderBy(x => x.YEAR)
                            .ThenBy(x => x.UNIVERSITY_ID)
                            .ToList();

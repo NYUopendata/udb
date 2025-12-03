@@ -154,174 +154,74 @@
 }
 @section ScriptContent
 {
-    <script type="text/javascript">
-        // 覆蓋主頁面的 ExportFile 函數，確保正確路由到 Evaluation 控制器
-        function ExportFile(exportType) {
-            $('#DataProcessModal').modal('show');
-            event.preventDefault();
+    @if (debugEnabled)
+    {
+        <script type="text/javascript">
+            // 僅保留偵錯功能，移除自訂 ExportFile 以使用預設功能
             
-            // 動態構建 URL，根據當前路徑決定是否加上 Backend
-            var currentPath = window.location.pathname;
-            var exportUrl, downloadUrl;
-            
-            if (currentPath.indexOf('/Backend/') !== -1) {
-                // 在後台
-                exportUrl = '/Backend/InstitutionalEvaluationCycle1/TestExport';
-                downloadUrl = '/Backend/InstitutionalEvaluationCycle1/Download/';
-            } else {
-                // 在前台
-                exportUrl = '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/TestExport';
-                downloadUrl = '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/Download/';
+            function DebugExportTest() {
+                console.log('=== 開始基本資訊偵錯 ===');
+                
+                var currentPath = window.location.pathname;
+                var debugUrl = currentPath.indexOf('/Backend/') !== -1 
+                    ? '/Backend/InstitutionalEvaluationCycle1/DebugExportInfo'
+                    : '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/DebugExportInfo';
+                
+                $.get(debugUrl, function(data) {
+                    console.log('基本設定資訊:', data);
+                    
+                    var message = '=== 基本設定資訊 ===\\n';
+                    message += 'ControllerName: ' + data.ControllerName + '\\n';
+                    message += 'FormName: ' + data.FormName + '\\n';
+                    message += 'SheetHeader 數量: ' + (data.SheetHeader ? data.SheetHeader.length : 0) + '\\n';
+                    message += 'SheetColumn 數量: ' + (data.SheetColumn ? data.SheetColumn.length : 0) + '\\n';
+                    message += 'CurrentPath: ' + data.CurrentPath + '\\n';
+                    message += 'IsBackend: ' + data.IsBackend + '\\n';
+                    message += 'HasDefinitionCollection: ' + data.HasDefinitionCollection;
+                    
+                    alert(message);
+                }).fail(function(xhr, status, error) {
+                    console.error('基本資訊取得失敗:', error);
+                    alert('基本資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
+                });
             }
-            
-            $.ajax({
-                url: exportUrl,
-                data: {
-                    FileType: exportType,
-                    Parameter: GetFilterValue(1)
-                },
-                type: "POST",
-                traditional: true,
-                async: true,
-                success: function (data) {
-                    //執行
-                    if (data.handle && data.handle !== "") {
-                        if (data.fileResult == false)
-                            $('#ExportNoData').modal('show');
-                        //use window.location.href for redirect to download action for download the file
-                        window.location.href = downloadUrl + "?fileGuid=" + data.handle + "&filename=" + data.fileName;
-                    } else {
-                        console.error('沒有收到 handle，回應內容:', data);
-                        alert('匯出失敗：' + (data.error || '沒有收到檔案 handle'));
-                    }
-                    //成功的話
-                    $('#DataProcessModal').modal('hide');
-                },
-                error: function (jqXHR, exception) {
-                    console.error('匯出錯誤:', jqXHR.responseText, exception);
-                    alert('匯出請求失敗: ' + (jqXHR.responseText || exception));
-                    $('#DataProcessModal').modal('hide');
-                    $('#ErrorData').modal('show');
+
+            function DebugDataTest() {
+                console.log('=== 開始資料偵錯 ===');
+                
+                var currentPath = window.location.pathname;
+                
+                if (currentPath.indexOf('/Backend/') !== -1) {
+                    var debugUrl = '/Backend/InstitutionalEvaluationCycle1/DebugDataInfo';
+                    var filterValue = typeof GetFilterValue === 'function' ? GetFilterValue(1) : '';
+                    
+                    $.get(debugUrl, { Parameter: filterValue }, function(data) {
+                        console.log('資料資訊:', data);
+                        
+                        var message = '=== 資料資訊 ===\\n';
+                        message += 'TotalCount: ' + data.TotalCount + '\\n';
+                        message += 'HasData: ' + data.HasData + '\\n';
+                        message += 'Parameter: ' + data.Parameter + '\\n';
+                        if (data.FirstRecord) {
+                            message += 'FirstRecord.UNIVERSITY_NAME: ' + data.FirstRecord.UNIVERSITY_NAME;
+                        }
+                        
+                        alert(message);
+                    }).fail(function(xhr, status, error) {
+                        console.error('資料資訊取得失敗:', error);
+                        alert('資料資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
+                    });
+                } else {
+                    var filterValue = typeof GetFilterValue === 'function' ? GetFilterValue(1) : '';
+                    var message = '=== 前台資料偵錯 ===\\n';
+                    message += '當前路徑: ' + currentPath + '\\n';
+                    message += 'Filter參數: ' + (filterValue || '無') + '\\n';
+                    message += '\\n前台資料偵錯功能有限，建議使用後台進行詳細偵錯';
+                    alert(message);
                 }
-            });
-        }
-
-        // 偵錯用函數們
-        function DebugExportTest() {
-            console.log('=== 開始基本資訊偵錯 ===');
-            
-            var currentPath = window.location.pathname;
-            var debugUrl = currentPath.indexOf('/Backend/') !== -1 
-                ? '/Backend/InstitutionalEvaluationCycle1/DebugExportInfo'
-                : '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/DebugExportInfo';
-            
-            $.get(debugUrl, function(data) {
-                console.log('基本設定資訊:', data);
-                
-                var message = '=== 基本設定資訊 ===\\n';
-                message += 'ControllerName: ' + data.ControllerName + '\\n';
-                message += 'FormName: ' + data.FormName + '\\n';
-                message += 'SheetHeader 數量: ' + (data.SheetHeader ? data.SheetHeader.length : 0) + '\\n';
-                message += 'SheetColumn 數量: ' + (data.SheetColumn ? data.SheetColumn.length : 0) + '\\n';
-                message += 'CurrentPath: ' + data.CurrentPath + '\\n';
-                message += 'IsBackend: ' + data.IsBackend + '\\n';
-                message += 'HasDefinitionCollection: ' + data.HasDefinitionCollection;
-                
-                alert(message);
-            }).fail(function(xhr, status, error) {
-                console.error('基本資訊取得失敗:', error);
-                alert('基本資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
-            });
-        }
-
-        function DebugDataTest() {
-            console.log('=== 開始資料偵錯 ===');
-            
-            var currentPath = window.location.pathname;
-            var debugUrl = currentPath.indexOf('/Backend/') !== -1 
-                ? '/Backend/InstitutionalEvaluationCycle1/DebugDataInfo'
-                : '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/DebugDataInfo';
-            
-            var filterValue = GetFilterValue(1);
-            
-            $.get(debugUrl, { Parameter: filterValue }, function(data) {
-                console.log('資料資訊:', data);
-                
-                var message = '=== 資料資訊 ===\\n';
-                message += 'TotalCount: ' + data.TotalCount + '\\n';
-                message += 'HasData: ' + data.HasData + '\\n';
-                message += 'Parameter: ' + data.Parameter + '\\n';
-                if (data.FirstRecord) {
-                    message += 'FirstRecord.UNIVERSITY_NAME: ' + data.FirstRecord.UNIVERSITY_NAME;
-                }
-                
-                alert(message);
-            }).fail(function(xhr, status, error) {
-                console.error('資料資訊取得失敗:', error);
-                alert('資料資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
-            });
-        }
-
-        function TestExportFile(exportType) {
-            console.log('=== 開始測試匯出 ===');
-            
-            var currentPath = window.location.pathname;
-            var exportUrl, downloadUrl;
-            
-            if (currentPath.indexOf('/Backend/') !== -1) {
-                exportUrl = '/Backend/InstitutionalEvaluationCycle1/TestExport';
-                downloadUrl = '/Backend/InstitutionalEvaluationCycle1/Download/';
-            } else {
-                exportUrl = '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/TestExport';
-                downloadUrl = '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/Download/';
             }
-            
-            console.log('使用 URL:', exportUrl);
-            
-            var filterValue = GetFilterValue(1);
-            console.log('Filter 參數:', filterValue);
-            
-            $.ajax({
-                url: exportUrl,
-                data: {
-                    FileType: exportType,
-                    Parameter: filterValue
-                },
-                type: "POST",
-                traditional: true,
-                async: true,
-                success: function (data) {
-                    console.log('測試匯出成功回應:', data);
-                    if (data.handle && data.handle !== "") {
-                        var fullDownloadUrl = downloadUrl + "?fileGuid=" + data.handle + "&filename=" + data.fileName;
-                        console.log('下載 URL:', fullDownloadUrl);
-                        alert('測試匯出成功！\\nHandle: ' + data.handle + '\\nFileName: ' + data.fileName + '\\n\\n即將開始下載...');
-                        window.location.href = fullDownloadUrl;
-                    } else {
-                        console.error('沒有收到 handle，回應內容:', data);
-                        alert('測試匯出失敗：' + (data.error || '沒有收到檔案 handle'));
-                    }
-                },
-                error: function (jqXHR, exception) {
-                    console.error('測試匯出錯誤:', jqXHR.responseText, exception);
-                    alert('測試匯出請求失敗: ' + (jqXHR.responseText || exception) + '\\nURL: ' + exportUrl);
-                }
-            });
-        }
-
-        // 提供 GetFilterValue 函數
-        function GetFilterValue(pageNumber) {
-            if (typeof window.parent.GetFilterValue === 'function') {
-                return window.parent.GetFilterValue(pageNumber);
-            } else if (typeof parent.GetFilterValue === 'function') {
-                return parent.GetFilterValue(pageNumber);
-            } else if ($('#FilterForm').length > 0) {
-                return $('#FilterForm').serialize();
-            } else {
-                return '';
-            }
-        }
-    </script>
+        </script>
+    }
 }
 @section DefinitionContent
 {
