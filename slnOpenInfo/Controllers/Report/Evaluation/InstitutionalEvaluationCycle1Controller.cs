@@ -13,6 +13,7 @@ using OpenData.Models.ComBoBoxList;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using System;
 
 namespace OpenData.Controllers.Report.Evaluation
 {
@@ -46,7 +47,7 @@ namespace OpenData.Controllers.Report.Evaluation
 
             // 取得資料，例如 _service 或直接 ReadOnlyAppReportService
             var dataList = ReadOnlyAppReportService.GetAll(null)
-                           .Where(x => x.ACTIVE.Equals("N"))
+                           .Where(x => x.ACTIVE.Equals("Y"))
                            .OrderBy(x => x.YEAR)
                            .ThenBy(x => x.UNIVERSITY_ID)
                            .ToList();
@@ -59,6 +60,64 @@ namespace OpenData.Controllers.Report.Evaluation
             if (InitialResult.InnerResults.Count == 0)
                 InitialResult.Success = true;
             return InitialResult;
+        }
+
+        // 僅為後台添加 TestExport 方法
+        [HttpPost]
+        public JsonResult TestExport(string FileType, string Parameter)
+        {
+            try
+            {
+                return base.Export(FileType, Parameter);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { 
+                    error = ex.Message, 
+                    success = false
+                });
+            }
+        }
+
+        // 後台偵錯用方法
+        public JsonResult DebugExportInfo()
+        {
+            try
+            {
+                return Json(new
+                {
+                    ControllerName = FormModel.ControllerName,
+                    FormName = this.FormName,
+                    SheetHeader = this.SheetHeader,
+                    SheetColumn = this.SheetColumn,
+                    HasDefinitionCollection = FormModel.DefinitionCollection != null,
+                    CurrentPath = Request.Url?.PathAndQuery,
+                    IsBackend = Request.Url?.PathAndQuery?.Contains("/Backend/") ?? false
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { Error = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        public JsonResult DebugDataInfo(string Parameter = "")
+        {
+            try
+            {
+                var dataList = FilterExecuting(Parameter);
+                return Json(new
+                {
+                    TotalCount = dataList.Count(),
+                    FirstRecord = dataList.FirstOrDefault(),
+                    HasData = dataList.Any(),
+                    Parameter = Parameter
+                }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { Error = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
     }
 }
