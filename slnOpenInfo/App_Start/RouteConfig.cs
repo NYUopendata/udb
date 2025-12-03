@@ -182,6 +182,28 @@ namespace OpenData
                 }
                 , namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
 
+            // 前台偵錯方法支援
+            routes.MapRoute(
+                name: "ReportTestExport",
+                url: "udata/DetailReportList/{RptType}/{controller}/TestExport",
+                defaults: new { action = "TestExport", id = UrlParameter.Optional }, 
+                constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)", action = "(TestExport)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
+
+            routes.MapRoute(
+                name: "ReportDebugExportInfo", 
+                url: "udata/DetailReportList/{RptType}/{controller}/DebugExportInfo",
+                defaults: new { action = "DebugExportInfo", id = UrlParameter.Optional },
+                constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)", action = "(DebugExportInfo)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
+
+            routes.MapRoute(
+                name: "ReportDebugDataInfo",
+                url: "udata/DetailReportList/{RptType}/{controller}/DebugDataInfo", 
+                defaults: new { action = "DebugDataInfo", id = UrlParameter.Optional },
+                constraints: new { RptType = "(學生類|教職類|校務類|研究類|財務類|校務評鑑)", action = "(DebugDataInfo)" },
+                namespaces: new[] { "OpenData.Controllers.Report.Student", "OpenData.Controllers.Report.Teahcer", "OpenData.Controllers.Report.School", "OpenData.Controllers.Report.Research", "OpenData.Controllers.Report.Finance", "OpenData.Controllers.Report.Evaluation" });
+
             ///歷史資訊
             routes.MapRoute(
             name: "DataDownload"
