@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel
 {
-    public class SIRD_GRADUATE_CREDIT_STRUCTURE
+    public class CreateGraduateCreditStructureCommand
     {
-        public SIRD_GRADUATE_CREDIT_STRUCTURE()
+        public CreateGraduateCreditStructureCommand()
         {
             SubjectTypeList = new List<SubjectType>();
         }
@@ -47,10 +47,7 @@ namespace ImportExcel.OpenDataInputModel
 
         public string EduSystemName { get; set; }
 
-        
         public List<SubjectType> SubjectTypeList { get; set; }
-
-
     }
 
     public class SubjectType

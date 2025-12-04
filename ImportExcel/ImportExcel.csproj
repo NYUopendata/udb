@@ -347,6 +347,7 @@
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\ISpinOutAndCooperativeRepository.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Repository\SpinOutAndCooperativeRepository.cs" />
+    <Compile Include="OpenDataInputModel\School\CreateGraduateCreditStructureCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\AggregateModel\TeacherTeachingRatioReport.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\BatchInsertTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\CreateTeacherTeachingRatioCommand.cs" />
@@ -506,6 +507,7 @@
       <DependentUpon>FrmWorkingAfterRetirement.cs</DependentUpon>
     </Compile>
     <Compile Include="Registry\RegisterComponents.cs" />
+    <Compile Include="Specifications\NoCenterSpecification.cs" />
     <Compile Include="UlistInputModel\Domain\Agent.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
     <Compile Include="UlistInputModel\Domain\Contact.cs" />
@@ -728,7 +730,6 @@
     <Compile Include="OpenDataInputModel\Student\SirdParticipationStatisticscs.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentCounselingAndGuidance.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentOutSideSchoolTraining.cs" />
-    <Compile Include="OpenDataInputModel\School\SIRD_GRADUATE_CREDIT_STRUCTURE.cs" />
     <Compile Include="OpenDataInputModel\Student\SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs" />
     <Compile Include="OpenDataInputModel\Student\StatStudentRetentionRate.cs" />
     <Compile Include="OpenDataInputModel\Student\STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.cs" />
