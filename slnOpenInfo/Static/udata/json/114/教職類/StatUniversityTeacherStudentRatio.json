@@ -36,7 +36,7 @@
         {
             "seq": 6,
             "nodeType": 0,
-            "title": "日間學制學生數 ：",
+            "title": "日間學制學生數：",
             "content": "",
             "subDefinitions": [
                 {
@@ -76,7 +76,7 @@
         {
             "seq": 12,
             "nodeType": 0,
-            "title": "日間專任教師(含助教)： ",
+            "title": "日間專任教師(含助教)：",
             "content": "",
             "subDefinitions": [
                 {
@@ -96,7 +96,7 @@
         {
             "seq": 15,
             "nodeType": 0,
-            "title": "日間生師比 ：",
+            "title": "日間生師比：",
             "content": "",
             "subDefinitions": [
                 {
@@ -117,7 +117,7 @@
             "seq": 18,
             "nodeType": 0,
             "title": "備註：",
-            "content": "本表自113學年度學校納入『國家重點領域產學合作及人才培育創新條例』核定之研究學院進行統計計算。"
+            "content": "本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。"
         },
         {
             "seq": 19,
