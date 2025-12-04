@@ -562,7 +562,7 @@ namespace ImportExcel
                     break;
 
                 case "MoeLectureInfo":
-                    FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo();
+                    FrmMoeLectureInfo MoeLectureInfo = new FrmMoeLectureInfo(_university);
                     MoeLectureInfo.ProcessSummary();
                     break;
 
