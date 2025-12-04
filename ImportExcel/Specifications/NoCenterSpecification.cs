@@ -18,18 +18,29 @@ namespace ImportExcel.Specifications
             var name = entity?.DEPARTMENT_NAME ?? string.Empty;
 
             // 過濾系所名稱包含「中心」
-            if (name.IndexOf("中心", System.StringComparison.Ordinal) >= 0)
+            if (ContainsCenter(entity.DEPARTMENT_NAME))
                 return false;
 
-            // 過濾系所名稱包含「不分」
-            if (name.IndexOf("不分", System.StringComparison.Ordinal) >= 0)
+            // 過濾系所名稱包含「不分」且 總學分為 0 時過濾
+            if (ContainsCenter(entity.DEPARTMENT_NAME))
                 return false;
-
-            // 當總學分為 0 時過濾
-            if (entity?.SubjectTypeList != null && entity.SubjectTypeList.Any(s => s.CLASS == "Total" && s.CREDITS == 0))
-                return false;
-
             return true;
+        }
+
+        private bool ContainsCenter(string name)
+        {
+            return name.IndexOf("中心", System.StringComparison.Ordinal) >= 0;
+        }
+
+        private bool ContainsUndivided(string name)
+        {
+            return name.IndexOf("不分", System.StringComparison.Ordinal) >= 0;
+        }
+
+        private bool HasZeroTotalCredits(CreateGraduateCreditStructureCommand entity)
+        {
+            return entity?.SubjectTypeList != null &&
+                   entity.SubjectTypeList.Any(s => s.CLASS == "Total" && s.CREDITS == 0);
         }
     }
 }
