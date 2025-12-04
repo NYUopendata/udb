@@ -1,6 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
+using ImportExcel.Specifications;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -116,6 +117,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<STAT_STUDENT_STATISTICS> requirementList = new List<STAT_STUDENT_STATISTICS>();
+            var excludeIntegratedSevenYearSpec = new ExcludeIntegratedSevenYearSpecification();
             Stopwatch s = new Stopwatch();
             s.Start();//開始計時
             while (rows.MoveNext())
@@ -353,7 +355,11 @@ namespace ImportExcel.OpenData
 
                 #endregion Cell填值
 
-                requirementList.Add(objRequirement);
+                // Apply specification to filter out integrated seven-year graduate students
+                if (excludeIntegratedSevenYearSpec.IsSatisfiedBy(objRequirement))
+                {
+                    requirementList.Add(objRequirement);
+                }
             }
             s.Stop();//停止計時
             Console.WriteLine("耗時共: " + (s.ElapsedMilliseconds).ToString() + "毫秒");
