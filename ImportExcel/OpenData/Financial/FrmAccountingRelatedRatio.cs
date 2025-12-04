@@ -136,23 +136,41 @@ namespace ImportExcel.OpenData
                     //速動比率：Quick
                     //營運活動淨現金流量占流動負債比率：CashFlow
 
-                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率"))
+                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率100"))
                     {
                         objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "TotalIncome", PERCENT =Math.Round( decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign)*100,2) });
+                        continue;
+                    }
+                    if (HeaderValue.Trim().Contains("負債占資產比率100"))
+                    {
+
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("速動比率100"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("營運活動淨現金流量占流動負債比率100"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "TotalIncome", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                         continue;
                     }
                     if (HeaderValue.Trim().Contains("負債占資產比率"))
                     {
 
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                     }
                     if (HeaderValue.Trim().Contains("速動比率"))
                     {
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                     }
                     if (HeaderValue.Trim().Contains("營運活動淨現金流量占流動負債比率"))
                     {
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) , 2) });
                     }
                 }
                 #endregion Cell填值
