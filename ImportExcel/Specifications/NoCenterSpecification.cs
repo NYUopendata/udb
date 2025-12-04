@@ -22,7 +22,7 @@ namespace ImportExcel.Specifications
                 return false;
 
             // 過濾系所名稱包含「不分」且 總學分為 0 時過濾
-            if (ContainsCenter(entity.DEPARTMENT_NAME))
+            if (ContainsUndivided(entity.DEPARTMENT_NAME) && HasZeroTotalCredits(entity))
                 return false;
             return true;
         }
