@@ -507,6 +507,7 @@
       <DependentUpon>FrmWorkingAfterRetirement.cs</DependentUpon>
     </Compile>
     <Compile Include="Registry\RegisterComponents.cs" />
+    <Compile Include="Specifications\ExcludeIntegratedSevenYearGraduateSpecification.cs" />
     <Compile Include="Specifications\NoCenterSpecification.cs" />
     <Compile Include="UlistInputModel\Domain\Agent.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
