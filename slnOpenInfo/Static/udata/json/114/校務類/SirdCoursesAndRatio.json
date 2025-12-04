@@ -59,58 +59,58 @@
             "content": "係指學校每一學期課程【專業科目；通識科目；共同科目】等類型，其中：",
             "subDefinitions": [
                 {
-                    "seq": 7.1,
+                    "seq": 8,
                     "nodeType": 1,
                     "title": "",
-                    "content": "(1) 專業科目：係指學校各系所專業領域科目，包括實習課。",
+                    "content": "(1)\t專業科目：係指學校各系所專業領域科目，包括實習課。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 7.2,
+                    "seq": 9,
                     "nodeType": 1,
                     "title": "",
-                    "content": "(2) 通識科目：係指學校各系所為培養學生基本素養之科目。",
+                    "content": "(2)\t通識科目：係指學校各系所為培養學生基本素養之科目。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 7.3,
+                    "seq": 10,
                     "nodeType": 1,
                     "title": "",
-                    "content": "(3) 共同科目：係指學校為培養學生具備服務學習之精神所安排之服務、勞動課程。",
+                    "content": "(3)\t共同科目：係指學校為培養學生具備服務學習之精神所安排之服務、勞動課程。",
                     "subDefinitions": []
                 }
             ]
         },
         {
-            "seq": 8,
+            "seq": 11,
             "nodeType": 0,
             "title": "必選修",
             "content": "係指學校每一學期課程【必修課；選修課】等類型。",
             "subDefinitions": []
         },
         {
-            "seq": 9,
+            "seq": 12,
             "nodeType": 0,
             "title": "每期課程開課數",
             "content": "係指學校每一期課程開課數。",
             "subDefinitions": []
         },
         {
-            "seq": 10,
+            "seq": 13,
             "nodeType": 0,
-            "title": "課程數-上課人數達100至199人",
+            "title": "課程數-上課人數遃10 0至199人",
             "content": "係指學校每一學期開設之課程數中，該課程之實際上課人數達100至199人之課程數。",
             "subDefinitions": []
         },
         {
-            "seq": 11,
+            "seq": 14,
             "nodeType": 0,
             "title": "課程數-上課人數達200人以上",
             "content": "係指學校每一學期開設之課程數中，該課程之實際上課人數達200人以上之課程數。",
             "subDefinitions": []
         },
         {
-            "seq": 12,
+            "seq": 15,
             "nodeType": 0,
             "title": "資料來源",
             "content": "資料由【教育部高教司大學課程網】、【教育部技職司技專課程網】提供，每年3月及10月為統計當學期資料。",
