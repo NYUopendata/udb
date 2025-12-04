@@ -13,23 +13,19 @@ namespace ImportExcel.Specifications
     {
         public bool IsSatisfiedBy(STAT_STUDENT_STATISTICS entity)
         {
-            if (entity == null || string.IsNullOrEmpty(entity.LEVEL))
-                return true;
-
-            // 當 LEVEL 不是 '7' 時，保留所有學生
-            if (entity.LEVEL != "7")
+            if (entity == null)
                 return true;
 
             // 當 LEVEL = '7' 時，過濾掉 STUDENT_STATUS 含有 "Graduate" 的學生
-            if (entity.DetialStudentList != null && entity.DetialStudentList.Any())
+            if (entity.LEVEL == "7" && entity.DetialStudentList != null)
             {
                 entity.DetialStudentList = entity.DetialStudentList
                     .Where(student => student.STUDENT_STATUS == null || !student.STUDENT_STATUS.Contains("Graduate"))
                     .ToList();
             }
 
-            // 如果過濾後還有學生，則保留此記錄
-            return entity.DetialStudentList == null || entity.DetialStudentList.Any();
+            // 總是保留記錄（已經過濾了不需要的學生）
+            return true;
         }
     }
 }
