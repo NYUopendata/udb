@@ -377,7 +377,7 @@ namespace ImportExcel.OpenData
 
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_STUDENT_STATISTICS";
-            foreach (var data in filteredDataList)
+            foreach (var data in dataList)
             {
                 foreach (var student in data.DetialStudentList)
                 {

@@ -23,10 +23,9 @@ namespace ImportExcel.Specifications
 
             // 當 LEVEL = '7' 時，檢查 DetialStudentList 中是否有 MinorGraduate 或 DoubleMajorGraduate
             // 如果有，return false 表示此筆資料應被過濾
-            bool hasGraduateStatus = entity.DetialStudentList
-                .Any(student => IsGraduateStatus(student.STUDENT_STATUS));
 
-            return !hasGraduateStatus;
+            return !entity.DetialStudentList
+                .Any(student => IsGraduateStatus(student.STUDENT_STATUS));
         }
         
         private bool IsGraduateStatus(string studentStatus)
