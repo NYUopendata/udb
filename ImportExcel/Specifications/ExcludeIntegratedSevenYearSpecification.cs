@@ -29,18 +29,5 @@ namespace ImportExcel.Specifications
                     .ToList();
             }
         }
-
-        /// <summary>
-        /// 檢查學生是否應該被過濾
-        /// </summary>
-        /// <param name="level">教育等級別</param>
-        /// <param name="studentStatus">學生狀態</param>
-        /// <returns>如果應該被過濾則返回 true</returns>
-        public bool ShouldFilter(string level, string studentStatus)
-        {
-            return level == "7" && 
-                   studentStatus != null && 
-                   studentStatus.Contains("Graduate");
-        }
     }
 }
