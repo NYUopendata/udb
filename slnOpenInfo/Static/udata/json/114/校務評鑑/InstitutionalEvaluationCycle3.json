@@ -13,14 +13,14 @@
         {
           "seq": 1,
           "nodeType": 0,
-          "title": "設立別",
+          "title": "設立別：",
           "content": "係指【公立、私立】大專校院等分類。",
           "subDefinitions": []
         },
         {
           "seq": 2,
           "nodeType": 0,
-          "title": "大學校院校務評鑑",
+          "title": "大學校院校務評鑑：",
           "subDefinitions": [
             {
               "seq": 3,
@@ -41,7 +41,7 @@
         {
           "seq": 5,
           "nodeType": 0,
-          "title": "大學校院校務評鑑第三週期(112至114年)",
+          "title": "大學校院校務評鑑第三週期(112至114年)：",
           "content": "",
           "subDefinitions": [
             {
@@ -205,7 +205,7 @@
         {
             "seq": 25,
             "nodeType": 0,
-            "title": "備註",
+            "title": "備註：",
             "content": "",
             "subDefinitions": [
                 {
@@ -227,7 +227,7 @@
         {
           "seq": 28,
           "nodeType": 0,
-          "title": "資料來源",
+          "title": "資料來源：",
           "content": "本表公布資訊，將由【財團法人高等教育評鑑中心基金會】彙整提供，若有相關問題可洽詢該會。",
           "subDefinitions": []
         }
