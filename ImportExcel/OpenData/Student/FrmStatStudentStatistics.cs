@@ -1,6 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
+using ImportExcel.Specifications;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -116,6 +117,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<STAT_STUDENT_STATISTICS> requirementList = new List<STAT_STUDENT_STATISTICS>();
+            var ExcludeIntegratedSevenYearGraduate = new ExcludeIntegratedSevenYearGraduateSpecification();
             Stopwatch s = new Stopwatch();
             s.Start();//開始計時
             while (rows.MoveNext())
@@ -352,8 +354,10 @@ namespace ImportExcel.OpenData
                 }
 
                 #endregion Cell填值
-
-                requirementList.Add(objRequirement);
+                // 應用規格過濾：排除七年一貫學制的畢業生資料
+                
+                if(ExcludeIntegratedSevenYearGraduate.IsSatisfiedBy(objRequirement))
+                    requirementList.Add(objRequirement);
             }
             s.Stop();//停止計時
             Console.WriteLine("耗時共: " + (s.ElapsedMilliseconds).ToString() + "毫秒");
@@ -366,14 +370,25 @@ namespace ImportExcel.OpenData
             string Mstkey = _periodQueryService.Find(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER).PeriodKey;
             dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
-            int dataRowCount = dataList.FirstOrDefault().DetialStudentList.Count();
+            
+            // 應用規格過濾：排除七年一貫且含有MinorGraduate或DoubleMajorGraduate的資料
+            var specification = new ExcludeIntegratedSevenYearGraduateSpecification();
+            var filteredDataList = dataList.Where(data => specification.IsSatisfiedBy(data)).ToList();
+            
+            if (!filteredDataList.Any())
+            {
+                MessageBox.Show("所有資料都被過濾，沒有資料需要匯入");
+                return;
+            }
+            
+            int dataRowCount = filteredDataList.Sum(x => x.DetialStudentList.Count());
             List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataRowCount);
             int i = 0;
 
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "STAT_STUDENT_STATISTICS";
-            foreach (var data in dataList)
+            foreach (var data in filteredDataList)
             {
                 foreach (var student in data.DetialStudentList)
                 {
