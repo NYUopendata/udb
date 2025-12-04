@@ -117,7 +117,7 @@ namespace ImportExcel.OpenData
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<STAT_STUDENT_STATISTICS> requirementList = new List<STAT_STUDENT_STATISTICS>();
-            var excludeIntegratedSevenYearSpec = new ExcludeIntegratedSevenYearSpecification();
+            var excludeIntegratedSevenYearFilter = new ExcludeIntegratedSevenYearSpecification();
             Stopwatch s = new Stopwatch();
             s.Start();//開始計時
             while (rows.MoveNext())
@@ -355,11 +355,10 @@ namespace ImportExcel.OpenData
 
                 #endregion Cell填值
 
-                // Apply specification to filter out integrated seven-year graduate students
-                if (excludeIntegratedSevenYearSpec.IsSatisfiedBy(objRequirement))
-                {
-                    requirementList.Add(objRequirement);
-                }
+                // Apply filter: 學2-1.畢業生數及其取得輔系、雙主修資格人數規則
+                excludeIntegratedSevenYearFilter.ApplyFilter(objRequirement);
+
+                requirementList.Add(objRequirement);
             }
             s.Stop();//停止計時
             Console.WriteLine("耗時共: " + (s.ElapsedMilliseconds).ToString() + "毫秒");
