@@ -149,7 +149,22 @@
             "nodeType": 0,
             "title": "備註：",
             "content": "本表之各項金額數據以新臺幣「元」為統計單位。",
-            "subDefinitions": []
+            "subDefinitions": [
+                {
+                    "seq": 6,
+                    "nodeType": 1,
+                    "title": "",
+                    "content": "1. 本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。",
+                    "subDefinitions": []
+                },
+                {
+                    "seq": 7,
+                    "nodeType": 1,
+                    "title": "",
+                    "content": "2. 本表之各項金額數據以新臺幣「元」為統計單位。",
+                    "subDefinitions": []
+                }
+            ]
         }
     ]
 }
