@@ -50,36 +50,68 @@ class DefinitionLoader:
         
         # 支援多種格式
         if "definitions" in data:
-            # 標準格式 (小寫)
             definitions = data["definitions"]
         elif "Definitions" in data:
-            # 舊格式 (大寫)
             definitions = data["Definitions"]
         elif isinstance(data, list):
-            # Array 格式
             definitions = data
         else:
             raise ValueError("不支援的 JSON 格式")
         
-        # 轉換為字串列表
+        # 遞迴處理巢狀定義
         result = []
-        for item in definitions:
-            # 支援多種欄位名稱格式
-            # 格式 1: title, content (標準格式)
-            # 格式 2: nodeTitle, nodeContent (DefinitionCollection 格式)
-            # 格式 3: Content (校務評鑑舊格式)
-            title = item.get("title") or item.get("nodeTitle", "")
-            content = item.get("content") or item.get("nodeContent") or item.get("Content", "")
-            
-            # 如果有 title，組合 title + content，否則只用 content
-            if title and content:
-                result.append(f"{title}{content}")
-            elif title:
-                result.append(title)
-            elif content:
-                result.append(content)
-        
+        DefinitionLoader._process_definitions(definitions, result, indent_level=0)
         return result
+    
+    @staticmethod
+    def _process_definitions(definitions: List[Dict], result: List[str], indent_level: int = 0):
+        """
+        遞迴處理定義列表，包括 subDefinitions
+        
+        Args:
+            definitions: 定義列表
+            result: 結果列表（會被修改）
+            indent_level: 縮排層級
+        """
+        for item in definitions:
+            node_type = item.get("nodeType", 0)
+            title = item.get("title", "")
+            content = item.get("content", "")
+            sub_definitions = item.get("subDefinitions", [])
+            attached_name = item.get("attachedName", "")
+            attached_link = item.get("attachedLink", "")
+            
+            # 如果 content 中有 /link/ 且有 attachedLink，則替換
+            if "/link/" in content and attached_link:
+                content = content.replace("/link/", attached_link)
+            
+            # 根據 nodeType 決定縮排
+            # nodeType 0: 主標題，不縮排
+            # nodeType 1: 子項目，需要縮排
+            if node_type == 0:
+                # 主標題
+                if title and content:
+                    result.append(f"{title}{content}")
+                elif title:
+                    result.append(title)
+                elif content:
+                    result.append(content)
+            else:
+                # 子項目，加上適當縮排
+                indent = "\t" * indent_level
+                if title and content:
+                    result.append(f"{indent}{title}{content}")
+                elif title:
+                    result.append(f"{indent}{title}")
+                elif content:
+                    result.append(f"{indent}{content}")
+            
+            # 遞迴處理子定義
+            if sub_definitions:
+                # 如果當前是主標題（nodeType 0），子項目縮排一層
+                # 如果當前已經是子項目（nodeType 1），子項目再多縮排一層
+                next_indent = indent_level + 1 if node_type == 0 else indent_level + 1
+                DefinitionLoader._process_definitions(sub_definitions, result, next_indent)
     
     @staticmethod
     def get_json_path(report_name: str, category: str, academic_year: str = "113") -> str:
