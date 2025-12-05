@@ -620,6 +620,44 @@
     <Content Include="Static\udata\fonts\ionicons.woff" />
     <None Include="Static\udata\js\Scripts\jquery-3.7.1.intellisense.js" />
     <!-- 統計說明 JSON 檔案 (113 & 114 學年度) -->
+    <!-- 113 學年度 -->
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateBalanceOfPayments.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateBalanceSheet.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateCapitalExpenditures.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateCashFlowsStatement.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateCurrentExpenditure.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceRatio.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceRatioAndMonitoringIndicator.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceUrl.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinancialStatusFollowUp.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateIncome.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateTuitionsFeesIncome.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPublicFinanceRatio.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPublicFinancialStatusFollowUp.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingTuitionsFeesIncome.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdIntellectualPropertyUse.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdPatentAndAuthorizedCountRatio.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdRegularTeacherSurveyProjectFunds.json" />
+    <Content Include="Static\udata\json\113\校務類\MoeTuitionsFeesWavier.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdAssistancesForStudent.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdAssistancesForStudentResource.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdCoursesAndRatio.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdDirectorAndSupervisorList.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdGraduateEarn.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdMemberOfTheBoardRelativesByBlood.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdRegularAdjunctTeacherRatio.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdRequiredElectiveSubjectEarn.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdSchoolEstablishForeighnLanguageTeaching.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdSchoolFeesChargesStandards.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdTuitionTollCollege.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdTuitionTollCollege_New.json" />
+    <Content Include="Static\udata\json\113\校務類\StatAccommodationStatus.json" />
+    <Content Include="Static\udata\json\113\校務類\StatLibary.json" />
+    <Content Include="Static\udata\json\113\校務類\StatLibaryBookInforMationFunding.json" />
+    <Content Include="Static\udata\json\113\校務類\StatSchoolBuildingsAndArea.json" />
+    <Content Include="Static\udata\json\113\校務類\StatStudentDormitory.json" />
+    <Content Include="Static\udata\json\113\校務類\StatUniversityRegistrationRate.json" />
+    <!-- 114 學年度 -->
     <Content Include="Static\udata\json\114\學生類\SirdCollegeGrandPeople.json" />
     <Content Include="Static\udata\json\114\學生類\SirdContinuingEducationAndExchangeStudent108.json" />
 
@@ -740,6 +778,7 @@
     <Content Include="Static\udata\json\114\校務類\SirdGraduateEarn.json" />
     <Content Include="Static\udata\json\114\校務類\SirdMemberOfTheBoardRelativesByBlood.json" />
     <Content Include="Static\udata\json\114\校務類\SirdRegularAdjunctTeacherRatio.json" />
+    <Content Include="Static\udata\json\114\校務類\SirdRequiredElectiveSubjectEarn.json" />
     <Content Include="Static\udata\json\114\校務類\SirdSchoolEstablishForeighnLanguageTeaching.json" />
     <Content Include="Static\udata\json\114\校務類\SirdSchoolFeesChargesStandards.json" />
     <Content Include="Static\udata\json\114\校務類\SirdTuitionTollCollege.json" />
