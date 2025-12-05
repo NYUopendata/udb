@@ -13,7 +13,7 @@
     {
       "seq": 1,
       "nodeType": 0,
-      "title": "設立別",
+      "title": "設立別：",
       "content": "係指【公立、私立】大專校院等分類。",
       "subDefinitions": []
     },
@@ -42,7 +42,7 @@
     {
       "seq": 5,
       "nodeType": 0,
-      "title": "大學校院校務評鑑第一週期(100年)",
+      "title": "大學校院校務評鑑第一週期(100年)：",
       "content": "",
       "subDefinitions": [
         {
@@ -66,7 +66,7 @@
     {
       "seq": 8,
       "nodeType": 0,
-      "title": "大學校院校務評鑑第一週期(100年)指標及認可結果",
+      "title": "大學校院校務評鑑第一週期(100年)指標及認可結果：",
       "content": "",
       "subDefinitions": [
         {
@@ -214,14 +214,14 @@
     {
       "seq": 28,
       "nodeType": 0,
-      "title": "備註",
+      "title": "備註：",
       "content": "若對於本表公告資訊有相關疑義或建議者，請逕洽財團法人高等教育評鑑中心基金會，電話：(02)3343-1200；服務信箱：service@heeact.edu.tw。",
       "subDefinitions": []
     },
     {
       "seq": 29,
       "nodeType": 0,
-      "title": "資料來源",
+      "title": "資料來源：",
       "content": "本表公布資訊，將由【財團法人高等教育評鑑中心基金會】彙整提供，若有相關問題可洽詢該會。",
       "subDefinitions": []
     }

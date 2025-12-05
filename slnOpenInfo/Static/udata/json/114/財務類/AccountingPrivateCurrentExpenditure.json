@@ -1,5 +1,5 @@
 {
-    "report_id": "AccountingPrivateTestExpenditure",
+    "report_id": "AccountingPrivateCurrentExpenditure",
     "report_name": "財2-7.私立學校各項經常支出情形-以「校」統計",
     "version": "Test",
     "definitions": [
@@ -71,13 +71,13 @@
             "seq": 6,
             "nodeType": 0,
             "title": "備註：",
-            "content": "112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學3校。",
+            "content": "112學年度資料不含112學年度起已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮科技大學、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院、和春技術學院、中州科技大學、台灣首府大學等9校。",
             "subDefinitions": []
         },
         {
             "seq": 7,
             "nodeType": 0,
-            "title": "資料來源 ：",
+            "title": "資料來源：",
             "content": "資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。",
             "subDefinitions": []
         }

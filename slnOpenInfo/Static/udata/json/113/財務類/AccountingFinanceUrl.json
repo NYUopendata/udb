@@ -1,0 +1,56 @@
+{
+    "report_id": "AccountingFinanceUrl",
+    "report_name": "財1-4.國立學校財務報表公告網址",
+    "version": "Test",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明：",
+            "content": "",
+            "subDefinitions": []
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【國立】大專校院等分類。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指【學校校名】。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "財務報表公告網址：",
+            "content": "係指學校財務報表公告網址。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 5,
+            "nodeType": 0,
+            "title": "備註：",
+            "content": "本表不包括臺北市立大學資訊。",
+            "subDefinitions": []
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "資料來源 ：",
+            "content": "資料由【教育部會計處】提供，並以學校決算數為主。",
+            "subDefinitions": []
+        }
+    ]
+}

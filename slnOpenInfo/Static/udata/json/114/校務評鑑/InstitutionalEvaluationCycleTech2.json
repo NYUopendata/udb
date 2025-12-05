@@ -13,14 +13,14 @@
         {
             "seq": 1,
             "nodeType": 0,
-            "title": "設立別",
+            "title": "設立別：",
             "content": "係指【公立、私立】大專校院等分類。",
             "subDefinitions": []
         },
         {
             "seq": 2,
             "nodeType": 0,
-            "title": "技專校院校務評鑑",
+            "title": "技專校院校務評鑑：",
             "content": "",
             "subDefinitions": [
                 {
@@ -42,7 +42,7 @@
         {
             "seq": 5,
             "nodeType": 0,
-            "title": "技專校院校務評鑑第二週期(113至117學年度)",
+            "title": "技專校院校務評鑑第二週期(113至117學年度)：",
             "content": "",
             "subDefinitions": [
                 {
@@ -66,7 +66,7 @@
         {
             "seq": 8,
             "nodeType": 0,
-            "title": "技專校院校務評鑑新週期-第二週期(113至117學年度)指標及評鑑結果",
+            "title": "技專校院校務評鑑新週期-第二週期(113至117學年度)指標及評鑑結果：",
             "content": "",
             "subDefinitions": [
                 {
@@ -170,7 +170,7 @@
         {
             "seq": 22,
             "nodeType": 0,
-            "title": "備註",
+            "title": "備註：",
             "content": "",
             "subDefinitions": [
                 {
@@ -190,7 +190,7 @@
         {
             "seq": 23,
             "nodeType": 0,
-            "title": "資料來源",
+            "title": "資料來源：",
             "content": "本表公布資訊，將由【社團法人台灣評鑑協會】彙整提供，若有相關問題可洽詢該會。",
             "subDefinitions": []
         }
