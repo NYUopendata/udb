@@ -13,7 +13,7 @@ from db_service import DatabaseConnection, DatabaseConfig, ReportDataService
 from excel_generator import ExcelGenerator, DefinitionLoader
 import re
 from datetime import datetime
-from evaluation import EVALUATION_REPORTS
+from evaluation import EVALUATION_REPORTS, load_report_definitions
 
 
 def get_export_path(config_dict: dict) -> str:
@@ -172,21 +172,25 @@ def get_university_list():
     
     try:
         with DatabaseConnection(config) as db:
-            # 查詢所有類型的學校（一般大學 + 技專校院）
+            # 從 OPENDATA_B_SBRD_UNIVERSITY_MTL 查詢學校清單（處理改名/重組學校）
             query = """
-            SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            FROM (
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME  
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW
-            ) AS ALL_UNIVERSITIES
-            GROUP BY UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            ORDER BY UNIVERSITY_ID
+            SELECT 
+                STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
+                UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
+                CASE 
+                    WHEN UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
+                    WHEN UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
+                    WHEN UNIVERSITY_TYPE = 'Junior' THEN '專科學校'
+                    WHEN UNIVERSITY_TYPE = 'Seminary' THEN '宗教研修學院'
+                    ELSE UNIVERSITY_TYPE
+                END AS UNIVERSITY_TYPE_NAME,
+                CASE 
+                    WHEN UNIVERSITY_STATE != 'Current' THEN UNIVERSITY_GROUP_KEY 
+                    ELSE UNIVERSITY_KEY 
+                END AS UNIVERSITY_KEY
+            FROM OPENDATA_B_SBRD_UNIVERSITY_MTL
+            WHERE UNIVERSITY_STATE = 'Current' AND UNIVERSITY_TYPE != 'air'
+            ORDER BY STAT_UNIVERSITY_ID
             """
             
             results = db.execute_query(query)
@@ -263,7 +267,7 @@ def get_report_headers_from_db(report_id: str, app_config):
         return None
 
 
-def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, university_id: str = None):
+def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, university_id: str = None, university_key: str = None):
     """
     查詢校務評鑑資料
     
@@ -271,12 +275,22 @@ def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, univer
         db_connection: 資料庫連接
         db_view: 視圖名稱
         limit: 最大筆數
-        university_id: 學校ID（可選）
+        university_id: 學校ID（可選，優先使用 university_key）
+        university_key: 學校KEY（可選，用於處理改名學校）
         
     Returns:
         資料列表
     """
-    if university_id:
+    # 優先使用 UNIVERSITY_KEY 查詢（處理改名學校）
+    if university_key:
+        query = f"""
+        SELECT TOP {limit} *
+        FROM {db_view}
+        WHERE UNIVERSITY_KEY = ?
+        ORDER BY UNIVERSITY_ID
+        """
+        results = db_connection.execute_query(query, (university_key,))
+    elif university_id:
         query = f"""
         SELECT TOP {limit} *
         FROM {db_view}
@@ -295,34 +309,8 @@ def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, univer
     return results
 
 
-# 校務評鑑報表定義
-EVALUATION_REPORTS = {
-    'InstitutionalEvaluationCycle1': {
-        'name': '大學校院校務評鑑第一週期(100年)認可結果',
-        'view': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW',
-        'category': '校務評鑑'
-    },
-    'InstitutionalEvaluationCycle2': {
-        'name': '大學校院校務評鑑第二週期(106至107年)認可結果',
-        'view': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW',
-        'category': '校務評鑑'
-    },
-    'InstitutionalEvaluationCycle3': {
-        'name': '大學校院校務評鑑第三週期(112至114年)評鑑認可結果',
-        'view': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW',
-        'category': '校務評鑑'
-    },
-    'InstitutionalEvaluationCycleTech1': {
-        'name': '技專校院校務評鑑新週期-第一週期(108至112學年度)評鑑結果',
-        'view': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW',
-        'category': '校務評鑑'
-    },
-    'InstitutionalEvaluationCycleTech2': {
-        'name': '技專校院校務評鑑新週期-第二週期(113至117學年度)評鑑結果',
-        'view': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW',
-        'category': '校務評鑑'
-    }
-}
+# 報表定義將從資料庫動態載入
+EVALUATION_REPORTS = {}
 
 
 def get_evaluation_json_path(report_id: str, config: dict = None):
@@ -348,7 +336,7 @@ def get_evaluation_json_path(report_id: str, config: dict = None):
     return os.path.join(os.path.dirname(__file__), json_dir, json_filename)
 
 
-def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = None, university_id: str = None):
+def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = None, university_id: str = None, university_key: str = None, evaluation_reports: dict = None):
     """
     生成校務評鑑報表
     
@@ -356,7 +344,9 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         report_id: 報表 ID
         limit: 查詢資料筆數限制
         output_dir: 輸出目錄（如果為None則使用配置的網路路徑）
-        university_id: 學校ID（可選）
+        university_id: 學校ID（可選，優先使用 university_key）
+        university_key: 學校KEY（可選，用於處理改名學校）
+        evaluation_reports: 報表定義字典（可選）
     """
     print("=" * 80)
     if university_id:
@@ -371,15 +361,18 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         app_config = load_config()
         output_dir = get_export_path(app_config)
     
+    # 使用傳入的報表定義或全域變數
+    reports = evaluation_reports if evaluation_reports is not None else EVALUATION_REPORTS
+    
     # 1. 檢查報表定義
-    if report_id not in EVALUATION_REPORTS:
+    if report_id not in reports:
         print(f"❌ 找不到報表定義: {report_id}")
         print("   可用的報表:")
-        for rid, info in EVALUATION_REPORTS.items():
+        for rid, info in reports.items():
             print(f"     {rid}: {info['name']}")
         return
     
-    report_info = EVALUATION_REPORTS[report_id]
+    report_info = reports[report_id]
     print(f"   報表名稱: {report_info['name']}")
     print(f"   資料視圖: {report_info['view']}")
     print("✅ 報表定義載入成功\n")
@@ -453,11 +446,13 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
                 headers = [report_info['name']] + actual_columns
             
             # 查詢實際資料
-            if university_id:
+            if university_key:
+                print(f"\n   正在查詢學校 {university_id} (KEY: {university_key}) 的資料 (TOP {limit})...")
+            elif university_id:
                 print(f"\n   正在查詢學校 {university_id} 的資料 (TOP {limit})...")
             else:
                 print(f"\n   正在查詢資料 (TOP {limit})...")
-            data = query_evaluation_data(db, report_info['view'], limit, university_id)
+            data = query_evaluation_data(db, report_info['view'], limit, university_id, university_key)
             
             print(f"   查詢到 {len(data)} 筆資料")
             
@@ -537,7 +532,7 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         if university_id:
             # 使用中文報表名稱作為檔名（不加學校ID前綴）
             clean_report_name = clean_filename(report_info['name'])
-            output_filename = f"{clean_report_name}.xlsx"
+            output_filename = f"{clean_report_name}.xlsx" 
         else:
             # 使用中文報表名稱作為檔名  
             clean_report_name = clean_filename(report_info['name'])
@@ -616,9 +611,12 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     print("=" * 80)
     print()
     
+    # 載入配置和報表定義
+    app_config = load_config()
+    evaluation_reports = load_report_definitions(app_config)
+    
     # 如果沒有指定輸出目錄，使用配置的網路路徑
     if base_output_dir is None:
-        app_config = load_config()
         base_output_dir = get_export_path(app_config)
     
     # 先查詢學校名稱
@@ -634,6 +632,7 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     
     university_name = university_info['UNIVERSITY_NAME']
     university_type = university_info['UNIVERSITY_TYPE_NAME']
+    university_key = university_info.get('UNIVERSITY_KEY', None)  # 取得 UNIVERSITY_KEY
     folder_name = f"{university_id}-{university_name}"
     university_output_dir = os.path.join(base_output_dir, folder_name)
     
@@ -649,14 +648,14 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     if '技專校院' in university_type or '科技大學' in university_name or '技術學院' in university_name:
         # 技專校院只匯出技專相關報表
         reports_to_process = {
-            k: v for k, v in EVALUATION_REPORTS.items() 
+            k: v for k, v in evaluation_reports.items() 
             if k.startswith('InstitutionalEvaluationCycleTech')
         }
         print(f"🏫 技專校院 - 匯出技專相關報表: {list(reports_to_process.keys())}")
     else:
         # 一般大學匯出一般大學相關報表
         reports_to_process = {
-            k: v for k, v in EVALUATION_REPORTS.items() 
+            k: v for k, v in evaluation_reports.items() 
             if not k.startswith('InstitutionalEvaluationCycleTech')
         }
         print(f"🏫 一般大學 - 匯出一般大學相關報表: {list(reports_to_process.keys())}")
@@ -669,7 +668,7 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     for report_id, info in reports_to_process.items():
         print(f"🔄 正在處理: {report_id} - {info['name']}")
         try:
-            generate_evaluation_report(report_id, limit, university_output_dir, university_id)
+            generate_evaluation_report(report_id, limit, university_output_dir, university_id, university_key, evaluation_reports)
             print(f"   ✅ 成功\n")
             success_count += 1
         except Exception as e:
@@ -698,9 +697,11 @@ def generate_all_university_reports(limit: int = 1000, base_output_dir: str = No
     print("=" * 80)
     print()
     
+    # 載入配置（報表定義將在各學校處理時載入）
+    app_config = load_config()
+    
     # 如果沒有指定輸出目錄，使用配置的網路路徑
     if base_output_dir is None:
-        app_config = load_config()
         base_output_dir = get_export_path(app_config)
     
     print(f"📁 匯出基礎路徑: {base_output_dir}")
