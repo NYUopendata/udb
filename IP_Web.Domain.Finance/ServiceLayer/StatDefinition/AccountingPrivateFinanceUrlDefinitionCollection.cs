@@ -14,10 +14,21 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
     {
         private readonly IAccountingFinanceUrl _accountingFinanceUrl;
 
+        // 無參數建構函式（用於反射建立實例）
+        public AccountingPrivateFinanceUrlDefinitionCollection()
+        {
+            _accountingFinanceUrl = null;
+            LoadDefinitions();
+        }
+
         public AccountingPrivateFinanceUrlDefinitionCollection(IAccountingFinanceUrl accountingFinanceUrl)
         {
             _accountingFinanceUrl = accountingFinanceUrl;
+            LoadDefinitions();
+        }
 
+        private void LoadDefinitions()
+        {
             try
             {
                 string jsonFilePath = GetJsonFilePath("AccountingPrivateFinanceUrl");
