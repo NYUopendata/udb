@@ -172,21 +172,25 @@ def get_university_list():
     
     try:
         with DatabaseConnection(config) as db:
-            # 查詢所有類型的學校（一般大學 + 技專校院）
+            # 從 OPENDATA_B_SBRD_UNIVERSITY_MTL 查詢學校清單（處理改名/重組學校）
             query = """
-            SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            FROM (
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME  
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW
-                UNION
-                SELECT UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-                FROM OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW
-            ) AS ALL_UNIVERSITIES
-            GROUP BY UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_TYPE_NAME
-            ORDER BY UNIVERSITY_ID
+            SELECT 
+                STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
+                UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
+                CASE 
+                    WHEN UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
+                    WHEN UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
+                    WHEN UNIVERSITY_TYPE = 'Junior' THEN '專科學校'
+                    WHEN UNIVERSITY_TYPE = 'Seminary' THEN '宗教研修學院'
+                    ELSE UNIVERSITY_TYPE
+                END AS UNIVERSITY_TYPE_NAME,
+                CASE 
+                    WHEN UNIVERSITY_STATE != 'Current' THEN UNIVERSITY_GROUP_KEY 
+                    ELSE UNIVERSITY_KEY 
+                END AS UNIVERSITY_KEY
+            FROM OPENDATA_B_SBRD_UNIVERSITY_MTL
+            WHERE UNIVERSITY_STATE = 'Current' AND UNIVERSITY_TYPE != 'air'
+            ORDER BY STAT_UNIVERSITY_ID
             """
             
             results = db.execute_query(query)
@@ -263,7 +267,7 @@ def get_report_headers_from_db(report_id: str, app_config):
         return None
 
 
-def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, university_id: str = None):
+def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, university_id: str = None, university_key: str = None):
     """
     查詢校務評鑑資料
     
@@ -271,12 +275,22 @@ def query_evaluation_data(db_connection, db_view: str, limit: int = 1000, univer
         db_connection: 資料庫連接
         db_view: 視圖名稱
         limit: 最大筆數
-        university_id: 學校ID（可選）
+        university_id: 學校ID（可選，優先使用 university_key）
+        university_key: 學校KEY（可選，用於處理改名學校）
         
     Returns:
         資料列表
     """
-    if university_id:
+    # 優先使用 UNIVERSITY_KEY 查詢（處理改名學校）
+    if university_key:
+        query = f"""
+        SELECT TOP {limit} *
+        FROM {db_view}
+        WHERE UNIVERSITY_KEY = ?
+        ORDER BY UNIVERSITY_ID
+        """
+        results = db_connection.execute_query(query, (university_key,))
+    elif university_id:
         query = f"""
         SELECT TOP {limit} *
         FROM {db_view}
@@ -348,7 +362,7 @@ def get_evaluation_json_path(report_id: str, config: dict = None):
     return os.path.join(os.path.dirname(__file__), json_dir, json_filename)
 
 
-def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = None, university_id: str = None):
+def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: str = None, university_id: str = None, university_key: str = None):
     """
     生成校務評鑑報表
     
@@ -356,7 +370,8 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         report_id: 報表 ID
         limit: 查詢資料筆數限制
         output_dir: 輸出目錄（如果為None則使用配置的網路路徑）
-        university_id: 學校ID（可選）
+        university_id: 學校ID（可選，優先使用 university_key）
+        university_key: 學校KEY（可選，用於處理改名學校）
     """
     print("=" * 80)
     if university_id:
@@ -453,11 +468,13 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
                 headers = [report_info['name']] + actual_columns
             
             # 查詢實際資料
-            if university_id:
+            if university_key:
+                print(f"\n   正在查詢學校 {university_id} (KEY: {university_key}) 的資料 (TOP {limit})...")
+            elif university_id:
                 print(f"\n   正在查詢學校 {university_id} 的資料 (TOP {limit})...")
             else:
                 print(f"\n   正在查詢資料 (TOP {limit})...")
-            data = query_evaluation_data(db, report_info['view'], limit, university_id)
+            data = query_evaluation_data(db, report_info['view'], limit, university_id, university_key)
             
             print(f"   查詢到 {len(data)} 筆資料")
             
@@ -537,7 +554,7 @@ def generate_evaluation_report(report_id: str, limit: int = 1000, output_dir: st
         if university_id:
             # 使用中文報表名稱作為檔名（不加學校ID前綴）
             clean_report_name = clean_filename(report_info['name'])
-            output_filename = f"{clean_report_name}.xlsx"
+            output_filename = f"{clean_report_name}.xlsx" 
         else:
             # 使用中文報表名稱作為檔名  
             clean_report_name = clean_filename(report_info['name'])
@@ -634,6 +651,7 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     
     university_name = university_info['UNIVERSITY_NAME']
     university_type = university_info['UNIVERSITY_TYPE_NAME']
+    university_key = university_info.get('UNIVERSITY_KEY', None)  # 取得 UNIVERSITY_KEY
     folder_name = f"{university_id}-{university_name}"
     university_output_dir = os.path.join(base_output_dir, folder_name)
     
@@ -669,7 +687,7 @@ def generate_university_reports(university_id: str, limit: int = 1000, base_outp
     for report_id, info in reports_to_process.items():
         print(f"🔄 正在處理: {report_id} - {info['name']}")
         try:
-            generate_evaluation_report(report_id, limit, university_output_dir, university_id)
+            generate_evaluation_report(report_id, limit, university_output_dir, university_id, university_key)
             print(f"   ✅ 成功\n")
             success_count += 1
         except Exception as e:
