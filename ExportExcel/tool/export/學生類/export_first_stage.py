@@ -1,9 +1,12 @@
 """
-匯出第一階段檢核報表
+匯出第一階段檢核報表（多執行緒版本）
 """
 import sys
 import os
 from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
+import glob
 
 # 設定 stdout 編碼為 UTF-8
 if sys.platform == 'win32':
@@ -18,6 +21,12 @@ from excel_generator import ExcelGenerator, DefinitionLoader
 from dotenv import load_dotenv
 
 # 載入環境變數
+load_dotenv('config.env')
+
+# 全域變數用於多執行緒
+progress_lock = Lock()  # 用於保護進度計數器
+success_count = 0
+fail_count = 0
 env_path = os.path.join(os.path.dirname(__file__), '..', 'config.env')
 load_dotenv(env_path)
 
@@ -165,9 +174,9 @@ def get_report_category(report_id):
         # 預設為校務評鑑
         return '校務評鑑'
 
-def load_definitions(report_id):
+def load_definitions(report_id, thread_prefix=""):
     """載入統計說明"""
-    print("正在載入統計說明...")
+    print(f"{thread_prefix}正在載入統計說明...")
     
     # 取得報表類別
     category = get_report_category(report_id)
@@ -191,12 +200,12 @@ def load_definitions(report_id):
     if os.path.exists(json_file):
         try:
             definitions = DefinitionLoader.load_from_json(json_file)
-            print(f"統計說明: {len(definitions)} 條")
+            print(f"{thread_prefix}統計說明: {len(definitions)} 條")
         except Exception as e:
-            print(f"⚠️  載入統計說明失敗: {e}")
+            print(f"{thread_prefix}⚠️  載入統計說明失敗: {e}")
             definitions = [f"本表為{report_id}統計資料"]
     else:
-        print(f"⚠️  統計說明檔案不存在: {json_file}")
+        print(f"{thread_prefix}⚠️  統計說明檔案不存在: {json_file}")
         definitions = [f"本表為{report_id}統計資料"]
     
     return definitions
@@ -271,55 +280,63 @@ def get_report_headers_from_db(report_id):
     
     return report_name, columns, headers
 
-def export_report(report_id, report_name, output_base_path):
-    """匯出單一報表"""
-    print(f"\n{'='*80}")
-    print(f"開始匯出: {report_id}")
-    print(f"報表名稱: {report_name}")
+def export_report(report_id, report_name, output_base_path, thread_id=None):
+    """
+    匯出單一報表（多執行緒版本，每個執行緒建立自己的連線）
+    
+    Args:
+        report_id: 報表 ID
+        report_name: 報表名稱
+        output_base_path: 輸出基礎路徑
+        thread_id: 執行緒 ID（用於顯示）
+    """
+    thread_prefix = f"[執行緒{thread_id}] " if thread_id else ""
+    print(f"\n{thread_prefix}{'='*80}")
+    print(f"{thread_prefix}開始匯出: {report_id}")
+    print(f"{thread_prefix}報表名稱: {report_name}")
     
     # 取得 VIEW 名稱
     view_name = get_report_view_name(report_id)
     if not view_name:
-        print(f"❌ 找不到 VIEW_NAME: {report_id}")
+        print(f"{thread_prefix}❌ 找不到 VIEW_NAME: {report_id}")
         return False
     
-    print(f"VIEW 名稱: {view_name}")
+    print(f"{thread_prefix}VIEW 名稱: {view_name}")
     
     # 取得表頭定義
     db_report_name, db_columns, db_headers = get_report_headers_from_db(report_id)
     if not db_columns:
-        print(f"❌ 找不到欄位定義: {report_id}")
+        print(f"{thread_prefix}❌ 找不到欄位定義: {report_id}")
         return False
     
-    print(f"資料庫定義欄位: {len(db_columns)} 個")
+    print(f"{thread_prefix}資料庫定義欄位: {len(db_columns)} 個")
     
-    # 查詢資料
-    conn = DatabaseConnection(heip_config)
-    conn.connect()
+    # 每個執行緒建立自己的資料庫連線
+    heip_conn = DatabaseConnection(heip_config)
+    heip_conn.connect()
     
     query = f"SELECT * FROM {view_name}"
     data = None
     
     try:
-        data = conn.execute_query(query)
+        data = heip_conn.execute_query(query)
         
         if not data or len(data) == 0:
-            print(f"⚠️  無資料: {report_id}")
-            conn.close()
+            print(f"{thread_prefix}⚠️  無資料: {report_id}")
+            heip_conn.close()
             return False
         
-        print(f"查詢到資料: {len(data)} 筆")
+        print(f"{thread_prefix}查詢到資料: {len(data)} 筆")
         
         # 取得實際資料的欄位
         if isinstance(data[0], dict):
             data_columns = list(data[0].keys())
         else:
-            # 如果是 tuple/list，需要從 cursor description 取得欄位名稱
-            # 但我們已經關閉連接了，所以這裡需要重新查詢或改變策略
-            print("⚠️  資料格式為 list/tuple，無法取得欄位名稱")
+            print(f"{thread_prefix}⚠️  資料格式為 list/tuple，無法取得欄位名稱")
+            heip_conn.close()
             return False
             
-        print(f"資料欄位數: {len(data_columns)}")
+        print(f"{thread_prefix}資料欄位數: {len(data_columns)}")
         
         # 智能欄位過濾：只匯出資料庫定義中存在的欄位
         filtered_columns = []
@@ -329,13 +346,13 @@ def export_report(report_id, report_name, output_base_path):
                 filtered_columns.append(col)
                 filtered_headers.append(header)
         
-        print(f"實際匯出欄位: {len(filtered_columns)} 個（按資料庫順序）")
+        print(f"{thread_prefix}實際匯出欄位: {len(filtered_columns)} 個（按資料庫順序）")
         
         # 關閉資料庫連接
-        conn.close()
+        heip_conn.close()
         
         # 載入統計說明
-        definitions = load_definitions(report_id)
+        definitions = load_definitions(report_id, thread_prefix)
         
         # 使用傳入的完整路徑（已包含日期和版本號）
         export_path = output_base_path
@@ -343,47 +360,65 @@ def export_report(report_id, report_name, output_base_path):
         # 建立匯出目錄 - 第一階段檢核報表
         category = "第一階段檢核"
         output_dir = os.path.join(export_path, category)
-        
-        # 顯示匯出路徑資訊（只在第一次匯出時顯示）
-        if not hasattr(export_report, '_path_shown'):
-            print(f"\n📁 匯出基礎路徑: {export_path}")
-            print(f"📂 報表類別目錄: {category}")
-            print(f"📍 完整匯出路徑: {output_dir}\n")
-            export_report._path_shown = True
-        
         os.makedirs(output_dir, exist_ok=True)
         
-        # 匯出 Excel
-        output_file = os.path.join(output_dir, f'{report_name}.xlsx')
+        # 建立檔案名稱
+        safe_report_name = report_name.replace('/', '_').replace('\\', '_')
+        output_file = os.path.join(output_dir, f"{safe_report_name}.xlsx")
         
+        # 建立 Excel
         generator = ExcelGenerator(report_name)
         generator.generate_excel(
-            data=data,  # 直接傳入原始資料（dict 格式）
+            data=data,
             headers=[report_name] + filtered_headers,
-            columns=filtered_columns,  # ExcelGenerator 會根據 columns 從 data 中提取對應欄位
-            definitions=definitions,  # 使用載入的統計說明
+            columns=filtered_columns,
+            definitions=definitions,
             file_type="xlsx",
             money_unit=""
         )
         generator.save(output_file)
         
-        print(f"✅ 檔案已儲存: {output_file}")
+        print(f"{thread_prefix}✅ 檔案已儲存: {output_file}")
         return True
         
     except Exception as e:
-        print(f"❌ 匯出失敗: {report_id}")
-        print(f"錯誤訊息: {str(e)}")
+        print(f"{thread_prefix}❌ 匯出失敗: {report_id}")
+        print(f"{thread_prefix}錯誤訊息: {str(e)}")
+        import traceback
+        traceback.print_exc()
         try:
-            if conn and conn.connection:
-                conn.close()
+            heip_conn.close()
         except:
             pass
         return False
 
+def export_report_wrapper(args):
+    """執行緒包裝函數"""
+    global success_count, fail_count
+    
+    report_id, report_name, export_path, thread_id, current_index, total = args
+    
+    with progress_lock:
+        print(f"\n[{current_index}/{total}] [執行緒{thread_id}] 開始處理: {report_id}")
+    
+    result = export_report(report_id, report_name, export_path, thread_id)
+    
+    with progress_lock:
+        if result:
+            success_count += 1
+            print(f"[執行緒{thread_id}] ✅ 完成: {report_id}")
+        else:
+            fail_count += 1
+            print(f"[執行緒{thread_id}] ❌ 失敗: {report_id}")
+    
+    return result
+
 def export_all_first_stage_reports():
-    """匯出所有第一階段檢核報表"""
+    """匯出所有第一階段檢核報表（多執行緒版本）"""
+    global success_count, fail_count
+    
     print("\n" + "="*80)
-    print("第一階段檢核報表匯出工具")
+    print("第一階段檢核報表匯出工具 (多執行緒版本)")
     print("="*80)
     
     # 取得報表清單
@@ -408,20 +443,47 @@ def export_all_first_stage_reports():
     else:
         export_path = export_path_with_date
     
-    # 統計
+    print(f"📁 匯出路徑: {export_path}")
+    
+    # 重置計數器
     success_count = 0
     fail_count = 0
-    no_data_count = 0
     
-    # 逐一匯出
+    # 建立任務列表
+    tasks = []
     for i, report in enumerate(reports, 1):
-        print(f"\n[{i}/{len(reports)}]", end=" ")
-        result = export_report(report['REPORT_ID'], report['REPORT_NAME'], export_path)
+        # (report_id, report_name, export_path, thread_id, current_index, total)
+        task = (report['REPORT_ID'], report['REPORT_NAME'], export_path, None, i, len(reports))
+        tasks.append(task)
+    
+    # 使用 5 個執行緒平行處理
+    max_workers = 5
+    print(f"🚀 啟動 {max_workers} 個執行緒平行匯出...")
+    print("="*80)
+    
+    start_time = datetime.now()
+    
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        # 提交所有任務，並自動分配執行緒 ID
+        futures = []
+        for i, task in enumerate(tasks):
+            # 更新任務的 thread_id (使用 i % max_workers + 1 來循環分配)
+            task_with_thread = (
+                task[0], task[1], task[2], 
+                (i % max_workers) + 1,  # thread_id
+                task[4], task[5]
+            )
+            future = executor.submit(export_report_wrapper, task_with_thread)
+            futures.append(future)
         
-        if result:
-            success_count += 1
-        else:
-            fail_count += 1
+        # 等待所有任務完成
+        for future in as_completed(futures):
+            try:
+                future.result()
+            except Exception as e:
+                print(f"❌ 執行緒發生錯誤: {e}")
+    
+    elapsed_time = datetime.now() - start_time
     
     # 顯示統計
     print("\n" + "="*80)
@@ -430,6 +492,8 @@ def export_all_first_stage_reports():
     print(f"總報表數: {len(reports)}")
     print(f"成功匯出: {success_count}")
     print(f"失敗: {fail_count}")
+    print(f"總耗時: {elapsed_time}")
+    print(f"平均速度: {len(reports) / elapsed_time.total_seconds():.2f} 個/秒")
     print(f"匯出路徑: {export_path}")
     print("="*80)
 
