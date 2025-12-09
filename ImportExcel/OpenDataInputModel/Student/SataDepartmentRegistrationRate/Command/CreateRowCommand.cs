@@ -52,7 +52,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
                 ,Count.FromString(request.KeepQualification)
                 ,Count.FromString(request.ForeignRegister)
                 ,Count.FromString(request.Register)
-                ,Percent.Parse(request.RegisterPercent)
+                ,Percent.Parse(request.RegisterPercent,false)
                 );
     }
 }

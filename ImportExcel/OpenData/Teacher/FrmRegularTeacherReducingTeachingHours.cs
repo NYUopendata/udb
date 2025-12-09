@@ -23,6 +23,8 @@ namespace ImportExcel.OpenData.Teacher
             var report = RegularTeacherReducingTeachingHoursReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
+                if (_universityQuery.Find(command.UniversityId, true) == null)
+                    continue;
                 var entityHandle = new CreateRegularTeacherReducingTeachingHoursCommandHandler(_universityQuery,_period);
                 report.AddDataRow(entityHandle.Handle(command));
             }
