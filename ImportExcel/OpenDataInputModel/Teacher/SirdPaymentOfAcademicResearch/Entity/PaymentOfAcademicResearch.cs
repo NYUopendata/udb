@@ -49,6 +49,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.E
                 case "部分同意":
                     Agreement = "part";
                     break;
+                case "部分完成":
+                    Agreement = "part";
+                    break;
                 case "全部不同意":
                     Agreement = "denied";
                     break;
