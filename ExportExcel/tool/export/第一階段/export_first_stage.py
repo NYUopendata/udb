@@ -159,7 +159,7 @@ def get_report_category(report_id):
         return '財務類'
     elif report_id.startswith('InstitutionalEvaluation'):
         return '校務評鑑'
-    elif report_id.startswith('Moe') or report_id.startswith('Stat') and ('Teacher' in report_id or 'PartTime' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['Teaching', 'Teacher', 'Counselor', 'BackPay', 'PaymentOf', 'Retire', 'Unqualified']):
+    elif report_id.startswith('Moe') or report_id.startswith('Stat') and ('Teacher' in report_id or 'PartTime' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['Teaching', 'Teacher', 'Counselor', 'BackPay', 'PaymentOf', 'Retire', 'Unqualified', 'BasicTeach', 'ActualTeaching']):
         return '教職類'
     elif report_id.startswith('Sird') and any(x in report_id for x in ['Derivatives', 'Industry', 'SpinOut']):
         return '研究類'
@@ -168,7 +168,7 @@ def get_report_category(report_id):
         return '校務類'
     elif report_id.startswith('Stat') and 'Accommodation' in report_id or report_id.startswith('Stat') and 'Dormitory' in report_id:
         return '校務類'
-    elif report_id.startswith('Stat') and 'Student' in report_id or report_id.startswith('Sird') and any(x in report_id for x in ['College', 'Continuing', 'Graudated', 'Internship', 'Student', 'Adjunct', 'PartTime']) or report_id.startswith('Studb'):
+    elif report_id.startswith('Stat') and ('Student' in report_id or 'Registration' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['College', 'Continuing', 'Graudated', 'Internship', 'Student', 'Adjunct', 'PartTime', 'StudySituation']) or report_id.startswith('Studb'):
         return '學生類'
     else:
         # 預設為校務評鑑
