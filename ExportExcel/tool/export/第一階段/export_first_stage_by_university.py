@@ -141,10 +141,14 @@ def load_definitions(report_id, thread_prefix=""):
     if os.path.exists(json_file):
         try:
             definitions = DefinitionLoader.load_from_json(json_file)
+            if not definitions:
+                print(f"{thread_prefix}⚠️  JSON 檔案為空: {json_file}")
+                definitions = [f"本表為{report_id}統計資料"]
         except Exception as e:
-            print(f"{thread_prefix}⚠️  載入統計說明失敗: {e}")
+            print(f"{thread_prefix}⚠️  載入統計說明失敗 ({json_file}): {e}")
             definitions = [f"本表為{report_id}統計資料"]
     else:
+        print(f"{thread_prefix}⚠️  找不到 JSON 檔案: {json_file}")
         definitions = [f"本表為{report_id}統計資料"]
     
     return definitions
@@ -167,6 +171,7 @@ def get_university_list():
         SELECT 
             u.STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
             u.UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
+            u.UNIVERSITY_TYPE,
             CASE 
                 WHEN u.UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
                 WHEN u.UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
@@ -248,9 +253,7 @@ def get_public_excluded_reports():
         "SirdUniversityRetirePrivateSchool",
         "SirdUniversityPaymentOfAcademic",
         "SirdPrivateUniversityBackPay",
-        "SirdMemberOfTheBoardRelativesByBlood",
-        "InstitutionalEvaluationCycleTech1",
-        "InstitutionalEvaluationCycleTech2"
+        "SirdMemberOfTheBoardRelativesByBlood"
     ]
 
 
@@ -259,19 +262,42 @@ def get_private_excluded_reports():
     return [
         "AccountingCashFlowsStatement",
         "AccountingTuitionsFeesIncome",
-        "AccountingBalanceSheet",
+        "AccountingBalanceSheet"
+    ]
+
+
+def get_tech_excluded_reports():
+    """取得技專校院排除的報表清單（一般大學評鑑報表）"""
+    return [
         "InstitutionalEvaluationCycle1",
         "InstitutionalEvaluationCycle2",
         "InstitutionalEvaluationCycle3"
     ]
 
 
-def filter_reports_by_school_type(reports, school_type):
-    """根據學校公私立屬性過濾報表清單"""
+def get_reg_excluded_reports():
+    """取得一般大學排除的報表清單（技專校院評鑑報表）"""
+    return [
+        "InstitutionalEvaluationCycleTech1",
+        "InstitutionalEvaluationCycleTech2"
+    ]
+
+
+def filter_reports_by_school_type(reports, school_type, university_type):
+    """根據學校公私立屬性和學校類型過濾報表清單"""
+    excluded = []
+    
+    # 根據公私立排除財務報表
     if school_type == 'Public':
-        excluded = get_public_excluded_reports()
+        excluded.extend(get_public_excluded_reports())
     else:  # Private
-        excluded = get_private_excluded_reports()
+        excluded.extend(get_private_excluded_reports())
+    
+    # 根據學校類型排除評鑑報表
+    if university_type == 'Tech':
+        excluded.extend(get_tech_excluded_reports())
+    elif university_type in ['Reg', 'Rel']:
+        excluded.extend(get_reg_excluded_reports())
     
     return [r for r in reports if r['REPORT_ID'] not in excluded]
 
@@ -475,9 +501,12 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     university_name = university_info['UNIVERSITY_NAME']
     university_key = university_info.get('UNIVERSITY_KEY', None)
     school_type = university_info.get('SCHOOL_TYPE', 'Public')
+    university_type = university_info.get('UNIVERSITY_TYPE', 'Reg')
     
     print(f"🏠 學校: {university_name} ({university_id})")
     print(f"🏫 學校類型: {'公立' if school_type == 'Public' else '私立'}")
+    university_type_display = university_info.get('UNIVERSITY_TYPE_NAME', university_type)
+    print(f"🎓 學校體系: {university_type_display}")
     
     # 設定輸出路徑（單校匯出時才計算版本號）
     if base_output_dir is None:
@@ -502,8 +531,10 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     
     # 取得報表清單並根據學校類型過濾
     reports = get_first_stage_report_list()
-    reports = filter_reports_by_school_type(reports, school_type)
-    print(f"📊 報表數量: {len(reports)} ({'公立' if school_type == 'Public' else '私立'}學校適用)\n")
+    reports = filter_reports_by_school_type(reports, school_type, university_type)
+    school_type_text = '公立' if school_type == 'Public' else '私立'
+    university_type_text = university_info.get('UNIVERSITY_TYPE_NAME', university_type)
+    print(f"📊 報表數量: {len(reports)} ({school_type_text}{university_type_text}適用)\n")
     
     # 重置計數器
     success_count = 0
