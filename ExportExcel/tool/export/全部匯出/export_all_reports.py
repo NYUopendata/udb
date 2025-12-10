@@ -21,11 +21,11 @@ from excel_generator import ExcelGenerator, DefinitionLoader
 from dotenv import load_dotenv
 
 # 載入環境變數
-env_path = os.path.join(os.path.dirname(__file__), '..', 'config.env')
+env_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'config.env')
 load_dotenv(env_path)
 
-# 載入報表 VIEW 對應（從同一資料夾讀取）
-view_mapping_path = os.path.join(os.path.dirname(__file__), 'report_view_mapping.env')
+# 載入報表 VIEW 對應
+view_mapping_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'report_view_mapping.env')
 load_dotenv(view_mapping_path)
 
 # 全域變數用於多執行緒
@@ -386,8 +386,8 @@ def export_all_reports():
         )
         tasks.append(task)
     
-    # 使用 5 個執行緒平行處理
-    max_workers = 5
+    # 使用 30 個執行緒平行處理
+    max_workers = 30
     print(f"\n🚀 啟動 {max_workers} 個執行緒平行匯出...")
     print("="*80)
     

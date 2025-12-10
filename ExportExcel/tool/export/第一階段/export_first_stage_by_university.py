@@ -165,22 +165,23 @@ def get_university_list():
     try:
         query = """
         SELECT 
-            STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
-            UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
+            u.STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
+            u.UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
             CASE 
-                WHEN UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
-                WHEN UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
-                WHEN UNIVERSITY_TYPE = 'Junior' THEN '專科學校'
-                WHEN UNIVERSITY_TYPE = 'Seminary' THEN '宗教研修學院'
-                ELSE UNIVERSITY_TYPE
+                WHEN u.UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
+                WHEN u.UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
+                WHEN u.UNIVERSITY_TYPE = 'Junior' THEN '專科學校'
+                WHEN u.UNIVERSITY_TYPE = 'Seminary' THEN '宗教研修學院'
+                ELSE u.UNIVERSITY_TYPE
             END AS UNIVERSITY_TYPE_NAME,
             CASE 
-                WHEN UNIVERSITY_STATE != 'Current' THEN UNIVERSITY_GROUP_KEY 
-                ELSE UNIVERSITY_KEY 
-            END AS UNIVERSITY_KEY
-        FROM OPENDATA_B_SBRD_UNIVERSITY_MTL
-        WHERE UNIVERSITY_STATE = 'Current' AND UNIVERSITY_TYPE != 'air'
-        ORDER BY STAT_UNIVERSITY_ID
+                WHEN u.UNIVERSITY_STATE != 'Current' THEN u.UNIVERSITY_GROUP_KEY 
+                ELSE u.UNIVERSITY_KEY 
+            END AS UNIVERSITY_KEY,
+            ISNULL(u.BUILD_TYPE, 'Public') AS SCHOOL_TYPE
+        FROM OPENDATA_B_SBRD_UNIVERSITY_MTL u
+        WHERE u.UNIVERSITY_STATE = 'Current' AND u.UNIVERSITY_TYPE != 'air'
+        ORDER BY u.STAT_UNIVERSITY_ID
         """
         
         results = conn.execute_query(query)
@@ -199,6 +200,7 @@ def get_first_stage_report_list():
     conn = DatabaseConnection(ip_config)
     conn.connect()
     
+    # 共同排除的報表
     un_export_report = [
         "StatDropOutStudent",
         "StatUniversityDropOutStudent",
@@ -233,6 +235,40 @@ def get_first_stage_report_list():
             filtered_results.append(r)
     
     return filtered_results
+
+
+def get_public_excluded_reports():
+    """取得公立學校排除的報表清單"""
+    return [
+        "MoePrivateUniversityInsideRegularTeacherPayAndRate",
+        "AccountingPrivateCashFlowsStatement",
+        "AccountingPrivateTuitionsFeesIncome",
+        "AccountingPrivateBalanceSheet",
+        "StatUniversityPartTimeTeacherHourlyFee",
+        "SirdUniversityRetirePrivateSchool",
+        "SirdUniversityPaymentOfAcademic",
+        "SirdPrivateUniversityBackPay",
+        "SirdMemberOfTheBoardRelativesByBlood"
+    ]
+
+
+def get_private_excluded_reports():
+    """取得私立學校排除的報表清單"""
+    return [
+        "AccountingCashFlowsStatement",
+        "AccountingTuitionsFeesIncome",
+        "AccountingBalanceSheet"
+    ]
+
+
+def filter_reports_by_school_type(reports, school_type):
+    """根據學校公私立屬性過濾報表清單"""
+    if school_type == 'Public':
+        excluded = get_public_excluded_reports()
+    else:  # Private
+        excluded = get_private_excluded_reports()
+    
+    return [r for r in reports if r['REPORT_ID'] not in excluded]
 
 
 def get_report_view_name(report_id):
@@ -319,7 +355,26 @@ def export_report(report_id, report_name, output_dir, university_id, university_
         if not data or len(data) == 0:
             print(f"{thread_prefix}⚠️  無資料: {report_id} (學校: {university_id})")
             heip_conn.close()
-            return True  # 無資料視為正常，不算失敗
+            
+            # 建立無資料的 Excel 檔案
+            definitions = load_definitions(report_id, thread_prefix)
+            safe_report_name = report_name.replace('/', '_').replace('\\', '_')
+            output_file = os.path.join(output_dir, f"{safe_report_name}.xlsx")
+            
+            generator = ExcelGenerator(report_name)
+            # 建立空資料，只顯示「無相關統計資料」訊息
+            empty_data = [{"訊息": "無相關統計資料"}]
+            generator.generate_excel(
+                data=empty_data,
+                headers=[report_name, "訊息"],
+                columns=["訊息"],
+                definitions=definitions,
+                file_type="xlsx",
+                money_unit=""
+            )
+            generator.save(output_file)
+            print(f"{thread_prefix}✅ 檔案已儲存 (無資料): {output_file}")
+            return True
         
         print(f"{thread_prefix}   查詢到資料: {len(data)} 筆")
         
@@ -412,8 +467,10 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     
     university_name = university_info['UNIVERSITY_NAME']
     university_key = university_info.get('UNIVERSITY_KEY', None)
+    school_type = university_info.get('SCHOOL_TYPE', 'Public')
     
     print(f"🏠 學校: {university_name} ({university_id})")
+    print(f"🏫 學校類型: {'公立' if school_type == 'Public' else '私立'}")
     
     # 設定輸出路徑（單校匯出時才計算版本號）
     if base_output_dir is None:
@@ -436,9 +493,10 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     
     print(f"📁 輸出目錄: {university_output_dir}\n")
     
-    # 取得報表清單
+    # 取得報表清單並根據學校類型過濾
     reports = get_first_stage_report_list()
-    print(f"📊 報表數量: {len(reports)}\n")
+    reports = filter_reports_by_school_type(reports, school_type)
+    print(f"📊 報表數量: {len(reports)} ({'公立' if school_type == 'Public' else '私立'}學校適用)\n")
     
     # 重置計數器
     success_count = 0
@@ -535,8 +593,9 @@ def generate_all_university_first_stage_reports(base_output_dir=None):
     for i, university in enumerate(universities, 1):
         university_id = university['UNIVERSITY_ID']
         university_name = university['UNIVERSITY_NAME']
+        school_type = university.get('SCHOOL_TYPE', 'Public')
         
-        print(f"\n🔄 [{i}/{total_universities}] 處理學校: {university_name} ({university_id})")
+        print(f"\n🔄 [{i}/{total_universities}] 處理學校: {university_name} ({university_id}) - {'公立' if school_type == 'Public' else '私立'}")
         
         try:
             generate_university_first_stage_reports(university_id, base_output_dir)
