@@ -1,12 +1,13 @@
 """
-匯出第一階段檢核報表（多執行緒版本）
+第一階段檢核報表 - 按學校匯出工具
+參考 evaluation_university.py，支援單校或全校批次匯出
 """
 import sys
 import os
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
-import glob
+import re
 
 # 設定 stdout 編碼為 UTF-8
 if sys.platform == 'win32':
@@ -21,14 +22,13 @@ from excel_generator import ExcelGenerator, DefinitionLoader
 from dotenv import load_dotenv
 
 # 載入環境變數
-load_dotenv('config.env')
-
-# 全域變數用於多執行緒
-progress_lock = Lock()  # 用於保護進度計數器
-success_count = 0
-fail_count = 0
 env_path = os.path.join(os.path.dirname(__file__), '..', 'config.env')
 load_dotenv(env_path)
+
+# 全域變數用於多執行緒
+progress_lock = Lock()
+success_count = 0
+fail_count = 0
 
 # 設定資料庫連線
 ip_config = DatabaseConfig(
@@ -45,7 +45,7 @@ heip_config = DatabaseConfig(
     password=os.getenv('DATABASE_PASSWORD')
 )
 
-# REPORT_ID 到 VIEW_NAME 的對應表（從 C# 程式碼中提取）
+# REPORT_ID 到 VIEW_NAME 的對應表（從原程式複製）
 REPORT_VIEW_MAPPING = {
     # 財務類
     'AccountingBalanceSheet': 'OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW',
@@ -100,10 +100,13 @@ REPORT_VIEW_MAPPING = {
     
     # 學生類
     'SirdCollegeGrandPeople': 'OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW',
+    'SirdCollegeDepartmentStopRecruitment': 'OPENDATA_S_SIRD_COLLEGE_DEPARTMENT_STOP_RECRUITMENT_REPORT_VIEW',
+    'SirdContinuingEducationAndExchangeStudent': 'OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_REPORT_VIEW',
     'SirdContinuingEducationAndExchangeStudent108': 'OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW',
     'SirdGraudatedMasterAndDoctorateThesis': 'OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW',
     'SirdInternshipRightsProtection': 'OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW',
     'SirdInternshipSituation': 'OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW',
+    'SirdSpinOutAndCooperativeEmployees': 'OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW',
     'SirdStudySituationDoubleMajor': 'OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW',
     'SirdStudySituationInterscholastic': 'OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW',
     'SirdStudySituationMinor': 'OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW',
@@ -117,6 +120,7 @@ REPORT_VIEW_MAPPING = {
     'StatForeignStudent': 'OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW',
     'StatForeignStudentGroupByIdentity': 'OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW',
     'StatGraduateStudent': 'OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW',
+    'StatNewStudent': 'OPENDATA_STAT_S_NEW_STUDENT_STATISTICS_REPORT_VIEW',
     'StatOutlandStudent': 'OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW',
     'StatStudent': 'OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW',
     'StatStudentChina': 'OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW',
@@ -135,15 +139,24 @@ REPORT_VIEW_MAPPING = {
     'SirdDerivatives': 'OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW',
     'SirdIndustryCooperativeResearchProject': 'OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW',
     'SirdIndustryCooperativeResearchProjectRatio': 'OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW',
-    'SirdSpinOutAndCooperativeEmployees': 'OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW',
 }
+
+
+def clean_filename(filename: str) -> str:
+    """清理檔名，移除不適合的特殊字符"""
+    filename = re.sub(r'[<>:"/\\|?*]', '_', filename)
+    filename = re.sub(r'[\s_]+', '_', filename)
+    filename = filename.strip('_')
+    if len(filename) > 100:
+        filename = filename[:100]
+    return filename
+
 
 def get_next_version_number(base_path):
     """取得下一個版本號碼（v1, v2, v3...）"""
     if not os.path.exists(base_path):
         return "v1"
     
-    # 檢查現有版本號
     max_version = 0
     if os.path.exists(base_path):
         for item in os.listdir(base_path):
@@ -152,6 +165,7 @@ def get_next_version_number(base_path):
                 max_version = max(max_version, version_num)
     
     return f"v{max_version + 1}"
+
 
 def get_report_category(report_id):
     """根據報表 ID 判斷報表類別"""
@@ -163,7 +177,6 @@ def get_report_category(report_id):
         return '教職類'
     elif report_id.startswith('Sird') and any(x in report_id for x in ['Derivatives', 'Industry', 'SpinOut']):
         return '研究類'
-    # 校務類需要優先於學生類判斷（因為 Regular, Adjunct 關鍵字同時出現在兩者）
     elif report_id.startswith('Sird') and any(x in report_id for x in ['Assistances', 'Member', 'Regular', 'Accommodation', 'Dormitory']):
         return '校務類'
     elif report_id.startswith('Stat') and 'Accommodation' in report_id or report_id.startswith('Stat') and 'Dormitory' in report_id:
@@ -171,21 +184,15 @@ def get_report_category(report_id):
     elif report_id.startswith('Stat') and ('Student' in report_id or 'Registration' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['College', 'Continuing', 'Graudated', 'Internship', 'Student', 'Adjunct', 'PartTime', 'StudySituation']) or report_id.startswith('Studb'):
         return '學生類'
     else:
-        # 預設為校務評鑑
         return '校務評鑑'
+
 
 def load_definitions(report_id, thread_prefix=""):
     """載入統計說明"""
-    print(f"{thread_prefix}正在載入統計說明...")
-    
-    # 取得報表類別
     category = get_report_category(report_id)
-    
-    # 取得環境變數
     json_base_path = os.getenv('JSON_BASE_PATH', '../../../../slnOpenInfo/Static/udata/json')
     academic_year = os.getenv('ACADEMIC_YEAR', '114')
     
-    # 建立 JSON 檔案路徑
     json_file = os.path.join(
         os.path.dirname(__file__),
         json_base_path,
@@ -200,22 +207,64 @@ def load_definitions(report_id, thread_prefix=""):
     if os.path.exists(json_file):
         try:
             definitions = DefinitionLoader.load_from_json(json_file)
-            print(f"{thread_prefix}統計說明: {len(definitions)} 條")
         except Exception as e:
             print(f"{thread_prefix}⚠️  載入統計說明失敗: {e}")
             definitions = [f"本表為{report_id}統計資料"]
     else:
-        print(f"{thread_prefix}⚠️  統計說明檔案不存在: {json_file}")
         definitions = [f"本表為{report_id}統計資料"]
     
     return definitions
+
+
+def get_university_list():
+    """
+    取得學校清單
+    
+    Returns:
+        學校清單（包含 UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_KEY）
+    """
+    print("📋 查詢學校清單...")
+    
+    conn = DatabaseConnection(heip_config)
+    conn.connect()
+    
+    try:
+        query = """
+        SELECT 
+            STAT_UNIVERSITY_ID AS UNIVERSITY_ID,
+            UNIVERSITY_CHT_NAME AS UNIVERSITY_NAME,
+            CASE 
+                WHEN UNIVERSITY_TYPE = 'Reg' THEN '一般大學'
+                WHEN UNIVERSITY_TYPE = 'Tech' THEN '技專校院'
+                WHEN UNIVERSITY_TYPE = 'Junior' THEN '專科學校'
+                WHEN UNIVERSITY_TYPE = 'Seminary' THEN '宗教研修學院'
+                ELSE UNIVERSITY_TYPE
+            END AS UNIVERSITY_TYPE_NAME,
+            CASE 
+                WHEN UNIVERSITY_STATE != 'Current' THEN UNIVERSITY_GROUP_KEY 
+                ELSE UNIVERSITY_KEY 
+            END AS UNIVERSITY_KEY
+        FROM OPENDATA_B_SBRD_UNIVERSITY_MTL
+        WHERE UNIVERSITY_STATE = 'Current' AND UNIVERSITY_TYPE != 'air'
+        ORDER BY STAT_UNIVERSITY_ID
+        """
+        
+        results = conn.execute_query(query)
+        print(f"   找到 {len(results)} 所學校")
+        conn.close()
+        return results
+        
+    except Exception as e:
+        print(f"❌ 查詢學校清單失敗: {e}")
+        conn.close()
+        return None
+
 
 def get_first_stage_report_list():
     """取得第一階段檢核報表清單"""
     conn = DatabaseConnection(ip_config)
     conn.connect()
     
-    # 排除清單
     un_export_report = [
         "StatDropOutStudent",
         "StatUniversityDropOutStudent",
@@ -243,7 +292,6 @@ def get_first_stage_report_list():
     results = conn.execute_query(query)
     conn.close()
     
-    # 過濾排除清單
     filtered_results = []
     for r in results:
         report_id = r['REPORT_ID']
@@ -252,9 +300,11 @@ def get_first_stage_report_list():
     
     return filtered_results
 
+
 def get_report_view_name(report_id):
     """根據 REPORT_ID 取得對應的 VIEW 名稱"""
     return REPORT_VIEW_MAPPING.get(report_id, None)
+
 
 def get_report_headers_from_db(report_id):
     """從資料庫取得報表的欄位定義和表頭"""
@@ -280,67 +330,68 @@ def get_report_headers_from_db(report_id):
     
     return report_name, columns, headers
 
-def export_report(report_id, report_name, output_base_path, thread_id=None):
+
+def export_report(report_id, report_name, output_dir, university_id, university_key, thread_id=None):
     """
-    匯出單一報表（多執行緒版本，每個執行緒建立自己的連線）
+    匯出單一報表（單校版本）
     
     Args:
         report_id: 報表 ID
         report_name: 報表名稱
-        output_base_path: 輸出基礎路徑
-        thread_id: 執行緒 ID（用於顯示）
+        output_dir: 輸出目錄
+        university_id: 學校代碼
+        university_key: 學校KEY（處理改名學校）
+        thread_id: 執行緒 ID
     """
     thread_prefix = f"[執行緒{thread_id}] " if thread_id else ""
-    print(f"\n{thread_prefix}{'='*80}")
-    print(f"{thread_prefix}開始匯出: {report_id}")
-    print(f"{thread_prefix}報表名稱: {report_name}")
     
-    # 取得 VIEW 名稱
     view_name = get_report_view_name(report_id)
     if not view_name:
         print(f"{thread_prefix}❌ 找不到 VIEW_NAME: {report_id}")
         return False
     
-    print(f"{thread_prefix}VIEW 名稱: {view_name}")
-    
-    # 取得表頭定義
     db_report_name, db_columns, db_headers = get_report_headers_from_db(report_id)
     if not db_columns:
         print(f"{thread_prefix}❌ 找不到欄位定義: {report_id}")
         return False
     
-    print(f"{thread_prefix}資料庫定義欄位: {len(db_columns)} 個")
-    
-    # 每個執行緒建立自己的資料庫連線
     heip_conn = DatabaseConnection(heip_config)
     heip_conn.connect()
     
-    # 取得資料狀態過濾條件
     data_active_status = os.getenv('DATA_ACTIVE_STATUS', 'N')
-    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'"
-    data = None
+    
+    # 優先使用 UNIVERSITY_KEY 查詢（處理改名學校）
+    if university_key:
+        query = f"""
+        SELECT * FROM {view_name} 
+        WHERE ACTIVE = '{data_active_status}' 
+          AND UNIVERSITY_KEY = ?
+        """
+        params = (university_key,)
+    else:
+        query = f"""
+        SELECT * FROM {view_name} 
+        WHERE ACTIVE = '{data_active_status}' 
+          AND UNIVERSITY_ID = ?
+        """
+        params = (university_id,)
     
     try:
-        data = heip_conn.execute_query(query)
+        data = heip_conn.execute_query(query, params)
         
         if not data or len(data) == 0:
-            print(f"{thread_prefix}⚠️  無資料: {report_id}")
+            print(f"{thread_prefix}⚠️  無資料: {report_id} (學校: {university_id})")
             heip_conn.close()
-            return False
+            return True  # 無資料視為正常，不算失敗
         
-        print(f"{thread_prefix}查詢到資料: {len(data)} 筆")
+        print(f"{thread_prefix}   查詢到資料: {len(data)} 筆")
         
-        # 取得實際資料的欄位
         if isinstance(data[0], dict):
             data_columns = list(data[0].keys())
         else:
-            print(f"{thread_prefix}⚠️  資料格式為 list/tuple，無法取得欄位名稱")
             heip_conn.close()
             return False
-            
-        print(f"{thread_prefix}資料欄位數: {len(data_columns)}")
         
-        # 智能欄位過濾：只匯出資料庫定義中存在的欄位
         filtered_columns = []
         filtered_headers = []
         for col, header in zip(db_columns, db_headers):
@@ -348,27 +399,13 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
                 filtered_columns.append(col)
                 filtered_headers.append(header)
         
-        print(f"{thread_prefix}實際匯出欄位: {len(filtered_columns)} 個（按資料庫順序）")
-        
-        # 關閉資料庫連接
         heip_conn.close()
         
-        # 載入統計說明
         definitions = load_definitions(report_id, thread_prefix)
         
-        # 使用傳入的完整路徑（已包含日期和版本號）
-        export_path = output_base_path
-        
-        # 建立匯出目錄 - 第一階段檢核報表
-        category = "第一階段檢核"
-        output_dir = os.path.join(export_path, category)
-        os.makedirs(output_dir, exist_ok=True)
-        
-        # 建立檔案名稱
         safe_report_name = report_name.replace('/', '_').replace('\\', '_')
         output_file = os.path.join(output_dir, f"{safe_report_name}.xlsx")
         
-        # 建立 Excel
         generator = ExcelGenerator(report_name)
         generator.generate_excel(
             data=data,
@@ -380,72 +417,91 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
         )
         generator.save(output_file)
         
-        print(f"{thread_prefix}✅ 檔案已儲存: {output_file}")
         return True
         
     except Exception as e:
-        print(f"{thread_prefix}❌ 匯出失敗: {report_id}")
-        print(f"{thread_prefix}錯誤訊息: {str(e)}")
-        import traceback
-        traceback.print_exc()
+        print(f"{thread_prefix}❌ 匯出失敗: {report_id} - {str(e)}")
         try:
             heip_conn.close()
         except:
             pass
         return False
 
+
 def export_report_wrapper(args):
     """執行緒包裝函數"""
     global success_count, fail_count
     
-    report_id, report_name, export_path, thread_id, current_index, total = args
+    report_id, report_name, output_dir, university_id, university_key, thread_id, current_index, total = args
     
     with progress_lock:
-        print(f"\n[{current_index}/{total}] [執行緒{thread_id}] 開始處理: {report_id}")
+        print(f"\n[{current_index}/{total}] [執行緒{thread_id}] {report_name}")
     
-    result = export_report(report_id, report_name, export_path, thread_id)
+    result = export_report(report_id, report_name, output_dir, university_id, university_key, thread_id)
     
     with progress_lock:
         if result:
             success_count += 1
-            print(f"[執行緒{thread_id}] ✅ 完成: {report_id}")
         else:
             fail_count += 1
-            print(f"[執行緒{thread_id}] ❌ 失敗: {report_id}")
     
     return result
 
-def export_all_first_stage_reports():
-    """匯出所有第一階段檢核報表（多執行緒版本）"""
+
+def generate_university_first_stage_reports(university_id, base_output_dir=None):
+    """
+    生成單一學校的所有第一階段檢核報表
+    
+    Args:
+        university_id: 學校代碼
+        base_output_dir: 輸出基礎目錄
+    """
     global success_count, fail_count
     
     print("\n" + "="*80)
-    print("第一階段檢核報表匯出工具 (多執行緒版本)")
+    print(f"第一階段檢核報表 - 按學校匯出 ({university_id})")
     print("="*80)
+    
+    # 取得學校資訊
+    universities = get_university_list()
+    if not universities:
+        print("❌ 無法取得學校清單")
+        return
+    
+    university_info = next((u for u in universities if u['UNIVERSITY_ID'] == university_id), None)
+    if not university_info:
+        print(f"❌ 找不到學校 ID: {university_id}")
+        return
+    
+    university_name = university_info['UNIVERSITY_NAME']
+    university_key = university_info.get('UNIVERSITY_KEY', None)
+    
+    print(f"🏠 學校: {university_name} ({university_id})")
+    
+    # 設定輸出路徑（單校匯出時才計算版本號）
+    if base_output_dir is None:
+        now = datetime.now()
+        export_path_template = os.getenv('EXPORT_BASE_PATH', '')
+        export_path_with_date = export_path_template.replace('{yyyyMMdd}', now.strftime('%Y%m%d'))
+        
+        if '{v1}' in export_path_with_date:
+            base_path = export_path_with_date.split('{v1}')[0]
+            version = get_next_version_number(base_path)
+            base_output_dir = export_path_with_date.replace('{v1}', version)
+            print(f"📌 版本號: {version}")
+        else:
+            base_output_dir = export_path_with_date
+    
+    # 建立學校專屬目錄
+    folder_name = f"{university_id}-{clean_filename(university_name)}"
+    university_output_dir = os.path.join(base_output_dir, "第一階段檢核", folder_name)
+    os.makedirs(university_output_dir, exist_ok=True)
+    
+    print(f"📁 輸出目錄: {university_output_dir}\n")
     
     # 取得報表清單
     reports = get_first_stage_report_list()
-    print(f"\n找到 {len(reports)} 個報表需要匯出")
-    
-    # 取得匯出路徑並處理版本號
-    now = datetime.now()
-    export_path_template = os.getenv('EXPORT_BASE_PATH', '')
-    # 先替換日期格式
-    export_path_with_date = export_path_template.replace('{yyyyMMdd}', now.strftime('%Y%m%d'))
-    
-    # 檢查是否有 {v1} 需要替換為版本號
-    if '{v1}' in export_path_with_date:
-        # 取得不含版本號的基礎路徑
-        base_path = export_path_with_date.split('{v1}')[0]
-        # 取得下一個版本號
-        version = get_next_version_number(base_path)
-        # 替換版本號
-        export_path = export_path_with_date.replace('{v1}', version)
-        print(f"📌 自動版本號: {version}")
-    else:
-        export_path = export_path_with_date
-    
-    print(f"📁 匯出路徑: {export_path}")
+    print(f"📊 報表數量: {len(reports)}\n")
     
     # 重置計數器
     success_count = 0
@@ -454,8 +510,16 @@ def export_all_first_stage_reports():
     # 建立任務列表
     tasks = []
     for i, report in enumerate(reports, 1):
-        # (report_id, report_name, export_path, thread_id, current_index, total)
-        task = (report['REPORT_ID'], report['REPORT_NAME'], export_path, None, i, len(reports))
+        task = (
+            report['REPORT_ID'], 
+            report['REPORT_NAME'], 
+            university_output_dir,
+            university_id,
+            university_key,
+            None,  # thread_id
+            i, 
+            len(reports)
+        )
         tasks.append(task)
     
     # 使用 5 個執行緒平行處理
@@ -466,19 +530,16 @@ def export_all_first_stage_reports():
     start_time = datetime.now()
     
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
-        # 提交所有任務，並自動分配執行緒 ID
         futures = []
         for i, task in enumerate(tasks):
-            # 更新任務的 thread_id (使用 i % max_workers + 1 來循環分配)
             task_with_thread = (
-                task[0], task[1], task[2], 
+                task[0], task[1], task[2], task[3], task[4],
                 (i % max_workers) + 1,  # thread_id
-                task[4], task[5]
+                task[6], task[7]
             )
             future = executor.submit(export_report_wrapper, task_with_thread)
             futures.append(future)
         
-        # 等待所有任務完成
         for future in as_completed(futures):
             try:
                 future.result()
@@ -487,17 +548,123 @@ def export_all_first_stage_reports():
     
     elapsed_time = datetime.now() - start_time
     
-    # 顯示統計
     print("\n" + "="*80)
     print("匯出完成統計")
     print("="*80)
-    print(f"總報表數: {len(reports)}")
-    print(f"成功匯出: {success_count}")
-    print(f"失敗: {fail_count}")
-    print(f"總耗時: {elapsed_time}")
-    print(f"平均速度: {len(reports) / elapsed_time.total_seconds():.2f} 個/秒")
-    print(f"匯出路徑: {export_path}")
+    print(f"🏠 學校: {university_name} ({university_id})")
+    print(f"📊 總報表數: {len(reports)}")
+    print(f"✅ 成功: {success_count}")
+    print(f"❌ 失敗: {fail_count}")
+    print(f"⏱️  總耗時: {elapsed_time}")
+    print(f"📁 輸出目錄: {university_output_dir}")
     print("="*80)
 
+
+def generate_all_university_first_stage_reports(base_output_dir=None):
+    """
+    批次生成所有學校的第一階段檢核報表
+    
+    Args:
+        base_output_dir: 輸出基礎目錄
+    """
+    print("\n" + "="*80)
+    print("第一階段檢核報表 - 全校批次匯出")
+    print("="*80 + "\n")
+    
+    universities = get_university_list()
+    if not universities:
+        print("❌ 無法取得學校清單")
+        return
+    
+    # 統一計算版本號（所有學校使用同一個版本號）
+    if base_output_dir is None:
+        now = datetime.now()
+        export_path_template = os.getenv('EXPORT_BASE_PATH', '')
+        export_path_with_date = export_path_template.replace('{yyyyMMdd}', now.strftime('%Y%m%d'))
+        
+        if '{v1}' in export_path_with_date:
+            base_path = export_path_with_date.split('{v1}')[0]
+            version = get_next_version_number(base_path)
+            base_output_dir = export_path_with_date.replace('{v1}', version)
+            print(f"📌 統一版本號: {version}")
+        else:
+            base_output_dir = export_path_with_date
+        
+        print(f"📁 匯出路徑: {base_output_dir}\n")
+    
+    total_universities = len(universities)
+    success_universities = 0
+    
+    for i, university in enumerate(universities, 1):
+        university_id = university['UNIVERSITY_ID']
+        university_name = university['UNIVERSITY_NAME']
+        
+        print(f"\n🔄 [{i}/{total_universities}] 處理學校: {university_name} ({university_id})")
+        
+        try:
+            generate_university_first_stage_reports(university_id, base_output_dir)
+            success_universities += 1
+            print(f"✅ 學校 {university_name} 處理完成\n")
+        except Exception as e:
+            print(f"❌ 學校 {university_name} 處理失敗: {e}\n")
+    
+    print("\n" + "="*80)
+    print("整體結果摘要")
+    print("="*80)
+    print(f"🏠 處理學校: {success_universities}/{total_universities}")
+    print("="*80)
+
+
+def main():
+    """主程式"""
+    if len(sys.argv) < 2:
+        print("\n第一階段檢核報表 - 按學校匯出工具")
+        print("="*80)
+        print("\n使用方式:")
+        print("  python export_first_stage_by_university.py list")
+        print("      → 顯示學校清單")
+        print()
+        print("  python export_first_stage_by_university.py university [university_id]")
+        print("      → 匯出單一學校的所有報表")
+        print()
+        print("  python export_first_stage_by_university.py all")
+        print("      → 批次匯出所有學校的報表")
+        print()
+        print("範例:")
+        print("  python export_first_stage_by_university.py list")
+        print("  python export_first_stage_by_university.py university 0001")
+        print("  python export_first_stage_by_university.py all")
+        print()
+        return
+    
+    command = sys.argv[1]
+    
+    if command == "list":
+        universities = get_university_list()
+        if universities:
+            print("\n學校清單:")
+            print("="*80)
+            for university in universities:
+                print(f"  {university['UNIVERSITY_ID']}: {university['UNIVERSITY_NAME']} ({university['UNIVERSITY_TYPE_NAME']})")
+        else:
+            print("❌ 無法取得學校清單")
+    
+    elif command == "university":
+        if len(sys.argv) < 3:
+            print("❌ 請指定學校ID")
+            print("使用: python export_first_stage_by_university.py university [university_id]")
+            return
+        
+        university_id = sys.argv[2]
+        generate_university_first_stage_reports(university_id)
+    
+    elif command == "all":
+        generate_all_university_first_stage_reports()
+    
+    else:
+        print(f"❌ 未知的命令: {command}")
+        print("請使用: list, university, 或 all")
+
+
 if __name__ == '__main__':
-    export_all_first_stage_reports()
+    main()
