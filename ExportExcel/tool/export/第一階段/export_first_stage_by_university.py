@@ -238,7 +238,7 @@ def get_first_stage_report_list():
 
 
 def get_public_excluded_reports():
-    """取得公立學校排除的報表清單"""
+    """取得公立學校排除的報表清單（私立學校專用）"""
     return [
         "MoePrivateUniversityInsideRegularTeacherPayAndRate",
         "AccountingPrivateCashFlowsStatement",
@@ -248,16 +248,21 @@ def get_public_excluded_reports():
         "SirdUniversityRetirePrivateSchool",
         "SirdUniversityPaymentOfAcademic",
         "SirdPrivateUniversityBackPay",
-        "SirdMemberOfTheBoardRelativesByBlood"
+        "SirdMemberOfTheBoardRelativesByBlood",
+        "InstitutionalEvaluationCycleTech1",
+        "InstitutionalEvaluationCycleTech2"
     ]
 
 
 def get_private_excluded_reports():
-    """取得私立學校排除的報表清單"""
+    """取得私立學校排除的報表清單（公立學校專用）"""
     return [
         "AccountingCashFlowsStatement",
         "AccountingTuitionsFeesIncome",
-        "AccountingBalanceSheet"
+        "AccountingBalanceSheet",
+        "InstitutionalEvaluationCycle1",
+        "InstitutionalEvaluationCycle2",
+        "InstitutionalEvaluationCycle3"
     ]
 
 
