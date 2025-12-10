@@ -356,18 +356,20 @@ def export_report(report_id, report_name, output_dir, university_id, university_
             print(f"{thread_prefix}⚠️  無資料: {report_id} (學校: {university_id})")
             heip_conn.close()
             
-            # 建立無資料的 Excel 檔案
+            # 建立無資料的 Excel 檔案，使用原本的表頭結構
             definitions = load_definitions(report_id, thread_prefix)
             safe_report_name = report_name.replace('/', '_').replace('\\', '_')
             output_file = os.path.join(output_dir, f"{safe_report_name}.xlsx")
             
+            # 建立一筆空資料，使用資料庫定義的欄位
+            empty_row = {col: "無相關統計資料" if idx == 0 else "" for idx, col in enumerate(db_columns)}
+            empty_data = [empty_row]
+            
             generator = ExcelGenerator(report_name)
-            # 建立空資料，只顯示「無相關統計資料」訊息
-            empty_data = [{"訊息": "無相關統計資料"}]
             generator.generate_excel(
                 data=empty_data,
-                headers=[report_name, "訊息"],
-                columns=["訊息"],
+                headers=[report_name] + db_headers,
+                columns=db_columns,
                 definitions=definitions,
                 file_type="xlsx",
                 money_unit=""
