@@ -232,13 +232,10 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
     heip_conn.connect()
     
     # 根據 DATA_ACTIVE_STATUS 設定過濾資料
-    # Y: 只匯出 ACTIVE='Y' 的資料
-    # N: 匯出所有資料（包含 ACTIVE='N'）
+    # Y: 匯出 ACTIVE='Y' 的資料（已公開）
+    # N: 匯出 ACTIVE='N' 的資料（未公開）
     data_active_status = os.getenv('DATA_ACTIVE_STATUS', 'Y')
-    if data_active_status == 'Y':
-        query = f"SELECT * FROM {view_name} WHERE ACTIVE = 'Y'"
-    else:
-        query = f"SELECT * FROM {view_name}"
+    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'"
     data = None
     
     try:
@@ -369,7 +366,7 @@ def export_all_reports():
     else:
         export_path = export_path_with_date
     
-    print(f"📁 匯出路徑: {export_path}\\AllReports")
+    print(f"📁 匯出路徑: {export_path}\\公開全部表冊")
     
     # 重置計數器
     success_count = 0

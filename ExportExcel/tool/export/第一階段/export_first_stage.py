@@ -21,14 +21,13 @@ from excel_generator import ExcelGenerator, DefinitionLoader
 from dotenv import load_dotenv
 
 # 載入環境變數
-load_dotenv('config.env')
+env_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'config.env')
+load_dotenv(env_path)
 
 # 全域變數用於多執行緒
 progress_lock = Lock()  # 用於保護進度計數器
 success_count = 0
 fail_count = 0
-env_path = os.path.join(os.path.dirname(__file__), '..', 'config.env')
-load_dotenv(env_path)
 
 # 設定資料庫連線
 ip_config = DatabaseConfig(
@@ -45,98 +44,35 @@ heip_config = DatabaseConfig(
     password=os.getenv('DATABASE_PASSWORD')
 )
 
-# REPORT_ID 到 VIEW_NAME 的對應表（從 C# 程式碼中提取）
-REPORT_VIEW_MAPPING = {
-    # 財務類
-    'AccountingBalanceSheet': 'OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW',
-    'AccountingCashFlowsStatement': 'OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW',
-    'AccountingPrivateBalanceSheet': 'OPENDATA_ACCOUNTING_BALANCE_SHEET_REPORT_VIEW',
-    'AccountingPrivateCashFlowsStatement': 'OPENDATA_ACCOUNTING_CASH_FLOWS_STATEMENT_REPORT_VIEW',
-    'AccountingPrivateTuitionsFeesIncome': 'OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW',
-    'AccountingTuitionsFeesIncome': 'OPENDATA_ACCOUNTING_TUITIONS_FEES_INCOME_REPORT_VIEW',
+def load_report_view_mapping():
+    """從 report_view_mapping.env 載入 REPORT_ID 到 VIEW_NAME 的對應表"""
+    mapping = {}
+    mapping_file = os.path.join(os.path.dirname(__file__), '..', 'config', 'report_view_mapping.env')
     
-    # 評鑑類
-    'InstitutionalEvaluationCycle1': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE1_REPORT_VIEW',
-    'InstitutionalEvaluationCycle2': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE2_REPORT_VIEW',
-    'InstitutionalEvaluationCycle3': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_REG_CYCLE3_REPORT_VIEW',
-    'InstitutionalEvaluationCycleTech1': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE1_REPORT_VIEW',
-    'InstitutionalEvaluationCycleTech2': 'OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW',
+    if not os.path.exists(mapping_file):
+        print(f"⚠️  找不到 report_view_mapping.env 檔案: {mapping_file}")
+        return mapping
     
-    # 教師類
-    'MoePrivateUniversityInsideRegularTeacherPayAndRate': 'OPENDATA_T_MOE_PRIVATE_UNIVERSITY_INSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW',
-    'MoeUniversityOutsideRegularTeacherPayAndRate': 'OPENDATA_T_MOE_UNIVERSITY_OUTSIDE_REGULAR_TEACHER_PAY_AND_RATE_REPORT_VIEW',
-    'SirdActualTeachingMoreThanBasicTeachHours': 'OPENDATA_T_SIRD_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW',
-    'SirdEmplotmentCounselor': 'OPENDATA_SIRD_EMPLOYMENT_COUNSELOR_REPORT_VIEW',
-    'SirdPrivateUniversityBackPay': 'OPENDATA_T_SIRD_PRIVATE_UNIVERSITY_RESEARCH_BACK_PAY_REPORT_VIEW',
-    'SirdReduceTeachingHours': 'OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW',
-    'SirdRegularTeacherClassHour': 'OPENDATA_SIRD_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW',
-    'SirdUniversityActualTeachingMoreThanBasicTeachHours': 'OPENDATA_T_SIRD_UNIVERSITY_ACTUAL_TEACHING_MORE_THAN_BASIC_TEACH_HOURS_REPORT_VIEW',
-    'SirdUniversityBasicTeachHours': 'OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW',
-    'SirdUniversityOutsideTeacherAndRate_New': 'OPENDATA_T_SIRD_UNIVERSITY_OUTSIDE_TEACHER_AND_RATE_REPORT_WITH_TEACHER_TYPE_VIEW',
-    'SirdUniversityPartTimeTeacherEmploymentSituation': 'OPENDATA_T_SIRD_UNIVERSITY_PARTTIME_TEACHER_EMPLOYMENT_SITUATION_REPORT_VIEW',
-    'SirdUniversityPartTimeTeacherNotRehireReasons': 'OPENDATA_T_SIRD_UNIVERSITY_PART_TIME_TEACHER_NOT_REHIRE_REASONS_REPORT_VIEW',
-    'SirdUniversityPaymentOfAcademic': 'OPENDATA_T_SIRD_UNIVERSITY_PAYMENT_OF_ACADEMIC_RESEARCH_REPORT_VIEW',
-    'SirdUniversityReduceTeachingHours': 'OPENDATA_T_SIRD_UNIVERSITY_REDUCE_TEACHING_HOURS_REPORT_VIEW',
-    'SirdUniversityRegularTeacherClassHour': 'OPENDATA_SIRD_UNIVERSITY_TEACHER_STATISTICS_CLASS_HOUR_REPORT_VIEW',
-    'SirdUniversityRetirePrivateSchool': 'OPENDATA_T_SIRD_UNIVERSITY_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW',
-    'SirdUniversityUnqualifiedAcadDirector': 'OPENDATA_T_SIRD_UNIVERSITY_UNQUALIFIED_ACAD_DIRECTOR_REPORT_VIEW',
-    'StatForeignTeacher': 'OPENDATA_STAT_T_FOREIGN_TEACHER_STATISTICS_REPORT_VIEW',
-    'StatForeignTeacherUniversity': 'OPENDATA_STAT_T_FOREIGN_TEACHER_UNIVERSITY_STATISTICS_REPORT_VIEW',
-    'StatPartTimeTeacher': 'OPENDATA_STAT_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW',
-    'StatRegularTeacher': 'OPENDATA_STAT_REGULAR_TEACHER_STATISTICS_REPORT_VIEW',
-    'StatUniversityPartTimeTeacher': 'OPENDATA_STAT_T_UNIVERSITY_PART_TIME_TEACHER_STATISTICS_REPORT_VIEW',
-    'StatUniversityPartTimeTeacherHourlyFee': 'OPENDATA_T_STAT_UNIVERSITY_PART_TIME_TEACHER_HOURLY_FEE_REPORT_VIEW',
-    'StatUniversityRegularTeacher': 'OPENDATA_STAT_T_UNIVERSITY_REGULAR_TEACHER_STATISTICS_REPORT_VIEW',
-    'StatUniversityRegularTeacherPreparedByAge': 'OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_AGE_REPORT_VIEW',
-    'StatUniversityRegularTeacherPreparedByDegree': 'OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_DEGREE_REPORT_VIEW',
-    'StatUniversityRegularTeacherPreparedByTotal': 'OPENDATA_T_STAT_UNIVERSITY_REGULAR_TEACHER_PREPARE_BY_TOTAL_REPORT_VIEW',
+    try:
+        with open(mapping_file, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                # 跳過空行和註解
+                if not line or line.startswith('#'):
+                    continue
+                # 解析 KEY=VALUE 格式
+                if '=' in line:
+                    key, value = line.split('=', 1)
+                    mapping[key.strip()] = value.strip()
+        print(f"✅ 成功載入 {len(mapping)} 個 VIEW 對應")
+    except Exception as e:
+        print(f"❌ 載入 report_view_mapping.env 失敗: {e}")
     
-    # 校務類
-    'SirdAssistancesForStudentResource': 'OPENDATA_U_SIRD_SELF_RAISED_FUNDS_TO_PROVIDE_STUDENT_GRANTS_REPORT_VIEW',
-    'SirdMemberOfTheBoardRelativesByBlood': 'OPENDATA_U_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD_REPORT_VIEW',
-    'SirdRegularAdjunctTeacherRatio': 'OPENDATA_U_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO_REPORT_VIEW',
-    'StatAccommodationStatus': 'OPENDATA_U_STAT_ACCOMMODATION_STATUS_REPORT_VIEW',
-    'StatStudentDormitory': 'OPENDATA_STAT_U_STUDENT_DORMITORY_REPORT_VIEW',
-    
-    # 學生類
-    'SirdCollegeGrandPeople': 'OPENDATA_S_SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO_VIEW',
-    'SirdContinuingEducationAndExchangeStudent108': 'OPENDATA_S_SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_108_STATISTICS_REPORT_VIEW',
-    'SirdGraudatedMasterAndDoctorateThesis': 'OPENDATA_S_SIRD_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW',
-    'SirdInternshipRightsProtection': 'OPENDATA_S_SIRD_INTERNSHIP_RIGHTS_PROTECTION_REPORT_VIEW',
-    'SirdInternshipSituation': 'OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW',
-    'SirdStudySituationDoubleMajor': 'OPENDATA_SIRD_STUDY_SITUATION_DOUBLE_MAJOR_STATISTICS_REPORT_VIEW',
-    'SirdStudySituationInterscholastic': 'OPENDATA_SIRD_S_STUDY_SITUATION_INTERSCHOLASTIC_STATISTICS_REPORT_VIEW',
-    'SirdStudySituationMinor': 'OPENDATA_SIRD_STUDY_SITUATION_MINOR_STATISTICS_REPORT_VIEW',
-    'SirdUniversityAdjunctAssistant': 'OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_REPORT_VIEW',
-    'SirdUniversityAdjunctAssistantPaymentAmount': 'OPENDATA_S_SIRD_UNIVERSITY_ADJUNCTASSISTANT_PAYMENT_AMOUNT_REPORT_VIEW',
-    'SirdUniversityGraudatedMasterAndDoctorateThesis': 'OPENDATA_S_SIRD_UNIVERSITY_GRAUDATED_MASTER_AND_DOCTORATE_THESIS_VIEW',
-    'SirdUniversityPartTimeStipendSituation': 'OPENDATA_S_SIRD_UNIVERSITY_PARTTIME_STIPEND_SITUATION_REPORT_VIEW',
-    'StatDepartmentRegistrationRate': 'OPENDATA_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS_REPORT_VIEW',
-    'StatDropOutStudent_New': 'OPENDATA_STAT_DROP_OUT_STUDENT_AFTER_111_STATISTICS_REPORT_VIEW',
-    'StatForeignGraduateStudent108': 'OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW',
-    'StatForeignStudent': 'OPENDATA_STAT_S_STUDENT_FOREIGN_STATISTICS_REPORT_VIEW',
-    'StatForeignStudentGroupByIdentity': 'OPENDATA_S_STAT_FOREIGN_STUDENT_GROUPBY_IDENTITY_STATISTICS_REPORT_VIEW',
-    'StatGraduateStudent': 'OPENDATA_S_STAT_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW',
-    'StatOutlandStudent': 'OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_REPORT_VIEW',
-    'StatStudent': 'OPENDATA_STAT_STUDENT_STATISTICS_REPORT_VIEW',
-    'StatStudentChina': 'OPENDATA_STAT_S_STUDENT_CHINA_STATISTICS_REPORT_VIEW',
-    'StatStudentOverseasHK': 'OPENDATA_STAT_S_STUDENT_OVERSEAS_HK_STATISTICS_REPORT_VIEW',
-    'StatSuspendStudent_New': 'OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW',
-    'StatSystemRegistrationRate': 'OPENDATA_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS_REPORT_VIEW',
-    'StatUniversityDropOutStudent_New': 'OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW',
-    'StatUniversityForeignGraduateStudent108': 'OPENDATA_S_STAT_UNIVERSITY_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW',
-    'StatUniversityGraduateStudent': 'OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW',
-    'StatUniversityRegistrationRate': 'OPENDATA_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS_REPORT_VIEW',
-    'StatUniversityStudent': 'OPENDATA_STAT_S_UNIVERSITY_STUDENT_STATISTICS_REPORT_VIEW',
-    'StatUniversitySuspendStudent_New': 'OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW',
-    'StudbUniversityStudentSchoolAttendanceRate': 'OPENDATA_S_STUDB_UNIVERSITY_STUDENT_SCHOOL_ATTENDANCE_RATE_REPORT_VIEW',
-    
-    # 研究類
-    'SirdDerivatives': 'OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW',
-    'SirdIndustryCooperativeResearchProject': 'OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_REPORT_VIEW',
-    'SirdIndustryCooperativeResearchProjectRatio': 'OPENDATA_R_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_RATIO_REPORT_VIEW',
-    'SirdSpinOutAndCooperativeEmployees': 'OPENDATA_R_SIRD_SPIN_OUT_AND_COOPERATIVE_EMPLOYEES_VIEW',
-}
+    return mapping
+
+# 從外部設定檔載入 REPORT_ID 到 VIEW_NAME 的對應表
+REPORT_VIEW_MAPPING = load_report_view_mapping()
+
 
 def get_next_version_number(base_path):
     """取得下一個版本號碼（v1, v2, v3...）"""
@@ -315,7 +251,11 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
     heip_conn = DatabaseConnection(heip_config)
     heip_conn.connect()
     
-    query = f"SELECT * FROM {view_name}"
+    # 根據 DATA_ACTIVE_STATUS 設定過濾資料
+    # Y: 匯出 ACTIVE='Y' 的資料（已公開）
+    # N: 匯出 ACTIVE='N' 的資料（未公開）
+    data_active_status = os.getenv('DATA_ACTIVE_STATUS', 'Y')
+    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'"
     data = None
     
     try:
