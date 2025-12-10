@@ -357,9 +357,8 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
         # 使用傳入的完整路徑（已包含日期和版本號）
         export_path = output_base_path
         
-        # 建立匯出目錄 - 第一階段檢核報表
-        category = "第一階段檢核"
-        output_dir = os.path.join(export_path, category)
+        # 建立匯出目錄 - AllReports
+        output_dir = os.path.join(export_path, "AllReports")
         os.makedirs(output_dir, exist_ok=True)
         
         # 建立檔案名稱

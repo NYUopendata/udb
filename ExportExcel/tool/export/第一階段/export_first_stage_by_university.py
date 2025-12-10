@@ -494,7 +494,7 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     
     # 建立學校專屬目錄
     folder_name = f"{university_id}-{clean_filename(university_name)}"
-    university_output_dir = os.path.join(base_output_dir, "第一階段檢核", folder_name)
+    university_output_dir = os.path.join(base_output_dir, folder_name)
     os.makedirs(university_output_dir, exist_ok=True)
     
     print(f"📁 輸出目錄: {university_output_dir}\n")
