@@ -459,8 +459,8 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
         )
         tasks.append(task)
     
-    # 使用 5 個執行緒平行處理
-    max_workers = 5
+    # 使用 30 個執行緒平行處理
+    max_workers = 30
     print(f"🚀 啟動 {max_workers} 個執行緒平行匯出...")
     print("="*80)
     
