@@ -223,7 +223,17 @@ def get_university_list():
                 WHEN u.UNIVERSITY_STATE != 'Current' THEN u.UNIVERSITY_GROUP_KEY 
                 ELSE u.UNIVERSITY_KEY 
             END AS UNIVERSITY_KEY,
-            ISNULL(u.BUILD_TYPE, 'Public') AS SCHOOL_TYPE
+            ISNULL(u.BUILD_TYPE, 'Public') AS SCHOOL_TYPE,
+            -- 查詢合併學校的所有類型（包含當前學校本身 + 所有合併到此學校的其他學校）
+            (
+                SELECT STRING_AGG(u2.UNIVERSITY_TYPE, ',') WITHIN GROUP (ORDER BY u2.UNIVERSITY_TYPE)
+                FROM (
+                    SELECT DISTINCT UNIVERSITY_TYPE
+                    FROM OPENDATA_B_SBRD_UNIVERSITY_MTL u2
+                    WHERE (u2.UNIVERSITY_KEY = u.UNIVERSITY_KEY OR u2.UNIVERSITY_GROUP_KEY = u.UNIVERSITY_KEY)
+                    AND u2.UNIVERSITY_TYPE != 'air'
+                ) u2
+            ) AS ALL_UNIVERSITY_TYPES
         FROM OPENDATA_B_SBRD_UNIVERSITY_MTL u
         WHERE u.UNIVERSITY_STATE = 'Current' AND u.UNIVERSITY_TYPE != 'air'
         ORDER BY u.STAT_UNIVERSITY_ID
@@ -323,8 +333,15 @@ def get_reg_excluded_reports():
     ]
 
 
-def filter_reports_by_school_type(reports, school_type, university_type):
-    """根據學校公私立屬性和學校類型過濾報表清單"""
+def filter_reports_by_school_type(reports, school_type, university_type, all_university_types=None):
+    """根據學校公私立屬性和學校類型過濾報表清單
+    
+    Args:
+        reports: 報表清單
+        school_type: 學校公私立屬性 (Public/Private)
+        university_type: 主要學校類型 (Reg/Tech/Junior/Seminary)
+        all_university_types: 所有相關學校類型（處理合併學校，如 'Reg,Tech'）
+    """
     excluded = []
     
     # 根據公私立排除財務報表
@@ -334,10 +351,27 @@ def filter_reports_by_school_type(reports, school_type, university_type):
         excluded.extend(get_private_excluded_reports())
     
     # 根據學校類型排除評鑑報表
-    if university_type == 'Tech':
-        excluded.extend(get_tech_excluded_reports())
-    elif university_type in ['Reg', 'Rel']:
-        excluded.extend(get_reg_excluded_reports())
+    # 特殊處理：如果學校同時具有 Tech 和 Reg/Rel（合併學校），則不排除任何評鑑報表
+    if all_university_types:
+        types_list = all_university_types.split(',')
+        has_tech = 'Tech' in types_list
+        has_reg_or_rel = any(t in types_list for t in ['Reg', 'Rel'])
+        
+        if has_tech and has_reg_or_rel:
+            # 合併學校：同時具有技專和一般大學，兩種評鑑報表都需要，不排除
+            pass
+        elif has_tech:
+            # 純技專校院：排除一般大學評鑑報表
+            excluded.extend(get_tech_excluded_reports())
+        elif has_reg_or_rel:
+            # 純一般大學：排除技專校院評鑑報表
+            excluded.extend(get_reg_excluded_reports())
+    else:
+        # 無合併資訊時，使用原本的邏輯
+        if university_type == 'Tech':
+            excluded.extend(get_tech_excluded_reports())
+        elif university_type in ['Reg', 'Rel']:
+            excluded.extend(get_reg_excluded_reports())
     
     return [r for r in reports if r['REPORT_ID'] not in excluded]
 
@@ -542,11 +576,17 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     university_key = university_info.get('UNIVERSITY_KEY', None)
     school_type = university_info.get('SCHOOL_TYPE', 'Public')
     university_type = university_info.get('UNIVERSITY_TYPE', 'Reg')
+    all_university_types = university_info.get('ALL_UNIVERSITY_TYPES', None)
     
     print(f"🏠 學校: {university_name} ({university_id})")
     print(f"🏫 學校類型: {'公立' if school_type == 'Public' else '私立'}")
     university_type_display = university_info.get('UNIVERSITY_TYPE_NAME', university_type)
     print(f"🎓 學校體系: {university_type_display}")
+    
+    # 顯示合併學校資訊
+    if all_university_types and ',' in all_university_types:
+        types_display = all_university_types.replace('Tech', '技專').replace('Reg', '一般').replace('Rel', '宗教')
+        print(f"🔀 合併學校類型: {types_display}（兩種評鑑報表都需匯出）")
     
     # 設定輸出路徑（單校匯出時才計算版本號）
     if base_output_dir is None:
@@ -571,7 +611,7 @@ def generate_university_first_stage_reports(university_id, base_output_dir=None)
     
     # 取得報表清單並根據學校類型過濾
     reports = get_first_stage_report_list()
-    reports = filter_reports_by_school_type(reports, school_type, university_type)
+    reports = filter_reports_by_school_type(reports, school_type, university_type, all_university_types)
     school_type_text = '公立' if school_type == 'Public' else '私立'
     university_type_text = university_info.get('UNIVERSITY_TYPE_NAME', university_type)
     print(f"📊 報表數量: {len(reports)} ({school_type_text}{university_type_text}適用)\n")
