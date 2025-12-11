@@ -157,6 +157,14 @@ class ExcelGenerator:
         self.wb = Workbook()
         self.ws = self.wb.active
         self.ws.title = "Current"
+        
+        # 預先建立共用的 Border 物件以提升性能
+        self._thin_border = Border(
+            left=Side(style='thin'),
+            right=Side(style='thin'),
+            top=Side(style='thin'),
+            bottom=Side(style='thin')
+        )
     
     def generate_excel(
         self,
@@ -236,8 +244,8 @@ class ExcelGenerator:
                     # 設定為文字格式
                     cell.number_format = '@'
                 
-                # 設定邊框
-                self._apply_border(current_row, col_idx)
+                # ⚡ 性能優化：取消邊框以大幅提升大檔案匯出速度
+                # self._apply_border(current_row, col_idx)
             
             current_row += 1
         
@@ -299,16 +307,9 @@ class ExcelGenerator:
     
     def _apply_title_style(self, row: int, start_col: int, end_col: int):
         """套用標題樣式"""
-        border = Border(
-            left=Side(style='thin'),
-            right=Side(style='thin'),
-            top=Side(style='thin'),
-            bottom=Side(style='thin')
-        )
-        
         for col in range(start_col, end_col + 1):
             cell = self.ws.cell(row, col)
-            cell.border = border
+            cell.border = self._thin_border
     
     def _apply_header_style(self, row: int, col: int):
         """套用表頭樣式"""
@@ -318,22 +319,12 @@ class ExcelGenerator:
             end_color=self.config.title_bg_color,
             fill_type="solid"
         )
-        cell.border = Border(
-            left=Side(style='thin'),
-            right=Side(style='thin'),
-            top=Side(style='thin'),
-            bottom=Side(style='thin')
-        )
+        cell.border = self._thin_border
     
     def _apply_border(self, row: int, col: int):
         """套用邊框"""
         cell = self.ws.cell(row, col)
-        cell.border = Border(
-            left=Side(style='thin'),
-            right=Side(style='thin'),
-            top=Side(style='thin'),
-            bottom=Side(style='thin')
-        )
+        cell.border = self._thin_border
     
     def _apply_number_format(self, cell, value, header: str):
         """套用數字格式"""
