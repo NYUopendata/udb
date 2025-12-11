@@ -51,7 +51,7 @@ heip_config = DatabaseConfig(
 def load_report_view_mapping():
     """從環境變數載入 REPORT_VIEW_MAPPING"""
     mapping = {}
-    view_mapping_path = os.path.join(os.path.dirname(__file__), 'report_view_mapping.env')
+    view_mapping_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'report_view_mapping.env')
     
     if os.path.exists(view_mapping_path):
         with open(view_mapping_path, 'r', encoding='utf-8') as f:
