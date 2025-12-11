@@ -664,7 +664,8 @@
     <Content Include="Static\udata\json\114\學生類\StatSystemRegistrationRate.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityDropOutStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityDropOutStudent.json" />
-
+    <Content Include="Static\udata\json\114\學生類\StatUniversityRegistrationRate.json" />
+    <Content Include="Static\udata\json\114\學生類\StudbUniversityStudentSchoolAttendanceRate.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityForeignGraduateStudent108.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityGraduateStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversityStudent.json" />
@@ -752,8 +753,6 @@
     <Content Include="Static\udata\json\114\校務類\StatLibaryBookInforMationFunding.json" />
     <Content Include="Static\udata\json\114\校務類\StatSchoolBuildingsAndArea.json" />
     <Content Include="Static\udata\json\114\校務類\StatStudentDormitory.json" />
-    <Content Include="Static\udata\json\114\校務類\StatUniversityRegistrationRate.json" />
-    <Content Include="Static\udata\json\114\校務類\StudbUniversityStudentSchoolAttendanceRate.json" />
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycle1.json" />
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycle2.json" />
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycle3.json" />
