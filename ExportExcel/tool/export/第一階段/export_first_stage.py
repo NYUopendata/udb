@@ -117,7 +117,7 @@ def get_report_category(report_id):
         
         if not results or len(results) == 0:
             # 找不到報表，使用預設分類
-            category = '校務評鑑'
+            category = '未分類'
         else:
             report_name = results[0]['REPORT_NAME']
             
@@ -136,7 +136,7 @@ def get_report_category(report_id):
                 category = '研究類'
             else:
                 # 無法從前綴判斷，使用預設分類
-                category = '校務評鑑'
+                category = '未分類'
         
         # 存入快取
         _report_category_cache[report_id] = category
@@ -146,7 +146,7 @@ def get_report_category(report_id):
         print(f"⚠️  查詢報表分類失敗 ({report_id}): {e}")
         conn.close()
         # 發生錯誤時使用預設分類
-        return '校務評鑑'
+        return '未分類'
 
 def load_definitions(report_id, thread_prefix=""):
     """載入統計說明"""
