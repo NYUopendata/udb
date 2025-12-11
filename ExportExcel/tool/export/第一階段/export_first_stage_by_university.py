@@ -101,23 +101,63 @@ def get_next_version_number(base_path):
     return f"v{max_version + 1}"
 
 
+# 報表分類快取（避免重複查詢資料庫）
+_report_category_cache = {}
+
 def get_report_category(report_id):
-    """根據報表 ID 判斷報表類別"""
-    if report_id.startswith('Accounting'):
-        return '財務類'
-    elif report_id.startswith('InstitutionalEvaluation'):
-        return '校務評鑑'
-    elif report_id.startswith('Moe') or report_id.startswith('Stat') and ('Teacher' in report_id or 'PartTime' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['Teaching', 'Teacher', 'Counselor', 'BackPay', 'PaymentOf', 'Retire', 'Unqualified', 'BasicTeach', 'ActualTeaching']):
-        return '教職類'
-    elif report_id.startswith('Sird') and any(x in report_id for x in ['Derivatives', 'Industry', 'SpinOut']):
-        return '研究類'
-    elif report_id.startswith('Sird') and any(x in report_id for x in ['Assistances', 'Member', 'Regular', 'Accommodation', 'Dormitory']):
-        return '校務類'
-    elif report_id.startswith('Stat') and 'Accommodation' in report_id or report_id.startswith('Stat') and 'Dormitory' in report_id:
-        return '校務類'
-    elif report_id.startswith('Stat') and ('Student' in report_id or 'Registration' in report_id) or report_id.startswith('Sird') and any(x in report_id for x in ['College', 'Continuing', 'Graudated', 'Internship', 'Student', 'Adjunct', 'PartTime', 'StudySituation']) or report_id.startswith('Studb'):
-        return '學生類'
-    else:
+    """根據報表 REPORT_NAME 前綴判斷報表類別
+    從資料庫 SBR_REPORT_DISPLAY 查詢 REPORT_NAME，根據前綴分類：
+    - 財 → 財務類
+    - 評 → 評鑑類 (校務評鑑)
+    - 教 → 教職類
+    - 校 → 校務類
+    - 學 → 學生類
+    - 研 → 研究類
+    """
+    # 檢查快取
+    if report_id in _report_category_cache:
+        return _report_category_cache[report_id]
+    
+    # 從資料庫查詢 REPORT_NAME
+    conn = DatabaseConnection(ip_config)
+    conn.connect()
+    
+    try:
+        query = "SELECT REPORT_NAME FROM SBR_REPORT_DISPLAY WHERE REPORT_ID = ?"
+        results = conn.execute_query(query, (report_id,))
+        conn.close()
+        
+        if not results or len(results) == 0:
+            # 找不到報表，使用預設分類
+            category = '校務評鑑'
+        else:
+            report_name = results[0]['REPORT_NAME']
+            
+            # 根據 REPORT_NAME 前綴判斷分類
+            if report_name.startswith('財'):
+                category = '財務類'
+            elif report_name.startswith('評'):
+                category = '校務評鑑'
+            elif report_name.startswith('教'):
+                category = '教職類'
+            elif report_name.startswith('校'):
+                category = '校務類'
+            elif report_name.startswith('學'):
+                category = '學生類'
+            elif report_name.startswith('研'):
+                category = '研究類'
+            else:
+                # 無法從前綴判斷，使用預設分類
+                category = '校務評鑑'
+        
+        # 存入快取
+        _report_category_cache[report_id] = category
+        return category
+        
+    except Exception as e:
+        print(f"⚠️  查詢報表分類失敗 ({report_id}): {e}")
+        conn.close()
+        # 發生錯誤時使用預設分類
         return '校務評鑑'
 
 
