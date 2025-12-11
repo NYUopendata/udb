@@ -34,21 +34,9 @@ ip_config = DatabaseConfig(
 
 def get_school_list():
     """取得學校清單 (學校代碼、學校名稱)"""
-    conn = DatabaseConnection(ip_config)
-    conn.connect()
-    
-    query = """
-        SELECT UNIVERSITY_ID, UNIVERSITY_NAME
-        FROM [dbo].[SBR_UNIVERSITY]
-        WHERE ACTIVE = 'Y' 
-        AND STATUS = 'NOW'
-        ORDER BY UNIVERSITY_ID
-    """
-    
-    results = conn.execute_query(query)
-    conn.close()
-    
-    return results
+    # 不使用資料庫查詢，改為從資料夾名稱解析
+    # 因為資料夾已經包含學校代碼和名稱
+    return None
 
 def create_zip_file(source_folder, zip_file_path, school_name):
     """
@@ -142,13 +130,15 @@ def zip_all_schools(source_base_path, version=None):
     os.makedirs(zip_output_path, exist_ok=True)
     print(f"📁 壓縮輸出路徑: {zip_output_path}")
     
+    # 不再使用資料庫查詢，直接從資料夾解析
     # 取得學校清單
-    print("\n📋 查詢學校清單...")
-    schools = get_school_list()
-    print(f"找到 {len(schools)} 所學校")
+    # print("\n📋 查詢學校清單...")
+    # schools = get_school_list()
+    # print(f"找到 {len(schools)} 所學校")
     
     # 建立學校代碼到名稱的對應表
-    school_map = {school['UNIVERSITY_ID']: school['UNIVERSITY_NAME'] for school in schools}
+    # school_map = {school['UNIVERSITY_ID']: school['UNIVERSITY_NAME'] for school in schools}
+    school_map = {}  # 不使用資料庫對應表，直接使用資料夾名稱
     
     # 統計
     success_count = 0
@@ -169,8 +159,28 @@ def zip_all_schools(source_base_path, version=None):
     folders = [f for f in os.listdir(source_path) if os.path.isdir(os.path.join(source_path, f))]
     
     for i, folder_name in enumerate(folders, 1):
-        # 解析資料夾名稱 (格式: 0001-學校名稱)
-        match = re.match(r'(\d{4})-(.+)', folder_name)
+        # 特殊處理 AllReports 資料夾
+        if folder_name == 'AllReports':
+            print(f"[{i}/{len(folders)}] 處理: AllReports - 所有報表")
+            source_folder = os.path.join(source_path, folder_name)
+            zip_filename = f"AllReports.zip"
+            zip_file_path = os.path.join(zip_output_path, zip_filename)
+            
+            if create_zip_file(source_folder, zip_file_path, "AllReports"):
+                success_count += 1
+            else:
+                fail_count += 1
+            print()
+            continue
+        
+        # 跳過 Zip 資料夾本身
+        if folder_name == 'Zip':
+            print(f"[{i}/{len(folders)}] ⚠️  跳過: Zip (輸出目錄)")
+            skip_count += 1
+            continue
+        
+        # 解析資料夾名稱 (格式: 0001-學校名稱 或 1R02-學校名稱)
+        match = re.match(r'([0-9A-Z]{4})-(.+)', folder_name)
         
         if not match:
             print(f"[{i}/{len(folders)}] ⚠️  跳過非標準格式資料夾: {folder_name}")
@@ -180,13 +190,13 @@ def zip_all_schools(source_base_path, version=None):
         school_id = match.group(1)
         folder_school_name = match.group(2)
         
-        # 從資料庫取得正確的學校名稱
-        school_name = school_map.get(school_id, folder_school_name)
+        # 直接使用資料夾名稱，不再從資料庫查詢
+        school_name = folder_school_name
         
         # 來源資料夾路徑
         source_folder = os.path.join(source_path, folder_name)
         
-        # ZIP 檔案名稱（使用學校名稱）
+        # ZIP 檔案名稱（只使用學校名稱，不包含代碼）
         zip_filename = f"{school_name}.zip"
         zip_file_path = os.path.join(zip_output_path, zip_filename)
         
