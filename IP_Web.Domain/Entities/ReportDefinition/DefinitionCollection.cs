@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -135,26 +135,33 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             // 如果沒有指定版本，從檔案路徑自動判斷
             if (version == null)
             {
-                version = DetermineVersionFromPath(jsonFilePath);
+                var versions = DetermineVersionsFromPath(jsonFilePath);
+                string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
+                
+                // 可能需要載入到多個版本（當 CurrentAcademicYear == TestAcademicYear 時）
+                foreach (var ver in versions)
+                {
+                    LoadFromJsonString(jsonContent, ver);
+                }
             }
-
-            string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
-            LoadFromJsonString(jsonContent, version);
+            else
+            {
+                string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
+                LoadFromJsonString(jsonContent, version);
+            }
         }
 
         /// <summary>
-        /// 根據檔案路徑判斷版本
+        /// 根據檔案路徑判斷版本（可能返回多個版本）
         /// 讀取 Web.config 中的 CurrentAcademicYear 和 TestAcademicYear 設定
-        /// 路徑包含 TestAcademicYear 的資料夾 → "Test" 版本
-        /// 路徑包含 CurrentAcademicYear 的資料夾 → "Current" 版本
-        /// 例如：CurrentAcademicYear=113, TestAcademicYear=114 時
-        ///       \114\ 路徑 → Test，\113\ 路徑 → Current
-        /// 如果沒有設定，會從舊的 AcademicYear 設定判斷（向後相容）
+        /// 當兩個設定相同時，會同時載入到 Current 和 Test 版本
         /// </summary>
         /// <param name="filePath">JSON 檔案路徑</param>
-        /// <returns>版本名稱（"Test" 或 "Current"）</returns>
-        private string DetermineVersionFromPath(string filePath)
+        /// <returns>版本名稱列表</returns>
+        private List<string> DetermineVersionsFromPath(string filePath)
         {
+            var versions = new List<string>();
+            
             try
             {
                 // 讀取後台測試用學年度
@@ -166,13 +173,15 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 // 向後相容：如果沒有設定新的參數，從舊的 AcademicYear 讀取
                 if (string.IsNullOrEmpty(testAcademicYear) && string.IsNullOrEmpty(currentAcademicYear))
                 {
-                    string legacyAcademicYear = System.Configuration.ConfigurationManager.AppSettings["AcademicYear"];
+                    string legacyAcademicYear = System.Configuration.ConfigurationManager.AppSettings["CurrentAcademicYear"];
                     if (!string.IsNullOrEmpty(legacyAcademicYear))
                     {
-                        // 使用舊邏輯：AcademicYear 的資料夾視為 Test 版本
                         testAcademicYear = legacyAcademicYear;
                     }
                 }
+                
+                bool matchedTest = false;
+                bool matchedCurrent = false;
                 
                 // 檢查是否為測試版本
                 if (!string.IsNullOrEmpty(testAcademicYear))
@@ -181,7 +190,8 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                         filePath.Contains($"\\{testAcademicYear}\\") ||
                         filePath.Contains($"/{testAcademicYear}/"))
                     {
-                        return "Test";
+                        versions.Add("Test");
+                        matchedTest = true;
                     }
                 }
 
@@ -192,7 +202,8 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                         filePath.Contains($"\\{currentAcademicYear}\\") ||
                         filePath.Contains($"/{currentAcademicYear}/"))
                     {
-                        return "Current";
+                        versions.Add("Current");
+                        matchedCurrent = true;
                     }
                 }
             }
@@ -201,8 +212,13 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 // 如果解析失敗，使用預設值
             }
 
-            // 預設為 Current
-            return "Current";
+            // 如果沒有匹配到任何版本，預設為 Current
+            if (versions.Count == 0)
+            {
+                versions.Add("Current");
+            }
+            
+            return versions;
         }
 
         /// <summary>
