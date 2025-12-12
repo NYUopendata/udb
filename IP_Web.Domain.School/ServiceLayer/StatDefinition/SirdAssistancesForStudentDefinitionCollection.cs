@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 
                 if (File.Exists(jsonFilePath))
                 {
-                    LoadFromJson(jsonFilePath, "Current");
+                    LoadFromJson(jsonFilePath);
                 }
                 else
                 {
@@ -43,7 +43,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
         private string GetJsonFilePath()
         {
             // 從 AppSettings 或環境變數取得年度，預設為 113
-            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
             
             // 取得當前執行目錄
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;

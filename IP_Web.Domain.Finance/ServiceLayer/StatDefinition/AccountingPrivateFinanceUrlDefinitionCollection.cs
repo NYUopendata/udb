@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using IP_Web.Domain.Finance.OpenData.Interface;
 using System;
@@ -48,7 +48,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
 
         private string GetJsonFilePath(string fileName)
         {
-            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "113";
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
             string[] possiblePaths = new string[]
             {
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "財務類", $"{fileName}.json"),
