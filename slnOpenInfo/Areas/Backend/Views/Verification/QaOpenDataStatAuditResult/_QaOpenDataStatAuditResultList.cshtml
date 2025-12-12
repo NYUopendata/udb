@@ -35,7 +35,7 @@
                     @{ string userkey = User.GetUserKey(); }
                     @if (Model.DataList.ToList().Where(x => x.QA_OPENDATA_STAT_KEY.Equals(Model.MasterPrimaryKey) && x.TRX_USER_KEY.Equals(userkey)).Count() == 0)
                     {
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'>填寫檢核結果</span>", "AddNew", "AddNew", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'>填寫錯誤原因</span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
 , htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })
                     }
