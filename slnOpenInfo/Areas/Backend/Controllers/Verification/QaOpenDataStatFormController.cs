@@ -29,8 +29,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         private readonly ISysUserService _userService;
         private readonly IUniversityMtlService _university;
         private readonly ISysSequenceService _seq;
-        private readonly int _validationYear = 113;
-        private readonly string _validationDeadline = "113年12月23日(一)下午17時";
+        private readonly int _validationYear = 114;
+        private readonly string _validationDeadline = "114年12月22日(一)下午17時";
 
         public QaOpenDataStatFormController(
             IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService

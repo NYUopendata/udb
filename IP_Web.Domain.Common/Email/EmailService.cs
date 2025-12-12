@@ -68,7 +68,7 @@ namespace IP_Web.Domain.Common.Email
                 }
                 mail.DeliveryNotificationOptions = DeliveryNotificationOptions.OnSuccess;
                 mail.Priority = MailPriority.High;
-                //mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
+                mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
                 try
                 {
                     SmtpClient smtpClient = new SmtpClient
@@ -78,6 +78,7 @@ namespace IP_Web.Domain.Common.Email
                         EnableSsl = true,
                         UseDefaultCredentials = false,
                         Credentials = new System.Net.NetworkCredential("opendata2v@live.yuntech.edu.tw", "M$566847096432ol"),
+
                     };
                     smtpClient.Send(mail);
                 }
