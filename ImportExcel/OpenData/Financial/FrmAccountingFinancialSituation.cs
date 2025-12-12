@@ -203,7 +203,7 @@ namespace ImportExcel.OpenData
             dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
 
-            int dataRowCount = dataList.FirstOrDefault().SituationList.Count();
+            int dataRowCount = dataList.Max (x=>x.SituationList.Count());
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
@@ -228,7 +228,7 @@ namespace ImportExcel.OpenData
                     dr["RESULT"] = data.RESULT;
                     dr["COMMENT"] = data.COMMENT;
                     dr["HAVE_DATA"] = Public.YN.Y.ToString();
-                    dr["ACTIVE"] = Public.YN.N.ToString();
+                    dr["ACTIVE"] = "T";
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
