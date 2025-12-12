@@ -1,6 +1,7 @@
 ﻿using IP_Web.Domain.Entities.Report;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -125,28 +126,96 @@ namespace IP_Web.Domain.Entities.ReportDefinition
         /// 從 JSON 檔案載入定義
         /// </summary>
         /// <param name="jsonFilePath">JSON 檔案路徑</param>
-        /// <param name="version">版本名稱，預設為 "Current"</param>
-        public void LoadFromJson(string jsonFilePath, string version = "Current")
+        /// <param name="version">版本名稱。如果為 null，會根據檔案路徑中的學年度自動判斷；預設為 "Current"</param>
+        public void LoadFromJson(string jsonFilePath, string version = null)
         {
             if (!File.Exists(jsonFilePath))
                 throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
+
+            // 如果沒有指定版本，從檔案路徑自動判斷
+            if (version == null)
+            {
+                version = DetermineVersionFromPath(jsonFilePath);
+            }
 
             string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
             LoadFromJsonString(jsonContent, version);
         }
 
         /// <summary>
+        /// 根據檔案路徑判斷版本
+        /// 讀取 Web.config 中的 CurrentAcademicYear 和 TestAcademicYear 設定
+        /// 路徑包含 TestAcademicYear 的資料夾 → "Test" 版本
+        /// 路徑包含 CurrentAcademicYear 的資料夾 → "Current" 版本
+        /// 例如：CurrentAcademicYear=113, TestAcademicYear=114 時
+        ///       \114\ 路徑 → Test，\113\ 路徑 → Current
+        /// 如果沒有設定，會從舊的 AcademicYear 設定判斷（向後相容）
+        /// </summary>
+        /// <param name="filePath">JSON 檔案路徑</param>
+        /// <returns>版本名稱（"Test" 或 "Current"）</returns>
+        private string DetermineVersionFromPath(string filePath)
+        {
+            try
+            {
+                // 讀取後台測試用學年度
+                string testAcademicYear = System.Configuration.ConfigurationManager.AppSettings["TestAcademicYear"];
+                
+                // 讀取前台正式用學年度
+                string currentAcademicYear = System.Configuration.ConfigurationManager.AppSettings["CurrentAcademicYear"];
+                
+                // 向後相容：如果沒有設定新的參數，從舊的 AcademicYear 讀取
+                if (string.IsNullOrEmpty(testAcademicYear) && string.IsNullOrEmpty(currentAcademicYear))
+                {
+                    string legacyAcademicYear = System.Configuration.ConfigurationManager.AppSettings["AcademicYear"];
+                    if (!string.IsNullOrEmpty(legacyAcademicYear))
+                    {
+                        // 使用舊邏輯：AcademicYear 的資料夾視為 Test 版本
+                        testAcademicYear = legacyAcademicYear;
+                    }
+                }
+                
+                // 檢查是否為測試版本
+                if (!string.IsNullOrEmpty(testAcademicYear))
+                {
+                    if (filePath.Contains($"{Path.DirectorySeparatorChar}{testAcademicYear}{Path.DirectorySeparatorChar}") ||
+                        filePath.Contains($"\\{testAcademicYear}\\") ||
+                        filePath.Contains($"/{testAcademicYear}/"))
+                    {
+                        return "Test";
+                    }
+                }
+
+                // 檢查是否為正式版本
+                if (!string.IsNullOrEmpty(currentAcademicYear))
+                {
+                    if (filePath.Contains($"{Path.DirectorySeparatorChar}{currentAcademicYear}{Path.DirectorySeparatorChar}") ||
+                        filePath.Contains($"\\{currentAcademicYear}\\") ||
+                        filePath.Contains($"/{currentAcademicYear}/"))
+                    {
+                        return "Current";
+                    }
+                }
+            }
+            catch
+            {
+                // 如果解析失敗，使用預設值
+            }
+
+            // 預設為 Current
+            return "Current";
+        }
+
+        /// <summary>
         /// 從 JSON 字串載入定義
         /// </summary>
         /// <param name="jsonContent">JSON 內容字串</param>
-        /// <param name="version">版本名稱，預設為 "Current"</param>
+        /// <param name="version">版本名稱，預設為 "Current"。注意：此參數會覆蓋 JSON 中的 version 欄位</param>
         public void LoadFromJsonString(string jsonContent, string version = "Current")
         {
             if (string.IsNullOrWhiteSpace(jsonContent))
                 throw new ArgumentException("JSON 內容不能為空");
 
             List<StatDefinitionJson> jsonDefinitions = null;
-            string versionFromJson = version;
 
             // 嘗試解析為新格式（包含 version 包裝）
             try
@@ -155,11 +224,8 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 if (wrapper != null && wrapper.Definitions != null && wrapper.Definitions.Any())
                 {
                     jsonDefinitions = wrapper.Definitions;
-                    // 使用 JSON 中的版本資訊（如果有的話）
-                    if (!string.IsNullOrWhiteSpace(wrapper.Version))
-                    {
-                        versionFromJson = wrapper.Version;
-                    }
+                    // 注意：不再使用 JSON 中的 version 欄位，改用參數傳入的版本
+                    // 因為現在用資料夾結構（如 114）來區分版本
                 }
             }
             catch
@@ -177,7 +243,7 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 throw new ArgumentException("JSON 內容無效或為空");
 
             var definitionList = ConvertJsonToDefinitions(jsonDefinitions);
-            AddVersion(versionFromJson, definitionList);
+            AddVersion(version, definitionList);
         }
 
         /// <summary>
