@@ -124,31 +124,98 @@ namespace IP_Web.Domain.Entities.ReportDefinition
 
         /// <summary>
         /// 從 JSON 檔案載入定義
+        /// 此方法會自動處理 CurrentAcademicYear 和 TestAcademicYear，
+        /// 根據檔案路徑中的學年度替換並載入對應的版本
         /// </summary>
-        /// <param name="jsonFilePath">JSON 檔案路徑</param>
+        /// <param name="jsonFilePath">JSON 檔案路徑，可包含學年度</param>
         /// <param name="version">版本名稱。如果為 null，會根據檔案路徑中的學年度自動判斷；預設為 "Current"</param>
         public void LoadFromJson(string jsonFilePath, string version = null)
         {
-            if (!File.Exists(jsonFilePath))
-                throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
-
-            // 如果沒有指定版本，從檔案路徑自動判斷
-            if (version == null)
+            // 如果明確指定版本，使用舊邏輯
+            if (version != null)
             {
-                var versions = DetermineVersionsFromPath(jsonFilePath);
-                string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
-                
-                // 可能需要載入到多個版本（當 CurrentAcademicYear == TestAcademicYear 時）
-                foreach (var ver in versions)
-                {
-                    LoadFromJsonString(jsonContent, ver);
-                }
-            }
-            else
-            {
+                if (!File.Exists(jsonFilePath))
+                    throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
+                    
                 string jsonContent = File.ReadAllText(jsonFilePath, Encoding.UTF8);
                 LoadFromJsonString(jsonContent, version);
+                return;
             }
+
+            // 新邏輯：自動處理多個學年度
+            string currentYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string testYear = ConfigurationManager.AppSettings["TestAcademicYear"] ?? "113";
+
+            // 嘗試載入 Current 版本（前台用）
+            if (!string.IsNullOrEmpty(currentYear))
+            {
+                string currentPath = ReplaceAcademicYearInPath(jsonFilePath, currentYear);
+                if (File.Exists(currentPath))
+                {
+                    // 根據路徑自動判斷版本
+                    var versions = DetermineVersionsFromPath(currentPath);
+                    string jsonContent = File.ReadAllText(currentPath, Encoding.UTF8);
+                    
+                    foreach (var ver in versions)
+                    {
+                        // 只載入 Current 相關的版本
+                        if (ver == "Current")
+                        {
+                            LoadFromJsonString(jsonContent, ver);
+                        }
+                    }
+                }
+            }
+
+            // 嘗試載入 Test 版本（後台用）
+            if (!string.IsNullOrEmpty(testYear))
+            {
+                string testPath = ReplaceAcademicYearInPath(jsonFilePath, testYear);
+                if (File.Exists(testPath))
+                {
+                    // 根據路徑自動判斷版本
+                    var versions = DetermineVersionsFromPath(testPath);
+                    string jsonContent = File.ReadAllText(testPath, Encoding.UTF8);
+                    
+                    foreach (var ver in versions)
+                    {
+                        // 只載入 Test 相關的版本（避免重複載入）
+                        if (ver == "Test")
+                        {
+                            LoadFromJsonString(jsonContent, ver);
+                        }
+                    }
+                }
+            }
+
+            // 如果都沒載入成功，拋出例外
+            if (!_versionList.Any())
+            {
+                throw new FileNotFoundException($"找不到 JSON 檔案：{jsonFilePath}");
+            }
+        }
+
+        /// <summary>
+        /// 替換路徑中的學年度
+        /// </summary>
+        private string ReplaceAcademicYearInPath(string path, string academicYear)
+        {
+            // 尋找路徑中的年度模式（如 \113\, \114\, \115\ 等）
+            var match = System.Text.RegularExpressions.Regex.Match(path, @"[\\\/](\d{3})[\\\/]");
+            if (match.Success)
+            {
+                // 替換找到的年度
+                return path.Replace(match.Groups[0].Value, $"{Path.DirectorySeparatorChar}{academicYear}{Path.DirectorySeparatorChar}");
+            }
+            
+            // 如果路徑中沒有年度，嘗試在 json 後面插入
+            if (path.Contains($"{Path.DirectorySeparatorChar}json{Path.DirectorySeparatorChar}"))
+            {
+                return path.Replace($"{Path.DirectorySeparatorChar}json{Path.DirectorySeparatorChar}", 
+                                   $"{Path.DirectorySeparatorChar}json{Path.DirectorySeparatorChar}{academicYear}{Path.DirectorySeparatorChar}");
+            }
+            
+            return path;
         }
 
         /// <summary>
@@ -170,15 +237,11 @@ namespace IP_Web.Domain.Entities.ReportDefinition
                 // 讀取前台正式用學年度
                 string currentAcademicYear = System.Configuration.ConfigurationManager.AppSettings["CurrentAcademicYear"];
                 
-                // 向後相容：如果沒有設定新的參數，從舊的 AcademicYear 讀取
-                if (string.IsNullOrEmpty(testAcademicYear) && string.IsNullOrEmpty(currentAcademicYear))
-                {
-                    string legacyAcademicYear = System.Configuration.ConfigurationManager.AppSettings["CurrentAcademicYear"];
-                    if (!string.IsNullOrEmpty(legacyAcademicYear))
-                    {
-                        testAcademicYear = legacyAcademicYear;
-                    }
-                }
+                // 如果沒有設定，使用預設值
+                if (string.IsNullOrEmpty(testAcademicYear))
+                    testAcademicYear = "113";
+                if (string.IsNullOrEmpty(currentAcademicYear))
+                    currentAcademicYear = "113";
                 
                 bool matchedTest = false;
                 bool matchedCurrent = false;
@@ -219,6 +282,85 @@ namespace IP_Web.Domain.Entities.ReportDefinition
             }
             
             return versions;
+        }
+
+        /// <summary>
+        /// 根據 CurrentAcademicYear 和 TestAcademicYear 載入兩個版本的 JSON
+        /// </summary>
+        /// <param name="relativePathPattern">相對路徑模式，{0} 會被替換為學年度，例如 "Static\\udata\\json\\{0}\\學生類\\SirdCollegeGrandPeople.json"</param>
+        protected void LoadFromMultipleAcademicYears(string relativePathPattern)
+        {
+            string currentYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string testYear = ConfigurationManager.AppSettings["TestAcademicYear"] ?? "113";
+
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            
+            // 載入 Current 版本（前台）
+            if (!string.IsNullOrEmpty(currentYear))
+            {
+                string currentPath = FindJsonFile(baseDirectory, string.Format(relativePathPattern, currentYear));
+                if (!string.IsNullOrEmpty(currentPath) && File.Exists(currentPath))
+                {
+                    var versions = DetermineVersionsFromPath(currentPath);
+                    string jsonContent = File.ReadAllText(currentPath, Encoding.UTF8);
+                    
+                    foreach (var ver in versions)
+                    {
+                        if (ver == "Current")
+                        {
+                            LoadFromJsonString(jsonContent, ver);
+                        }
+                    }
+                }
+            }
+
+            // 載入 Test 版本（後台）
+            if (!string.IsNullOrEmpty(testYear))
+            {
+                string testPath = FindJsonFile(baseDirectory, string.Format(relativePathPattern, testYear));
+                if (!string.IsNullOrEmpty(testPath) && File.Exists(testPath))
+                {
+                    var versions = DetermineVersionsFromPath(testPath);
+                    string jsonContent = File.ReadAllText(testPath, Encoding.UTF8);
+                    
+                    foreach (var ver in versions)
+                    {
+                        if (ver == "Test")
+                        {
+                            LoadFromJsonString(jsonContent, ver);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 在多個可能的位置尋找 JSON 檔案
+        /// </summary>
+        private string FindJsonFile(string baseDirectory, string relativePath)
+        {
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, relativePath),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", relativePath),
+                Path.Combine(baseDirectory, "..", "..", relativePath)
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                try
+                {
+                    string fullPath = Path.GetFullPath(path);
+                    if (File.Exists(fullPath))
+                        return fullPath;
+                }
+                catch
+                {
+                    // 忽略路徑解析錯誤
+                }
+            }
+
+            return null;
         }
 
         /// <summary>
