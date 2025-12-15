@@ -39,6 +39,19 @@ The ImportExcel project contains multiple patterns for ingesting Excel data. The
 
 ## Recommendations and Best Practices
 * **Adopt a shared import pipeline:** Extract common steps—NPOI sheet parsing, header-to-field mapping, value coercion, error collection—into reusable services. Let UI forms supply mapping metadata rather than duplicating loops.
+  
+  > **Example:** Mapping metadata typically means a structure (such as a dictionary or configuration object) that defines how Excel column headers correspond to internal data fields. For example, a mapping might look like:
+  > 
+  > ```csharp
+  > // Example in C#
+  > var headerToFieldMap = new Dictionary<string, string> {
+  >     { "学年", "AcademicYear" },
+  >     { "院系名称", "DepartmentName" },
+  >     { "毕业生人数", "GraduateCount" }
+  > };
+  > ```
+  > 
+  > This metadata can be passed to the import service, which uses it to map Excel columns to the correct properties on your domain objects, making the import logic reusable and resilient to header changes.
 * **Prefer parameterized data access:** Replace raw SQL string concatenation with parameterized commands or stored procedures to avoid injection risks and improve type safety.
 * **Centralize header mapping and localization:** Maintain a mapping table between localized headers and internal field names to decouple code from literal header text and support schema evolution.
 * **Unify validation with value objects:** Extend the domain-centric pattern by introducing base row models for required metadata (year, university, department) so new imports inherit consistent validation without extra boilerplate.
