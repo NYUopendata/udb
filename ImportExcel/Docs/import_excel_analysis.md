@@ -18,7 +18,15 @@ The ImportExcel project contains multiple patterns for ingesting Excel data. The
   * DataTable plus manual cell access encourages duplicate logic across forms.
 
 ## Approach 2: Domain-centric Import Models
-* **How it works:** Import flows create typed row objects backed by value objects (e.g., `AcademicYear`, `UniversityInfo`, `Count`) and aggregate them inside coordinator classes. The coordinator caches reference data (e.g., education degrees), prevents duplicates, collects validation errors, and can emit error workbooks. Example: `CollegeGrantedGraduatesDegreeStatistics` loads lookup tables, validates each imported entity, records errors, and generates an Excel of problematic rows.
+* **How it works:**
+  * Import flows create typed row objects backed by value objects (e.g., `AcademicYear`, `UniversityInfo`, `Count`).
+  * These row objects are aggregated inside coordinator classes.
+  * The coordinator:
+    * Caches reference data (e.g., education degrees)
+    * Prevents duplicates
+    * Collects validation errors
+    * Can emit error workbooks.
+  * **Example:** `CollegeGrantedGraduatesDegreeStatistics` loads lookup tables, validates each imported entity, records errors, and generates an Excel of problematic rows.
 * **Advantages:**
   * Validation is explicit and reusable through value objects and shared services, reducing data-quality regressions.
   * Lookup preloading avoids repeated queries during row processing.
