@@ -438,24 +438,49 @@ def export_report(report_id, report_name, output_dir, university_id, university_
     # N: 匯出 ACTIVE='N' 的資料（未公開）
     data_active_status = os.getenv('DATA_ACTIVE_STATUS', 'Y')
     
+    # 特殊處理：研6 和 研7 使用同一個 VIEW，需要用 CATEGORY 區分
+    category_filter = ""
+    if report_id == 'SirdDerivatives':
+        category_filter = " AND CATEGORY = '1'"
+    elif report_id == 'SirdSpinOutAndCooperativeEmployees':
+        category_filter = " AND CATEGORY = '2'"
+    
     # 優先使用 UNIVERSITY_KEY 查詢（處理改名學校）
     if university_key:
         query = f"""
         SELECT * FROM {view_name} 
         WHERE ACTIVE = '{data_active_status}' 
-          AND UNIVERSITY_KEY = ?
+          AND UNIVERSITY_KEY = ?{category_filter}
         """
         params = (university_key,)
     else:
         query = f"""
         SELECT * FROM {view_name} 
         WHERE ACTIVE = '{data_active_status}' 
-          AND UNIVERSITY_ID = ?
+          AND UNIVERSITY_ID = ?{category_filter}
         """
         params = (university_id,)
     
     try:
         data = heip_conn.execute_query(query, params)
+        
+        # 去重處理（修正研6、研7、校11等報表資料重複問題）
+        if data and len(data) > 0:
+            original_count = len(data)
+            # 將資料轉為可 hash 的格式進行去重
+            seen = set()
+            unique_data = []
+            for row in data:
+                # 將 row 轉為 tuple 進行比對（排序以確保一致性）
+                row_tuple = tuple(sorted(row.items()))
+                if row_tuple not in seen:
+                    seen.add(row_tuple)
+                    unique_data.append(row)
+            
+            if len(unique_data) < original_count:
+                dup_count = original_count - len(unique_data)
+                print(f"{thread_prefix}⚠️  偵測到重複資料: {report_id} 原{original_count}筆 -> 去重後{len(unique_data)}筆 (移除{dup_count}筆)")
+                data = unique_data
         
         if not data or len(data) == 0:
             print(f"{thread_prefix}⚠️  無資料: {report_id} (學校: {university_id})")
