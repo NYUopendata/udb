@@ -27,6 +27,7 @@ namespace OpenData
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
             ///fixed ASP.NET MVC version disclosure
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
