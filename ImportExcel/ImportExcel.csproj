@@ -510,6 +510,7 @@
     <Compile Include="Specifications\ExcludeIntegratedSevenYearGraduateSpecification.cs" />
     <Compile Include="Specifications\InactiveSchoolSpecification.cs" />
     <Compile Include="Specifications\NoCenterSpecification.cs" />
+    <Compile Include="Specifications\UniversityImportRuleSpecification.cs" />
     <Compile Include="UlistInputModel\Domain\Agent.cs" />
     <Compile Include="UlistInputModel\Domain\AggregateModels\Ulist.cs" />
     <Compile Include="UlistInputModel\Domain\Contact.cs" />
