@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using ImportExcel.UlistInputModel;
+using ImportExcel.UlistInputModel.Domain;
 using ImportExcel.UlistInputModel.Domain.Entities;
 using IP_Web.Domain.Specifications;
 
@@ -173,7 +174,7 @@ namespace ImportExcel.Specifications
                 {
                     if (!_departmentWebsiteIsValidSpecification.IsSatisfiedBy(department))
                         violations.Add(new ImportRuleViolation(universityKey, department.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_WEBSITE", "網址格式錯誤"));
-                    var departmentContact = BuildContact(department?.Area_Phone, department?.Phone, department?.Extension, department?.Area_Fax, CleanFaxNumber(department?.Fax), string.Empty, department?.Email);
+                    var departmentContact = BuildContact(department?.Area_Phone, department?.Phone, department?.EXTENSION, department?.Area_Fax, CleanFaxNumber(department?.Fax), string.Empty, department?.Email);
 
                     if (!_contactPhoneIsValidSpecification.IsSatisfiedBy(departmentContact))
                         violations.Add(new ImportRuleViolation(universityKey, department.DepartmentKey, "SYS_B_DEPARTMENT", "U_DEPARTMENT", "ERROR_PHONE", "學系電話格式"));
