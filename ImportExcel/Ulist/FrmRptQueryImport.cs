@@ -1265,7 +1265,7 @@ namespace ImportExcel
 
                     //Agent_Conn.ActiveucClient.SQLExec(lstsql.ToArray(), out Error);
                 }
-
+                # endregion
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDataTable);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityDetailDataTable);
                 Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(InsertUniversityAreaDataTable);
