@@ -72,9 +72,7 @@ namespace IP_Web.Domain.Common.Email
                 mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
                 try
                 {
-                    // 啟用 TLS 1.2 或更高版本以支援現代加密協議
-                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
-                    
+                    // 啟用 TLS 1.2 或更高版本以支援現代加密協議                    
                     SmtpClient smtpClient = new SmtpClient
                     {
                         Host = "smtp.office365.com",
