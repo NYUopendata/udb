@@ -25,9 +25,9 @@ namespace OpenData
         private WriteLog writeLog;
         protected void Application_Start()
         {
+            // 啟用 TLS 1.2 或更高版本以支援現代加密協議 
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
             ///fixed ASP.NET MVC version disclosure
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
