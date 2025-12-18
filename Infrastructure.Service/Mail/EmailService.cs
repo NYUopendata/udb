@@ -5,6 +5,7 @@ using Infrastructure.Service.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -65,6 +66,9 @@ namespace Infrastructure.Service.Mail
 
                 try
                 {
+                    // 啟用 TLS 1.2 或更高版本以支援現代加密協議
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
+                    
                     SmtpClient smtpClient = new SmtpClient
                     {
                         Host = "webmail.yuntech.edu.tw",
