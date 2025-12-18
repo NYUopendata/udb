@@ -13,35 +13,35 @@
         {
             "seq": 1,
             "nodeType": 0,
-            "title": "學年度：",
+            "title": "學年度",
             "content": "係指【學年度】為篩選條件。",
             "subDefinitions": []
         },
         {
             "seq": 2,
             "nodeType": 0,
-            "title": "設立別：",
+            "title": "設立別",
             "content": "係指【私立】大專校院等分類。",
             "subDefinitions": []
         },
         {
             "seq": 3,
             "nodeType": 0,
-            "title": "學校類別：",
+            "title": "學校類別",
             "content": "係指【一般大學、技專校院、宗教研修學院】等。",
             "subDefinitions": []
         },
         {
             "seq": 4,
             "nodeType": 0,
-            "title": "學校名稱：",
+            "title": "學校名稱",
             "content": "係指【學校校名】。",
             "subDefinitions": []
         },
         {
             "seq": 5,
             "nodeType": 0,
-            "title": "學雜費收入變動率(%)：",
+            "title": "學雜費收入變動率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -72,7 +72,7 @@
         {
             "seq": 9,
             "nodeType": 0,
-            "title": "現金餘絀變動率(%)：",
+            "title": "現金餘絀變動率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -108,7 +108,7 @@
         {
             "seq": 14,
             "nodeType": 0,
-            "title": "本期餘絀比率(%)：",
+            "title": "本期餘絀比率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -138,7 +138,7 @@
         {
             "seq": 18,
             "nodeType": 0,
-            "title": "現金流量比率(%)：",
+            "title": "現金流量比率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -167,7 +167,7 @@
          {
             "seq": 22,
             "nodeType": 0,
-            "title": "速動比率(%)：",
+            "title": "速動比率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -233,7 +233,7 @@
         {
             "seq": 31,
             "nodeType": 0,
-            "title": "負債權益比率(%)：",
+            "title": "負債權益比率(%)",
             "content": "",
             "subDefinitions": [
                 {
@@ -263,7 +263,7 @@
         {
             "seq": 35,
             "nodeType": 0,
-            "title": "舉債指數：",
+            "title": "舉債指數",
             "content": "",
             "subDefinitions": [
                 {
@@ -321,46 +321,39 @@
         {
             "seq": 43,
             "nodeType": 0,
-            "title": "備註：",
-            "content": "",
+            "title": "備註",
+            "content": "指標燈號標準",
             "subDefinitions": [
                 {
                     "seq": 44,
-                    "nodeType": 0,
-                    "title": "",
-                    "content": "指標燈號標準：",
-                    "subDefinitions": []
-                },         
-                {
-                    "seq": 45,
                     "nodeType": 0,
                     "title": "",
                     "content": "●綠燈：指標比率數值位於前20百分位數者。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 46,
+                    "seq": 45,
                     "nodeType": 0,
                     "title": "",
                     "content": "●藍燈：指標比率數值介於20-40百分位數者。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 47,
+                    "seq": 46,
                     "nodeType": 0,
                     "title": "",
                     "content": "●黃燈：指標比率數值介於40-60百分位數者。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 48,
+                    "seq": 47,
                     "nodeType": 0,
                     "title": "",
                     "content": "●橙燈：指標比率數值介於60-80百分位數者。",
                     "subDefinitions": []
                 },
                 {
-                    "seq": 49,
+                    "seq": 48,
                     "nodeType": 0,
                     "title": "",
                     "content": "●紅燈：指標比率數值介於80-100百分位數者。",
@@ -370,7 +363,7 @@
         },
 
         {
-            "seq": 50,
+            "seq": 49,
             "nodeType": 0,
             "title": "資料來源",
             "content": "資料由【教育部會計處】提供，以學校每年報送之決算資料為基礎公告。",
