@@ -131,6 +131,10 @@ class DefinitionLoader:
             f"slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
             f"../slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
             f"../../slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
+            f"../../../slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
+            f"../../../../slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
+            # 絕對路徑備選
+            f"c:/code/udb/slnOpenInfo/Static/udata/json/{academic_year}/{category}/{report_name}.json",
         ]
         
         for path in possible_paths:
@@ -207,12 +211,16 @@ class ExcelGenerator:
                 end_row=1, 
                 end_column=len(columns)
             )
-            self.ws.cell(1, 1).value = headers[0]
+            title_cell = self.ws.cell(1, 1)
+            title_cell.value = headers[0]
+            title_cell.font = Font(name='Calibri', size=11, bold=True)
             self._apply_title_style(1, 1, len(columns))
             
             # 金額單位
             if money_unit:
-                self.ws.cell(2, len(columns)).value = money_unit
+                money_cell = self.ws.cell(2, len(columns))
+                money_cell.value = money_unit
+                money_cell.font = Font(name='Calibri', size=11)
             
             current_row = 3
         
@@ -220,6 +228,7 @@ class ExcelGenerator:
         for i, header in enumerate(headers[1:], start=1):
             cell = self.ws.cell(current_row, i)
             cell.value = header
+            cell.font = Font(name='Calibri', size=11, bold=True)
             self._apply_header_style(current_row, i)
         
         # 凍結窗格
@@ -237,12 +246,14 @@ class ExcelGenerator:
                 # 處理燈號欄位
                 if "LIGHT" in column_name.upper() and value:
                     cell.value = "●"
-                    cell.font = Font(color=self._color_name_to_hex(str(value)))
+                    cell.font = Font(color=self._color_name_to_hex(str(value)), name='Calibri', size=11)
                 else:
                     # 所有資料都以文字格式儲存，保留前置零等格式
                     cell.value = str(value) if value is not None else ""
                     # 設定為文字格式
                     cell.number_format = '@'
+                    # 設定字型為 Calibri 11
+                    cell.font = Font(name='Calibri', size=11)
                 
                 # ⚡ 性能優化：取消邊框以大幅提升大檔案匯出速度
                 # self._apply_border(current_row, col_idx)
@@ -267,7 +278,9 @@ class ExcelGenerator:
                 end_row=stats_row,
                 end_column=len(columns)
             )
-            self.ws.cell(stats_row, 1).value = "無相關統計資料"
+            no_data_cell = self.ws.cell(stats_row, 1)
+            no_data_cell.value = "無相關統計資料"
+            no_data_cell.font = Font(name='Calibri', size=11)
             stats_row += 1
         
         if file_type != "csv":
@@ -281,13 +294,15 @@ class ExcelGenerator:
         
         Args:
             output_path: 輸出路徑
-            file_type: 檔案類型 (xlsx/csv)
+            file_type: 檔案類型 (xlsx/csv/ods)
         """
         try:
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
             
             if file_type == "csv":
                 self._save_as_csv(output_path)
+            elif file_type == "ods":
+                self._save_as_ods(output_path)
             else:
                 self.wb.save(output_path)
             
@@ -299,11 +314,74 @@ class ExcelGenerator:
             raise
     
     def _save_as_csv(self, output_path: str):
-        """儲存為 CSV 格式"""
-        with open(output_path, 'w', newline='', encoding='utf-8-sig') as f:
+        """儲存為 CSV 格式 (UTF-8 無 BOM)"""
+        with open(output_path, 'w', newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
             for row in self.ws.iter_rows(values_only=True):
                 writer.writerow(row)
+    
+    def _save_as_ods(self, output_path: str):
+        """儲存為 ODS 格式"""
+        try:
+            from odf.opendocument import OpenDocumentSpreadsheet
+            from odf.style import Style, TableColumnProperties, TableCellProperties, TextProperties, ParagraphProperties
+            from odf.table import Table, TableColumn, TableRow, TableCell
+            from odf.text import P
+            
+            # 建立 ODS 文件
+            ods_doc = OpenDocumentSpreadsheet()
+            
+            # 建立樣式
+            # 標題樣式
+            title_style = Style(name="TitleCell", family="table-cell")
+            title_style.addElement(TableCellProperties(backgroundcolor="#C2E699"))
+            title_style.addElement(TextProperties(fontweight="bold"))
+            ods_doc.styles.addElement(title_style)
+            
+            # 一般儲存格樣式
+            normal_style = Style(name="NormalCell", family="table-cell")
+            ods_doc.styles.addElement(normal_style)
+            
+            # 建立表格
+            table = Table(name="Current")
+            
+            # 添加欄位
+            for _ in range(self.ws.max_column):
+                table.addElement(TableColumn())
+            
+            # 逐行處理
+            for row_idx, row in enumerate(self.ws.iter_rows(values_only=True), start=1):
+                table_row = TableRow()
+                for col_idx, cell_value in enumerate(row, start=1):
+                    table_cell = TableCell()
+                    
+                    # 套用樣式（標題列）
+                    if row_idx <= 3:
+                        table_cell.setAttribute("stylename", title_style)
+                    else:
+                        table_cell.setAttribute("stylename", normal_style)
+                    
+                    # 添加值
+                    if cell_value is not None:
+                        p = P(text=str(cell_value))
+                        table_cell.addElement(p)
+                    else:
+                        table_cell.addElement(P())
+                    
+                    table_row.addElement(table_cell)
+                table.addElement(table_row)
+            
+            ods_doc.spreadsheet.addElement(table)
+            ods_doc.save(output_path)
+            
+        except ImportError:
+            print("❌ 缺少 odfpy 套件，請執行: pip install odfpy")
+            raise
+        except Exception as e:
+            print(f"❌ 儲存 ODS 失敗: {e}")
+            import traceback
+            traceback.print_exc()
+            raise
     
     def _apply_title_style(self, row: int, start_col: int, end_col: int):
         """套用標題樣式"""
@@ -401,6 +479,7 @@ class ExcelGenerator:
             cell = self.ws.cell(row, 1)
             cell.value = definition.replace("&", "")
             cell.alignment = Alignment(wrap_text=True)
+            cell.font = Font(name='Calibri', size=11)
             
             # 設定邊框
             for col in range(1, end_col + 1):

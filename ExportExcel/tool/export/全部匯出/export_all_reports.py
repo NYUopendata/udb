@@ -315,33 +315,69 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
         # 關閉資料庫連接
         heip_conn.close()
         
+        # 資料排序：依照年度和統計處代碼排序
+        try:
+            # 確定排序欄位（年度）
+            year_col = None
+            for col in ['YEAR', 'ACADEMIC_YEAR', 'SCHOOL_YEAR']:
+                if col in data_columns:
+                    year_col = col
+                    break
+            
+            # 確定排序欄位（統計處代碼 - UNIVERSITY_ID）
+            code_col = None
+            for col in ['UNIVERSITY_ID', 'UNIVERSITY_CODE', 'SCHOOL_CODE', 'SCHOOL_ID', 'CODE']:
+                if col in data_columns:
+                    code_col = col
+                    break
+            
+            # 執行排序
+            if year_col or code_col:
+                def sort_key(row):
+                    year_val = str(row.get(year_col, '')) if year_col else ''
+                    code_val = str(row.get(code_col, '')) if code_col else ''
+                    return (year_val, code_val)
+                
+                data = sorted(data, key=sort_key)
+        except Exception as e:
+            print(f"{thread_prefix}⚠️  排序失敗，使用原始順序: {e}")
+        
         # 載入統計說明
         definitions = load_definitions(report_id, thread_prefix)
         
         # 使用傳入的完整路徑
         export_path = output_base_path
         
-        # 建立匯出目錄 - AllReports
-        output_dir = os.path.join(export_path, "AllReports")
-        os.makedirs(output_dir, exist_ok=True)
-        
         # 建立檔案名稱
         safe_report_name = report_name.replace('/', '_').replace('\\', '_')
-        output_file = os.path.join(output_dir, f"{safe_report_name}.xlsx")
         
-        # 建立 Excel
-        generator = ExcelGenerator(report_name)
-        generator.generate_excel(
-            data=data,
-            headers=[report_name] + filtered_headers,
-            columns=filtered_columns,
-            definitions=definitions,
-            file_type="xlsx",
-            money_unit=""
-        )
-        generator.save(output_file)
+        # 匯出三種格式：XLSX, ODS, CSV
+        file_formats = [
+            ('xlsx', 'AllReports'),
+            ('ods', 'AllReports_ODS'),
+            ('csv', 'AllReports_CSV')
+        ]
         
-        print(f"{thread_prefix}✅ 檔案已儲存")
+        for file_format, dir_name in file_formats:
+            # 建立各格式的匯出目錄
+            output_dir = os.path.join(export_path, dir_name)
+            os.makedirs(output_dir, exist_ok=True)
+            
+            output_file = os.path.join(output_dir, f"{safe_report_name}.{file_format}")
+            
+            # 建立報表
+            generator = ExcelGenerator(report_name)
+            generator.generate_excel(
+                data=data,
+                headers=[report_name] + filtered_headers,
+                columns=filtered_columns,
+                definitions=definitions,
+                file_type=file_format,
+                money_unit=""
+            )
+            generator.save(output_file, file_type=file_format)
+        
+        print(f"{thread_prefix}✅ 三種格式檔案已儲存 (XLSX/ODS/CSV)")
         return True
         
     except Exception as e:
@@ -379,12 +415,20 @@ def export_all_reports():
     global success_count, fail_count
     
     print("\n" + "="*80)
-    print("所有檢核報表匯出工具 (多執行緒版本)")
+    print("所有檢核報表匯出工具 (多執行緒版本) - 學生類")
     print("="*80)
     
     # 取得報表清單
-    reports = get_all_report_list()
-    print(f"\n找到 {len(reports)} 個報表需要匯出")
+    all_reports = get_all_report_list()
+    
+    # 過濾只保留學生類報表
+    reports = []
+    for report in all_reports:
+        category = get_report_category(report['REPORT_ID'])
+        if category == '學生類':
+            reports.append(report)
+    
+    print(f"\n找到 {len(reports)} 個學生類報表需要匯出（總共 {len(all_reports)} 個報表）")
     
     # 統計各階段報表數量
     section_counts = {}
@@ -469,7 +513,10 @@ def export_all_reports():
     print(f"失敗: {fail_count}")
     print(f"總耗時: {elapsed_time}")
     print(f"平均速度: {len(reports) / elapsed_time.total_seconds():.2f} 個/秒")
-    print(f"匯出路徑: {export_path}\\AllReports")
+    print(f"\n匯出路徑:")
+    print(f"  XLSX: {export_path}\\AllReports")
+    print(f"  ODS:  {export_path}\\AllReports_ODS")
+    print(f"  CSV:  {export_path}\\AllReports_CSV")
     print("="*80)
 
 if __name__ == '__main__':
