@@ -275,7 +275,15 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
     # Y: 匯出 ACTIVE='Y' 的資料（已公開）
     # N: 匯出 ACTIVE='N' 的資料（未公開）
     data_active_status = os.getenv('DATA_ACTIVE_STATUS', 'Y')
-    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'"
+    
+    # 特殊處理：研6 和 研7 使用同一個 VIEW，需要用 CATEGORY 區分
+    category_filter = ""
+    if report_id == 'SirdDerivatives':
+        category_filter = " AND CATEGORY = '1'"
+    elif report_id == 'SirdSpinOutAndCooperativeEmployees':
+        category_filter = " AND CATEGORY = '2'"
+    
+    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'{category_filter}"
     data = None
     
     try:

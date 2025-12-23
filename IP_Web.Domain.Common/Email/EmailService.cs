@@ -4,6 +4,7 @@ using IP_Web.Domain.Common.Email.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -68,7 +69,7 @@ namespace IP_Web.Domain.Common.Email
                 }
                 mail.DeliveryNotificationOptions = DeliveryNotificationOptions.OnSuccess;
                 mail.Priority = MailPriority.High;
-                //mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
+                mail.Headers.Add("Disposition-Notification-To", "opendata@yuntech.edu.tw");
                 try
                 {
                     SmtpClient smtpClient = new SmtpClient
@@ -78,6 +79,7 @@ namespace IP_Web.Domain.Common.Email
                         EnableSsl = true,
                         UseDefaultCredentials = false,
                         Credentials = new System.Net.NetworkCredential("opendata2v@live.yuntech.edu.tw", "M$566847096432ol"),
+
                     };
                     smtpClient.Send(mail);
                 }
