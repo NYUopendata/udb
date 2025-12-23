@@ -68,9 +68,12 @@ namespace IP_Web.Domain.Evaluation.ServiceLayer
             else
                 AddCondition(x => x.ACTIVE.Equals("Y"));
 
-            InstitutionalEvaluationCycle2ParameterRequest parameters = ParameterTranslate.Deserialize<InstitutionalEvaluationCycle2ParameterRequest>(Parameter);
-            if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
-                AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+            if (!string.IsNullOrEmpty(Parameter))
+            {
+                InstitutionalEvaluationCycle2ParameterRequest parameters = ParameterTranslate.Deserialize<InstitutionalEvaluationCycle2ParameterRequest>(Parameter);
+                if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
+                    AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
+            }
 
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
