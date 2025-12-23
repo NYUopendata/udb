@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
@@ -33,7 +33,7 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
 
         private string GetJsonFilePath(string fileName)
         {
-            string academicYear = ConfigurationManager.AppSettings["AcademicYear"] ?? "114";
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "114";
             string[] possiblePaths = new string[]
             {
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "研究類", $"{fileName}.json"),

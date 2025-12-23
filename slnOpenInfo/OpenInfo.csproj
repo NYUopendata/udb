@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0" DefaultTargets="Build">
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
   <Import Project="..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
   <Import Project="..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props" Condition="Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.props')" />
@@ -619,26 +619,15 @@
     <Content Include="Static\udata\fonts\ionicons.ttf" />
     <Content Include="Static\udata\fonts\ionicons.woff" />
     <None Include="Static\udata\js\Scripts\jquery-3.7.1.intellisense.js" />
-    <!-- 統計說明 JSON 檔案 (114 學年度) -->
-
-    <!-- 114 學年度 -->
     <Content Include="Static\udata\json\114\學生類\SirdCollegeGrandPeople.json" />
     <Content Include="Static\udata\json\114\學生類\SirdContinuingEducationAndExchangeStudent108.json" />
-
-
     <Content Include="Static\udata\json\114\學生類\SirdGraudatedMasterAndDoctorateThesis.json" />
     <Content Include="Static\udata\json\114\學生類\SirdInternshipRightsProtection.json" />
     <Content Include="Static\udata\json\114\學生類\SirdInternshipSituation.json" />
-
     <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeCase108.json" />
-
     <Content Include="Static\udata\json\114\學生類\SirdJointDualDegreeStudent108.json" />
-
     <Content Include="Static\udata\json\114\學生類\SirdJointDualTransnationalDegree108.json" />
-
     <Content Include="Static\udata\json\114\學生類\SirdProlongedStudyStudent.json" />
-
-
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationDoubleMajor.json" />
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationInterscholastic.json" />
     <Content Include="Static\udata\json\114\學生類\SirdStudySituationMinor.json" />
@@ -650,7 +639,6 @@
     <Content Include="Static\udata\json\114\學生類\StatDepartmentRegistrationRate.json" />
     <Content Include="Static\udata\json\114\學生類\StatDropOutStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatDropOutStudent.json" />
-
     <Content Include="Static\udata\json\114\學生類\StatForeignGraduateStudent108.json" />
     <Content Include="Static\udata\json\114\學生類\StatForeignStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatForeignStudentGroupByIdentity.json" />
@@ -671,23 +659,16 @@
     <Content Include="Static\udata\json\114\學生類\StatUniversityStudent.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversitySuspendStudent_New.json" />
     <Content Include="Static\udata\json\114\學生類\StatUniversitySuspendStudent.json" />
-
-
     <Content Include="Static\udata\json\114\教職類\MoePrivateUniversityInsideRegularTeacherPayAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\MoeUniversityOutsideRegularTeacherPayAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\SirdActualTeachingMoreThanBasicTeachHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdEmplotmentCounselor.json" />
-
     <Content Include="Static\udata\json\114\教職類\SirdPrivateUniversityBackPay.json" />
     <Content Include="Static\udata\json\114\教職類\SirdReduceTeachingHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdRegularTeacherClassHour.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityActualTeachingMoreThanBasicTeachHours.json" />
-
-
     <Content Include="Static\udata\json\114\教職類\SirdUniversityBasicTeachHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityFullTeacherLvUpAndRate.json" />
-
-
     <Content Include="Static\udata\json\114\教職類\SirdUniversityOutsideTeacherAndRate.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityOutsideTeacherAndRate_New.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityPartTimeTeacherEmploymentSituation.json" />
@@ -695,7 +676,6 @@
     <Content Include="Static\udata\json\114\教職類\SirdUniversityPaymentOfAcademic.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityReduceTeachingHours.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityRegularTeacherClassHour.json" />
-
     <Content Include="Static\udata\json\114\教職類\SirdUniversityRetirePrivateSchool.json" />
     <Content Include="Static\udata\json\114\教職類\SirdUniversityUnqualifiedAcadDirector.json" />
     <Content Include="Static\udata\json\114\教職類\StatForeignTeacher.json" />
@@ -758,6 +738,43 @@
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycle3.json" />
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycleTech1.json" />
     <Content Include="Static\udata\json\114\校務評鑑\InstitutionalEvaluationCycleTech2.json" />
+    <Content Include="Static\udata\json\113\學生類\SirdJointDualDegreeCase108.json" />
+    <Content Include="Static\udata\json\113\學生類\SirdJointDualDegreeStudent108.json" />
+    <Content Include="Static\udata\json\113\學生類\SirdJointDualTransnationalDegree108.json" />
+    <Content Include="Static\udata\json\113\學生類\SirdProlongedStudyStudent.json" />
+    <Content Include="Static\udata\json\113\學生類\SirdUniversityParticipation.json" />
+    <Content Include="Static\udata\json\113\教職類\SirdUniversityFullTeacherLvUpAndRate.json" />
+    <Content Include="Static\udata\json\113\教職類\StatUniversityRegularTeacherYearRatio.json" />
+    <Content Include="Static\udata\json\113\教職類\StatUniversityTeacherStudentRatio.json" />
+    <Content Include="Static\udata\json\113\校務類\MoeTuitionsFeesWavier.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdAssistancesForStudent.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdCoursesAndRatio.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdDirectorAndSupervisorList.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdGraduateEarn.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdIRWebsiteList.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdRequiredElectiveSubjectEarn.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdSchoolEstablishForeighnLanguageTeaching.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdSchoolFeesChargesStandards.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdTuitionTollCollege.json" />
+    <Content Include="Static\udata\json\113\校務類\SirdTuitionTollCollege_New.json" />
+    <Content Include="Static\udata\json\113\校務類\StatLibary.json" />
+    <Content Include="Static\udata\json\113\校務類\StatLibaryBookInforMationFunding.json" />
+    <Content Include="Static\udata\json\113\校務類\StatSchoolBuildingsAndArea.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdIntellectualPropertyUse.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdPatentAndAuthorizedCountRatio.json" />
+    <Content Include="Static\udata\json\113\研究類\SirdRegularTeacherSurveyProjectFunds.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingFinanceUrl.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateBalanceOfPayments.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateCapitalExpenditures.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateCurrentExpenditure.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceRatio.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceRatioAndMonitoringIndicator.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinanceUrl.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateFinancialStatusFollowUp.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPrivateIncome.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPublicFinanceRatio.json" />
+    <Content Include="Static\udata\json\113\財務類\AccountingPublicFinancialStatusFollowUp.json" />
+    <Content Include="Static\udata\json\115\學生類\SirdCollegeGrandPeople.json" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.svg" />
     <Content Include="Static\udata\fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Static\udata\fonts\ionicons.svg" />
@@ -3195,10 +3212,4 @@
   <Import Project="..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.targets" Condition="Exists('..\packages\Microsoft.Testing.Platform.MSBuild.1.1.0\build\netstandard2.0\Microsoft.Testing.Platform.MSBuild.targets')" />
   <Import Project="..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets" Condition="Exists('..\packages\MSTest.TestAdapter.3.3.1\build\net462\MSTest.TestAdapter.targets')" />
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target> -->
 </Project>
