@@ -170,6 +170,18 @@ class ExcelGenerator:
             bottom=Side(style='thin')
         )
     
+    @staticmethod
+    def _is_money_column(header: str) -> bool:
+        """判斷欄位是否為金額欄位"""
+        money_keywords = ['金額', '經費', '收入', '支出', '資產', '負債', '餘額', '總額', '淨額', 
+                         '成本', '費用', '預算', '決算', '撥款', '補助', '獎學金', '學費']
+        return any(keyword in header for keyword in money_keywords)
+    
+    @staticmethod
+    def _has_money_columns(headers: List[str]) -> bool:
+        """判斷表冊是否包含金額欄位"""
+        return any(ExcelGenerator._is_money_column(h) for h in headers)
+    
     def generate_excel(
         self,
         data: List[Dict[str, Any]],
@@ -202,6 +214,9 @@ class ExcelGenerator:
         
         current_row = 1
         
+        # 判斷是否為金額表冊
+        has_money = self._has_money_columns(headers)
+        
         # CSV 格式不需要標題列
         if file_type != "csv":
             # 合併第一行作為報表標題
@@ -216,11 +231,15 @@ class ExcelGenerator:
             title_cell.font = Font(name='Calibri', size=11, bold=True)
             self._apply_title_style(1, 1, len(columns))
             
-            # 金額單位
+            # 金額單位 - 自動判斷或使用傳入的參數
+            if has_money and not money_unit:
+                money_unit = "(單位：元)"
+            
             if money_unit:
                 money_cell = self.ws.cell(2, len(columns))
                 money_cell.value = money_unit
                 money_cell.font = Font(name='Calibri', size=11)
+                money_cell.alignment = Alignment(horizontal='right')
             
             current_row = 3
         
@@ -238,6 +257,13 @@ class ExcelGenerator:
         
         # 建立資料列
         start_time = datetime.now()
+        # 判斷哪些欄位是金額欄位
+        money_col_indices = []
+        if has_money:
+            for idx, header in enumerate(headers[1:], start=1):
+                if self._is_money_column(header):
+                    money_col_indices.append(idx)
+        
         for row_data in data:
             for col_idx, column_name in enumerate(columns, start=1):
                 cell = self.ws.cell(current_row, col_idx)
@@ -247,16 +273,37 @@ class ExcelGenerator:
                 if "LIGHT" in column_name.upper() and value:
                     cell.value = "●"
                     cell.font = Font(color=self._color_name_to_hex(str(value)), name='Calibri', size=11)
+                elif col_idx in money_col_indices:
+                    # 金額欄位：使用數值格式並添加千分位符號
+                    try:
+                        # 嘗試轉換為數值
+                        if value is not None and str(value).strip() != "":
+                            # 移除可能存在的逗號
+                            clean_value = str(value).replace(',', '')
+                            numeric_value = float(clean_value)
+                            cell.value = numeric_value
+                            # 設定千分位格式
+                            if '.' in clean_value or numeric_value != int(numeric_value):
+                                cell.number_format = '#,##0.00'
+                            else:
+                                cell.number_format = '#,##0'
+                        else:
+                            cell.value = ""
+                    except (ValueError, TypeError):
+                        # 無法轉換為數值時，保持文字格式
+                        cell.value = str(value) if value is not None else ""
+                        cell.number_format = '@'
+                    cell.font = Font(name='Calibri', size=11)
                 else:
-                    # 所有資料都以文字格式儲存，保留前置零等格式
+                    # 一般欄位：以文字格式儲存，保留前置零等格式
                     cell.value = str(value) if value is not None else ""
                     # 設定為文字格式
                     cell.number_format = '@'
                     # 設定字型為 Calibri 11
                     cell.font = Font(name='Calibri', size=11)
                 
-                # ⚡ 性能優化：取消邊框以大幅提升大檔案匯出速度
-                # self._apply_border(current_row, col_idx)
+                # 數據部分添加邊框
+                self._apply_border(current_row, col_idx)
             
             current_row += 1
         
