@@ -34,8 +34,8 @@ namespace OpenData.Controllers.Report.Evaluation
             FormModel.DefinitionCollection = institutionalEvaluationCycle1DefinitionCollection;
         }
 
-        public override string CardForm => "_PartialInstitutionalEvaluationCycle1Card";
-
+        public override string CardForm => string.Empty;
+        
         public override IEnumerable<InstitutionalEvaluationCycle1ViewModel> FilterExecuting(string Parameter)
         {
             return base.FilterExecuting(Parameter);
@@ -46,7 +46,7 @@ namespace OpenData.Controllers.Report.Evaluation
             Result InitialResult = new Result();
 
             // 取得資料，例如 _service 或直接 ReadOnlyAppReportService
-            var dataList = ReadOnlyAppReportService.GetAll(null)
+            var dataList = ReadOnlyAppReportService.GetAll(string.Empty)
                            .Where(x => x.ACTIVE.Equals("Y"))
                            .OrderBy(x => x.YEAR)
                            .ThenBy(x => x.UNIVERSITY_ID)
