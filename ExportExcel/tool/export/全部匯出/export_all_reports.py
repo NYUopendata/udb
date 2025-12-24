@@ -414,27 +414,46 @@ def export_all_reports():
     """匯出所有檢核報表（多執行緒版本）"""
     global success_count, fail_count
     
+    # 讀取要匯出的類別設定
+    export_categories = os.getenv('EXPORT_CATEGORIES', 'ALL').strip()
+    
     print("\n" + "="*80)
-    print("所有檢核報表匯出工具 (多執行緒版本) - 學生類")
+    if export_categories == 'ALL':
+        print("所有檢核報表匯出工具 (多執行緒版本) - 全部類別")
+    else:
+        print(f"所有檢核報表匯出工具 (多執行緒版本) - {export_categories}")
     print("="*80)
     
     # 取得報表清單
     all_reports = get_all_report_list()
     
-    # 過濾只保留學生類報表
-    reports = []
-    for report in all_reports:
-        category = get_report_category(report['REPORT_ID'])
-        if category == '學生類':
-            reports.append(report)
+    # 根據配置過濾報表
+    if export_categories == 'ALL':
+        reports = all_reports
+    else:
+        # 解析要匯出的類別（支援多個類別，用逗號分隔）
+        target_categories = [cat.strip() for cat in export_categories.split(',')]
+        reports = []
+        for report in all_reports:
+            category = get_report_category(report['REPORT_ID'])
+            if category in target_categories:
+                reports.append(report)
     
-    print(f"\n找到 {len(reports)} 個學生類報表需要匯出（總共 {len(all_reports)} 個報表）")
+    print(f"\n找到 {len(reports)} 個報表需要匯出（總共 {len(all_reports)} 個報表）")
     
-    # 統計各階段報表數量
+    # 統計各類別和各階段報表數量
+    category_counts = {}
     section_counts = {}
     for report in reports:
+        category = get_report_category(report['REPORT_ID'])
+        category_counts[category] = category_counts.get(category, 0) + 1
+        
         section = report['SECTION']
         section_counts[section] = section_counts.get(section, 0) + 1
+    
+    print("\n各類別報表數量:")
+    for category, count in sorted(category_counts.items()):
+        print(f"  {category}: {count} 個")
     
     print("\n各階段報表數量:")
     for section, count in sorted(section_counts.items()):
