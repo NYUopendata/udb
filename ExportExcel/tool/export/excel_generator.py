@@ -182,6 +182,53 @@ class ExcelGenerator:
         """判斷表冊是否包含金額欄位"""
         return any(ExcelGenerator._is_money_column(h) for h in headers)
     
+    @staticmethod
+    def _get_money_unit_by_report_name(report_name: str) -> str:
+        """根據報表名稱判斷金額單位"""
+        # 單位：元 - 使用關鍵字匹配（更寬鬆）
+        yuan_keywords = [
+            "學18.",
+            "教9.",
+            "教10.",
+            "教13.",
+            "研1.",
+            "研2.",
+            "研4.",
+            "研5.",
+            "研6.",
+            "研7.",
+            "校1-1.",
+            "校1-2.",
+            "校6.",
+            "校11.",
+        ]
+        
+        # 單位：千元 - 使用關鍵字匹配
+        thousand_yuan_keywords = [
+            "財1-1.",
+            "財1-2.",
+            "財1-3.",
+            "財2-1.",
+            "財2-2.",
+            "財2-3.",
+            "財2-6.",
+            "財2-7.",
+            "財2-8.",
+            "財2-10.",
+        ]
+        
+        # 檢查報表名稱是否包含關鍵字
+        for keyword in yuan_keywords:
+            if keyword in report_name:
+                return "(單位：元)"
+        
+        for keyword in thousand_yuan_keywords:
+            if keyword in report_name:
+                return "(單位：千元)"
+        
+        # 不在清單中的報表不顯示單位
+        return ""
+    
     def generate_excel(
         self,
         data: List[Dict[str, Any]],
@@ -231,9 +278,9 @@ class ExcelGenerator:
             title_cell.font = Font(name='Calibri', size=11, bold=True)
             self._apply_title_style(1, 1, len(columns))
             
-            # 金額單位 - 自動判斷或使用傳入的參數
-            if has_money and not money_unit:
-                money_unit = "(單位：元)"
+            # 金額單位 - 根據報表名稱判斷
+            if not money_unit:
+                money_unit = self._get_money_unit_by_report_name(headers[0])
             
             if money_unit:
                 money_cell = self.ws.cell(2, len(columns))

@@ -417,8 +417,14 @@ def export_all_reports():
     # 讀取要匯出的類別設定
     export_categories = os.getenv('EXPORT_CATEGORIES', 'ALL').strip()
     
+    # 讀取特定報表匯出設定
+    export_specific_reports = os.getenv('EXPORT_SPECIFIC_REPORTS', '').strip()
+    
     print("\n" + "="*80)
-    if export_categories == 'ALL':
+    if export_specific_reports:
+        print("所有檢核報表匯出工具 (多執行緒版本) - 特定報表")
+        print(f"特定報表關鍵字: {export_specific_reports}")
+    elif export_categories == 'ALL':
         print("所有檢核報表匯出工具 (多執行緒版本) - 全部類別")
     else:
         print(f"所有檢核報表匯出工具 (多執行緒版本) - {export_categories}")
@@ -428,12 +434,22 @@ def export_all_reports():
     all_reports = get_all_report_list()
     
     # 根據配置過濾報表
-    if export_categories == 'ALL':
+    reports = []
+    
+    if export_specific_reports:
+        # 使用特定報表關鍵字過濾
+        target_report_keywords = [kw.strip() for kw in export_specific_reports.split(',') if kw.strip()]
+        for report in all_reports:
+            report_name = report['REPORT_NAME']
+            # 檢查報表名稱是否包含任一關鍵字
+            if any(keyword in report_name for keyword in target_report_keywords):
+                reports.append(report)
+    elif export_categories == 'ALL':
+        # 匯出所有報表
         reports = all_reports
     else:
-        # 解析要匯出的類別（支援多個類別，用逗號分隔）
+        # 根據類別過濾
         target_categories = [cat.strip() for cat in export_categories.split(',')]
-        reports = []
         for report in all_reports:
             category = get_report_category(report['REPORT_ID'])
             if category in target_categories:
