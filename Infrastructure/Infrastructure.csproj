@@ -48,7 +48,9 @@
     <Compile Include="Authorzation\Interface\IOpenDataPrincipal.cs" />
     <Compile Include="File\Interface\IReportReader.cs" />
     <Compile Include="File\ReportReader.cs" />
+    <Compile Include="Helper\Eunm\BuildType.cs" />
     <Compile Include="Helper\Eunm\Enumeration.cs" />
+    <Compile Include="Helper\Eunm\UniversityType.cs" />
     <Compile Include="Helper\Log\StopWatch.cs" />
     <Compile Include="Helper\Log\WriteLog.cs" />
     <Compile Include="Helper\Password\Interface\IPasswordGenerator.cs" />
