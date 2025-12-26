@@ -2696,6 +2696,7 @@
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech1List.cshtml" />
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2Filter.cshtml" />
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2List.cshtml" />
+    <Content Include="Views\Shared\_LayoutFormFilteEvaluationCycle.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

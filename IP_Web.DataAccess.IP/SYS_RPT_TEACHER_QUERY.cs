@@ -41,5 +41,6 @@ namespace IP_Web.DataAccess.IP
         public string TRX_USER_KEY { get; set; }
         public int TRX_USER_SERIAL_KEY { get; set; }
         public string isced_id { get; set; }
+        public string university_key { get; set; }
     }
 }
