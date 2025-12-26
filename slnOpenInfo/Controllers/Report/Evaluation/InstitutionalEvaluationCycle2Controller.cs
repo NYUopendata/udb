@@ -32,8 +32,7 @@ namespace OpenData.Controllers.Report.Evaluation
             FormModel.RptType = "校務評鑑";
             FormModel.DefinitionCollection = InstitutionalEvaluationCycle2DefinitionCollection;
         }
-
-        public override string CardForm => "_PartialInstitutionalEvaluationCycle2Card";
+        public override string CardForm => string.Empty;
 
         public override IEnumerable<InstitutionalEvaluationCycle2ViewModel> FilterExecuting(string Parameter)
         {
@@ -45,7 +44,7 @@ namespace OpenData.Controllers.Report.Evaluation
             Result InitialResult = new Result();
 
             // 取得資料，例如 _service 或直接 ReadOnlyAppReportService
-            var dataList = ReadOnlyAppReportService.GetAll(null)
+            var dataList = ReadOnlyAppReportService.GetAll(string.Empty)
                            .Where(x => x.ACTIVE.Equals("Y"))
                            .OrderBy(x => x.YEAR)
                            .ThenBy(x => x.UNIVERSITY_ID)
