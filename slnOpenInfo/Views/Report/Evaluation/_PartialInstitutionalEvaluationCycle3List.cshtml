@@ -24,7 +24,7 @@
     string sWCAG_BuildName = "buildTypeName";
     string sWCAG_UniversityName = "universityName";
 
-    string sWCAG_Result_100 = "result_100";
+    string sWCAG_Result_112 = "result_112";
 
     string sWCAG_Evaluation_result = "Evaluation_result";
 
@@ -37,23 +37,23 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align:middle" rowspan="2" style="width: 40%;">
+                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align: middle; max-width: 40px;" rowspan="2">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle" rowspan="2" style="width: 100%;">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align: middle; width: 250px; max-width: 250px; " rowspan="2">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-                    <th id="@sWCAG_Result_100" class="text-center " colspan="2" style="vertical-align: middle; max-width: 120px;">
+                    <th id="@sWCAG_Result_112" class="text-center " colspan="2" style="vertical-align: middle; max-width: 800px;">
                         第三週期(112至114年)評鑑認可結果
                     </th>
                 </tr>
                 <tr role="row">
-                    <th id="@sWCAG_Evaluation_result" class="text-center" style="vertical-align: middle; max-width: 60px;">
+                    <th id="@sWCAG_Evaluation_result" class="text-center" style="vertical-align: middle; width: 350px; max-width: 350px; ">
                         @Html.DisplayNameFor(model => model.Entity.EVALUATION_RESULT)
                     </th>
 
-                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; width: 450px; max-width: 450px; word-wrap: break-word; overflow: hidden; ">
                         備註
                     </th>
                 </tr>
@@ -85,7 +85,7 @@
                                     @Html.DisplayFor(modelItem => item.EVALUATION_RESULT)
                                 </td>
 
-                                <td headers="@sWCAG_Remark" class="text-left">
+                                 <td headers="@sWCAG_Remark" class="text-left"  style="vertical-align: middle; max-width: 450px; word-wrap: break-word; overflow: hidden; ">
                                     @Html.DisplayFor(modelItem => item.REMARK)
                                 </td>  
                             </tr>
