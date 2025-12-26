@@ -51,7 +51,8 @@ namespace OpenData.Controllers.Report
                                            LINE_WRAP = reportdisplay.LINE_WRAP,
                                            DATA_YEAR = reportdisplay.DATA_YEAR,
                                            COLLECTION_TIME = reportdisplay.COLLECTION_TIME,
-                                           DEPLAY_ON_OPENDATA = reportdisplay.DISPLAY_ON_OPENDATA
+                                           DEPLAY_ON_OPENDATA = reportdisplay.DISPLAY_ON_OPENDATA,
+                                           DATA_UN_UPDATE = reportdisplay.DATA_UN_UPDATE
                                        }).ToList();
 
             switch (RptType)
