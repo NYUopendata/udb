@@ -24,7 +24,7 @@
     string sWCAG_BuildName = "buildTypeName";
     string sWCAG_UniversityName = "universityName";
 
-    string sWCAG_Result_100 = "result_100";
+    string sWCAG_Result_106 = "result_106";
 
     string sWCAG_Governance = "governance";
 
@@ -41,35 +41,35 @@
         <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid" style="width: 100%;">
             <thead>
                 <tr role="row">
-                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align:middle" rowspan="2" style="width: 40%;">
+                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align: middle; max-width: 40px;" rowspan="2">
                         @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
                     </th>
-                    <th id="@sWCAG_UniversityName" class="text-center w120px" style="vertical-align:middle" rowspan="2" style="width: 100%;">
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align: middle; width: 240px; max-width: 240px; " rowspan="2">
                         @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
                     </th>
 
-                    <th id="@sWCAG_Result_100" class="text-center " colspan="6" style="vertical-align:middle">
+                    <th id="@sWCAG_Result_106" class="text-center " colspan="6" style="vertical-align: middle; max-width: 300px;">
                         第二週期(106至107年)認可結果
                     </th>
                 </tr>
                 <tr role="row">
-                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 80px;">
                         @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
                     </th>
 
-                    <th id="@sWCAG_Resources" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Resources" class="text-center" style="vertical-align: middle; max-width: 80px;">
                         @Html.DisplayNameFor(model => model.Entity.RESOURCES)
                     </th>
 
-                    <th id="@sWCAG_Effectiveness" class="text-center" style="vertical-align: middle; max-width: 30px;">
+                    <th id="@sWCAG_Effectiveness" class="text-center" style="vertical-align: middle; max-width: 80px;">
                         @Html.DisplayNameFor(model => model.Entity.EFFECTIVENESS)
                     </th>
 
-                    <th id="@sWCAG_Sustainability" class="text-center" style="vertical-align:middle;max-width: 30px;">
+                    <th id="@sWCAG_Sustainability" class="text-center" style="vertical-align: middle; max-width: 80px;">
                         @Html.DisplayNameFor(model => model.Entity.SUSTAINABILITY)
                     </th>
 
-                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; max-width: 40px;">
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; width: 240px; max-width: 240px; word-wrap: break-word; overflow: hidden; ">
                         備註
                     </th>
                 </tr>
@@ -111,7 +111,7 @@
                                 <td headers="@sWCAG_Sustainability" class="text-left">
                                     @Html.DisplayFor(modelItem => item.SUSTAINABILITY)
                                 </td>
-                                <td headers="@sWCAG_Remark" class="text-left">
+                                 <td headers="@sWCAG_Remark" class="text-left"  style="vertical-align: middle; max-width: 240px; word-wrap: break-word; overflow: hidden; ">
                                     @Html.DisplayFor(modelItem => item.REMARK) 
                                 </td>      
                             </tr>
