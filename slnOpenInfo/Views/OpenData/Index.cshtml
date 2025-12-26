@@ -11,6 +11,7 @@
 @{
     string AlertMessage = ConfigurationSettings.AppSettings["AlertMessage"];
     bool is_messges = Convert.ToBoolean(ConfigurationSettings.AppSettings["is_messges"]);
+    string CurrentAcademicYear = ConfigurationSettings.AppSettings["CurrentAcademicYear"];
     bool default_rate_page = Convert.ToBoolean(ConfigurationSettings.AppSettings["default_rate_page"]);
     string rate_active_tab = "";
     string area_active_tab = "";
@@ -603,9 +604,9 @@
                                 </p>
                                 <p class="col-md-3 ml-3">
                                     <div class="FilterDownLoad">
-                                        <a href="/download/udata/static_file/rate/學12-3.新生(含境外生)註冊率-以「校」統計.xlsx" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.xlsx</a>
-                                        <a href="/download/udata/static_file/rate/學12-3.新生(含境外生)註冊率-以「校」統計.ods"  class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.ods</a>
-                                        <a href="/download/udata/static_file/rate/學12-3.新生(含境外生)註冊率-以「校」統計.csv"  class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.csv</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.xlsx" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.xlsx</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.ods"  class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.ods</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.csv"  class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.csv</a>
                                     </div>
 
                                 </p>
