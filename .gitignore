@@ -264,3 +264,7 @@ __pycache__/
 
 #sonarqube
 .sonarqube/
+
+#AI
+.claude
+.specify
