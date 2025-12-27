@@ -9,7 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using ImportExcel.UlistInputModel.Domain;
-using System.Collections.Immutable;
 using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.UlistInputModel.Domain.Entities;
 
@@ -18,8 +17,8 @@ namespace ImportExcel.UlistInputModel.AppService
     
     public class UlistAppService: IUlistAppService
     {
-        public ImmutableList<string> SHEET_NAMES => new[] { "表1、學校基本資料(1)", "表2、學校基本資料(2)", "表3、學校校區資料", "表4、學院 學群資料", "表5、學系所資料", "表6、一系多所資料", "表7、學制資料", "表8、校長、一級行政主管、一級學術主管及各類中心主管明細資料表", "表9、學院(學群)主管明細資料表"
-                , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToImmutableList();
+        public List<string> SHEET_NAMES => new[] { "表1、學校基本資料(1)", "表2、學校基本資料(2)", "表3、學校校區資料", "表4、學院 學群資料", "表5、學系所資料", "表6、一系多所資料", "表7、學制資料", "表8、校長、一級行政主管、一級學術主管及各類中心主管明細資料表", "表9、學院(學群)主管明細資料表"
+                , "表10、學系所主管明細資料表", "表11、一級行政單位及一級學術單位及各類中心聘任教師", "表12、學院 學群聘任教師", "表13、學系所聘教師", "表14、一級行政單位、一級學術單位及各類中心基本資料表" }.ToList();
         public  IFileMapping<UniversityInfoCommand> UniversityInfoCommandList { get; private set; }
 
         private Dictionary<string, Organization> _universityList;
@@ -94,6 +93,8 @@ namespace ImportExcel.UlistInputModel.AppService
 
         public bool AddCollege(AddCollegeCommand college)
         {
+            if (UniversityList.ContainsKey(college.ExternalId) == false)
+                return false;
             var newCollege = new College()
             {
                 CUSTOMIEZ_UNIVERSITY_ID = college.ExternalId
@@ -241,7 +242,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = collegeManager.ExternalId;
             teacher.CollegeId = collegeManager.CollegeId;
             teacher.CollegeName = collegeManager.CollegeName;
-
+            if(UniversityList.ContainsKey(collegeManager.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[collegeManager.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
@@ -266,7 +268,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.ExternalId = collegeTeacher.ExternalId;
             teacher.CollegeId = collegeTeacher.CollegeId;
             teacher.CollegeName = collegeTeacher.CollegeName;
-
+            if (UniversityList.ContainsKey(collegeTeacher.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[collegeTeacher.ExternalId].AddTeacher(Objective.College, teacher);
         }
 
@@ -293,7 +296,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeName = departmentManager.CollegeName;
             teacher.ExternalDepartmentId = departmentManager.ExternalDepartmentId;
             teacher.DepartmentName = departmentManager.DepartmentName;
-
+            if (UniversityList.ContainsKey(departmentManager.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[departmentManager.ExternalId].AddTeacher(Objective.Department, teacher);
         }
 
@@ -320,7 +324,8 @@ namespace ImportExcel.UlistInputModel.AppService
             teacher.CollegeName = departmentTeacher.CollegeName;
             teacher.ExternalDepartmentId = departmentTeacher.ExternalDepartmentId;
             teacher.DepartmentName = departmentTeacher.DepartmentName;
-
+            if (UniversityList.ContainsKey(departmentTeacher.ExternalId) == false)
+                return ErrorRow<Teacher>.CreateError(teacher);
             return UniversityList[departmentTeacher.ExternalId].AddTeacher(Objective.Department, teacher);
         }
     }

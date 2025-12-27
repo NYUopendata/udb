@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStatistics.Entity;
 using System;
 using System.Collections.Generic;
@@ -75,7 +76,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
             return this;
         }
 
-        public JointDualDegreeStudent AddStudyDetail(string name, int native, int opposite, int nativeEarned, int oppositeEarned)
+        public JointDualDegreeStudent AddStudyDetail(string name, string native, string opposite, string nativeEarned, string oppositeEarned)
         {
             _details.Add(StudeyDetail.FromValue(name, native, opposite, nativeEarned, oppositeEarned));
             return this;

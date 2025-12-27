@@ -53,7 +53,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHours
                 foreach (var rank in data.Hours)
                 {
                     DataRow dr = insertDataTable.NewRow();
-                    dr["serial_number"] = data.SerialNumber.Value;
+                    dr["serial_number"] = data.SerialNumber;
                     dr["period_key"] = data.Period.Key;
                     dr["data_source"] = request.Report.DataSource.Value;
                     dr["university_key"] = data.University.Key;

@@ -11,8 +11,8 @@ namespace ImportExcel.Queries
 {
     public class UlistErrorQueries
     {
-        private const int _year = 112;
-        private const string _trxDate = "2023/11/04";
+        private const int _year = 114;
+        private const string _trxDate = "2025/11/06";
 
         private string GetDataSource(string universityType) => universityType.Replace("'", "") == "Tech" ? "tvedb" : "hedb";
 
@@ -479,7 +479,7 @@ FROM SBR_IMPORT_ERROR IE
 JOIN SYS_B_UNIVERSITY U ON U.UNIVERSITY_KEY = IE.UNIVERSITY_KEY
 JOIN SYS_B_PERIOD RM ON U.RPT_MST_KEY = RM.period_key
 JOIN SYS_B_UNI_TEA DT ON DT.TEACHER_KEY = IE.DATA_KEY
-JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE='Manager'
+JOIN SYS_B_TEACHER ON DT.TEACHER_KEY = SYS_B_TEACHER.TEACHER_KEY AND SYS_B_TEACHER.TEACHER_TYPE in ('Manager','V_President','President')
 JOIN SSYS_COMBOBOX_LIST SL ON SL.DATA_ID = IE.ERROR_DATA_KIND AND SL.DATA_TYPE = 'ERROR_DATA_KIND'
 WHERE TABLE_NAME = 'SYS_B_UNI_TEA'
 AND U.IMPORT_TYPE = 'FIRST'
@@ -792,7 +792,7 @@ and a.WEB_ADDRESS!='本單位無專門網址'
 from DepartmentWebAddressError dwr
 left join SYS_B_UNIVERSITY u on dwr.UniversiName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -829,7 +829,7 @@ where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{university
 from UnitWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
-where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}'";
+where p.YEAR={_year} and u.IMPORT_TYPE='first' and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {
@@ -862,7 +862,7 @@ from UniversityWebAddressError uwr
 left join SYS_B_UNIVERSITY u on uwr.UniversityName=u.UNIVERSITY_NAME
 left join SYS_B_PERIOD p on u.RPT_MST_KEY=p.PERIOD_KEY
 where p.YEAR={_year} and u.IMPORT_TYPE='first'
-and u.UNIVERSITY_KEY='{universityKey}'";
+and u.UNIVERSITY_KEY='{universityKey}' and IsAccess='False'";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {

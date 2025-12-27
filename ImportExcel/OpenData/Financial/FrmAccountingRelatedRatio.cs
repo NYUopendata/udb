@@ -1,5 +1,7 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.OpenData.Financial;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -25,7 +27,7 @@ namespace ImportExcel.OpenData
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
+        public string dataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public string YearType = string.Empty;
@@ -47,18 +49,8 @@ namespace ImportExcel.OpenData
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            if (FileName.Contains("會計處"))
-                DataSource = "ACCOUNTING";
-            if (FileName.Contains("公校"))
-                YearType = "FY";
-            if (FileName.Contains("私校"))
-                YearType = "SY";
+            dataSource = DataSource.FromString(FileName).Id;
+            YearType = FinancialMethod.GetYearType(FileName);
             return true;
         }
 
@@ -144,23 +136,41 @@ namespace ImportExcel.OpenData
                     //速動比率：Quick
                     //營運活動淨現金流量占流動負債比率：CashFlow
 
-                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率"))
+                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率100"))
                     {
                         objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "TotalIncome", PERCENT =Math.Round( decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign)*100,2) });
+                        continue;
+                    }
+                    if (HeaderValue.Trim().Contains("負債占資產比率100"))
+                    {
+
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("速動比率100"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("營運活動淨現金流量占流動負債比率100"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                    }
+                    if (HeaderValue.Trim().Contains("學雜費收入占總收入比率"))
+                    {
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "TotalIncome", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                         continue;
                     }
                     if (HeaderValue.Trim().Contains("負債占資產比率"))
                     {
 
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Debts", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                     }
                     if (HeaderValue.Trim().Contains("速動比率"))
                     {
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "Quick", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign), 2) });
                     }
                     if (HeaderValue.Trim().Contains("營運活動淨現金流量占流動負債比率"))
                     {
-                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) * 100, 2) });
+                        objRequirement.RelatedRatioList.Add(new RelatedRatio { RATIO_TYPE = "CashFlow", PERCENT = Math.Round(decimal.Parse(cellValue, NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign) , 2) });
                     }
                 }
                 #endregion Cell填值
@@ -173,7 +183,7 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<ACCOUNTING_RELATED_RATIO> dataList)
         {
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
 
             int dataRowCount = dataList.FirstOrDefault().RelatedRatioList.Count();

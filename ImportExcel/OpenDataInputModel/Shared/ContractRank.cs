@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,13 +36,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
         /// 副教授
         /// </summary>
         /// <returns></returns>
-        public static ContractRank CreateAP() => new ContractRank("AP", "副教授");
+        public static ContractRank CreateAP() => new ContractRank("Associate Prof", "副教授");
 
         /// <summary>
         /// 助理教授
         /// </summary>
         /// <returns></returns>
-        public static ContractRank CreateAsstProf() => new ContractRank("Asst Prof", "助理教授");
+        public static ContractRank CreateAsstProf() => new ContractRank("Assistant Prof", "助理教授");
 
         /// <summary>
         /// 講師
@@ -89,7 +91,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 case "助理教授":
                     return "Assistant Prof";
                 case "講師":
-                    return "Lecturer";
+                    return "Instructor";
                 case "教官":
                     return "Military Instructor";
                 case "護理教師":
@@ -103,17 +105,17 @@ namespace ImportExcel.OpenDataInputModel.Shared
                 case "86年03月21日前之助教":
                     return "Teaching Assistant before 86";
                 default:
-                    return value;
+                    return string.Empty;
             }
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(ContractRank), "聘書職級不可為空"));
+                result.Add(ErrorResult.Validation(nameof(ContractRank), "聘書職級不可為空"));
             if (!string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(Id))
-                result.Add(ValidationResult.CreateNew(nameof(ContractRank), "聘書職級無法轉換為正確代碼"));
+                result.Add(ErrorResult.Validation(nameof(ContractRank), "聘書職級無法轉換為正確代碼"));
             return result;
         }
 

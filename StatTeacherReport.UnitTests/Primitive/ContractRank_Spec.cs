@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.OpenDataInputModel.Teacher.StatTeacherReportStatistics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,8 +14,8 @@ namespace StatTeacherReport.UnitTests.Primitive
 
         [Theory]
         [InlineData("教授", "Prof")]
-        [InlineData("副教授", "AP")]
-        [InlineData("助理教授", "Asst Prof")]
+        [InlineData("副教授", "Associate Prof")]
+        [InlineData("助理教授", "Assistant Prof")]
         [InlineData("講師", "Instructor")]
         [InlineData("教官", "Military Instructor")]
         [InlineData("護理教師", "Nursing Teacher")]
@@ -37,7 +38,7 @@ namespace StatTeacherReport.UnitTests.Primitive
             var errors = rank.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "聘書職級不可為空");
+            Assert.Contains(errors, x => x.Description == "聘書職級不可為空");
         }
 
         [Fact]
@@ -49,7 +50,7 @@ namespace StatTeacherReport.UnitTests.Primitive
             var errors = rank.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "聘書職級無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "聘書職級無法轉換為正確代碼");
         }
     }
 }

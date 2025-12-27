@@ -53,7 +53,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPrivateUniversityBackPay.Co
             foreach (var data in request.Report.Rows)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["serial_number"] = data.SerialNumber.Value;
+                dr["serial_number"] = data.SerialNumber;
                 dr["year"] = data.Year.Value;
                 dr["data_source"] = request.Report.DataSource.Value;
                 dr["university_key"] = data.University.Key;

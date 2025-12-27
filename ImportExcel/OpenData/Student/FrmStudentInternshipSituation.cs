@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Student
     {
         public override void Execute(IEnumerable<CreateStudentInternshipSituationCommand> commands)
         {
-            var report = new StudentInternshipSituationReport(base.DataSource, IPEntities.GetSysDateTime());
+            var report = new StudentInternshipSituationReport(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreateStudentInternshipSituationCommandHandler(_universityQuery, _edu);

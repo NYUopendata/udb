@@ -30,5 +30,6 @@ namespace IP_Web.DataAccess.IP
         public string COLLECTION_TIME { get; set; }
         public string LINE_WRAP { get; set; }
         public string DATA_YEAR { get; set; }
+        public string DATA_UN_UPDATE { get; set; }
     }
 }

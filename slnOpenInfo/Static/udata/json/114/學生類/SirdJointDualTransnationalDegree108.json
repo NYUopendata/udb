@@ -1,0 +1,86 @@
+{
+    "report_id": "SirdJointDualTransnationalDegree108",
+    "report_name": "學11.學校辦理國際合作與交流資料表-以「校」統計",
+    "version": "Test",
+    "definitions": [
+        {
+            "content": "",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "統計說明：",
+            "seq": 0
+        },
+        {
+            "content": "學校之學年度，係於每年8月1日開始，至次年7月31日終了，並以年度開始日之中華民國紀元年次為其學年度名稱。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "學年度[歷史資料]：",
+            "seq": 1
+        },
+        {
+            "content": "係指【公立、私立】大專校院等分類。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "設立別：",
+            "seq": 2
+        },
+        {
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "學校類別：",
+            "seq": 3
+        },
+        {
+            "content": "係指【學校校名】。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "學校名稱：",
+            "seq": 4
+        },
+        {
+            "content": "係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)別】之中文名稱。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "合作學校國家(地區)別：",
+            "seq": 5
+        },
+        {
+            "attachedName": "附件。",
+            "nodeType": 0,
+            "content": "係指學校辦理國際及兩岸學術交流之【合作學校國家(地區)區域別】，包括【東協；南亞；大陸地區；港澳；其他亞洲地區；北美洲；中南美洲；歐洲；非洲】等。詳細國家之區域別，請參閱後/link/",
+            "seq": 6,
+            "attachedLink": "https://udb.moe.edu.tw/download/Notice/附錄國別地區代碼.pdf",
+            "subDefinitions": [],
+            "title": "合作學校國家(地區)區域別："
+        },
+        {
+            "content": "係指學校與國外及兩岸大學簽訂締結姊妹校協議書，進行交流合作或學術研究之外國學校數。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "與國外及兩岸大學建立姊妹校數(109.02新增)：",
+            "seq": 7
+        },
+        {
+            "content": "係指統計期間內仍有合約效益之學校與國外及兩岸大學「建立跨國學位合作(雙聯學制) 」之外國學校數。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "建立跨國學位合作(雙聯學制)學校數：",
+            "seq": 8
+        },
+        {
+            "content": "係指學校與國外及兩岸學校進行學術合作交流計畫之件數。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "與國外及兩岸學校進行學術合作交流計畫之件數(109.02新增)：",
+            "seq": 9
+        },
+        {
+            "content": "資料由【教育部高教司大學校院校務資料庫】之「研8.學校、研究學院辦理國際及兩岸學術交流活動」、【教育部技職司技專校院校務資料庫】之「表4-12 雙聯學制學生人數統計表、表6-3 學校辦理國內及國際合作與交流資料表」提供，每年10月統計前一學年度資料。",
+            "nodeType": 0,
+            "subDefinitions": [],
+            "title": "資料來源 ：",
+            "seq": 11
+        }
+    ]
+}

@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel;
+using ImportExcel.OpenDataInputModel.Shared;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -13,6 +14,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -25,7 +27,7 @@ namespace ImportExcel.OpenData
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
+        public string dataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public string YearType = string.Empty;
@@ -46,17 +48,10 @@ namespace ImportExcel.OpenData
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            if (FileName.Contains("會計處"))
-                DataSource = "ACCOUNTING";
-            if (FileName.Contains("公校"))
+            dataSource = DataSource.FromString(FileName).Id;
+            if (Regex.IsMatch(FileName, "公.*校"))
                 YearType = "FY";
-            if (FileName.Contains("私校"))
+            if (Regex.IsMatch(FileName, "私.*校"))
                 YearType = "SY";
             return true;
         }
@@ -296,7 +291,7 @@ namespace ImportExcel.OpenData
 
         public void Execute(IEnumerable<ACCOUNTING_PRIVATE_ALL_INCOMES> dataList)
         {
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
             
             int dataRowCount = dataList.FirstOrDefault().IncomesList.Count();

@@ -50,8 +50,8 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
             var unit = AcademicUnit.NoUnit();
             var error = unit.Validate();
             Assert.True(error.Count() > 0);
-            Assert.Contains(error, x => x.Message == "學院名稱為必填欄位");
-            Assert.Contains(error, x => x.Message == "學系為必填欄位");
+            Assert.Contains(error, x => x.Description == "學院名稱為必填欄位");
+            Assert.Contains(error, x => x.Description == "學系為必填欄位");
         }
 
         [Fact]
@@ -60,7 +60,7 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
         {
             var unit = AcademicUnit.FromString("", "123456", "測試學系");
             var error=unit.Validate();
-            var message = error.FirstOrDefault().Message;
+            var message = error.FirstOrDefault().Description;
 
             Assert.True(error.Count() > 0);
             Assert.Contains("學院名稱為必填欄位", message);
@@ -74,8 +74,8 @@ namespace ContinuingEducationAndExchangeStudents.UnitTests.Primitive
             var error = unit.Validate();
 
             Assert.True(error.Count() > 0);
-            Assert.Contains(error, x => x.Message == "學系代碼不可空白");
-            Assert.Contains(error, x => x.Message == "學系名稱不可空白");
+            Assert.Contains(error, x => x.Description == "學系代碼不可空白");
+            Assert.Contains(error, x => x.Description == "學系名稱不可空白");
         }
     }
 }

@@ -77,7 +77,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "學業成績不佳")]
         public int STUDIES { get; set; }
 
-        [Display(Name = "工作需求")]
+        [Display(Name = "工作")]
         public int WORK { get; set; }
         /// <summary>
         /// 學期內新辦理休學人數-懷孕

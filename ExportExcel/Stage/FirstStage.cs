@@ -89,8 +89,40 @@ namespace ExportExcel.Stage
             writeLog.Log("=========================================================", path);
             writeLog.Log("壓縮完成,完成匯出",path);
         }
-   
-    
+
+
+        public async Task ExportUniversityAsync()
+        {
+            var Universitylist = IPContext.SBRD_UNIVERSITY_MTL
+                .Where(x => x.UNIVERSITY_STATE.Equals("Current") && !x.UNIVERSITY_TYPE.Equals("air"))
+                .ToList();
+
+            if (check == "Y" && Universitys != null)
+            {
+                Universitylist = Universitylist
+                    .Where(c => Universitys.Contains(c.STAT_UNIVERSITY_ID))
+                    .ToList();
+            }
+
+            foreach (var university in Universitylist)
+            {
+                unit = university.STAT_UNIVERSITY_ID;
+                unitKey = university.UNIVERSITY_KEY;
+                folder = university.STAT_UNIVERSITY_ID + "-" + university.UNIVERSITY_CHT_NAME;
+
+                writeLog.Log("第一階段表冊匯出...", path);
+
+                // 非同步呼叫，等待完成
+                await Task.Run(() => FirstStageReportExport(university.BUILD_TYPE));
+            }
+
+            // 等待所有匯出完成後進行壓縮
+            await Task.Run(() => Config.ZipFormDirectory(path));
+
+            writeLog.Log("=========================================================", path);
+            writeLog.Log("壓縮完成,完成匯出", path);
+        }
+
 
         public void FirstStageReportExport(string BuildType)
         {

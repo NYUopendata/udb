@@ -9,7 +9,7 @@
 }
 @section css
 {
-    <link href="~/static/css/Content/Select/bootstrap-select.css"  type="text/css" rel="stylesheet">
+    <link href="~/Static/udata/css/Select/bootstrap-select.css"  type="text/css" rel="stylesheet">
 
 }
 
@@ -18,15 +18,15 @@
     @{ IFormDataRequest DataRequest = (IFormDataRequest)Model; }
     <div class="container">
         <div class="path">
-            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData")" title="首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
+            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="/udata/ReportCategories" title="資訊查詢">資訊查詢</a>
+            <a href="/udata/ReportCategories" title="移至資訊查詢">資訊查詢</a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })" title=@Model.RptType>@Model.RptType</a>
+            <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })" title="移至 @Model.RptType">@Model.RptType</a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index",@Model.ControllerName)" title=@Model.FormName.Replace(" ", "")>@Model.FormName</a>
 
@@ -36,7 +36,7 @@
     <div class="row">
         @if (!string.IsNullOrEmpty(Model.FilterForm))
         {
-            @Html.Partial(Model.FilterForm, Model)
+           @Html.Partial(Model.FilterForm, Model)
         }
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
@@ -191,17 +191,22 @@
             traditional: true,
             async: true,
             success: function (data) {
-                //執行
-                if (data.handle != "") {
+                $('#DataProcessModal').modal('hide');
+                
+                //檢查是否有錯誤
+                if (data.success === false || !data.handle || !data.fileName) {
+                    alert(data.message || '匯出失敗，請稍後再試或聯絡管理員');
+                    return;
+                }
+                
+                //執行下載
+                if (data.handle && data.fileName) {
                     if (data.fileResult == false)
                         $('#ExportNoData').modal('show');
                     //use window.location.href for redirect to download action for download the file
                     window.location.href = "@Url.RouteUrl(new
                                        { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
-
                 }
-                //成功的話
-                $('#DataProcessModal').modal('hide');
             },
             error: function (jqXHR, exception) {
                 $('#DataProcessModal').modal('hide');

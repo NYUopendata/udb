@@ -90,7 +90,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
             foreach (var data in request.Report.Rows)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["serial_number"] = data.SerialNumber.Value;
+                dr["serial_number"] = data.SerialNumber;
                 dr["id"] = data.Id;
                 dr["year"] = data.Year.Value;
                 dr["data_source"] = request.Report.DataSource.Value;
@@ -106,7 +106,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
                 foreach (var stat in data.PeriodStats)
                 {
                     DataRow child = statTable.NewRow();
-                    child["serial_number"] = data.SerialNumber.Value;
+                    child["serial_number"] = data.SerialNumber;
                     child["situation_id"] = data.Id;
                     child["internship"] = stat.Id;
                     child["gender"] = stat.Gender.Id;
@@ -120,7 +120,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
                 foreach (var hour in data.Hours)
                 {
                     DataRow hourRow = hourTable.NewRow();
-                    hourRow["serial_number"] = data.SerialNumber.Value;
+                    hourRow["serial_number"] = data.SerialNumber;
                     hourRow["situation_id"] = data.Id;
                     hourRow["internship"] = hour.Id;
                     hourRow["total_hour"] = hour.Value;

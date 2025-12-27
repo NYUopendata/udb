@@ -1,7 +1,9 @@
 ﻿using ImportExcel.Base;
 using ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHoursGreaterThanRules.AggregateModel;
 using ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHoursGreaterThanRules.Command;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
+using IP_Web.Service.System.Interface;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,9 +20,11 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreateRegularTeacherTeachingHoursGreaterThanRulesCommand> commands)
         {
-            var report = RegularTeacherTeachingHoursGreaterThanRulesReport.CreateNew(base.DataSource, IPEntities.GetSysDateTime());
+            var report = RegularTeacherTeachingHoursGreaterThanRulesReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
+                if (_universityQuery.Find(command.UniversityId, true) == null)
+                    continue;
                 var entityHandle = new CreateRegularTeacherTeachingHoursGreaterThanRulesCommandHandler(_universityQuery, _period);
                 var row = entityHandle.Handle(command);
                 if(row !=null)

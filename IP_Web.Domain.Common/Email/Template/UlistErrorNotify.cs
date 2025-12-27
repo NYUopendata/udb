@@ -13,11 +13,11 @@ namespace IP_Web.Domain.Common.Email.Template
         private readonly string _correctionDeadline;
         private readonly string _correctionDatabase;
 
-        public string To { get; set; }
+        public string From { get; set; }
         public string Subject => _view.Subject;
         public string Body => GenerateEmailBody();
         public string DownloadFile { get; set; }
-        public string Email => _view.Email;
+        public string To => _view.Email;
         public ContactInfo _view { get; set; }
         public string CC { get; set; }
 
@@ -38,12 +38,13 @@ namespace IP_Web.Domain.Common.Email.Template
             return $@"
 <html>
 <head>
-    <title> 大專校院校務資訊公開 </title>
+    <title> 大專校院一覽表 </title>
 </head>
 <body>
 <p> 敬啟者 您好：</p>
 <p>1.學校所填報之資料將呈現於大專校院一覽表網站( https://udb.moe.edu.tw/ulist )，故懇請貴校協助確認資料正確性。</p>
 <p>2.經檢核比對有疑義，請參閱【錯誤原因及來源資料表】，煩請再次確認是否正確無誤，謝謝。</p>
+<p>3.關於學校/系所網址部分，經系統驗證判定為無效連結，若您確認在校務資料庫的網址資料是正確並且為有效連結，請您忽略網址錯誤的訊息，公開時將會以您最終填報在校務資料庫的資料呈現。</p>
 <p>※如貴校需修正資料，請於即日起至{_correctionDeadline}，逕至{_correctionDatabase}( {_correctionUrl} )提出申請及修正，並於修正期間內修正完畢。</p>
 <br />
 <p style='margin-left:0px'>大專校院一覽表作業小組 敬上</p>
@@ -58,7 +59,7 @@ namespace IP_Web.Domain.Common.Email.Template
         <td>Tel：05-5342601#5375</td>
     </tr>
     <tr>
-        <td>E-Mail：opendata@yuntech.edu.tw</td>
+        <td>E-Mail：heipuser@yuntech.edu.tw</td>
     </tr>
     <tr>
         <td>------------------------------------------------------------------</td>

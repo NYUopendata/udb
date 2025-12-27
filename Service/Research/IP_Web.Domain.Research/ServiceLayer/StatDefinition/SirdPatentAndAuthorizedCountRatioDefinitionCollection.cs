@@ -1,7 +1,9 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,14 +14,54 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
     {
         public SirdPatentAndAuthorizedCountRatioDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath("SirdPatentAndAuthorizedCountRatio");
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // Fallback to default definitions if JSON loading fails
+            }
+
+            LoadDefaultDefinitions();
+        }
+
+        private string GetJsonFilePath(string fileName)
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "114";
+            string[] possiblePaths = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "研究類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "json", academicYear, "研究類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, academicYear, "研究類", $"{fileName}.json")
+            };
+
+            foreach (string path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"年度[歷史資料]：","係指【年度】為篩選條件。"),
                 new OpenDataDefinition().BuildRootNode(3,DefinitionNodeType.Root,"設立別：",OpenDataShardDefinition.BuildTypeDescription),
                 new OpenDataDefinition().BuildRootNode(4,DefinitionNodeType.Root,"學校類別：",OpenDataShardDefinition.UniversityTypeDescription),
                 new OpenDataDefinition().BuildRootNode(5,DefinitionNodeType.Root, "學校名稱：",OpenDataShardDefinition.UniversityNameDescription),
-                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"專利、新品質、授權件數：","")
+                new OpenDataDefinition().BuildRootNode(6,DefinitionNodeType.Root,"專利、新品種、授權件數：","")
                 .AddSubDefinition(7,DefinitionNodeType.Sub,"1.	本表資料以專利公告日期為主，並區分【中華民國；美國；其他國家】等專利審查國家統計專利數及新品種數合計。")
                 .AddSelectedSubDefinition("專利、新品質、授權件數：-7",8,DefinitionNodeType.Sub,"(1) 中華民國有實體審查專利公告數與新品種數：")
                 .AddSelectedSubDefinition("專利、新品質、授權件數：-7-8",9,DefinitionNodeType.Sub,"A.  以學校為申請人，經中華民國智慧財產局實體審查後公告之專利數與農委會審查獲得之新品種數。")
@@ -40,7 +82,9 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(24,DefinitionNodeType.Sub,"3.  在該年度學校為權利人(權利人為教師個人者不列入計算)之期間內，以合約為佐證資料而能證明該期間內有授權事實者，方可列計。")
                 .AddSubDefinition(25,DefinitionNodeType.Sub,"4.  該項專利或新品種為合作研究案之成果，其權利為學校與廠商所共有，且於合作研究案結束後，該廠商願意另外支付該項專利或新品種之衍生運用金(包括但不限於簽約金、授權金、權利金、衍生利益金、股權(優先認定市場公開價值，其次為面值)等)，則該項專利或新品種視為已授權。")
                 .AddSubDefinition(26,DefinitionNodeType.Sub,"5.  簽訂合約之內容須有技術移轉條款方可列計。"),
-                new OpenDataDefinition().BuildRootNode(18, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研12.專利、新品種、授權件數表」、【教育部技職司技專校院校務資料庫】之「表14-4.專利、新品種、授權件數表」、「表1-12.教師專利/新品種資料表」、「表1-16.教師技術移轉或授權資料表」提供，並以每年3月統計前一年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(27, DefinitionNodeType.Root,"資料來源","資料由【教育部高教司大學校院校務資料庫】之「研12.專利、新品種、授權件數」、【教育部技職司技專校院校務資料庫】之「表14-4 專利、新品種、授權件數表」、「表1-12 教師專利/新品種資料表」、「表1-16.教師技術移轉或授權資料表」提供，並以每年3月統計前一年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(28, DefinitionNodeType.Root,"備註","本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。" ),
+
             };
             AddVersion("Current", currentDefinitionList);
         }

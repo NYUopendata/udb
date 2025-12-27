@@ -13,6 +13,7 @@ using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdRegularTeacherSurveyProjectFundsViewModel> _currentStateSpecification;
         public SirdRegularTeacherSurveyProjectFundsService(
             ISirdRegularTeacherSurveyProjectFunds sirdRegularTeacherSurveyProjectFunds
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdRegularTeacherSurveyProjectFundsViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -85,7 +88,9 @@ namespace IP_Web.Domain.Research.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdRegularTeacherSurveyProjectFundsViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {
                     new OpenDataSampleData{ Year = m.Key.YEAR, ObjectId = m.Key.UNIVERSITY_KEY, ItemType = "Geo",Total=m.Sum(x => double.Parse((x.Geo_Each_Teacher).ToString()) )},

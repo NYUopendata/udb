@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Entity;
 using System;
 using System.Collections.Generic;

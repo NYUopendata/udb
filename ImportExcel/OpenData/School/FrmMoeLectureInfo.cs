@@ -1,5 +1,7 @@
 ﻿using ImportExcel.Interface;
 using ImportExcel.OpenDataInputModel.School;
+using ImportExcel.Queries;
+using ImportExcel.Specifications;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.System;
 using IP_Web.Service.System.ViewModel;
@@ -34,9 +36,10 @@ namespace ImportExcel.OpenData.School
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
-        public FrmMoeLectureInfo()
+        private IUniversityQueryService _universityQueryService;
+        public FrmMoeLectureInfo(IUniversityQueryService universityQueryService)
         {
+            _universityQueryService = universityQueryService;
             InitializeComponent();
         }
 
@@ -107,6 +110,9 @@ namespace ImportExcel.OpenData.School
             IEnumerator rows = ISheet.GetRowEnumerator();
             List<MoeLectureInfo> requirementList = new List<MoeLectureInfo>();
             UniversityMtlService UniversityMaterial = new UniversityMtlService();
+            var inactiveSchoolSpec = new InactiveSchoolSpecification<MoeLectureInfo>(
+                _universityQueryService,
+                x => x.UniversityId);
             List<UniversityMtlViewModel> UniversityList = UniversityMaterial.GetCurrentUniversityList();
             while (rows.MoveNext())
             {
@@ -232,7 +238,11 @@ namespace ImportExcel.OpenData.School
                     Console.WriteLine($"資料列：{row.RowNum}；學校代碼：{objRequirement.UniversityId }；學制班別：{objRequirement.SystemId}；科目類別：{objRequirement.SubjectType}；必選修：{objRequirement.CourseType};錯誤原因：重覆資料列");
                 }
                 else
-                    requirementList.Add(objRequirement);
+                {
+                    if (inactiveSchoolSpec.IsSatisfiedBy(objRequirement))
+                        requirementList.Add(objRequirement);
+                }
+                    
             }
             Execute(requirementList);
             return true;

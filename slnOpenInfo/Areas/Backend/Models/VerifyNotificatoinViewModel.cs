@@ -9,8 +9,8 @@ namespace OpenData.Areas.Backend.Models
     {
         public int FinlishedCount { get; set; }
         public int UnFinlishedCount { get; set; }
-        public string ValidationUnfinishedNotifyDate => "12/19(二)";
-        public string UploadFileUnfinishedNotifyDate => "12/19(二)";
-        public string ValidationDeadline => "12/21(四)";
+        public string ValidationUnfinishedNotifyDate => "12/18(四)";
+        public string UploadFileUnfinishedNotifyDate => "12/18(四)";
+        public string ValidationDeadline => "12/22(一)";
     }
 }

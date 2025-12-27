@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.OpenData
 {
-    public class StatSuspendStudent_New : RepositoryBase<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW>, IStatSuspendStudent_New
+    public class StatSuspendStudent_New : RepositoryBase<OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW>, IStatSuspendStudent_New
     {
         public StatSuspendStudent_New()
             : this(new HeipContextFactory())
@@ -24,22 +24,22 @@ namespace IP_Web.Domain.Student.OpenData
         {
         }
 
-        protected override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW, object>> pkFieldExpression
+        protected override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW, object>> pkFieldExpression
         {
             get { return ent => ent.UNIVERSITY_ID; }
         }
 
-        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW, bool>> GetFilters()
+        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW, bool>> GetFilters()
         {
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW, bool>> SearchFilters(OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW obj)
+        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }
 
-        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW, bool>> SearchFiltersByPk(string pk)
+        public override Expression<Func<OPENDATA_STAT_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW, bool>> SearchFiltersByPk(string pk)
         {
             return x => x.UNIVERSITY_ID == pk;
         }

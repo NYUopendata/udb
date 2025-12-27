@@ -1,0 +1,140 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Evaluation.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<InstitutionalEvaluationCycleTech1ViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</a>
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_BuildName = "buildTypeName";
+    string sWCAG_UniversityName = "universityName";
+
+    string sWCAG_Result_tech_108 = "result_tech_108";
+
+    string sWCAG_Management = "management";
+    string sWCAG_Curriculum = "curriculum";
+
+    string sWCAG_Student_learning = "Student_learning";
+    string sWCAG_Performance_improvement = "Performance_improvement";
+
+    string sWCAG_Remark = "remark";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align: middle; max-width: 40px;" rowspan="2">
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align: middle; width: 160px; max-width: 160px; " rowspan="2">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+
+                    <th id="@sWCAG_Result_tech_108" class="text-center " colspan="6" style="vertical-align: middle; max-width: 800px;">
+                        新週期第一週期(108至112學年度)評鑑結果
+                    </th>
+                </tr>
+                <tr role="row">
+                    <th id="@sWCAG_Management" class="text-center" style="vertical-align: middle; max-width: 80px;">
+                        @Html.DisplayNameFor(model => model.Entity.MANAGEMENT)
+                    </th>
+
+                    <th id="@sWCAG_Curriculum" class="text-center" style="vertical-align: middle; max-width: 80px;">
+                        @Html.DisplayNameFor(model => model.Entity.CURRICULUM)
+                    </th>
+
+                    <th id="@sWCAG_Student_learning" class="text-center" style="vertical-align: middle; max-width: 100px; ">
+                        @Html.DisplayNameFor(model => model.Entity.STUDENT_LEARNING)
+                    </th>
+
+                    <th id="@sWCAG_Performance_improvement" class="text-center" style="vertical-align: middle; max-width: 120px;">
+                        @Html.DisplayNameFor(model => model.Entity.PERFORMANCE_IMPROVEMENT)
+                    </th>
+
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; width: 300px; max-width: 300px; word-wrap: break-word; overflow: hidden; ">
+                        備註
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_BuildName" class="text-center" colspan="8">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+                            <tr role="row">
+
+                                <td headers="@sWCAG_BuildName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                                </td>
+                                <td headers="@sWCAG_UniversityName" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                                </td>
+
+
+                                <td headers="@sWCAG_Management" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.MANAGEMENT)
+                                </td>
+
+                                <td headers="@sWCAG_Curriculum" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.CURRICULUM)
+                                </td>
+
+                                <td headers="@sWCAG_Student_learning" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.STUDENT_LEARNING)
+                                </td>
+
+                                <td headers="@sWCAG_Performance_improvement" class="text-left">
+                                    @Html.DisplayFor(modelItem => item.PERFORMANCE_IMPROVEMENT)
+                                </td>
+
+                                 <td headers="@sWCAG_Remark" class="text-left"  style="vertical-align: middle; max-width: 300px; word-wrap: break-word; overflow: hidden; ">
+                                    @Html.DisplayFor(modelItem => item.REMARK)
+                                </td>                  
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+
+}
+@section DefinitionContent
+{
+}

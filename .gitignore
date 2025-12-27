@@ -268,3 +268,5 @@ __pycache__/
 #AI
 .claude
 .specify
+#submodule repo
+cicd/

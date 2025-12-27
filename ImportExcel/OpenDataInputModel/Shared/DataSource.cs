@@ -1,7 +1,9 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
@@ -14,19 +16,21 @@ namespace ImportExcel.OpenDataInputModel.Shared
         internal DataSource(string value)
         {
             Value = value;
-            if (value.Contains("高教"))
-                Id = "HEDB";
-            if (value.Contains("技專"))
-                Id = "TVEDB";
-            if (value.Contains("統計處"))
-                Id = "STAT";
-            if (value.Contains("會計處"))
-                Id = "ACCOUNTING";
-            if (value.Contains("教育部"))
+            if (Regex.IsMatch(value, "教.*育.*部"))
                 Id = "MOE";
+            if (Regex.IsMatch(value, "高.*教"))
+                Id = "HEDB";
+            if (Regex.IsMatch(value, "技.*專"))
+                Id = "TVEDB";
+            if (Regex.IsMatch(value, "統.*計.*處"))
+                Id = "STAT";
+            if (Regex.IsMatch(value, "會.*計.*處"))
+                Id = "ACCOUNTING";
         }
 
-        public static DataSource FromValue(string value) => new DataSource(value);
+        public static DataSource FromString(string value) => new DataSource(value);
+
+        public static explicit operator string (DataSource dataSource) => dataSource.Id;
 
         public override IEnumerable<object> GetAtomicValues()
         {

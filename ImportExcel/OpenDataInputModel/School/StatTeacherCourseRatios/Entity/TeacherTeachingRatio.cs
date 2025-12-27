@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,11 +40,10 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Entity
 
     public class TeacherTeachingRatio : ReportRow
     {
-        public string Id => $"{Period.Year.Value}-S20-{University.Id}";
-        public Count SerialNumber { get; }
+        public string Id => $"{Period.Year.Value}-S20-{University.Id}-{Period.Semester}";
+        public int SerialNumber { get; }
         public Period Period { get; }
         public UniversityInfo University { get; }
-
         public Percent FullTimeTeacherTeachingRatio { get; private set; }
         public Percent PartTimeTeacherTeachingRatio { get; private set; }
         private readonly List<CourseTeachingAllocation> _courseTeachingAllocations;
@@ -69,7 +69,7 @@ namespace ImportExcel.OpenDataInputModel.School.StatTeacherCourseRatios.Entity
             CourseType courseType,
             string allocations)
         {
-            var allocation = CourseTeachingAllocation.CreateNew(employmentType, courseType, Count.Parse(allocations));
+            var allocation = CourseTeachingAllocation.CreateNew(employmentType, courseType, Count.FromString(allocations));
             _courseTeachingAllocations.Add(allocation);
         }
 

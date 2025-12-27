@@ -28,6 +28,11 @@ namespace OpenData.Models.ViewEngine
                 "~/Views/Report/Finance//{1}/{0}.cshtml",
                 "~/Views/Report/Finance/{0}.cshtml",
                 "~/Views/Report/Finance/Card/{0}.cshtml",
+
+                "~/Views/Report/Evaluation//{1}/{0}.cshtml",
+                "~/Views/Report/Evaluation/{0}.cshtml",
+                "~/Views/Report/Evaluation/Card/{0}.cshtml",
+
                 "~/Areas/Backend/Views/ReportBase//{1}/{0}.cshtml",
                 "~/Areas/Backend/Views/ReportBase/Shared/{0}.cshtml",
                 "~/Areas/Backend/Views/System//{1}/{0}.cshtml",

@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
@@ -38,11 +39,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
             return new EduSystem(info.Id, info.Name, info.Key);
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Key))
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學制資料"));
+                result.Add(ErrorResult.Validation(nameof(UniversityInfo), "查無此學制資料"));
             return result;
         }
 

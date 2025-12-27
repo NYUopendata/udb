@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,17 +38,17 @@ namespace ImportExcel.UlistInputModel.Domain
 
         public static implicit operator string(Telecom tele) => $"{tele.AreaNumber}-{tele.Number}";
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(AreaNumber))
-                errors.Add(ValidationResult.CreateNew(nameof(AreaNumber), "區域號碼不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(AreaNumber), "區域號碼不可為空"));
             if (string.IsNullOrEmpty(Number))
-                errors.Add(ValidationResult.CreateNew(nameof(Number), "電話號碼不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(Number), "電話號碼不可為空"));
             if (string.IsNullOrEmpty(Extension))
-                errors.Add(ValidationResult.CreateNew(nameof(Extension), "分機不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(Extension), "分機不可為空"));
             if (!IsCorrectFormat(AreaNumber, Number))
-                errors.Add(ValidationResult.CreateNew(nameof(Telecom), "電話號碼格式錯誤"));
+                errors.Add(ErrorResult.Validation(nameof(Telecom), "電話號碼格式錯誤"));
             return errors;
         }
     }

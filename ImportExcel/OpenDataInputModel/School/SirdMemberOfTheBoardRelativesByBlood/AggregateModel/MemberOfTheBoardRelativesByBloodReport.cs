@@ -26,7 +26,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdMemberOfTheBoardRelativesByB
 
         public void AddDataRow(AddMemberOfTheBoardRelativeByBloodCommand command)
         {
-            var entity = MemberOfTheBoardRelativeByBlood.CreateNew(AcademicYear.FromValue(command.Year), UniversityInfo.FromString(command.UniversityId, _university), Count.Parse(command.Count));
+            var entity = MemberOfTheBoardRelativeByBlood.CreateNew(AcademicYear.FromValue(command.Year), UniversityInfo.FromString(command.UniversityId, _university), Count.FromString(command.Count));
             if(entity.IsValid())
                 _rows.Add(entity);
         }

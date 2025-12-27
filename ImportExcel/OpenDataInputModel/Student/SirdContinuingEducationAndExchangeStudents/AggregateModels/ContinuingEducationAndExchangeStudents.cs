@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,13 +32,11 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             Organize = CooperationOrganize.NoOrganize();
             Category = ExchangeCategory.NoCategory();
             LearnChinese = YesOrNo.NoValue();
-            Male = Male.NoNumber();
-            Female = Female.NoNumber();
         }
 
         public static ContinuingEducationAndExchangeStudent CreateNew(int rowIndex,Period period,UniversityInfo university,AcademicUnit unit,
             EduSystem eduSystem,Nation nation,CooperationOrganize organize,ExchangeCategory category,
-            YesOrNo learnChinese,Male male,Female female)
+            YesOrNo learnChinese, Male male, Female female)
             => new ContinuingEducationAndExchangeStudent(rowIndex)
             {
                 Period = period,
@@ -53,15 +52,15 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             };
         public override void Validate()
         {
-            AddError(Period.Validate());
-            AddError(University.Validate());
-            AddError(Unit.Validate());
-            AddError(EducationSystem.Validate());
-            AddError(Organize.Validate());
-            AddError(Category.Validate());
-            AddError(LearnChinese.Validate());
-            AddError(Male.Validate());
-            AddError(Female.Validate());
+            AddErrors(Period.Validate());
+            AddErrors(University.Validate());
+            AddErrors(Unit.Validate());
+            AddErrors(EducationSystem.Validate());
+            AddErrors(Organize.Validate());
+            AddErrors(Category.Validate());
+            AddErrors(LearnChinese.Validate());
+            AddErrors(Male.Validate());
+            AddErrors(Female.Validate());
         }
 
         public override IEnumerable<object> GetAtomicValues()
@@ -82,8 +81,8 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
             yield return Category.Id;
             yield return Category.Name;
             yield return LearnChinese.Value;
-            yield return Male.Value;
-            yield return Female.Value;
+            yield return Male.Count.Value;
+            yield return Female.Count.Value;
         }
     }
 }

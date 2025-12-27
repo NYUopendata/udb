@@ -37,12 +37,12 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Comm
             foreach (var data in request.Report.Rows)
             {
                 DataRow dr = insertDataTable.NewRow();
-                dr["serial_number"] = data.SerialNumber.Value;
+                dr["serial_number"] = data.SerialNumber;
                 dr["year"] = data.Year.Value;
                 dr["id"] = data.Id;
                 dr["DATA_SOURCE"] = request.Report.DataSource.Value;
                 dr["UNIVERSITY_KEY"] = data.University.Key;
-                dr["category"] = data.Category.Value;
+                dr["category"] = data.Category;
                 dr["count"] = data.Count.Value;
                 dr["investment"] = data.Investment.Value;
                 dr["feedback_fund"] = data.FeedbackFund.Value;
@@ -54,7 +54,7 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Comm
                 foreach (var employ in data.Employees)
                 {
                     DataRow child = insertChildTable.NewRow();
-                    child["serial_number"] = data.SerialNumber.Value;
+                    child["serial_number"] = data.SerialNumber;
                     child["info_id"] = data.Id;
                     child["employees"] = employ.Employees;
                     child["count"] = employ.Count.Value;

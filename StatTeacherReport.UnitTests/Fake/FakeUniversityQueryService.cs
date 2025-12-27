@@ -19,6 +19,8 @@ namespace StatTeacherReport.UnitTests.Fake
             };
         }
 
+        public IEnumerable<UniversityViewModel> UniversityList => throw new NotImplementedException();
+
         public UniversityViewModel Find(string id)
             => _universityList.Where(x => x.UniversityId == id).FirstOrDefault();
     }

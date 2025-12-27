@@ -1,7 +1,9 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +13,46 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
     public class AccountingPrivateCashFlowsStatementDefinitionCollection : DefinitionCollection
     {
         public AccountingPrivateCashFlowsStatementDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath("AccountingPrivateCashFlowsStatement");
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // Fallback to default definitions if JSON loading fails
+            }
+
+            LoadDefaultDefinitions();
+        }
+
+        private string GetJsonFilePath(string fileName)
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string[] possiblePaths = new string[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Static", "udata", "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "json", academicYear, "財務類", $"{fileName}.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, academicYear, "財務類", $"{fileName}.json")
+            };
+
+            foreach (string path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
             List<IStatDefinition> ver109DefinitionList = new List<IStatDefinition>
             {
@@ -33,20 +75,20 @@ namespace IP_Web.Domain.Finance.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("私立學校可用現金：-8",17,DefinitionNodeType.Sub,"		應付退休及離職金（6）")
                 .AddSelectedSubDefinition("私立學校可用現金：-8",18,DefinitionNodeType.Sub,"	　＝可用資金（D＝A＋B－C）"),
                 new OpenDataDefinition().BuildRootNode(21,DefinitionNodeType.Root, "私立學校本學年現金增減情形：","")
-                .AddSubDefinition(22,DefinitionNodeType.Sub,"1.  私立學校決算之【本學年現金增減情形】，係指學校於1個學年度內，透過營運活動、投資活動及融資活動而產生之現金(包含銀行存款)流入及流出之淨額。")
-                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",23,DefinitionNodeType.Sub,"(1)	營運活動淨現金流入(出)：指學校透過校務活動產生之經常門現金收入與支出及非屬投資或融資活動所產生之現金流入及流出之淨額。營運活動現金淨流入為學校資金結餘之主要來源，係衡量學校在不借助外部融資來源下，學校營運產生之現金流量足以償還借款、維持營運能力、及進行新投資之指標。")
-                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",24,DefinitionNodeType.Sub,"(2)	投資活動淨現金流入(出)：指學校取得和處分固定資產、附屬機構投資及其他非屬約當現金項目之投資活動等，所產生之現金流入及流出之淨額。該等現金流量代表學校為獲得能產生未來效益及現金流量之資源而支出的程度。")
-                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",25,DefinitionNodeType.Sub,"(3)	籌資活動淨現金流入(出)：指學校債務之規模及債務組成項目發生變動，所產生之現金流入及流出之淨額。")
-                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",26,DefinitionNodeType.Sub,"(4)	匯率變動影響數：指外幣現金餘額按期末結帳匯率換算成新台幣，大於按外幣收付當時匯率或當期加權平均匯率換算成新台幣之收支差額者，以正值表達；反之，則以負值表達(107.12首次新增)。"),
+                .AddSubDefinition(22,DefinitionNodeType.Sub,"1.私立學校決算之【本學年現金增減情形】，係指學校於1個學年度內，透過營運活動、投資活動及籌資活動而產生之現金(包含銀行存款)流入及流出之淨額。")
+                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",23,DefinitionNodeType.Sub,"(1)營運活動淨現金流入(出)：指學校透過校務活動產生之經常門現金收入與支出及非屬投資或融資活動所產生之現金流入及流出之淨額。營運活動現金淨流入為學校資金結餘之主要來源，係衡量學校在不借助外部融資來源下，學校營運產生之現金流量足以償還借款、維持營運能力、及進行新投資之指標。")
+                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",24,DefinitionNodeType.Sub,"(2)投資活動淨現金流入(出)：指學校取得和處分固定資產、附屬機構投資及其他非屬約當現金項目之投資活動等，所產生之現金流入及流出之淨額。該等現金流量代表學校為獲得能產生未來效益及現金流量之資源而支出的程度。")
+                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",25,DefinitionNodeType.Sub,"(3)籌資活動淨現金流入(出)：指學校債務之規模及債務組成項目發生變動，所產生之現金流入及流出之淨額。")
+                .AddSelectedSubDefinition("私立學校本學年現金增減情形：-22",26,DefinitionNodeType.Sub,"(4)匯率變動影響數：指外幣現金餘額按期末結帳匯率換算成新臺幣，大於按外幣收付當時匯率或當期加權平均匯率換算成新台幣之收支差額者，以正值表達；反之，則以負值表達(107.12首次新增)。"),
                 new OpenDataDefinition().BuildRootNode(27,DefinitionNodeType.Root, "資料閱讀說明：","")
-                .AddSubDefinition(28,DefinitionNodeType.Sub,"1. 短期可用資金如為負值，表示學校短期內無可自由運用之資金，學校如有投資活動（如：購置固定資產）與融資活動（如：償還債務）之資金需求，須仰賴未來各學年度營運活動所產生之現金結餘或附屬機構盈餘撥充學校基金以支應校務營運所需，如上開資金不足以挹注，學校恐須處分固定資產或透過舉借債務等方式因應。")
+                .AddSubDefinition(28,DefinitionNodeType.Sub,"1.	短期可用資金如偏低，表示學校短期內如有投資（如：購置固定資產）與融資（如：償還債務）之資金需求，可能須仰賴未來各學年度營運活動（指學校經常性收支活動）所產生之現金結餘或附屬機構盈餘撥充學校以支應所需，如上開資金不足以挹注，學校恐須處分固定資產或透過舉借債務等方式因應。")
                 .AddSubDefinition(29,DefinitionNodeType.Sub,"2. 本學年現金（含銀行存款）增減情形小計數如為負值，表示學校該學年度營運活動所產生之淨現金，不足以支應該學年度之投資活動（如：購置固定資產）與融資活動（如：償還債務）所需，須仰賴學校歷年滾存之現金支應，又上開資訊僅表達學校ㄧ個學年度之現金增減情形，如該校當學年度有興建或處分不動產、增加附屬機構投資或舉借債務等，皆會使現金異常增減，爰應參酌歷年資料作綜合評估。")
                 .AddSubDefinition(30,DefinitionNodeType.Sub,"3. 學校單項財務指標欠佳，並不表示學校整體財務狀況異常，仍應配合學校歷年財務報表之資訊及非財務資訊（如：註冊率）作綜合判斷。"),
                 new OpenDataDefinition().BuildRootNode(31,DefinitionNodeType.Root, "備註：","")
 
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"1.	本表細數之和與總數或略有出入，係四捨五入關係。")
                 .AddSubDefinition(34,DefinitionNodeType.Sub,"2.	本表之各項金額數據以新臺幣「千元」為統計單位。")
-                .AddSubDefinition(35,DefinitionNodeType.Sub,"3.	111學年度資料不含已停辦學校：高美醫護管理專科學校、亞太學校財團法人亞太創意技術學院、南榮科技大學、臺灣觀光學院、稻江科技暨管理學院、蘭陽技術學院、和春技術學院等7校及111學年度決算尚未報送本部備查學校：明道大學1校。"),
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"3.	112學年度資料不含112學年度起已停辦學校：和春技術學院、中州科技大學、台灣首府大學等3校。"),
                 new OpenDataDefinition().BuildRootNode(36, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部會計處】提供，並以學校決算數為主。" ),
 
             };

@@ -1,0 +1,227 @@
+﻿@{
+    Layout = "~/Views/Shared/_ResultFormGrid.cshtml";
+    var debugEnabled = (System.Configuration.ConfigurationManager.AppSettings["DebugExportEnabled"] ?? "false").ToLower() == "true";
+}
+@using OpenData.Helpers.UI.Pagination
+@using IP_Web.Domain.Report.WebExtension.Interface;
+@using IP_Web.Domain.Evaluation.ServiceLayer.ViewModel;
+@model IReadOnlyReportModel<InstitutionalEvaluationCycle1ViewModel>
+
+@section ResultheadingContent
+{
+    <h2 class="panel-title">查詢結果</h2>
+}
+@section FilterDownLoadContent
+{
+    <div class="FilterDownLoad">
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</a>
+        
+        @if (debugEnabled)
+        {
+            <br/><br/>
+            <div class="debug-buttons" style="border-top: 1px dashed #ccc; padding-top: 10px; margin-top: 10px;">
+                <small class="text-muted">偵錯工具</small><br/>
+                <a href="#" class="btn btn-info btn-sm" onclick="DebugExportTest()" title="[偵錯] 測試基本資訊"><i class="glyphicon glyphicon-info-sign" aria-hidden="true"></i> 基本資訊</a>
+                <a href="#" class="btn btn-warning btn-sm" onclick="DebugDataTest()" title="[偵錯] 測試資料資訊"><i class="glyphicon glyphicon-list" aria-hidden="true"></i> 資料資訊</a>
+                <a href="#" class="btn btn-danger btn-sm" onclick="TestExportFile('xlsx')" title="[偵錯] 測試實際匯出"><i class="glyphicon glyphicon-flash" aria-hidden="true"></i> 測試匯出</a>
+            </div>
+        }
+    </div>
+}
+
+@{
+    //以符合無障礙sWCAG 使用 id &headers
+    string sWCAG_BuildName = "buildTypeName";
+    string sWCAG_UniversityName = "universityName";
+
+    string sWCAG_Result_100 = "result_100";
+
+    string sWCAG_Positioning = "positioning";
+    string sWCAG_Governance = "governance";
+
+    string sWCAG_Teaching = "teaching";
+    string sWCAG_Performance = "performance";
+    string sWCAG_Improvement = "improvement";
+
+    string sWCAG_Remark = "remark";
+}
+
+@section ResultBodyContent
+{
+    <div class="table-responsive">
+        <table width="100%" class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline " role="grid">
+            <thead>
+                <tr role="row">
+                    <th id="@sWCAG_BuildName" class="text-center" style="vertical-align: middle; max-width: 40px;" rowspan="2" >
+                        @Html.DisplayNameFor(model => model.Entity.BUILD_TYPE_NAME)
+                    </th>
+                    <th id="@sWCAG_UniversityName" class="text-center" style="vertical-align: middle; width: 160px; max-width: 160px; " rowspan="2">
+                        @Html.DisplayNameFor(model => model.Entity.UNIVERSITY_NAME)
+                    </th>
+
+                    <th id="@sWCAG_Result_100" class="text-center " colspan="6" style="vertical-align: middle; max-width: 260px;">
+                        第一週期(100年)認可結果
+                    </th>
+                </tr>
+                <tr role="row">
+                    <th id="@sWCAG_Positioning" class="text-center" style="vertical-align: middle; max-width: 60px;">
+                        @Html.DisplayNameFor(model => model.Entity.POSITIONING)
+                    </th>
+
+                    <th id="@sWCAG_Governance" class="text-center" style="vertical-align: middle; max-width: 60px; ">
+                        @Html.DisplayNameFor(model => model.Entity.GOVERNANCE)
+                    </th>
+
+                    <th id="@sWCAG_Teaching" class="text-center" style="vertical-align: middle; max-width: 60px; ">
+                        @Html.DisplayNameFor(model => model.Entity.TEACHING)
+                    </th>
+
+                    <th id="@sWCAG_Performance" class="text-center" style="vertical-align: middle; max-width: 60px; ">
+                        @Html.DisplayNameFor(model => model.Entity.PERFORMANCE)
+                    </th>
+
+                    <th id="@sWCAG_Improvement" class="text-center" style="vertical-align: middle; max-width: 120px;">
+                        持續改善與品質保證機制
+                    </th>
+                    <th id="@sWCAG_Remark" class="text-center" style="vertical-align: middle; width: 180px; max-width: 180px; word-wrap: break-word; overflow: hidden; ">
+                        備註
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.DataList != null)
+                {
+                    if (Model.DataList.Count() == 0)
+                    {
+                        <tr role="row">
+                            <td headers="@sWCAG_BuildName" class="text-center" colspan="8">查無相關統計資料</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.DataList.ToList())
+                        {
+            <tr role="row">
+
+                <td headers="@sWCAG_BuildName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.BUILD_TYPE_NAME)
+                </td>
+                <td headers="@sWCAG_UniversityName" class="text-left">
+                    @Html.DisplayFor(modelItem => item.UNIVERSITY_NAME)
+                </td>
+
+
+                <td headers="@sWCAG_Positioning" class="text-left">
+                    @Html.DisplayFor(modelItem => item.POSITIONING)
+                </td>
+
+                <td headers="@sWCAG_Governance" class="text-left">
+                    @Html.DisplayFor(modelItem => item.GOVERNANCE)
+                </td>
+
+                <td headers="@sWCAG_Teaching" class="text-left">
+                    @Html.DisplayFor(modelItem => item.TEACHING)
+                </td>
+
+                <td headers="@sWCAG_Performance" class="text-left">
+                    @Html.DisplayFor(modelItem => item.PERFORMANCE)
+                </td>
+
+                <td headers="@sWCAG_Improvement" class="text-left">
+                    @Html.DisplayFor(modelItem => item.IMPROVEMENT)
+                </td>
+
+                <td headers="@sWCAG_Remark" class="text-left"  style="vertical-align: middle; max-width: 140px; word-wrap: break-word; overflow: hidden;">
+                    @Html.DisplayFor(modelItem => item.REMARK)
+                    </td>
+            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@section ResultFooterContent
+{
+    @if (Model.DataList != null)
+    {
+        @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageNumber")
+    }
+}
+@section ScriptContent
+{
+    @if (debugEnabled)
+    {
+        <script type="text/javascript">
+            // 僅保留偵錯功能，移除自訂 ExportFile 以使用預設功能
+            
+            function DebugExportTest() {
+                console.log('=== 開始基本資訊偵錯 ===');
+                
+                var currentPath = window.location.pathname;
+                var debugUrl = currentPath.indexOf('/Backend/') !== -1 
+                    ? '/Backend/InstitutionalEvaluationCycle1/DebugExportInfo'
+                    : '/udata/DetailReportList/校務評鑑/InstitutionalEvaluationCycle1/DebugExportInfo';
+                
+                $.get(debugUrl, function(data) {
+                    console.log('基本設定資訊:', data);
+                    
+                    var message = '=== 基本設定資訊 ===\\n';
+                    message += 'ControllerName: ' + data.ControllerName + '\\n';
+                    message += 'FormName: ' + data.FormName + '\\n';
+                    message += 'SheetHeader 數量: ' + (data.SheetHeader ? data.SheetHeader.length : 0) + '\\n';
+                    message += 'SheetColumn 數量: ' + (data.SheetColumn ? data.SheetColumn.length : 0) + '\\n';
+                    message += 'CurrentPath: ' + data.CurrentPath + '\\n';
+                    message += 'IsBackend: ' + data.IsBackend + '\\n';
+                    message += 'HasDefinitionCollection: ' + data.HasDefinitionCollection;
+                    
+                    alert(message);
+                }).fail(function(xhr, status, error) {
+                    console.error('基本資訊取得失敗:', error);
+                    alert('基本資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
+                });
+            }
+
+            function DebugDataTest() {
+                console.log('=== 開始資料偵錯 ===');
+                
+                var currentPath = window.location.pathname;
+                
+                if (currentPath.indexOf('/Backend/') !== -1) {
+                    var debugUrl = '/Backend/InstitutionalEvaluationCycle1/DebugDataInfo';
+                    var filterValue = typeof GetFilterValue === 'function' ? GetFilterValue(1) : '';
+                    
+                    $.get(debugUrl, { Parameter: filterValue }, function(data) {
+                        console.log('資料資訊:', data);
+                        
+                        var message = '=== 資料資訊 ===\\n';
+                        message += 'TotalCount: ' + data.TotalCount + '\\n';
+                        message += 'HasData: ' + data.HasData + '\\n';
+                        message += 'Parameter: ' + data.Parameter + '\\n';
+                        if (data.FirstRecord) {
+                            message += 'FirstRecord.UNIVERSITY_NAME: ' + data.FirstRecord.UNIVERSITY_NAME;
+                        }
+                        
+                        alert(message);
+                    }).fail(function(xhr, status, error) {
+                        console.error('資料資訊取得失敗:', error);
+                        alert('資料資訊取得失敗: ' + error + '\\nURL: ' + debugUrl);
+                    });
+                } else {
+                    var filterValue = typeof GetFilterValue === 'function' ? GetFilterValue(1) : '';
+                    var message = '=== 前台資料偵錯 ===\\n';
+                    message += '當前路徑: ' + currentPath + '\\n';
+                    message += 'Filter參數: ' + (filterValue || '無') + '\\n';
+                    message += '\\n前台資料偵錯功能有限，建議使用後台進行詳細偵錯';
+                    alert(message);
+                }
+            }
+        </script>
+    }
+}
+@section DefinitionContent
+{
+}

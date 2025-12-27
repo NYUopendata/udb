@@ -32,14 +32,17 @@ namespace ImportExcel.Ulist
             UniversityContactQueryService contact = new UniversityContactQueryService();
             SysUserService userService = new SysUserService(new SysUser(), new SysUserLog());
             var lists = contact.UniversityList;
-
+            
             foreach (var user in lists)
             {
-                if (user.UniversityName.Contains("空中") == false || user.UniversityName.Contains("測試") == false)
+                var notOpen = user.UniversityName.Contains("空中") is false;
+                var notTest = user.UniversityName.Contains("測試") is false;
+                if (notOpen  || notTest )
                 {
                     userService.PermissionReset(user.Id, "auto", "auto");
-                    if (user.Id == "PrivateTest")
-                        userService.SendPasswordMail(user.Id);
+                    userService.SendPasswordMail(user.Id);
+                    //if (user.Id == "PrivateTest")
+                    //    userService.SendPasswordMail(user.Id);
                 }
             }
             return true;

@@ -1,4 +1,5 @@
-﻿using IP_Web.Domain.ViewModel;
+﻿using IP_Web.Service.ReportBase.Specifications;
+using IP_Web.Domain.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class StatGraduateStudentViewModel: AbstractViewModel
+    public class StatGraduateStudentViewModel: AbstractViewModel, IHasUniversityId
     {
         /// <summary>
         /// 學年度

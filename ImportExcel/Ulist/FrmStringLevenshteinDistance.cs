@@ -13,6 +13,7 @@ using ImportExcel.Tool;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
+using ImportExcel.Kernal;
 
 namespace ImportExcel
 {

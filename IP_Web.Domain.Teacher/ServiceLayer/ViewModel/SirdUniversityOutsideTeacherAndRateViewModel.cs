@@ -4,12 +4,13 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer.ViewModel
 {
-    public class SirdUniversityOutsideTeacherAndRateViewModel
+    public class SirdUniversityOutsideTeacherAndRateViewModel : IHasUniversityId
 	{
-        [Display(Name = "學年度")]
+		[Display(Name = "學年度")]
         public int YEAR { get; set; }
       
         [Display(Name = "學校代碼")]

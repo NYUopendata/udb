@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.Entity
 {
-    public class DepartmentRegistrationRate:ValueObject
+    public class DepartmentRegistrationRate:ReportRow
     {
         public Period Period { get; private set; }
         public UniversityInfo University { get; private set; }
@@ -21,6 +23,10 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
         public Count ForeignRegister { get; set; }
         public Count Register { get; private set; }
         public Percent RegisterPercent { get; private set; }
+
+        public int RowIndex => throw new NotImplementedException();
+
+        public IEnumerable<IErrorResult> Errors => throw new NotImplementedException();
 
         protected DepartmentRegistrationRate()
         {
@@ -87,6 +93,11 @@ namespace ImportExcel.OpenDataInputModel.Student.SataDepartmentRegistrationRate.
             yield return KeepQualification;
             yield return Register;
             yield return RegisterPercent;
+        }
+
+        public override void Validate()
+        {
+            throw new NotImplementedException();
         }
     }
 }

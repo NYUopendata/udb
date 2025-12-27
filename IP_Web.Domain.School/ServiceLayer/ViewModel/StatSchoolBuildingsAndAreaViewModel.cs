@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Service.ReportBase.Specifications;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,10 +8,10 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 {
-    public class StatSchoolBuildingsAndAreaViewModel
+    public class StatSchoolBuildingsAndAreaViewModel : IHasUniversityId
     {
         [Display(Name = "學年度")]
-        public int YEAR { get; set; }       
+        public int YEAR { get; set; }
         [Display(Name = "學校代碼")]
         public string UNIVERSITY_ID { get; set; }
         [Display(Name = "學校識別碼")]
@@ -33,7 +34,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 
         [Display(Name = "縣市別")]
         public string CITY { get; set; }
-               
+
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "校舍總樓地板面積")]
         public decimal DORM_FLOOR_AREA { get; set; }
@@ -61,7 +62,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         [DisplayFormat(DataFormatString = "{0:0,0}")]
         [Display(Name = "無法使用校地")]
         public decimal UNABLE_SCHOOL_SPACE { get; set; }
-        
+
         [Display(Name = "有效資料")]
         public string ACTIVE { get; set; }
     }

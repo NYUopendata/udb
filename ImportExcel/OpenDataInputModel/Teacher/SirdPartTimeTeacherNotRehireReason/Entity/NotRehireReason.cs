@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,7 +77,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireRea
                     Id = -1;
                     break;
             }
-            Count = Count.Parse(count);
+            Count = Count.FromString(count);
         }
 
         public static NotRehireReason FromString(string value, string count)

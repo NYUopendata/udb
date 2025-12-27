@@ -50,7 +50,7 @@ namespace Infrastructure.Shared.Primitive
         {
             var nation = Nation.FromString(id, name);
             var error=nation.Validate();
-            var actualMessage = error.FirstOrDefault().Message;
+            var actualMessage = error.FirstOrDefault().Description;
 
             Assert.True(error.Count()>0);
             Assert.Contains(message, actualMessage);

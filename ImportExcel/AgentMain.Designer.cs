@@ -135,6 +135,7 @@
             this.btnQuery1 = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.button14 = new System.Windows.Forms.Button();
             this.button12 = new System.Windows.Forms.Button();
             this.button11 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
@@ -147,7 +148,7 @@
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.button14 = new System.Windows.Forms.Button();
+            this.button15 = new System.Windows.Forms.Button();
             this.tabPage16.SuspendLayout();
             this.tabPage15.SuspendLayout();
             this.tabPage14.SuspendLayout();
@@ -1356,6 +1357,7 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.button15);
             this.tabPage1.Controls.Add(this.button14);
             this.tabPage1.Controls.Add(this.button12);
             this.tabPage1.Controls.Add(this.button11);
@@ -1375,6 +1377,17 @@
             this.tabPage1.TabIndex = 16;
             this.tabPage1.Text = "111學年新增";
             this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // button14
+            // 
+            this.button14.Location = new System.Drawing.Point(705, 62);
+            this.button14.Name = "button14";
+            this.button14.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.button14.Size = new System.Drawing.Size(227, 50);
+            this.button14.TabIndex = 96;
+            this.button14.Text = "校17.專兼任教師授課比率";
+            this.button14.UseVisualStyleBackColor = true;
+            this.button14.Click += new System.EventHandler(this.button14_Click_1);
             // 
             // button12
             // 
@@ -1508,16 +1521,16 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
-            // button14
+            // button15
             // 
-            this.button14.Location = new System.Drawing.Point(705, 62);
-            this.button14.Name = "button14";
-            this.button14.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.button14.Size = new System.Drawing.Size(227, 50);
-            this.button14.TabIndex = 96;
-            this.button14.Text = "校17.專兼任教師授課比率";
-            this.button14.UseVisualStyleBackColor = true;
-            this.button14.Click += new System.EventHandler(this.button14_Click_1);
+            this.button15.Location = new System.Drawing.Point(938, 6);
+            this.button15.Name = "button15";
+            this.button15.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.button15.Size = new System.Drawing.Size(201, 50);
+            this.button15.TabIndex = 97;
+            this.button15.Text = "學校評鑑結果";
+            this.button15.UseVisualStyleBackColor = true;
+            this.button15.Click += new System.EventHandler(this.button15_Click_1);
             // 
             // AgentMain
             // 
@@ -1663,5 +1676,6 @@
         private System.Windows.Forms.Button button12;
         private System.Windows.Forms.Button button13;
         private System.Windows.Forms.Button button14;
+        private System.Windows.Forms.Button button15;
     }
 }

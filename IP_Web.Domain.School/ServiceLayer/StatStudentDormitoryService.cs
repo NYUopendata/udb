@@ -13,6 +13,7 @@ using IP_Web.Domain.School.OpenData.Interface;
 using IP_Web.Domain.School.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.School.ServiceLayer
 {
@@ -21,6 +22,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatStudentDormitoryViewModel> _currentStateSpecification;
         public StatStudentDormitoryService(
             IStatStudentDormitory statStudentDormitory
               , IReportDisplayFormService reportDisplayFormService
@@ -85,6 +87,7 @@ namespace IP_Web.Domain.School.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatStudentDormitoryViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.CITY })
                 .Select(m => new OpenDataSampleData
                 {
@@ -93,7 +96,10 @@ namespace IP_Web.Domain.School.ServiceLayer
                     ItemType = m.Key.CITY,
                     Total = m.Sum(x => double.Parse(x.RESIDENCE_PERCENT.ToString()))
                 }).ToList();
-            string[] cityList = sumList.Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
+  
+
+            string[] cityList = sumList                
+                .Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
             StatStudentDormitoryCardModel card = new StatStudentDormitoryCardModel(sumList, objectId);
             card.ReportName = "提供學生住宿比率";
             card.UnitOfMeasurement = "%";

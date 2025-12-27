@@ -22,7 +22,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.
                 Id = "rehired";
             if (value.Contains("新聘"))
                 Id = "new";
-            Count = Count.Parse(count);
+            Count = Count.FromString(count);
         }
 
         public static Situation Create(string value, string count)

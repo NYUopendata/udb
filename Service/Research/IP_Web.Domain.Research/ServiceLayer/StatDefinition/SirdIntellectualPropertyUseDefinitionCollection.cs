@@ -1,7 +1,9 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,6 +13,46 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
     public class SirdIntellectualPropertyUseDefinitionCollection : DefinitionCollection
     {
         public SirdIntellectualPropertyUseDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"載入 JSON 定義失敗: {ex.Message}，使用預設定義。");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "研究類", "SirdIntellectualPropertyUse.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "研究類", "SirdIntellectualPropertyUse.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "研究類", "SirdIntellectualPropertyUse.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
          
             List<IStatDefinition> current109DefinitionList = new List<IStatDefinition>
@@ -35,10 +77,12 @@ namespace IP_Web.Domain.Research.ServiceLayer.StatDefinition
                 .AddSubDefinition(562,DefinitionNodeType.Sub,"(2)	土地：公告價格或專責機構(例如專業房地產仲介公司)認列價格。")
                 .AddSubDefinition(563,DefinitionNodeType.Sub,"(3)	產品：學校會計上認列價格或公開售價。")
                 ,
-                new OpenDataDefinition().BuildRootNode(600, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研13.各種智慧財產權衍生運用總金額表」、【教育部技職司技專校院校務資料庫】之「表14-5.各種智慧財產權衍生運用總金額表」提供，並以每年3月統計前一年度資料為主。" ),
-                new OpenDataDefinition().BuildRootNode(700, DefinitionNodeType.Root,"備註 ：","本表之各項金額數據以新臺幣「元」為統計單位。" ),
+                new OpenDataDefinition().BuildRootNode(600, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「研13.各種智慧財產權衍生運用總金額」、【教育部技職司技專校院校務資料庫】之「表14-5 各種智慧財產權衍生運用總金額表」提供，並以每年3月統計前一年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(700,DefinitionNodeType.Root,"備註","")
+                .AddSubDefinition(710,DefinitionNodeType.Sub,"1.本表自113學年度學校納入「國家重點領域產學合作及人才培育創新條例」核定之研究學院進行統計計算。")
+                .AddSubDefinition(720,DefinitionNodeType.Sub,"2.本表之各項金額數據以新臺幣「元」為統計單位。"),
             };
-   
+
             AddVersion("Current", current109DefinitionList);
         }
     }

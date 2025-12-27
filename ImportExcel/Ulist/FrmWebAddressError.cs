@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.Queries.ErrorExport;
 using Infrastructure.Helper.Result;
@@ -81,7 +82,7 @@ namespace ImportExcel.Ulist
                 string filePath = string.Empty;
                 if (wb.NumberOfSheets > 0)
                 {
-                    filePath = $@"e:\ulistErrorReport\WebAddress\{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
+                    filePath = $@"d:\e\ulistErrorReport\WebAddress\{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
                     FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                     wb.Write(file);
                     file.Close();
@@ -98,9 +99,9 @@ namespace ImportExcel.Ulist
                             Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
                             Email = user.Email
-                        }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "112年11月20日")
+                        }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "114年11月20日")
                         {
-                            To = "opendata@yuntech.edu.tw",
+                            From = "opendata@yuntech.edu.tw",
                             CC = "opendata@yuntech.edu.tw",
                             DownloadFile = filePath
                         };
@@ -114,19 +115,19 @@ namespace ImportExcel.Ulist
                             Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                             Account = "",
                             Email = user.Email
-                        }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "112年11月20日下午5時止")
+                        }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "114年11月20日下午5時止")
                         {
-                            To = "opendata@yuntech.edu.tw",
+                            From = "opendata@yuntech.edu.tw",
                             CC = "opendata@yuntech.edu.tw",
                             DownloadFile = filePath
                         };
                         break;
                 }
-                if (!string.IsNullOrEmpty(notification.DownloadFile))
-                {
-                    INotificationService notificationService = new EmailService(notification);
-                    Result error = notificationService.Send();
-                }
+                //if (!string.IsNullOrEmpty(notification.DownloadFile))
+                //{
+                //    INotificationService notificationService = new EmailService(notification);
+                //    Result error = notificationService.Send();
+                //}
             }
             return true;
         }

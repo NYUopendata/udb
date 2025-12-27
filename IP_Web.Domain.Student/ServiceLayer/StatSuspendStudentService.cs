@@ -14,6 +14,7 @@ using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -22,6 +23,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatSuspendStudentViewModel> _currentStateSpecification;
         public StatSuspendStudentService(
             IStatSuspendStudent statSuspendStudent
              , IReportDisplayFormService reportDisplayFormService
@@ -30,6 +32,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StatSuspendStudentViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -109,7 +112,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
                 if (parameters.Gender != null && parameters.Gender.Length > 0)
                     AddCondition(x => parameters.Gender.Contains(x.GENDER_ID));
             }
-            _FilterResult = _FilterResult.Where(x => x.YEAR < 111).OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
+            _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.SEMESTER).ThenBy(x => x.UNIVERSITY_ID)
                     .ThenBy(x => x.ISCED_ID).ThenBy(x => x.ISCED_NAME).ThenByDescending(x => x.GENDER_ID).ThenBy(x => x.SORTING_CODE);
             return _FilterResult;
         }
@@ -117,6 +120,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatSuspendStudentViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.SEMESTER })
                 .Select(m => new OpenDataSampleData
                 {

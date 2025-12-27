@@ -1,7 +1,9 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,7 +14,47 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
     {
         public SirdSchoolEstablishForeighnLanguageTeachingDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"載入 JSON 定義失敗: {ex.Message}，使用預設定義。");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "校務類", "SirdSchoolEstablishForeighnLanguageTeaching.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "校務類", "SirdSchoolEstablishForeighnLanguageTeaching.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "校務類", "SirdSchoolEstablishForeighnLanguageTeaching.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度[歷史資料]：",OpenDataShardDefinition.AcademicYearDescription),
@@ -26,7 +68,7 @@ namespace IP_Web.Domain.School.ServiceLayer.StatDefinition
                 .AddSubDefinition(9,DefinitionNodeType.Sub,"1. 係指修習全外語院、系所、學位學程之【本國學生、境外學生】男、女人數。")
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"2. 本表境外學生包括【外國學生、僑生、港澳生、大陸地區】男、女人數。")
                 .AddSubDefinition(11,DefinitionNodeType.Sub,"3. 本表108學年度起首次公布前一學年度(如107學年度)大專校院「本國或境外學生」修讀校內以「外語」授課之院、系所、學位學程之人數，其中「全外語授課」係指該院、系、所、學位學程內「所有課程(含共同課程)」，皆以英(外)語授課者，不包括以「中文或中外語交雜上課」之學院、系所、學位學程。"),
-                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校11.開設全外語授課之院、系所、學位學程統計表」、【教育部技職司技專校院校務資料庫】之「表15-1 全英（外）語授課（含學位學程、專班、系所）資料表」提供，並以每年10月統計前一學年度資料為主。" ),
+                new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「校11.開設全外語授課之院、系所、學位學程」、【教育部技職司技專校院校務資料庫】之「表15-1 全英（外）語授課（含學位學程、專班、系所）資料表」提供，並以每年10月統計前一學年度資料為主。" ),
             };
             AddVersion("Current", currentDefinitionList);
         }

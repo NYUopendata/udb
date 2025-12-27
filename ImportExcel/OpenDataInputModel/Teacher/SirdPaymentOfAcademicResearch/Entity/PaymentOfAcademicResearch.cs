@@ -1,5 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Entity;
 using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.E
 {
     public class PaymentOfAcademicResearch : ReportRow
     {
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public Period Period { get; }
         public UniversityInfo University { get; }
         public YesOrNo Adjustment { get; }
@@ -46,6 +47,9 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.E
                     Agreement = "all";
                     break;
                 case "部分同意":
+                    Agreement = "part";
+                    break;
+                case "部分完成":
                     Agreement = "part";
                     break;
                 case "全部不同意":

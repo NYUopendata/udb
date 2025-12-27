@@ -40,7 +40,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Command
                 ,UniversityInfo.FromString(request.UniversityId,_university)
                 ,EmploymentType.FromString(request.ServiceKind)
                 ,YesOrNo.FromString(request.HaveLicense)
-                ,Count.Parse(request.Counselor)
-                ,Count.Parse(request.EmploymentCounselor));
+                ,Count.FromString(request.Counselor)
+                ,Count.FromString(request.EmploymentCounselor));
     }
 }

@@ -1,6 +1,8 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +13,46 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
     public class StatUniversityDropOutStudent_NewDefinitionCollection : DefinitionCollection
     {
         public StatUniversityDropOutStudent_NewDefinitionCollection()
+        {
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loading JSON definition failed: {ex.Message}, using default definitions.");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "學生類", "StatUniversityDropOutStudent_New.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "學生類", "StatUniversityDropOutStudent_New.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "學生類", "StatUniversityDropOutStudent_New.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
         {
            
             List<IStatDefinition> current109DefinitionList = new List<IStatDefinition>
@@ -38,7 +80,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSelectedSubDefinition("學期間退學人數：-15",22,DefinitionNodeType.Sub,"E.	經濟困難：無力負擔就學相關費用(如學費、住宿費等)，或需負擔家計無法繼續就學等經濟因素。")
                 .AddSelectedSubDefinition("學期間退學人數：-15",23,DefinitionNodeType.Sub,"F.	工作：因工作而退學，惟因經濟因素選擇工作放棄學業者請歸入「經濟困難」。")
                 .AddSelectedSubDefinition("學期間退學人數：-15",24,DefinitionNodeType.Sub,"G.	其他(不含死亡)：非屬上述原因之自請退學者。")
-                
+
                 .AddSubDefinition(25,DefinitionNodeType.Sub,"   (2)	學校勒令退學：")
                 .AddSelectedSubDefinition("學期間退學人數：-25",26,DefinitionNodeType.Sub,"A.	成績不佳或曠課時數過多：學業成績達退學標準、曠課逾規定時間(含學生失聯)、延長修業期限屆滿等而予退學者。")
                 .AddSelectedSubDefinition("學期間退學人數：-25",27,DefinitionNodeType.Sub,"B.	操行成績低於標準：考試作弊、賭博、犯法、操行不及格或因違反校規(含其他重大懲戒案件)情節嚴重，經學生獎懲審議委員會決議退學等而予退學者。")
@@ -49,11 +91,12 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 .AddSubDefinition(32,DefinitionNodeType.Sub,"1.	使用者如欲引用本表數據逕行計算各校各學制退學比率時，遇有下列情形可能造成退學比率失真，應予注意：")
                 .AddSubDefinition(33,DefinitionNodeType.Sub,"   (1) 該學制之在學人數甚少，可能產生退學人數高於在學學生人數的情形。")
                 .AddSubDefinition(34,DefinitionNodeType.Sub,"   (2) 休學生逾期未註冊遭致退學，又註冊期限大都在10月15日之前(學生統計標準日)，以致退學人數可能產生高於學生人數情形，例如某校日間部二專共有10位學生，其中9人因休學逾期未註冊遭致退學，依定義學生數計為1人，退學人數計為9人。")
-                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	本表111學年起含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
-                new OpenDataDefinition().BuildRootNode(36,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13.學生退學人數統計表」、【教育部技職司技專校院校務資料庫】之「表4-19退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
+                .AddSubDefinition(35,DefinitionNodeType.Sub,"2.	本表含停辦學校資訊，請逕行下載檔案(如.xlsx/.ods/.csv檔)查詢；本表學校名稱之查詢清單，僅呈現存續學校名稱。"),
+                new OpenDataDefinition().BuildRootNode(36,DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司大學校院校務資料庫】之「學13.學生退學人數」、【教育部技職司技專校院校務資料庫】之「表4-19退學人數暨原因資料表」產出，並由【教育部統計處】彙整提供，以每年3月及10月統計前一學期資料為基準。")
             };
-          
+
             AddVersion("Current", current109DefinitionList);
+        
         }
     }
 }

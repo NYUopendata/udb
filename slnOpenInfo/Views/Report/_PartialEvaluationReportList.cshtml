@@ -1,0 +1,294 @@
+﻿
+@using OpenData.Models;
+@using OpenData.Models.ViewModel
+@using System.Configuration
+@model DetailReportListViewModel
+
+@{
+    bool StaticFile = Convert.ToBoolean(ConfigurationSettings.AppSettings["StaticFile"]);
+    string CurrentAcademicYear = ConfigurationSettings.AppSettings["CurrentAcademicYear"];
+}
+<div class="bordered-tab-contents ">
+    <div class="CustomizePanel-Heading">
+        <ul id="Query_Tab" class="nav nav-pills">
+            <li id="Moe" class="active">
+                <a data-toggle="pill" href="#Moe_List">一般大學(含宗教研修學院)</a>
+            </li>
+
+            <li id="Tech">
+                <a data-toggle="pill" href="#Tech_List">技專校院</a>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="tab-content">
+
+        <div id="Tech_List" class="tab-pane fade ">
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                    <thead>
+                        <tr>
+                            <th class="text-center">表冊名稱</th>
+                            @*<th class="text-center">收集時間</th>*@
+                            <th class="text-center">	.xlsx</th>
+                            <th class="text-center">.ods</th>
+                            <th class="text-center">.csv (UTF-8)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in Model.ReportList)
+                        {
+                            if (report.REPORT_ID.Contains("Tech"))
+                            {
+                                if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
+                                {
+                        <tr>
+                            <td>
+                                <a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>
+
+
+                                    @if (@report.LINE_WRAP == "Y")
+                                    {
+                                        @report.REPORT_NAME.Split('#')[0]
+                                        <br /> @report.REPORT_NAME.Split('#')[1]
+                                    }
+                                    else
+                                    {
+                                        @report.REPORT_NAME
+                                    }
+
+                                </a>
+                            </td>
+                            @*<td>@report.COLLECTION_TIME</td>*@
+                            @if (StaticFile)
+                            {
+                                var folderPath = report.DATA_UN_UPDATE == "Y" ? "/download/udata/static_file/un_update/" : "/download/udata/static_file/" + CurrentAcademicYear + "/";
+                                <!--NEW_xlsx    /download/udata/static_file/-->
+                                <td headers="xlsx" class="text-center">
+                                    <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                    </a>
+                                </td>
+
+                                <!--NEW_ods-->
+                                <td headers="ods" class="text-center">
+                                    <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                    </a>
+                                </td>
+
+                                <!--NEW_csv-->
+                                <td headers="csv" class="text-center">
+                                    <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                    </a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td headers="xlsx" class="text-center">
+                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                </td>
+                                <td headers="ods" class="text-center">
+                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                                </td>
+                                <td headers="csv" class="text-center">
+                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                                </td>
+                            }
+
+                        </tr>
+                                }
+                                else if (report.DEPLAY_ON_OPENDATA == "Test")
+                                {
+                                    if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                                    {
+                    <tr>
+                        <td><a href="@Url.Action("Index",  report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                        @*<td>@report.COLLECTION_TIME</td>*@
+                        @if (StaticFile)
+                        {
+                            var folderPath = report.DATA_UN_UPDATE == "Y" ? "/download/udata/static_file/un_update/" : "/download/udata/static_file/" + CurrentAcademicYear + "/";
+                            <!--NEW_xlsx    /download/udata/static_file/-->
+                            <td headers="xlsx" class="text-center">
+                                <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                </a>
+                            </td>
+
+                            <!--NEW_ods-->
+                            <td headers="ods" class="text-center">
+                                <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                </a>
+                            </td>
+
+                            <!--NEW_csv-->
+                            <td headers="csv" class="text-center">
+                                <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                </a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                            </td>
+                        }
+
+                    </tr>
+                                    }
+                                }
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Moe_List" class="tab-pane fade in active">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                    <thead>
+                        <tr>
+                            <th class="text-center">表冊名稱</th>
+                            @*<th class="text-center">收集時間</th>*@
+                            <th class="text-center">.xlsx</th>
+                            <th class="text-center">.ods</th>
+                            <th class="text-center">.csv (UTF-8)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var report in Model.ReportList)
+                        {
+                            if (!report.REPORT_ID.Contains("Tech"))
+                            {
+                                if (report.DEPLAY_ON_OPENDATA == "Current") //未登入顯示限制開放表冊
+                                {
+                        <tr>
+                            <td><a href="@Url.Action("Index", report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                            @*<td>@report.COLLECTION_TIME</td>*@
+                            @if (StaticFile)
+                            {
+                                var folderPath = report.DATA_UN_UPDATE == "Y" ? "/download/udata/static_file/un_update/" : "/download/udata/static_file/" + CurrentAcademicYear + "/";
+                                <!--NEW_xlsx    /download/udata/static_file/-->
+                                <td headers="xlsx" class="text-center">
+                                    <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                    </a>
+                                </td>
+
+                                <!--NEW_ods-->
+                                <td headers="ods" class="text-center">
+                                    <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                    </a>
+                                </td>
+
+                                <!--NEW_csv-->
+                                <td headers="csv" class="text-center">
+                                    <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
+                                        <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                    </a>
+                                </td>
+                            }
+                            else
+                            {
+                                <td headers="xlsx" class="text-center">
+                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                </td>
+                                <td headers="ods" class="text-center">
+                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                                </td>
+                                <td headers="csv" class="text-center">
+                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                                </td>
+                            }
+
+                        </tr>
+                                }
+                                else if (report.DEPLAY_ON_OPENDATA == "Test")
+                                {
+                                    if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
+                                    {
+                    <tr>
+                        <td><a href="@Url.Action("Index",  report.REPORT_ID)" , title=@report.REPORT_NAME.Replace(" ", "")>@report.REPORT_NAME</a></td>
+                        @*<td>@report.COLLECTION_TIME</td>*@
+                        @if (StaticFile)
+                        {
+                            var folderPath = report.DATA_UN_UPDATE == "Y" ? "/download/udata/static_file/un_update/" : "/download/udata/static_file/" + CurrentAcademicYear + "/";
+                            <!--NEW_xlsx    /download/udata/static_file/-->
+                            <td headers="xlsx" class="text-center">
+                                <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                </a>
+                            </td>
+
+                            <!--NEW_ods-->
+                            <td headers="ods" class="text-center">
+                                <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="[下載 匯出為ods檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                </a>
+                            </td>
+
+                            <!--NEW_csv-->
+                            <td headers="csv" class="text-center">
+                                <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="[下載 匯出為csv檔案格式]">
+                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                </a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td headers="xlsx" class="text-center">
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</button>
+                            </td>
+                            <td headers="ods" class="text-center">
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</button>
+                            </td>
+                            <td headers="csv" class="text-center">
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</button>
+                            </td>
+                        }
+
+                    </tr>
+                                    }
+                                }
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        $("#Query_Tab li").bind("click", (e) => {
+            if (e.currentTarget.id === "Moe") {
+                if ($("#Moe_List").hasClass("active")) {
+                    $("#Moe_List table tbody a").first().focus();
+                } else {
+                    setTimeout(() => { $("#Moe_List table tbody a").first().focus(); }, 200);
+                }
+            } else if (e.currentTarget.id === "Tech") {
+                if ($("#Tech_List").hasClass("active")) {
+                    $("#Tech_List table tbody a").first().focus();
+                } else {
+                    setTimeout(() => { $("#Tech_List table tbody a").first().focus(); }, 200);
+                }
+            }
+        });
+    });
+</script>

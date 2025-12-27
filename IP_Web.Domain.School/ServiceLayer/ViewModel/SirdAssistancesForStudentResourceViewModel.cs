@@ -1,4 +1,5 @@
-﻿using System;
+﻿using IP_Web.Service.ReportBase.Specifications;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 {
-    public class SirdAssistancesForStudentResourceViewModel
+    public class SirdAssistancesForStudentResourceViewModel: IHasUniversityId
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
@@ -46,7 +47,7 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
         /// 學校「自籌」補助學生相關助學措施之金額-住宿優惠
         /// </summary>
         [DisplayFormat(DataFormatString = "{0:0,0}")]
-        [Display(Name = "住宿優惠")]
+        [Display(Name = "校內住宿優惠")]
         public decimal ACCOMMODATION_OFFER { get; set; }
 
         /// <summary>

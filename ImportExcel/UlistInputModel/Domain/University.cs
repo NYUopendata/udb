@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Shared;
 using System;
@@ -59,16 +60,16 @@ namespace ImportExcel.UlistInputModel.Domain
             return new University(BuildType.FromString(buildType), UniversityType.FromString(universityType), id, externalId, name);
         }
         
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if(StatId==null)
-                errors.Add(ValidationResult.CreateNew(nameof(StatId), "統計處學校代碼不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(StatId), "統計處學校代碼不可空白"));
             errors.AddRange( StatId?.Validate());
             if (string.IsNullOrEmpty(ExternalId))
-                errors.Add(ValidationResult.CreateNew(nameof(ExternalId), "校庫學校代碼不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(ExternalId), "校庫學校代碼不可空白"));
             if (string.IsNullOrEmpty(ChtName))
-                errors.Add(ValidationResult.CreateNew(nameof(ChtName), "學校中文名稱不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(ChtName), "學校中文名稱不可空白"));
             return errors;
         }
 

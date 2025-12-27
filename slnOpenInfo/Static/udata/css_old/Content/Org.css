@@ -1,0 +1,128 @@
+/**,
+*:before,
+*:after {
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}*/
+
+/** {
+    margin: 0;
+    padding: 0;
+    border: 0 none;
+    position: relative;
+    -webkit-transition: all ease .4s;
+    transition: all ease .4s;
+}*/
+
+/*html,
+body {
+    width: 100%;
+    height: 100%;
+    background: white;
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 18px;
+}*/
+
+/*h1 {
+    color: #ccc;
+    text-align: center;
+    font-size: 1.8rem;
+    padding-top: 40px; 
+    text-shadow: rgba(0,0,0,0.6) 1px 0, rgba(0,0,0,0.6) 1px 0, rgba(0,0,0,0.6) 0 1px, rgba(0,0,0,0.6) 0 1px;
+}*/
+
+.OrgChart {
+    background: white;
+    margin: 20px;
+    width: 940px;
+    height: 300px;
+}
+
+/*第一層*/
+.OrgChart ul {
+    padding-top: 20px;
+    position: relative;
+}
+
+/*第二層*/
+.OrgChart li {
+    float: left; 
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 3px 0 3px;
+}
+
+/*連接線*/
+.OrgChart li::before, .OrgChart li::after{
+    content: '';
+    position: absolute; 
+    top: 0; 
+    right: 50%;
+    border-top: 1px solid black;
+    width: 50%; 
+    height: 20px;
+}
+
+.OrgChart li::after{
+    right: auto; 
+    left: 50%;
+    border-left: 1px solid black;
+}
+
+.OrgChart li:only-child::after, .OrgChart li:only-child::before {
+    content: '';
+    display: none;
+}
+
+.OrgChart li:only-child{ padding-top: 0;}
+.OrgChart li:first-child::before, .OrgChart li:last-child::after{
+    border: 0 none;
+}
+
+.OrgChart li:last-child::before{
+    border-right: 1px solid black;
+    border-radius: 0 5px 0 0;
+}
+
+.OrgChart li:first-child::after{
+    border-radius: 5px 0 0 0;
+}
+
+.OrgChart ul ul::before{
+    content: '';
+    position: absolute; 
+    top: 0; left: 50%;
+    border-left: 1px solid black;
+    width: 0; 
+    height: 20px;
+}
+
+/*每一個節點*/
+.OrgChart li a{
+    border: 1px solid black;
+    padding: 5px 10px;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: black;
+    font-family: "微軟正黑體", Arial;
+    font-size: 15px;
+    display: inline-block;
+    border-radius: 5px; /*外框四個角半徑*/
+}
+
+/*父和子-節點顏色*/
+.OrgChart li a:hover, .OrgChart li a:hover+ul li a {
+    background: orange;          /*背景顏色:橘色*/
+    color: #000;                 /*文字顏色:黑色*/
+    border: 1px solid #94a0b4;
+}
+
+/*父和子-線條顏色*/
+.OrgChart li a:hover+ul li::after, 
+.OrgChart li a:hover+ul li::before, 
+.OrgChart li a:hover+ul::before, 
+.OrgChart li a:hover+ul ul::before{
+    content: '';
+    border-color:  #94a0b4;
+}

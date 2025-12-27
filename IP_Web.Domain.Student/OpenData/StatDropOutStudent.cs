@@ -34,7 +34,7 @@ namespace IP_Web.Domain.Student.OpenData
             return x => x.ACTIVE.Equals("Y");
         }
 
-        public override Expression<Func<OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW obj)
+        public override Expression<Func<OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW, bool>> SearchFilters(OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW  obj)
         {
             return x => x.UNIVERSITY_ID == obj.UNIVERSITY_ID;
         }

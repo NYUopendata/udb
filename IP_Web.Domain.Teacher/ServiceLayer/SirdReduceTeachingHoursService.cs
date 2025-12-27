@@ -12,7 +12,7 @@ using IP_Web.Domain.Teacher.OpenData.Interface;
 using IP_Web.Domain.Teacher.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
-
+using IP_Web.Service.ReportBase.Specifications;
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
     public class SirdReduceTeachingHoursService : ReadOnlyReportService<SirdReduceTeachingHoursViewModel, OPENDATA_T_SIRD_REDUCE_TEACHING_HOURS_REPORT_VIEW>, ISirdReduceTeachingHoursService
@@ -20,6 +20,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdReduceTeachingHoursViewModel> _currentStateSpecification;
         public SirdReduceTeachingHoursService(
             ISirdReduceTeachingHours sirdReduceTeachingHours
              , IReportDisplayFormService reportDisplayFormService
@@ -28,6 +29,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdReduceTeachingHoursViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -91,7 +93,9 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<SirdReduceTeachingHoursViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,

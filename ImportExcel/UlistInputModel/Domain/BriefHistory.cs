@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using ImportExcel.Tool;
@@ -26,11 +28,11 @@ namespace ImportExcel.UlistInputModel.Domain
         public static BriefHistory FromString(string value)
             =>new BriefHistory(value); 
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if(string.IsNullOrEmpty(Value))
-                errors.Add(ValidationResult.CreateNew(nameof(BriefHistory), "簡史不可空白"));
+                errors.Add(ErrorResult.Validation(nameof(BriefHistory), "簡史不可空白"));
             if (!new ValidateTool(Value)
                 .HaveChinese()
                 .HaveEnglish()
@@ -41,7 +43,7 @@ namespace ImportExcel.UlistInputModel.Domain
                 .HaveLatin()
                 .Validate())
             {
-                errors.Add(ValidationResult.CreateNew(nameof(BriefHistory),"簡史含有其他不知名符號"));
+                errors.Add(ErrorResult.Validation(nameof(BriefHistory),"簡史含有其他不知名符號"));
             }
             return errors;
         }

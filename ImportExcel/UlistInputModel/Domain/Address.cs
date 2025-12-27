@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,21 +68,21 @@ namespace ImportExcel.UlistInputModel.Domain
                     .Select(y => y.Value).Any(y => y.Contains(Distinct));
         }
 
-        public  IEnumerable<ValidationResult> Validate()
+        public  IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(City))
-                errors.Add(ValidationResult.CreateNew(nameof(City), "縣市別代碼不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(City), "縣市別代碼不可為空"));
             if (string.IsNullOrEmpty(PostCode))
-                errors.Add(ValidationResult.CreateNew(nameof(PostCode), "郵遞區號不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(PostCode), "郵遞區號不可為空"));
             if (string.IsNullOrEmpty(Distinct))
-                errors.Add(ValidationResult.CreateNew(nameof(Distinct), "鄉、鎮、市、區"));
+                errors.Add(ErrorResult.Validation(nameof(Distinct), "鄉、鎮、市、區"));
             if (string.IsNullOrEmpty(Detail))
-                errors.Add(ValidationResult.CreateNew(nameof(Detail), "地址不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(Detail), "地址不可為空"));
             if (!IsAddressContainCity())
-                errors.Add(ValidationResult.CreateNew(nameof(Detail), "地址應包含正確縣市別"));
+                errors.Add(ErrorResult.Validation(nameof(Detail), "地址應包含正確縣市別"));
             if (!IsDistinctInCity())
-                errors.Add(ValidationResult.CreateNew(nameof(Detail), "縣市別未包含此第三行政區"));
+                errors.Add(ErrorResult.Validation(nameof(Detail), "縣市別未包含此第三行政區"));
             return errors;
         }
     }

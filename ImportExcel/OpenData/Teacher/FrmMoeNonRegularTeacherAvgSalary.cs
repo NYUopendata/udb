@@ -121,23 +121,32 @@ namespace ImportExcel.OpenData.Teacher
                     //編制外專任教授平均支給數額   編制外專任教授與公立學校支給數額相較之比率
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授平均支給數額"))
                         create.RegularProSalary = cellValue == "0" ? "無" : cellValue;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授與公立學校支給數額相較之比率%"))
+                        create.RegularProRatio = Percent.Parse(cellValue, false).Value == 0 ? "無" : Percent.Parse(cellValue, false).Value.ToString();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任教授與公立學校支給數額相較之比率"))
                         create.RegularProRatio = Percent.Parse(cellValue).Value == 0 ? "無" : Percent.Parse(cellValue).Value.ToString();
                     //編制外專任副教授平均支給數額  編制外專任副教授與公立學校支給數額相較之比率
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授平均支給數額"))
                         create.RegularApSalary = cellValue == "0" ? "無" : cellValue;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授與公立學校支給數額相較之比率%"))
+                        create.RegularApRatio = Percent.Parse(cellValue, false).Value == 0 ? "無" : Percent.Parse(cellValue, false).Value.ToString();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任副教授與公立學校支給數額相較之比率"))
                         create.RegularApRatio = Percent.Parse(cellValue).Value == 0 ? "無" : Percent.Parse(cellValue).Value.ToString();
                     //編制外專任助理教授平均支給數額 編制外專任助理教授與公立學校支給數額相較之比率
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授平均支給數額"))
                         create.RegularAsstProfSalary = cellValue == "0" ? "無" : cellValue;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授與公立學校支給數額相較之比率%"))
+                        create.RegularAsstProRatio = Percent.Parse(cellValue, false).Value == 0 ? "無" : Percent.Parse(cellValue, false).Value.ToString();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任助理教授與公立學校支給數額相較之比率"))
                         create.RegularAsstProRatio = Percent.Parse(cellValue).Value == 0 ? "無" : Percent.Parse(cellValue).Value.ToString();
                     //編制外專任講師平均支給數額   編制外專任講師與公立學校支給數額相較之比率
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師平均支給數額"))
                         create.RegularInstructorSalary = cellValue == "0" ? "無" : cellValue;
+                    if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師與公立學校支給數額相較之比率%"))
+                        create.RegularInstructorRatio = Percent.Parse(cellValue,false).Value == 0 ? "無" : Percent.Parse(cellValue, false).Value.ToString();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("專任講師與公立學校支給數額相較之比率"))
                         create.RegularInstructorRatio = Percent.Parse(cellValue).Value == 0 ? "無" : Percent.Parse(cellValue).Value.ToString();
+
                 }
 
                 #endregion Cell填值

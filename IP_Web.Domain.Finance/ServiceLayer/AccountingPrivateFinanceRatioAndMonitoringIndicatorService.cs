@@ -10,6 +10,7 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -18,6 +19,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel> _currentStateSpecification;
         public AccountingPrivateFinanceRatioAndMonitoringIndicatorService(
             IAccountingPrivateFinanceRatioAndMonitoringIndicator accountingPrivateFinanceRatioAndMonitoringIndicator
             , IReportDisplayFormService reportDisplayFormService
@@ -26,6 +28,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<AccountingPrivateFinanceRatioAndMonitoringIndicatorViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)

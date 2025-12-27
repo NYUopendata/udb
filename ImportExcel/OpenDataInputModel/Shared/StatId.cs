@@ -1,4 +1,7 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.Report;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +14,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
     {
         University, Department
     }
-    public class StatId : ValueObject
+    public class StatId : ValueObject, IValidate
     {
         public string Value { get; private set; }
 
@@ -30,11 +33,11 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public static StatId Department(string id)
             => new StatId(id, StatIdType.Department);
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Value))
-                errors.Add(ValidationResult.CreateNew(nameof(StatId), "Stat id must be has value"));
+                errors.Add(ErrorResult.Validation(nameof(StatId), "Stat id must be has value"));
             string pattern;
             switch (Type)
             {
@@ -50,10 +53,10 @@ namespace ImportExcel.OpenDataInputModel.Shared
             };
 
             if (string.IsNullOrEmpty(pattern))
-                errors.Add(ValidationResult.CreateNew(nameof(StatId), "Pattern cannot be null"));
+                errors.Add(ErrorResult.Validation(nameof(StatId), "Pattern cannot be null"));
 
             if (!Regex.IsMatch(Value, pattern))
-                errors.Add(ValidationResult.CreateNew(nameof(StatId), "StatId has wrong format"));
+                errors.Add(ErrorResult.Validation(nameof(StatId), $"{Type} StatId has wrong format"));
             return errors;
         }
 

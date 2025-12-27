@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,15 +9,16 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
 {
-    public class EmploymentCounselor:ValueObject
+    public class EmploymentCounselor:ReportRow
     {
         public Period Period { get; private set; }
         public UniversityInfo University { get; private set; }
         public EmploymentType Regular { get;private set; }
-
         public YesOrNo HaveLicense { get; private set; }
         public Count Counselist { get; private set; }
         public Count EmploymentCounselist { get; private set; }
+        public int RowIndex => throw new NotImplementedException();
+        public IEnumerable<IErrorResult> Errors => throw new NotImplementedException();
 
         protected EmploymentCounselor()
         {
@@ -45,6 +48,11 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdEmpoymentCounselor.Entity
             yield return HaveLicense.Value;
             yield return Counselist.Value;
             yield return EmploymentCounselist.Value;
+        }
+
+        public override void Validate()
+        {
+            throw new NotImplementedException();
         }
     }
 }

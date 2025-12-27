@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -53,12 +54,12 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
             return this;
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             string pattern = @"^[\dA-Za-z]+$";
             if (string.IsNullOrEmpty(Group) ==false&& Regex.IsMatch(Group, pattern))
-                result.Add(ValidationResult.CreateNew(nameof(Group), "學籍分組含有其他字元"));
+                result.Add(ErrorResult.Validation(nameof(Group), "學籍分組含有其他字元"));
             return result;
         }
 

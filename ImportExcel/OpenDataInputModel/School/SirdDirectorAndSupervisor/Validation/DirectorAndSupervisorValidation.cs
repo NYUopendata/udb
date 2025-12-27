@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,15 +10,15 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Valida
 {
     public class DirectorAndSupervisorValidation
     {
-        public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
-        private List<ValidationResult> _errors;
+        public IEnumerable<IErrorResult> Errors => _errors.AsReadOnly();
+        private List<IErrorResult> _errors;
 
         private DirectorAndSupervisor _entity;
 
         public DirectorAndSupervisorValidation(DirectorAndSupervisor entity)
         {
             _entity = entity;
-            _errors = new List<ValidationResult>();
+            _errors = new List<IErrorResult>();
         }
 
         public bool Validate()
@@ -27,7 +28,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Valida
             {
                 var message = $"姓名：{_entity.Name},類別：{_entity.JobTitle},學校代碼：{_entity.UniversityId},學校名稱:{_entity.UniversityName},學校財團法人名稱：{"空白"}";
                 Console.WriteLine(message);
-                _errors.Add(ValidationResult.CreateNew(nameof(_entity.CorporateName), message));
+                _errors.Add(ErrorResult.Validation(nameof(_entity.CorporateName), message));
             }
             if (string.IsNullOrEmpty(_entity.Gender))
                 Console.WriteLine($"姓名：{_entity.Name},類別：{_entity.JobTitle},學校代碼：{_entity.UniversityId},學校名稱:{_entity.UniversityName},性別：{"空白"}");
@@ -49,7 +50,7 @@ namespace ImportExcel.OpenDataInputModel.School.SirdDirectorAndSupervisor.Valida
                         $"本屆任期迄日：{_entity.EndDate},本屆任期迄日超過現在日期4年後以上");
                 bool TodayIsBetweenBeginDateAndEndDate = false;
                 if (validateTime > beginDate)
-                    if (validateTime < endDate)
+                    if (validateTime <= endDate)
                         TodayIsBetweenBeginDateAndEndDate = true;
                 if (!TodayIsBetweenBeginDateAndEndDate)
                     Console.WriteLine($"姓名：{_entity.Name},類別：{_entity.JobTitle},學校代碼：{_entity.UniversityId},學校名稱:{_entity.UniversityName},本屆任期起日{_entity.BeginDate}," +

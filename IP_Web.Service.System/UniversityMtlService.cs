@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.Helper.Result;
+using Infrastructure.Helper.Eunm;
 
 namespace IP_Web.Service.System
 {
@@ -26,32 +27,32 @@ namespace IP_Web.Service.System
 
         public List<UniversityMtlViewModel> GetPrivateUniversityList()
         {
-            return GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
+            return GetUniversityList().Where(x => x.BUILD_TYPE.Equals(BuildType.Private.DisplayName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public List<UniversityMtlViewModel> GetPrivateCurrentUniversityList()
         {
-            return GetCurrentUniversityList().Where(x => x.BUILD_TYPE.Equals("Private")).ToList();
+            return GetCurrentUniversityList().Where(x => x.BUILD_TYPE.Equals(BuildType.Private.DisplayName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public List<UniversityMtlViewModel> GetPublicUniversityList()
         {
-            var query = GetUniversityList().Where(x => x.BUILD_TYPE.Equals("Public") && !x.UNIVERSITY_TYPE.Equals("Air") && !x.UNIVERSITY_CHT_NAME.Contains("市立"));
+            var query = GetUniversityList().Where(x => x.BUILD_TYPE.Equals(BuildType.Public.DisplayName, StringComparison.OrdinalIgnoreCase) && !x.UNIVERSITY_TYPE.Equals("Air", StringComparison.OrdinalIgnoreCase) && !x.UNIVERSITY_CHT_NAME.Contains("市立"));
             return query.ToList();
         }
 
         public List<UniversityMtlViewModel> GetCurrentUniversityList()
         {
-            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-            var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+            var allowedUniversityType = new[] { UniversityType.Regular.DisplayName, UniversityType.Religious.DisplayName, UniversityType.Tech.DisplayName };
+            var query = GetAll(x => x.ACTIVE.Equals("Y", StringComparison.OrdinalIgnoreCase) && x.UNIVERSITY_STATE.Equals("Current", StringComparison.OrdinalIgnoreCase) && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
                 .OrderBy(x => x.STAT_UNIVERSITY_ID);
             return query.ToList();
         }
 
         public List<UniversityMtlViewModel> GetUniversityList()
         {
-            var allowedUniversityType = new[] { "Reg", "Rel", "Tech" };
-            var query = GetAll(x => x.ACTIVE.Equals("Y") && x.UNIVERSITY_STATE.Equals("Current") || x.UNIVERSITY_STATE.Equals("Close") && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
+            var allowedUniversityType = new[] { UniversityType.Regular.DisplayName, UniversityType.Religious.DisplayName, UniversityType.Tech.DisplayName };
+            var query = GetAll(x => x.ACTIVE.Equals("Y", StringComparison.OrdinalIgnoreCase) && x.UNIVERSITY_STATE.Equals("Current", StringComparison.OrdinalIgnoreCase) || x.UNIVERSITY_STATE.Equals("Close", StringComparison.OrdinalIgnoreCase) && allowedUniversityType.Contains(x.UNIVERSITY_TYPE))
                 .OrderBy(x => x.STAT_UNIVERSITY_ID);
             return query.ToList();
         }

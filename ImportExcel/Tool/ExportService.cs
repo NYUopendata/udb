@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Shared;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -46,11 +47,11 @@ namespace ImportExcel.Tool
                     ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value==null?" ":value.ToString());
                     dataColumnIndex++;
                 }
-                string message = entity.Errors.Select(x => x.Message).Aggregate((current, next) => $"{current}，{next}");
+                string message = entity.Errors.Select(x => x.Description).Aggregate((current, next) => $"{current}，{next}");
                 ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(message);
                 dataRowIndex++;
             }
-            FileStream file = new FileStream($@"e:\{fileName}.xlsx", FileMode.Create);//產生檔案
+            FileStream file = new FileStream($@"D:\e\{fileName}.xlsx", FileMode.Create);//產生檔案
             wb.Write(file);
             file.Close();
         }

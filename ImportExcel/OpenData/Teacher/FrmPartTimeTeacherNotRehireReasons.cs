@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreatePartTimeTeacherNotRehireReasonCommand> commands)
         {
-            var report = PartTimeTeacherNotRehireReasonReport.CreateNew(base.DataSource, IPEntities.GetSysDateTime());
+            var report = PartTimeTeacherNotRehireReasonReport.CreateNew(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreatePartTimeTeacherNotRehireReasonCommandHandler(_universityQuery);

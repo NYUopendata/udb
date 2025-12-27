@@ -34,7 +34,7 @@ namespace StatTeacherReport.UnitTests
 
             var errors = age.Validate();
             Assert.True(errors.Count() == 1);
-            Assert.Contains(errors, x => x.Message == "年齡組不可為空");
+            Assert.Contains(errors, x => x.Description == "年齡組不可為空");
         }
 
         [Fact]
@@ -45,7 +45,7 @@ namespace StatTeacherReport.UnitTests
 
             var errors = age.Validate();
             Assert.True(errors.Count() ==1);
-            Assert.Contains(errors, x => x.Message == "年齡組無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "年齡組無法轉換為正確代碼");
         }
     }
 }

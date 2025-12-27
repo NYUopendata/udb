@@ -5,10 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class StatSuspendStudentViewModel: AbstractViewModel
+    public class StatSuspendStudentViewModel: AbstractViewModel, IHasUniversityId
+
     {
         [ColumnSequence(1)]
         [Display(Name = "學年度")]
@@ -135,7 +137,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 		/// <summary>
 		/// 學期內新辦理休學人數-因論文
 		/// </summary>
-		[Display(Name = "因論文")]
+		[Display(Name = "因論文撰寫")]
         [ColumnSequence(22)]
         public string DISSERTATION { get; set; }
 
