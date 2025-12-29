@@ -307,24 +307,6 @@
     <Compile Include="FrmInputBaseForm.Designer.cs">
       <DependentUpon>FrmInputBaseForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19Det.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19Det.Designer.cs">
-      <DependentUpon>FrmRptResearch19Det.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19Transfer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19Transfer.Designer.cs">
-      <DependentUpon>FrmRptResearch19Transfer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmAdjuntTeacherHiringStatistics.Designer.cs">
-      <DependentUpon>FrmAdjuntTeacherHiringStatistics.cs</DependentUpon>
-    </Compile>
     <Compile Include="Infrastructure\OpendataContext.cs" />
     <Compile Include="Infrastructure\UlistContext.cs" />
     <Compile Include="Kernal\Error\ErrorCollection.cs" />
@@ -1068,65 +1050,11 @@
     <Compile Include="OpenData\Student\FrmSirdJointDualDegreeStudentsStatistics.Designer.cs">
       <DependentUpon>FrmSirdJointDualDegreeStudentsStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\School\FrmAvgMonthlyExpensesOfAssistant.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmAvgMonthlyExpensesOfAssistant.Designer.cs">
-      <DependentUpon>FrmAvgMonthlyExpensesOfAssistant.cs</DependentUpon>
-    </Compile>
     <Compile Include="FrmChartResearch6.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmChartResearch6.Designer.cs">
       <DependentUpon>FrmChartResearch6.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmCompulsoryCourseCredits.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmCompulsoryCourseCredits.Designer.cs">
-      <DependentUpon>FrmCompulsoryCourseCredits.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmCoursesTaughtInEnglish.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmCoursesTaughtInEnglish.Designer.cs">
-      <DependentUpon>FrmCoursesTaughtInEnglish.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmDepartmentRequirementForGraduations.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmDepartmentRequirementForGraduations.Designer.cs">
-      <DependentUpon>FrmDepartmentRequirementForGraduations.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmForeignLanguageTeacherAndStudent.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmForeignLanguageTeacherAndStudent.Designer.cs">
-      <DependentUpon>FrmForeignLanguageTeacherAndStudent.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmGraduateCreditStructure.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmGraduateCreditStructure.Designer.cs">
-      <DependentUpon>FrmGraduateCreditStructure.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmMonthlyOfQuotasForSpecialPersonnel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmMonthlyOfQuotasForSpecialPersonnel.Designer.cs">
-      <DependentUpon>FrmMonthlyOfQuotasForSpecialPersonnel.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmPartTimeAssistantAndExpenditure.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmPartTimeAssistantAndExpenditure.Designer.cs">
-      <DependentUpon>FrmPartTimeAssistantAndExpenditure.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmPartTimeAssistantExpenditureSourece.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmPartTimeAssistantExpenditureSourece.Designer.cs">
-      <DependentUpon>FrmPartTimeAssistantExpenditureSourece.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmQuery1.cs">
       <SubType>Form</SubType>
@@ -1378,60 +1306,6 @@
     <Compile Include="Ulist\FrmQueryBook.Designer.cs">
       <DependentUpon>FrmQueryBook.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\Teacher\FrmReasonsToNotRehireAdjunctTeacher.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmReasonsToNotRehireAdjunctTeacher.Designer.cs">
-      <DependentUpon>FrmReasonsToNotRehireAdjunctTeacher.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRequirementForGraduations.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRequirementForGraduations.Designer.cs">
-      <DependentUpon>FrmRequirementForGraduations.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmResearchSeminarStat.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmResearchSeminarStat.Designer.cs">
-      <DependentUpon>FrmResearchSeminarStat.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptEmploymentCounselor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptEmploymentCounselor.Designer.cs">
-      <DependentUpon>FrmRptEmploymentCounselor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Financial\FrmRptFinancial1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Financial\FrmRptFinancial1.Designer.cs">
-      <DependentUpon>FrmRptFinancial1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Financial\FrmRptFinancial8.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Financial\FrmRptFinancial8.Designer.cs">
-      <DependentUpon>FrmRptFinancial8.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob1.Designer.cs">
-      <DependentUpon>FrmRptJob1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob2.Designer.cs">
-      <DependentUpon>FrmRptJob2.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob4Transfer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptJob4Transfer.Designer.cs">
-      <DependentUpon>FrmRptJob4Transfer.cs</DependentUpon>
-    </Compile>
     <Compile Include="Ulist\FrmQueryBookByGemBox.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1443,132 +1317,6 @@
     </Compile>
     <Compile Include="Ulist\FrmRptQueryImport.Designer.cs">
       <DependentUpon>FrmRptQueryImport.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch10.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch10.Designer.cs">
-      <DependentUpon>FrmRptResearch10.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch11.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch11.Designer.cs">
-      <DependentUpon>FrmRptResearch11.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch12.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch12.Designer.cs">
-      <DependentUpon>FrmRptResearch12.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch13.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch13.Designer.cs">
-      <DependentUpon>FrmRptResearch13.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch14.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch14.Designer.cs">
-      <DependentUpon>FrmRptResearch14.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch15.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch15.Designer.cs">
-      <DependentUpon>FrmRptResearch15.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch16.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch16.Designer.cs">
-      <DependentUpon>FrmRptResearch16.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch17.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch17.Designer.cs">
-      <DependentUpon>FrmRptResearch17.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch18.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch18.Designer.cs">
-      <DependentUpon>FrmRptResearch18.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch19.Designer.cs">
-      <DependentUpon>FrmRptResearch19.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch2.Designer.cs">
-      <DependentUpon>FrmRptResearch2.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch20.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch20.Designer.cs">
-      <DependentUpon>FrmRptResearch20.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch3.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch3.Designer.cs">
-      <DependentUpon>FrmRptResearch3.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch4.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch4.Designer.cs">
-      <DependentUpon>FrmRptResearch4.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch5.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch5.Designer.cs">
-      <DependentUpon>FrmRptResearch5.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch6.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch6.Designer.cs">
-      <DependentUpon>FrmRptResearch6.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch7.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch7.Designer.cs">
-      <DependentUpon>FrmRptResearch7.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch8.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch8.Designer.cs">
-      <DependentUpon>FrmRptResearch8.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch9.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearch9.Designer.cs">
-      <DependentUpon>FrmRptResearch9.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearchAuthorization.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearchAuthorization.Designer.cs">
-      <DependentUpon>FrmRptResearchAuthorization.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearchImport.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Research\FrmRptResearchImport.Designer.cs">
-      <DependentUpon>FrmRptResearchImport.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmRptS10SumView.cs">
       <SubType>Form</SubType>
@@ -1648,12 +1396,6 @@
     <Compile Include="FrmRptS22SumView.Designer.cs">
       <DependentUpon>FrmRptS22SumView.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\Student\FrmRptAboriginalStudentStatView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptAboriginalStudentStatView.Designer.cs">
-      <DependentUpon>FrmRptAboriginalStudentStatView.cs</DependentUpon>
-    </Compile>
     <Compile Include="FrmRptS2SumView.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1665,12 +1407,6 @@
     </Compile>
     <Compile Include="FrmRptS4SumView.Designer.cs">
       <DependentUpon>FrmRptS4SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptForeignStudentStatView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptForeignStudentStatView.Designer.cs">
-      <DependentUpon>FrmRptForeignStudentStatView.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmRptS8SumView.cs">
       <SubType>Form</SubType>
@@ -1684,275 +1420,11 @@
     <Compile Include="FrmRptS9SumView.Designer.cs">
       <DependentUpon>FrmRptS9SumView.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool1.Designer.cs">
-      <DependentUpon>FrmRptSchool1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool10.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool10.Designer.cs">
-      <DependentUpon>FrmRptSchool10.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool2.Designer.cs">
-      <DependentUpon>FrmRptSchool2.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool3.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool3.Designer.cs">
-      <DependentUpon>FrmRptSchool3.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool4.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool4.Designer.cs">
-      <DependentUpon>FrmRptSchool4.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool5.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool5.Designer.cs">
-      <DependentUpon>FrmRptSchool5.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool6.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool6.Designer.cs">
-      <DependentUpon>FrmRptSchool6.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool7.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool7.Designer.cs">
-      <DependentUpon>FrmRptSchool7.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool8.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool8.Designer.cs">
-      <DependentUpon>FrmRptSchool8.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool9.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmRptSchool9.Designer.cs">
-      <DependentUpon>FrmRptSchool9.cs</DependentUpon>
-    </Compile>
     <Compile Include="FrmRptSecondmentSumView.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmRptSecondmentSumView.Designer.cs">
       <DependentUpon>FrmRptSecondmentSumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent10.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent10.Designer.cs">
-      <DependentUpon>FrmRptStudent10.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent11.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent11.Designer.cs">
-      <DependentUpon>FrmRptStudent11.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent12.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent12.Designer.cs">
-      <DependentUpon>FrmRptStudent12.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent13.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent13.Designer.cs">
-      <DependentUpon>FrmRptStudent13.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-1.Designer.cs">
-      <DependentUpon>FrmRptStudent14-1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-2.Designer.cs">
-      <DependentUpon>FrmRptStudent14-2.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-3.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent14-3.Designer.cs">
-      <DependentUpon>FrmRptStudent14-3.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent15.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent15.Designer.cs">
-      <DependentUpon>FrmRptStudent15.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent18.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent18.Designer.cs">
-      <DependentUpon>FrmRptStudent18.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent19.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent19.Designer.cs">
-      <DependentUpon>FrmRptStudent19.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent2.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent2.Designer.cs">
-      <DependentUpon>FrmRptStudent2.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent16.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent16.Designer.cs">
-      <DependentUpon>FrmRptStudent16.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent20.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent20.Designer.cs">
-      <DependentUpon>FrmRptStudent20.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent21.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent21.Designer.cs">
-      <DependentUpon>FrmRptStudent21.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent21Det.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent21Det.Designer.cs">
-      <DependentUpon>FrmRptStudent21Det.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent3.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent3.Designer.cs">
-      <DependentUpon>FrmRptStudent3.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent4.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent4.Designer.cs">
-      <DependentUpon>FrmRptStudent4.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent5.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent5.Designer.cs">
-      <DependentUpon>FrmRptStudent5.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent6.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent6.Designer.cs">
-      <DependentUpon>FrmRptStudent6.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent7.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent7.Designer.cs">
-      <DependentUpon>FrmRptStudent7.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent8.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent8.Designer.cs">
-      <DependentUpon>FrmRptStudent8.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent8Det.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent8Det.Designer.cs">
-      <DependentUpon>FrmRptStudent8Det.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent9.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent9.Designer.cs">
-      <DependentUpon>FrmRptStudent9.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudentIdentityStatImport.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudentIdentityStatImport.Designer.cs">
-      <DependentUpon>FrmRptStudentIdentityStatImport.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudetnt14.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudetnt14.Designer.cs">
-      <DependentUpon>FrmRptStudetnt14.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmRptStudent1.Designer.cs">
-      <DependentUpon>FrmRptStudent1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT1SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT1SumView.Designer.cs">
-      <DependentUpon>FrmRptT1SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT1WorkStstusSumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT1WorkStstusSumView.Designer.cs">
-      <DependentUpon>FrmRptT1WorkStstusSumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT3SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptT3SumView.Designer.cs">
-      <DependentUpon>FrmRptT3SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacher1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacher1.Designer.cs">
-      <DependentUpon>FrmRptTeacher1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacher4.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacher4.Designer.cs">
-      <DependentUpon>FrmRptTeacher4.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherAgeSumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherAgeSumView.Designer.cs">
-      <DependentUpon>FrmRptTeacherAgeSumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherResearchSponsor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherResearchSponsor.Designer.cs">
-      <DependentUpon>FrmRptTeacherResearchSponsor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherTypeSumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Teacher\FrmRptTeacherTypeSumView.Designer.cs">
-      <DependentUpon>FrmRptTeacherTypeSumView.cs</DependentUpon>
     </Compile>
     <Compile Include="Ulist\FrmRptUlistTeacherExpertiseDifferent.cs">
       <SubType>Form</SubType>
@@ -1972,29 +1444,11 @@
     <Compile Include="FrmS1_SUM_VIEW.Designer.cs">
       <DependentUpon>FrmS1_SUM_VIEW.cs</DependentUpon>
     </Compile>
-    <Compile Include="HEIP\School\FrmSirdGenderEquityEducationCommittee.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmSirdGenderEquityEducationCommittee.Designer.cs">
-      <DependentUpon>FrmSirdGenderEquityEducationCommittee.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmStipendImpleMentationEffect.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmStipendImpleMentationEffect.Designer.cs">
-      <DependentUpon>FrmStipendImpleMentationEffect.cs</DependentUpon>
-    </Compile>
     <Compile Include="Ulist\FrmStringLevenshteinDistance.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Ulist\FrmStringLevenshteinDistance.Designer.cs">
       <DependentUpon>FrmStringLevenshteinDistance.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmStudentParticipateResult.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\Student\FrmStudentParticipateResult.Designer.cs">
-      <DependentUpon>FrmStudentParticipateResult.cs</DependentUpon>
     </Compile>
     <Compile Include="FrmT1TeachHourSumView.cs">
       <SubType>Form</SubType>
@@ -2013,12 +1467,6 @@
     </Compile>
     <Compile Include="Ulist\FrmTeacherQuery.Designer.cs">
       <DependentUpon>FrmTeacherQuery.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HEIP\School\FrmUniversityFundsManagmentCommittee.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HEIP\School\FrmUniversityFundsManagmentCommittee.Designer.cs">
-      <DependentUpon>FrmUniversityFundsManagmentCommittee.cs</DependentUpon>
     </Compile>
     <Compile Include="GenderCombo.cs" />
     <Compile Include="GradeCombo.cs" />
@@ -2073,84 +1521,6 @@
     <EmbeddedResource Include="FrmQuery1.resx">
       <DependentUpon>FrmQuery1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptEmploymentCounselor.resx">
-      <DependentUpon>FrmRptEmploymentCounselor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Financial\FrmRptFinancial1.resx">
-      <DependentUpon>FrmRptFinancial1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Financial\FrmRptFinancial8.resx">
-      <DependentUpon>FrmRptFinancial8.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptJob1.resx">
-      <DependentUpon>FrmRptJob1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptJob2.resx">
-      <DependentUpon>FrmRptJob2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptJob4Transfer.resx">
-      <DependentUpon>FrmRptJob4Transfer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch10.resx">
-      <DependentUpon>FrmRptResearch10.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch11.resx">
-      <DependentUpon>FrmRptResearch11.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch12.resx">
-      <DependentUpon>FrmRptResearch12.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch13.resx">
-      <DependentUpon>FrmRptResearch13.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch14.resx">
-      <DependentUpon>FrmRptResearch14.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch15.resx">
-      <DependentUpon>FrmRptResearch15.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch16.resx">
-      <DependentUpon>FrmRptResearch16.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch17.resx">
-      <DependentUpon>FrmRptResearch17.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch18.resx">
-      <DependentUpon>FrmRptResearch18.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch19.resx">
-      <DependentUpon>FrmRptResearch19.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch2.resx">
-      <DependentUpon>FrmRptResearch2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch20.resx">
-      <DependentUpon>FrmRptResearch20.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch4.resx">
-      <DependentUpon>FrmRptResearch4.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch5.resx">
-      <DependentUpon>FrmRptResearch5.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch6.resx">
-      <DependentUpon>FrmRptResearch6.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch7.resx">
-      <DependentUpon>FrmRptResearch7.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch8.resx">
-      <DependentUpon>FrmRptResearch8.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearch9.resx">
-      <DependentUpon>FrmRptResearch9.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearchAuthorization.resx">
-      <DependentUpon>FrmRptResearchAuthorization.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Research\FrmRptResearchImport.resx">
-      <DependentUpon>FrmRptResearchImport.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmRptS10SumView.resx">
       <DependentUpon>FrmRptS10SumView.cs</DependentUpon>
     </EmbeddedResource>
@@ -2193,14 +1563,8 @@
     <EmbeddedResource Include="FrmRptS2SumView.resx">
       <DependentUpon>FrmRptS2SumView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptAboriginalStudentStatView.resx">
-      <DependentUpon>FrmRptAboriginalStudentStatView.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmRptS4SumView.resx">
       <DependentUpon>FrmRptS4SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptForeignStudentStatView.resx">
-      <DependentUpon>FrmRptForeignStudentStatView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmRptS8SumView.resx">
       <DependentUpon>FrmRptS8SumView.cs</DependentUpon>
@@ -2208,131 +1572,8 @@
     <EmbeddedResource Include="FrmRptS9SumView.resx">
       <DependentUpon>FrmRptS9SumView.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool1.resx">
-      <DependentUpon>FrmRptSchool1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool10.resx">
-      <DependentUpon>FrmRptSchool10.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool2.resx">
-      <DependentUpon>FrmRptSchool2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool3.resx">
-      <DependentUpon>FrmRptSchool3.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool4.resx">
-      <DependentUpon>FrmRptSchool4.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool5.resx">
-      <DependentUpon>FrmRptSchool5.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool6.resx">
-      <DependentUpon>FrmRptSchool6.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool7.resx">
-      <DependentUpon>FrmRptSchool7.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool8.resx">
-      <DependentUpon>FrmRptSchool8.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\School\FrmRptSchool9.resx">
-      <DependentUpon>FrmRptSchool9.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmRptSecondmentSumView.resx">
       <DependentUpon>FrmRptSecondmentSumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent10.resx">
-      <DependentUpon>FrmRptStudent10.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent11.resx">
-      <DependentUpon>FrmRptStudent11.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent12.resx">
-      <DependentUpon>FrmRptStudent12.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent13.resx">
-      <DependentUpon>FrmRptStudent13.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent14-1.resx">
-      <DependentUpon>FrmRptStudent14-1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent14-2.resx">
-      <DependentUpon>FrmRptStudent14-2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent15.resx">
-      <DependentUpon>FrmRptStudent15.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent16.resx">
-      <DependentUpon>FrmRptStudent16.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent18.resx">
-      <DependentUpon>FrmRptStudent18.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent2.resx">
-      <DependentUpon>FrmRptStudent2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent20.resx">
-      <DependentUpon>FrmRptStudent20.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent21.resx">
-      <DependentUpon>FrmRptStudent21.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent21Det.resx">
-      <DependentUpon>FrmRptStudent21Det.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent3.resx">
-      <DependentUpon>FrmRptStudent3.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent4.resx">
-      <DependentUpon>FrmRptStudent4.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent5.resx">
-      <DependentUpon>FrmRptStudent5.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent6.resx">
-      <DependentUpon>FrmRptStudent6.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent7.resx">
-      <DependentUpon>FrmRptStudent7.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent8.resx">
-      <DependentUpon>FrmRptStudent8.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent8Det.resx">
-      <DependentUpon>FrmRptStudent8Det.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent9.resx">
-      <DependentUpon>FrmRptStudent9.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudetnt14.resx">
-      <DependentUpon>FrmRptStudetnt14.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Student\FrmRptStudent1.resx">
-      <DependentUpon>FrmRptStudent1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptT1SumView.resx">
-      <DependentUpon>FrmRptT1SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptT1WorkStstusSumView.resx">
-      <DependentUpon>FrmRptT1WorkStstusSumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptT3SumView.resx">
-      <DependentUpon>FrmRptT3SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptTeacher1.resx">
-      <DependentUpon>FrmRptTeacher1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptTeacher4.resx">
-      <DependentUpon>FrmRptTeacher4.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptTeacherAgeSumView.resx">
-      <DependentUpon>FrmRptTeacherAgeSumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptTeacherResearchSponsor.resx">
-      <DependentUpon>FrmRptTeacherResearchSponsor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HEIP\Teacher\FrmRptTeacherTypeSumView.resx">
-      <DependentUpon>FrmRptTeacherTypeSumView.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmRptUniversityDepartmentStat.resx">
       <DependentUpon>FrmRptUniversityDepartmentStat.cs</DependentUpon>
