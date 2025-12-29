@@ -48,7 +48,7 @@ namespace ImportExcel
                             switch (aryAgent[i].ToUpper())
                             {
                                 case Procedure.Heip_Rpt_Student14Agent:
-                                    Application.Run(new FrmRptStudetnt14(strMode));
+                                    Application.Run(new FrmRptQueryImport(strMode));
                                     break;
                             }
                         }
