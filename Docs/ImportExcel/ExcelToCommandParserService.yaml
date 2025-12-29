@@ -1,9 +1,11 @@
+version: 1.1.0
+
 domain_service:
   name: ExcelToCommandParserService
   interface: IExcelToCommandParser
   responsibility:
     - Parse flat Excel row data into strongly-typed command objects
-    - Map column values to properties by header name or attribute
+    - Map column values to properties by header name or HeaderAttribute
     - Perform type conversion without application-layer dependency
 
 interface:
@@ -44,13 +46,17 @@ conversion:
   behavior:
     - trim_quotes: true
     - trim_whitespace: true
-    - null_on_missing_header: true
+    - missing_header: skip_property (property remains default/null)
+    - empty_value:
+        value_type: default(T)
+        reference_type: ""
+    - type_mismatch: throw FormatException (message contains value and target type)
 
 design_constraints:
   - Domain service must be stateless
   - No dependency on infrastructure or Excel libraries
   - Expression Tree used to avoid reflection-based setters
-  - Fail-fast avoided; missing columns are ignored
+  - Missing columns ignored; only mapped properties bound
 
 usage_context:
   layer: Domain
