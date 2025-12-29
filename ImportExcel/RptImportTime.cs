@@ -301,7 +301,7 @@ namespace ImportExcel
                     break;
 
                 case "StudbStudentStatistics":
-                    FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics();
+                    FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics(_period,_university,_sysSequence);
                     StudbStudentStatistics.ProcessSummary();
                     break;
 

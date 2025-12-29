@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Base;
 using ImportExcel.OpenDataInputModel.Student.StudbStudentStatistics;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.System.Interface;
 using System.Collections.Generic;
@@ -16,12 +17,6 @@ namespace ImportExcel.OpenData.Student
         {
             InitializeComponent();
         }
-
-        public FrmStudbStudentStatistics()
-        {
-            InitializeComponent();
-        }
-
         public override void Execute(IEnumerable<CreateStudbStudentStatisticsCommand> commands)
         {
             var report = new StudbStudentStatisticsReport(dataSource, IPEntities.GetSysDateTime());

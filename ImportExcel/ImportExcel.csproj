@@ -726,7 +726,6 @@
     <Compile Include="OpenDataInputModel\Student\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
-    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeacherAndRate.cs" />
