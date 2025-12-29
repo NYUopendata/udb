@@ -1,5 +1,7 @@
-
 specTransformer:
+  version: 1.0.0
+  schema: https://speckit.ai/schema/transformer/v1
+
   purpose: >
     Transform arbitrary inputs into domain-level YAML specifications.
     Output must serve as source-of-truth for code generation, refactoring, and traceability.
@@ -25,7 +27,8 @@ specTransformer:
   errorPolicy:
     onMissingSemanticIntent: infer-minimally and mark as [inferred]
     onStructuralConflict: flatten and separate by schema priority
-    onUnresolvableConflict: emit failure with code: schema-violation
+    onUnresolvableConflict: 
+      emit failure with code : schema-violation
 
   fallbackPolicy:
     onInsufficientInput:
