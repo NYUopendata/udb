@@ -50,16 +50,30 @@ namespace ImportExcel.OpenDataInputModel.Shared.Services
                 }
 
                 var trimmed = rawValue.Trim('"').Trim();
+
+                // 空值：給預設值（值型別為 default，參考型別給空字串）
+                if (string.IsNullOrEmpty(trimmed))
+                {
+                    object defaultValue = property.PropertyType.IsValueType
+                        ? Activator.CreateInstance(property.PropertyType)
+                        : string.Empty;
+                    bindings.Add(Expression.Bind(property, Expression.Constant(defaultValue, property.PropertyType)));
+                    continue;
+                }
+
+                var converter = TypeDescriptor.GetConverter(property.PropertyType);
                 try
                 {
-                    var converter = TypeDescriptor.GetConverter(property.PropertyType);
                     var converted = converter.ConvertFrom(trimmed);
+                    if (converted == null)
+                    {
+                        throw new FormatException($"Cannot convert value '{trimmed}' to {property.PropertyType.Name}");
+                    }
                     bindings.Add(Expression.Bind(property, Expression.Constant(converted, property.PropertyType)));
                 }
-                catch
+                catch (Exception ex) when (!(ex is FormatException))
                 {
-                    // ignore conversion errors to avoid fail-fast
-                    continue;
+                    throw new FormatException($"Cannot convert value '{trimmed}' to {property.PropertyType.Name}", ex);
                 }
             }
 
