@@ -1,0 +1,206 @@
+domain:
+  entities:
+    - name: Cycle
+      description: Cycle window with start, end, and sequence identifiers.
+      type: value_object
+      source: explicit
+      properties:
+        - name: Start
+          description: Cycle start value.
+          type: int
+          source: explicit
+        - name: End
+          description: Cycle end value.
+          type: int
+          source: explicit
+        - name: Seq
+          description: Cycle sequence indicator.
+          type: int
+          source: explicit
+    - name: EvaluationItem
+      description: Evaluation category/value pair.
+      type: value_object
+      source: explicit
+      properties:
+        - name: Name
+          description: Evaluation item name.
+          type: string
+          source: explicit
+        - name: Value
+          description: Evaluation item value.
+          type: string
+          source: explicit
+    - name: InstituionalEvaluation
+      description: Institutional evaluation entry binding university, cycle, and item value.
+      type: value_object
+      source: explicit
+      properties:
+        - name: University
+          description: University identifier/value object.
+          type: UniversityInfo
+          source: explicit
+        - name: Name
+          description: University name label stored with the evaluation row.
+          type: string
+          source: explicit
+        - name: Cycle
+          description: Cycle defining start/end and sequence.
+          type: Cycle
+          source: explicit
+        - name: Item
+          description: Evaluation item with name/value.
+          type: EvaluationItem
+          source: explicit
+    - name: InstituionalEvaluationRows
+      description: Report row wrapper for institutional evaluation entries.
+      type: report_row
+      source: explicit
+    - name: InstituionalEvaluationReport
+      description: Report aggregate holding institutional evaluation rows and metadata.
+      type: report
+      source: explicit
+      properties:
+        - name: DataSource
+          description: Report data source identifier passed to persistence.
+          type: string
+          source: explicit
+        - name: TrxDate
+          description: Transaction date string set at report creation.
+          type: string
+          source: explicit
+        - name: Rows
+          description: Collection of institutional evaluation rows.
+          type: collection<InstituionalEvaluationRows>
+          source: explicit
+interface:
+  commands:
+    - name: CreateInstituionalEvaluationCommand
+      description: Input row for a single institutional evaluation item.
+      type: command
+      source: explicit
+      properties:
+        - name: Seq
+          description: Cycle sequence header field.
+          type: int
+          source: explicit
+        - name: Start
+          description: Cycle start header field.
+          type: int
+          source: explicit
+        - name: End
+          description: Cycle end header field.
+          type: int
+          source: explicit
+        - name: UniversityId
+          description: University code header field.
+          type: string
+          source: explicit
+        - name: UniversityName
+          description: University name header field.
+          type: string
+          source: explicit
+        - name: Item
+          description: Evaluation item header field.
+          type: string
+          source: explicit
+        - name: Value
+          description: Evaluation value header field.
+          type: string
+          source: explicit
+    - name: BatchInsertInstituionalEvaluationCommand
+      description: Batch insert payload for institutional evaluation report rows.
+      type: command
+      source: explicit
+      properties:
+        - name: Report
+          description: Institutional evaluation report containing rows to persist.
+          type: InstituionalEvaluationReport
+          source: explicit
+  handlers:
+    - name: CreateInstituionalEvaluationCommandHandler
+      description: Builds institutional evaluation row from command using university lookup.
+      type: handler
+      source: explicit
+      inputs:
+        - description: CreateInstituionalEvaluationCommand instance.
+          type: CreateInstituionalEvaluationCommand
+          source: explicit
+      outputs:
+        - description: InstituionalEvaluationRows instance.
+          type: InstituionalEvaluationRows
+          source: explicit
+      dependencies:
+        - description: University query service for retrieving university entity by id.
+          type: IUniversityQueryService
+          source: explicit
+    - name: BatchInsertInstituionalEvaluationCommandHandler
+      description: Persists institutional evaluation rows via bulk insert.
+      type: handler
+      source: explicit
+      inputs:
+        - description: BatchInsertInstituionalEvaluationCommand instance.
+          type: BatchInsertInstituionalEvaluationCommand
+          source: explicit
+      outputs:
+        - description: None (side-effecting bulk insert).
+          type: void
+          source: explicit
+      dependencies:
+        - description: Agent_Conn repository for executing bulk insert.
+          type: Agent_Conn
+          source: explicit
+        - description: Sequence service for allocating institutional evaluation keys.
+          type: ISysSequenceService
+          source: explicit
+    - name: FrmInstituionalEvaluation.Execute
+      description: Orchestrates import pipeline from commands to bulk insert.
+      type: orchestration
+      source: explicit
+      inputs:
+        - description: Enumerable of CreateInstituionalEvaluationCommand.
+          type: collection<CreateInstituionalEvaluationCommand>
+          source: explicit
+      outputs:
+        - description: None (side-effecting batch insert).
+          type: void
+          source: explicit
+      dependencies:
+        - description: IPeriodQueryService
+          type: IPeriodQueryService
+          source: explicit
+        - description: IUniversityQueryService
+          type: IUniversityQueryService
+          source: explicit
+        - description: ISysSequenceService
+          type: ISysSequenceService
+          source: explicit
+behavior:
+  flows:
+    - name: Create evaluation row
+      description: Handler loads university by id, converts to UniversityInfo, constructs InstituionalEvaluation with provided cycle/item values, wraps into InstituionalEvaluationRows with index 0.
+      type: transformation
+      source: explicit
+    - name: Report accumulation
+      description: Report collects InstituionalEvaluationRows via AddDataRow; CreateNewRow helper constructs row and appends.
+      type: aggregation
+      source: explicit
+    - name: Batch insert
+      description: Batch handler builds DataTable with institutional evaluation columns, fetches keys via sequence service sized to report row count, assigns per-row values, sets flags HAVE_DATA=Y and ACTIVE=N, transaction metadata, then executes bulk insert through Agent_Conn.
+      type: persistence
+      source: explicit
+    - name: Form execution pipeline
+      description: Form creates InstituionalEvaluationReport with file name and sys date, iterates commands constructing rows through Create handler, adds to report, then invokes batch insert handler with Agent_Conn and sequence service.
+      type: orchestration
+      source: explicit
+constraints:
+  items:
+    - name: Row validation
+      description: RowValidate returns empty, indicating no validation rules enforced in this component.
+      type: none
+      source: explicit
+usage:
+  scenarios:
+    - name: Import and persist institutional evaluations
+      description: Invoke FrmInstituionalEvaluation.Execute with parsed CreateInstituionalEvaluationCommand collection to build report rows and bulk insert to sird_institutional_evaluation table using generated keys and supplied cycle/item values.
+      type: process
+      source: explicit
