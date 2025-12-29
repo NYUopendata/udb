@@ -290,11 +290,6 @@
     </Compile>
     <Compile Include="ComboBoxBase.cs" />
     <Compile Include="ConnDB.cs" />
-    <Compile Include="ExternalInputModel\AdjuntTeacherHiringStatistics.cs" />
-    <Compile Include="ExternalInputModel\CoursesTaughtInEnglish.cs" />
-    <Compile Include="ExternalInputModel\PartTimeAssistantAndExpenditure.cs" />
-    <Compile Include="ExternalInputModel\ReasonsToNotRehireAdjunctTeacher.cs" />
-    <Compile Include="ExternalInputModel\StudentParticipateResult.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1365,16 +1360,6 @@
     </Compile>
     <Compile Include="Ulist\UlistDataTable.cs" />
     <Compile Include="Univerty.cs" />
-    <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />
-    <Compile Include="ExternalInputModel\CompulsoryCourseCredits.cs" />
-    <Compile Include="ExternalInputModel\DepRequirementForGraduation.cs" />
-    <Compile Include="ExternalInputModel\GenderEquityEducationCommittee.cs" />
-    <Compile Include="ExternalInputModel\GraduateCreditStructure.cs" />
-    <Compile Include="ExternalInputModel\MonthlyOfQuotasForSpecialPersonnel.cs" />
-    <Compile Include="ExternalInputModel\PartTimeAssistantExpenditureSourece.cs" />
-    <Compile Include="ExternalInputModel\RequirementForGraduationInput.cs" />
-    <Compile Include="ExternalInputModel\StipendImpleMentationEffect.cs" />
-    <Compile Include="ExternalInputModel\UniversityFundsManagmentCommittee.cs" />
     <EmbeddedResource Include="AgentMain.resx">
       <DependentUpon>AgentMain.cs</DependentUpon>
     </EmbeddedResource>
