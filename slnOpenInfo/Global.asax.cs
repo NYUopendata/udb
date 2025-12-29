@@ -60,6 +60,19 @@ namespace OpenData
             AntiForgeryConfig.AdditionalDataProvider = new CSRFHelper();
         }
 
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            var path = Request.Url.AbsolutePath.ToLower().TrimEnd('/');
+            
+            // 只處理 /udata (沒有後綴的情況)
+            // 導向到 /udata/index
+            if (path == "/udata")
+            {
+                Response.Redirect("~/udata/index", true);
+                return;
+            }
+        }
+
         //public class ReportBaseViewEngine : RazorViewEngine
         //{
         //    private static readonly string[] NewPartialViewFormats =
