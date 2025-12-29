@@ -1050,12 +1050,6 @@
     <Compile Include="OpenData\Student\FrmSirdJointDualDegreeStudentsStatistics.Designer.cs">
       <DependentUpon>FrmSirdJointDualDegreeStudentsStatistics.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmChartResearch6.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmChartResearch6.Designer.cs">
-      <DependentUpon>FrmChartResearch6.cs</DependentUpon>
-    </Compile>
     <Compile Include="FrmQuery1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1318,149 +1312,17 @@
     <Compile Include="Ulist\FrmRptQueryImport.Designer.cs">
       <DependentUpon>FrmRptQueryImport.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmRptS10SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS10SumView.Designer.cs">
-      <DependentUpon>FrmRptS10SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS11SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS11SumView.Designer.cs">
-      <DependentUpon>FrmRptS11SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS12SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS12SumView.Designer.cs">
-      <DependentUpon>FrmRptS12SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS13SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS13SumView.Designer.cs">
-      <DependentUpon>FrmRptS13SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS14SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS14SumView.Designer.cs">
-      <DependentUpon>FrmRptS14SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS15SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS15SumView.Designer.cs">
-      <DependentUpon>FrmRptS15SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS16SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS16SumView.Designer.cs">
-      <DependentUpon>FrmRptS16SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS17SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS17SumView.Designer.cs">
-      <DependentUpon>FrmRptS17SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS18SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS18SumView.Designer.cs">
-      <DependentUpon>FrmRptS18SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS19SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS19SumView.Designer.cs">
-      <DependentUpon>FrmRptS19SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS20SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS20SumView.Designer.cs">
-      <DependentUpon>FrmRptS20SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS21SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS21SumView.Designer.cs">
-      <DependentUpon>FrmRptS21SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS22SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS22SumView.Designer.cs">
-      <DependentUpon>FrmRptS22SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS2SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS2SumView.Designer.cs">
-      <DependentUpon>FrmRptS2SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS4SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS4SumView.Designer.cs">
-      <DependentUpon>FrmRptS4SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS8SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS8SumView.Designer.cs">
-      <DependentUpon>FrmRptS8SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptS9SumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptS9SumView.Designer.cs">
-      <DependentUpon>FrmRptS9SumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmRptSecondmentSumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptSecondmentSumView.Designer.cs">
-      <DependentUpon>FrmRptSecondmentSumView.cs</DependentUpon>
-    </Compile>
     <Compile Include="Ulist\FrmRptUlistTeacherExpertiseDifferent.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Ulist\FrmRptUlistTeacherExpertiseDifferent.Designer.cs">
       <DependentUpon>FrmRptUlistTeacherExpertiseDifferent.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmRptUniversityDepartmentStat.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmRptUniversityDepartmentStat.Designer.cs">
-      <DependentUpon>FrmRptUniversityDepartmentStat.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmS1_SUM_VIEW.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmS1_SUM_VIEW.Designer.cs">
-      <DependentUpon>FrmS1_SUM_VIEW.cs</DependentUpon>
-    </Compile>
     <Compile Include="Ulist\FrmStringLevenshteinDistance.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Ulist\FrmStringLevenshteinDistance.Designer.cs">
       <DependentUpon>FrmStringLevenshteinDistance.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmT1TeachHourSumView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmT1TeachHourSumView.Designer.cs">
-      <DependentUpon>FrmT1TeachHourSumView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmT2_SUM_VIEW.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmT2_SUM_VIEW.Designer.cs">
-      <DependentUpon>FrmT2_SUM_VIEW.cs</DependentUpon>
     </Compile>
     <Compile Include="Ulist\FrmTeacherQuery.cs">
       <SubType>Form</SubType>
@@ -1515,83 +1377,14 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmChartResearch6.resx">
-      <DependentUpon>FrmChartResearch6.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FrmQuery1.resx">
       <DependentUpon>FrmQuery1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS10SumView.resx">
-      <DependentUpon>FrmRptS10SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS11SumView.resx">
-      <DependentUpon>FrmRptS11SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS12SumView.resx">
-      <DependentUpon>FrmRptS12SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS13SumView.resx">
-      <DependentUpon>FrmRptS13SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS14SumView.resx">
-      <DependentUpon>FrmRptS14SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS15SumView.resx">
-      <DependentUpon>FrmRptS15SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS16SumView.resx">
-      <DependentUpon>FrmRptS16SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS17SumView.resx">
-      <DependentUpon>FrmRptS17SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS18SumView.resx">
-      <DependentUpon>FrmRptS18SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS19SumView.resx">
-      <DependentUpon>FrmRptS19SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS20SumView.resx">
-      <DependentUpon>FrmRptS20SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS21SumView.resx">
-      <DependentUpon>FrmRptS21SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS22SumView.resx">
-      <DependentUpon>FrmRptS22SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS2SumView.resx">
-      <DependentUpon>FrmRptS2SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS4SumView.resx">
-      <DependentUpon>FrmRptS4SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS8SumView.resx">
-      <DependentUpon>FrmRptS8SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptS9SumView.resx">
-      <DependentUpon>FrmRptS9SumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptSecondmentSumView.resx">
-      <DependentUpon>FrmRptSecondmentSumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmRptUniversityDepartmentStat.resx">
-      <DependentUpon>FrmRptUniversityDepartmentStat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmS1_SUM_VIEW.resx">
-      <DependentUpon>FrmS1_SUM_VIEW.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="OpenData\Financial\FrmAccountingBalanceOfPayments.resx">
       <DependentUpon>FrmAccountingBalanceOfPayments.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Ulist\FrmStringLevenshteinDistance.resx">
       <DependentUpon>FrmStringLevenshteinDistance.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmT1TeachHourSumView.resx">
-      <DependentUpon>FrmT1TeachHourSumView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmT2_SUM_VIEW.resx">
-      <DependentUpon>FrmT2_SUM_VIEW.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Ulist\FrmTeacherQuery.resx">
       <DependentUpon>FrmTeacherQuery.cs</DependentUpon>
