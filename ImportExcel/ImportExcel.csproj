@@ -334,6 +334,8 @@
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\BatchInsertTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\CreateTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Entity\TeacherTeachingRatio.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Services\ExcelToCommandParserService.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Services\IExcelToCommandParser.cs" />
     <Compile Include="OpenDataInputModel\Shared\YearType.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateAssistantImplementationFlattenFormatCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />

@@ -1,0 +1,60 @@
+domain_service:
+  name: ExcelToCommandParserService
+  interface: IExcelToCommandParser
+  responsibility:
+    - Parse flat Excel row data into strongly-typed command objects
+    - Map column values to properties by header name or attribute
+    - Perform type conversion without application-layer dependency
+
+interface:
+  name: IExcelToCommandParser
+  methods:
+    - name: Parse
+      generic: TCommand
+      constraints:
+        - class
+        - new()
+      parameters:
+        - name: columnValues
+          type: string[]
+          description: Raw row values from Excel
+        - name: contentHeaders
+          type: string[]
+          description: Header row defining column positions
+        - name: findByColumnAttribute
+          type: bool
+          default: false
+          description: Use HeaderAttribute instead of property name
+      returns:
+        type: TCommand
+
+mapping_strategy:
+  default:
+    mode: property_name
+    rule:
+      - property.Name == header
+  attribute_based:
+    enabled_by: findByColumnAttribute
+    attribute: HeaderAttribute
+    rule:
+      - HeaderAttribute.value == header
+
+conversion:
+  mechanism: TypeDescriptor
+  behavior:
+    - trim_quotes: true
+    - trim_whitespace: true
+    - null_on_missing_header: true
+
+design_constraints:
+  - Domain service must be stateless
+  - No dependency on infrastructure or Excel libraries
+  - Expression Tree used to avoid reflection-based setters
+  - Fail-fast avoided; missing columns are ignored
+
+usage_context:
+  layer: Domain
+  consumers:
+    - ImportApplicationService
+    - BatchImportHandler
+    - CommandFactory

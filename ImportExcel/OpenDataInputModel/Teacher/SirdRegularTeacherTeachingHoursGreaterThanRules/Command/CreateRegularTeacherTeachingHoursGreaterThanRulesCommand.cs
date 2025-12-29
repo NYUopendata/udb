@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Teacher.SirdRegularTeacherTeachingHoursGreaterThanRules.Command
 {
-    public struct CreateRegularTeacherTeachingHoursGreaterThanRulesCommand
+    public class CreateRegularTeacherTeachingHoursGreaterThanRulesCommand
     {
         [Header("學年度")]
         public string Year { get; set; }

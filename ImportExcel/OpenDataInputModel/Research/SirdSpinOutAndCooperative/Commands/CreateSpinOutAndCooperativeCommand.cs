@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Commands
 {
-    public struct CreateSpinOutAndCooperativeCommand
+    public class CreateSpinOutAndCooperativeCommand
     {
         [Header("年度")]
         public string Year { get; set; }
