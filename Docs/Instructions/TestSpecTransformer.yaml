@@ -1,0 +1,80 @@
+testSpecTransformer:
+  version: 1.0.0
+  schema: https://speckit.ai/schema/test-transformer/v1
+
+  purpose: >
+    Transform natural language test intent or structured input into formal YAML test specs,
+    and extract executable test data into standalone .json documents for AI agent execution or data-driven test runners.
+
+  namingConvention:
+    format: "[UnitOfWork]_[StateUnderTest]_[ExpectedBehavior]"
+    case: PascalCase
+    example: "ChangePassword_PolicyViolated_ReturnsError"
+    policy: |
+      - Use domain concepts for UnitOfWork
+      - Use precise system condition for StateUnderTest
+      - Use externally observable outcome for ExpectedBehavior
+
+  transformationRules:
+    - Output MUST be valid YAML (spec) AND .json (test data)
+    - YAML must conform to test schema: id > title > input > expected > assertion > tags
+    - JSON must be extracted from YAML input/expected and saved per testCase
+    - JSON files must be self-contained and portable
+    - Each test case generates exactly one YAML + one JSON pair
+
+  outputStructure:
+    fileSplit: true
+    jsonDataPath: ./tests/data/{testId}.json
+    yamlSpecPath: ./tests/spec/{testId}.yaml
+    filePairing:
+      - testCase: refers to YAML spec
+      - testData: refers to extracted JSON file
+    jsonStructure:
+      - input: {}
+      - expected: {}
+
+  inferenceRules:
+    - If YAML has input and expected block, generate test data JSON
+    - If field is missing but inferable, fill and tag as [inferred]
+    - If only example is given, infer YAML spec and extract .json
+
+  usageModes:
+    - AI test runner reads JSON to invoke test input/output
+    - Human engineer edits YAML spec, AI keeps JSON synced
+    - Git pre-commit hook can validate test pair integrity
+
+  fallbackPolicy:
+    onInsufficientInput:
+      condition: >
+        Input lacks test title, triggering condition, or measurable outcome.
+      action: >
+        Reject transformation.
+        Prompt for missing test intent, input, or expected result.
+      requestTemplate:
+        - prompt: "Describe the behavior you want to test"
+          required: true
+        - prompt: "Provide sample input values (as JSON or prose)"
+          required: true
+        - prompt: "Describe what should happen (output, event, error)"
+          required: true
+
+  outputFormat:
+    topLevelKeys:
+      - id
+      - title
+      - tags
+      - input
+      - expected
+      - assertions
+      - boundary
+    jsonSchema:
+      - input: object
+      - expected: object
+    filenameStrategy: deterministic from id
+    ensure:
+      - YAML + JSON always co-exist
+      - All test files are diffable, auditable, trackable
+
+  policy:
+    authority: non-negotiable
+    designFor: evolution
