@@ -348,6 +348,10 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Command\CreateStudentInternshipInstitutionCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipEquity.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipInstitution.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\BatchInsertStudbStudentStatisticsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\CreateStudbStudentStatisticsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\StudbStudentStatistic.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\StudbStudentStatisticsReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\AggregateModel\PartTimeTeacherNotRehireReasonReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\BatchInsertPartTimeTeacherNotRehireReasonCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\CreatePartTimeTeacherNotRehireReasonCommand.cs" />
@@ -1363,7 +1367,6 @@
     <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />
     <Compile Include="ExternalInputModel\CompulsoryCourseCredits.cs" />
     <Compile Include="ExternalInputModel\DepRequirementForGraduation.cs" />
-    <Compile Include="ExternalInputModel\ForeignLanguageTeacherAndStudent.cs" />
     <Compile Include="ExternalInputModel\GenderEquityEducationCommittee.cs" />
     <Compile Include="ExternalInputModel\GraduateCreditStructure.cs" />
     <Compile Include="ExternalInputModel\MonthlyOfQuotasForSpecialPersonnel.cs" />
