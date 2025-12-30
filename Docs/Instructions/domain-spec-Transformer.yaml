@@ -1,5 +1,5 @@
 specTransformer:
-  version: 1.0.0
+  version: 1.1.0
   schema: https://speckit.ai/schema/transformer/v1
 
   purpose: >
@@ -18,6 +18,40 @@ specTransformer:
     - do not redesign or optimize logic
     - do not rename domain concepts
 
+  methodComplexityRules:
+    publicMethodConstraints:
+      maxLines: 15
+      maxNestingDepth: 2
+      maxResponsibilities: 5
+      allowedPatterns:
+        - input validation (or delegate)
+        - orchestration of 3-5 steps
+        - return result or failure
+      forbiddenPatterns:
+        - nested loops
+        - complex conditionals (>2 levels)
+        - direct algorithm implementation
+        - type conversion logic
+        - validation implementation details
+
+    decompositionTriggers:
+      - lineCount > 15
+      - nestingDepth > 2
+      - multiple responsibilities detected
+      - complex conditional logic
+
+    decompositionStrategy:
+      - extract to private methods with single responsibility
+      - use Func<> or Action<> for inline transformations
+      - name by intent (what), not implementation (how)
+      - preserve deterministic behavior
+
+    privateMethodGuidelines:
+      - focused on single transformation or validation
+      - named by domain intent
+      - parameters explicit and minimal
+      - return value or tuple for multiple outputs
+
   inferenceRules:
     - if data is mapped to object, classify as parser
     - if reflection or expression tree is used, classify as instantiation strategy
@@ -29,6 +63,9 @@ specTransformer:
     onStructuralConflict: flatten and separate by schema priority
     onUnresolvableConflict: 
       emit failure with code : schema-violation
+    onMethodComplexityViolation:
+      emit failure with code : method-complexity-violation
+      include: violating method name and complexity metrics
 
   fallbackPolicy:
     onInsufficientInput:
@@ -53,6 +90,8 @@ specTransformer:
     - identify data transforms as parsers
     - identify invariants as constraints
     - identify outcomes as events
+    - identify orchestration steps as public method responsibilities
+    - identify implementation details as private method candidates
 
   schemaFallbackStrategy:
     - if Domain is implicit and Interface is explicit: derive domain from Interface nouns
@@ -65,11 +104,23 @@ specTransformer:
       - behavior
       - constraints
       - usage
+      - implementation_notes
     allFieldsMustHave:
       - description
       - type
       - source: [explicit | inferred | computed]
+    methodDecomposition:
+      publicMethods:
+        - name
+        - responsibility
+        - orchestration_steps
+      privateMethods:
+        - name
+        - single_responsibility
+        - parameters
+        - return_type
 
   policy:
     authority: non-negotiable
     designFor: evolution
+    maintainability: public methods as orchestrators, private methods as executors

@@ -1,5 +1,3 @@
-# Transformer Non-Inference Charter
-
 ## Status
 NON-NEGOTIABLE  
 Binding to all YAML Transformers without exception.
@@ -134,7 +132,39 @@ Untraceable output is illegal.
 
 ---
 
-## 10. Supremacy Clause
+## 10. Method Complexity Constraint
+
+### 10.1 Public Method Rule
+
+Public methods MUST remain **simple orchestrators**.
+
+Maximum responsibilities per public method:
+- Validate inputs (or delegate to validator)
+- Orchestrate 3-5 cohesive steps
+- Return result or failure
+
+### 10.2 Decomposition Requirements
+
+When public method logic exceeds 15 lines **or** contains nested conditionals:
+- Extract to private methods with single responsibility
+- Use `Func<>` or `Action<>` for inline transformations
+- Name extracted methods by intent, not implementation
+
+### 10.3 Forbidden Patterns in Public Methods
+
+- Multiple nested loops
+- Complex conditional chains (>2 levels)
+- Direct algorithm implementation
+- Type conversion logic
+- Validation details
+
+### 10.4 Enforcement
+
+Generated code violating method complexity ⇒ **INVALID OUTPUT**.
+
+---
+
+## 11. Supremacy Clause
 
 This charter overrides:
 - Individual transformer instructions
@@ -145,9 +175,13 @@ No exception is permitted.
 
 ---
 
-## 11. Core Principle
+## 12. Core Principle
 
 **Transformers do not complete intent.  
 They only materialize what already exists.**
 
 If intent is incomplete, silence is the correct output.
+
+**Public methods orchestrate; private methods execute.**
+
+If orchestration becomes execution, decomposition is mandatory.
