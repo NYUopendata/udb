@@ -314,7 +314,6 @@
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\CreateInstituionalEvaluationCommand.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluation.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluationReport.cs" />
-    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\BatchInsertAccountBalanceOfPaymentCommand.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\CreateAccountBalanceOfPaymentCommand.cs" />
