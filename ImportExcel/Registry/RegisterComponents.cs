@@ -4,6 +4,7 @@ using ImportExcel.OpenData;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Commands;
 using ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Entity;
+using ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Services;
 using ImportExcel.OpenDataInputModel.Shared.Command;
 using ImportExcel.Queries;
 using IP_Web.Service.System;
@@ -36,7 +37,7 @@ namespace ImportExcel.Registry
             Container.RegisterType<ILogger, Logger<UlistContext>>();
             Container.RegisterType<UlistContext>();
             Container.RegisterType<OpendataContext>();
-            Container.RegisterType < IEventHandler<CreateAccountBalanceOfPaymentCommand, AccountingBalanceOfPaymentRows>,CreateAccountBalanceOfPaymentCommandHandler>();
+            Container.RegisterType <IEventHandler<ImportAccountBalanceOfPaymentCommand>, ImportAccountingBalanceOfPaymentsHandler>();
             // ... register other services and interfaces
         }
     }

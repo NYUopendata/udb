@@ -315,9 +315,10 @@
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluation.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluationReport.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
-    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\BatchInsertAccountBalanceOfPaymentCommand.cs" />
-    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\CreateAccountBalanceOfPaymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountBalanceOfPaymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Dto\AccountBalanceOfPaymentDto.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\AccountingBalanceOfPayments.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Services\ImportAccountingBalanceOfPaymentsHandler.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
