@@ -318,7 +318,7 @@
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountBalanceOfPaymentCommand.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Dto\AccountBalanceOfPaymentDto.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\AccountingBalanceOfPayments.cs" />
-    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Services\ImportAccountingBalanceOfPaymentsHandler.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountingBalanceOfPaymentsHandler.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
