@@ -310,10 +310,11 @@
     <Compile Include="Kernal\Event\IInternalRequestHandler.cs" />
     <Compile Include="Kernal\Seed\AbstractEntity.cs" />
     <Compile Include="Kernal\Seed\AggregateRoot.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\BatchInsertInstituionalEvaluationCommand.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\CreateInstituionalEvaluationCommand.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluation.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluationReport.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\AggregateModel\InstituionalEvaluationReport.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsHandler.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Dto\InstituionalEvaluationDto.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Entity\InstituionalEvaluation.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountBalanceOfPaymentCommand.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Dto\AccountBalanceOfPaymentDto.cs" />
