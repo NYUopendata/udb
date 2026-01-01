@@ -42,27 +42,43 @@ namespace ImportExcel.OpenDataInputModel.Shared.Services
 
         private string GetRawValue(PropertyInfo property, string[] columnValues, string[] contentHeaders, bool findByColumnAttribute)
         {
-            if (findByColumnAttribute && property.CustomAttributes.Any(x => x.AttributeType == typeof(HeaderAttribute)))
+            if (findByColumnAttribute)
             {
-                foreach (var attr in property.CustomAttributes.Where(x => x.AttributeType == typeof(HeaderAttribute)))
+                var headerNames = GetHeaderNames(property).ToArray();
+                if (headerNames.Length > 0)
                 {
-                    var headerName = attr.ConstructorArguments[0].Value?.ToString();
-                    var pos = Array.IndexOf(contentHeaders, headerName);
-                    if (pos >= 0)
+                    foreach (var headerName in headerNames)
                     {
-                        return columnValues.Length > pos ? columnValues[pos] : null;
+                        var pos = Array.IndexOf(contentHeaders, headerName);
+                        if (pos >= 0)
+                        {
+                            return columnValues.Length > pos ? columnValues[pos] : null;
+                        }
+                    }
+                    return null;
+                }
+            }
+
+            var fallbackPos = Array.IndexOf(contentHeaders, property.Name);
+            if (fallbackPos >= 0)
+            {
+                return columnValues.Length > fallbackPos ? columnValues[fallbackPos] : null;
+            }
+            return null;
+        }
+
+        private IEnumerable<string> GetHeaderNames(PropertyInfo property)
+        {
+            foreach (var attribute in property.GetCustomAttributes(typeof(HeaderAttribute), true).OfType<HeaderAttribute>())
+            {
+                foreach (var header in attribute.Headers)
+                {
+                    if (!string.IsNullOrWhiteSpace(header))
+                    {
+                        yield return header;
                     }
                 }
             }
-            else
-            {
-                var pos = Array.IndexOf(contentHeaders, property.Name);
-                if (pos >= 0)
-                {
-                    return columnValues.Length > pos ? columnValues[pos] : null;
-                }
-            }
-            return null;
         }
 
         private object ConvertValue(PropertyInfo property, string trimmed)

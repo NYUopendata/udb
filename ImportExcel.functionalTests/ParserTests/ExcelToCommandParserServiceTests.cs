@@ -1,4 +1,5 @@
 using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation;
+using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.OpenDataInputModel.Shared.Services;
 using System;
 using Xunit;
@@ -24,6 +25,17 @@ namespace ImportExcel.FunctionalTests.ParserTests
             Assert.Equal("測試大學", result.UniversityName);
             Assert.Equal("評鑑項目A", result.Item);
             Assert.Equal("通過", result.Value);
+        }
+
+        [Fact]
+        public void ExcelToCommandParser_HappyPath_AliasHeader_ParseSuccess()
+        {
+            var headers = new[] { "學校編號" };
+            var values = new[] { "U001" };
+
+            var result = _sut.Parse<MultiHeaderCommand>(values, headers, findByColumnAttribute: true);
+
+            Assert.Equal("U001", result.UniversityId);
         }
 
         [Fact]
@@ -62,6 +74,12 @@ namespace ImportExcel.FunctionalTests.ParserTests
 
             Assert.Throws<FormatException>(() =>
                 _sut.Parse<CreateInstituionalEvaluationCommand>(values, headers, findByColumnAttribute: true));
+        }
+
+        private class MultiHeaderCommand
+        {
+            [Header("學校代碼", "學校編號")]
+            public string UniversityId { get; set; }
         }
     }
 }

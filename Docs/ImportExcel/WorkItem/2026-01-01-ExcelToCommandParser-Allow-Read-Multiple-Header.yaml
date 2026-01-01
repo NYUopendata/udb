@@ -1,0 +1,25 @@
+workItem:
+  id: ExcelToCommandParser-Allow-Read-Multiple-Header
+  title: ExcelToCommandParser allow read multiple header from Dto property
+  date: 2026-01-01
+  component: ExcelToCommandParser
+  action: feat
+  scope:
+    - ExcelToCommandParserService.cs
+    - IExcelToCommandParser.cs
+    - Domain/Services/Test_ExcelToCommandParser_Spec.yaml
+    - Domain/Services/ExcelToCommandParser.spec.yaml
+  rationale: >
+    some specific report has different format with column value ,need to use different header to identity and handle 
+  source:
+    - issue: feat-20260101-001
+    - observedBy: QA
+  transformer:
+    triggers:
+      - specTransformer
+      - testSpecTransformer
+    requires:
+      - planSpecTransformer
+  requiresInput:
+    - testDataPatch
+    - policy update

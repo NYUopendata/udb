@@ -29,6 +29,7 @@ test_spec:
       - name: Item
         type: string
         header: "項目"
+        header_aliases: ["評鑑項目"]
       - name: Value
         type: string
         header: "值"
@@ -52,6 +53,10 @@ test_spec:
         headers: ["週期","起","迄","學校代碼","學校名稱","項目","值"]
         rows:
           - ["ABC","2020","2024","U001","測試大學","評鑑項目A","通過"]
+      multi_header_alias.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","評鑑項目","值"]
+        rows:
+          - ["1","2020","2024","U001","測試大學","評鑑項目B","通過"]
 
   test_cases:
     - name: ExcelToCommandParser_HappyPath_ParseSuccess
@@ -106,8 +111,19 @@ test_spec:
           type: FormatException
           message_contains: "cannot convert"
 
+    - name: ExcelToCommandParser_HappyPath_AliasHeader_ParseSuccess
+      category: happy_path
+      input:
+        csv: multi_header_alias.csv
+        findByColumnAttribute: true
+      expected:
+        result_type: CreateInstituionalEvaluationCommand
+        properties:
+          Item: "評鑑項目B"
+
   assumptions:
     - HeaderAttribute maps column header to property
+    - HeaderAttribute supports multiple header values (aliases) per property
     - Missing headers do not crash unless type conversion is required
     - Type conversion failures propagate as exceptions
     - Order of CSV columns is irrelevant when findByColumnAttribute is true

@@ -1,4 +1,4 @@
-version: 1.1.0
+version: 1.2.0
 
 domain_service:
   name: ExcelToCommandParserService
@@ -6,6 +6,7 @@ domain_service:
   responsibility:
     - Parse flat Excel row data into strongly-typed command objects
     - Map column values to properties by header name or HeaderAttribute
+    - Support header aliases defined on HeaderAttribute
     - Perform type conversion without application-layer dependency
 
 interface:
@@ -40,6 +41,7 @@ mapping_strategy:
     attribute: HeaderAttribute
     rule:
       - HeaderAttribute.value == header
+      - HeaderAttribute can contain multiple header values; first match binds
 
 conversion:
   mechanism: TypeDescriptor
