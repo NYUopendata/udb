@@ -61,3 +61,9 @@ validation:
 
 constraints:
   - Form does not require year/semester input to launch report processing.
+
+changelog:
+  - date: 2026-01-01
+    workItem: Docs/ImportExcel/WorkItem/2026-01-01-Refactor-ReportTImes.cs.yaml
+    summary: Remove unused cmbYear and cmbSemester inputs; align ReportTime arguments and related forms.
+
