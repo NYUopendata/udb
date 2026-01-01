@@ -22,8 +22,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmAccountingRelatedRatio : BaseForm, InputDataAction<ACCOUNTING_RELATED_RATIO>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

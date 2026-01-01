@@ -1,0 +1,63 @@
+version: 1.0.0
+
+form:
+  name: RptImportTime
+  type: WinForms
+  responsibility:
+    - Launch report import flows based on selected summary type
+    - Collect optional, report-specific filter values into DynamicArgList
+    - Handle logging and database connection lifecycle
+
+state:
+  fields:
+    - name: strSumType
+      type: string
+      description: Summary/report type selector used for routing.
+    - name: strFormName
+      type: string
+      description: Display name for the form window.
+    - name: DynamicArgList
+      type: dictionary<string,string>
+      description: User-selected filter values from dynamic controls.
+
+dependencies:
+  services:
+    - Agent_Conn
+    - IUniversityQueryService
+    - IEduSystemQueryService
+    - IPeriodQueryService
+    - ISysSequenceService
+  collaborators:
+    - InputDataAction<STAT_STUDENT_STATISTICS>
+
+behavior:
+  lifecycle:
+    - event: Load
+      steps:
+        - Set form name based on strSumType
+        - Initialize DynamicArgList
+        - Log form open and connect to database
+        - Add dynamic controls for specific summary types
+  actions:
+    - event: btnOK_Click
+      steps:
+        - Validate inputs
+        - Dispatch to ProcessDate
+    - event: btnExit_Click
+      steps:
+        - Disconnect database
+        - Log form exit
+        - Close form
+  routing:
+    - handler: ProcessDate
+      description: Instantiates a report form based on strSumType and calls ProcessSummary.
+
+dynamic_conditions:
+  description: Adds ComboBox controls for specific summary types and captures selections.
+  storage: DynamicArgList
+
+validation:
+  description: No year/semester validation; input checks are limited to dynamic controls.
+
+constraints:
+  - Form does not require year/semester input to launch report processing.

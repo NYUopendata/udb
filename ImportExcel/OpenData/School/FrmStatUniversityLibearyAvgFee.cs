@@ -20,8 +20,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatUniversityLibearyAvgFee : BaseForm, InputDataAction<STAT_UNIVERSITY_LIBEARY_AVG_FEE>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

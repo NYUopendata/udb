@@ -20,8 +20,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmAccountingWebAddress : BaseForm, InputDataAction<ACCOUNTING_WEB_ADDRESS>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
