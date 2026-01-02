@@ -1,0 +1,25 @@
+workItem:
+  id: Refactor-ReportTImes.cs
+  title: remove unused cmbYear and cmbSemester
+  date: 2026-01-01
+  component:
+    - ReportTimes
+    - every Frm designer.cs
+  action: refactor
+  status: draft
+  scope:
+    - ReportTime.cs
+    - every Frm Designer.cs
+    - every Frm.cs
+  rationale:
+    - strYear and strSemester already unused, there are redundant args
+    - analyze ReportTime.cs and generate spec
+  source:
+    - issue: refact-20260101-001
+    - observedBy: RD
+  transformer:
+    triggers:
+      - specTransformer
+      - testSpecTransformer
+    requires:
+      - planSpecTransformer

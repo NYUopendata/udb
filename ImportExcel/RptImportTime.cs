@@ -121,8 +121,6 @@ namespace ImportExcel
                 case "MOE_TUITION_FEE_STANDARD":
                     FrmMoeTuitionFeeStandard MoeTuitionFeeStandard = new FrmMoeTuitionFeeStandard
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     MoeTuitionFeeStandard.ProcessSummary();
@@ -131,8 +129,6 @@ namespace ImportExcel
                 case "TuitionAndMiscellaneousFeesExemption":
                     FrmTuitionAndMiscellaneousFeesExemption TuitionAndMiscellaneousFeesExemption = new FrmTuitionAndMiscellaneousFeesExemption
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     TuitionAndMiscellaneousFeesExemption.ProcessSummary();
@@ -146,8 +142,6 @@ namespace ImportExcel
                 case "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION":
                     FrmSirdInterNationalUniversityCooperation SirdInterNationalUniversityCooperation = new FrmSirdInterNationalUniversityCooperation
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdInterNationalUniversityCooperation.ProcessSummary();
@@ -166,8 +160,6 @@ namespace ImportExcel
                 case "SIRD_ACCOMMODATION_STATUS":
                     FrmSirdAccommodationStatus SIRD_ACCOMMODATION_STATUS = new FrmSirdAccommodationStatus
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SIRD_ACCOMMODATION_STATUS.ProcessSummary();
@@ -176,8 +168,6 @@ namespace ImportExcel
                 case "SIRD_ASSISTANCES_FOR_STUDENT":
                     FrmSirdAssistancesForStudent SIRD_ASSISTANCES_FOR_STUDENT = new FrmSirdAssistancesForStudent
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SIRD_ASSISTANCES_FOR_STUDENT.ProcessSummary();
@@ -192,8 +182,6 @@ namespace ImportExcel
                 case "SIRD_TEACHER_STATISTICS":
                     FrmSirdTeacherStatistics SIRD_TEACHER_STATISTICS = new FrmSirdTeacherStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SIRD_TEACHER_STATISTICS.ProcessSummary();
@@ -203,8 +191,6 @@ namespace ImportExcel
                     FrmSirdContinuingEducationAndExchangeStudentStatistics SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS = new FrmSirdContinuingEducationAndExchangeStudentStatistics("")
 
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS.ProcessSummary();
@@ -218,8 +204,6 @@ namespace ImportExcel
                 case "SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT":
                     FrmSirdIndustryCooperativeResearchProject SirdIndustryCooperativeResearchProject = new FrmSirdIndustryCooperativeResearchProject
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdIndustryCooperativeResearchProject.ProcessSummary();
@@ -228,8 +212,6 @@ namespace ImportExcel
                 case "SIRD_RESEARCH_AUTHORIZATION_STATISTICS":
                     FrmSirdResearchAuthorization SirdResearchAuthorization = new FrmSirdResearchAuthorization
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdResearchAuthorization.ProcessSummary();
@@ -238,8 +220,6 @@ namespace ImportExcel
                 case "SIRD_INTELLECTUAL_PROPERTY_STATISTICS":
                     FrmSirdIntellectualProperty SirdIntellectualProperty = new FrmSirdIntellectualProperty
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdIntellectualProperty.ProcessSummary();
@@ -248,8 +228,6 @@ namespace ImportExcel
                 case "SIRD_TEACHER_RESEARCH_SPONSOR":
                     FrmSirdTeacherResearchSponsor SirdTeacherResearchSponsor = new FrmSirdTeacherResearchSponsor
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdTeacherResearchSponsor.ProcessSummary();
@@ -258,8 +236,6 @@ namespace ImportExcel
                 case "SIRD_COMPULSORY_COURSE_CREDITS":
                     FrmSirdCompulsoryCourseCredits SirdCompulsoryCourseCredits = new FrmSirdCompulsoryCourseCredits
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdCompulsoryCourseCredits.ProcessSummary();
@@ -268,8 +244,6 @@ namespace ImportExcel
                 case "SIRD_GRADUATE_CREDIT_STRUCTURE":
                     FrmSirdGraduateCreditStructure SirdGraduateCreditStructure = new FrmSirdGraduateCreditStructure
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SirdGraduateCreditStructure.ProcessSummary();
@@ -301,7 +275,7 @@ namespace ImportExcel
                     break;
 
                 case "StudbStudentStatistics":
-                    FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics();
+                    FrmStudbStudentStatistics StudbStudentStatistics = new FrmStudbStudentStatistics(_period,_university,_sysSequence);
                     StudbStudentStatistics.ProcessSummary();
                     break;
 
@@ -558,8 +532,6 @@ namespace ImportExcel
                 case "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS":
                     FrmStatSystemRegistrationRateStatistics StatSystemRegistrationRateStatistics = new FrmStatSystemRegistrationRateStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatSystemRegistrationRateStatistics.ProcessSummary();
@@ -568,8 +540,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS":
                     FrmStatUniversityRegistrationRateStatistics StatUniversityRegistrationRateStatistics = new FrmStatUniversityRegistrationRateStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityRegistrationRateStatistics.ProcessSummary();
@@ -583,8 +553,6 @@ namespace ImportExcel
                 case "STAT_SUSPEND_STUDENT_STATISTICS":
                     FrmStatSuspendStudentStatistics StatSuspendStudentStatistics = new FrmStatSuspendStudentStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatSuspendStudentStatistics.ProcessSummary();
@@ -593,8 +561,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS":
                     FrmStatUniversitySuspendStudentStatistics StatUniversitySuspendStudentStatistics = new FrmStatUniversitySuspendStudentStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversitySuspendStudentStatistics.ProcessSummary();
@@ -613,8 +579,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_TEACHER_STATISTICS":
                     FrmStatUniversityTeacherStatistics StatUniversityTeacherStatistics = new FrmStatUniversityTeacherStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityTeacherStatistics.ProcessSummary();
@@ -633,8 +597,6 @@ namespace ImportExcel
                 case "STAT_TEACHER_STATISTICS":
                     FrmStatTeacherStatistics StatTeacherStatistics = new FrmStatTeacherStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatTeacherStatistics.ProcessSummary();
@@ -643,8 +605,6 @@ namespace ImportExcel
                 case "STAT_FOREIGN_TEACHER_STATISTICS":
                     FrmStatForeignTeacherStatistics StatForeignTeacherStatistics = new FrmStatForeignTeacherStatistics
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatForeignTeacherStatistics.ProcessSummary();
@@ -653,8 +613,6 @@ namespace ImportExcel
                 case "STAT_REGULAR_TEACHER_GROWTH_RATE":
                     FrmStatRegularTeacherGrowthRate RegularTeacherGrowthRate = new FrmStatRegularTeacherGrowthRate
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     RegularTeacherGrowthRate.ProcessSummary();
@@ -663,8 +621,6 @@ namespace ImportExcel
                 case "STAT_ACCOMMODATION_STATUS":
                     FrmStatAccommodationStatus SataAccommodationStatus = new FrmStatAccommodationStatus
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     SataAccommodationStatus.ProcessSummary();
@@ -673,8 +629,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_LIBEARY":
                     FrmStatUniversityLibeary StatUniversityLibeary = new FrmStatUniversityLibeary
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityLibeary.ProcessSummary();
@@ -683,8 +637,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_LIBEARY_AVG_FEE":
                     FrmStatUniversityLibearyAvgFee StatUniversityLibearyAvgFee = new FrmStatUniversityLibearyAvgFee
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityLibearyAvgFee.ProcessSummary();
@@ -693,8 +645,6 @@ namespace ImportExcel
                 case "STAT_UNIVERSITY_AREA_OF_LAND":
                     FrmStatUniversityAreaOfLand StatUniversityAreaOfLand = new FrmStatUniversityAreaOfLand
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatUniversityAreaOfLand.ProcessSummary();
@@ -703,8 +653,6 @@ namespace ImportExcel
                 case "ACCOUNTING_CASH_FLOWS_STATEMENT":
                     FrmAccountingCashFlowsStatement AccountingCashFlowsStatement = new FrmAccountingCashFlowsStatement
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingCashFlowsStatement.ProcessSummary();
@@ -713,8 +661,6 @@ namespace ImportExcel
                 case "ACCOUNTING_TUITIONS_FEES_INCOME":
                     FrmAccountingTuitionsFeesIncome AccountingTuitionsFeesIncome = new FrmAccountingTuitionsFeesIncome
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingTuitionsFeesIncome.ProcessSummary();
@@ -723,8 +669,6 @@ namespace ImportExcel
                 case "ACCOUNTING_BALANCE_SHEET":
                     FrmAccountingBalanceSheet AccountingBalanceSheet = new FrmAccountingBalanceSheet
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingBalanceSheet.ProcessSummary();
@@ -733,8 +677,6 @@ namespace ImportExcel
                 case "ACCOUNTING_PRIVATE_ALL_INCOMES":
                     FrmAccountingPrivateAllIncomes AccountingPrivateAllIncomes = new FrmAccountingPrivateAllIncomes
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingPrivateAllIncomes.ProcessSummary();
@@ -743,8 +685,6 @@ namespace ImportExcel
                 case "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE":
                     FrmAccountingPrivateCurrentExpenditure PrivateCurrentExpenditure = new FrmAccountingPrivateCurrentExpenditure
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     PrivateCurrentExpenditure.ProcessSummary();
@@ -753,8 +693,6 @@ namespace ImportExcel
                 case "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE":
                     FrmAccountingPrivateCapitalExpenditure AccountingPrivateCapitalExpenditure = new FrmAccountingPrivateCapitalExpenditure
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingPrivateCapitalExpenditure.ProcessSummary();
@@ -763,8 +701,6 @@ namespace ImportExcel
                 case "ACCOUNTING_WEB_ADDRESS":
                     FrmAccountingWebAddress AccountingWebAddress = new FrmAccountingWebAddress
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingWebAddress.ProcessSummary();
@@ -773,8 +709,6 @@ namespace ImportExcel
                 case "ACCOUNTING_RELATED_RATIO":
                     FrmAccountingRelatedRatio AccountingRelatedRatio = new FrmAccountingRelatedRatio
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingRelatedRatio.ProcessSummary();
@@ -783,8 +717,6 @@ namespace ImportExcel
                 case "ACCOUNTING_FINANCIAL_SITUATION":
                     FrmAccountingFinancialSituation AccountingFinancialSituation = new FrmAccountingFinancialSituation
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingFinancialSituation.ProcessSummary();
@@ -793,8 +725,6 @@ namespace ImportExcel
                 case "ACCOUNTING_FINANCIAL_RATIO":
                     FrmAccountingFinancialRatio AccountingFinancialRatio = new FrmAccountingFinancialRatio
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     AccountingFinancialRatio.ProcessSummary();
@@ -811,8 +741,6 @@ namespace ImportExcel
                 case "StatISCED_F":
                     FrmStatISCED_FService StatISCED_F = new FrmStatISCED_FService
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     StatISCED_F.ProcessSummary();
@@ -821,8 +749,6 @@ namespace ImportExcel
                 case "STAT_ISCED_MTL":
                     FrmStatISCED_F_DetialService STAT_ISCED_MTL = new FrmStatISCED_F_DetialService
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     STAT_ISCED_MTL.ProcessSummary();
@@ -837,8 +763,6 @@ namespace ImportExcel
                 case "QS1":
                     FrmQuery1 Query1 = new FrmQuery1
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     Query1.ProcessSummary();
@@ -847,8 +771,6 @@ namespace ImportExcel
                 case "QB":
                     FrmQueryBook QueryBook = new FrmQueryBook
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     QueryBook.ProcessSummary();
@@ -858,8 +780,6 @@ namespace ImportExcel
                 case "GemBoxBook":
                     FrmQueryBookByGemBox GemBoxBook = new FrmQueryBookByGemBox
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     GemBoxBook.ProcessSummary();
@@ -869,8 +789,6 @@ namespace ImportExcel
                 case "QI":
                     FrmRptQueryImport QueryImport = new FrmRptQueryImport
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     QueryImport.ProcessSummary();
@@ -879,8 +797,6 @@ namespace ImportExcel
                 case "QSC":
                     FrmStringLevenshteinDistance LevenshteinDistance = new FrmStringLevenshteinDistance
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     LevenshteinDistance.ProcessSummary();
@@ -889,8 +805,6 @@ namespace ImportExcel
                 case "QTI":
                     FrmTeacherQuery TeacherQuery = new FrmTeacherQuery
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     TeacherQuery.ProcessSummary();
@@ -899,8 +813,6 @@ namespace ImportExcel
                 case "QTIED":
                     FrmRptUlistTeacherExpertiseDifferent teacherExpertiseDifferent = new FrmRptUlistTeacherExpertiseDifferent
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     teacherExpertiseDifferent.ProcessSummary();
@@ -909,8 +821,6 @@ namespace ImportExcel
                 case "SYS_B_POSTAL_CODE":
                     FrmPostalCode PostalCode = new FrmPostalCode
                     {
-                        strYear = cmbYear.Text.ToString(),
-                        strSemester = cmbSemester.SelectedValue.ToString(),
                         DynamicArgList = this.DynamicArgList
                     };
                     PostalCode.ProcessSummary();
@@ -923,31 +833,6 @@ namespace ImportExcel
 
         private bool CheckData()
         {
-            if (cmbYear.Text == "")
-            {
-                AC.SetErrMsg(strFormName + " Err:請選擇學年度");
-                AC.WriteLog();
-                cmbYear.Focus();
-                return false;
-            }
-            //if (chkOneDay.Checked == false)
-            //{
-            //    if (cmbTime.SelectedIndex == -1 || cmbTime.Text.Trim() == "")
-            //    {
-            //        AC.SetErrMsg(strFormName + " Err:請選擇重/補登資料之時間");
-            //        AC.WriteLog();
-            //        return false;
-            //    }
-            //}
-
-            if (cmbSemester.SelectedIndex == -1)
-            {
-                AC.SetErrMsg(strFormName + " Err:請選擇學期");
-                AC.WriteLog();
-                cmbSemester.Focus();
-                return false;
-            }
-
             return true;
         }
 
@@ -1136,32 +1021,6 @@ namespace ImportExcel
                 DynamicArgList.Add(Text, Value);
         }
 
-        private void SetYear()
-        {
-            string sql = @"SELECT DISTINCT YEAR FROM SYS_RPT_MST WHERE ACTIVE='Y'";
-            DataTable dt = AC.GetDataReader(sql, "");
-            cmbYear.DataSource = null;
-            cmbYear.SelectedIndex = -1;
-            if (dt.Rows.Count == 0) return;
-            cmbYear.DataSource = dt;
-            cmbYear.DisplayMember = "YEAR";
-            cmbYear.ValueMember = "YEAR";
-            cmbYear.SelectedIndex = -1;
-        }
-
-        private void SetSemester()
-        {
-            string sql = @"SELECT * FROM SSYS_COMBOBOX_LIST WHERE DATA_TYPE='SEMESTER' AND ACTIVE='Y'";
-            DataTable dt = AC.GetDataReader(sql, "");
-            cmbSemester.DataSource = null;
-            cmbSemester.SelectedIndex = -1;
-            if (dt.Rows.Count == 0) return;
-            cmbSemester.DataSource = dt;
-            cmbSemester.DisplayMember = "DATA_NAME";
-            cmbSemester.ValueMember = "DATA_ID";
-            cmbSemester.SelectedIndex = -1;
-        }
-
         private void RptImportTime_Load(object sender, EventArgs e)
         {
             try
@@ -1185,15 +1044,6 @@ namespace ImportExcel
                 }
 
                 #endregion ConnDB
-
-                #region show date
-
-                SetYear();
-                SetSemester();
-                //dtDate.Value = DateTime.Now;
-                //if (pnlShift.Visible) SetShiftID();
-
-                #endregion show date
 
                 return;
             }

@@ -268,5 +268,10 @@ __pycache__/
 #AI
 .claude
 .specify
+
+#vscode setting
+.vscode
+
 #submodule repo
 cicd/
+

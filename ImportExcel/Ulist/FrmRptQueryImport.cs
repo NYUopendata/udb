@@ -28,8 +28,6 @@ namespace ImportExcel
 {
     public partial class FrmRptQueryImport : BaseForm, ImportAction
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

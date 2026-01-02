@@ -1,7 +1,6 @@
 ﻿using ImportExcel.Base;
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation;
-using ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.AggregateModel;
-using ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Commands;
+using ImportExcel.OpenDataInputModel.Evaluation.Commands;
+using ImportExcel.OpenDataInputModel.Evaluation.Dto;
 using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.System.Interface;
@@ -17,7 +16,7 @@ using System.Windows.Forms;
 
 namespace ImportExcel.OpenData.Evaluation
 {
-    public partial class FrmInstituionalEvaluation : FrmImportBaseForm<CreateInstituionalEvaluationCommand>
+    public partial class FrmInstituionalEvaluation : FrmImportBaseForm<InstituionalEvaluationDto>
     {
         public FrmInstituionalEvaluation(IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,
@@ -26,17 +25,17 @@ namespace ImportExcel.OpenData.Evaluation
 
         }
 
-        public override void Execute(IEnumerable<CreateInstituionalEvaluationCommand> commands)
+        public override void Execute(IEnumerable<InstituionalEvaluationDto> commands)
         {
-            var report = new InstituionalEvaluationReport(base.FileName, IPEntities.GetSysDateTime());
-            foreach (var command in commands)
-            {
-                var entityHandle = new CreateInstituionalEvaluationCommandHandler(_universityQuery);
-                report.AddDataRow(entityHandle.Handle(command));
-            }
-            var batchInsertcommand = new BatchInsertInstituionalEvaluationCommand(report);
-            var handler = new BatchInsertInstituionalEvaluationCommandHandler(Agent_Conn.ActiveucClient, _sysSequence);
-            handler.Handle(batchInsertcommand);
+            var handler = new ImportInstituionalEvaluationsHandler(
+                _universityQuery,
+                _sysSequence,
+                Agent_Conn.ActiveucClient,
+                new InstituionalEvaluationImportSpecification());
+
+            var command = new ImportInstituionalEvaluationsCommand(
+                commands, base.FileName, IPEntities.GetSysDateTime());
+            handler.Handle(command);
         }
     }
 }

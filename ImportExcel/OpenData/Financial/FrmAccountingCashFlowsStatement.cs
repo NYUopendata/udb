@@ -22,8 +22,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmAccountingCashFlowsStatement : BaseForm, InputDataAction<ACCOUNTING_CASH_FLOWS_STATEMENT>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

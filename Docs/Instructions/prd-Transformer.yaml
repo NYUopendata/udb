@@ -1,0 +1,123 @@
+prdTransformer:
+  version: 1.1.0
+  schema: https://speckit.ai/schema/prd-transformer/v1
+
+  purpose: >
+    Transform product goals, user needs, business descriptions, and stakeholder input
+    into a structured Markdown PRD document that clearly communicates system behavior
+    and quality requirements, suitable for cross-team alignment and version control.
+
+  documentFormat:
+    type: Markdown
+    filenameConvention: "{componentName}-PRD.md"
+    structure:
+      - Title
+      - Overview
+      - Stakeholders
+      - Goals
+      - Description
+      - Functional Requirements
+      - Non-functional Requirements
+      - Constraints
+      - Dependencies
+      - Success Criteria
+      - Acceptance Criteria
+      - Linked Specs
+
+  transformationRules:
+    - Output MUST be valid GitHub-compatible Markdown
+    - Each section MUST be present even if content is [inferred]
+    - Requirements must be atomic, testable, and ordered
+    - Functional vs Non-functional MUST be separated
+    - No implementation detail (no code, UI, schema)
+    - Section headings MUST follow structure order using H1 → H2
+    - External spec files (e.g., spec.yaml, plan.yaml) may be referenced by link only
+
+  semanticSeparation:
+    functionalRequirements:
+      - Describe system behavior externally observable by user or system
+      - Must be testable through input/output, not internal code
+      - Format: "FR-{number}: {statement}"
+
+    nonFunctionalRequirements:
+      - Describe quality attributes: performance, security, availability, etc
+      - Format: "NFR-{category}-{number}: {statement}"
+
+    stakeholders:
+      - Describe primary roles or systems interacting with this component
+      - Must include at least one human actor or automated agent
+
+  inferenceRules:
+    - If a user flow is described, extract as functional requirement
+    - If quality constraint is mentioned, classify under NFR
+    - If stakeholder is missing, infer from behavior language and mark [inferred]
+    - If section is empty but referenced elsewhere, insert [inferred] marker
+
+  requirementMetadata:
+    - source: [user | business | legal | inferred]
+    - priority: [high | medium | low]
+    - rationale: optional
+    - lastModified: optional ISO-8601 timestamp
+
+  outputQuality:
+    - Must be clear to product, design, dev, QA roles
+    - Must support Git versioning and diff review
+    - Must be parseable into downstream YAML if needed
+
+  linkedSpecs:
+    support: true
+    allow:
+      - spec.yaml
+      - test.yaml
+      - plan.yaml
+    linkFormat: "[See spec](./spec.yaml#PasswordPolicy)"
+
+  evolutionPolicy:
+    trackRequirementChange: true
+    fields:
+      - updatedAt
+      - updatedBy
+      - changeSummary
+
+  exclusionRules:
+    - reject layout/UI instructions unless behavior-related
+    - reject embedded code or schema
+    - relocate visual-only language to Appendix if provided
+
+  errorPolicy:
+    onMixedContent:
+      - separate requirement from embedded implementation
+      - warn if testability is unclear
+    onMissingGoalOrContext:
+      - emit failure with code: missing-high-level-purpose
+
+  fallbackPolicy:
+    onInsufficientInput:
+      condition: >
+        Document lacks goals, stakeholders, or clear system purpose
+      action: >
+        Reject transformation and prompt user
+      requestTemplate:
+        - prompt: "What is the product or component trying to achieve?"
+          required: true
+        - prompt: "Who are the intended users or external actors?"
+          required: true
+        - prompt: "What does success look like?"
+          required: false
+        - prompt: "What behaviors must be implemented?"
+          required: false
+        - prompt: "Are there constraints (legal, security, legacy)?"
+          required: false
+
+  outputFormat:
+    syntax: CommonMark
+    titleLevel: H1 (document), H2 (sections)
+    requirementPrefix:
+      functional: "FR-"
+      nonFunctional: "NFR-"
+    itemFormat: "{prefix}{number}: {statement}"
+
+  policy:
+    authority: non-negotiable
+    scope: strategic alignment only
+    designFor: auditability and downstream linkage

@@ -30,10 +30,6 @@
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.RptConditionGroup = new System.Windows.Forms.GroupBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.cmbYear = new System.Windows.Forms.ComboBox();
-            this.cmbSemester = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
             this.btnExit = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.chkDel = new System.Windows.Forms.CheckBox();
@@ -43,10 +39,6 @@
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.RptConditionGroup);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.cmbYear);
-            this.groupBox1.Controls.Add(this.cmbSemester);
-            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Location = new System.Drawing.Point(12, 29);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(648, 397);
@@ -56,72 +48,12 @@
             // 
             // RptConditionGroup
             // 
-            this.RptConditionGroup.Location = new System.Drawing.Point(10, 93);
+            this.RptConditionGroup.Location = new System.Drawing.Point(10, 20);
             this.RptConditionGroup.Name = "RptConditionGroup";
             this.RptConditionGroup.Size = new System.Drawing.Size(466, 298);
             this.RptConditionGroup.TabIndex = 10;
             this.RptConditionGroup.TabStop = false;
             this.RptConditionGroup.Text = "統計表自訂條件";
-            // 
-            // label3
-            // 
-            this.label3.Location = new System.Drawing.Point(8, 51);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(119, 20);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "學期";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // cmbYear
-            // 
-            this.cmbYear.FormattingEnabled = true;
-            this.cmbYear.Location = new System.Drawing.Point(132, 20);
-            this.cmbYear.Name = "cmbYear";
-            this.cmbYear.Size = new System.Drawing.Size(162, 20);
-            this.cmbYear.TabIndex = 7;
-            // 
-            // cmbSemester
-            // 
-            this.cmbSemester.FormattingEnabled = true;
-            this.cmbSemester.Items.AddRange(new object[] {
-            "        ",
-            "00:00",
-            "01:00",
-            "02:00",
-            "03:00",
-            "04:00",
-            "05:00",
-            "06:00",
-            "07:00",
-            "08:00",
-            "09:00",
-            "10:00",
-            "11:00",
-            "12:00",
-            "13:00",
-            "14:00",
-            "15:00",
-            "16:00",
-            "17:00",
-            "18:00",
-            "19:00",
-            "20:00",
-            "21:00",
-            "22:00",
-            "23:00"});
-            this.cmbSemester.Location = new System.Drawing.Point(133, 51);
-            this.cmbSemester.Name = "cmbSemester";
-            this.cmbSemester.Size = new System.Drawing.Size(161, 20);
-            this.cmbSemester.TabIndex = 9;
-            // 
-            // label1
-            // 
-            this.label1.Location = new System.Drawing.Point(6, 18);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(121, 22);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "學年度";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // btnExit
             // 
@@ -175,13 +107,9 @@
         #endregion
 
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox cmbSemester;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnExit;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.CheckBox chkDel;
-        private System.Windows.Forms.ComboBox cmbYear;
         private System.Windows.Forms.GroupBox RptConditionGroup;
     }
 }

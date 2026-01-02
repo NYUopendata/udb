@@ -17,8 +17,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmAccountingTuitionsFeesIncome : BaseForm, InputDataAction<ACCOUNTING_TUITIONS_FEES_INCOME>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

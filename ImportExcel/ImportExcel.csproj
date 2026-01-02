@@ -290,11 +290,6 @@
     </Compile>
     <Compile Include="ComboBoxBase.cs" />
     <Compile Include="ConnDB.cs" />
-    <Compile Include="ExternalInputModel\AdjuntTeacherHiringStatistics.cs" />
-    <Compile Include="ExternalInputModel\CoursesTaughtInEnglish.cs" />
-    <Compile Include="ExternalInputModel\PartTimeAssistantAndExpenditure.cs" />
-    <Compile Include="ExternalInputModel\ReasonsToNotRehireAdjunctTeacher.cs" />
-    <Compile Include="ExternalInputModel\StudentParticipateResult.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -315,15 +310,16 @@
     <Compile Include="Kernal\Event\IInternalRequestHandler.cs" />
     <Compile Include="Kernal\Seed\AbstractEntity.cs" />
     <Compile Include="Kernal\Seed\AggregateRoot.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\BatchInsertInstituionalEvaluationCommand.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\CreateInstituionalEvaluationCommand.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluation.cs" />
-    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\InstituionalEvaluationReport.cs" />
-    <Compile Include="OpenDataInputModel\Financial\ACCOUNTING_BALANCE_OF_PAYMENTS.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\AggregateModel\InstituionalEvaluationReport.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsHandler.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Dto\InstituionalEvaluationDto.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Entity\InstituionalEvaluation.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\AggregateModel\AccountingBalanceOfPaymentsReport.cs" />
-    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\BatchInsertAccountBalanceOfPaymentCommand.cs" />
-    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\CreateAccountBalanceOfPaymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountBalanceOfPaymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Dto\AccountBalanceOfPaymentDto.cs" />
     <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Entity\AccountingBalanceOfPayments.cs" />
+    <Compile Include="OpenDataInputModel\Financial\BalanceOfPayments\Commands\ImportAccountingBalanceOfPaymentsHandler.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\AggregateModel\SirdSpinOutAndCooperativeReport.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\BatchInsertSpinOutAndCooperativeCommand.cs" />
     <Compile Include="OpenDataInputModel\Research\SirdSpinOutAndCooperative\Commands\CreateSpinOutAndCooperativeCommand.cs" />
@@ -334,6 +330,8 @@
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\BatchInsertTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Commands\CreateTeacherTeachingRatioCommand.cs" />
     <Compile Include="OpenDataInputModel\School\StatTeacherCourseRatios\Entity\TeacherTeachingRatio.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Services\ExcelToCommandParserService.cs" />
+    <Compile Include="OpenDataInputModel\Shared\Services\IExcelToCommandParser.cs" />
     <Compile Include="OpenDataInputModel\Shared\YearType.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateAssistantImplementationFlattenFormatCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\MoePartTimeStudentAssistant\Command\CreateMoePartTimeStudentAssistantCommandHandler.cs" />
@@ -348,6 +346,10 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Command\CreateStudentInternshipInstitutionCommand.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipEquity.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudentIntershipInstitution\Entity\StudentInternshipInstitution.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\BatchInsertStudbStudentStatisticsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\CreateStudbStudentStatisticsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\StudbStudentStatistic.cs" />
+    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics\StudbStudentStatisticsReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\AggregateModel\PartTimeTeacherNotRehireReasonReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\BatchInsertPartTimeTeacherNotRehireReasonCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Command\CreatePartTimeTeacherNotRehireReasonCommand.cs" />
@@ -722,7 +724,6 @@
     <Compile Include="OpenDataInputModel\Student\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
-    <Compile Include="OpenDataInputModel\Student\StudbStudentStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeacherAndRate.cs" />
@@ -1360,17 +1361,6 @@
     </Compile>
     <Compile Include="Ulist\UlistDataTable.cs" />
     <Compile Include="Univerty.cs" />
-    <Compile Include="ExternalInputModel\AvgMonthlyExpensesOfAssistant.cs" />
-    <Compile Include="ExternalInputModel\CompulsoryCourseCredits.cs" />
-    <Compile Include="ExternalInputModel\DepRequirementForGraduation.cs" />
-    <Compile Include="ExternalInputModel\ForeignLanguageTeacherAndStudent.cs" />
-    <Compile Include="ExternalInputModel\GenderEquityEducationCommittee.cs" />
-    <Compile Include="ExternalInputModel\GraduateCreditStructure.cs" />
-    <Compile Include="ExternalInputModel\MonthlyOfQuotasForSpecialPersonnel.cs" />
-    <Compile Include="ExternalInputModel\PartTimeAssistantExpenditureSourece.cs" />
-    <Compile Include="ExternalInputModel\RequirementForGraduationInput.cs" />
-    <Compile Include="ExternalInputModel\StipendImpleMentationEffect.cs" />
-    <Compile Include="ExternalInputModel\UniversityFundsManagmentCommittee.cs" />
     <EmbeddedResource Include="AgentMain.resx">
       <DependentUpon>AgentMain.cs</DependentUpon>
     </EmbeddedResource>
