@@ -1,6 +1,6 @@
 ﻿using ImportExcel.Base;
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Commands;
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Dto;
+using ImportExcel.OpenDataInputModel.Evaluation.Evaluation.Commands;
+using ImportExcel.OpenDataInputModel.Evaluation.Evaluation.Dto;
 using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using IP_Web.Service.System.Interface;

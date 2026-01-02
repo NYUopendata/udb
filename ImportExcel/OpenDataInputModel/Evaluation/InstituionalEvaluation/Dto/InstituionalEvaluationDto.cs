@@ -1,6 +1,6 @@
 using ImportExcel.OpenDataInputModel.Shared.Flag;
 
-namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Dto
+namespace ImportExcel.OpenDataInputModel.Evaluation.Evaluation.Dto
 {
     public class InstituionalEvaluationDto
     {

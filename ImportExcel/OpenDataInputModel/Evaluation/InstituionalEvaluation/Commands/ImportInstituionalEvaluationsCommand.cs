@@ -1,7 +1,7 @@
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Dto;
+using ImportExcel.OpenDataInputModel.Evaluation.Evaluation.Dto;
 using System.Collections.Generic;
 
-namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Commands
+namespace ImportExcel.OpenDataInputModel.Evaluation.Evaluation.Commands
 {
     public class ImportInstituionalEvaluationsCommand
     {
