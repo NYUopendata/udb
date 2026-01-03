@@ -1,0 +1,97 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Implementation patterns and extensions
+
+simple_processor_pattern:
+  classification: strategy_with_no_external_dependencies
+  structure:
+    inherits: ReportProcessorBase
+    constructor_parameters: none
+    instance_fields: none
+    required_overrides: [ReportType, FormName, ProcessInternal]
+
+  semantic_requirements:
+    ReportType: unique_string_identifier_for_report
+    FormName: localized_display_name
+    ProcessInternal: encapsulates_report_specific_processing_logic
+
+  registration: automatic_via_reflection_scanning
+  lifecycle: transient_created_per_request
+
+  typical_responsibilities:
+    - instantiate_form_object
+    - delegate_to_form_processing_method
+    - no_complex_orchestration
+
+complex_processor_pattern:
+  classification: strategy_with_external_dependencies
+  structure:
+    inherits: ReportProcessorBase
+    constructor_parameters: 1_to_4_service_interfaces
+    instance_fields: readonly_dependency_references
+    required_overrides: [ReportType, FormName, ProcessInternal]
+
+  dependency_types:
+    - query_services: IUniversityQueryService, IEduSystemQueryService, IPeriodQueryService
+    - infrastructure: Agent_Conn, ISysSequenceService
+    - domain_actions: InputDataAction<T>
+
+  semantic_requirements:
+    constructor: store_dependencies_in_readonly_fields
+    ProcessInternal: use_dependencies_to_create_or_configure_form
+
+  registration: manual_with_factory_closure
+  lifecycle: transient_with_dependency_resolution_per_request
+
+validation_extension_pattern:
+  mechanism: override_ValidateArguments_virtual_method
+  signature: (Dictionary<string,string>?) -> Result
+  algorithm:
+    - invoke_base_validation_first
+    - return_early_if_base_validation_failed
+    - perform_domain_specific_validation
+    - return_Result_Fail_with_message_if_validation_fails
+    - return_Result_Ok_if_all_validations_pass
+
+  validation_categories:
+    - null_checks: ensure_required_keys_exist_in_dictionary
+    - format_validation: ensure_values_match_expected_format
+    - business_rules: ensure_values_satisfy_domain_constraints
+    - referential_integrity: ensure_foreign_keys_exist
+
+error_handling_extension_pattern:
+  mechanism: override_HandleError_virtual_method
+  signature: (Exception) -> void
+  default_behavior: write_to_diagnostic_output
+  extension_purposes:
+    - structured_logging_to_file_or_database
+    - error_telemetry_and_monitoring
+    - error_notification_via_email_or_messaging
+    - custom_error_transformation
+
+extension_procedure:
+  adding_simple_processor:
+    steps:
+      - create_new_class_in_Processors_namespace
+      - inherit_from_ReportProcessorBase
+      - override_three_abstract_members
+      - build_solution
+    postcondition: automatically_discovered_and_registered
+
+  adding_complex_processor:
+    steps:
+      - create_new_class_in_Processors_namespace
+      - define_constructor_with_dependencies
+      - inherit_from_ReportProcessorBase
+      - override_three_abstract_members
+      - add_explicit_registration_to_ReportProcessorConfiguration
+      - build_solution
+    postcondition: manually_registered_with_dependency_injection
+
+  adding_custom_validation:
+    steps:
+      - override_ValidateArguments_method
+      - call_base_ValidateArguments_first
+      - implement_domain_specific_checks
+      - return_appropriate_Result_object
+    semantic: augment_default_validation_with_business_rules

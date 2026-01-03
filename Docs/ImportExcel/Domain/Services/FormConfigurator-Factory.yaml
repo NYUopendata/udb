@@ -1,0 +1,91 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Creation and registration patterns for configurators
+
+FormConfiguratorFactory:
+  type: class
+  namespace: ImportExcel.ReportProcessing
+  pattern: abstract_factory
+  responsibility: create_configurator_instances_by_report_type
+
+  state:
+    configurator_registry:
+      type: Map<string, () -> IFormConfigurator>
+      semantic: report_type_to_constructor_delegate_mapping
+
+  operations:
+    Register_Generic:
+      signature: <T:IFormConfigurator>(string) -> void
+      constraint: T_must_have_parameterless_constructor
+      semantic: register_configurator_type_with_auto_construction
+
+    Register_Delegate:
+      signature: (string, () -> IFormConfigurator) -> void
+      semantic: register_configurator_with_custom_construction_logic
+
+    Create:
+      signature: (string) -> IFormConfigurator
+      precondition: report_type_must_be_registered
+      postcondition: returns_new_instance_each_invocation
+      throws: InvalidOperationException_if_not_registered
+
+    IsRegistered:
+      signature: (string) -> boolean
+      semantic: check_if_configurator_exists_for_report_type
+
+  invariants:
+    - each_report_type_maps_to_exactly_one_factory_delegate
+    - factory_delegates_must_return_valid_configurator_instances
+
+FormConfiguratorConfiguration:
+  type: static_class
+  namespace: ImportExcel.ReportProcessing
+  responsibility: centralized_configurator_registration
+
+  operations:
+    RegisterAllConfigurators:
+      signature: (FormConfiguratorFactory) -> void
+      behavior:
+        - manually_register_all_21_simple_configurators
+        - manually_register_all_5_complex_configurators
+      postcondition: all_26_configurators_registered_in_factory
+      rationale: manual_registration_chosen_over_reflection_due_to_small_count
+
+registration_patterns:
+  simple_configurator:
+    count: 21
+    characteristic: title_only_no_controls
+    registration: manual_explicit_registration
+    constructor_pattern: parameterless
+
+  complex_configurator:
+    count: 5
+    characteristic: adds_combobox_controls_to_container
+    registration: manual_explicit_registration
+    constructor_pattern: parameterless_dependencies_via_context
+
+  design_decision:
+    choice: manual_registration_for_all
+    alternatives_rejected: [reflection_based_auto_discovery]
+    rationale:
+      - only_26_configurators_small_enough_for_explicit_registration
+      - explicit_registration_more_clear_and_maintainable
+      - no_performance_benefit_from_auto_discovery_at_this_scale
+
+integration_contract:
+  host_class: RptImportTime
+  initialization_phase: constructor
+  usage_phase: form_load_event
+
+  initialization_requirements:
+    - instantiate_FormConfiguratorFactory
+    - invoke_RegisterAllConfigurators
+    - store_factory_in_instance_field
+
+  usage_requirements:
+    - check_IsRegistered_before_Create
+    - call_Create_to_obtain_configurator_instance
+    - extract_FormTitle_property
+    - construct_FormConfigurationContext_with_dependencies
+    - invoke_ConfigureControls_with_context
+    - assign_FormTitle_to_form_Text_property

@@ -1,0 +1,115 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Complete processor registry
+
+statistics:
+  total_processors: 114
+  simple_processors: 103
+  complex_processors: 11
+
+complex_processors:
+  - class: SirdJointDualDegreeStudentsStatisticsProcessor
+    report_type: SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS
+    dependencies: 4
+    dependency_types: [IUniversityQueryService, IEduSystemQueryService, IPeriodQueryService, Agent_Conn]
+
+  - class: SirdInternationalUniversityCooperationProcessor
+    report_type: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+    dependencies: 2
+    dependency_types: [IUniversityQueryService, Agent_Conn]
+
+  - class: SirdDelayGraduationStatisticsProcessor
+    report_type: SIRD_DELAY_GRADUATION_STATISTICS
+    dependencies: 1
+    dependency_types: [IUniversityQueryService]
+
+  - class: SirdEmploymentCounselorProcessor
+    report_type: SIRD_EMPLOYMENT_COUNSELOR
+    dependencies: 2
+    dependency_types: [IUniversityQueryService, Agent_Conn]
+
+  - class: SirdSpinOutAndCooperativeProcessor
+    report_type: SIRD_SPIN_OUT_AND_COOPERATIVE
+    dependencies: 1
+    dependency_types: [IUniversityQueryService]
+
+  - class: StudbStudentStatisticsProcessor
+    report_type: STUDB_STUDENT_STATISTICS
+    dependencies: 2
+    dependency_types: [ISysSequenceService, InputDataAction<STAT_STUDENT_STATISTICS>]
+
+  - class: MoeTuitionFeeStandardProcessor
+    report_type: MOE_TUITION_FEE_STANDARD
+    dependencies: 1
+    dependency_types: [IUniversityQueryService]
+
+  - class: TuitionAndMiscellaneousFeesExemptionProcessor
+    report_type: TuitionAndMiscellaneousFeesExemption
+    dependencies: 1
+    dependency_types: [IUniversityQueryService]
+
+  - class: AccountingBalanceOfPaymentsProcessor
+    report_type: AccountingBalanceOfPayments
+    dependencies: 1
+    dependency_types: [IUniversityQueryService]
+
+  - class: InstituionalEvaluationProcessor
+    report_type: INSTITUIONAL_EVALUATION
+    dependencies: 2
+    dependency_types: [IUniversityQueryService, Agent_Conn]
+
+  - class: StatStudentStatisticsProcessor
+    report_type: STAT_STUDENT_STATISTICS
+    dependencies: 1
+    dependency_types: [InputDataAction<STAT_STUDENT_STATISTICS>]
+
+simple_processors_by_domain:
+  accounting: [AccountingBalanceSheetProcessor, AccountingCashFlowsStatementProcessor, AccountingFinancialRatioProcessor, AccountingFinancialSituationProcessor, AccountingPrivateAllIncomesProcessor, AccountingPrivateCapitalExpenditureProcessor, AccountingPrivateCurrentExpenditureProcessor, AccountingRelatedRatioProcessor, AccountingTuitionsFeesIncomeProcessor, AccountingWebAddressProcessor]
+
+  language: [ForeignLanguageTeacherAndStudentProcessor]
+
+  library: [GemBoxBookProcessor]
+
+  evaluation: [MemberOfTheBoardRelativeByBloodProcessor]
+
+  moe: [MoeLectureInfoProcessor, MoeNonRegularTeacherAvgSalaryProcessor, MoeNonRegularTeacherStatisticsProcessor, MoePartTimeStudentAssistantAvgSalaryProcessor, MoePartTimeStudentAssistantImplementationProcessor, MoePartTimeStudentAssistantProcessor, MoePartTimeTeacherEmploymentSituationProcessor, MoeTuitionRemissionProcessor]
+
+  teacher: [PartTimeTeacherNotRehireReasonProcessor, PartTimeTeacherRecruitmentProcessor, PaymentOfAcademicProcessor, RegularTeacherReducingTeachingHoursProcessor, RegularTeacherTeachingHoursGreaterThanRulesProcessor, RegularTeacherTeachingHoursProcessor]
+
+  university: [PrivateUniversityBackPayProcessor]
+
+  query: [QBProcessor, QIProcessor, QS1Processor, QSCProcessor, QTIEDProcessor, QTIProcessor]
+
+  research: [SBR_FTSProcessor]
+
+  sird: [SirdAccommodationStatusProcessor, SirdAssistancesForStudentProcessor, SirdCollegeGrandPeopleStatisticsAndDegreeInfoProcessor, SirdCompulsoryCourseCreditsProcessor, SirdContinuingEducationAndExchangeStudentsStatisticsProcessor, SirdDirectorAndSupervisorListProcessor, SirdFreshmanSourceProcessor, SirdFullTimeTeacherAndForeignExpertAcadExchangeProcessor, SirdFullTimeTeacherArrearsProcessor, SirdGraduateCreditStructureProcessor, SirdGraudatedMasterAndDoctorateThesisProcessor, SirdIndustryCooperativeResearchProjectProcessor, SirdIntellectualPropertyProcessor, SirdInternationalAndCorssStraitSeminarProcessor, SirdInternationalUniversityCollaborationProcessor, SirdOpenDataWebSiteListProcessor, SirdPartTimeTeacherHourlyFareProcessor, SirdParticipationProcessor, SirdRegularTeacherActivitiesProcessor, SirdRegularTeacherPromotionStatisticsProcessor, SirdResearchAuthorizationProcessor, SirdSchoolFeesChargesStandardsProcessor, SirdStudentCounselingAndGuidanceProcessor, SirdStudentOutSideSchoolTrainingProcessor, SirdStudyProgramingSituationProcessor, SirdStudySituationStatisticsProcessor, SirdTeacherResearchSponsorProcessor, SirdTeacherStatisticsProcessor, SirdUniversityOutsideTeacherAndRateProcessor, SirdUniversityOutsideTeachingStaffPayAndRateProcessor, SirdUniversityOutsideTechnicianPayAndRateProcessor, SirdUniversityRegularResearchersProcessor, SirdUniversityUnqualifiedAcadDirectorProcessor]
+
+  stat: [StatAccommodationStatusProcessor, StatDepartmentRegistrationRateStatisticsProcessor, StatDropOutStudentStatisticsProcessor, StatForeignStudentStatisticsProcessor, StatForeignTeacherStatisticsProcessor, StatISCED_FProcessor, StatISCED_MTLProcessor, StatRegularTeacherGrowthRateProcessor, StatStudentRetentionRateProcessor, StatStudentRetentionRateStatisticsProcessor, StatSuspendStudentStatisticsProcessor, StatSystemRegistrationRateStatisticsProcessor, StatTeacherIntegationProcessor, StatTeacherSerialNumberProcessor, StatTeacherStatisticsProcessor, StatTeacherTeachingRatioProcessor, StatUniversityAreaOfLandProcessor, StatUniversityDropOutStudentStatisticsProcessor, StatUniversityLibearyAvgFeeProcessor, StatUniversityLibearyProcessor, StatUniversityRegistrationRateStatisticsProcessor, StatUniversitySuspendStudentStatisticsProcessor, StatUniversityTeacherStatisticsProcessor, StatUniversityTeacherStudentRatioProcessor, StatUniversityTeacherTypeProcessor]
+
+  student: [StudbFllowUpOfDropOutStudentProcessor, StudbFllowUpOfStudentStatusProcessor, StudentInternshipInstitutionProcessor, StudentInternshipSituationProcessor]
+
+  system: [SysBPostalCodeProcessor]
+
+  ulist: [UlistErrorExportProcessor, UlistWebAddressExportProcessor]
+
+  contact: [UniversityContactNotificationProcessor, UniversityUserUpdateProcessor]
+
+  retirement: [WorkingAfterRetirementProcessor]
+
+processor_count_by_domain:
+  accounting: 10
+  language: 1
+  library: 1
+  evaluation: 1
+  moe: 8
+  teacher: 6
+  university: 1
+  query: 6
+  research: 1
+  sird: 35
+  stat: 25
+  student: 4
+  system: 1
+  ulist: 2
+  contact: 2
+  retirement: 1

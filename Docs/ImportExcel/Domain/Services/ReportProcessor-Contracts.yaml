@@ -1,0 +1,102 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Formal interface contracts
+
+IReportProcessor:
+  type: interface
+  namespace: ImportExcel.Interface
+
+  properties:
+    ReportType:
+      type: string
+      access: readonly
+      uniqueness: must_be_unique_across_all_implementations
+      semantic: identifies specific report processing strategy
+
+    FormName:
+      type: string
+      access: readonly
+      semantic: human_readable_display_name_for_ui
+
+  operations:
+    Process:
+      signature: (Dictionary<string,string>?) -> Result
+      parameters:
+        dynamicArgList:
+          type: Dictionary<string,string>
+          nullable: true
+          semantic: key_value_pairs_from_ui_controls
+      return:
+        type: Result
+        semantic: success_or_failure_with_error_details
+      invariants:
+        - must_never_throw_exceptions
+        - must_always_return_valid_result_object
+        - must_be_idempotent_for_same_input
+
+ReportProcessorBase:
+  type: abstract_class
+  namespace: ImportExcel.ReportProcessing
+  implements: [IReportProcessor]
+  pattern: template_method
+
+  abstract_contract:
+    required_overrides:
+      - ReportType: string
+      - FormName: string
+      - ProcessInternal: (Dictionary<string,string>) -> void
+
+  template_algorithm:
+    Process:
+      steps:
+        - validate_arguments
+        - invoke_process_internal
+        - handle_exceptions
+        - construct_result
+      exception_handling: all_exceptions_caught_and_converted_to_result
+
+  extension_points:
+    ValidateArguments:
+      signature: (Dictionary<string,string>?) -> Result
+      default_behavior: null_check_only
+      override_semantic: add_domain_specific_validation
+
+    HandleError:
+      signature: (Exception) -> void
+      default_behavior: diagnostic_logging
+      override_semantic: add_custom_error_handling
+
+Result:
+  type: value_object
+  namespace: ImportExcel.ReportProcessing
+  semantic: discriminated_union_of_success_or_failure
+
+  state:
+    Success:
+      type: boolean
+      semantic: true_iff_operation_completed_successfully
+
+    ErrorMessage:
+      type: string
+      nullable: true
+      constraint: non_null_iff_success_is_false
+      semantic: human_readable_error_description
+
+    Exception:
+      type: Exception
+      nullable: true
+      semantic: original_exception_if_error_caused_by_exception
+
+  factory_operations:
+    Ok:
+      signature: () -> Result
+      postcondition: Success=true, ErrorMessage=null, Exception=null
+
+    Fail:
+      signature: (string, Exception?) -> Result
+      postcondition: Success=false, ErrorMessage=non_null, Exception=optional
+
+  invariants:
+    - Success=true implies ErrorMessage=null
+    - Success=false implies ErrorMessage!=null
+    - immutable_after_construction

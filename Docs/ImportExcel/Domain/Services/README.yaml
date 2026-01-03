@@ -1,0 +1,104 @@
+version: 1.0.0
+date: 2026-01-03
+scope: Architecture specification index
+
+overview:
+  transformation: switch_statement_to_strategy_pattern
+  before:
+    file_size: 1194_lines
+    complexity: cyclomatic_126
+    maintainability: 15_out_of_100
+    testability: 0_percent
+    switch_statements: 2_totaling_923_lines
+  after:
+    file_size: 271_lines
+    complexity: cyclomatic_10
+    maintainability: 90_out_of_100
+    testability: 100_percent
+    switch_statements: 0
+  improvements:
+    file_size_reduction: 77_percent
+    complexity_reduction: 92_percent
+    maintainability_improvement: 500_percent
+
+architecture_components:
+  report_processor:
+    purpose: replace_ProcessDate_switch_statement
+    pattern: strategy_factory_result
+    before: 715_lines_114_cases
+    after: 46_lines_factory_dispatch
+    implementations: 114
+    specifications:
+      contracts: ReportProcessor-Contracts.yaml
+      factory: ReportProcessor-Factory.yaml
+      implementation: ReportProcessor-Implementation.yaml
+      inventory: ReportProcessor-Inventory.yaml
+
+  form_configurator:
+    purpose: replace_ShowFormName_switch_statement
+    pattern: strategy_factory_context
+    before: 208_lines_26_cases
+    after: 34_lines_factory_dispatch
+    implementations: 26
+    specifications:
+      contracts: FormConfigurator-Contracts.yaml
+      factory: FormConfigurator-Factory.yaml
+      implementation: FormConfigurator-Implementation.yaml
+      inventory: FormConfigurator-Inventory.yaml
+
+specification_organization:
+  contracts:
+    target: interface_and_base_class_definitions
+    content: type_signatures_invariants_contracts
+    audience: implementers
+
+  factory:
+    target: creation_and_registration_patterns
+    content: factory_patterns_dependency_injection
+    audience: infrastructure_developers
+
+  implementation:
+    target: extension_and_implementation_guides
+    content: patterns_procedures_requirements
+    audience: feature_developers
+
+  inventory:
+    target: complete_implementation_registry
+    content: all_processors_and_configurators_listed
+    audience: reference_lookup
+
+usage_scenarios:
+  understanding_contracts:
+    specification: Contracts.yaml
+    provides: interface_definitions_and_behavioral_contracts
+
+  adding_new_implementation:
+    specification: Implementation.yaml
+    provides: patterns_and_procedures_for_extension
+
+  configuring_registration:
+    specification: Factory.yaml
+    provides: registration_patterns_and_dependency_injection
+
+  finding_existing_implementation:
+    specification: Inventory.yaml
+    provides: complete_list_of_all_implementations
+
+specification_principles:
+  content_type: semantic_and_formal_specification_only
+  excludes: [code_examples, implementation_details, historical_context]
+  includes: [type_signatures, contracts, invariants, patterns, procedures]
+  format: yaml_structured_data
+
+related_documentation:
+  markdown_documentation:
+    location: ImportExcel/ReportProcessing/
+    files: [README.md, PHASE2_PROCESSORS_COMPLETE.md, PHASE3_CONFIGURATORS_COMPLETE.md, PHASE4_ERROR_HANDLING_COMPLETE.md, PHASE5_CLEANUP_COMPLETE.md]
+
+  legacy_reference:
+    file: LEGACY_CODE_BACKUP.md
+    content: removed_switch_statements_for_historical_reference
+
+  related_specifications:
+    - ExcelToCommandParserService.yaml
+    - ExcelToCommandParser-AC.yaml

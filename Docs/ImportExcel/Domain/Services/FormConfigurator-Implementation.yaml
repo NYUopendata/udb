@@ -1,0 +1,107 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Implementation patterns for configurators
+
+simple_configurator_pattern:
+  classification: title_only_no_controls
+  structure:
+    inherits: FormConfiguratorBase
+    constructor_parameters: none
+    instance_fields: none
+    required_overrides: [ReportType, FormTitle]
+    optional_overrides: none
+
+  semantic_requirements:
+    ReportType: unique_identifier_matching_processor
+    FormTitle: localized_display_string_for_form_title_bar
+
+  behavior:
+    ConfigureControls: inherited_no_operation_implementation_sufficient
+
+  registration: explicit_registration_in_FormConfiguratorConfiguration
+  lifecycle: transient_created_per_form_load
+
+  count: 21
+  domains: [HRS_reports, HRR_reports, HRF_reports, QS_reports]
+
+complex_configurator_pattern:
+  classification: adds_dynamic_combobox_controls
+  structure:
+    inherits: FormConfiguratorBase
+    constructor_parameters: none
+    instance_fields: none
+    required_overrides: [ReportType, FormTitle, ConfigureControls_Complex]
+
+  semantic_requirements:
+    ReportType: unique_identifier_matching_processor
+    FormTitle: localized_display_string
+    ConfigureControls_Complex: add_combobox_controls_using_context_dependencies
+
+  context_usage:
+    AgentConnection: execute_sql_queries_to_populate_combobox_datasources
+    SelectionChangedHandler: attach_to_combobox_selection_events
+    DynamicArgList: store_user_selections_for_later_processing
+
+  control_configuration_requirements:
+    - validate_context_properties_non_null
+    - create_combobox_instances
+    - query_database_for_datasource
+    - bind_datasource_to_combobox
+    - configure_display_and_value_members
+    - set_initial_selection_state
+    - attach_event_handlers
+    - add_controls_to_container
+
+  registration: explicit_registration_in_FormConfiguratorConfiguration
+  lifecycle: transient_created_per_form_load
+
+  count: 5
+  specific_configurators: [HRS14, HRS2, HRS14_1, HRR8, HRR10]
+
+combobox_configuration_protocol:
+  datasource_binding:
+    mechanism: database_query_via_agent_connection
+    query_pattern: SELECT_FROM_SSYS_COMBOBOX_LIST_WHERE_DATA_TYPE_AND_ACTIVE
+    result_binding: DataTable_bound_to_ComboBox_DataSource
+
+  display_configuration:
+    DisplayMember: column_name_for_visible_text
+    ValueMember: column_name_for_selected_value
+    SelectedIndex: -1_indicates_no_initial_selection
+
+  layout:
+    positioning: absolute_coordinates_via_Point
+    typical_y_spacing: 30_pixels_between_controls
+
+  event_handling:
+    event: SelectedIndexChanged
+    handler: context_provided_EventHandler
+    behavior: stores_selected_value_in_DynamicArgList
+
+extension_procedure:
+  adding_simple_configurator:
+    steps:
+      - create_class_inheriting_FormConfiguratorBase
+      - override_ReportType_and_FormTitle_properties
+      - add_registration_call_in_FormConfiguratorConfiguration
+      - build_solution
+    postcondition: configurator_available_via_factory
+
+  adding_complex_configurator:
+    steps:
+      - create_class_inheriting_FormConfiguratorBase
+      - override_ReportType_and_FormTitle_properties
+      - override_ConfigureControls_Complex_method
+      - validate_context_dependencies_in_override
+      - create_and_configure_combobox_controls
+      - add_registration_call_in_FormConfiguratorConfiguration
+      - build_solution
+    postcondition: configurator_with_dynamic_controls_available_via_factory
+
+validation_requirements:
+  complex_configurators_must:
+    - check_context_not_null
+    - check_AgentConnection_not_null
+    - check_SelectionChangedHandler_not_null
+    - return_early_if_validation_fails
+    - never_throw_exceptions_on_invalid_context

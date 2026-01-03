@@ -1,0 +1,93 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Creation and registration patterns
+
+ReportProcessorFactory:
+  type: class
+  namespace: ImportExcel.ReportProcessing
+  pattern: abstract_factory
+  responsibility: create_processor_instances_by_report_type
+
+  state:
+    processor_registry:
+      type: Map<string, () -> IReportProcessor>
+      semantic: report_type_to_constructor_delegate_mapping
+
+  operations:
+    Register_Generic:
+      signature: <T:IReportProcessor>(string) -> void
+      constraint: T_must_have_parameterless_constructor
+      semantic: register_processor_type_with_auto_construction
+
+    Register_Delegate:
+      signature: (string, () -> IReportProcessor) -> void
+      semantic: register_processor_with_custom_construction_logic
+      allows: dependency_injection_via_closure
+
+    Create:
+      signature: (string) -> IReportProcessor
+      precondition: report_type_must_be_registered
+      postcondition: returns_new_instance_each_invocation
+      throws: InvalidOperationException_if_not_registered
+
+    IsRegistered:
+      signature: (string) -> boolean
+      semantic: check_if_processor_exists_for_report_type
+
+  invariants:
+    - each_report_type_maps_to_exactly_one_factory_delegate
+    - factory_delegates_must_return_valid_processor_instances
+
+ReportProcessorConfiguration:
+  type: static_class
+  namespace: ImportExcel.ReportProcessing
+  responsibility: centralized_processor_registration
+
+  operations:
+    RegisterAllProcessors:
+      signature: (factory:ReportProcessorFactory, ...dependencies) -> void
+      parameters:
+        factory: ReportProcessorFactory
+        university: IUniversityQueryService
+        eduSystem: IEduSystemQueryService
+        period: IPeriodQueryService
+        agentConnection: Agent_Conn
+        sysSequence: ISysSequenceService
+        statStudentStatistics: InputDataAction<STAT_STUDENT_STATISTICS>
+      behavior:
+        - auto_discover_simple_processors_via_reflection
+        - manually_register_complex_processors_with_dependency_injection
+      postcondition: all_114_processors_registered_in_factory
+
+registration_strategies:
+  simple_processor:
+    count: 103
+    identification: parameterless_constructor
+    registration: automatic_via_reflection
+    discovery_criteria:
+      - inherits_from: ReportProcessorBase
+      - namespace_pattern: ImportExcel.ReportProcessing.Processors
+      - constructor_parameter_count: 0
+
+  complex_processor:
+    count: 11
+    identification: constructor_with_dependencies
+    registration: manual_with_explicit_dependency_injection
+    binding: closure_captures_dependencies_from_scope
+
+dependency_injection_pattern:
+  mechanism: constructor_injection
+  lifetime: transient_per_request
+  resolution: manual_composition_root
+  complex_processors_requiring_di:
+    - SirdJointDualDegreeStudentsStatisticsProcessor
+    - SirdInternationalUniversityCooperationProcessor
+    - SirdDelayGraduationStatisticsProcessor
+    - SirdEmploymentCounselorProcessor
+    - SirdSpinOutAndCooperativeProcessor
+    - StudbStudentStatisticsProcessor
+    - MoeTuitionFeeStandardProcessor
+    - TuitionAndMiscellaneousFeesExemptionProcessor
+    - AccountingBalanceOfPaymentsProcessor
+    - InstituionalEvaluationProcessor
+    - StatStudentStatisticsProcessor
