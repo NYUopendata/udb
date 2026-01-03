@@ -1,0 +1,36 @@
+using ImportExcel.OpenData.Student;
+using ImportExcel.Queries;
+using ImportExcel.ReportProcessing;
+using System.Collections.Generic;
+
+namespace ImportExcel.ReportProcessing.Processors
+{
+    public class SirdDelayGraduationStatisticsProcessor : ReportProcessorBase
+    {
+        private readonly IUniversityQueryService _university;
+        private readonly IEduSystemQueryService _eduSystem;
+        private readonly IPeriodQueryService _period;
+        private readonly Agent_Conn _agentConnection;
+
+        public override string ReportType => "SIRD_DELAY_GRADUATION_STATISTICS";
+        public override string FormName => "SIRD Delay Graduation Statistics";
+
+        public SirdDelayGraduationStatisticsProcessor(
+            IUniversityQueryService university,
+            IEduSystemQueryService eduSystem,
+            IPeriodQueryService period,
+            Agent_Conn agentConnection)
+        {
+            _university = university ?? throw new System.ArgumentNullException(nameof(university));
+            _eduSystem = eduSystem ?? throw new System.ArgumentNullException(nameof(eduSystem));
+            _period = period ?? throw new System.ArgumentNullException(nameof(period));
+            _agentConnection = agentConnection ?? throw new System.ArgumentNullException(nameof(agentConnection));
+        }
+
+        protected override void ProcessInternal(Dictionary<string, string> dynamicArgList)
+        {
+            var form = new FrmSirdDelayGraduation(_university, _eduSystem, _period, _agentConnection);
+            form.ProcessSummary();
+        }
+    }
+}
