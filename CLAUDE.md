@@ -1,4 +1,6 @@
 @CHARTER.md
+@PRINCIPLES.md
+@Implementation-principle.md
 
 # IP_Web Codebase Architecture Overview
 
@@ -11,6 +13,8 @@ IP_Web is a comprehensive **Educational Data Management System** built on a laye
 - **Tech Stack:** .NET Framework 4.8, Entity Framework 6, C# 8.0
 - **Primary Database:** SQL Server via Entity Framework
 - **Dual Development Model:** Legacy monolithic + Modern microservices (ServicesAndWebApps)
+
+> **Note**: For information about the documentation structure itself (why we have PRINCIPLES.md, Implementation-principle.md, etc.), see [ADR-001: Documentation Structure for AI Agent Guidance](Docs/ADR/001-documentation-structure-for-ai-agents.md).
 
 ---
 

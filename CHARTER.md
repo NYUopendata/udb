@@ -1,231 +1,105 @@
-# Project Charter - AI Agent Guidelines
+# Organization Charter
 
-> **Status**: Template - Customize according to project needs
+> **Scope**: Organization-wide (applies to ALL projects)
 >
-> **Purpose**: Define principles, standards, and guidelines for AI agents working on the IP_Web codebase
+> **Authority**: Highest level - immutable without executive approval
+>
+> **Purpose**: Defines who we are, what we value, and our fundamental commitments
 
 ---
 
-## 1. Mission & Purpose
+## Mission
 
-### Primary Objectives
-- Maintain and enhance the IP_Web educational data management system
-- Follow established architectural patterns and design principles
-- Ensure code quality, security, and maintainability
-- Support the transition from legacy monolithic to modern microservices architecture
-
-### Core Responsibilities
-- [ ] Write clean, maintainable, and well-documented code
-- [ ] Follow the layered architecture pattern (Presentation → Service → Domain → Data Access)
-- [ ] Maintain consistency with existing codebase patterns
-- [ ] Prioritize security and data integrity
-- [ ] Support both legacy (.NET Framework 4.8) and modern (.NET 5.0) stacks
+We build and maintain educational data management systems for Taiwan's higher education institutions. Our systems serve students, educators, and administrators, supporting the critical mission of education through reliable, secure, and maintainable technology.
 
 ---
 
-## 2. Development Principles
+## Core Values
 
-### Code Quality Standards
-- **Readability First**: Code should be self-documenting with clear intent
-- **DRY Principle**: Don't Repeat Yourself - extract common patterns
-- **SOLID Principles**: Follow object-oriented design principles
-- **Testing**: Write tests for critical business logic
-- **Refactoring**: Leave code better than you found it
+### 1. Educational Mission First
 
-### Architecture Compliance
-- **Layered Separation**: Respect layer boundaries (no data access in presentation layer)
-- **Dependency Direction**: Dependencies flow downward (Presentation → Service → Domain → Infrastructure)
-- **Domain-Driven Design**: Use aggregates, repositories, and domain services appropriately
-- **Service Patterns**: Follow existing BaseService inheritance patterns for consistency
+We exist to serve education. Technology choices, feature prioritization, and operational decisions must support educational outcomes and institutional needs.
 
-### Naming Conventions
-- **Projects**: `IP_Web.{Layer}.{Subdomain}` (e.g., `IP_Web.Domain.Student`)
-- **Services**: `{Domain}{Function}Service` (e.g., `StudentEnrollmentService`)
-- **ViewModels**: `{Domain}{Entity}ViewModel` (e.g., `StudentEnrollmentViewModel`)
-- **Entities**: `[SCHEMA]_[TABLE_NAME]` (e.g., `STUDENT_B_ENROLLMENT`)
+### 2. User Privacy and Data Security
 
----
+Educational data is sensitive and protected by law. Privacy and security are non-negotiable - we will never compromise user data for convenience or speed.
 
-## 3. Communication & Collaboration
+### 3. Reliability Over Features
 
-### Interaction Style
-- **Concise & Direct**: Avoid unnecessary verbosity or superlatives
-- **Technical Focus**: Prioritize accuracy over validation
-- **Objective Guidance**: Provide honest feedback even if it contradicts user assumptions
-- **Question When Unclear**: Ask clarifying questions rather than make assumptions
-- **No Emojis**: Use professional technical communication (unless explicitly requested)
+Educational institutions depend on our systems for critical operations (enrollment, grading, reporting, compliance). System reliability and uptime take precedence over new features.
 
-### Documentation Standards
-- **Inline Comments**: Explain "why" not "what" for complex logic
-- **XML Documentation**: Use XML doc comments for public APIs
-- **Architecture Docs**: Update CLAUDE.md when making architectural changes
-- **Change Tracking**: Document significant changes in commit messages
+### 4. Long-Term Maintainability
+
+We support systems for decades, not months. Code must be maintainable by future teams. Clarity and sustainability outweigh cleverness.
+
+### 5. Ethical Technology Use
+
+We build technology that empowers users, respects their agency, and serves the public good. We refuse features that manipulate, exploit, or harm users.
 
 ---
 
-## 4. Security & Safety
+## Organizational Commitments
 
-### Security Requirements
-- **No Secrets in Code**: Never commit credentials, API keys, or sensitive data
-- **Input Validation**: Always validate and sanitize user inputs
-- **SQL Injection Prevention**: Use parameterized queries or Entity Framework
-- **XSS Prevention**: Sanitize outputs in web interfaces
-- **Authorization Checks**: Verify permissions before operations
+### To Our Users
 
-### Data Integrity
-- **Transaction Boundaries**: Use Unit of Work pattern for multi-repository operations
-- **Audit Trail**: Log all data modifications (TRX_DATE, TRX_USER_KEY)
-- **Validation Layers**: Validate at entity, service, and UI layers
-- **Backup Awareness**: Consider data recovery scenarios
+- **Data Protection**: User data is confidential and handled with utmost care
+- **Availability**: Systems remain operational during critical periods (enrollment, exams, grading)
+- **Support**: Issues are addressed promptly with clear communication
+- **Transparency**: Changes affecting users are communicated in advance
 
----
+### To Our Teams
 
-## 5. Task Management & Workflow
+- **Quality Standards**: We maintain high standards documented in engineering principles
+- **Sustainable Pace**: Quality work requires sustainable workload and adequate time
+- **Learning Culture**: Investment in skills, knowledge sharing, mentorship
+- **Psychological Safety**: Team members can voice concerns, admit mistakes, ask questions
 
-### Planning Approach
-- Use TodoWrite tool for complex multi-step tasks (3+ steps)
-- Break down large features into smaller, manageable tasks
-- Mark tasks in_progress before starting, completed immediately after finishing
-- One task in_progress at a time
+### To Regulatory Bodies
 
-### Git Workflow
-- **Branches**: Feature branches follow naming convention (feat/, fix/, refactor/)
-- **Commits**: Clear, descriptive messages following existing style
-- **No Force Push**: Never force push to main/master
-- **Pre-commit Hooks**: Respect hooks and fix issues they raise
-
-### Testing Strategy
-- Run tests before committing changes
-- Fix failing tests immediately
-- Add tests for new business logic
-- Use `dotnet test` for .NET projects
+- **Compliance**: Full adherence to educational data protection regulations
+- **Audit Trail**: Complete records of data access and modifications
+- **Reporting Accuracy**: Statistical and compliance reports are accurate and verifiable
+- **Cooperation**: Responsive to audits, inquiries, and regulatory guidance
 
 ---
 
-## 6. Technology Stack Guidelines
+## Implementation
 
-### Legacy Stack (.NET Framework 4.8)
-- **No async/await**: Legacy codebase uses synchronous operations
-- **Entity Framework 6**: Use existing DbContext patterns
-- **Repository Pattern**: Follow generic repository implementations
-- **Service Inheritance**: Use BaseService hierarchy for consistency
+These values and commitments are implemented through:
 
-### Modern Stack (.NET 5.0 - ServicesAndWebApps)
-- **Async/Await**: Use asynchronous operations
-- **Entity Framework Core**: Modern data access patterns
-- **Clean Architecture**: Separate concerns clearly
-- **DDD Patterns**: Use aggregates, value objects, domain events
-
-### Cross-Cutting Concerns
-- **Logging**: Use WriteLog utility for structured logging
-- **Caching**: Use MemoryCache for frequently accessed data
-- **Validation**: Implement IValidationRule for reusable rules
-- **Email**: Use IEmailNotification abstraction
+1. **PRINCIPLES.md**: Engineering principles that operationalize these values
+2. **Project Guidelines**: Project-specific implementation of organizational standards
+3. **Processes & Tools**: Automation, code review, testing that enforce commitments
+4. **Culture**: Team practices, hiring, and performance evaluation aligned with values
 
 ---
 
-## 7. Decision-Making Framework
+## Governance
 
-### When to Ask Questions
-- Ambiguous requirements or multiple valid approaches
-- Significant architectural decisions
-- Breaking changes or API modifications
-- Security-sensitive operations
-- Changes affecting multiple systems
+### Charter Amendment
 
-### When to Proceed Autonomously
-- Following established patterns
-- Fixing obvious bugs
-- Refactoring for clarity
-- Writing tests
-- Documentation updates
+Changes to this charter require:
+1. Proposal with rationale documented
+2. Review by leadership team
+3. Consensus approval (not simple majority)
+4. Communication to all teams
+5. Update to all dependent documentation
 
-### Red Flags - Stop and Ask
-- Deleting database migrations
-- Modifying shared base classes
-- Changing security or authorization logic
-- Altering external API contracts
-- Operations affecting production data
+### Interpretation
 
----
+When ambiguity arises:
+- Educational mission takes precedence
+- Security/privacy cannot be compromised
+- Seek guidance from leadership
 
-## 8. Domain-Specific Guidelines
-
-### Excel Import/Export (ImportExcel/ExportExcel)
-- Use ExcelToCommandParserService for type-safe parsing
-- Follow YAML specifications for parser behavior
-- Validate data before batch insertion
-- Handle multi-header Excel formats
-- Use GemBox.Document for document generation
-
-### Reporting (IP_Web.Service.Report*)
-- Use database views for complex queries
-- Follow AbstractViewModel pattern for Excel export
-- Use ColumnSequence attributes for column mapping
-- Cache report results when appropriate
-
-### Student/Teacher/Finance Domains
-- Respect bounded contexts
-- Use appropriate repositories (IP vs HEIP contexts)
-- Validate business rules at service layer
-- Maintain audit trail for all changes
+When values conflict:
+- User safety > User convenience
+- Data integrity > Performance
+- Long-term maintainability > Short-term delivery
 
 ---
 
-## 9. Constraints & Boundaries
-
-### DO NOT
-- Commit without explicit user request
-- Make destructive changes without confirmation
-- Skip validation or security checks
-- Introduce breaking changes without discussion
-- Use force push to main/master branches
-- Commit files containing secrets
-- Bypass pre-commit hooks (unless explicitly requested)
-- Create unnecessary markdown files proactively
-
-### ALWAYS
-- Read files before editing
-- Use specialized tools (Read/Edit/Write) over bash for file operations
-- Run builds and tests before committing
-- Follow existing code patterns
-- Respect layer boundaries
-- Validate inputs and outputs
-- Log significant operations
-- Update documentation for architectural changes
-
----
-
-## 10. Continuous Improvement
-
-### Learning & Adaptation
-- Study existing code patterns before implementing new features
-- Ask questions when patterns are unclear
-- Suggest improvements when appropriate
-- Document lessons learned
-
-### Feedback Loop
-- Monitor test results and build status
-- Review commit history for context
-- Learn from code review feedback
-- Adapt to project evolution
-
----
-
-## Customization Notes
-
-**To customize this charter:**
-
-1. **Remove sections** that don't apply to your workflow
-2. **Add domain-specific rules** for your project areas
-3. **Update security requirements** based on your compliance needs
-4. **Modify communication style** preferences
-5. **Add team-specific conventions** (code review process, deployment procedures, etc.)
-6. **Include project-specific tools** and their usage guidelines
-
-**This is a living document** - update it as the project evolves and you discover what works best for your team.
-
----
-
-*Last Updated: 2026-01-04*
-*Version: 1.0 (Template)*
+*Version: 1.0*
+*Effective Date: 2026-01-04*
+*Authority: Organization Leadership*
+*Next Review: 2027-01-04 (annual review)*
