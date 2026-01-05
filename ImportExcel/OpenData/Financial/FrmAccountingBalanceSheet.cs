@@ -8,26 +8,19 @@ using NPOI.XSSF.UserModel;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ImportExcel.OpenData
 {
     public partial class FrmAccountingBalanceSheet : BaseForm, InputDataAction<ACCOUNTING_BALANCE_SHEET>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
-        public string DataSource = string.Empty;
+        public string dataSource = string.Empty;
         public string StudentStatus = string.Empty;
         public string FileName = string.Empty;
         public string YearType = string.Empty;
@@ -48,13 +41,7 @@ namespace ImportExcel.OpenData
 
         public bool Initial()
         {
-            if (FileName.Contains("高教"))
-                DataSource = "HEDB";
-            if (FileName.Contains("技專"))
-                DataSource = "TVEDB";
-            if (FileName.Contains("統計處"))
-                DataSource = "STAT";
-            DataSource = FinancialMethod.GetDataSource(FileName);
+            dataSource = DataSource.FromString(FileName).Id;
             YearType = FinancialMethod.GetYearType(FileName);
             return true;
         }
@@ -154,9 +141,9 @@ namespace ImportExcel.OpenData
                         objRequirement.ASSETS = count;
                     }
                     if (HeaderValue.Trim() == "負債占資產比率")
-                    {
-                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue).Value;
-                    }
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue);
+                    if (HeaderValue.Trim() == "負債占資產比率%")
+                        objRequirement.BALANCE_PERCENT = Percent.Parse(cellValue,false);
                 }
 
                 #endregion Cell填值
@@ -199,7 +186,7 @@ key
 , obj.ASSETS
 , obj.BALANCE_PERCENT
 , 'Y'
-, '-', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
+, 'N', DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "Robot", 1);
             return ExecuteSql;
         }
 
@@ -207,7 +194,7 @@ key
         {
             //string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
             dataList.ToList().ForEach(x => x.YEAR_TYPE = YearType);
-            dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
+            dataList.ToList().ForEach(x => x.DATA_SOURCE = dataSource);
             List<string> lstsql = new List<string>();
             //SysSeq api = new SysSeq();
             //int.Parse(dataList.Select(x => new { Count = x.DetialStudentList.Count() }).SingleOrDefault().ToString());

@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
             Count = count;
         }
         public static PeriodStat FromString(string id, string gender, string value)
-            => new PeriodStat(id, Gender.FromValue(gender), Count.Parse(value));
+            => new PeriodStat(id, Gender.FromValue(gender), Count.FromString(value));
         public override IEnumerable<object> GetAtomicValues()
         {
             throw new NotImplementedException();

@@ -37,7 +37,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.AggregateMo
 
         public MoeTeacherAvgSalaryReport SetDataSource(string dataSource)
         {
-            DataSource = DataSource.FromValue(dataSource);
+            DataSource = DataSource.FromString(dataSource);
             return this;
         }
 

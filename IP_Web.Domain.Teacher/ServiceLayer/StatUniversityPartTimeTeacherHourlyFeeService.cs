@@ -12,6 +12,7 @@ using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Domain.Entities.StatCard;
 using IP_Web.Domain.Entities.StatCard.Sample;
 using IP_Web.Domain.Teacher.ServiceLayer.ToruCard;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Teacher.ServiceLayer
 {
@@ -20,6 +21,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StatUniversityPartTimeTeacherHourlyFeeViewModel> _currentStateSpecification;
         public StatUniversityPartTimeTeacherHourlyFeeService(
             IStatUniversityPartTimeTeacherHourlyFee statUniversityPartTimeTeacherHourlyFee
              , IReportDisplayFormService reportDisplayFormService
@@ -28,6 +30,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NOW"));
+            _currentStateSpecification = new CurrentStateSpecification<StatUniversityPartTimeTeacherHourlyFeeViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -85,6 +88,7 @@ namespace IP_Web.Domain.Teacher.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<StatUniversityPartTimeTeacherHourlyFeeViewModel> source, string objectId)
         {
             var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY,x.TEACH_TYPE })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {

@@ -24,6 +24,11 @@ using IP_Web.Domain.ReportVerification;
 using IP_Web.Domain.ReportVerification.Interface;
 using IP_Web.Domain.ReportBase.Interface;
 using IP_Web.Domain.ReportBase;
+using System.Data;
+using Unity.Injection;
+using System.Configuration;
+using System.Data.SqlClient;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace OpenData
 {
@@ -39,6 +44,8 @@ namespace OpenData
             container.RegisterType<DbContext, ApplicationDbContext>(new HierarchicalLifetimeManager());
 
             container.RegisterFactory<IAuthenticationManager>(x => HttpContext.Current.GetOwinContext().Authentication);
+            container.RegisterFactory<IDbConnection>(c =>
+            new SqlConnection(ConfigurationManager.ConnectionStrings["IP_Conn"].ConnectionString));
             //container.RegisterType<IUserStore<HeipUser>, UserStore<HeipUser>>(new InjectionConstructor(typeof(ApplicationDbContext)));
             container.RegisterType<IUserStore<HeipUser>, HeipUserStore>();
             container.RegisterType<HeipSignInManager>();
@@ -56,8 +63,7 @@ namespace OpenData
             
             container.RegisterType<IPasswordGenerator, PasswordGenerator>(TypeLifetime.Transient);
             container.RegisterType<ISysSequenceService, SysSequenceService>(TypeLifetime.Transient);
-
-            
+            container.RegisterType(typeof(CurrentStateSpecification<>), TypeLifetime.Singleton);
 
             #region ���x
 
@@ -114,6 +120,7 @@ namespace OpenData
             TeacherServiceConfig.RegisterService(container);
             SchoolServiceConfig.RegisterService(container);
             ResearchServiceConfig.RegisterService(container);
+            EvaluationServiceConfig.RegisterService(container);
             PublicAccountingServiceConfig.RegisterService(container);
             PrivateAccountingServiceConfig.RegisterService(container);
 

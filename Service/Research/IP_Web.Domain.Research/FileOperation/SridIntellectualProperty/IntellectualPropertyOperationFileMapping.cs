@@ -35,14 +35,16 @@ namespace IP_Web.Domain.Research.FileOperation.SridIntellectualProperty
                 "-",
                 columnValues[Array.IndexOf(headers, "學校代碼")].Trim(),
                 columnValues[Array.IndexOf(headers, "學校名稱")].Trim(),
-                columnValues[Array.IndexOf(headers, "方式")].Trim(), organizes);
+                columnValues[Array.IndexOf(headers, "方式")].Trim(),
+                columnValues[Array.IndexOf(headers, "代表單位")].Trim(),
+                organizes);
 
             _dataList.Add(data);
         }
 
         public override void CreateOptionalHeaders()
         {
-            _requireHeaders = new string[] { "年度", "學校代碼", "學校名稱", "方式" };
+            _requireHeaders = new string[] { "年度", "學校代碼", "學校名稱", "代表單位", "方式" };
         }
 
         public override void CreateRequireHeaders()

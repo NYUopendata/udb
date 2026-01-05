@@ -145,9 +145,9 @@ namespace IP_Web.Service.System
                 PassWord = NewPassWord,
                 Email = objUser.E_MAIL.Trim(),
             });
-            if (string.IsNullOrEmpty(PasswordNotify.To))
-                PasswordNotify.To = "opendata@yuntech.edu.tw";
-            PasswordNotify.ExpirationDate = "112年12月12日至112年12月21日下午17時";
+            if (string.IsNullOrEmpty(PasswordNotify.From))
+                PasswordNotify.From = "opendata@yuntech.edu.tw";
+            PasswordNotify.ExpirationDate = "114年12月15日至114年12月22日下午17時";
             return PasswordNotify;
         }
 

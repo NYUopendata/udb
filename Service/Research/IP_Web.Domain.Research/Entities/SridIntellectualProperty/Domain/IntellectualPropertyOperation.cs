@@ -22,6 +22,7 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain
         public string UniversityKey { get; set; }
         public string KindId => _kindId;
         private string _kindId { get; set; }
+        public string RepresentativeUnit { get; private set; }
         public string Kind { get; }
         public string HaveData { get; private set; }
         public string Active { get; private set; }
@@ -79,6 +80,11 @@ namespace IP_Web.Domain.Research.Entities.SridIntellectualProperty.Domain
             {
                 AddOrganize(new Organize(SwitchOrganizeId(organ), organ, comment));
             }
+        }
+
+        public void SetRepresentativeUnit(string unit)
+        {
+            RepresentativeUnit = unit;
         }
 
         private string SwitchKindId(string kind)

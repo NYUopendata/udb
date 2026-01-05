@@ -53,7 +53,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = gender.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "性別不可為空");
+            Assert.Contains(errors, x => x.Description == "性別不可為空");
         }
 
         [Fact]
@@ -65,7 +65,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = gender.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "性別無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "性別無法轉換為正確代碼");
         }
     }
 }

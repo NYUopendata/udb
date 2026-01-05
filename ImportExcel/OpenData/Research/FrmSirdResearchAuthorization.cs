@@ -25,8 +25,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmSirdResearchAuthorization : BaseForm, InputDataAction<ResearchAuthorization>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -148,7 +146,6 @@ namespace ImportExcel.OpenData
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             int dataRowCount = dataList.FirstOrDefault().AuthorizationItems.Count();
             List<string> lstsql = new List<string>();
-            //SysSeq api = new SysSeq();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
             int i = 0;
 
@@ -166,6 +163,7 @@ namespace ImportExcel.OpenData
                     dr["YEAR"] = data.Year;
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = drKey.Length == 0 ? "-" : drKey[0]["UNIVERSITY_KEY"];
+                    dr["REPRESENTATIVE_UNIT"]=data.RepresentativeUnit;
                     dr["INVESTIGATE"] = item.Investigate;
                     dr["TYPE"] = item.Item;
                     dr["COUNT"] = item.Count;
@@ -204,6 +202,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_DATE");
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+            obj.Columns.Add("REPRESENTATIVE_UNIT");
             return obj;
         }
     }

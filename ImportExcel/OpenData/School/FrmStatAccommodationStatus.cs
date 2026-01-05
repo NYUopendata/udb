@@ -21,8 +21,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatAccommodationStatus : BaseForm, InputDataAction<STAT_ACCOMMODATION_STATUS>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

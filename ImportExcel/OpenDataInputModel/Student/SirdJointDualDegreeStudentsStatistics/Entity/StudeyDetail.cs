@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,16 +22,16 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
         public Count NativeEarnedCount { get; private set; }
         public Count OppositeEarnedCount { get; private set; }
 
-        internal StudeyDetail(string name, int native,int opposite,int nativeEarned,int oppositeEarned)
+        internal StudeyDetail(string name, string native, string opposite, string nativeEarned, string oppositeEarned)
         {
             if (Regex.IsMatch(name, @"^Male*"))
                 Gender = Gender.Male();
             else
                 Gender = Gender.Female();
-            NativeCount = Count.Parse(native);
-            OppositeCount = Count.Parse(opposite);
-            NativeEarnedCount = Count.Parse(nativeEarned);
-            OppositeEarnedCount = Count.Parse(oppositeEarned);
+            NativeCount = Count.FromString(native);
+            OppositeCount = Count.FromString(opposite);
+            NativeEarnedCount = Count.FromString(nativeEarned);
+            OppositeEarnedCount = Count.FromString(oppositeEarned);
         }
 
         private StudyType SwitchValue(string name)
@@ -43,7 +44,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdJointDualDegreeStudentsStat
             return StudyType.None;
         }
 
-        public static StudeyDetail FromValue(string name, int native, int opposite, int nativeEarned, int oppositeEarned) => new StudeyDetail(name, native, opposite, nativeEarned, oppositeEarned);
+        public static StudeyDetail FromValue(string name, string native, string opposite, string nativeEarned, string oppositeEarned) => new StudeyDetail(name, native, opposite, nativeEarned, oppositeEarned);
 
         public static Dictionary<string, StudyType> Types => new Dictionary<string, StudyType>()
         {

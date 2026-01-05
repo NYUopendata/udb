@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.Queries.ErrorExport;
 using Infrastructure.Helper.Result;
@@ -23,8 +24,6 @@ namespace ImportExcel.Ulist
 {
     public partial class FrmUlistErrorExport : BaseForm, ImportAction
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -32,7 +31,7 @@ namespace ImportExcel.Ulist
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
-
+        private string _rootErrorPath = @"d:\e\ulistErrorReport\";
         public FrmUlistErrorExport()
         {
             InitializeComponent();
@@ -146,24 +145,26 @@ namespace ImportExcel.Ulist
                 string filePath = string.Empty;
                 if (wb.NumberOfSheets > 0)
                 {
-                    filePath = $@"e:\ulistErrorReport\{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
+                    filePath = $@"{_rootErrorPath}{university.UniversityType}\{university.UniversityId}-{university.UniversityName}.xlsx";
                     FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                     wb.Write(file);
                     file.Close();
                 }
-                GenerateCompleteReport(ErrorReportList, expertiseErrorList
-            , departmentInfoErrorList
-            , eduSystemInfoErrorList
-            , adminManagerInfoErrorList
-            , departmentManagerInfoErrorList
-            , unitTeacherInfoErrorList
-            , departmentTeacherInfoErrorList
-            , unitInfoErrorList
-            , universityWebAddressErrorList
-            , departmentWebAddressErrorList
-            , unitWebAddressErrorList);
+                GenerateCompleteReport(
+                    ErrorReportList
+                    , expertiseErrorList
+                    , departmentInfoErrorList
+                    , eduSystemInfoErrorList
+                    , adminManagerInfoErrorList
+                    , departmentManagerInfoErrorList
+                    , unitTeacherInfoErrorList
+                    , departmentTeacherInfoErrorList
+                    , unitInfoErrorList
+                    , universityWebAddressErrorList
+                    , departmentWebAddressErrorList
+                    , unitWebAddressErrorList);
                 var user = userQueries.GetUniversityEmail(university.UniversityId);
-                SendMail(university.UniversityType, user, filePath);
+                SendMail(university.UniversityType, user, filePath,false);
             }
 
             return true;
@@ -236,16 +237,18 @@ namespace ImportExcel.Ulist
             string filePath = string.Empty;
             if (wb.NumberOfSheets > 0)
             {
-                filePath = $@"e:\ulistErrorReport\hedb_total.xlsx";
+                filePath = $@"{_rootErrorPath}hedb_total.xlsx";
                 FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                 wb.Write(file);
                 file.Close();
             }
         }
 
-        public void SendMail(string universityType, UserVIewModel user, string filePath)
+        public void SendMail(string universityType, UserVIewModel user, string filePath,bool isTest=true)
         {
             IEmailNotification notification;
+            if (isTest)
+                universityType = "Test";
             switch (universityType)
             {
                 case "Tech":
@@ -256,14 +259,26 @@ namespace ImportExcel.Ulist
                         Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                         Account = "",
                         Email = user.Email
-                    }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "112年11月20日")
+                    }, "校務基本資料庫資訊網", @"https://www.tvedb.yuntech.edu.tw/", "114年11月19日下午5時止")
                     {
-                        To = "opendata@yuntech.edu.tw",
-                        CC = "opendata@yuntech.edu.tw",
+                        From = "opendata@yuntech.edu.tw",
                         DownloadFile = filePath
                     };
                     break;
-
+                case "Test":
+                    notification = new UlistErrorNotify(new ContactInfo
+                    {
+                        JobTitle = "",
+                        Name = user.Name,
+                        Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
+                        Account = "",
+                        Email = "eric19850514@hotmail.com"
+                    }, "校務基本資料庫資訊網", @"https://udb.moe.edu.tw/", "114年11月19日下午5時止")
+                    {
+                        From = "opendata@yuntech.edu.tw",
+                        DownloadFile = filePath
+                    };
+                    break;
                 default:
                     notification = new UlistErrorNotify(new ContactInfo
                     {
@@ -272,10 +287,9 @@ namespace ImportExcel.Ulist
                         Subject = "大專校院一覽表針對校庫數據檢核疑義通知",
                         Account = "",
                         Email = user.Email
-                    }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "112年11月20日下午5時止")
+                    }, "校務資料庫資訊網", @"https://hedb.moe.edu.tw/", "114年11月19日下午5時止")
                     {
-                        To = "opendata@yuntech.edu.tw",
-                        CC = "opendata@yuntech.edu.tw",
+                        From = "opendata@yuntech.edu.tw",
                         DownloadFile = filePath
                     };
                     break;
@@ -284,6 +298,7 @@ namespace ImportExcel.Ulist
             {
                 INotificationService notificationService = new EmailService(notification);
                 Result error = notificationService.Send();
+                Console.WriteLine(string.Format("學校代碼：{0}；附件路徑：{1}；電子信箱：{2}", user.Name, filePath, user.Email));
             }
         }
 
@@ -323,7 +338,7 @@ namespace ImportExcel.Ulist
             }
             if (wb.NumberOfSheets > 0)
             {
-                var filePath = $@"e:\ulistErrorReport\internal\{source}.xlsx";
+                var filePath = $@"{_rootErrorPath}internal\{source}.xlsx";
                 FileStream file = new FileStream(filePath, FileMode.Create);//產生檔案
                 wb.Write(file);
                 file.Close();

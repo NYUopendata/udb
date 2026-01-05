@@ -18,6 +18,8 @@ namespace IP_Web.Domain.Research.Entities.SirdResearchAuthorization.Domain
 
         public string UniversityName { get; private set; }
 
+        public string RepresentativeUnit{ get; private set; }
+
         public IReadOnlyCollection<AuthorizationItem> AuthorizationItems=> authorizationItems.AsReadOnly();
         private List<AuthorizationItem> authorizationItems { get; set; }
 
@@ -26,11 +28,12 @@ namespace IP_Web.Domain.Research.Entities.SirdResearchAuthorization.Domain
             authorizationItems = new List<AuthorizationItem>();
         }
 
-        public ResearchAuthorization(string year,string universityId,string univsersityName, @AuthorizationItem item=null):this()
+        public ResearchAuthorization(string year,string universityId,string univsersityName,string representativeUnit, @AuthorizationItem item=null):this()
         {
             Year = year;
             UniversityId = universityId;
             UniversityName = univsersityName;
+            RepresentativeUnit = representativeUnit;
             if (item != null)
                 AddAuthorizationItem(item);
         }

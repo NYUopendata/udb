@@ -6,10 +6,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class SirdInternshipSituationViewModel 
+    public class SirdInternshipSituationViewModel :  IHasUniversityId
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }

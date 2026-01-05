@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A7E50AE1-C800-451E-84D3-E266C75DFB8D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IP_Web.Domain.Evaluation</RootNamespace>
+    <AssemblyName>IP_Web.Domain.Evaluation</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Class1.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycleTech2.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycleTech1.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycle3.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycle2.cs" />
+    <Compile Include="OpenData\InstitutionalEvaluationCycle1.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycleTech2.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycleTech1.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycle3.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycle2.cs" />
+    <Compile Include="OpenData\Interface\IInstitutionalEvaluationCycle1.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycleTech2Service.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycleTech1Service.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycle3Service.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycle2Service.cs" />
+    <Compile Include="ServiceLayer\InstitutionalEvaluationCycle1Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycleTech2Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycleTech1Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycle3Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycle2Service.cs" />
+    <Compile Include="ServiceLayer\Interface\IInstitutionalEvaluationCycle1Service.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycleTech2ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycleTech1ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle3ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle2ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\PageParameter\InstitutionalEvaluationCycle1ParameterRequest.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycleTech2DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycleTech1DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle3DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle2DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\StatDefinition\InstitutionalEvaluationCycle1DefinitionCollection.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycleTech2CardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycleTech1CardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle3CardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle2CardModel.cs" />
+    <Compile Include="ServiceLayer\ToruCard\InstitutionalEvaluationCycle1CardModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycleTech2ViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycleTech1ViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle3ViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle2ViewModel.cs" />
+    <Compile Include="ServiceLayer\ViewModel\InstitutionalEvaluationCycle1ViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj">
+      <Project>{f1d92ece-48c3-44fa-b402-67dacc6373bb}</Project>
+      <Name>Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Heip\IP_Web.DataAccess.Heip.csproj">
+      <Project>{98c4bac8-a4cf-4cfb-8641-cc021fb997b4}</Project>
+      <Name>IP_Web.DataAccess.Heip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj">
+      <Project>{053b2458-becf-45d1-91b1-09e28b183a70}</Project>
+      <Name>IP_Web.DataAccess.IP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.DataAccess.Repository\IP_Web.DataAccess.Repository.csproj">
+      <Project>{a32342b1-dff9-4467-a2ef-f9801ea84f86}</Project>
+      <Name>IP_Web.DataAccess.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.Common\IP_Web.Domain.Common.csproj">
+      <Project>{69e26f9f-fa45-4b9e-bbb6-e0fd55989496}</Project>
+      <Name>IP_Web.Domain.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.ReportBase\IP_Web.Domain.ReportBase.csproj">
+      <Project>{d6d53b91-8476-4536-871a-7e0279a8c07f}</Project>
+      <Name>IP_Web.Domain.ReportBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain.System\IP_Web.Domain.System.csproj">
+      <Project>{be47fb33-f35c-47fd-81b4-c0771b100d53}</Project>
+      <Name>IP_Web.Domain.System</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj">
+      <Project>{ee515ae5-d5ed-4d31-851f-6ad7291d625d}</Project>
+      <Name>IP_Web.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj">
+      <Project>{87e5c060-8968-44e1-8117-40f646558157}</Project>
+      <Name>IP_Web.Service.ReportBase</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
+      <Project>{4746898b-e2aa-4486-906e-239c4017e4c0}</Project>
+      <Name>IP_Web.Service.System</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

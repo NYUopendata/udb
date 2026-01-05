@@ -13,6 +13,8 @@ using IP_Web.Domain.Finance.OpenData.Interface;
 using IP_Web.Domain.Finance.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using System;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Finance.ServiceLayer
 {
@@ -21,6 +23,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<AccountingPrivateTuitionsFeesIncomeViewModel> _currentStateSpecification;
         public AccountingPrivateTuitionsFeesIncomeService(
             IAccountingTuitionsFeesIncome accountingTuitionsFeesIncome
                 , IReportDisplayFormService reportDisplayFormService
@@ -29,6 +32,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<AccountingPrivateTuitionsFeesIncomeViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -88,6 +92,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         {
             var sumList = source
                 .Where(x => x.BUILD_TYPE_ID.Equals("Private"))
+                .Where(_currentStateSpecification.IsSatisfiedBy)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY }).Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,

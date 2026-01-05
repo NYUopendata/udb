@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,9 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentInternshipSituation.
 
         public static TotalHour FromString(string id, string value)
                 => new TotalHour(id, decimal.Parse(value));
+
+        public static TotalHour FromString(string id, string value,int roundPosition)
+            => new TotalHour(id, Math.Round(decimal.Parse(value),roundPosition, MidpointRounding.AwayFromZero));
 
         public override IEnumerable<object> GetAtomicValues()
         {

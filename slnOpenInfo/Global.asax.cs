@@ -1,22 +1,22 @@
-﻿using System;
+﻿using Infrastructure.Helper.Log;
+using IP_Web.DataAccess.Repository.DbContextFactory;
+using OpenData.App_Start;
+//自訂參考
+using OpenData.Controllers;
+using OpenData.Helpers;
+using OpenData.Models;
+using OpenData.Models.ViewEngine;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Net;
 using System.Web;
 using System.Web.Helpers;
 using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
-using Infrastructure.Helper.Log;
-using IP_Web.DataAccess.Repository.DbContextFactory;
-using OpenData.App_Start;
-
-//自訂參考
-using OpenData.Controllers;
-using OpenData.Helpers;
-using OpenData.Models;
-using OpenData.Models.ViewEngine;
 
 namespace OpenData
 {
@@ -25,7 +25,8 @@ namespace OpenData
         private WriteLog writeLog;
         protected void Application_Start()
         {
-            //string[] key =IP_Web.DataAccess.Heip.HEIPEntities.GetsysKey("SEQ_RPT", 1);
+            // 啟用 TLS 1.2 或更高版本以支援現代加密協議 
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
             ///fixed ASP.NET MVC version disclosure
             MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
@@ -57,6 +58,19 @@ namespace OpenData
 
             //CSRF防範
             AntiForgeryConfig.AdditionalDataProvider = new CSRFHelper();
+        }
+
+        protected void Application_BeginRequest(object sender, EventArgs e)
+        {
+            var path = Request.Url.AbsolutePath.ToLower().TrimEnd('/');
+            
+            // 只處理 /udata (沒有後綴的情況)
+            // 導向到 /udata/index
+            if (path == "/udata")
+            {
+                Response.Redirect("~/udata/index", true);
+                return;
+            }
         }
 
         //public class ReportBaseViewEngine : RazorViewEngine

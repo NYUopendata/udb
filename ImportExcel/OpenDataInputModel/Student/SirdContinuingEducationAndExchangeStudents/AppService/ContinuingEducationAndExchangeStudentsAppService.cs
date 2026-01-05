@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExchangeStudents.Entities;
 using ImportExcel.Queries;
 using System;
@@ -59,8 +60,8 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
                 CooperationOrganize.FromString(dto.OrganizeChineseName, dto.OrganizeEnglishName),
                 ExchangeCategory.FromString(dto.Category),
                 dto.LearnChinese==null?YesOrNo.NoValue():YesOrNo.FromString(dto.LearnChinese),
-                Male.Create(Count.Parse(dto.Male)),
-                Female.Create(Count.Parse(dto.Female))
+                Male.FromString(dto.Male),
+                Female.FromString(dto.Female)
                 ));
 
         public void Verify()
@@ -85,7 +86,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
 
         public void StringSimilarity(ContinuingEducationAndExchangeStudent entity)
         {
-            var errorList = new List<ValidationResult>();
+            var errorList = new List<IErrorResult>();
             var targetString = entity.Organize.Name;
             if (_issueList.Count() > 0)
                 exclusionSet = _compareList.Except(_issueList.Select(x => x.Compare).Union(_issueList.Select(x => x.Compare).Except(_compareList))).ToList();
@@ -115,12 +116,12 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         {
             if (issues.Count() > 0)
             {
-                var errorList = new List<ValidationResult>();
+                var errorList = new List<IErrorResult>();
                 foreach (var issue in issues)
                 {
                     if (!_issueList.Contains(issue))
                         _issueList.Add(issue);
-                    var errorItem = ValidationResult.CreateNew(nameof(CooperationOrganize), $"{limit}%界限：{issue.Compare}有{Math.Round(issue.Value * 100, 2)}%相似");
+                    var errorItem = ErrorResult.Validation(nameof(CooperationOrganize), $"{limit}%界限：{issue.Compare}有{Math.Round(issue.Value * 100, 2)}%相似");
                     errorList.Add(errorItem);
                 }
                 if (!_stringSimilarityList.ContainsKey(limit.ToString()))

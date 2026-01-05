@@ -21,8 +21,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatUniversityAreaOfLand : BaseForm, InputDataAction<STAT_UNIVERSITY_AREA_OF_LAND>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

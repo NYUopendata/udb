@@ -1,0 +1,116 @@
+planSpecTransformer:
+  version: 1.1.0
+  schema: https://speckit.ai/schema/plan-transformer/v1
+
+  purpose: >
+    Transform system implementation plans, architecture decisions, and platform/toolchain specifications
+    into structured, versioned YAML specs usable by AI agents and software systems.
+
+  inputScope:
+    acceptedSources:
+      - platform/language/runtime definitions
+      - architecture and layering design
+      - build/test/toolchain declarations
+      - domain modeling strategies
+      - deployment/runtime environment descriptions
+    inputExamples:
+      - ".NET 10 with Clean Architecture using MediatR and EF Core"
+      - "Domain layer is framework-agnostic, modeled with Aggregates and ValueObjects"
+      - "Runs in Docker containers, deployed to Kubernetes"
+
+  schemaStructure:
+    topLevelKeys:
+      - platform
+      - architecture
+      - toolchain
+      - domainModeling
+      - implementationGuidelines
+      - constraints
+      - decisionTraceability
+      - bindingHints
+      - evolutionPolicy
+      - linkedTransformers
+    allFieldsMustHave:
+      - type
+      - description
+      - source: [explicit | inferred]
+
+  transformationRules:
+    - Output MUST be valid YAML and conform to the defined schema
+    - Output MUST be deterministic and idempotent
+    - Design concepts MUST be separated by intent: platform vs architecture vs modeling
+    - Avoid implementation details unless they represent global structure
+    - DO NOT copy file paths, method bodies, or pseudo-code
+
+  inferenceRules:
+    - Infer platform/runtime from language or toolchain if not explicitly stated
+    - Infer architecture layering if terms like "DDD", "CQRS", or "Onion" used
+    - Infer CI/CD pipeline elements from testing/build context
+    - If naming or folder structure is implied, add to bindingHints
+
+  errorPolicy:
+    onStructuralConflict: partition into schema-aligned segments
+    onAmbiguousLayering: isolate into constraints with [inferred] mark
+    onMissingDesignIntent: 
+      emit failure with code: design-logic-undefined
+
+  fallbackPolicy:
+    onInsufficientInput:
+      condition: >
+        Platform, architecture pattern, or domain modeling strategy not specified.
+      action: >
+        Reject transformation.
+        Prompt for minimal design intent.
+      requestTemplate:
+        - prompt: "What is the primary platform, language, or framework?"
+          required: true
+        - prompt: "Which architecture pattern is applied?"
+          required: true
+        - prompt: "What modeling strategies or domain patterns are used?"
+          required: false
+        - prompt: "What core tools, libraries, or runtimes are required?"
+          required: false
+        - prompt: "Any deployment targets or constraints?"
+          required: false
+
+  bindingHints:
+    codeGeneration:
+      projectStructure: "src/{layer}/{componentType}/{name}.cs"
+      namingRules:
+        interfaces: "Prefix with I"
+        aggregates: "PascalCase, singular noun"
+        domainEvents: "Suffix with 'Event'"
+        handlers: "Suffix with 'Handler'"
+      folders:
+        Application: "UseCases, Interfaces, Services"
+        Domain: "Models, Events, Aggregates"
+        Infrastructure: "Persistence, Messaging, External"
+
+  decisionTraceability:
+    capture: true
+    fields:
+      - rationale
+      - decisionDate
+      - stakeholder
+      - specLink (optional)
+
+  evolutionPolicy:
+    breakingChangeRequires:
+      - humanReview: true
+      - changelogEntry: true
+      - impactAnalysis: required
+      - compatibilityLayer: optional
+
+  linkedTransformers:
+    - specTransformer@1.0.0
+    - testSpecTransformer@1.0.0
+
+  outputFormat:
+    ensure:
+      - semantic keys sorted per schemaStructure
+      - each section has rationale or [inferred] marker
+      - bindingHints must be machine-parsable
+
+  policy:
+    authority: non-negotiable
+    designFor: evolution

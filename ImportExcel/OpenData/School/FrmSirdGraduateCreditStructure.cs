@@ -15,13 +15,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ImportExcel.Specifications; // added
 
 namespace ImportExcel.OpenData
 {
-    public partial class FrmSirdGraduateCreditStructure : BaseForm, InputDataAction<SIRD_GRADUATE_CREDIT_STRUCTURE>
+    public partial class FrmSirdGraduateCreditStructure : BaseForm, InputDataAction<CreateGraduateCreditStructureCommand>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -103,12 +102,12 @@ namespace ImportExcel.OpenData
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = ISheet.GetRow(0);
             IEnumerator rows = ISheet.GetRowEnumerator();
-            List<SIRD_GRADUATE_CREDIT_STRUCTURE> requirementList = new List<SIRD_GRADUATE_CREDIT_STRUCTURE>();
+            List<CreateGraduateCreditStructureCommand> requirementList = new List<CreateGraduateCreditStructureCommand>();
             string[] areaId= IPEntities.GetsysKey("SEQ_RPT", ISheet.LastRowNum);
             int rowIndex = 1;
+            var noCenterSpec = new NoCenterSpecification(); // added
             while (rows.MoveNext())
             {
-                //DataRow dr = dt.NewRow();
                 IRow row = (IRow)rows.Current;
                 if (row.RowNum.Equals(0))
                     continue;
@@ -116,7 +115,7 @@ namespace ImportExcel.OpenData
 
                 #region Cell填值
 
-                SIRD_GRADUATE_CREDIT_STRUCTURE objRequirement = new SIRD_GRADUATE_CREDIT_STRUCTURE();
+                CreateGraduateCreditStructureCommand objRequirement = new CreateGraduateCreditStructureCommand();
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
@@ -247,6 +246,14 @@ namespace ImportExcel.OpenData
                     Console.WriteLine($"資料列：{rowIndex},學年度：{objRequirement.YEAR},學校代碼：{objRequirement.UNIVERSITY_ID},學校名稱：{objRequirement.UniversityName},學院名稱：{objRequirement.COLLAGE_NAME}" +
                         $",學系代碼(新制統計處代碼)：{ objRequirement.DEPARTMENT_ID},學系名稱：{objRequirement.DEPARTMENT_NAME},學制名稱：{objRequirement.EduSystemName},學制代碼：{objRequirement.SYSTEM_ID},資料列重覆");
                 }
+
+                // apply specification filter
+                if (!noCenterSpec.IsSatisfiedBy(objRequirement))
+                {
+                    rowIndex++;
+                    continue;
+                }
+
                 objRequirement.AreaId = areaId[rowIndex-1];
                 requirementList.Add(objRequirement);
                 rowIndex++;
@@ -255,10 +262,9 @@ namespace ImportExcel.OpenData
             return true;
         }
 
-        public void Execute(IEnumerable<SIRD_GRADUATE_CREDIT_STRUCTURE> dataList)
+        public void Execute(IEnumerable<CreateGraduateCreditStructureCommand> dataList)
         {
-            //string Mstkey = Public.GetRptMstKey(dataList.FirstOrDefault().YEAR, dataList.FirstOrDefault().SEMESTER);
-            //dataList.ToList().ForEach(x => x.RPT_MST_KEY = Mstkey);
+
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             int dataRowCount = dataList.FirstOrDefault().SubjectTypeList.Count();
             List<string> lstsql = new List<string>();

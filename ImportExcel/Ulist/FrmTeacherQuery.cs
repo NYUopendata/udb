@@ -1,4 +1,6 @@
 ﻿using IP_Web.DataAccess.IP;
+using IP_Web.Service.System;
+using IP_Web.Service.System.Interface;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using System;
@@ -10,8 +12,6 @@ namespace ImportExcel
 {
     public partial class FrmTeacherQuery : BaseForm, ImportAction
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -69,8 +69,8 @@ namespace ImportExcel
         {
             List<CreateTeacherInfoCommand> cmds = new List<CreateTeacherInfoCommand>()
             {
-                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"112")
-                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"112")
+                new CreateTeacherInfoCommand( "('Reg','Rel','Air')",OperationStage.Second,"114")
+                ,new CreateTeacherInfoCommand("('Tech')",OperationStage.Second,"114")
             };
             foreach (var cmd in cmds)
             {
@@ -86,6 +86,7 @@ namespace ImportExcel
            RM.YEAR,
 U.UNIVERSITY_KIND AS UKIND,
 U.UNIVERSITY_TYPE AS UTYPE,
+u.UNIVERSITY_KEY,
 U.UNIVERSITY_ID,
 SL1.DATA_NAME AS UNIVERSITY_KIND,
 SL2.DATA_NAME AS UNIVERSITY_TYPE,
@@ -128,6 +129,7 @@ SELECT DISTINCT
 RM.YEAR,
 U.UNIVERSITY_KIND AS UKIND,
 U.UNIVERSITY_TYPE AS UTYPE,
+u.UNIVERSITY_KEY,
 U.UNIVERSITY_ID,
 SL1.DATA_NAME AS UNIVERSITY_KIND,
 SL2.DATA_NAME AS UNIVERSITY_TYPE,
@@ -165,6 +167,7 @@ SELECT DISTINCT
 RM.YEAR,
 U.UNIVERSITY_KIND AS UKIND,
 U.UNIVERSITY_TYPE AS UTYPE,
+u.UNIVERSITY_KEY,
 U.UNIVERSITY_ID,
 SL1.DATA_NAME AS UNIVERSITY_KIND,
 SL2.DATA_NAME AS UNIVERSITY_TYPE,
@@ -211,7 +214,9 @@ UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, 
                 InsertValues.Add("N'{" + i + "}'");
                 i++;
             }
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
+            var seq = new SysSequenceService();
+
+            string[] key = seq.GetsysKey("SEQ_RPT", Targetdt.Rows.Count);
             int keyNumber = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "SYS_RPT_TEACHER_QUERY";
@@ -225,6 +230,7 @@ UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, 
                     dr["YEAR"] = Inputdr["YEAR"].ToString();
                     dr["UKIND"] = Inputdr["UKIND"].ToString();
                     dr["UTYPE"] = Inputdr["UTYPE"].ToString();
+                    dr["university_key"] = Inputdr["UNIVERSITY_KEY"].ToString();
                     dr["UNIVERSITY_ID"] = Inputdr["UNIVERSITY_ID"].ToString();
                     dr["UNIVERSITY_KIND"] = Inputdr["UNIVERSITY_KIND"].ToString();
                     dr["UNIVERSITY_TYPE"] = Inputdr["UNIVERSITY_TYPE"].ToString();
@@ -298,6 +304,7 @@ UNIVERSITY_ID, UKIND DESC, UTYPE, DEPARTMENT_ID, DEPARTMENT_NAME, REGULAR DESC, 
             obj.Columns.Add("TRX_USER_KEY");
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             obj.Columns.Add("isced_id");
+            obj.Columns.Add("university_key");
             return obj;
         }
     }

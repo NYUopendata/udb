@@ -22,7 +22,7 @@ namespace ImportExcel.OpenData.Teacher
         }
         public override void Execute(IEnumerable<CreatePartTimeTeacherRecruitmentCommand> commands)
         {
-            var report = new PartTimeTeacherRecruitmentReport(base.DataSource, IPEntities.GetSysDateTime());
+            var report = new PartTimeTeacherRecruitmentReport(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreatePartTimeTeacherRecruitmentCommandHandler(_universityQuery);

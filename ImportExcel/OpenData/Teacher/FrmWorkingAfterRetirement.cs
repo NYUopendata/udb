@@ -18,7 +18,7 @@ namespace ImportExcel.OpenData.Teacher
     {
         public override void Execute(IEnumerable<CreateWorkingAfterRetirementCommand> commands)
         {
-            var report = new WorkingAfterRetirementReport(base.DataSource, IPEntities.GetSysDateTime());
+            var report = new WorkingAfterRetirementReport(base.dataSource, IPEntities.GetSysDateTime());
             foreach (var command in commands)
             {
                 var entityHandle = new CreateWorkingAfterRetirementCommandHandler(_universityQuery);

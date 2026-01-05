@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
     public sealed class StudentInternshipInstitution : ReportRow
     {
         public string Id => $"{Year.Value}-S21-{University.Id}-{Department.ISCED}-{Department.Name.GetHashCode()}-{System.Id}-{Industry.GetHashCode()}";
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public AcademicYear Year { get; }
         public UniversityInfo University { get; }
         public AcademicDepartment Department { get; }
@@ -32,7 +33,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
         }
 
         public static StudentInternshipInstitution CreateNew(AcademicYear year, UniversityInfo university, AcademicDepartment department, EduSystem system, string industry, string numberOfInstitution)
-            => new StudentInternshipInstitution(year, university, department, system, industry,Count.Parse(numberOfInstitution));
+            => new StudentInternshipInstitution(year, university, department, system, industry,Count.FromString(numberOfInstitution));
 
         public void AddEquities(string header ,string value)
         {

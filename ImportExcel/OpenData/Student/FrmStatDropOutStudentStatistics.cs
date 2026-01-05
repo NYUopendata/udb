@@ -134,7 +134,7 @@ namespace ImportExcel.OpenData
                     if (HeaderValue.Trim() == "學校代碼")
                     {
                         objRequirement.UNIVERSITY_ID = cellValue.ToString().PadLeft(4, '0');
-                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID).UniversityKey;
+                        objRequirement.UNIVERSITY_KEY = _university.Find(objRequirement.UNIVERSITY_ID,false).UniversityKey;
                         continue;
                     }
                     if (HeaderValue.Trim() == "科系代碼")

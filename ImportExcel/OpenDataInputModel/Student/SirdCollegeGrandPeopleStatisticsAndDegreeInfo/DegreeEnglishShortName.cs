@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,11 +29,11 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatistic
             return this;
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(DegreeChineseName), "學位英文簡稱空白"));
+                result.Add(ErrorResult.Validation(nameof(DegreeChineseName), "學位英文簡稱空白"));
             return result;
         }
 

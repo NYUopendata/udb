@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -54,13 +56,13 @@ namespace ImportExcel.OpenDataInputModel.Shared
             }
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Value))
-                result.Add(ValidationResult.CreateNew(nameof(Appointment), "編制內外不可為空"));
+                result.Add(ErrorResult.Validation(nameof(Appointment), "編制內外不可為空"));
             if(!Regex.IsMatch(Value,OrganizationPattern))
-                result.Add(ValidationResult.CreateNew(nameof(Appointment), "編制內無法轉換為正確代碼"));
+                result.Add(ErrorResult.Validation(nameof(Appointment), "編制內無法轉換為正確代碼"));
             return result;
         }
 

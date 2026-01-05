@@ -21,16 +21,16 @@ namespace IP_Web.DataAccess.Heip
         public string BUILD_TYPE_NAME { get; set; }
         public string UNIVERSITY_TYPE_NAME { get; set; }
         public string UNIVERSITY_NAME { get; set; }
-        public Nullable<int> D_5_COUNT { get; set; }
+        public Nullable<decimal> D_5_COUNT { get; set; }
         public Nullable<int> D_6_COUNT { get; set; }
-        public Nullable<int> D_7_COUNT { get; set; }
-        public Nullable<int> D_8_COUNT { get; set; }
+        public Nullable<decimal> D_7_COUNT { get; set; }
+        public Nullable<decimal> D_8_COUNT { get; set; }
         public Nullable<int> D_9_COUNT { get; set; }
-        public Nullable<int> D_10_COUNT { get; set; }
-        public Nullable<int> D_11_COUNT { get; set; }
+        public Nullable<decimal> D_10_COUNT { get; set; }
+        public Nullable<decimal> D_11_COUNT { get; set; }
         public Nullable<int> D_12_COUNT { get; set; }
-        public Nullable<int> D_13_COUNT { get; set; }
-        public Nullable<int> D_14_COUNT { get; set; }
+        public Nullable<decimal> D_13_COUNT { get; set; }
+        public Nullable<decimal> D_14_COUNT { get; set; }
         public string ACTIVE { get; set; }
         public int SORTING_CODE { get; set; }
         public string UNIVERSITY_KEY { get; set; }

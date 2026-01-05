@@ -53,7 +53,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = period.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "學年度、學期為必槙選項");
+            Assert.Contains(errors, x => x.Description == "學年度、學期為必槙選項");
         }
 
         [Theory]
@@ -68,7 +68,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = period.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains("無法轉換學期，請確認格式", errors.FirstOrDefault().Message);
+            Assert.Contains("無法轉換學期，請確認格式", errors.FirstOrDefault().Description);
         }
 
         [Fact]
@@ -81,7 +81,7 @@ namespace Infrastructure.Shared.Primitive
             var error = period.Validate();
 
             Assert.True(error.Count()>0);
-            Assert.Contains("無此學年度學期選項", error.FirstOrDefault().Message);
+            Assert.Contains("無此學年度學期選項", error.FirstOrDefault().Description);
         }
     }
 }

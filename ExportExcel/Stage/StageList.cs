@@ -21,7 +21,15 @@ namespace ExportExcel.Stage
         public static List<string> All => AllList();
 
         public static List<string> un_export_report_for_all=new List<string> {
-               "StatDropOutStudent",
+                "StatDropOutStudent",
+                "StatUniversityDropOutStudent",
+                 "StatSuspendStudent",
+                "StatUniversitySuspendStudent",
+                "SirdUniversityOutsideTeacherAndRate",
+               "SirdTuitionTollCollege",
+               "AccountingPrivateFinanceRatioAndMonitoringIndicator",
+               "AccountingPrivateFinanceRatio",//已無財2-5
+
         };
 
         public static List<string> un_export_report = new List<string> {
@@ -32,12 +40,15 @@ namespace ExportExcel.Stage
                 //"StatUniversitySuspendStudent_New",
                 //"StatSuspendStudent_New",
 
-                "SirdUniversityOutsideTeacherAndRate",            
                 "StatDropOutStudent",
                 "StatUniversityDropOutStudent",
-                "StatSuspendStudent",
-                "StatUniversitySuspendStudent" 
-            
+                 "StatSuspendStudent",          
+                "StatUniversitySuspendStudent",
+                "SirdUniversityOutsideTeacherAndRate",
+               "SirdTuitionTollCollege" ,
+               "AccountingPrivateFinanceRatioAndMonitoringIndicator",
+               "AccountingPrivateFinanceRatio",//已無財2-5
+
             };
 
 

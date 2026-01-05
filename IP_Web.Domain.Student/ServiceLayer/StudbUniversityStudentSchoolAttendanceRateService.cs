@@ -14,6 +14,7 @@ using IP_Web.Domain.Student.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
 using IP_Web.Service.ReportBase;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<StudbUniversityStudentSchoolAttendanceRateViewModel> _currentStateSpecification;
         public StudbUniversityStudentSchoolAttendanceRateService(
            IStudbUniversityStudentSchoolAttendanceRate studbUniversityStudentSchoolAttendanceRate
              , IReportDisplayFormService reportDisplayFormService
@@ -31,6 +33,7 @@ namespace IP_Web.Domain.Student.ServiceLayer
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<StudbUniversityStudentSchoolAttendanceRateViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -90,7 +93,10 @@ namespace IP_Web.Domain.Student.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<StudbUniversityStudentSchoolAttendanceRateViewModel> source, string objectId)
         {
-            var sumList = source.GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.HEIP_SYSTEM_NAME }).Select(m => new OpenDataSampleData
+            var sumList = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.HEIP_SYSTEM_NAME })
+                .Select(m => new OpenDataSampleData
             {
                 Year = m.Key.YEAR,
                 ItemType = m.Key.HEIP_SYSTEM_NAME,

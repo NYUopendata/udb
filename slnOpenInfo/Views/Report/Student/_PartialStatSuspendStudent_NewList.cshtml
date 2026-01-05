@@ -154,7 +154,7 @@
                         @Html.DisplayNameFor(model => model.Entity.EXAM)
                     </th>
                     <th id="@sWCAG_StuOther" headers="@sWCAG_StuOther" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.STU_OTHER)
+                        @Html.DisplayNameFor(model => model.Entity.OTHER)
                     </th>
 
                     <th id="@sWCAG_SchSubTotal" headers="@sWCAG_SchSubTotal" class="text-center" style="vertical-align:middle">
@@ -166,7 +166,7 @@
                     </th>
 
                     <th id="@sWCAG_SchOther" headers="@sWCAG_SchOther" class="text-center" style="vertical-align:middle">
-                        @Html.DisplayNameFor(model => model.Entity.SCH_OTHER)
+                        @Html.DisplayNameFor(model => model.Entity.U_OTHER)
                     </th>
                 </tr>
             </thead>
@@ -259,7 +259,7 @@
                                 @String.Format("{0:#,##0}", item.EXAM)
                             </td>
                             <td headers="@sWCAG_StuOther" class="text-right">
-                                @String.Format("{0:#,##0}", item.STU_OTHER)
+                                @String.Format("{0:#,##0}", item.OTHER)
                             </td>
                             <td headers="@sWCAG_SchSubTotal" class="text-right">
                                 @String.Format("{0:#,##0}", item.SCH_SUBTOTAL)
@@ -270,7 +270,7 @@
                             </td>
 
                             <td headers="@sWCAG_SchOther" class="text-right">
-                                @String.Format("{0:#,##0}", item.SCH_OTHER)
+                                @String.Format("{0:#,##0}", item.U_OTHER)
                             </td>
                         </tr>
                         }

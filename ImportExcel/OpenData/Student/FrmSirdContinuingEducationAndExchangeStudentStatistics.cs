@@ -23,8 +23,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmSirdContinuingEducationAndExchangeStudentStatistics : BaseForm, InputDataAction<ContinuingEducationAndExchangeStudent>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -270,7 +268,7 @@ key
                 DATE_TYPE = x.Category.Id,
                 LEARN_CHINESE = x.LearnChinese.Value,
                 GENDER = x.Male.Gender,
-                COUNT = x.Male.Value
+                COUNT = x.Male.Count.Value
             }).ToList();
             string[] key = IPEntities.GetsysKey("SEQ_RPT", MaleQuery.Count());
             int i = 0;
@@ -297,7 +295,7 @@ key
                 DATE_TYPE = x.Category.Id,
                 LEARN_CHINESE = x.LearnChinese.Value,
                 GENDER = x.Female.Gender,
-                COUNT = x.Female.Value
+                COUNT = x.Female.Count.Value
             }).ToList();
             string[] Femalekey = IPEntities.GetsysKey("SEQ_RPT", FemaleQuery.Count());
             int j = 0;

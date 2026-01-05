@@ -16,8 +16,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatUniversityRegistrationRateStatistics : BaseForm, InputDataAction<STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

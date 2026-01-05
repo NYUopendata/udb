@@ -44,7 +44,7 @@ namespace Ulist.UnitTests.Primitive
             var errors=history.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "簡史不可空白");
+            Assert.Contains(errors, x => x.Description == "簡史不可空白");
         }
 
         [Fact]
@@ -59,7 +59,7 @@ namespace Ulist.UnitTests.Primitive
             var errors = history.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "簡史含有其他不知名符號");
+            Assert.Contains(errors, x => x.Description == "簡史含有其他不知名符號");
         }
     }
 }

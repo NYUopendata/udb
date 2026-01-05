@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,13 +28,13 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdContinuingEducationAndExcha
         public static AcademicUnit FromString(string college, string isced, string name)
             => new AcademicUnit(college, AcademicDepartment.FromString(isced, name));
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(College))
-                errors.Add(ValidationResult.CreateNew(nameof(College), "學院名稱為必填欄位"));
+                errors.Add(ErrorResult.Validation(nameof(College), "學院名稱為必填欄位"));
             if (Department == null)
-                errors.Add(ValidationResult.CreateNew(nameof(College), "學系為必填欄位"));
+                errors.Add(ErrorResult.Validation(nameof(College), "學系為必填欄位"));
             else
                 errors.AddRange(Department.Validate());
             return errors;

@@ -2,6 +2,7 @@
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.Registry;
+using IP_Web.Service.System.Interface;
 using System;
 using System.Windows.Forms;
 using Unity;
@@ -13,10 +14,12 @@ namespace ImportExcel
         private IPeriodQueryService _periodQueryService;
         private IUniversityQueryService _universityQueryService;
         InputDataAction<STAT_STUDENT_STATISTICS> _frmStatStudentStatistics;
+        private ISysSequenceService _sysSequence;
         public AgentMain()
         {
             _periodQueryService= UnityConfig.Container.Resolve<IPeriodQueryService>();
             _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
+            _sysSequence = UnityConfig.Container.Resolve<ISysSequenceService>();
             _frmStatStudentStatistics = UnityConfig.Container.Resolve<InputDataAction<STAT_STUDENT_STATISTICS>>();
             InitializeComponent();
         }
@@ -31,7 +34,7 @@ namespace ImportExcel
             RptImportTime fr = new RptImportTime(
                 _periodQueryService,
                 _universityQueryService,
-                _frmStatStudentStatistics)
+                _frmStatStudentStatistics, _sysSequence)
             {
                 strSumType = SumType
             };
@@ -1198,6 +1201,11 @@ namespace ImportExcel
         private void button14_Click_1(object sender, EventArgs e)
         {
             ProcRptImportTime(Procedure.OpenData.Teacher.Moe.StatTeacherTeachingRatio);
+        }
+
+        private void button15_Click_1(object sender, EventArgs e)
+        {
+            ProcRptImportTime(Procedure.OpenData.Evaluation.InstituionalEvaluation);
         }
     }
 }

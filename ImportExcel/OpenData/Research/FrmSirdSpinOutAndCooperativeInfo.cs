@@ -1,5 +1,5 @@
 ﻿using ImportExcel.Base;
-using ImportExcel.OpenDataInputModel;
+using ImportExcel.Kernal;
 using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.AggregateModel;
 using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Commands;
 using ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Repository;
@@ -7,6 +7,7 @@ using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
+using IP_Web.Service.System.Interface;
 using NPOI.SS.UserModel;
 using System;
 using System.Collections;
@@ -27,7 +28,9 @@ namespace ImportExcel.OpenData.Research
     {
         public Dictionary<string, string> DynamicArgList;
 
-        public FrmSirdSpinOutAndCooperativeInfo()
+        public FrmSirdSpinOutAndCooperativeInfo(IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService,
+            ISysSequenceService sysSequence):base(periodQueryService,universityQueryService,sysSequence)
         {
             Columns = new Dictionary<string, Func<string, ValueObject>>()
             {
@@ -54,7 +57,7 @@ namespace ImportExcel.OpenData.Research
         public override void Execute(IEnumerable<CreateSpinOutAndCooperativeCommand> commands)
         {
             var date = IPEntities.GetSysDateTime();
-            var report = SirdSpinOutAndCooperativeReport.CreateNew(base.DataSource, date);
+            var report = SirdSpinOutAndCooperativeReport.CreateNew(base.dataSource, date);
             foreach (var command in commands)
             {
                 var entityHandle = new CreateSpinOutAndCooperativeCommandHandler(_universityQuery);
@@ -84,7 +87,7 @@ namespace ImportExcel.OpenData.Research
                     {
                         UniversityId = university.UniversityId,
                         UniversityName = university.UniversityName,
-                        Year = "111",
+                        Year = "113",
                         Count = "0",
                         Investment = base.FileName.Contains("衍生企業") ? "0" : "",
                         FeedbackFund = "0",
@@ -106,7 +109,7 @@ namespace ImportExcel.OpenData.Research
            => UniversityInfo.FromString(value, _universityQuery);
 
         public ValueObject ToCount(string value)
-            => Count.Parse(value);
+            => Count.FromString(value);
 
         public ValueObject ToCurrency(string value)
             => Currency.Parse(value);

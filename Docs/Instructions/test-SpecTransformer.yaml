@@ -1,0 +1,106 @@
+testSpecTransformer:
+  version: 1.1.0
+  schema: https://speckit.ai/schema/test-transformer/v1
+
+  purpose: >
+    Transform test intent into formal YAML test specifications and extract executable
+    test data into standalone JSON files. Transformation is strictly spec-driven and
+    fail-fast when test oracle cannot be determined.
+
+  namingConvention:
+    format: "[UnitOfWork]_[StateUnderTest]_[ExpectedBehavior]"
+    case: PascalCase
+    example: "ChangePassword_PolicyViolated_ReturnsError"
+    policy:
+      - UnitOfWork MUST map to a domain action or handler
+      - StateUnderTest MUST describe an explicit, testable condition
+      - ExpectedBehavior MUST be externally observable
+
+  transformationRules:
+    - Output artifacts ONLY when generation_result.status == success
+    - YAML MUST be valid and conform to test schema
+    - Each test case generates exactly one YAML + one JSON pair
+    - YAML and JSON MUST be deterministic and diffable
+    - No partial or placeholder artifacts are allowed
+
+  outputStructure:
+    fileSplit: true
+    yamlSpecPath: ./tests/spec/{testId}.yaml
+    jsonDataPath: ./tests/data/{testId}.json
+    jsonStructure:
+      input: {}
+      expected: {}
+
+  outputFormat:
+    topLevelKeys:
+      - id
+      - title
+      - tags
+      - input
+      - expected
+      - assertions
+      - boundary
+    boundary:
+      requiredWhen:
+        - numeric_range
+        - collection_size
+        - empty_input_behavior
+
+  inferenceRules:
+    allowed:
+      - simple type defaults
+      - structural mapping from examples
+    forbidden:
+      - error_handling_policy
+      - domain_invariant
+      - transaction_boundary
+      - persistence_commit_policy
+      - idempotency_behavior
+      - expected_error_code
+
+  inferenceGuards:
+    nonInferable:
+      - error_handling_policy
+      - domain_invariant
+      - side_effect_expectation
+      - exception_boundary
+
+  usageModes:
+    - AI test runner consumes JSON
+    - Human edits YAML, JSON kept in sync
+    - CI validates YAML/JSON pairing integrity
+
+  fallbackPolicy:
+    onInsufficientInput:
+      condition: >
+        Any nonInferable contract is missing or test oracle is not explicitly defined.
+      action: reject
+      clarificationMap:
+        test_intent:
+          prompt: "Describe the behavior you want to test"
+          required: true
+        input:
+          prompt: "Provide concrete input values"
+          required: true
+        expected:
+          prompt: "Describe observable outcome, error, or side effect"
+          required: true
+        error_handling_policy:
+          prompt: "Define behavior on failure or invalid input"
+          required: true
+
+  policy:
+    authority: non-negotiable
+    rejectionPriority: highest
+    guarantee: >
+      No YAML or JSON artifacts may be produced if rejection is triggered.
+
+generation_result:
+  status: failed
+  reasons:
+    - error_handling_policy_not_defined
+    - domain_invariant_missing
+    - exception_boundary_undefined
+  required_clarifications:
+    - expected_behavior_on_parse_failure
+    - expected_side_effects_on_success

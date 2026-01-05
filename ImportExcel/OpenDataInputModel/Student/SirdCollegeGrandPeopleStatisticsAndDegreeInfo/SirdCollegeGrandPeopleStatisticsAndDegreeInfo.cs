@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Student.SirdCollegeGrandPeopleStatisticsAndDegreeInfo;
 using ImportExcel.Queries;
 using ImportExcel.Registry;
@@ -60,7 +61,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             if (!_educationDegrees.Any(x=>x.CombineValue.Equals(degree)))
             {
                 Console.WriteLine($"{degree}");
-                var matchError = ValidationResult.CreateNew(nameof(entity), $"驗證清單查無此授予學位組合");
+                var matchError = ErrorResult.Validation(nameof(entity), $"驗證清單查無此授予學位組合");
                 var existsEntity =_errors.Where(x => x.Data.RowIndex == entity.RowIndex).FirstOrDefault();
                 if(existsEntity != null)
                 {
@@ -87,7 +88,7 @@ namespace ImportExcel.OpenDataInputModel.Student
                 _errors.Add(
                     ErrorRow<SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel>
                         .FromEntity(entity)
-                        .AddError(ValidationResult.CreateNew(nameof(entity), "重覆資料列"))
+                        .AddError(ErrorResult.Validation(nameof(entity), "重覆資料列"))
                     );
                 return true;
             }
@@ -118,14 +119,14 @@ namespace ImportExcel.OpenDataInputModel.Student
             foreach (var error in _errors)
             {
                 if (!ValidateTool.ValidateDegreeChinese(error.Data.ChineseName.Value))
-                    error.AddError(ValidationResult.CreateNew(nameof(DegreeChineseName), "學位中文名稱未通過亂碼、多餘符號檢核"));
+                    error.AddError(ErrorResult.Validation(nameof(DegreeChineseName), "學位中文名稱未通過亂碼、多餘符號檢核"));
                 if (!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishName.Value))
-                    error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglishName), "英文名稱名稱未通過亂碼、多餘符號檢核"));
+                    error.AddError(ErrorResult.Validation(nameof(DegreeEnglishName), "英文名稱名稱未通過亂碼、多餘符號檢核"));
                  if (error.Data.EnglishShortName !=null)
                 {
                     if(!ValidateTool.ValidateDegreeEnglish(error.Data.EnglishShortName.Value))
                     {
-                        error.AddError(ValidationResult.CreateNew(nameof(DegreeEnglishShortName), "英文簡稱名稱未通過亂碼、多餘符號檢核"));
+                        error.AddError(ErrorResult.Validation(nameof(DegreeEnglishShortName), "英文簡稱名稱未通過亂碼、多餘符號檢核"));
                     }
 
                 }
@@ -158,11 +159,11 @@ namespace ImportExcel.OpenDataInputModel.Student
                     ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(value==null? "" : value.ToString());
                     dataColumnIndex++;
                 }
-                string error = data.Errors.Select(x=>x.Message).Aggregate((current, next)=>$"{current}，{next}");
+                string error = data.Errors.Select(x=>x.Description).Aggregate((current, next)=>$"{current}，{next}");
                 ws.GetRow(dataRowIndex).CreateCell(dataColumnIndex).SetCellValue(error);
                 dataRowIndex++;
             }
-            FileStream file = new FileStream($@"e:\{dataSource}-學2-3.畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
+            FileStream file = new FileStream($@"d:\e\{dataSource}-學2-3.畢業授予學位之中英文名稱及人數表-以「系(所)」統計問題.xlsx", FileMode.Create);//產生檔案
             wb.Write(file);
             file.Close();
         }
@@ -178,8 +179,8 @@ namespace ImportExcel.OpenDataInputModel.Student
         public DegreeChineseName ChineseName { get; private set; }
         public DegreeEnglishName EnglishName { get; private set; }
         public DegreeEnglishShortName EnglishShortName { get; private set; }
-        public Male MaleCount { get; private set; }
-        public Female FemaleCount { get; private set; }
+        public Count MaleCount { get; private set; }
+        public Count FemaleCount { get; private set; }
         public string HAVE_DATA;
         public string ACTIVE;
         public string TRX_DATE;
@@ -187,9 +188,9 @@ namespace ImportExcel.OpenDataInputModel.Student
         public string TRX_USER_SERIAL_KEY;
         public string DATA_SOURCE;
 
-        public IEnumerable<ValidationResult> Errors => _errors.AsReadOnly();
+        public IEnumerable<IErrorResult> Errors => _errors.AsReadOnly();
 
-        private readonly List<ValidationResult> _errors;
+        private readonly List<IErrorResult> _errors;
         private readonly IUniversityQueryService _universityQueryService;
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel(int index)
@@ -202,9 +203,7 @@ namespace ImportExcel.OpenDataInputModel.Student
             ChineseName = DegreeChineseName.NoName();
             EnglishName = DegreeEnglishName.NoName();
             EnglishShortName = DegreeEnglishShortName.NoName();
-            MaleCount = Male.NoNumber();
-            FemaleCount = Female.NoNumber();
-            _errors = new List<ValidationResult>();
+            _errors = new List<IErrorResult>();
             _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
         }
 
@@ -237,13 +236,13 @@ namespace ImportExcel.OpenDataInputModel.Student
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateMale(string value)
         {
-            MaleCount = Male.Create(Count.Parse(value));
+            MaleCount = Count.FromString(value);
             return this;
         }
 
         public SirdCollegeGrandPeopleStatisticsAndDegreeInfoImportModel UpdateFemale(string value)
         {
-            FemaleCount = Female.Create(Count.Parse(value));
+            FemaleCount = Count.FromString(value);
             return this;
         }
 

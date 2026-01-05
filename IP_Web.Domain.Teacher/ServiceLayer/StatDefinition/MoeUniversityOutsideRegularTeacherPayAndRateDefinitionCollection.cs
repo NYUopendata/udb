@@ -1,6 +1,8 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,7 +14,47 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
     {
         public MoeUniversityOutsideRegularTeacherPayAndRateDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loading JSON definition failed: {ex.Message}, using default definitions.");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "教職類",  "MoeUniversityOutsideRegularTeacherPayAndRate.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "教職類",  "MoeUniversityOutsideRegularTeacherPayAndRate.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "教職類",  "MoeUniversityOutsideRegularTeacherPayAndRate.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                 new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度：",OpenDataShardDefinition.AcademicYearDescription),
@@ -25,12 +67,13 @@ namespace IP_Web.Domain.Teacher.ServiceLayer.StatDefinition
 
                 .AddSubDefinition(10,DefinitionNodeType.Sub,"2.與公立學校支給數額相較之比率：係指學校編制外各職級教師【平均支給數額】占【公立學校支給數額】之比率，計算後之數值超過100％者，將以100呈現，其中「公立學校」支給數額，簡述如下：")
                 .AddSelectedSubDefinition("編制外專任教師支給數額情形：-10",11,DefinitionNodeType.Sub,"(1)	係依公立大專校院編制內各職級教師【教授、副教授、助理教授、講師(聘書職級)】本薪最低一級及學術研究加給之合計月支數額為基準。")
-                .AddSelectedSubDefinition("編制外專任教師支給數額情形：-10",12,DefinitionNodeType.Sub,"(2)	依教育部111年2月9日臺教人(四)字第1110012826B號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授104,210元；副教授83,920元；助理教授73,640元；講師60,480元。"),
+                .AddSelectedSubDefinition("編制外專任教師支給數額情形：-10",12,DefinitionNodeType.Sub,"(2)	依教育部113年1月10日臺教人(四)字第1130001912C號函轉行政院核定之各職級教師本薪及學術研究加給支給標準：教授115,270元；副教授92,610元；助理教授81,250元；講師62,930元。"),
                 new OpenDataDefinition().BuildRootNode(14, DefinitionNodeType.Root,"資料來源 ：","資料由【教育部高教司】、【教育部技職司】提供，並以每年10月15日為統計基準日。" ),
                 new OpenDataDefinition().BuildRootNode(13, DefinitionNodeType.Root,"備註 ：",OpenDataShardDefinition.RemarksCurrency ),
 
             };
             AddVersion("Current", currentDefinitionList);
+        
         }
     }
 }

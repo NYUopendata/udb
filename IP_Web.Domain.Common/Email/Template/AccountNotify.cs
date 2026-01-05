@@ -12,7 +12,7 @@ namespace IP_Web.Domain.Common.Email.Template
     {
         private string _To { get; set; }
 
-        public string To
+        public string From
         {
             get
             {
@@ -32,10 +32,9 @@ namespace IP_Web.Domain.Common.Email.Template
 </head >
 <body>
     <p>敬啟者 您好：</p>
-    <p style = {'"'}margin-left:40px{'"'} >有關教育部112學年度大專校院校務資訊公開平臺之資訊公布前置資料檢核作業，業由教育部以112年12月12日臺教高(二)字第1122203783號函知(諒達)，請貴承辦協助轉知相關校內資料檢核單位。
-貴校登入「大專校院校務資訊公開平臺(簡稱資訊公開平臺)」帳號已建立完成，請依下方資訊登入資訊公開平臺<a href = {'"'}https://udb.moe.edu.tw/udata{'"'} target={'"'}_blank{'"'}>https://udb.moe.edu.tw/udata</a>
-，並完成「密碼修改作業」
-，即可使用資訊公開數據檢核作業。謝謝。</p>
+    <p style = {'"'}margin-left:40px{'"'} >有關教育部114學年度大專校院校務資訊公開平臺之資訊公布前置資料檢核作業，業由教育部以114年12月11日臺教高(二)字第1142203884號函知(諒達)，請貴承辦協助轉知相關校內資料檢核單位。
+為使學校提早作業，有關貴校登入「大專校院校務資訊公開平臺」檢核數據之帳號已建立完成，請依下方資訊登入資訊公開平臺<a href = {'"'}https://udb.moe.edu.tw/udata{'"'} target={'"'}_blank{'"'}>https://udb.moe.edu.tw/udata</a>
+，並請儘速「修改密碼」 及續辦大專校院校務資訊公開數據之檢核事宜。謝謝。</p>
 <p>1.您的帳號: {_view.Account}</p>
 <p>2.您的公務信箱: {_view.Email}</p>
 <p>3.您的密碼: {_view.PassWord}</p>
@@ -87,7 +86,7 @@ namespace IP_Web.Domain.Common.Email.Template
 
         public string DownloadFile { get; set; }
 
-        public string Email => _view.Email;
+        public string To => _view.Email;
 
         public ContactInfo _view { get; set; }
         public string CC { get; set; }

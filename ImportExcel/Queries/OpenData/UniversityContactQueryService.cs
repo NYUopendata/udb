@@ -63,7 +63,8 @@ namespace ImportExcel.Queries.OpenData
 ,m.UNIVERSITY_CHT_NAME
 from SBRD_UNIVERSITY_MTL m
 left join sys_b_user u on u.ORGAN_ID=m.STAT_UNIVERSITY_ID
-where UNIVERSITY_STATE ='Current' and UNIVERSITY_TYPE !='air' and m.STAT_UNIVERSITY_ID not in ('1159','1068')";
+where UNIVERSITY_STATE ='Current' and UNIVERSITY_TYPE !='air' and USER_NAME not like '%測試%'
+order by m.STAT_UNIVERSITY_ID";
             DataTable dt = Agent_Conn.ActiveucClient.GetDataReader(sql, "");
             foreach (DataRow dr in dt.Rows)
             {

@@ -1,4 +1,5 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireRea
 {
     public class PartTimeTeacherNotRehireReason : ReportRow
     {
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public AcademicYear Year { get; }
         public UniversityInfo University { get; }
 

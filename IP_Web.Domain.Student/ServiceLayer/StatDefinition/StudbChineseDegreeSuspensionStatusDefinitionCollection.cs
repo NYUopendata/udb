@@ -1,6 +1,8 @@
-﻿using IP_Web.Domain.Entities.Report;
+using IP_Web.Domain.Entities.Report;
 using IP_Web.Domain.Entities.ReportDefinition;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,7 +14,47 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
     {
         public StudbChineseDegreeSuspensionStatusDefinitionCollection()
         {
-            List<IStatDefinition> currentDefinitionList = new List<IStatDefinition>
+            try
+            {
+                string jsonFilePath = GetJsonFilePath();
+                if (File.Exists(jsonFilePath))
+                {
+                    LoadFromJson(jsonFilePath);
+                }
+                else
+                {
+                    LoadDefaultDefinitions();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Loading JSON definition failed: {ex.Message}, using default definitions.");
+                LoadDefaultDefinitions();
+            }
+        }
+
+        private string GetJsonFilePath()
+        {
+            string academicYear = ConfigurationManager.AppSettings["CurrentAcademicYear"] ?? "113";
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string[] possiblePaths = new[]
+            {
+                Path.Combine(baseDirectory, "Static", "udata", "json", academicYear, "學生類", "StudbChineseDegreeSuspensionStatus.json"),
+                Path.Combine(baseDirectory, "..", "..", "..", "..", "slnOpenInfo", "Static", "udata", "json", academicYear, "學生類", "StudbChineseDegreeSuspensionStatus.json"),
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Static", "udata", "json", academicYear, "學生類", "StudbChineseDegreeSuspensionStatus.json")
+            };
+
+            foreach (var path in possiblePaths)
+            {
+                string fullPath = Path.GetFullPath(path);
+                if (File.Exists(fullPath)) return fullPath;
+            }
+            return possiblePaths[0];
+        }
+
+        private void LoadDefaultDefinitions()
+        {
+            var currentDefinitionList = new List<IStatDefinition>
             {
                new OpenDataDefinition().BuildRootNode(0,DefinitionNodeType.Root,"統計說明",""),
                 new OpenDataDefinition().BuildRootNode(1,DefinitionNodeType.Root,"學年度[歷史資料]：",OpenDataShardDefinition.AcademicYearDescription ),
@@ -29,6 +71,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.StatDefinition
                 new OpenDataDefinition().BuildRootNode(12, DefinitionNodeType.Root, "資料來源：", "資料由【大專校院學生基本資料庫】之「大專校院在學學生明細表」、「大專校院休學學生明細表」進行資訊勾稽與計算，並以每年10月15日為統計基準日。"),
             };
             AddVersion("Current", currentDefinitionList);
+        
         }
     }
 }

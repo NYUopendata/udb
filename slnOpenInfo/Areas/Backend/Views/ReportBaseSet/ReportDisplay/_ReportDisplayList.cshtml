@@ -10,27 +10,12 @@
 @section headingContent
 {
     <h3 class="panel-title">@Model.FormName</h3>
+    <div class="pull-right" style="margin-top:5px;">
+        <button id="btnClearAllCache" type="button" class="btn btn-warning">清除全部快取</button>
+    </div>
 }
 @section bodyContent
 {
-    @*<ul class="nav nav-tabs" id="myTab" role="tablist">
-        <li class="nav-item">
-            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">OpenInfo學生類</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">OpenInfo教職類</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">OpenInfo財務類</a>
-        </li>
-    </ul>*@
-    @*<div class="tab-content" id="myTabContent">
-        <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
-            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">學生類 @Html.Partial("_ReportDisplayStudentList")</div>
-            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">教職類 @Html.Partial("_ReportDisplayTeacherList")</div>
-            <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">財務類</div>
-        </table>
-    </div>*@
 
     <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
         <tr>
@@ -112,5 +97,35 @@
 }
 @section ScriptContent
 {
-
+    <script type="text/javascript">
+        (function () {
+            var btn = document.getElementById('btnClearAllCache');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+                $.ajax({
+                    url: '@Url.Action("ClearCache", "ReportDisplay", new { area = "Backend" })',
+                    type: 'POST',
+                    success: function (htmlVal) {
+                        $('#DataProcessModal').modal('hide');
+                        if (htmlVal.messageUrl != null) {
+                            $("#EditFormModalDialog").show();
+                            $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
+                                $('#EditFormModal').modal({
+                                    backdrop: true,
+                                    keyboard: true
+                                }, 'show');
+                                $("#EditFormModal").on('hidden.bs.modal', function () {
+                                    $("#EditFormModalDialog").removeAttr("style").hide();
+                                });
+                                bindForm(this);
+                            });
+                        }
+                    },
+                    error: function () {
+                        alert('清除快取呼叫失敗');
+                    }
+                });
+            });
+        })();
+    </script>
 }

@@ -5,10 +5,12 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class SirdProlongedStudyStudentViewModel: AbstractViewModel
+    public class SirdProlongedStudyStudentViewModel: AbstractViewModel, IHasUniversityId
+
     {
         [Display(Name = "學年度")]
         public int Year { get; set; }
@@ -17,7 +19,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         //public int Semester { get; set; }
 
         [Display(Name = "學校代碼")]
-        public string University_ID { get; set; }
+        public string UNIVERSITY_ID { get; set; }
 
         [Display(Name = "設立別")]
         public string University_Kind { get; set; }

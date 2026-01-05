@@ -23,8 +23,6 @@ namespace ImportExcel.Ulist
 {
     public partial class FrmPostalCode : BaseForm, InputDataAction<ImportExcel.UlistInputModel.SYS_B_POSTAL_CODE>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

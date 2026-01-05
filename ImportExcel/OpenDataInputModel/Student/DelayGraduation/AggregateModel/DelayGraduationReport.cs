@@ -44,7 +44,7 @@ namespace ImportExcel.OpenDataInputModel.Student.DelayGraduation.AggregateModel
 
         public  DelayGraduationReport SetDataSource(string dataSource)
         {
-            DataSource = DataSource.FromValue(dataSource);
+            DataSource = DataSource.FromString(dataSource);
             return this;
         }
 

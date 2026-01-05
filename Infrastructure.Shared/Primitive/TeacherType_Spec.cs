@@ -33,7 +33,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = teacherType.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "教師類別不可為空");
+            Assert.Contains(errors, x => x.Description == "教師類別不可為空");
         }
 
         [Fact]
@@ -45,7 +45,7 @@ namespace Infrastructure.Shared.Primitive
             var errors = teacherType.Validate();
 
             Assert.True(errors.Count() > 0);
-            Assert.Contains(errors, x => x.Message == "教師類別無法轉換為正確代碼");
+            Assert.Contains(errors, x => x.Description == "教師類別無法轉換為正確代碼");
         }
     }
 }

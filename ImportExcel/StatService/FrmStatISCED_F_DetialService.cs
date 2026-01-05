@@ -20,8 +20,6 @@ namespace ImportExcel.StatService
 {
     public partial class FrmStatISCED_F_DetialService : BaseForm, InputDataAction<StatISCED_F_Detial>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

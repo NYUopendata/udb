@@ -28,8 +28,6 @@ namespace ImportExcel
 {
     public partial class FrmRptQueryImport : BaseForm, ImportAction
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -368,7 +366,7 @@ namespace ImportExcel
                 RequiredYear = GetCellValue(datarow, headerRow, "一般修業年限"),
                 MaxRequiredYear = GetCellValue(datarow, headerRow, "最高修業年限"),
                 Status = GetCellValue(datarow, headerRow, "學制狀態"),
-                Comment = GetCellValue(datarow, headerRow, "補充說明"),
+                Comment = GetCellValue(datarow, headerRow, "備註"),
                 Additional = GetCellValue(datarow, headerRow, "系統補充"),
                 SchoolSystemType = GetCellValue(datarow, headerRow, "單位類別")
             };
@@ -1248,6 +1246,11 @@ namespace ImportExcel
                             {
                                 AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師學術專長亂碼");
                             }
+                            ///校聘教師學術專長長度
+                            if (uniTea.Information.Expertise.Validate())
+                            {
+                                AddErrorMessageRow(UniversityKey, uniTea.Id, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "校聘教師學術專長字數超過");
+                            }
                         }
                     }
                     ///學校無任何行政主管
@@ -1375,6 +1378,10 @@ namespace ImportExcel
                                     //學院聘教師學術專長亂碼
                                     if (colTea.Information.Expertise.Validate())
                                         AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_COL_TEA", "C_TEACHER", "ERROR_STRING", "學院聘教師學術專長亂碼");
+
+                                    ///校聘教師學術專長長度
+                                    if (colTea.Information.Expertise.Validate())
+                                        AddErrorMessageRow(UniversityKey, colTea.Id, "SYS_B_UNI_TEA", "U_TEACHER", "ERROR_STRING", "學院聘教師學術專長字數超過");
                                 }
                             }
 
@@ -1480,9 +1487,6 @@ namespace ImportExcel
                                     if (edu.Max_Required_Year.Equals(decimal.Zero))
                                         AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
-                                    if (edu.Required_Credit.Equals(decimal.Zero))
-                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
-
                                     if (edu.Required_Year == 0)
                                         AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
@@ -1490,6 +1494,10 @@ namespace ImportExcel
                                         AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
 
                                     if (edu.Required_Credit == 0)
+                                        AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
+
+                                    var isEmptyComment = edu.Comment.Contains("不分");
+                                    if ((edu.Required_Credit == 0 || edu.Required_Credit.Equals(decimal.Zero)) && isEmptyComment is false)
                                         AddErrorMessageRow(UniversityKey, edu.SchoolSystemKey, "SYS_B_DEP_DET", "U_DEP_DET", "ERROR_DEP_DET", "畢業學分或修業年限為0");
                                 }
                             }

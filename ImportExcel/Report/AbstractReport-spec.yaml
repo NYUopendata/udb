@@ -1,0 +1,184 @@
+domain:
+  entities:
+    - name: AbstractReport
+      description: Aggregate root base for reports containing row collection and metadata.
+      type: aggregate_root
+      source: explicit
+      generics:
+        - name: TEntity
+          description: Report row type constrained to IReportRow.
+          type: type_parameter
+          source: explicit
+      properties:
+        - name: RootId
+          description: Empty identifier returned for aggregate root contract.
+          type: string
+          source: explicit
+        - name: Period
+          description: Optional period value settable by consumers.
+          type: string
+          source: explicit
+        - name: DataSource
+          description: Data source object created via DataSource.FromString using provided string.
+          type: DataSource
+          source: explicit
+        - name: ImportType
+          description: Import type label for the report.
+          type: string
+          source: explicit
+        - name: ReportState
+          description: Report state label.
+          type: string
+          source: explicit
+        - name: ApprovedBy
+          description: Approval user identifier.
+          type: string
+          source: explicit
+        - name: TrxDate
+          description: Transaction date captured at construction.
+          type: string
+          source: explicit
+        - name: Rows
+          description: Read-only collection of report rows appended via AddDataRow.
+          type: collection<TEntity>
+          source: explicit
+    - name: AbstractReportRow
+      description: Base entity for report rows supporting validation and error collection.
+      type: entity
+      source: explicit
+      generics:
+        - name: TRow
+          description: Domain row payload wrapped by the report row.
+          type: type_parameter
+          source: explicit
+      properties:
+        - name: Row
+          description: Wrapped row payload.
+          type: TRow
+          source: explicit
+        - name: RowIndex
+          description: Row position captured at construction.
+          type: int
+          source: explicit
+        - name: Errors
+          description: Read-only collection of validation errors.
+          type: collection<IErrorResult>
+          source: explicit
+        - name: IsValid
+          description: Indicates row presence and absence of collected errors.
+          type: bool
+          source: explicit
+    - name: ReportRow
+      description: Value object base for simple report rows with manual error accumulation.
+      type: value_object
+      source: explicit
+      properties:
+        - name: RowIndex
+          description: Row position captured at construction.
+          type: int
+          source: explicit
+        - name: Errors
+          description: Read-only collection of accumulated errors.
+          type: collection<IErrorResult>
+          source: explicit
+interface:
+  contracts:
+    - name: IValidate
+      description: Validation contract returning error results.
+      type: interface
+      source: explicit
+      methods:
+        - name: Validate
+          description: Returns validation error results for the instance.
+          type: function
+          returnType: IEnumerable<IErrorResult>
+          source: explicit
+    - name: IReportRow
+      description: Basic report row contract exposing index and errors.
+      type: interface
+      source: explicit
+      properties:
+        - name: RowIndex
+          description: Zero-based row index indicator.
+          type: int
+          source: explicit
+        - name: Errors
+          description: Read-only collection of validation errors.
+          type: IEnumerable<IErrorResult>
+          source: explicit
+    - name: IReportRow<TRow>
+      description: Generic report row contract extending validation.
+      type: interface
+      source: explicit
+      generics:
+        - name: TRow
+          description: Wrapped row payload.
+          type: type_parameter
+          source: explicit
+      inherits:
+        - name: IReportRow
+          description: Base row interface.
+          type: interface
+          source: explicit
+        - name: IValidate
+          description: Validation requirement for report rows.
+          type: interface
+          source: explicit
+    - name: IReport<TRow>
+      description: Report contract supporting row addition and validation.
+      type: interface
+      source: explicit
+      generics:
+        - name: TRow
+          description: Report row type constrained to IReportRow.
+          type: type_parameter
+          source: explicit
+      methods:
+        - name: AddDataRow
+          description: Appends a report row to the report without validation.
+          type: function
+          parameters:
+            - name: entity
+              description: Row instance to append.
+              type: TRow
+              source: explicit
+          returnType: void
+          source: explicit
+behavior:
+  flows:
+    - name: Report construction
+      description: AbstractReport constructor initializes DataSource via DataSource.FromString, stores transaction date, and prepares row and error collections.
+      type: creation
+      source: explicit
+    - name: Row addition
+      description: AddDataRow appends the provided row entity to the internal list without validation.
+      type: mutation
+      source: explicit
+    - name: Report validation
+      description: Validate iterates rows, casts each to IValidate, invokes Validate, and aggregates returned errors into the report error list.
+      type: validation
+      source: explicit
+    - name: Row validation pipeline
+      description: AbstractReportRow.Validate inspects properties of the wrapped row; if any property implements IValidate it delegates validation, then appends RowValidate results.
+      type: validation
+      source: explicit
+constraints:
+  items:
+    - name: Report row type constraint
+      description: AbstractReport generic parameter TEntity must implement IReportRow to compile.
+      type: type_constraint
+      source: explicit
+    - name: Row validation requirement
+      description: AbstractReport.Validate assumes each appended row implements IValidate; non-compliant rows would cause null dereference.
+      type: runtime_requirement
+      source: explicit
+    - name: Row wrapper integrity
+      description: AbstractReportRow considers rows valid only when a row payload exists and no errors are recorded.
+      type: validation_rule
+      source: explicit
+usage:
+  scenarios:
+    - name: Build concrete report
+      description: Derive from AbstractReport, supply dataSource string and trxDate, append IReportRow+IValidate rows through AddDataRow, then invoke Validate to collect row-level errors.
+      type: process
+      source: explicit

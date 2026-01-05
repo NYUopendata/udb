@@ -64,6 +64,13 @@
             </div>
         </div>
     </div>
+    <div class="col-sm-6">
+        @Html.Hidden("PageIndex", ViewData["PageIndex"])
+
+        <div class="pull-right">
+            @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
+        </div>
+    </div>
 }
 @section bodyContent
 {
@@ -220,7 +227,6 @@
 }
 @section footerContent
 {
-    @Html.Hidden("PageIndex", ViewData["PageIndex"])
 
     @Html.Pager(Model.DataList).ShowTotalSummary(true).Format("共有{0}項結果").First("第一頁").Previous("上一頁").Next("下一頁").Last("最後一頁").QueryParam("PageIndex")
 

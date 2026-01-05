@@ -1,0 +1,2357 @@
+{
+  "學生類": [
+    {
+      "file_name": "SirdCollegeGrandPeople.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdContinuingEducationAndExchangeStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: nodeType 應為整數，實際為 str",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: nodeType 應為整數，實際為 str"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→13"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdFreshmanSource.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→7"
+      ],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdGraduateEarn.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 8→11"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdGraudatedMasterAndDoctorateThesis.json",
+      "is_valid": true,
+      "errors": [
+        "定義[11].children[0]: 缺少必要欄位 'content'",
+        "定義[11].children[1]: 缺少必要欄位 'content'",
+        "定義[12].children[0]: 缺少必要欄位 'content'",
+        "定義[12].children[1]: 缺少必要欄位 'content'",
+        "定義[12].children[2]: 缺少必要欄位 'content'",
+        "定義[12].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 0→10, 10→20, 20→30, 30→40, 40→50, 50→60, 60→70, 70→80, 80→90, 90→100, 100→110, 110→120, 120→130"
+      ],
+      "info": {
+        "total_nodes": 20,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdInternshipRightsProtection.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[4]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→15, 15→21"
+      ],
+      "info": {
+        "total_nodes": 22,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdInternshipSituation.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdJointDualDegreeCase.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdJointDualDegreeCase108.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 12,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdJointDualDegreeStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 8→11"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdJointDualDegreeStudent108.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[9].children[0]: title 為空白",
+        "定義[9].children[1]: title 為空白",
+        "seq 序號有間隔: 9→12"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdJointDualTransnationalDegree.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→8, 8→10"
+      ],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdParticipation.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→7"
+      ],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdProlongedStudyStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: nodeType 應為整數，實際為 str",
+        "定義[8].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[3]: nodeType 應為整數，實際為 str",
+        "定義[8].children[4]: 缺少必要欄位 'content'",
+        "定義[8].children[4]: nodeType 應為整數，實際為 str",
+        "定義[8].children[5]: 缺少必要欄位 'content'",
+        "定義[8].children[5]: nodeType 應為整數，實際為 str",
+        "定義[8].children[6]: 缺少必要欄位 'content'",
+        "定義[8].children[6]: nodeType 應為整數，實際為 str",
+        "定義[8].children[7]: 缺少必要欄位 'content'",
+        "定義[8].children[7]: nodeType 應為整數，實際為 str",
+        "定義[8].children[8]: 缺少必要欄位 'content'",
+        "定義[8].children[8]: nodeType 應為整數，實際為 str",
+        "定義[8].children[9]: 缺少必要欄位 'content'",
+        "定義[8].children[9]: nodeType 應為整數，實際為 str"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 8→20"
+      ],
+      "info": {
+        "total_nodes": 20,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdRequiredElectiveSubjectEarn.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 8→12, 12→16"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdStudentOutsideSchoolTraining.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→14, 14→19"
+      ],
+      "info": {
+        "total_nodes": 21,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdStudySituationDoubleMajor.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdStudySituationInterscholastic.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdStudySituationMinor.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityAdjunctAssistant.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→11"
+      ],
+      "info": {
+        "total_nodes": 8,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityAdjunctAssistantPaymentAmount.json",
+      "is_valid": true,
+      "errors": [
+        "定義[6].children[0]: 缺少必要欄位 'content'",
+        "定義[6].children[1]: 缺少必要欄位 'content'",
+        "定義[6].children[2]: 缺少必要欄位 'content'",
+        "定義[6].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 6→10"
+      ],
+      "info": {
+        "total_nodes": 15,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityGraudatedMasterAndDoctorateThesis.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 0→10, 10→20, 20→30, 30→40, 40→70, 70→90, 90→100, 100→110, 110→120, 120→130"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityParticipation.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→7"
+      ],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityPartTimeStipendSituation.json",
+      "is_valid": true,
+      "errors": [
+        "定義[6].children[0]: 缺少必要欄位 'content'",
+        "定義[6].children[1]: 缺少必要欄位 'content'",
+        "定義[6].children[2]: 缺少必要欄位 'content'",
+        "定義[6].children[3]: 缺少必要欄位 'content'",
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[7].children[1]: 缺少必要欄位 'content'",
+        "定義[7].children[2]: 缺少必要欄位 'content'",
+        "定義[7].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "發現重複的 seq: [4, 5, 11]",
+        "seq 序號有間隔: 5→8, 8→11"
+      ],
+      "info": {
+        "total_nodes": 24,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityStudentOutsideSchoolTraining.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→14, 14→19"
+      ],
+      "info": {
+        "total_nodes": 21,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatDepartmentRegistrationRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 9→13, 14→19"
+      ],
+      "info": {
+        "total_nodes": 24,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatDropOutStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'title'",
+        "定義[9].children[1]: 缺少必要欄位 'title'",
+        "定義[10].children[0]: 缺少必要欄位 'title'",
+        "定義[10].children[1]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[0]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[1]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[2]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[3]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[4]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[5]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[6]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[7]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[8]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[9]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[10]: 缺少必要欄位 'title'",
+        "定義[10].children[1].children[11]: 缺少必要欄位 'title'",
+        "定義[11].children[0]: 缺少必要欄位 'title'",
+        "定義[11].children[1]: 缺少必要欄位 'title'",
+        "定義[11].children[2]: 缺少必要欄位 'title'",
+        "定義[11].children[3]: 缺少必要欄位 'title'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→12, 12→27, 27→32"
+      ],
+      "info": {
+        "total_nodes": 33,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatDropOutStudent_New.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: nodeType 應為整數，實際為 str",
+        "定義[10].children[4]: 缺少必要欄位 'content'",
+        "定義[10].children[4]: nodeType 應為整數，實際為 str",
+        "定義[10].children[5]: 缺少必要欄位 'content'",
+        "定義[10].children[5]: nodeType 應為整數，實際為 str",
+        "定義[10].children[6]: 缺少必要欄位 'content'",
+        "定義[10].children[6]: nodeType 應為整數，實際為 str",
+        "定義[10].children[7]: 缺少必要欄位 'content'",
+        "定義[10].children[7]: nodeType 應為整數，實際為 str",
+        "定義[10].children[8]: 缺少必要欄位 'content'",
+        "定義[10].children[8]: nodeType 應為整數，實際為 str",
+        "定義[10].children[9]: 缺少必要欄位 'content'",
+        "定義[10].children[9]: nodeType 應為整數，實際為 str",
+        "定義[10].children[10]: 缺少必要欄位 'content'",
+        "定義[10].children[10]: nodeType 應為整數，實際為 str",
+        "定義[10].children[11]: 缺少必要欄位 'content'",
+        "定義[10].children[11]: nodeType 應為整數，實際為 str",
+        "定義[10].children[12]: 缺少必要欄位 'content'",
+        "定義[10].children[13]: 缺少必要欄位 'content'",
+        "定義[10].children[13]: nodeType 應為整數，實際為 str",
+        "定義[10].children[14]: 缺少必要欄位 'content'",
+        "定義[10].children[14]: nodeType 應為整數，實際為 str",
+        "定義[10].children[15]: 缺少必要欄位 'content'",
+        "定義[10].children[15]: nodeType 應為整數，實際為 str",
+        "定義[10].children[16]: 缺少必要欄位 'content'",
+        "定義[10].children[16]: nodeType 應為整數，實際為 str",
+        "定義[10].children[17]: 缺少必要欄位 'content'",
+        "定義[10].children[17]: nodeType 應為整數，實際為 str",
+        "定義[11].children[0]: 缺少必要欄位 'content'",
+        "定義[11].children[1]: 缺少必要欄位 'content'",
+        "定義[11].children[2]: 缺少必要欄位 'content'",
+        "定義[11].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 9→11, 11→16, 16→21"
+      ],
+      "info": {
+        "total_nodes": 36,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignGraduateStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignGraduateStudent108.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [13]"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[7].children[0]: title 為空白",
+        "定義[7].children[1]: title 為空白",
+        "定義[7].children[2]: title 為空白",
+        "定義[7].children[3]: title 為空白",
+        "seq 序號有間隔: 7→12"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignStudentGroupByIdentity.json",
+      "is_valid": true,
+      "errors": [
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[9].children[5]: 缺少必要欄位 'content'",
+        "定義[9].children[6]: 缺少必要欄位 'content'",
+        "定義[9].children[7]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 4→7"
+      ],
+      "info": {
+        "total_nodes": 19,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatGraduateStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[7].children[0]: title 為空白",
+        "定義[7].children[1]: title 為空白",
+        "seq 序號有間隔: 7→10"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatOutlandStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[7].children[0]: 缺少必要欄位 'title'",
+        "定義[7].children[1]: 缺少必要欄位 'title'",
+        "定義[7].children[1].children[0]: 缺少必要欄位 'title'",
+        "定義[7].children[1].children[1]: 缺少必要欄位 'title'",
+        "定義[7].children[2]: 缺少必要欄位 'title'",
+        "定義[7].children[3]: 缺少必要欄位 'title'",
+        "定義[7].children[4]: 缺少必要欄位 'title'",
+        "定義[7].children[5]: 缺少必要欄位 'title'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 8→17"
+      ],
+      "info": {
+        "total_nodes": 18,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatStudentChina.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatStudentOverseasHK.json",
+      "is_valid": true,
+      "errors": [
+        "定義[7].children[0]: 缺少必要欄位 'title'",
+        "定義[7].children[1]: 缺少必要欄位 'title'",
+        "定義[8].children[0]: 缺少必要欄位 'title'",
+        "定義[8].children[1]: 缺少必要欄位 'title'"
+      ],
+      "warnings": [
+        "發現重複的 seq: [7]"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatSuspendStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'title'",
+        "定義[8].children[1]: 缺少必要欄位 'title'",
+        "定義[9].children[0]: 缺少必要欄位 'title'",
+        "定義[9].children[1]: 缺少必要欄位 'title'",
+        "定義[9].children[2]: 缺少必要欄位 'title'",
+        "定義[9].children[3]: 缺少必要欄位 'title'",
+        "定義[9].children[4]: 缺少必要欄位 'title'",
+        "定義[9].children[5]: 缺少必要欄位 'title'",
+        "定義[9].children[6]: 缺少必要欄位 'title'",
+        "定義[9].children[7]: 缺少必要欄位 'title'",
+        "定義[9].children[8]: 缺少必要欄位 'title'",
+        "定義[9].children[9]: 缺少必要欄位 'title'",
+        "定義[9].children[10]: 缺少必要欄位 'title'",
+        "定義[9].children[11]: 缺少必要欄位 'title'",
+        "定義[9].children[12]: 缺少必要欄位 'title'",
+        "定義[9].children[13]: 缺少必要欄位 'title'",
+        "定義[9].children[14]: 缺少必要欄位 'title'",
+        "定義[9].children[15]: 缺少必要欄位 'title'",
+        "定義[9].children[16]: 缺少必要欄位 'title'",
+        "定義[10].children[0]: 缺少必要欄位 'title'",
+        "定義[10].children[0].children[0]: 缺少必要欄位 'title'",
+        "定義[10].children[0].children[1]: 缺少必要欄位 'title'",
+        "定義[10].children[1]: 缺少必要欄位 'title'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 9→12, 12→32, 32→35"
+      ],
+      "info": {
+        "total_nodes": 35,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatSuspendStudent_New.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[9].children[5]: 缺少必要欄位 'content'",
+        "定義[9].children[6]: 缺少必要欄位 'content'",
+        "定義[9].children[7]: 缺少必要欄位 'content'",
+        "定義[9].children[8]: 缺少必要欄位 'content'",
+        "定義[9].children[9]: 缺少必要欄位 'content'",
+        "定義[9].children[10]: 缺少必要欄位 'content'",
+        "定義[9].children[11]: 缺少必要欄位 'content'",
+        "定義[9].children[12]: 缺少必要欄位 'content'",
+        "定義[9].children[13]: 缺少必要欄位 'content'",
+        "定義[9].children[14]: 缺少必要欄位 'content'",
+        "定義[9].children[15]: 缺少必要欄位 'content'",
+        "定義[9].children[16]: 缺少必要欄位 'content'",
+        "定義[9].children[17]: 缺少必要欄位 'content'",
+        "定義[9].children[18]: 缺少必要欄位 'content'",
+        "定義[9].children[19]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: nodeType 應為整數，實際為 str",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: nodeType 應為整數，實際為 str",
+        "定義[10].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 9→12, 12→33, 33→36"
+      ],
+      "info": {
+        "total_nodes": 37,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityDropOutStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: nodeType 應為整數，實際為 str",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: nodeType 應為整數，實際為 str",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: nodeType 應為整數，實際為 str",
+        "定義[9].children[5]: 缺少必要欄位 'content'",
+        "定義[9].children[5]: nodeType 應為整數，實際為 str",
+        "定義[9].children[6]: 缺少必要欄位 'content'",
+        "定義[9].children[6]: nodeType 應為整數，實際為 str",
+        "定義[9].children[7]: 缺少必要欄位 'content'",
+        "定義[9].children[7]: nodeType 應為整數，實際為 str",
+        "定義[9].children[8]: 缺少必要欄位 'content'",
+        "定義[9].children[8]: nodeType 應為整數，實際為 str",
+        "定義[9].children[9]: 缺少必要欄位 'content'",
+        "定義[9].children[9]: nodeType 應為整數，實際為 str",
+        "定義[9].children[10]: 缺少必要欄位 'content'",
+        "定義[9].children[10]: nodeType 應為整數，實際為 str",
+        "定義[9].children[11]: 缺少必要欄位 'content'",
+        "定義[9].children[11]: nodeType 應為整數，實際為 str",
+        "定義[9].children[12]: 缺少必要欄位 'content'",
+        "定義[9].children[12]: nodeType 應為整數，實際為 str",
+        "定義[9].children[13]: 缺少必要欄位 'content'",
+        "定義[9].children[13]: nodeType 應為整數，實際為 str",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 5→7, 9→12, 12→27, 27→32"
+      ],
+      "info": {
+        "total_nodes": 32,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityDropOutStudent_New.json",
+      "is_valid": true,
+      "errors": [
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: nodeType 應為整數，實際為 str",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: nodeType 應為整數，實際為 str",
+        "定義[9].children[5]: 缺少必要欄位 'content'",
+        "定義[9].children[5]: nodeType 應為整數，實際為 str",
+        "定義[9].children[6]: 缺少必要欄位 'content'",
+        "定義[9].children[6]: nodeType 應為整數，實際為 str",
+        "定義[9].children[7]: 缺少必要欄位 'content'",
+        "定義[9].children[7]: nodeType 應為整數，實際為 str",
+        "定義[9].children[8]: 缺少必要欄位 'content'",
+        "定義[9].children[8]: nodeType 應為整數，實際為 str",
+        "定義[9].children[9]: 缺少必要欄位 'content'",
+        "定義[9].children[9]: nodeType 應為整數，實際為 str",
+        "定義[9].children[10]: 缺少必要欄位 'content'",
+        "定義[9].children[10]: nodeType 應為整數，實際為 str",
+        "定義[9].children[11]: 缺少必要欄位 'content'",
+        "定義[9].children[11]: nodeType 應為整數，實際為 str",
+        "定義[9].children[12]: 缺少必要欄位 'content'",
+        "定義[9].children[13]: 缺少必要欄位 'content'",
+        "定義[9].children[13]: nodeType 應為整數，實際為 str",
+        "定義[9].children[14]: 缺少必要欄位 'content'",
+        "定義[9].children[14]: nodeType 應為整數，實際為 str",
+        "定義[9].children[15]: 缺少必要欄位 'content'",
+        "定義[9].children[15]: nodeType 應為整數，實際為 str",
+        "定義[9].children[16]: 缺少必要欄位 'content'",
+        "定義[9].children[16]: nodeType 應為整數，實際為 str",
+        "定義[9].children[17]: 缺少必要欄位 'content'",
+        "定義[9].children[17]: nodeType 應為整數，實際為 str",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 5→7, 9→12, 12→31, 31→36"
+      ],
+      "info": {
+        "total_nodes": 35,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityForeignGraduateStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6"
+      ],
+      "info": {
+        "total_nodes": 12,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityForeignGraduateStudent108.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [13]",
+        "seq 序號有間隔: 4→6"
+      ],
+      "info": {
+        "total_nodes": 15,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityGraduateStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[6].children[0]: title 為空白",
+        "定義[6].children[1]: title 為空白",
+        "seq 序號有間隔: 6→9"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[5].children[0]: 缺少必要欄位 'title'",
+        "定義[5].children[1]: 缺少必要欄位 'title'",
+        "定義[5].children[1].children[0]: 缺少必要欄位 'title'",
+        "定義[5].children[1].children[1]: 缺少必要欄位 'title'",
+        "定義[6].children[0]: 缺少必要欄位 'title'",
+        "定義[6].children[1]: 缺少必要欄位 'title'",
+        "定義[6].children[2]: 缺少必要欄位 'title'",
+        "定義[6].children[3]: 缺少必要欄位 'title'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 5→10, 10→15"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversitySuspendStudent.json",
+      "is_valid": true,
+      "errors": [
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[7].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: 缺少必要欄位 'content'",
+        "定義[8].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[4]: 缺少必要欄位 'content'",
+        "定義[8].children[5]: 缺少必要欄位 'content'",
+        "定義[8].children[6]: 缺少必要欄位 'content'",
+        "定義[8].children[7]: 缺少必要欄位 'content'",
+        "定義[8].children[8]: 缺少必要欄位 'content'",
+        "定義[8].children[9]: 缺少必要欄位 'content'",
+        "定義[8].children[10]: 缺少必要欄位 'content'",
+        "定義[8].children[11]: 缺少必要欄位 'content'",
+        "定義[8].children[12]: 缺少必要欄位 'content'",
+        "定義[8].children[13]: 缺少必要欄位 'content'",
+        "定義[8].children[14]: 缺少必要欄位 'content'",
+        "定義[8].children[15]: 缺少必要欄位 'content'",
+        "定義[8].children[16]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: nodeType 應為整數，實際為 str",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: nodeType 應為整數，實際為 str",
+        "定義[9].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 5→7, 9→12, 12→30, 30→35"
+      ],
+      "info": {
+        "total_nodes": 34,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversitySuspendStudent_New.json",
+      "is_valid": true,
+      "errors": [
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: 缺少必要欄位 'content'",
+        "定義[8].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[4]: 缺少必要欄位 'content'",
+        "定義[8].children[5]: 缺少必要欄位 'content'",
+        "定義[8].children[6]: 缺少必要欄位 'content'",
+        "定義[8].children[7]: 缺少必要欄位 'content'",
+        "定義[8].children[8]: 缺少必要欄位 'content'",
+        "定義[8].children[9]: 缺少必要欄位 'content'",
+        "定義[8].children[10]: 缺少必要欄位 'content'",
+        "定義[8].children[11]: 缺少必要欄位 'content'",
+        "定義[8].children[12]: 缺少必要欄位 'content'",
+        "定義[8].children[13]: 缺少必要欄位 'content'",
+        "定義[8].children[14]: 缺少必要欄位 'content'",
+        "定義[8].children[15]: 缺少必要欄位 'content'",
+        "定義[8].children[16]: 缺少必要欄位 'content'",
+        "定義[8].children[17]: 缺少必要欄位 'content'",
+        "定義[8].children[18]: 缺少必要欄位 'content'",
+        "定義[8].children[19]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: nodeType 應為整數，實際為 str",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: nodeType 應為整數，實際為 str",
+        "定義[9].children[3]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 5→7, 9→12, 12→30, 30→35"
+      ],
+      "info": {
+        "total_nodes": 36,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StudbChineseDegreeDropOutStatus.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→7"
+      ],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StudbChineseDegreeSuspensionStatus.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→7"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    }
+  ],
+  "教職類": [
+    {
+      "file_name": "MoePrivateUniversityInsideRegularTeacherPayAndRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→12"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "MoeUniversityOutsideRegularTeacherPayAndRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→13"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdActualTeachingMoreThanBasicTeachHours.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdEmplotmentCounselor.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→12, 12→18"
+      ],
+      "info": {
+        "total_nodes": 19,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdFullTeacherArrears.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 5,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdPrivateUniversityBackPay.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→9"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdReduceTeachingHours.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdRegularTeacherClassHour.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→12"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityActualTeachingMoreThanBasicTeachHours.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityAdjunctTeacherAppointedReasons.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→19, 20→26"
+      ],
+      "info": {
+        "total_nodes": 26,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityAdjunctTeacherNotRenewingReasons.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→19"
+      ],
+      "info": {
+        "total_nodes": 21,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityBasicTeachHours.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→9"
+      ],
+      "info": {
+        "total_nodes": 10,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityFullTeacherLvUpAndRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→15, 15→18"
+      ],
+      "info": {
+        "total_nodes": 22,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityNonRegularOutsideTeacherAndRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→13"
+      ],
+      "info": {
+        "total_nodes": 15,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityNotReEmploymentReason.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityOutsideTeacherAndRate.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityOutsideTeacherAndRate_New.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityPartTimeTeacherEmploymentSituation.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→24"
+      ],
+      "info": {
+        "total_nodes": 24,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 5,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityPartTimeTeacherNotRehireReasons.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityPaymentOfAcademic.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityReduceTeachingHours.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityRegularTeacherClassHour.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→12"
+      ],
+      "info": {
+        "total_nodes": 12,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityResearchBonusesAndTeacherSalaries.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityRetirePrivateSchool.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdUniversityUnqualifiedAcadDirector.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "powershell",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignTeacher.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[0].children[5].children[0]: title 為空白",
+        "定義[0].children[5].children[1]: title 為空白",
+        "定義[0].children[5].children[2]: title 為空白",
+        "定義[0].children[5].children[3]: title 為空白",
+        "定義[0].children[5].children[4]: title 為空白"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatForeignTeacherUniversity.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→13"
+      ],
+      "info": {
+        "total_nodes": 12,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatPartTime.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→13"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatRegularTeacher.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[0].children[5].children[0]: title 為空白",
+        "定義[0].children[5].children[1]: title 為空白",
+        "定義[0].children[5].children[2]: title 為空白",
+        "定義[0].children[5].children[3]: title 為空白"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityPartTimeTeacher.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "定義[0].children[4].children[0]: title 為空白",
+        "定義[0].children[4].children[0].children[0]: title 為空白",
+        "定義[0].children[4].children[0].children[1]: title 為空白",
+        "定義[0].children[4].children[1]: title 為空白",
+        "定義[0].children[4].children[2]: title 為空白",
+        "定義[0].children[4].children[3]: title 為空白"
+      ],
+      "info": {
+        "total_nodes": 15,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 4,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityPartTimeTeacherHourlyFee.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→8, 8→11"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegularTeacher.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→11"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegularTeacherPreparedByAge.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→8, 9→21"
+      ],
+      "info": {
+        "total_nodes": 22,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegularTeacherPreparedByDegree.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→8, 9→21"
+      ],
+      "info": {
+        "total_nodes": 22,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegularTeacherPreparedByTotal.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→9, 9→21"
+      ],
+      "info": {
+        "total_nodes": 21,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegularTeacherYearRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→9"
+      ],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityTeacherStudentRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→6, 6→12, 12→15, 15→18"
+      ],
+      "info": {
+        "total_nodes": 18,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    }
+  ],
+  "校務類": [
+    {
+      "file_name": "MoeTuitionsFeesWavier.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 8,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdAssistancesForStudent.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 7→11"
+      ],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdAssistancesForStudentResource.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 12,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdCoursesAndRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→7, 8→13"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdDirectorAndSupervisorList.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [10]"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdIRWebsiteList.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdMemberOfTheBoardRelativesByBlood.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→12"
+      ],
+      "info": {
+        "total_nodes": 7,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdRegularAdjunctTeacherRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdSchoolEstablishForeighnLanguageTeaching.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [5]",
+        "seq 序號有間隔: 1→3, 7→11"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdSchoolFeesChargesStandards.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 8→11"
+      ],
+      "info": {
+        "total_nodes": 15,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdTuitionTollCollege.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→9, 9→12"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdTuitionTollCollege_New.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→9, 9→12"
+      ],
+      "info": {
+        "total_nodes": 13,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatAccommodationStatus.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 7→12, 13→16"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatLibary.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [5, 8, 11]",
+        "seq 序號有間隔: 1→3, 5→8, 8→11"
+      ],
+      "info": {
+        "total_nodes": 22,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatLibaryBookInforMationFunding.json",
+      "is_valid": true,
+      "errors": [
+        "定義[4].children[0]: 缺少必要欄位 'content'",
+        "定義[4].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 0→2, 5→8"
+      ],
+      "info": {
+        "total_nodes": 11,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatSchoolBuildingsAndArea.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 7→13"
+      ],
+      "info": {
+        "total_nodes": 14,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 3,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatStudentDormitory.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 7→12, 13→16"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatSystemRegistrationRate.json",
+      "is_valid": true,
+      "errors": [
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[7].children[1]: 缺少必要欄位 'content'",
+        "定義[7].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[0]: 缺少必要欄位 'content'",
+        "定義[10].children[1]: 缺少必要欄位 'content'",
+        "定義[10].children[2]: 缺少必要欄位 'content'",
+        "定義[10].children[3]: 缺少必要欄位 'content'",
+        "定義[10].children[4]: 缺少必要欄位 'content'",
+        "定義[10].children[5]: 缺少必要欄位 'content'",
+        "定義[10].children[6]: 缺少必要欄位 'content'",
+        "定義[10].children[7]: 缺少必要欄位 'content'",
+        "定義[11].children[0]: 缺少必要欄位 'content'",
+        "定義[11].children[1]: 缺少必要欄位 'content'",
+        "定義[11].children[2]: 缺少必要欄位 'content'",
+        "定義[11].children[3]: 缺少必要欄位 'content'",
+        "定義[11].children[4]: 缺少必要欄位 'content'",
+        "定義[11].children[5]: 缺少必要欄位 'content'",
+        "定義[13].children[0]: 缺少必要欄位 'content'",
+        "定義[13].children[1]: 缺少必要欄位 'content'",
+        "定義[13].children[2]: 缺少必要欄位 'content'",
+        "定義[13].children[3]: 缺少必要欄位 'content'",
+        "定義[13].children[4]: 缺少必要欄位 'content'",
+        "定義[13].children[5]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 5→7, 9→13, 14→19, 19→26, 26→33, 34→41"
+      ],
+      "info": {
+        "total_nodes": 42,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StatUniversityRegistrationRate.json",
+      "is_valid": true,
+      "errors": [
+        "定義[5].children[0]: 缺少必要欄位 'content'",
+        "定義[5].children[1]: 缺少必要欄位 'content'",
+        "定義[5].children[2]: 缺少必要欄位 'content'",
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[7].children[1]: 缺少必要欄位 'content'",
+        "定義[7].children[2]: 缺少必要欄位 'content'",
+        "定義[7].children[3]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[2]: 缺少必要欄位 'content'",
+        "定義[8].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[0]: 缺少必要欄位 'content'",
+        "定義[9].children[1]: 缺少必要欄位 'content'",
+        "定義[9].children[2]: 缺少必要欄位 'content'",
+        "定義[9].children[3]: 缺少必要欄位 'content'",
+        "定義[9].children[4]: 缺少必要欄位 'content'",
+        "定義[9].children[5]: 缺少必要欄位 'content'",
+        "定義[11].children[0]: 缺少必要欄位 'content'",
+        "定義[11].children[1]: 缺少必要欄位 'content'",
+        "定義[11].children[2]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 4→7, 7→11, 12→15, 15→20, 20→27, 28→32"
+      ],
+      "info": {
+        "total_nodes": 33,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "StudbUniversityStudentSchoolAttendanceRate.json",
+      "is_valid": true,
+      "errors": [
+        "定義[6].children[0]: 缺少必要欄位 'content'",
+        "定義[6].children[1]: 缺少必要欄位 'content'",
+        "定義[7].children[0]: 缺少必要欄位 'content'",
+        "定義[7].children[1]: 缺少必要欄位 'content'",
+        "定義[8].children[0]: 缺少必要欄位 'content'",
+        "定義[8].children[1]: 缺少必要欄位 'content'"
+      ],
+      "warnings": [
+        "seq 序號有間隔: 4→7, 8→11, 11→14, 14→17"
+      ],
+      "info": {
+        "total_nodes": 17,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    }
+  ],
+  "財務類": [
+    {
+      "file_name": "AccountingBalanceSheet.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→18"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingCashFlowsStatement.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 5→41"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingFinanceUrl.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 3→6"
+      ],
+      "info": {
+        "total_nodes": 5,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateBalanceOfPayments.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→11"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateBalanceSheet.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→16"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateCapitalExpenditures.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→9"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateCashFlowsStatement.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 5→36"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateCurrentExpenditure.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 5→9, 9→12"
+      ],
+      "info": {
+        "total_nodes": 8,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateFinanceRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [9]",
+        "seq 序號有間隔: 5→9, 9→11, 11→13, 13→17, 17→21, 21→25, 25→32"
+      ],
+      "info": {
+        "total_nodes": 45,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateFinanceRatioAndMonitoringIndicator.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→49"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateFinanceUrl.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 0→2, 6→9"
+      ],
+      "info": {
+        "total_nodes": 9,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateFinancialStatusFollowUp.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→17"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateIncome.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "發現重複的 seq: [8]",
+        "seq 序號有間隔: 5→8"
+      ],
+      "info": {
+        "total_nodes": 8,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPrivateTuitionsFeesIncome.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→13"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPublicFinanceRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→22"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingPublicFinancialStatusFollowUp.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→11"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "AccountingTuitionsFeesIncome.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 4→12"
+      ],
+      "info": {
+        "total_nodes": 6,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 1,
+        "encoding": "UTF-8"
+      }
+    }
+  ],
+  "研究類": [
+    {
+      "file_name": "SirdDerivatives.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→10, 10→14, 14→22"
+      ],
+      "info": {
+        "total_nodes": 24,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdIndustryCooperativeResearchProject.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→9, 9→15, 15→19, 19→23"
+      ],
+      "info": {
+        "total_nodes": 25,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdIndustryCooperativeResearchProjectRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→9, 10→14, 14→17, 17→20, 21→23"
+      ],
+      "info": {
+        "total_nodes": 23,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdIntellectualPropertyUse.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 0→100, 100→200, 200→300, 300→400, 400→500, 500→600, 600→700"
+      ],
+      "info": {
+        "total_nodes": 21,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdPatentAndAuthorizedCountRatio.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→18, 18→21"
+      ],
+      "info": {
+        "total_nodes": 27,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 4,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdRegularTeacherSurveyProjectFunds.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 1→3, 6→9, 14→16"
+      ],
+      "info": {
+        "total_nodes": 16,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    },
+    {
+      "file_name": "SirdSpinOutAndCooperativeEmployees.json",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [
+        "seq 序號有間隔: 6→10, 10→18"
+      ],
+      "info": {
+        "total_nodes": 20,
+        "has_version": true,
+        "format_type": "wrapper",
+        "max_depth": 2,
+        "encoding": "UTF-8"
+      }
+    }
+  ]
+}

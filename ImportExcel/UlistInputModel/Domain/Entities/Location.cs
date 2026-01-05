@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
 using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
@@ -44,13 +45,13 @@ namespace ImportExcel.UlistInputModel.Domain.Entities
         public static Location Create(string id, string name, string category, Address address, Telecom phone, Telecom fax, string isDelivered)
             => new Location(id,name,category,address,phone,fax,isDelivered);
 
-        public  IEnumerable<ValidationResult> Validate()
+        public  IEnumerable<IErrorResult> Validate()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(ExternalId))
-                errors.Add(ValidationResult.CreateNew(nameof(ExternalId), "校區代碼不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(ExternalId), "校區代碼不可為空"));
             if(string.IsNullOrEmpty(Name))
-                errors.Add(ValidationResult.CreateNew(nameof(ExternalId), "校區名稱不可為空"));
+                errors.Add(ErrorResult.Validation(nameof(ExternalId), "校區名稱不可為空"));
             if (Address != null)
                 errors.AddRange(Address.Validate());
             if (Phone != null)

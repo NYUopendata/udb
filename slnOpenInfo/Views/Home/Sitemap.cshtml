@@ -7,16 +7,16 @@
 {
     <div class="container">
         <div class="path">
-            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index", "OpenData")" title="首頁">
+            <a href="@Url.Action("Index", "OpenData")" title="移至首頁">
                 <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
                 首頁
             </a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="@Url.Action("Sitemap", "Home")" title="網站導覽"><i class="glyphicon glyphicon-screenshotglyphicon glyphicon-screenshot" aria-hidden="true"></i>網站導覽</a>
+            <a href="@Url.Action("Sitemap", "Home")" title="移至網站導覽"><i class="glyphicon glyphicon-screenshotglyphicon glyphicon-screenshot" aria-hidden="true"></i>網站導覽</a>
         </div>
     </div>
 
@@ -36,22 +36,22 @@
         </p>
         <ul class="nav nav-list">
             <li class="nav-header">
-                <a href="@Url.Action("Index", "OpenData")" title="1.首頁">1.首頁</a>
+                <a href="@Url.Action("Index", "OpenData")" title="移至首頁">1.首頁</a>
             </li>
 
             <li class="nav-header">
-                <a href="@Url.Action("Introduction", "Home")" title="2.資訊介紹">2.資訊介紹</a>
+                <a href="@Url.Action("Introduction", "Home")" title="移至資訊介紹">2.資訊介紹</a>
             </li>
 
             <li class="nav-header">
-                <a href="/udata/ReportCategories" title="3.資訊查詢">3.資訊查詢</a>
+                <a href="/udata/ReportCategories" title="移至資訊查詢">3.資訊查詢</a>
                 <ul class="list-type-none">
                     <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })" title="學生類">學生類</a>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })" title="移至學生類">學生類</a>
                     </li>
 
                     <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })" title="教職類">教職類</a>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })" title="移至教職類">教職類</a>
                     </li>
 
                     <li>
@@ -64,6 +64,10 @@
 
                     <li>
                         <a href="@Url.Action("DetailReportList", "Report", new { RptType = "財務類" })" title="財務類">財務類</a>
+                    </li>
+
+                    <li>
+                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "校務評鑑" })" title="校務評鑑">校務評鑑</a>
                     </li>
 
                     <li>

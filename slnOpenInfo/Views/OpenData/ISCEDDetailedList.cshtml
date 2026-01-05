@@ -14,11 +14,11 @@
 {
     <div class="container">
         <div class="path">
-            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="網頁中間為主要內容區塊">
+            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
             <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
             <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId=Model.ISCED_ID })" title='@(Model.CHT_NAME)學門'>@(Model.CHT_NAME)學門</a>
         </div>
@@ -36,7 +36,7 @@
                         <h3 class="isced-title-style">@Detailed.CHT_NAME@Class.ToString()</h3>
                     </div>
                     <div class="panel-body">
-                        <ul class="list-group">
+                        <ul class="list-group" style="box-shadow: 0 0px 0px #ccc !important;">
                             @foreach (var MoreDetailed in Detailed.DetailedList)
                             {
                                 @*細學類*@

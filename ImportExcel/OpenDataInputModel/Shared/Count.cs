@@ -1,4 +1,8 @@
-﻿using System;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.Report;
+using Infrastructure.Helper.Result;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,31 +11,37 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Shared
 {
-    public class Count:ValueObject
+    public class Count : ValueObject, IValidate
     {
         public int Value { get; private set; }
+        public string OriginalValue { get; private set; }
         protected Count() { }
-        protected Count(int value)
+        internal Count(string origin)
         {
-            Value = value;
+            int.TryParse(origin, out int newValue);
+            Value = newValue;
+            OriginalValue = origin;
         }
-        public static Count Parse(int value) => new Count(value);
-
-        public static Count Parse(string value)
-        {
-            string pattern = @"^\d+$";
-            if (!Regex.IsMatch(value, pattern))
-                throw new ArgumentException(nameof(value), "Count cannot transfer to integer");
-            return new Count(int.Parse(value));
-        }
+        public static Count FromString(string value)=>new Count(value);
 
         public override IEnumerable<object> GetAtomicValues()
         {
             throw new NotImplementedException();
         }
 
+        public IEnumerable<IErrorResult> Validate()
+        {
+            var errors = new List<IErrorResult>();
+            string pattern = @"^\d+$";
+            if (!Regex.IsMatch(OriginalValue, pattern))
+                errors.Add(ErrorResult.Validation(nameof(OriginalValue), "Count cannot transfer to integer"));
+            if (Value < 0)
+                errors.Add(ErrorResult.Validation(nameof(Value), "數字不可小於0"));
+            return errors;
+        }
+
         public static implicit operator int(Count count) => count.Value;
 
-        public static implicit operator Count(int value) => new Count(value);
+        public static implicit operator Count(string value) => new Count(value);
     }
 }

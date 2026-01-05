@@ -5,10 +5,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
 {
-    public class StatDepartmentRegistrationRateViewModel : AbstractViewModel
+    public class StatDepartmentRegistrationRateViewModel : AbstractViewModel, IHasUniversityId
     {
         [Display(Name = "學年度")]
         public int YEAR { get; set; }
@@ -65,7 +66,7 @@ namespace IP_Web.Domain.Student.ServiceLayer.ViewModel
         [Display(Name = "實際註冊人數")]
         public int D_7_COUNT { get; set; }
 
-        [Display(Name = "各學系境外(新生)學生實際註冊人數 (E)")]
+        [Display(Name = "各學系境外(新生)學生實際註冊人數(E)")]
         public string FOREIGN_REGISTER_COUNT { get; set; }
 
         [Display(Name = "新生註冊率")]

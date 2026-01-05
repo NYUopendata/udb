@@ -1,0 +1,61 @@
+{
+    "report_id": "SirdIRWebsiteList",
+    "report_name": "校14.學校課程、採購及校務資訊公開網址-以「校」統計",
+    "version": "Test",
+    "definitions": [
+        {
+            "seq": 0,
+            "nodeType": 0,
+            "title": "統計說明：",
+            "content": ""
+        },
+        {
+            "seq": 1,
+            "nodeType": 0,
+            "title": "學年度：",
+            "content": "係指【學年度】為篩選條件。"
+        },
+        {
+            "seq": 2,
+            "nodeType": 0,
+            "title": "設立別：",
+            "content": "係指【公立、私立】大專校院等分類。"
+        },
+        {
+            "seq": 3,
+            "nodeType": 0,
+            "title": "學校類別：",
+            "content": "係指【一般大學、技專校院、宗教研修學院】等。"
+        },
+        {
+            "seq": 4,
+            "nodeType": 0,
+            "title": "學校名稱：",
+            "content": "係指【學校校名】。"
+        },
+        {
+            "seq": 5,
+            "nodeType": 0,
+            "title": "課程資訊公開網址：",
+            "content": "係指學校【課程資訊公開】之網址。"
+        },
+        {
+            "seq": 6,
+            "nodeType": 0,
+            "title": "採購案件公告網址：",
+            "content": "係指學校【採購案件公告】之網址。"
+        },
+        {
+            "seq": 7,
+            "nodeType": 0,
+            "title": "校務暨財務公開專區：",
+            "content": "係指學校【校務暨財務資訊公開】之網址。"
+        },
+        {
+            "seq": 8,
+            "nodeType": 0,
+            "title": "資料來源：",
+            "content": "資料由【教育部高教司大學校院校務資料庫】之「校26.學校課程、採購及校務資訊公開網址」、【教育部技職司技專校院校務資料庫】之「表13-1 學校基本資料表」提供，以每年10月15日為統計基準日。"
+        }
+    ]
+}

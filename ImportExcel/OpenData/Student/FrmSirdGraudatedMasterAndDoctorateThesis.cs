@@ -23,8 +23,6 @@ namespace ImportExcel.OpenData.Student
     public partial class FrmSirdGraudatedMasterAndDoctorateThesis  : BaseForm, InputDataAction<SirdGraudatedMasterAndDoctorateThesisMaster>
     {
 
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         private string FileName = string.Empty;
         public string DataSource = string.Empty;

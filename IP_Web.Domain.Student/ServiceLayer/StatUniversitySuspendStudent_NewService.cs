@@ -13,7 +13,7 @@ using IP_Web.Service.ReportBase;
 
 namespace IP_Web.Domain.Student.ServiceLayer
 {
-    public class StatUniversitySuspendStudent_NewService : ReadOnlyReportService<StatUniversitySuspendStudent_NewViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS_REPORT_VIEW_NEW>, IStatUniversitySuspendStudent_NewService
+    public class StatUniversitySuspendStudent_NewService : ReadOnlyReportService<StatUniversitySuspendStudent_NewViewModel, OPENDATA_STAT_UNIVERSITY_SUSPEND_STUDENT_AFTER111_STATISTICS_REPORT_VIEW>, IStatUniversitySuspendStudent_NewService
     {
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();

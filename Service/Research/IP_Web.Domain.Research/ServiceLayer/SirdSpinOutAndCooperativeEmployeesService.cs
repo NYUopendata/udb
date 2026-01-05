@@ -14,6 +14,7 @@ using IP_Web.Domain.Research.OpenData.Interface;
 using IP_Web.Domain.Research.ServiceLayer.StatDefinition;
 using Infrastructure.Helper.PageParameter;
 using IP_Web.Service.ReportBase.Interface;
+using IP_Web.Service.ReportBase.Specifications;
 
 namespace IP_Web.Domain.Research.ServiceLayer
 {
@@ -23,6 +24,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
         protected List<string> reportDisplayFormList = new List<string>();
         private ISirdSpinOutAndCooperativeEmployees _sirdSpinOutAndCooperativeEmployees;
         private bool isNextVersionField;
+        private readonly CurrentStateSpecification<SirdSpinOutAndCooperativeEmployeesViewModel> _currentStateSpecification;
         public SirdSpinOutAndCooperativeEmployeesService(
             ISirdSpinOutAndCooperativeEmployees sirdSpinOutAndCooperativeEmployees
              , IReportDisplayFormService reportDisplayFormService
@@ -32,6 +34,7 @@ namespace IP_Web.Domain.Research.ServiceLayer
             _sirdSpinOutAndCooperativeEmployees = sirdSpinOutAndCooperativeEmployees;
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+            _currentStateSpecification = new CurrentStateSpecification<SirdSpinOutAndCooperativeEmployeesViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)
@@ -93,6 +96,8 @@ namespace IP_Web.Domain.Research.ServiceLayer
         public StatCardModel BuildSampleData(IEnumerable<SirdSpinOutAndCooperativeEmployeesViewModel> source, string objectId)
         {
             var sumList = source
+                  .Where(_currentStateSpecification.IsSatisfiedBy)  
+                .Where(x=>x.category.Equals(2))
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                 .SelectMany(m => new List<OpenDataSampleData>()
                 {

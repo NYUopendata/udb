@@ -20,8 +20,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmStatRegularTeacherGrowthRate : BaseForm, InputDataAction<STAT_REGULAR_TEACHER_GROWTH_RATE>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

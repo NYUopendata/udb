@@ -17,9 +17,9 @@
     <meta name="Accessible_website" content="本網站通過AA檢測等級無障礙網頁檢測">
     <title>@ViewBag.Title</title>
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
-    <link href="~/static/css/Content/Query.css" type="text/css" rel="stylesheet">
+    <link href="~/Static/udata/css/Query.css" type="text/css" rel="stylesheet">
     @*自訂的css樣式表*@
-    <link href="~/static/css/Content/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
+    <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
 
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
@@ -91,7 +91,7 @@
             </div>
         </div>
     </div>
-    <nav class="navbar navbar-default" role="navigation">
+    <nav class="navbar navbar-default my-0" role="navigation">
         <div class="container">
             <!-- Brand and toggle get grouped for better mobile display -->
             <!-- Collect the nav links, forms, and other content for toggling -->
@@ -108,7 +108,7 @@
                    @if (!User.Identity.IsAuthenticated)
                     {
                         <li>
-                            <a href="/udata/Index" title="首頁">
+                            <a href="/udata/Index" title="移至首頁">
                                 <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
                                 @*new首頁*@
                                 @*學門查詢*@
@@ -117,22 +117,22 @@
                         </li>
 }
                     <li>
-                        <a href="/udata/Sitemap" title="網站導覽">
+                        <a href="/udata/Sitemap" title="移至網站導覽">
                             <i class="glyphicon glyphicon-screenshot" aria-hidden="true"></i>
                             網站導覽
                         </a>
                     </li>
                     <li>
-                        <a href="/udata/AboutProject" title="計畫緣起">
+                        <a href="/udata/AboutProject" title="移至計畫緣起">
                             <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
                             計畫緣起
                         </a>
                     </li>
 
                     <li>
-                        <a href="/udata/Contact" title="聯絡我們">
+                        <a href="/udata/Contact" title="移至聯絡我們">
                             <i class="glyphicon glyphicon-earphone" aria-hidden="true"></i>
-                            連絡我們
+                            聯絡我們
                         </a>
                     </li>
                     @if (login)
@@ -152,14 +152,14 @@
     <header id="myCarousel" class="carousel slide">
         <!-- Indicators -->
         <!-- Wrapper for slides -->
-        <div class="carousel-inner">
+        <div class="carousel-inner new-ver">
             <div class="active item banner-style">
-                <h1 class="my-0 text-center"><a href="/udata/Index"><img src="~/static/images/banner_short.svg" alt="教育部大專校院校務資訊公開平台" /></a></h1>
+                <h1 class="my-0 text-center"><a href="/udata/Index" title="移至首頁"><img src="~/Static/public/images/banner_short-udata.svg" alt="教育部大專校院校務資訊公開平台" /></a></h1>
             </div>
         </div>
     </header>
 
-    <nav class="navbar navbar-default mb-0" role="navigation">
+    <nav class="navbar navbar-default my-0" role="navigation">
         <div class="container text-center">
             <div class="navbar-header">
                 <a class="navbar-brand" accesskey="U" href="#Top_Brick" id="Top_Brick" title="網頁上方為本站主選單">
@@ -168,12 +168,12 @@
             </div>
             <div id="navbar" class="navbar-collapse">
                 <ul class="nav navbar-nav">
-                    <li><a class="navbar-brand" href="/udata/Introduction" title="資訊介紹"><i class="glyphicon glyphicon-book" aria-hidden="true"></i>資訊介紹</a></li>
-                    <li><a class="navbar-brand" href="/udata/ReportCategories" title="資訊查詢"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
-                    <li><a class="navbar-brand" href="/udata/Historical" title="歷史資訊(105學年度以前)"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
-                    <li><a class="navbar-brand" href="/actgc" title="專案輔導學校"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>專案輔導學校</a></li>
-                    <li><a class="navbar-brand" href="/udata/Notice" title="訊息公告"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
-                    <li><a class="navbar-brand" href="/udata/RelationLink" title="相關連結"><i class="glyphicon glyphicon-link" aria-hidden="true"></i>相關連結</a></li>
+                    <li><a class="navbar-brand" href="/udata/Introduction" title="提供資訊分類、學校類別、學制班別簡介"><i class="glyphicon glyphicon-book" aria-hidden="true"></i>資訊介紹</a></li>
+                    <li><a class="navbar-brand" href="/udata/ReportCategories" title="提供學生、教職、研究、校務、財務、教育統計類資訊查詢"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>資訊查詢</a></li>
+                    <li><a class="navbar-brand" href="/udata/Historical" title="提供105學年度前的學校歷史資訊檔案下載"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>歷史資訊(105學年度以前)</a></li>
+                    <li><a class="navbar-brand" href="/actgc" title="提供專案輔導學校資訊及檔案下載"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>專案輔導學校</a></li>
+                    <li><a class="navbar-brand" href="/udata/Notice" title="提供表冊或學校相關更新、設備維護等訊息公告"><i class="glyphicon glyphicon-list-alt" aria-hidden="true"></i>訊息公告</a></li>
+                    <li><a class="navbar-brand" href="/udata/RelationLink" title="提供入學前後相關連結"><i class="glyphicon glyphicon-link" aria-hidden="true"></i>相關連結</a></li>
                 </ul>
             </div>
         </div>
@@ -208,8 +208,8 @@
                     <div class="col-md-4 col-md-offset-4">
                         <p>國立雲林科技大學&nbsp;教育部&nbsp;大專校院校務資訊公開平臺&nbsp;資訊網&nbsp;2017&nbsp;版權所有</p>
                     </div>
-                    <a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20211213143459" title="無障礙網站">
-                        <img src="~/static/images/WCAG_2.0.png" border="0" width="88" height="31" alt="通過AA檢測等級無障礙網頁檢測" />
+                    <a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20240415112604" title="無障礙網站">
+                        <img src="~/Static/public/images/WCAG_2.0.png" border="0" width="88" height="31" alt="通過AA檢測等級無障礙網頁檢測" />
                     </a>
                 </div>
             </footer>
@@ -231,13 +231,19 @@
                 traditional: true,
                 async: true,
                 success: function (data) {
-                    //執行
-                    if (data.handle != "") {
+                    $('#DataProcessModal').modal('hide');
+                    
+                    //檢查是否有錯誤
+                    if (data.success === false || !data.handle || !data.fileName) {
+                        alert(data.message || '匯出失敗，請稍後再試或聯絡管理員');
+                        return;
+                    }
+                    
+                    //執行下載
+                    if (data.handle && data.fileName) {
                         //use window.location.href for redirect to download action for download the file
                         window.location.href = "/udata" +"/" + items[1] + "/" + items[2] + "/" + items[3] + "/Download" + "/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     }
-
-                    $('#DataProcessModal').modal('hide');
                 },
                 error: function (jqXHR, exception) {
                     $('#DataProcessModal').modal('hide');
@@ -246,6 +252,7 @@
             });
         }
     </script>
+    <script src="../static/public/js/Scripts/stop_notice.js"></script>
 </body>
 
 </html>

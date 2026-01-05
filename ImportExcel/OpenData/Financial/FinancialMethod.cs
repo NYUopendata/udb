@@ -9,15 +9,6 @@ namespace ImportExcel.OpenData.Financial
 {
     public static class FinancialMethod
     {
-        public static string GetDataSource(string fileName)
-        {
-            string accounting = @"^財.*(會計處).*";
-            string datasource = string.Empty;
-            if (Regex.IsMatch(fileName, accounting))
-                datasource = "ACCOUNTING";
-            return datasource;
-        }
-
         public static string GetYearType(string fileName)
         {
             string publicUniversityPattern = @"^財.*(公{1}).*([校]{1}).*";

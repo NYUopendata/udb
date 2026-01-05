@@ -108,7 +108,7 @@ namespace IP_Web.Service.ReportBase
                 resultTable = query.ToList();
                 db.Dispose();
             }
-            return resultTable.Any(x => x.REPORT_NAME.Equals(ReportName) && x.USER_NAME.Equals(UserName));
+            return resultTable.Any(x => x.REPORT_ID.Equals(ReportName) && x.USER_NAME.Equals(UserName));
         }
     }
 }

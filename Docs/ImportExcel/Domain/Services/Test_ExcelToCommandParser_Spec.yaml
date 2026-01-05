@@ -1,0 +1,129 @@
+test_spec:
+  component: ExcelToCommandParser
+  interface_under_test: IExcelToCommandParser.Parse
+  test_framework:
+    unit: xunit
+    mock: nsubstitute
+
+  naming_convention: "[UnitOfWork]_[StateUnderTest]_[ExpectedBehavior]"
+
+  test_command:
+    name: CreateInstituionalEvaluationCommand
+    type: class
+    properties:
+      - name: Seq
+        type: int
+        header: "週期"
+      - name: Start
+        type: int
+        header: "起"
+      - name: End
+        type: int
+        header: "迄"
+      - name: UniversityId
+        type: string
+        header: "學校代碼"
+      - name: UniversityName
+        type: string
+        header: "學校名稱"
+      - name: Item
+        type: string
+        header: "項目"
+        header_aliases: ["評鑑項目"]
+      - name: Value
+        type: string
+        header: "值"
+
+  test_data:
+    format: csv
+    files:
+      happy_path.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","項目","值"]
+        rows:
+          - ["1","2020","2024","U001","測試大學","評鑑項目A","通過"]
+      negative_missing_header.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","項目"]
+        rows:
+          - ["1","2020","2024","U001","測試大學","評鑑項目A"]
+      edge_empty_value.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","項目","值"]
+        rows:
+          - ["","","","","","",""]
+      exception_type_mismatch.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","項目","值"]
+        rows:
+          - ["ABC","2020","2024","U001","測試大學","評鑑項目A","通過"]
+      multi_header_alias.csv:
+        headers: ["週期","起","迄","學校代碼","學校名稱","評鑑項目","值"]
+        rows:
+          - ["1","2020","2024","U001","測試大學","評鑑項目B","通過"]
+
+  test_cases:
+    - name: ExcelToCommandParser_HappyPath_ParseSuccess
+      category: happy_path
+      input:
+        csv: happy_path.csv
+        findByColumnAttribute: true
+      expected:
+        result_type: CreateInstituionalEvaluationCommand
+        properties:
+          Seq: 1
+          Start: 2020
+          End: 2024
+          UniversityId: "U001"
+          UniversityName: "測試大學"
+          Item: "評鑑項目A"
+          Value: "通過"
+
+    - name: ExcelToCommandParser_Negative_MissingHeader_DefaultValue
+      category: negative_path
+      input:
+        csv: negative_missing_header.csv
+        findByColumnAttribute: true
+      expected:
+        result_type: CreateInstituionalEvaluationCommand
+        properties:
+          Value: null
+
+    - name: ExcelToCommandParser_Edge_EmptyRow_ParseWithDefaults
+      category: edge_path
+      input:
+        csv: edge_empty_value.csv
+        findByColumnAttribute: true
+      expected:
+        result_type: CreateInstituionalEvaluationCommand
+        properties:
+          Seq: 0
+          Start: 0
+          End: 0
+          UniversityId: ""
+          UniversityName: ""
+          Item: ""
+          Value: ""
+
+    - name: ExcelToCommandParser_Exception_TypeConversionFailure
+      category: exception
+      input:
+        csv: exception_type_mismatch.csv
+        findByColumnAttribute: true
+      expected:
+        exception:
+          type: FormatException
+          message_contains: "cannot convert"
+
+    - name: ExcelToCommandParser_HappyPath_AliasHeader_ParseSuccess
+      category: happy_path
+      input:
+        csv: multi_header_alias.csv
+        findByColumnAttribute: true
+      expected:
+        result_type: CreateInstituionalEvaluationCommand
+        properties:
+          Item: "評鑑項目B"
+
+  assumptions:
+    - HeaderAttribute maps column header to property
+    - HeaderAttribute supports multiple header values (aliases) per property
+    - Missing headers do not crash unless type conversion is required
+    - Type conversion failures propagate as exceptions
+    - Order of CSV columns is irrelevant when findByColumnAttribute is true

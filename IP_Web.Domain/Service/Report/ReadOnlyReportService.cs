@@ -125,6 +125,7 @@ namespace IP_Web.Domain.Service.Report
 
         public IQueryable<TEntity> Query(Expression<Func<TEntity, bool>> whereCondition)
         {
+            //System.Data.Entity.Core.EntityCommandCompilationException:
             return Repository.GetQueryable().Where(whereCondition).AsQueryable();
         }
 

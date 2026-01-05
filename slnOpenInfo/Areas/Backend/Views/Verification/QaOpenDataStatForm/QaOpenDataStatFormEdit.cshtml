@@ -130,6 +130,9 @@
     <script type="text/javascript">
         $(function () {
             $.ajaxSetup({ cache: false });
+            //alert('當前頁面完整路徑: ' + window.location.href);
+            var readUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Read';
+          //  alert('Read 完整路徑: ' + window.location.protocol + '//' + window.location.host + readUrl);
             handledropdown();
             //handlebutton();
         });
@@ -170,9 +173,12 @@
         function AjaxPaging(page) {
         page = page.split("&");
             var pageSize = $("#PageSize").val();
+            var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/PartialRead';
+            //alert('AjaxPaging 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
+            
             $.ajax({
                 //url:'/DetailReportList/學生類/StatStudent/Page',
-            url: '@Url.Action("PartialRead", Model.Entity.REPORT_ID, new { Area = "" })',
+            url: ajaxUrl,
             data: {
                 PageNumber: page[1],
                 PageSize: pageSize,
@@ -181,19 +187,26 @@
             type: "POST",
             cache: true,
             traditional: true,
-            async: false,
+            async: true,
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+            },
+            error: function(xhr, status, error) {
+                console.log('分頁Ajax錯誤:', error, 'URL:', ajaxUrl);
             }
         });
     }
+    
     //顯示筆數Ajax
     function AjaxPageSize() {
         var PageSize = $("#PageSize").val();
+        var ajaxUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Read';
+        //alert('AjaxPageSize 完整路徑: ' + window.location.protocol + '//' + window.location.host + ajaxUrl);
+        
         $.ajax({
-            url: '@Url.Action("Read" , Model.Entity.REPORT_ID, new { Area = "" })',
+            url: ajaxUrl,
             data: {
                 //Filter: Filter,
                 PageSize: PageSize,
@@ -209,14 +222,17 @@
                 handledropdown();
             }
         });
-        }
+    }
 
          //匯出
     function ExportFile(exportType) {
         $('#DataProcessModal').modal('show');
-
+        
+        var exportUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Export';
+        //alert('Export 完整路徑: ' + window.location.protocol + '//' + window.location.host + exportUrl);
+        
         $.ajax({
-            url: '@Url.Action("Export", Model.Entity.REPORT_ID, new { Area = "" })',
+            url: exportUrl,
             data: {
                 FileType: exportType,
                 Parameter: GetFilterValue(1)
@@ -225,18 +241,23 @@
             traditional: true,
             async: true,
             success: function (data) {
-                //執行
-                if (data.handle != "") {
+                $('#DataProcessModal').modal('hide');
+                
+                //檢查是否有錯誤
+                if (data.success === false || !data.handle || !data.fileName) {
+                    alert(data.message || '匯出失敗，請稍後再試或聯絡管理員');
+                    return;
+                }
+                
+                //執行下載
+                if (data.handle && data.fileName) {
                     if (data.fileResult == false)
                         $('#ExportNoData').modal('show');
                     //use window.location.href for redirect to download action for download the file
-                    window.location.href = "@Url.RouteUrl(new
-                                       { Controller = Model.Entity.REPORT_ID, Action = "Download", Area = "" })?fileGuid=" + data.handle + "&filename=" + data.fileName;
-
+                    var downloadUrl = "/Backend/" + "@Model.Entity.REPORT_ID" + "/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
+                    //alert('Download 完整路徑: ' + window.location.protocol + '//' + window.location.host + downloadUrl);
+                    window.location.href = downloadUrl;
                 }
-                //+ '&filename=' + response.FileName;
-                //成功的話
-                $('#DataProcessModal').modal('hide');
             },
             error: function (jqXHR, exception) {
                 $('#DataProcessModal').modal('hide');

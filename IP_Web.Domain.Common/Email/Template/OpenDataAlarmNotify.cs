@@ -12,7 +12,7 @@ namespace IP_Web.Domain.Common.Email.Template
     {
         private string _To { get; set; }
 
-        public string To
+        public string From
         {
             get
             {
@@ -36,13 +36,7 @@ namespace IP_Web.Domain.Common.Email.Template
 <table>
     <tr>
         <td style = {'"'}text-indent: 2em;{'"'}>
-            <p>資訊公開調整表冊如下，請重新下載確認：</p>
-            <p>一、關於註冊率中「招生特色說明」欄位缺漏字已更新(共3張)：</p>
-            <p>1.學12-1.新生(含境外生)註冊率-以「系(所)」統計</p>
-            <p>2.學12-2.新生(含境外生)註冊率-以「校(含學制班別)」統計</p>
-            <p>3.學12-3.新生(含境外生)註冊率-以「校」統計</p>
-            <p>二、【一般大學、宗教研修學院】數據更新(共1張)：</p>
-            <p>1.校17.學校課程數由專兼任教師授課數及其比率-以「校」統計</p>
+            <p>接獲教育部通知，本次檢核表冊中學20數據有誤，檢核平臺已重新更新數據，請各校於檢核平臺檢核作業中第3頁【學20.學生實習情形-以「系(所)」統計】點選開始檢核進入明細資料後下載.xlsx檔案，謝謝。</p>
         </td>
     </tr>
 </table>
@@ -70,7 +64,7 @@ namespace IP_Web.Domain.Common.Email.Template
 
         public string DownloadFile { get; set; }
 
-        public string Email => _view.Email;
+        public string To => _view.Email;
 
         public string UnitKey { get; set; }
 

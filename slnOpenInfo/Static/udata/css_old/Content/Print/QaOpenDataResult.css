@@ -1,0 +1,102 @@
+﻿@media print {
+
+    /*page {
+        size: A4;
+        margin: 0mm;
+    }*/
+    * {
+        transition: none !important
+    }
+    html, body {
+        width: 1024px;
+    }
+
+    body {
+        margin: 0 auto;
+        color: #000;
+        background-color: #fff;
+    }
+
+    .container-fluid {
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .row {
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+
+    body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #333;
+        background-color: #fff;
+    }
+
+    .panel-info {
+        border-color: #bce8f1;
+    }
+
+    .panel {
+        margin-bottom: 20px;
+        background-color: #fff;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, .05);
+        box-shadow: 0 1px 1px rgba(0, 0, 0, .05);
+    }
+
+    .panel-info > .panel-heading {
+        color: #31708f;
+        background-color: #d9edf7;
+        border-color: #bce8f1;
+    }
+
+    .panel-heading {
+        padding: 10px 15px;
+        border-bottom: 1px solid transparent;
+        border-top-left-radius: 3px;
+        border-top-right-radius: 3px;
+    }
+
+    .bg-warning {
+        background-color: #fcf8e3;
+    }
+
+    .btn {
+        border-radius: 3px;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        border: 1px solid transparent;
+    }
+
+    .btn-danger {
+        background-color: #dd4b39;
+        border-color: #d73925;
+    }
+
+    .watermark {
+        display: block;
+        /*position: relative;
+        height: 100%;
+        width: 100%;*/
+    }
+
+        .watermark::after {
+            content: "";
+            background: url(../../Images/watermark.png) no-repeat;
+            opacity: 0.2;
+            top: 30%;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            position: absolute;
+            z-index: 1;
+            height: 100%;
+            width: 100%;
+        }
+}

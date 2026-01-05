@@ -4,6 +4,7 @@ using IP_Web.Domain.Common.Email.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -38,8 +39,8 @@ namespace IP_Web.Domain.Common.Email
         {
             if (_emailNotification is null)
                 ErrorList.InnerResults.Add(new Result { Level = ResultLevel.Danger, Success = false, Messages = "IEmailNotification物件未實體化" });
-            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.To, "寄件者"));
-            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.Email, "收件者"));
+            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.From, "寄件者"));
+            ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.To, "收件者"));
             if (_emailNotification.CC != null && _emailNotification.CC.Length > 0)
                 ErrorList.InnerResults.Add(IsValidEmail(_emailNotification.CC, "副本收件者"));
             if (string.IsNullOrEmpty(_emailNotification.Subject))
@@ -54,10 +55,10 @@ namespace IP_Web.Domain.Common.Email
             }
             using (var mail = new MailMessage())
             {
-                mail.To.Add(_emailNotification.Email);
+                mail.To.Add(_emailNotification.To);
                 if (_emailNotification.CC != null && _emailNotification.CC.Length > 0)
-                    mail.CC.Add(_emailNotification.To);
-                mail.From = new MailAddress(_emailNotification.To);
+                    mail.CC.Add(_emailNotification.From);
+                mail.From = new MailAddress(_emailNotification.From);
                 mail.Subject = _emailNotification.Subject;
                 mail.Body = _emailNotification.Body;
                 mail.IsBodyHtml = true;
@@ -73,11 +74,12 @@ namespace IP_Web.Domain.Common.Email
                 {
                     SmtpClient smtpClient = new SmtpClient
                     {
-                        Host = "webmail.yuntech.edu.tw",
-                        Port = 25,
+                        Host = "smtp.office365.com",
+                        Port = 587,
+                        EnableSsl = true,
                         UseDefaultCredentials = false,
-                        Credentials = new System.Net.NetworkCredential("opendata", "5tgb^YHN"),
-                        EnableSsl = false
+                        Credentials = new System.Net.NetworkCredential("opendata2v@live.yuntech.edu.tw", "M$566847096432ol"),
+
                     };
                     smtpClient.Send(mail);
                 }

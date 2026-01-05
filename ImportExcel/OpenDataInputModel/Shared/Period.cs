@@ -1,4 +1,6 @@
-﻿using ImportExcel.Queries;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,18 +53,18 @@ namespace ImportExcel.OpenDataInputModel.Shared
             };
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        public IEnumerable<IErrorResult> Validate()
         {
-            var result = new List<ValidationResult>();
+            var result = new List<IErrorResult>();
             string pattern = "^([上下12])$";
             if (Year == null | Semester == null)
-                result.Add(ValidationResult.CreateNew(nameof(Period), "學年度、學期為必槙選項"));
+                result.Add(ErrorResult.Validation(nameof(Period), "學年度、學期為必槙選項"));
             else
             {
                 if (!Regex.IsMatch(Semester, pattern))
-                    result.Add(ValidationResult.CreateNew(nameof(Semester), "無法轉換學期，請確認格式"));
+                    result.Add(ErrorResult.Validation(nameof(Semester), "無法轉換學期，請確認格式"));
                 if (string.IsNullOrEmpty(Key))
-                    result.Add(ValidationResult.CreateNew(nameof(Key), "無此學年度學期選項"));
+                    result.Add(ErrorResult.Validation(nameof(Key), "無此學年度學期選項"));
             }
             return result;
         }

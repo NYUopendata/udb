@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.Kernal.Error;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace ImportExcel.OpenDataInputModel.Shared
 {
     public interface IValidator
     {
-        IEnumerable<ValidationResult> Errors { get; }
+        IEnumerable<IErrorResult> Errors { get; }
         bool IsValid();
     }
 }

@@ -1,4 +1,7 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
@@ -8,11 +11,21 @@ using System.Threading.Tasks;
 
 namespace ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Entity
 {
-    public class AccountingBalanceOfPayments : ReportRow
+    public sealed class AccountingBalanceOfPaymentRows : AbstractReportRow<AccountingBalanceOfPayments>
+    {
+        public AccountingBalanceOfPaymentRows(int index, AccountingBalanceOfPayments entity) : base(index, entity)
+        {
+        }
+
+        protected override IEnumerable<IErrorResult> RowValidate()
+        {
+            return Enumerable.Empty<IErrorResult>();
+        }
+    }
+    public sealed class AccountingBalanceOfPayments : ValueObject
     {
         public int Year { get; }
-        public StatId StatId { get; }
-        public YearType YearType { get; }
+        public UniversityInfo University { get; }
         public Currency Income { get; }
         public Currency Expenses { get; }
         public Currency CurrentPeriodSurplus { get; }
@@ -20,16 +33,14 @@ namespace ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Entity
 
         internal AccountingBalanceOfPayments(
             int year,
-            string universityId,
-            string yearType,
+            UniversityInfo university,
             string income,
             string expenses,
             string currentPeriodSurplus,
             string accumulatedSurplus)
         {
             Year = year;
-            StatId = StatId.University(universityId);
-            YearType = YearType.FromDisplayName<YearType>(yearType);
+            University = university;
             Income = Currency.Parse(income);
             Expenses = Currency.Parse(expenses);
             CurrentPeriodSurplus = Currency.Parse(currentPeriodSurplus);
@@ -38,29 +49,29 @@ namespace ImportExcel.OpenDataInputModel.Financial.BalanceOfPayments.Entity
 
         public static AccountingBalanceOfPayments CreateNew(
                        int year,
-                       string universityId,
-                       string yearType,
+                       UniversityInfo university,
                        string income,
                        string expenses,
                        string currentPeriodSurplus,
                        string accumulatedSurplus)
             => new AccountingBalanceOfPayments(
                 year,
-                universityId,
-                yearType,
+                university,
                 income,
                 expenses,
                 currentPeriodSurplus,
                 accumulatedSurplus);
 
-        public override void Validate()
-        {
-            throw new NotImplementedException();
-        }
-
         public override IEnumerable<object> GetAtomicValues()
         {
-            throw new NotImplementedException();
+            yield return Year;
+            yield return University.Key;
+            yield return University.Id;
+            yield return University.Name;
+            yield return Income;
+            yield return Expenses;
+            yield return CurrentPeriodSurplus;
+            yield return AccumulatedSurplus;
         }
     }
 }

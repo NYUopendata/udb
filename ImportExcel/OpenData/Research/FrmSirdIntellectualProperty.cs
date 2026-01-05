@@ -27,8 +27,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmSirdIntellectualProperty : BaseForm, InputDataAction<IntellectualPropertyOperation>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -222,6 +220,7 @@ namespace ImportExcel.OpenData
                     dr["DATA_SOURCE"] = data.DataSource;
                     dr["UNIVERSITY_KEY"] = drKey.Length==0?"-": drKey[0]["UNIVERSITY_KEY"];
                     dr["KIND"] = data.KindId;
+                    dr["REPRESENTATIVE_UNIT"] = data.RepresentativeUnit;
                     dr["ORGANIZE"] = item.Id;
                     dr["DOLLAR"] = item.Dollar;
                     dr["COMMENT"] = item.Comment??"-";
@@ -230,6 +229,7 @@ namespace ImportExcel.OpenData
                     dr["TRX_DATE"] = IPEntities.GetSysDateTime();
                     dr["TRX_USER_KEY"] = "Robot";
                     dr["TRX_USER_SERIAL_KEY"] = 1;
+                    
                     insertDataTable.Rows.Add(dr);
                     i++;
                 }
@@ -259,6 +259,7 @@ namespace ImportExcel.OpenData
             obj.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
             obj.Columns.Add("KIND");
             obj.Columns.Add("COMMENT");
+            obj.Columns.Add("REPRESENTATIVE_UNIT");
             return obj;
         }
     }

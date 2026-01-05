@@ -25,8 +25,6 @@ namespace ImportExcel.OpenData.Teacher
 {
     public partial class FrmStatTeacherIntegation : BaseForm, InputDataAction<StatTeacherIntegation>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -40,6 +38,8 @@ namespace ImportExcel.OpenData.Teacher
         private IUniversityQueryService _universityQueryService;
         public FrmStatTeacherIntegation()
         {
+            _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
+            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
             InitializeComponent();
         }
 
@@ -47,8 +47,7 @@ namespace ImportExcel.OpenData.Teacher
         {
             InitializeComponent();
             this.strAuto = strGet;
-            _periodQueryService = UnityConfig.Container.Resolve<IPeriodQueryService>();
-            _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
+            
         }
 
         public bool Check()

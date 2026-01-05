@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.Queries;
 using System;
 using System.Collections.Generic;
@@ -17,11 +19,12 @@ namespace ImportExcel.OpenDataInputModel.Shared
         public string Key => _key;
         private string _key;
         public bool Old { get; private set; }
+        public string State { get; private set; }
 
         protected UniversityInfo()
         { }
 
-        internal UniversityInfo(string build, string type, string key, string id, string name, bool old)
+        internal UniversityInfo(string build, string type, string key, string id, string name, bool old, string state)
         {
             BuildType = build;
             EducationSystem = type;
@@ -29,27 +32,38 @@ namespace ImportExcel.OpenDataInputModel.Shared
             Id = id;
             Name = name;
             Old = old;
+            State = state;
         }
 
         public void UpdateName(string name) => Name = name;
 
         public static UniversityInfo FromString(string id, IUniversityQueryService universityQuery)
         {
-            var info = universityQuery.Find(id.PadLeft(4, '0'));
+            var info = universityQuery.Find(id.PadLeft(4, '0'), false);
             if (info == null)
             {
                 return NoUniversity();
             }
-            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld);
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld, info.State);
         }
 
-        public IEnumerable<ValidationResult> Validate()
+        // Allow passing the result of IUniversityQueryService.Find directly
+        public static UniversityInfo FromString(UniversityViewModel info)
         {
-            var result = new List<ValidationResult>();
+            if (info == null)
+            {
+                return NoUniversity();
+            }
+            return new UniversityInfo(info.BuildType, info.EducationSystem, info.UniversityKey, info.UniversityId, info.UniversityName, info.IsOld, info.State);
+        }
+
+        public IEnumerable<IErrorResult> Validate()
+        {
+            var result = new List<IErrorResult>();
             if (string.IsNullOrEmpty(_key))
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "查無此學校基本資料"));
+                result.Add(ErrorResult.Validation(nameof(UniversityInfo), "查無此學校基本資料"));
             if (Old)
-                result.Add(ValidationResult.CreateNew(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
+                result.Add(ErrorResult.Validation(nameof(UniversityInfo), "學校代碼已不在最新名單中"));
             return result;
         }
 

@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,7 +47,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudentIntershipInstitution
         }
 
         public static StudentInternshipEquity FromString(string header, string value)
-            => new StudentInternshipEquity(header, Count.Parse(value));
+            => new StudentInternshipEquity(header, Count.FromString(value));
         public override IEnumerable<object> GetAtomicValues()
         {
             throw new NotImplementedException();

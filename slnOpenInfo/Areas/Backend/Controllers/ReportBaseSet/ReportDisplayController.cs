@@ -119,6 +119,19 @@ namespace OpenData.Areas.Backend.Controllers.ReportBaseSet
             return RedirectToAction("Index", Parameter.PageNumber);
         }
 
+        [HttpPost]
+        public ActionResult ClearCache()
+        {
+            MemoryCache.Cache.ClearAll();
+            result = new Result();
+            result.Success = true;
+            result.Title = FormModel.FormName;
+            result.InnerResults.Add(new Result { Success = true, Messages = "已清除全部快取" });
+            TempData["Restult"] = result;
+            string messageUrl = Url.Action("_MessageBox", FormModel.ControllerName, new { Result = result });
+            return Json(new { success = false, target = $"{FormModel.DisplayForm}{"replacetarget"}", messageUrl });
+        }
+
         public override IEnumerable<ReportDisplayViewModel> FilterExecuting(string Parameter)
         {
             ReportDisplayParameters parameters = ParameterTranslate.Deserialize<ReportDisplayParameters>(Parameter);

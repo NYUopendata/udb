@@ -620,7 +620,7 @@ namespace ExportExcel.ExcelObject
 			/// <param name="path">路徑</param>
 			public static void WriteLogFile(string message, string path)
 			{
-				//static object lockLog = new object();
+				//Static object lockLog = new object();
 				var lockLog = "";
 
 				DateTime date = DateTime.Now;

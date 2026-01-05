@@ -1,4 +1,5 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +10,11 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
 {
     public struct SirdSpinOutAndCooperativeEmployee
     {
-        public Count SerialNumber { get; }
+        public int SerialNumber { get; }
         public string Employees { get; }
         public Count Count { get; }
 
-        internal SirdSpinOutAndCooperativeEmployee(Count serialNumber, string empoyees, Count count)
+        internal SirdSpinOutAndCooperativeEmployee(int serialNumber, string empoyees, Count count)
         {
             SerialNumber = serialNumber;
             Employees = empoyees;
@@ -31,16 +32,16 @@ namespace ImportExcel.OpenDataInputModel.Research.SirdSpinOutAndCooperative.Enti
                 type = "undergraduate";
             if (employees.Contains("近5年畢業學生"))
                 type = "graduate";
-            return new SirdSpinOutAndCooperativeEmployee(1, type, Count.Parse(value));
+            return new SirdSpinOutAndCooperativeEmployee(1, type, Count.FromString(value));
         }
 
         public bool IsValid()
         {
-            var errors = new List<ValidationResult>();
+            var errors = new List<IErrorResult>();
             if (string.IsNullOrEmpty(Employees))
-                errors.Add(ValidationResult.CreateNew(nameof(Employees), "組成人員錯誤格式"));
+                errors.Add(ErrorResult.Validation(nameof(Employees), "組成人員錯誤格式"));
             if (Count < 0)
-                errors.Add(ValidationResult.CreateNew(nameof(Count), "人數需大於0"));
+                errors.Add(ErrorResult.Validation(nameof(Count), "人數需大於0"));
             return errors.Count > 0 ? false : true;
         }
     }

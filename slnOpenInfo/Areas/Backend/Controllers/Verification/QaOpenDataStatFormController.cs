@@ -29,8 +29,8 @@ namespace OpenData.Areas.Backend.Controllers.Verification
         private readonly ISysUserService _userService;
         private readonly IUniversityMtlService _university;
         private readonly ISysSequenceService _seq;
-        private readonly int _validationYear = 112;
-        private readonly string _validationDeadline = "112年12月21日(四)下午17時";
+        private readonly int _validationYear = 114;
+        private readonly string _validationDeadline = "114年12月22日(一)下午17時";
 
         public QaOpenDataStatFormController(
             IQaOpenDataStatFormAuditService qaOpenDataStatFormAuditService
@@ -269,41 +269,99 @@ namespace OpenData.Areas.Backend.Controllers.Verification
             ViewData["Definition"] = result;
         }
 
-        [LogActionFilter(UserID = "DataValidation")]
+        // [LogActionFilter(UserID = "DataValidation")]
         public ActionResult Download(string user, string fileType)
         {
-            var universityId = _userService.Find(x => x.USER_NAME.Equals(user)).ORGAN_ID;
-            var universityName = universityId.Equals("AD") ? "AllReports" : _university.Find(x => x.STAT_UNIVERSITY_ID.Equals(universityId)).UNIVERSITY_CHT_NAME;
-            string fileName = $"{universityName}.{fileType}";
-            string filePath = Server.MapPath($"~/Download/University/{universityName}.{fileType}");
-            string contentType = "application/zip, application/octet-stream";
-            ViewData["fileName"] = $"{user}.{fileType}";
+            // 驗證參數
+            if (string.IsNullOrWhiteSpace(user) || string.IsNullOrWhiteSpace(fileType))
+            {
+                return Content("參數不正確");
+            }
 
-            if (!user.Equals(User.Identity.Name))
+            // 權限驗證 - 提早返回
+            if (!user.Equals(User.Identity.Name, StringComparison.OrdinalIgnoreCase))
             {
                 return Content("非法的下載，你只能下載該校檔案");
             }
 
-            if (!universityId.Equals("N"))
+            // 優化：一次查詢取得必要欄位
+            var userInfo = _userService.Find(x => x.USER_NAME == user);
+
+            if (userInfo == null)
             {
-                try
-                {
-                    if (fileType.Equals("xlsx"))
-                        contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-                    if (fileType.Equals("zip"))
-                        contentType = "application/zip, application/octet-stream";
+                return Content($"查無使用者資料：{user}，煩請聯絡校務資訊公開管理者：05-5342601#5375");
+            }
 
-                    Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var universityId = userInfo.ORGAN_ID;
 
-                    return File(stream, contentType, fileName);
-                }
-                catch (Exception)
-                {
-                    return Content($"查無此檔案資料,煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案path:{filePath}");
-                }
+            // 驗證 ORGAN_ID
+            if (string.IsNullOrWhiteSpace(universityId) || universityId.Equals("N"))
+            {
+                return Content($"{user}查無ORGAN_ID學校對應ID:{universityId}，煩請聯絡校務資訊公開管理者：05-5342601#5375");
+            }
+
+            // 優化：取得學校名稱
+            string universityName;
+            if (universityId.Equals("AD"))
+            {
+                universityName = "AllReports";
             }
             else
-                return Content($"{user}查無ORGAN_ID學校對應ID:{universityId},煩請聯絡校務資訊公開管理者：05-5342601#5375 ,告知檢核完整下載未能找到該校檔案");
+            {
+                var university = _university.Find(x => x.STAT_UNIVERSITY_ID == universityId);
+
+                if (university == null)
+                {
+                    return Content($"查無學校資料，學校ID：{universityId}，煩請聯絡校務資訊公開管理者：05-5342601#5375");
+                }
+
+                universityName = university.UNIVERSITY_CHT_NAME;
+            }
+
+            // 驗證檔案類型
+            string contentType;
+            switch (fileType.ToLowerInvariant())
+            {
+                case "xlsx":
+                    contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+                    break;
+                case "zip":
+                    contentType = "application/zip, application/octet-stream";
+                    break;
+                default:
+                    return Content("不支援的檔案格式");
+            }
+
+            string fileName = $"{universityName}.{fileType}";
+            string filePath = Server.MapPath($"~/Download/University/{universityName}.{fileType}");
+            ViewData["fileName"] = $"{user}.{fileType}";
+
+            try
+            {
+                // 使用 FilePathResult 更有效率，讓 ASP.NET 處理檔案讀取
+                return this.File(filePath, contentType, fileName);
+            }
+            catch (Exception ex)
+            {
+                // 記錄詳細錯誤（建議加入日誌系統）
+                return Content($"檔案下載發生錯誤，煩請聯絡校務資訊公開管理者：05-5342601#5375，錯誤訊息：{ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 代理方法：轉發到前台Report Controllers的Read方法
+        /// </summary>
+        public ActionResult ProxyReportRead(string reportId, string filterParameters)
+        {
+            // 使用完整路徑強制調用Backend路由
+            var url = $"/Backend/{reportId}/Read";
+            
+            // 這裡可以使用HttpClient或其他方式來調用前台Controller
+            // 或者直接返回一個包含iframe的View來載入前台內容
+            var iframeUrl = $"/Backend/{reportId}/Read?FilterParameters={filterParameters}";
+            ViewBag.IframeUrl = iframeUrl;
+            
+            return PartialView("_ProxyReportRead");
         }
     }
 }

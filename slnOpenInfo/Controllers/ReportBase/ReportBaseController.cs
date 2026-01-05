@@ -125,7 +125,20 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            return ReadOnlyAppReportService.GetAll(Parameter);
+            string pattern = @"\b(?:select|from|or|where|join)\b";
+            MatchCollection matches = Regex.Matches(Parameter, pattern);
+
+            if (matches.Count > 0)
+            {
+                // 如果匹配到關鍵字，返回空集合
+                Console.WriteLine("輸入包含不法字元。");
+                return new List<TViewModel>();
+            }
+            else
+            {
+                // 如果沒有匹配到關鍵字，返回 ReadOnlyAppReportService.GetAll(Parameter) 的結果
+                return ReadOnlyAppReportService.GetAll(Parameter);
+            }
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);
@@ -233,70 +246,95 @@ namespace OpenData.Controllers.ReportBase
         [Throttle(TimeUnit = TimeUnit.Second, Count = 1)]
         public JsonResult Export(string FileType, string Parameter)
         {
-            ViewData["fileName"] = this.FormName + "." + FileType;
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            //通知UI所撈的資料是否為空
-            bool FilterDateResult = true;
-            if (FilterDate.Count() == 0)
-                FilterDateResult = false;
-            string exportFileName = string.Empty;
-            SaveOptions fileType;
-            switch (FileType)
+            try
             {
-                case "xlsx":
-                    fileType = SaveOptions.XlsxDefault;
-                    break;
+                ViewData["fileName"] = this.FormName + "." + FileType;
 
-                case "ods":
-                    fileType = SaveOptions.OdsDefault;
-                    break;
+                IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
+                //通知UI所撈的資料是否為空
+                bool FilterDateResult = true;
+                if (FilterDate.Count() == 0)
+                    FilterDateResult = false;
+                string exportFileName = string.Empty;
+                SaveOptions fileType;
+                switch (FileType)
+                {
+                    case "xlsx":
+                        fileType = SaveOptions.XlsxDefault;
+                        break;
 
-                case "csv":
-                    CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
-                    csvCustom.Encoding = new UTF8Encoding(false);
-                    fileType = csvCustom;
-                    break;
+                    case "ods":
+                        fileType = SaveOptions.OdsDefault;
+                        break;
 
-                default:
-                    fileType = SaveOptions.XlsxDefault;
-                    break;
+                    case "csv":
+                        CsvSaveOptions csvCustom = new CsvSaveOptions(CsvType.CommaDelimited);
+                        csvCustom.Encoding = new UTF8Encoding(false);
+                        fileType = csvCustom;
+                        break;
+
+                    default:
+                        fileType = SaveOptions.XlsxDefault;
+                        break;
+                }
+                var fileName = string.Format("{0}.{1}", this.FormName, FileType);
+                string LocalTempPath = Server.MapPath("~/Temp");
+
+                string handle = $"{device}-{Guid.NewGuid().ToString()}";
+                string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{handle}";
+                string fullPath = Path.Combine(exportPath, fileName);
+
+                if (!Directory.Exists(exportPath))
+                    Directory.CreateDirectory(exportPath);
+
+                //TempData[handle] = handle;
+
+                // 取得 SheetHeader 和 SheetColumn
+                var sheetHeader = SheetHeader;
+                var sheetColumn = SheetColumn;
+
+                // 驗證 SheetHeader 是否有效
+                if (sheetHeader == null || sheetHeader.Length == 0 || string.IsNullOrEmpty(sheetHeader[0]))
+                {
+                    string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
+                    new WriteLog().Log($"Export Error: SheetHeader is null or empty. Controller: {ControllerContext.Controller}, User Authenticated: {User.Identity.IsAuthenticated}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
+                    return Json(new { success = false, message = "匯出設定錯誤，請聯絡管理員" });
+                }
+
+                Stopwatch s = new Stopwatch();
+                s.Start();
+                using (var memoryStream = new MemoryStream())
+                {
+                    IP_Web.Domain.Report.GenerateExcel<TViewModel> exportData = new IP_Web.Domain.Report.GenerateExcel<TViewModel>(FilterDate, sheetHeader[0]);
+                    ExcelFile ExportFile = new ExcelFile();
+                    try
+                    {
+                        ExportFile = exportData.EntityToExcel(sheetHeader, sheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType, ReportExport.MoneyUnit);
+                    }
+                    catch (Exception ex)
+                    {
+                        var error = ex.Message;
+                        string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
+                        new WriteLog().Log($"Export Error in EntityToExcel: {error}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
+                        throw;
+                    }
+
+                    ExportFile.Save(fullPath, fileType);
+
+                    memoryStream.Close();
+                }
+                s.Stop();
+                var e = $"{sheetHeader[0]}  Gembox create excel it takes {s.Elapsed}";
+                Trace.WriteLine(e);
+                s.Reset();
+                return Json(new { handle, fileName, fileResult = FilterDateResult });
             }
-            var fileName = string.Format("{0}.{1}", this.FormName, FileType);
-            string LocalTempPath = Server.MapPath("~/Temp");
-
-            string handle = $"{device}-{Guid.NewGuid().ToString()}";
-            string exportPath = $"{storagepath}/{DateTime.Now.ToString("yyyyMMdd")}/{handle}";
-            string fullPath = Path.Combine(exportPath, fileName);
-
-            if (!Directory.Exists(exportPath))
-                Directory.CreateDirectory(exportPath);
-
-            //TempData[handle] = handle;
-
-            Stopwatch s = new Stopwatch();
-            s.Start();
-            using (var memoryStream = new MemoryStream())
+            catch (Exception ex)
             {
-                IP_Web.Domain.Report.GenerateExcel<TViewModel> exportData = new IP_Web.Domain.Report.GenerateExcel<TViewModel>(FilterDate, SheetHeader[0]);
-                ExcelFile ExportFile = new ExcelFile();
-                try
-                {
-                    ExportFile = exportData.EntityToExcel(SheetHeader, SheetColumn, ReportExport.ExportStatisticalDefinition(User.Identity.IsAuthenticated), FileType, ReportExport.MoneyUnit);
-                }
-                catch (Exception ex)
-                {
-                    var error = ex.Message;
-                }
-
-                ExportFile.Save(fullPath, fileType);
-
-                memoryStream.Close();
+                string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
+                new WriteLog().Log($"Export Error: {ex.Message}, StackTrace: {ex.StackTrace}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
+                return Json(new { success = false, message = $"匯出失敗: {ex.Message}" });
             }
-            s.Stop();
-            var e = $"{SheetHeader[0]}  Gembox create excel it takes {s.Elapsed}";
-            Trace.WriteLine(e);
-            s.Reset();
-            return Json(new { handle, fileName, fileResult = FilterDateResult });
         }
 
         [HttpGet]

@@ -1,4 +1,6 @@
-﻿using ImportExcel.OpenDataInputModel.Shared;
+﻿using ImportExcel.Kernal.Error;
+using ImportExcel.OpenDataInputModel.Shared;
+using ImportExcel.Report;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +13,7 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudySituation.Entity
     {
         None,Interscholastic,Minor,DoubleMajor,Coures
     }
-    public class StudySituation
+    public sealed class StudySituation:ReportRow
     {
         public Period Period { get; private set; }
         public UniversityInfo University { get; private set; }
@@ -19,6 +21,11 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudySituation.Entity
         public EduSystem EduSystem { get; private set; }
         public Gender Gender { get; private set; }
         public IEnumerable<Situation> Situations => _situations.AsReadOnly();
+
+        public int RowIndex => throw new NotImplementedException();
+
+        public IEnumerable<IErrorResult> Errors => throw new NotImplementedException();
+
         private List<Situation> _situations;
 
         protected StudySituation()
@@ -48,7 +55,17 @@ namespace ImportExcel.OpenDataInputModel.Student.SirdStudySituation.Entity
 
         public void AddSituation(SituationType type,string count )
         {
-            _situations.Add(Situation.CreateNew(type, int.Parse(count)));
+            _situations.Add(Situation.CreateNew(type, count));
+        }
+
+        public override void Validate()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IEnumerable<object> GetAtomicValues()
+        {
+            throw new NotImplementedException();
         }
     }
 

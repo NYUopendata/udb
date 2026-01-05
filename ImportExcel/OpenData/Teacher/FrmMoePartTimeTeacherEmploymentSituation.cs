@@ -20,8 +20,6 @@ namespace ImportExcel.OpenData.Teacher
 {
     public partial class FrmMoePartTimeTeacherEmploymentSituation : BaseForm, InputDataAction<MoePartTimeTeacherEmploymentStituation>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;

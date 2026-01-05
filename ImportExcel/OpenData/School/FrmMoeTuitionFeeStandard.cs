@@ -20,8 +20,6 @@ namespace ImportExcel.OpenData
 {
     public partial class FrmMoeTuitionFeeStandard : BaseForm, InputDataAction<MOE_TUITION_FEE_STANDARD>
     {
-        public string strYear = string.Empty;
-        public string strSemester = string.Empty;
         public string strStatus = string.Empty;
         public string UniName = string.Empty;
         public string TempUniName = string.Empty;
@@ -250,7 +248,7 @@ namespace ImportExcel.OpenData
             dataList.ToList().ForEach(x => x.DATA_SOURCE = DataSource);
             int dataRowCount = dataList.FirstOrDefault().ClassificationList.Count();
             List<string> lstsql = new List<string>();
-            string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count() * dataRowCount);
+            string[] key = IPEntities.GetsysKey("SEQ_RPT", 100 * dataRowCount);
             int i = 0;
             DataTable insertDataTable = Data();
             insertDataTable.TableName = "MOE_TUITION_FEE_STANDARD";

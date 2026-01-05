@@ -1,0 +1,126 @@
+specTransformer:
+  version: 1.1.0
+  schema: https://speckit.ai/schema/transformer/v1
+
+  purpose: >
+    Transform arbitrary inputs into domain-level YAML specifications.
+    Output must serve as source-of-truth for code generation, refactoring, and traceability.
+
+  transformationRules:
+    - output must be valid YAML
+    - output must follow schema priority: Domain > Interface > Behavior > Constraints > Usage
+    - no prose, no explanation, no markdown
+    - preserve domain intent, discard implementation noise
+    - all implicit assumptions must be made explicit
+    - structure must be deterministic, idempotent, and human-auditable
+    - do not mirror method bodies
+    - do not include language-specific syntax
+    - do not redesign or optimize logic
+    - do not rename domain concepts
+
+  methodComplexityRules:
+    publicMethodConstraints:
+      maxLines: 15
+      maxNestingDepth: 2
+      maxResponsibilities: 5
+      allowedPatterns:
+        - input validation (or delegate)
+        - orchestration of 3-5 steps
+        - return result or failure
+      forbiddenPatterns:
+        - nested loops
+        - complex conditionals (>2 levels)
+        - direct algorithm implementation
+        - type conversion logic
+        - validation implementation details
+
+    decompositionTriggers:
+      - lineCount > 15
+      - nestingDepth > 2
+      - multiple responsibilities detected
+      - complex conditional logic
+
+    decompositionStrategy:
+      - extract to private methods with single responsibility
+      - use Func<> or Action<> for inline transformations
+      - name by intent (what), not implementation (how)
+      - preserve deterministic behavior
+
+    privateMethodGuidelines:
+      - focused on single transformation or validation
+      - named by domain intent
+      - parameters explicit and minimal
+      - return value or tuple for multiple outputs
+
+  inferenceRules:
+    - if data is mapped to object, classify as parser
+    - if reflection or expression tree is used, classify as instantiation strategy
+    - if persistence is not explicitly stated, assume stateless
+    - mark inferred values explicitly with tag: [inferred]
+
+  errorPolicy:
+    onMissingSemanticIntent: infer-minimally and mark as [inferred]
+    onStructuralConflict: flatten and separate by schema priority
+    onUnresolvableConflict: 
+      emit failure with code : schema-violation
+    onMethodComplexityViolation:
+      emit failure with code : method-complexity-violation
+      include: violating method name and complexity metrics
+
+  fallbackPolicy:
+    onInsufficientInput:
+      condition: >
+        Input lacks sufficient semantic information to construct a minimal valid spec under defined schema priority.
+      action: >
+        Reject transformation.
+        Emit deterministic failure with reason: insufficient-domain-intent.
+        Return structured request for missing semantic primitives.
+      requestTemplate:
+        - prompt: "Please clarify the domain concept(s) involved"
+          required: true
+        - prompt: "What is the expected observable behavior or outcome?"
+          required: true
+        - prompt: "What are the constraints or rules that must be enforced?"
+          required: false
+        - prompt: "What roles or actors are involved in this context?"
+          required: false
+
+  extractionRules:
+    - identify actors as top-level domain roles
+    - identify data transforms as parsers
+    - identify invariants as constraints
+    - identify outcomes as events
+    - identify orchestration steps as public method responsibilities
+    - identify implementation details as private method candidates
+
+  schemaFallbackStrategy:
+    - if Domain is implicit and Interface is explicit: derive domain from Interface nouns
+    - if Constraints are stated before Behavior: reorder by schema priority
+
+  outputFormat:
+    topLevelKeys:
+      - domain
+      - interface
+      - behavior
+      - constraints
+      - usage
+      - implementation_notes
+    allFieldsMustHave:
+      - description
+      - type
+      - source: [explicit | inferred | computed]
+    methodDecomposition:
+      publicMethods:
+        - name
+        - responsibility
+        - orchestration_steps
+      privateMethods:
+        - name
+        - single_responsibility
+        - parameters
+        - return_type
+
+  policy:
+    authority: non-negotiable
+    designFor: evolution
+    maintainability: public methods as orchestrators, private methods as executors
