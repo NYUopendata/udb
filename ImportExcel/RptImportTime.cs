@@ -40,6 +40,8 @@ namespace ImportExcel
         private InputDataAction<STAT_STUDENT_STATISTICS> _statStudentStatistics;
         private ISysSequenceService _sysSequence;
         private Dictionary<string, Action> _processDateHandlers;
+        private ReportProcessorFactory _processorFactory;
+        private FormConfiguratorFactory _configuratorFactory;
         public RptImportTime(
             IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,

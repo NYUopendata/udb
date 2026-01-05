@@ -1,4 +1,4 @@
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation;
+using ImportExcel.OpenData.Evaluation;
 using ImportExcel.Queries;
 using ImportExcel.ReportProcessing;
 using IP_Web.Service.System.Interface;

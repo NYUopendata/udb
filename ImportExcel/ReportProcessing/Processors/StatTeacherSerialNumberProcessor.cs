@@ -1,6 +1,7 @@
 using ImportExcel.StatService;
 using ImportExcel.ReportProcessing;
 using System.Collections.Generic;
+using ImportExcel.OpenData.Teacher;
 
 namespace ImportExcel.ReportProcessing.Processors
 {
@@ -11,7 +12,7 @@ namespace ImportExcel.ReportProcessing.Processors
 
         protected override void ProcessInternal(Dictionary<string, string> dynamicArgList)
         {
-            var form = new FrmStatTeacherSerialNumber { DynamicArgList = dynamicArgList };
+            var form = new FrmStatTeacherSerialNumber();
             form.ProcessSummary();
         }
     }
