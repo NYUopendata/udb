@@ -1062,8 +1062,6 @@
     <Compile Include="Interface\IReportProcessor.cs" />
     <Compile Include="Interface\ImportDataAction.cs" />
     <Compile Include="ReportProcessing\FormConfigurationContext.cs" />
-    <Compile Include="ReportProcessing\FormConfiguratorBase.cs" />
-    <Compile Include="ReportProcessing\FormConfiguratorFactory.cs" />
     <Compile Include="ReportProcessing\Processors\AccountingBalanceOfPaymentsProcessor.cs" />
     <Compile Include="ReportProcessing\Processors\AccountingBalanceSheetProcessor.cs" />
     <Compile Include="ReportProcessing\Processors\AccountingCashFlowsStatementProcessor.cs" />
