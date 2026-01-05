@@ -1,0 +1,103 @@
+version: 1.0.0
+domain: ImportExcel.ReportProcessing
+scope: Complete configurator registry
+
+statistics:
+  total_configurators: 26
+  simple_configurators: 21
+  complex_configurators: 5
+
+complex_configurators:
+  - class: Hrs14Configurator
+    report_type: HRS14
+    title: 畢業生人數統計表匯入作業
+    control_count: 2
+    controls:
+      - type: ComboBox
+        datasource: SSYS_COMBOBOX_LIST.STUDENT_STATUS
+        position: {x: 10, y: 30}
+      - type: ComboBox
+        datasource: GenderCombo
+        position: {x: 10, y: 60}
+
+  - class: Hrs2Configurator
+    report_type: HRS2
+    title: 轉學生統計表匯入作業
+    control_count: 1
+    controls:
+      - type: ComboBox
+        datasource: SSYS_COMBOBOX_LIST.STUDENT_ENTRY_METHOD
+        position: {x: 10, y: 30}
+
+  - class: Hrs14_1Configurator
+    report_type: HRS14_1
+    title: 延畢生人數統計表匯入作業
+    control_count: 2
+    controls:
+      - type: ComboBox
+        datasource: SSYS_COMBOBOX_LIST.STUDENT_STATUS
+        position: {x: 10, y: 30}
+      - type: ComboBox
+        datasource: GenderCombo
+        position: {x: 10, y: 60}
+
+  - class: Hrr8Configurator
+    report_type: HRR8
+    title: 招生人數_報到人數表匯入作業
+    control_count: 1
+    controls:
+      - type: ComboBox
+        datasource: SSYS_COMBOBOX_LIST.ADMISSION_METHOD
+        position: {x: 10, y: 30}
+
+  - class: Hrr10Configurator
+    report_type: HRR10
+    title: 註冊率統計表匯入作業
+    control_count: 1
+    controls:
+      - type: ComboBox
+        datasource: SSYS_COMBOBOX_LIST.ADMISSION_METHOD
+        position: {x: 10, y: 30}
+
+simple_configurators_by_category:
+  hrs_reports:
+    - {class: HrsSv1Configurator, report_type: HRSSV1, title: 正式學籍在學學生、轉學生、延畢生人數、全學年均在國外}
+    - {class: Hrs1Configurator, report_type: HRS1, title: 正式在學學生、轉學生、延畢生}
+    - {class: Hrs3Configurator, report_type: HRS3, title: 日間、進修學士班學生統計表}
+    - {class: Hrs4Configurator, report_type: HRS4, title: 學士班學生統計表}
+    - {class: Hrs8DConfigurator, report_type: HRS8D, title: 學士班-學生數統計}
+    - {class: Hrs14_2Configurator, report_type: HRS14_2, title: 學士班畢業生統計}
+    - {class: HrsC1Configurator, report_type: HRSC1, title: 僑生(含港澳生)及外國學生統計}
+    - {class: HrsC2Configurator, report_type: HRSC2, title: 陸生統計表}
+
+  hrr_reports:
+    - {class: Hrr2Configurator, report_type: HRR2, title: 新生來源分析表}
+    - {class: Hrr3Configurator, report_type: HRR3, title: 學士班轉學生來源分析表}
+    - {class: Hrr7Configurator, report_type: HRR7, title: 新生來源資料統計表-依系科別}
+    - {class: Hrr9Configurator, report_type: HRR9, title: 前一學年度各學制日間/進修別招生情形}
+    - {class: Hrr11Configurator, report_type: HRR11, title: 當學年度招生名額}
+    - {class: Hrr12Configurator, report_type: HRR12, title: 新生註冊率}
+    - {class: Hrr13Configurator, report_type: HRR13, title: 轉學生註冊率}
+    - {class: Hrr14Configurator, report_type: HRR14, title: 學士班招生名額}
+    - {class: Hrr15Configurator, report_type: HRR15, title: 學士班註冊率}
+    - {class: Hrr16Configurator, report_type: HRR16, title: 學士班轉學生註冊率}
+
+  hrf_reports:
+    - {class: Hrf1Configurator, report_type: HRF1, title: 學費、雜費收費標準}
+    - {class: Hrf8Configurator, report_type: HRF8, title: 學雜費收入與就學費用減免支出統計}
+
+  qs_reports:
+    - {class: Qs1Configurator, report_type: QS1, title: 新生註冊率表}
+
+configurator_count_by_category:
+  hrs_reports: 8
+  hrr_reports: 10
+  hrf_reports: 2
+  qs_reports: 1
+  complex: 5
+
+datasource_usage:
+  SSYS_COMBOBOX_LIST.STUDENT_STATUS: [HRS14, HRS14_1]
+  SSYS_COMBOBOX_LIST.STUDENT_ENTRY_METHOD: [HRS2]
+  SSYS_COMBOBOX_LIST.ADMISSION_METHOD: [HRR8, HRR10]
+  GenderCombo: [HRS14, HRS14_1]
