@@ -1,6 +1,6 @@
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.AggregateModel;
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Dto;
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Entity;
+using ImportExcel.OpenDataInputModel.Evaluation.AggregateModel;
+using ImportExcel.OpenDataInputModel.Evaluation.Dto;
+using ImportExcel.OpenDataInputModel.Evaluation.Entity;
 using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Command;
 using ImportExcel.Queries;
@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Commands
+namespace ImportExcel.OpenDataInputModel.Evaluation.Commands
 {
     /// <summary>
     /// 匯入前的基本檢核。

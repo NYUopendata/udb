@@ -1,4 +1,4 @@
-using ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation;
+using ImportExcel.OpenDataInputModel.Evaluation.Dto;
 using ImportExcel.OpenDataInputModel.Shared.Flag;
 using ImportExcel.OpenDataInputModel.Shared.Services;
 using System;
@@ -16,7 +16,7 @@ namespace ImportExcel.FunctionalTests.ParserTests
             var headers = new[] { "週期", "起", "迄", "學校代碼", "學校名稱", "項目", "值" };
             var values = new[] { "1", "2020", "2024", "U001", "測試大學", "評鑑項目A", "通過" };
 
-            var result = _sut.Parse<CreateInstituionalEvaluationCommand>(values, headers, findByColumnAttribute: true);
+            var result = _sut.Parse<InstituionalEvaluationDto>(values, headers, findByColumnAttribute: true);
 
             Assert.Equal(1, result.Seq);
             Assert.Equal(2020, result.Start);
@@ -44,7 +44,7 @@ namespace ImportExcel.FunctionalTests.ParserTests
             var headers = new[] { "週期", "起", "迄", "學校代碼", "學校名稱", "項目" }; // 缺少 "值"
             var values = new[] { "1", "2020", "2024", "U001", "測試大學", "評鑑項目A" };
 
-            var result = _sut.Parse<CreateInstituionalEvaluationCommand>(values, headers, findByColumnAttribute: true);
+            var result = _sut.Parse<InstituionalEvaluationDto>(values, headers, findByColumnAttribute: true);
 
             Assert.Null(result.Value);
         }
@@ -55,7 +55,7 @@ namespace ImportExcel.FunctionalTests.ParserTests
             var headers = new[] { "週期", "起", "迄", "學校代碼", "學校名稱", "項目", "值" };
             var values = new[] { "", "", "", "", "", "", "" };
 
-            var result = _sut.Parse<CreateInstituionalEvaluationCommand>(values, headers, findByColumnAttribute: true);
+            var result = _sut.Parse<InstituionalEvaluationDto>(values, headers, findByColumnAttribute: true);
 
             Assert.Equal(0, result.Seq);
             Assert.Equal(0, result.Start);
@@ -73,7 +73,7 @@ namespace ImportExcel.FunctionalTests.ParserTests
             var values = new[] { "ABC", "2020", "2024", "U001", "測試大學", "評鑑項目A", "通過" };
 
             Assert.Throws<FormatException>(() =>
-                _sut.Parse<CreateInstituionalEvaluationCommand>(values, headers, findByColumnAttribute: true));
+                _sut.Parse<InstituionalEvaluationDto>(values, headers, findByColumnAttribute: true));
         }
 
         private class MultiHeaderCommand

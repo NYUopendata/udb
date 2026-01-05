@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Evaluation.InstituionalEvaluation.Entity
+namespace ImportExcel.OpenDataInputModel.Evaluation.Entity
 {
     public sealed class InstituionalEvaluationRows : AbstractReportRow<InstituionalEvaluation>
     {

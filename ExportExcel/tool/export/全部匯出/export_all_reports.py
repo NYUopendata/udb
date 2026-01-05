@@ -283,7 +283,18 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
     elif report_id == 'SirdSpinOutAndCooperativeEmployees':
         category_filter = " AND CATEGORY = '2'"
     
-    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'{category_filter}"
+    # 檢查報表名稱是否包含「XXX年起」或「XXX學年度起」，如果有則加入年度過濾
+    year_filter = ""
+    if "年起" in report_name or "學年度起" in report_name:
+        import re
+        # 提取「XXX年起」或「XXX學年度起」中的年份數字
+        match = re.search(r'(\d+)(?:年起|學年度起)', report_name)
+        if match:
+            start_year = int(match.group(1))
+            year_filter = f" AND YEAR > {start_year - 1}"
+            print(f"{thread_prefix}   偵測到「{start_year}學年度起」，將過濾 YEAR > {start_year - 1}")
+    
+    query = f"SELECT * FROM {view_name} WHERE ACTIVE = '{data_active_status}'{category_filter}{year_filter}"
     data = None
     
     try:
@@ -348,8 +359,8 @@ def export_report(report_id, report_name, output_base_path, thread_id=None):
         # 使用傳入的完整路徑
         export_path = output_base_path
         
-        # 建立檔案名稱
-        safe_report_name = report_name.replace('/', '_').replace('\\', '_')
+        # 建立檔案名稱（移除不合法的字元）
+        safe_report_name = report_name.replace('/', '_').replace('\\', '_').replace('#', '')
         
         # 匯出三種格式：XLSX, ODS, CSV
         file_formats = [
