@@ -71,10 +71,6 @@ namespace ImportExcel
                 AC,
                 _sysSequence,
                 _statStudentStatistics);
-
-            // Initialize the configurator factory with registered configurators
-            _configuratorFactory = new FormConfiguratorFactory();
-            FormConfiguratorConfiguration.RegisterAllConfigurators(_configuratorFactory);
         }
 
         #region Close Form
