@@ -1,0 +1,34 @@
+workItem:
+  id: Refactor-ReportTimes-ProcessDate
+  title: Replace large switch case with HashMap in ProcessDate method
+  date: 2026-01-02
+  component:
+    - ReportTimes
+  action: refactor
+  status: draft
+  scope:
+    - ReportTime.cs
+  rationale:
+    - ProcessDate method contains oversized switch case statement
+    - HashMap/Dictionary provides better maintainability and readability
+    - Reduces cyclomatic complexity
+    - Easier to extend with new cases
+  source:
+    - issue: refact-20260102-001
+    - observedBy: RD
+  transformer:
+    triggers:
+      - specTransformer
+      - testSpecTransformer
+    requires:
+      - planSpecTransformer
+  implementation:
+    approach: |
+      Replace switch statement with Dictionary<TKey, TValue> or Dictionary<TKey, Action>
+      based on the return type and complexity of each case block
+    considerations:
+      - Analyze existing switch cases for pattern
+      - Determine appropriate dictionary key and value types
+      - Handle default case appropriately
+      - Ensure backward compatibility
+      - Add unit tests for all dictionary mappings
