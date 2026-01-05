@@ -418,17 +418,23 @@ class ExcelGenerator:
         """儲存為 ODS 格式"""
         try:
             from odf.opendocument import OpenDocumentSpreadsheet
-            from odf.style import Style, TableColumnProperties, TableCellProperties, TextProperties, ParagraphProperties
+            from odf.style import Style, TableCellProperties, TextProperties
             from odf.table import Table, TableColumn, TableRow, TableCell
             from odf.text import P
+            from odf.number import NumberStyle, Number
             
             # 建立 ODS 文件
             ods_doc = OpenDocumentSpreadsheet()
             
             # 建立樣式
-            # 標題樣式
+            # 表頭樣式（第 3 行，綠色背景）
+            header_style = Style(name="HeaderCell", family="table-cell")
+            header_style.addElement(TableCellProperties(backgroundcolor="#C2E699"))
+            header_style.addElement(TextProperties(fontweight="bold"))
+            ods_doc.styles.addElement(header_style)
+            
+            # 報表標題樣式（第 1 行，粗體但無背景）
             title_style = Style(name="TitleCell", family="table-cell")
-            title_style.addElement(TableCellProperties(backgroundcolor="#C2E699"))
             title_style.addElement(TextProperties(fontweight="bold"))
             ods_doc.styles.addElement(title_style)
             
@@ -440,36 +446,56 @@ class ExcelGenerator:
             table = Table(name="Current")
             
             # 添加欄位
-            for _ in range(self.ws.max_column):
+            for _ in range(self.ws.max_column or 1):
                 table.addElement(TableColumn())
             
             # 逐行處理
+            row_count = 0
             for row_idx, row in enumerate(self.ws.iter_rows(values_only=True), start=1):
                 table_row = TableRow()
                 for col_idx, cell_value in enumerate(row, start=1):
                     table_cell = TableCell()
                     
-                    # 套用樣式（標題列）
-                    if row_idx <= 3:
+                    # 套用樣式
+                    if row_idx == 1:
+                        # 第 1 行：報表標題（粗體，無背景）
                         table_cell.setAttribute("stylename", title_style)
+                    elif row_idx == 3:
+                        # 第 3 行：表頭（綠色背景，粗體）
+                        table_cell.setAttribute("stylename", header_style)
                     else:
+                        # 其他行：一般樣式（第 2 行金額單位和資料行）
                         table_cell.setAttribute("stylename", normal_style)
                     
-                    # 添加值
+                    # 添加值並設定適當的類型
                     if cell_value is not None:
-                        p = P(text=str(cell_value))
+                        # 處理數值類型
+                        if isinstance(cell_value, (int, float)):
+                            table_cell.setAttrNS("urn:oasis:names:tc:opendocument:xmlns:office:1.0", "value-type", "float")
+                            table_cell.setAttrNS("urn:oasis:names:tc:opendocument:xmlns:office:1.0", "value", str(cell_value))
+                            p = P(text=str(cell_value))
+                        else:
+                            # 文字類型
+                            table_cell.setAttrNS("urn:oasis:names:tc:opendocument:xmlns:office:1.0", "value-type", "string")
+                            p = P(text=str(cell_value))
                         table_cell.addElement(p)
                     else:
                         table_cell.addElement(P())
                     
                     table_row.addElement(table_cell)
                 table.addElement(table_row)
+                row_count += 1
+                
+                # 每1000行顯示進度（避免大檔案無回應）
+                if row_count % 1000 == 0:
+                    print(f"   ODS 處理進度: {row_count} 行...")
             
             ods_doc.spreadsheet.addElement(table)
             ods_doc.save(output_path)
             
-        except ImportError:
-            print("❌ 缺少 odfpy 套件，請執行: pip install odfpy")
+        except ImportError as e:
+            print(f"❌ 缺少 odfpy 套件: {e}")
+            print("   請執行: pip install odfpy")
             raise
         except Exception as e:
             print(f"❌ 儲存 ODS 失敗: {e}")
