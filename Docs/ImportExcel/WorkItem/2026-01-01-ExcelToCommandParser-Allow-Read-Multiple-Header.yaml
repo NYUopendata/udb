@@ -4,7 +4,7 @@ workItem:
   date: 2026-01-01
   component: ExcelToCommandParser
   action: feat
-  status: draft
+  status: merged
   scope:
     - ExcelToCommandParserService.cs
     - IExcelToCommandParser.cs

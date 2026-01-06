@@ -6,7 +6,7 @@ workItem:
     - ReportTimes
     - every Frm designer.cs
   action: refactor
-  status: draft
+  status: merged
   scope:
     - ReportTime.cs
     - every Frm Designer.cs
