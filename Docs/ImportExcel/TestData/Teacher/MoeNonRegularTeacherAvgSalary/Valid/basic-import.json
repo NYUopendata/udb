@@ -1,0 +1,152 @@
+{
+  "testCase": {
+    "id": "TC-DP-001",
+    "category": "integration",
+    "description": "Basic successful import workflow with single row",
+    "acceptanceCriteria": "AC-F09",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "1",
+        "學校名稱": "國立臺灣大學",
+        "編制內/外": "編制外",
+        "教師類別": "專任教師",
+        "專任教授平均支給數額": "85000",
+        "專任教授與公立學校支給數額相較之比率%": "95",
+        "專任副教授平均支給數額": "75000",
+        "專任副教授與公立學校支給數額相較之比率%": "93",
+        "專任助理教授平均支給數額": "65000",
+        "專任助理教授與公立學校支給數額相較之比率%": "91",
+        "專任講師平均支給數額": "55000",
+        "專任講師與公立學校支給數額相較之比率%": "89"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "teacher-avg-salary-111.xlsx",
+      "trxDate": "2026-01-06"
+    }
+  },
+  "mocks": {
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    },
+    "sysSequenceService": {
+      "method": "GetsysKey",
+      "calls": [
+        {
+          "input": { "sequenceName": "SEQ_RPT", "count": 4 },
+          "output": ["SEQ_0001", "SEQ_0002", "SEQ_0003", "SEQ_0004"]
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "dtoTransformation": {
+      "Year": "111",
+      "UniversityId": "0001",
+      "UniversityName": "國立臺灣大學",
+      "Organization": "編制外",
+      "TeacherType": "專任教師",
+      "RegularProSalary": "85000",
+      "RegularProRatio": "95",
+      "RegularApSalary": "75000",
+      "RegularApRatio": "93",
+      "RegularAsstProfSalary": "65000",
+      "RegularAsstProRatio": "91",
+      "RegularInstructorSalary": "55000",
+      "RegularInstructorRatio": "89"
+    },
+    "aggregateState": {
+      "rowCount": 1,
+      "entityCount": 1,
+      "avgSalaryCount": 4
+    },
+    "databaseRows": [
+      {
+        "MoeTeacherAvgSalaryKey": "SEQ_0001",
+        "ContractRank": "Professor",
+        "Salary": "85000",
+        "Ratio": "95"
+      },
+      {
+        "MoeTeacherAvgSalaryKey": "SEQ_0002",
+        "ContractRank": "AssociateProfessor",
+        "Salary": "75000",
+        "Ratio": "93"
+      },
+      {
+        "MoeTeacherAvgSalaryKey": "SEQ_0003",
+        "ContractRank": "AssistantProfessor",
+        "Salary": "65000",
+        "Ratio": "91"
+      },
+      {
+        "MoeTeacherAvgSalaryKey": "SEQ_0004",
+        "ContractRank": "Instructor",
+        "Salary": "55000",
+        "Ratio": "89"
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "databaseState",
+      "description": "Exactly 4 rows inserted into SIRD_MOE_TEACHER_AVG_SALARY",
+      "expected": {
+        "rowCount": 4,
+        "tableName": "SIRD_MOE_TEACHER_AVG_SALARY"
+      }
+    },
+    {
+      "type": "mockVerification",
+      "service": "universityQueryService",
+      "method": "GetUniversityKey",
+      "calledTimes": 1,
+      "calledWith": ["0001"]
+    },
+    {
+      "type": "mockVerification",
+      "service": "sysSequenceService",
+      "method": "GetsysKey",
+      "calledTimes": 1,
+      "calledWith": [{ "sequenceName": "SEQ_RPT", "count": 4 }]
+    },
+    {
+      "type": "transformation",
+      "field": "UniversityId",
+      "input": "1",
+      "expected": "0001",
+      "description": "UniversityId padded to 4 digits"
+    },
+    {
+      "type": "expansion",
+      "description": "1 DTO creates 1 entity with 4 AvgSalary objects",
+      "expected": {
+        "dtoCount": 1,
+        "entityCount": 1,
+        "avgSalaryCount": 4,
+        "databaseRowCount": 4
+      }
+    }
+  ],
+  "notes": [
+    "This is the simplest happy path test case",
+    "Verifies basic import workflow: Excel → DTO → Import Handler → Aggregate → Database",
+    "UniversityId padding applied: '1' → '0001'",
+    "All percentage values parsed correctly",
+    "1-to-N expansion: 1 DTO → 1 entity → 4 AvgSalary → 4 database rows",
+    "All services called with correct parameters",
+    "Database state matches expectations",
+    "Use this as baseline for regression testing"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "testCase": {
+    "id": "TC-DT-010",
+    "category": "transformation",
+    "description": "Percentage parsing with and without % suffix",
+    "acceptanceCriteria": "AC-F03",
+    "priority": "high"
+  },
+  "testSuite": {
+    "name": "Percentage Parsing Test Suite",
+    "totalCases": 4
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-010",
+      "description": "'95%' parses to '95'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95%",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93%",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91%",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89%"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProRatio": "95",
+          "RegularApRatio": "93",
+          "RegularAsstProRatio": "91",
+          "RegularInstructorRatio": "89"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "95%",
+          "expected": "95",
+          "description": "Percentage with % suffix parsed via Percent.Parse(value, false)"
+        },
+        {
+          "type": "transformation",
+          "field": "RegularApRatio",
+          "input": "93%",
+          "expected": "93",
+          "description": "All ratio fields parse % suffix correctly"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-011",
+      "description": "'95' parses to '95' (without % suffix)",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProRatio": "95",
+          "RegularApRatio": "93",
+          "RegularAsstProRatio": "91",
+          "RegularInstructorRatio": "89"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "95",
+          "expected": "95",
+          "description": "Percentage without % suffix parsed via Percent.Parse(value)"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-012",
+      "description": "'0%' transforms to '無'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "0%",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "0%",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "0%",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "0%"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProRatio": "無",
+          "RegularApRatio": "無",
+          "RegularAsstProRatio": "無",
+          "RegularInstructorRatio": "無"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "0%",
+          "expected": "無",
+          "description": "Zero percentage with suffix transforms to '無'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-013",
+      "description": "'0' transforms to '無' (without % suffix)",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率": "0",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率": "0",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率": "0",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProRatio": "無",
+          "RegularApRatio": "無",
+          "RegularAsstProRatio": "無",
+          "RegularInstructorRatio": "無"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "0",
+          "expected": "無",
+          "description": "Zero percentage without suffix transforms to '無'"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Excel column headers may vary: with or without % suffix",
+    "Handler must detect column header format and use appropriate parsing",
+    "Percent.Parse(value, false) for columns with % in header",
+    "Percent.Parse(value) for columns without % in header",
+    "Zero values always transform to '無' regardless of format",
+    "Non-zero values parse to decimal string representation"
+  ]
+}

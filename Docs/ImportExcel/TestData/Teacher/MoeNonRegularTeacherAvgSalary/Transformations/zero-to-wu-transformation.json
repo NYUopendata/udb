@@ -1,0 +1,210 @@
+{
+  "testCase": {
+    "id": "TC-DT-001",
+    "category": "transformation",
+    "description": "Zero to '無' transformation for salary and ratio fields",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "high"
+  },
+  "testSuite": {
+    "name": "Zero to Wu Transformation Test Suite",
+    "totalCases": 4
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-001",
+      "description": "Salary '0' becomes '無'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "0",
+            "專任教授與公立學校支給數額相較之比率%": "0",
+            "專任副教授平均支給數額": "0",
+            "專任副教授與公立學校支給數額相較之比率%": "0",
+            "專任助理教授平均支給數額": "0",
+            "專任助理教授與公立學校支給數額相較之比率%": "0",
+            "專任講師平均支給數額": "0",
+            "專任講師與公立學校支給數額相較之比率%": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProSalary": "無",
+          "RegularProRatio": "無",
+          "RegularApSalary": "無",
+          "RegularApRatio": "無",
+          "RegularAsstProfSalary": "無",
+          "RegularAsstProRatio": "無",
+          "RegularInstructorSalary": "無",
+          "RegularInstructorRatio": "無"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProSalary",
+          "input": "0",
+          "expected": "無",
+          "description": "Professor salary '0' transforms to '無'"
+        },
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "0",
+          "expected": "無",
+          "description": "Professor ratio '0' transforms to '無'"
+        },
+        {
+          "type": "transformation",
+          "field": "RegularApSalary",
+          "input": "0",
+          "expected": "無",
+          "description": "Associate Professor salary '0' transforms to '無'"
+        },
+        {
+          "type": "transformation",
+          "field": "RegularApRatio",
+          "input": "0",
+          "expected": "無",
+          "description": "Associate Professor ratio '0' transforms to '無'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-002",
+      "description": "Ratio '0%' becomes '無'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率": "0%",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率": "0%",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率": "0%",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率": "0%"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProSalary": "85000",
+          "RegularProRatio": "無",
+          "RegularApSalary": "75000",
+          "RegularApRatio": "無",
+          "RegularAsstProfSalary": "65000",
+          "RegularAsstProRatio": "無",
+          "RegularInstructorSalary": "55000",
+          "RegularInstructorRatio": "無"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "0%",
+          "expected": "無",
+          "description": "Ratio '0%' transforms to '無'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-003",
+      "description": "Non-zero salary passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProSalary": "85000",
+          "RegularApSalary": "75000",
+          "RegularAsstProfSalary": "65000",
+          "RegularInstructorSalary": "55000"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProSalary",
+          "input": "85000",
+          "expected": "85000",
+          "description": "Non-zero salary passes through unchanged"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-004",
+      "description": "Non-zero ratio passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "RegularProRatio": "95",
+          "RegularApRatio": "93",
+          "RegularAsstProRatio": "91",
+          "RegularInstructorRatio": "89"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "RegularProRatio",
+          "input": "95",
+          "expected": "95",
+          "description": "Non-zero ratio passes through unchanged"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "All 8 fields (4 salaries + 4 ratios) must support '0' → '無' transformation",
+    "This transformation prevents storing '0' in database, using '無' as semantic placeholder",
+    "Percentage fields apply this transformation AFTER percentage parsing",
+    "Non-zero values must pass through unchanged to preserve data accuracy"
+  ]
+}
