@@ -601,6 +601,10 @@
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Commands\ImportMoeNonRegularTeacherAvgSalaryCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Commands\ImportMoeNonRegularTeacherAvgSalaryHandler.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Commands\MoeNonRegularTeacherAvgSalaryImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Dto\MoeNonRegularTeacherAvgSalaryDto.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\AvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Entity\MoeTeacherAvgSalary.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\AggregateModel\EmploymentCounselorReport.cs" />
