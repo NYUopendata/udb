@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ImportExcel Test Data Schema",
+  "description": "Schema for test data files used in ImportExcel Command/Handler pattern testing",
+  "type": "object",
+  "required": ["testCase", "input", "expectedOutput"],
+  "properties": {
+    "testCase": {
+      "type": "object",
+      "required": ["id", "category", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TC-[A-Z]{2}-[0-9]{3}$",
+          "description": "Test case ID following pattern TC-{Category}-{Number}"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["transformation", "validation", "integration", "functional", "edge-case"],
+          "description": "Test category"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable test case description"
+        },
+        "acceptanceCriteria": {
+          "type": "string",
+          "pattern": "^AC-[A-Z]-[0-9]{2}$",
+          "description": "Related acceptance criteria ID"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"],
+          "description": "Test priority level"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["excelRows"],
+      "properties": {
+        "excelRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "Excel row data as key-value pairs (Chinese headers)"
+          },
+          "minItems": 1,
+          "description": "Array of Excel row objects"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "dataSource": {
+              "type": "string",
+              "enum": ["HEDB", "TVEDB", "MOE"],
+              "description": "Data source identifier"
+            },
+            "fileName": {
+              "type": "string",
+              "description": "Original Excel file name"
+            },
+            "trxDate": {
+              "type": "string",
+              "format": "date",
+              "description": "Transaction date (ISO 8601 format)"
+            }
+          }
+        }
+      }
+    },
+    "mocks": {
+      "type": "object",
+      "description": "Mock service responses for testing",
+      "patternProperties": {
+        ".*Service$": {
+          "type": "object",
+          "required": ["method", "calls"],
+          "properties": {
+            "method": {
+              "type": "string",
+              "description": "Service method name to mock"
+            },
+            "calls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["input", "output"],
+                "properties": {
+                  "input": {
+                    "description": "Input parameters to the mocked method"
+                  },
+                  "output": {
+                    "description": "Expected return value from mock"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expectedOutput": {
+      "type": "object",
+      "properties": {
+        "dtoTransformation": {
+          "type": "object",
+          "description": "Expected DTO properties after transformation"
+        },
+        "databaseRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "Expected database row after insert"
+          },
+          "description": "Expected rows in database after command execution"
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "description": "Specific assertions to verify in tests",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["transformation", "validation", "mockVerification", "databaseState"],
+            "description": "Type of assertion"
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable assertion description"
+          }
+        }
+      }
+    }
+  }
+}

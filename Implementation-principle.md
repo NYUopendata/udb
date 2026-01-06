@@ -332,6 +332,403 @@ dotnet test /p:CollectCoverage=true
 - Fix broken tests immediately
 - No disabled tests without documented justification
 
+### Testing Tools & Frameworks
+
+> **Implements**: Tests Must Pass (PRINCIPLES.md §2)
+> **Related**: ADR-002 (>80% handler coverage requirement)
+
+#### Test Frameworks
+
+**MSTest** (Primary for .NET Framework 4.8)
+```xml
+<PackageReference Include="MSTest.TestAdapter" Version="3.3.1" />
+<PackageReference Include="MSTest.TestFramework" Version="3.3.1" />
+<PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.8.3" />
+```
+
+**xUnit** (Supported for .NET 5.0+)
+```xml
+<PackageReference Include="xunit" Version="2.8.0" />
+<PackageReference Include="xunit.runner.visualstudio" Version="2.4.5" />
+```
+
+**When to use:**
+- Use **MSTest** for .NET Framework 4.8 projects (legacy stack)
+- Use **xUnit** for .NET 5.0+ projects (modern stack)
+- Both are acceptable; maintain consistency within a project
+
+#### Mocking Framework
+
+**NSubstitute** (Standard mocking library)
+```xml
+<PackageReference Include="NSubstitute" Version="5.1.0" />
+```
+
+**Usage:**
+```csharp
+using NSubstitute;
+
+// Create mock
+var periodService = Substitute.For<IPeriodQueryService>();
+
+// Setup return value
+periodService.GetPeriodKey("111", "1").Returns("PERIOD_KEY_123");
+
+// Verify call was made
+periodService.Received(1).GetPeriodKey("111", "1");
+
+// Verify call was NOT made
+periodService.DidNotReceive().GetPeriodKey("112", "2");
+```
+
+**Best Practices:**
+- Mock interfaces, not concrete classes
+- Use mocks for dependencies with side effects (database, external services)
+- Use real objects for value objects and domain entities
+- Verify only meaningful interactions (avoid over-specification)
+- Clear mock setup in Arrange section
+
+**When NOT to mock:**
+- DTOs and value objects
+- Domain entities without dependencies
+- Simple data structures
+- Static utility methods (refactor to injectable service if needed)
+
+#### Assertion Libraries
+
+**MSTest Assert**
+```csharp
+Assert.AreEqual(expected, actual);
+Assert.IsTrue(condition);
+Assert.IsNotNull(value);
+Assert.ThrowsException<ArgumentNullException>(() => method());
+```
+
+**xUnit Assert**
+```csharp
+Assert.Equal(expected, actual);
+Assert.True(condition);
+Assert.NotNull(value);
+Assert.Throws<ArgumentNullException>(() => method());
+```
+
+**Assertion Best Practices:**
+- One logical assertion per test (may be multiple Assert calls for same concept)
+- Use specific assertion methods (AreEqual vs IsTrue)
+- Include meaningful assertion messages for complex conditions
+- Test one behavior per test method
+
+#### Code Coverage
+
+**Running with coverage:**
+```bash
+# Basic coverage
+dotnet test /p:CollectCoverage=true
+
+# With detailed report
+dotnet test --collect:"XPlat Code Coverage"
+
+# Generate HTML report (requires ReportGenerator)
+reportgenerator -reports:**/coverage.cobertura.xml -targetdir:coverage-report
+```
+
+**Coverage Targets:**
+- **Handlers**: >80% line coverage (per ADR-002)
+- **Business Logic**: >70% line coverage
+- **Infrastructure**: >60% line coverage
+- **UI Layer**: Optional (focus on integration tests)
+
+**Coverage Tools:**
+```xml
+<PackageReference Include="coverlet.collector" Version="6.0.0" />
+<PackageReference Include="coverlet.msbuild" Version="6.0.0" />
+```
+
+**Interpreting Coverage:**
+- 100% coverage does NOT mean bug-free
+- Focus on meaningful test cases, not coverage percentage
+- Use coverage to find untested code paths
+- Exclude generated code, DTOs, and simple properties from metrics
+
+#### Test Project Structure
+
+**Naming Convention:**
+```
+{ProjectName}.UnitTests          # Fast, isolated unit tests
+{ProjectName}.FunctionalTests    # End-to-end workflow tests
+{ProjectName}.IntegrationTests   # Component integration tests
+```
+
+**Folder Structure:**
+```
+ImportExcel.UnitTests/
+├── Commands/
+│   ├── ImportFullTimeTeacherArrearsHandlerTests.cs
+│   └── FullTimeTeacherArrearsImportSpecificationTests.cs
+├── Services/
+│   └── ExcelToCommandParserServiceTests.cs
+└── Transformations/
+    └── SemesterTransformationTests.cs
+```
+
+**Test Types:**
+
+| Type | Scope | Speed | Dependencies | Example |
+|------|-------|-------|--------------|---------|
+| **Unit** | Single class/method | Fast (<1ms) | Mocked | Handler transformation logic |
+| **Integration** | Multiple components | Medium (~100ms) | Some real | Service + Repository |
+| **Functional** | End-to-end | Slow (~1s) | All real | Form import workflow |
+
+#### Test Naming Conventions
+
+**Class Naming:**
+```csharp
+// Pattern: {ClassUnderTest}Tests
+public class ImportFullTimeTeacherArrearsHandlerTests { }
+
+// Alternative: {ClassUnderTest}_Spec (BDD style)
+public class ImportFullTimeTeacherArrearsHandler_Spec { }
+```
+
+**Method Naming:**
+```csharp
+// Pattern: {MethodName}_{Scenario}_{ExpectedBehavior}
+[TestMethod]
+public void Handle_ValidCommand_InsertsAllRowsToDatabase() { }
+
+[TestMethod]
+public void Handle_NullCommand_ThrowsArgumentNullException() { }
+
+[TestMethod]
+public void SemesterTransformation_上_Returns1() { }
+
+[TestMethod]
+public void HasBackPayTransformation_是_ReturnsY() { }
+```
+
+**BDD-Style Naming (Alternative):**
+```csharp
+[TestMethod]
+public void Should_InsertAllRows_When_CommandIsValid() { }
+
+[TestMethod]
+public void Should_ThrowException_When_CommandIsNull() { }
+```
+
+#### Test Organization (AAA Pattern)
+
+```csharp
+[TestMethod]
+public void Handle_ValidCommand_CallsPeriodQueryServiceForEachUniquePeriod()
+{
+    // Arrange - Set up test data and mocks
+    var periodService = Substitute.For<IPeriodQueryService>();
+    periodService.GetPeriodKey("111", "1").Returns("PERIOD_KEY_111_1");
+    periodService.GetPeriodKey("111", "2").Returns("PERIOD_KEY_111_2");
+
+    var universityService = Substitute.For<IUniversityQueryService>();
+    var sysSequence = Substitute.For<ISysSequenceService>();
+    var repository = Substitute.For<Agent_Conn>();
+    var specification = new FullTimeTeacherArrearsImportSpecification();
+
+    var handler = new ImportFullTimeTeacherArrearsHandler(
+        periodService, universityService, sysSequence, repository, specification);
+
+    var dtos = new List<FullTimeTeacherArrearsDto>
+    {
+        new() { Year = "111", Semester = "1", UniversityId = "0001" },
+        new() { Year = "111", Semester = "2", UniversityId = "0001" },
+        new() { Year = "111", Semester = "1", UniversityId = "0002" }
+    };
+
+    var command = new ImportFullTimeTeacherArrearsCommand(
+        dtos, "HEDB", "2026-01-06");
+
+    // Act - Execute the method under test
+    handler.Handle(command);
+
+    // Assert - Verify expected behavior
+    periodService.Received(1).GetPeriodKey("111", "1");
+    periodService.Received(1).GetPeriodKey("111", "2");
+    periodService.DidNotReceive().GetPeriodKey(Arg.Any<string>(), "3");
+}
+```
+
+#### Parameterized Tests
+
+**MSTest DataRow:**
+```csharp
+[TestMethod]
+[DataRow("上", "1")]
+[DataRow("下", "2")]
+[DataRow("1", "1")]
+[DataRow("2", "2")]
+public void SemesterTransformation_ValidInput_ReturnsExpectedOutput(
+    string input, string expected)
+{
+    var result = SemesterTransformer.Transform(input);
+    Assert.AreEqual(expected, result);
+}
+```
+
+**xUnit Theory:**
+```csharp
+[Theory]
+[InlineData("上", "1")]
+[InlineData("下", "2")]
+[InlineData("1", "1")]
+[InlineData("2", "2")]
+public void SemesterTransformation_ValidInput_ReturnsExpectedOutput(
+    string input, string expected)
+{
+    var result = SemesterTransformer.Transform(input);
+    Assert.Equal(expected, result);
+}
+```
+
+#### Test Categories
+
+**Organizing tests:**
+```csharp
+// MSTest
+[TestClass]
+public class ImportFullTimeTeacherArrearsHandlerTests
+{
+    [TestMethod]
+    [TestCategory("Unit")]
+    [TestCategory("Handler")]
+    public void Handle_ValidCommand_InsertsRows() { }
+
+    [TestMethod]
+    [TestCategory("Integration")]
+    [TestCategory("Database")]
+    public void Handle_ValidCommand_ActuallyInsertsToDatabase() { }
+}
+
+// xUnit
+public class ImportFullTimeTeacherArrearsHandlerTests
+{
+    [Fact]
+    [Trait("Category", "Unit")]
+    [Trait("Category", "Handler")]
+    public void Handle_ValidCommand_InsertsRows() { }
+}
+```
+
+**Running specific categories:**
+```bash
+# Run only unit tests
+dotnet test --filter TestCategory=Unit
+
+# Run only integration tests
+dotnet test --filter TestCategory=Integration
+
+# Exclude slow tests
+dotnet test --filter "TestCategory!=Integration"
+```
+
+#### Test Data Builders
+
+**Pattern for complex test data:**
+```csharp
+public class FullTimeTeacherArrearsDtoBuilder
+{
+    private string _year = "111";
+    private string _semester = "1";
+    private string _universityId = "0001";
+    private string _name = "測試教師";
+
+    public FullTimeTeacherArrearsDtoBuilder WithYear(string year)
+    {
+        _year = year;
+        return this;
+    }
+
+    public FullTimeTeacherArrearsDtoBuilder WithSemester(string semester)
+    {
+        _semester = semester;
+        return this;
+    }
+
+    public FullTimeTeacherArrearsDto Build()
+    {
+        return new FullTimeTeacherArrearsDto
+        {
+            Year = _year,
+            Semester = _semester,
+            UniversityId = _universityId,
+            Name = _name,
+            HasBackPay = "N"
+        };
+    }
+}
+
+// Usage in tests
+[TestMethod]
+public void Handle_MultipleRows_InsertsAll()
+{
+    var dto1 = new FullTimeTeacherArrearsDtoBuilder()
+        .WithYear("111")
+        .WithSemester("1")
+        .Build();
+
+    var dto2 = new FullTimeTeacherArrearsDtoBuilder()
+        .WithYear("111")
+        .WithSemester("2")
+        .Build();
+
+    var dtos = new[] { dto1, dto2 };
+    // ... rest of test
+}
+```
+
+#### Testing Best Practices
+
+**DO:**
+- ✓ Test behavior, not implementation
+- ✓ Use descriptive test names that explain the scenario
+- ✓ Keep tests fast (<100ms for unit tests)
+- ✓ Make tests independent (no test depends on another)
+- ✓ Use AAA pattern (Arrange-Act-Assert)
+- ✓ Mock external dependencies (database, APIs, file system)
+- ✓ Test edge cases and error conditions
+- ✓ Write tests before fixing bugs (TDD for bug fixes)
+
+**DON'T:**
+- ✗ Test private methods directly (test through public interface)
+- ✗ Share state between tests
+- ✗ Mock everything (use real objects for simple dependencies)
+- ✗ Write tests that depend on external resources (unless integration test)
+- ✗ Skip assertions (every test must verify something)
+- ✗ Use magic numbers (use named constants)
+- ✗ Ignore failing tests
+- ✗ Write tests just to increase coverage percentage
+
+#### Integration with Acceptance Criteria
+
+Tests should map to acceptance criteria:
+```csharp
+// AC-F02: Semester transformation (上→1, 下→2) works correctly
+[TestMethod]
+[TestCategory("AcceptanceCriteria")]
+[TestCategory("AC-F02")]
+public void SemesterTransformation_上_Returns1()
+{
+    // Maps to: AC-F02, TC-DT-001
+    var result = SemesterTransformer.Transform("上");
+    Assert.AreEqual("1", result);
+}
+```
+
+Reference in Acceptance Criteria:
+```yaml
+- id: AC-F02
+  criterion: Semester transformation works
+  automatedTest: FullTimeTeacherArrearsHandlerTests.SemesterTransformation_上_Returns1()
+  status: verified
+  evidence: TestResults/20260106-Run01.trx
+```
+
 ---
 
 ## 6. Technology Stack Guidelines
