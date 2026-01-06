@@ -41,7 +41,6 @@ namespace ImportExcel
         private ISysSequenceService _sysSequence;
         private Dictionary<string, Action> _processDateHandlers;
         private ReportProcessorFactory _processorFactory;
-        private FormConfiguratorFactory _configuratorFactory;
         public RptImportTime(
             IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,
@@ -182,42 +181,6 @@ namespace ImportExcel
 
         #endregion Check Redo Input Data
 
-        private void ShowFormName()
-        {
-            // Try using the new configurator factory first
-            if (_configuratorFactory != null && _configuratorFactory.IsRegistered(strSumType))
-            {
-                try
-                {
-                    var configurator = _configuratorFactory.Create(strSumType);
-                    strFormName = configurator.FormTitle;
-
-                    // Create context for complex configurators
-                    var context = new FormConfigurationContext
-                    {
-                        AgentConnection = AC,
-                        SelectionChangedHandler = new EventHandler(ComboBox_SelectedIndexChanged),
-                        DynamicArgList = DynamicArgList
-                    };
-
-                    // Configure controls (simple configurators ignore the context)
-                    configurator.ConfigureControls(RptConditionGroup, context);
-
-                    this.Text = strFormName;
-                    return;
-                }
-                catch (Exception ex)
-                {
-                    // Log error and fall back to default
-                    System.Diagnostics.Debug.WriteLine($"Configurator error for {strSumType}: {ex.Message}");
-                }
-            }
-
-            // If no configurator registered, use default title
-            strFormName = "整合平台匯入作業";
-            this.Text = strFormName;
-        }
-
         private void ComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             ComboBox DropdownList = (ComboBox)sender;
@@ -231,7 +194,6 @@ namespace ImportExcel
         {
             try
             {
-                ShowFormName(); //顯示表單名稱
                 DynamicArgList = new Dictionary<string, string>();
 
                 #region WriteLog
