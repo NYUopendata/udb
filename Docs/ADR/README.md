@@ -68,10 +68,16 @@ Don't create ADRs for:
 
 ### Active
 
-- [ADR-001: Documentation Structure for AI Agent Guidance](001-documentation-structure-for-ai-agents.md) - **Proposed** (2026-01-04)
+- [ADR-001: Documentation Structure for AI Agent Guidance](001-documentation-structure-for-ai-agents.md) - **Accepted** (2026-01-04)
   - Defines the structure and hierarchy of documentation files (CHARTER, PRINCIPLES, Implementation-principle, CHECKLIST)
   - Documents the ultra-analysis process and trade-offs considered
-  - Status: Awaiting final decision on option A/B/C/D
+  - Status: Implemented with three-level hierarchy
+
+- [ADR-002: ImportExcel Command Pattern Refactoring](002-importexcel-command-pattern-refactoring.md) - **Proposed** (2026-01-06)
+  - Systematic refactoring of 100+ ImportExcel forms to Command/Handler pattern
+  - Standardizes structure: Dto → Command → Handler → Entity
+  - Improves testability, maintainability, and separation of concerns
+  - Status: Awaiting team review and approval
 
 ### Deprecated
 
@@ -178,5 +184,5 @@ Share the ADR with relevant stakeholders for feedback before marking as "Accepte
 
 ---
 
-*Last Updated: 2026-01-04*
+*Last Updated: 2026-01-06*
 *Maintained by: Engineering team*
