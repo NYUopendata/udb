@@ -1,0 +1,56 @@
+{
+  "testCase": {
+    "id": "TC-DS-001",
+    "category": "integration",
+    "description": "DataSource determination for HEDB (Higher Education Database)",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "high"
+  },
+  "input": {
+    "fileName": "高教-非編制內專任教師統計-111學年度.xlsx",
+    "fileNamePattern": "Contains '高教'",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "教師類別": "公立大專校院",
+        "專任教師數(不含其它教師)": "1250",
+        "編制外總數": "45",
+        "編制外教授": "10",
+        "編制外副教授": "12",
+        "編制外助理教授": "15",
+        "編制外講師": "8",
+        "編制外專任教師比率%": "3.6%"
+      }
+    ]
+  },
+  "dataSourceDetermination": {
+    "method": "Initial()",
+    "logic": "if (FileName.Contains(\"高教\")) DataSource = \"HEDB\";",
+    "result": "HEDB"
+  },
+  "expectedOutput": {
+    "dataSource": "HEDB",
+    "databaseRow": {
+      "DATA_SOURCE": "HEDB"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSourceMapping",
+      "description": "Filename containing '高教' maps to HEDB",
+      "expected": "HEDB"
+    },
+    {
+      "type": "databaseValue",
+      "field": "DATA_SOURCE",
+      "expected": "HEDB"
+    }
+  ],
+  "notes": [
+    "HEDB = Higher Education Database (高等教育資料庫)",
+    "This is one of 5 supported data sources",
+    "DataSource determination happens in Initial() method",
+    "Logic preserved from legacy implementation"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "testCase": {
+    "id": "TC-H-004",
+    "category": "integration",
+    "description": "Handler correctly processes percentage ratio for both column formats",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "critical"
+  },
+  "testScenarios": [
+    {
+      "scenarioId": "TC-DT-010",
+      "description": "Percentage with % symbol parsed correctly",
+      "input": {
+        "excelValue": "15.5%",
+        "columnName": "編制外專任教師比率%"
+      },
+      "transformation": {
+        "method": "Percent.Parse()",
+        "parameter": "15.5%",
+        "hasPercentSymbol": true,
+        "callSignature": "Percent.Parse(cellValue)"
+      },
+      "expectedOutput": {
+        "parsedValue": "15.5",
+        "stored": "15.5"
+      },
+      "assertion": {
+        "type": "percentTransformation",
+        "description": "15.5% correctly parsed to 15.5"
+      }
+    },
+    {
+      "scenarioId": "TC-DT-011",
+      "description": "Decimal format parsed correctly",
+      "input": {
+        "excelValue": "0.155",
+        "columnName": "編制外專任教師比率"
+      },
+      "transformation": {
+        "method": "Percent.Parse()",
+        "parameter": "0.155",
+        "hasPercentSymbol": false,
+        "callSignature": "Percent.Parse(cellValue, false)"
+      },
+      "expectedOutput": {
+        "parsedValue": "15.5",
+        "stored": "15.5"
+      },
+      "assertion": {
+        "type": "percentTransformation",
+        "description": "0.155 (decimal) correctly parsed to 15.5"
+      }
+    },
+    {
+      "scenarioId": "TC-DT-012",
+      "description": "Column name detection for format with %",
+      "input": {
+        "columnName": "編制外專任教師比率%"
+      },
+      "expectedBehavior": {
+        "hasPercentInName": true,
+        "methodCall": "Percent.Parse(cellValue)",
+        "parameter": "default (true)"
+      },
+      "assertion": {
+        "type": "columnDetection",
+        "description": "Column name with % detected, Percent.Parse() called with default parameter"
+      }
+    },
+    {
+      "scenarioId": "TC-DT-013",
+      "description": "Column name detection for format without %",
+      "input": {
+        "columnName": "編制外專任教師比率"
+      },
+      "expectedBehavior": {
+        "hasPercentInName": false,
+        "methodCall": "Percent.Parse(cellValue, false)",
+        "parameter": "false"
+      },
+      "assertion": {
+        "type": "columnDetection",
+        "description": "Column name without % detected, Percent.Parse(cellValue, false) called"
+      }
+    }
+  ],
+  "notes": [
+    "Tests handler's ability to process both percentage column formats",
+    "Excel files may have either format depending on data source",
+    "Handler must detect column name and process appropriately",
+    "Both formats should produce identical database value",
+    "Percent value object has its own unit tests for parsing logic",
+    "This test focuses on handler integration, not Percent internals"
+  ]
+}

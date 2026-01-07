@@ -1,0 +1,56 @@
+{
+  "testCase": {
+    "id": "TC-DS-005",
+    "category": "integration",
+    "description": "DataSource determination for MOE (Ministry of Education)",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "high"
+  },
+  "input": {
+    "fileName": "教育部-非編制內專任教師統計-111學年度.xlsx",
+    "fileNamePattern": "Contains '教育部'",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0004",
+        "教師類別": "私立大專校院",
+        "專任教師數(不含其它教師)": "750",
+        "編制外總數": "28",
+        "編制外教授": "6",
+        "編制外副教授": "7",
+        "編制外助理教授": "9",
+        "編制外講師": "6",
+        "編制外專任教師比率%": "3.7%"
+      }
+    ]
+  },
+  "dataSourceDetermination": {
+    "method": "Initial()",
+    "logic": "if (FileName.Contains(\"教育部\")) DataSource = \"MOE\";",
+    "result": "MOE"
+  },
+  "expectedOutput": {
+    "dataSource": "MOE",
+    "databaseRow": {
+      "DATA_SOURCE": "MOE"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSourceMapping",
+      "description": "Filename containing '教育部' maps to MOE",
+      "expected": "MOE"
+    },
+    {
+      "type": "databaseValue",
+      "field": "DATA_SOURCE",
+      "expected": "MOE"
+    }
+  ],
+  "notes": [
+    "MOE = Ministry of Education (教育部)",
+    "This is one of 5 supported data sources",
+    "DataSource determination happens in Initial() method",
+    "Logic preserved from legacy implementation"
+  ]
+}

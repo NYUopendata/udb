@@ -1,0 +1,56 @@
+{
+  "testCase": {
+    "id": "TC-DS-004",
+    "category": "integration",
+    "description": "DataSource determination for ACCOUNTING (Accounting Department)",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "high"
+  },
+  "input": {
+    "fileName": "會計處-非編制內專任教師統計-111學年度.xlsx",
+    "fileNamePattern": "Contains '會計處'",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0003",
+        "教師類別": "公立大專校院",
+        "專任教師數(不含其它教師)": "950",
+        "編制外總數": "35",
+        "編制外教授": "7",
+        "編制外副教授": "9",
+        "編制外助理教授": "11",
+        "編制外講師": "8",
+        "編制外專任教師比率%": "3.7%"
+      }
+    ]
+  },
+  "dataSourceDetermination": {
+    "method": "Initial()",
+    "logic": "if (FileName.Contains(\"會計處\")) DataSource = \"ACCOUNTING\";",
+    "result": "ACCOUNTING"
+  },
+  "expectedOutput": {
+    "dataSource": "ACCOUNTING",
+    "databaseRow": {
+      "DATA_SOURCE": "ACCOUNTING"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSourceMapping",
+      "description": "Filename containing '會計處' maps to ACCOUNTING",
+      "expected": "ACCOUNTING"
+    },
+    {
+      "type": "databaseValue",
+      "field": "DATA_SOURCE",
+      "expected": "ACCOUNTING"
+    }
+  ],
+  "notes": [
+    "ACCOUNTING = Accounting Department (會計處)",
+    "This is one of 5 supported data sources",
+    "DataSource determination happens in Initial() method",
+    "Logic preserved from legacy implementation"
+  ]
+}

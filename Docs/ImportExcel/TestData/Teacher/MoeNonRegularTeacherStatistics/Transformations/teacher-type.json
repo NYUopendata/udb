@@ -1,0 +1,79 @@
+{
+  "testCase": {
+    "id": "TC-H-003",
+    "category": "integration",
+    "description": "Handler correctly processes TeacherType enumeration",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "high"
+  },
+  "testScenarios": [
+    {
+      "scenarioId": "TC-DT-001",
+      "description": "Public institution teacher type parsed correctly",
+      "input": {
+        "excelValue": "公立大專校院",
+        "field": "教師類別"
+      },
+      "transformation": {
+        "method": "TeacherType.FromValue()",
+        "parameter": "公立大專校院"
+      },
+      "expectedOutput": {
+        "enumValue": "公立大專校院",
+        "enumId": "1",
+        "stored": "1"
+      },
+      "assertion": {
+        "type": "enumTransformation",
+        "description": "Public institution correctly parsed to TeacherType enum Id 1"
+      }
+    },
+    {
+      "scenarioId": "TC-DT-002",
+      "description": "Private institution teacher type parsed correctly",
+      "input": {
+        "excelValue": "私立大專校院",
+        "field": "教師類別"
+      },
+      "transformation": {
+        "method": "TeacherType.FromValue()",
+        "parameter": "私立大專校院"
+      },
+      "expectedOutput": {
+        "enumValue": "私立大專校院",
+        "enumId": "2",
+        "stored": "2"
+      },
+      "assertion": {
+        "type": "enumTransformation",
+        "description": "Private institution correctly parsed to TeacherType enum Id 2"
+      }
+    },
+    {
+      "scenarioId": "TC-DT-003",
+      "description": "Invalid teacher type throws exception",
+      "input": {
+        "excelValue": "無效的教師類別",
+        "field": "教師類別"
+      },
+      "transformation": {
+        "method": "TeacherType.FromValue()",
+        "parameter": "無效的教師類別"
+      },
+      "expectedOutput": {
+        "exceptionType": "ArgumentException",
+        "exceptionMessage": "Invalid teacher type value"
+      },
+      "assertion": {
+        "type": "exceptionThrown",
+        "description": "Invalid value throws ArgumentException"
+      }
+    }
+  ],
+  "notes": [
+    "Tests handler's ability to process TeacherType enumeration",
+    "Verifies enum Id is correctly stored in database",
+    "TeacherType value object has its own unit tests",
+    "This test focuses on handler integration, not enum internals"
+  ]
+}

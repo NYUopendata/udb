@@ -1,0 +1,56 @@
+{
+  "testCase": {
+    "id": "TC-DS-003",
+    "category": "integration",
+    "description": "DataSource determination for STAT (Statistics Department)",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "high"
+  },
+  "input": {
+    "fileName": "統計處-非編制內專任教師統計-111學年度.xlsx",
+    "fileNamePattern": "Contains '統計處'",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0002",
+        "教師類別": "公立大專校院",
+        "專任教師數(不含其它教師)": "1100",
+        "編制外總數": "40",
+        "編制外教授": "8",
+        "編制外副教授": "10",
+        "編制外助理教授": "12",
+        "編制外講師": "10",
+        "編制外專任教師比率%": "3.6%"
+      }
+    ]
+  },
+  "dataSourceDetermination": {
+    "method": "Initial()",
+    "logic": "if (FileName.Contains(\"統計處\")) DataSource = \"STAT\";",
+    "result": "STAT"
+  },
+  "expectedOutput": {
+    "dataSource": "STAT",
+    "databaseRow": {
+      "DATA_SOURCE": "STAT"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSourceMapping",
+      "description": "Filename containing '統計處' maps to STAT",
+      "expected": "STAT"
+    },
+    {
+      "type": "databaseValue",
+      "field": "DATA_SOURCE",
+      "expected": "STAT"
+    }
+  ],
+  "notes": [
+    "STAT = Statistics Department (統計處)",
+    "This is one of 5 supported data sources",
+    "DataSource determination happens in Initial() method",
+    "Logic preserved from legacy implementation"
+  ]
+}
