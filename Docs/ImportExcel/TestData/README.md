@@ -158,10 +158,10 @@ npx ajv validate -s schema.json -d Teacher/FullTimeTeacherArrears/Valid/basic-im
 ```csharp
 public class TestDataLoader
 {
-    public static TestData<T> LoadFromJson<T>(string relativePathstring filePath)
+    public static TestData<T> LoadFromJson<T>(string relativePath, string filePath)
     {
         var basePath = "Docs/ImportExcel/TestData/";
-        var fullPath = Path.Combine(basePath, relativeP, filePath);
+        var fullPath = Path.Combine(basePath, relativePath, filePath);
         var json = File.ReadAllText(fullPath);
         return JsonConvert.DeserializeObject<TestData<T>>(json);
     }
