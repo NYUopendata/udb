@@ -27,34 +27,6 @@ acceptanceCriteria:
 
     - id: AC-F02
       category: Data Transformation
-      criterion: Semester transformation (上→1, 下→2) works correctly
-      verificationMethod: Unit test
-      testDataFile: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/Transformations/semester-transformation.json
-      testCases:
-        - TC-DT-001: Input "上" produces "1"
-        - TC-DT-002: Input "下" produces "2"
-        - TC-DT-003: Input "1" passes through as "1"
-        - TC-DT-004: Input "2" passes through as "2"
-      automatedTest: FullTimeTeacherArrearsHandlerTests.SemesterTransformation()
-      status: pending
-      evidence: null
-
-    - id: AC-F03
-      category: Data Transformation
-      criterion: HasBackPay transformation (是→Y, 否→N) works correctly
-      verificationMethod: Unit test
-      testDataFile: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/Transformations/hasbackpay-transformation.json
-      testCases:
-        - TC-DT-010: Input "是" produces "Y"
-        - TC-DT-011: Input "否" produces "N"
-        - TC-DT-012: Input "Y" passes through as "Y"
-        - TC-DT-013: Input "N" passes through as "N"
-      automatedTest: FullTimeTeacherArrearsHandlerTests.HasBackPayTransformation()
-      status: pending
-      evidence: null
-
-    - id: AC-F04
-      category: Data Transformation
       criterion: Nullable fields (Date, Reason) handled with default "-" value
       verificationMethod: Unit test
       testDataFile: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/Transformations/nullable-fields.json
@@ -69,7 +41,7 @@ acceptanceCriteria:
       status: pending
       evidence: null
 
-    - id: AC-F05
+    - id: AC-F03
       category: Service Integration
       criterion: PeriodKey lookup via IPeriodQueryService succeeds for all Year/Semester combinations
       verificationMethod: Integration test + Mock verification
@@ -83,7 +55,7 @@ acceptanceCriteria:
       status: pending
       evidence: null
 
-    - id: AC-F06
+    - id: AC-F04
       category: Service Integration
       criterion: UniversityKey lookup via IUniversityQueryService succeeds for all school codes
       verificationMethod: Integration test + Mock verification
@@ -97,7 +69,7 @@ acceptanceCriteria:
       status: pending
       evidence: null
 
-    - id: AC-F07
+    - id: AC-F05
       category: Data Persistence
       criterion: Bulk insert to SIRD_FULL_TEACHER_ARREARS completes successfully
       verificationMethod: Integration test + Database verification
@@ -114,7 +86,7 @@ acceptanceCriteria:
       status: pending
       evidence: null
 
-    - id: AC-F08
+    - id: AC-F06
       category: Data Integrity
       criterion: No data loss compared to original implementation
       verificationMethod: Comparison test (parallel run)
@@ -309,4 +281,4 @@ acceptanceCriteria:
     - All functional criteria must pass before code review sign-off
     - All quality criteria must pass before QA sign-off
     - Performance degradation >10% requires investigation
-    - Comparison test (AC-F08) is mandatory before production deployment
+    - Comparison test (AC-F06) is mandatory before production deployment

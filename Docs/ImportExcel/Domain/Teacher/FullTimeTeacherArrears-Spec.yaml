@@ -200,11 +200,12 @@ handler:
   responsibilities:
     - Validate command using FullTimeTeacherArrearsImportSpecification
     - Transform DTOs to entities with proper data type conversions
-    - Apply semester transformation (上→1, 下→2)
-    - Apply HasBackPay transformation (是→Y, 否→N)
+    - Create Period value object (handles 上/下 semester mapping)
+    - Create YesOrNo value object for HasBackPay
     - Handle nullable fields (Date, Reason) with default "-"
     - Lookup PeriodKey via IPeriodQueryService for each unique (Year, Semester) pair
-    - Lookup UniversityKey via IUniversityQueryService for each UniversityId
+    - Create UniversityInfo value object via IUniversityQueryService
+    - Create AcademicDepartment value object
     - Generate sequence keys via ISysSequenceService
     - Build DataTable matching SIRD_FULL_TEACHER_ARREARS schema
     - Execute bulk insert via Agent_Conn
@@ -224,11 +225,12 @@ handler:
         2. Execute specification validation
         3. Group DTOs by (Year, Semester) and lookup PeriodKeys
         4. For each DTO:
-           a. Transform semester (上→1, 下→2)
-           b. Transform HasBackPay (是→Y, 否→N)
-           c. Lookup UniversityKey
-           d. Handle nullable fields with defaults
-           e. Create entity
+           a. Create Period value object (handles 上/下 mapping)
+           b. Create YesOrNo value object for HasBackPay
+           c. Create UniversityInfo value object
+           d. Create AcademicDepartment value object
+           e. Handle nullable fields with defaults
+           f. Create entity
         5. Generate sequence keys for all entities
         6. Build DataTable with schema
         7. Populate DataTable from entities
@@ -306,6 +308,7 @@ dataTransformations:
   semester:
     input: ["上", "下", "1", "2"]
     output: ["1", "2"]
+    handledBy: Period (Transfer)
     rules:
       - if: value == "上" then "1"
       - if: value == "下" then "2"
@@ -314,6 +317,7 @@ dataTransformations:
   hasBackPay:
     input: ["是", "否", "Y", "N"]
     output: ["Y", "N"]
+    handledBy: YesOrNo
     rules:
       - if: value == "是" then "Y"
       - if: value == "否" then "N"
@@ -331,23 +335,13 @@ testingSpecification:
     valid:
       - file: Valid/basic-import.json
         purpose: Basic happy path import workflow
-        coverage: [AC-F07, AC-F08]
+        coverage: [AC-F05, AC-F06]
         testCases: [TC-DP-001]
 
     transformations:
-      - file: Transformations/semester-transformation.json
-        purpose: Semester value transformations (上→1, 下→2)
-        coverage: [AC-F02]
-        testCases: [TC-DT-001, TC-DT-002, TC-DT-003, TC-DT-004]
-
-      - file: Transformations/hasbackpay-transformation.json
-        purpose: HasBackPay value transformations (是→Y, 否→N)
-        coverage: [AC-F03]
-        testCases: [TC-DT-010, TC-DT-011, TC-DT-012, TC-DT-013]
-
       - file: Transformations/nullable-fields.json
         purpose: Nullable field handling with default "-"
-        coverage: [AC-F04]
+        coverage: [AC-F02]
         testCases: [TC-DT-020, TC-DT-021, TC-DT-022, TC-DT-023, TC-DT-024, TC-DT-025]
 
   unitTests:
@@ -359,20 +353,6 @@ testingSpecification:
         - invalid semester value throws ValidationException
         - invalid HasBackPay value throws ValidationException
         - valid data passes all validations
-
-    - test: Semester transformation
-      scenarios:
-        - "上" transforms to "1"
-        - "下" transforms to "2"
-        - "1" passes through as "1"
-        - "2" passes through as "2"
-
-    - test: HasBackPay transformation
-      scenarios:
-        - "是" transforms to "Y"
-        - "否" transforms to "N"
-        - "Y" passes through as "Y"
-        - "N" passes through as "N"
 
     - test: Nullable field handling
       scenarios:

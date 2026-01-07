@@ -136,8 +136,6 @@ workItem:
     schema: Docs/ImportExcel/TestData/schema.json
     sets:
       - Valid/basic-import.json
-      - Transformations/semester-transformation.json
-      - Transformations/hasbackpay-transformation.json
       - Transformations/nullable-fields.json
     totalTestCases: 14+
     coverage:

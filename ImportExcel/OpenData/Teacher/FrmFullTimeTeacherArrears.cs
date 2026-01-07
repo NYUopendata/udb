@@ -1,5 +1,7 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Teacher.SirdFullTimeTeacherArrears;
+using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -27,6 +29,8 @@ namespace ImportExcel.OpenData.Teacher
         public Dictionary<string, string> DynamicArgList;
         private XSSFWorkbook workbook;
         private ISheet ISheet;
+        private readonly IPeriodQueryService _periodQueryService = new LegacyPeriodQueryService();
+        private readonly IUniversityQueryService _universityQueryService = new LegacyUniversityQueryService();
         public FrmFullTimeTeacherArrears()
         {
             InitializeComponent();
@@ -69,12 +73,6 @@ namespace ImportExcel.OpenData.Teacher
 
         public void Execute(IEnumerable<FullTimeTeacherArrears> dataList)
         {
-            var periods = dataList.Select(x => new { Year = x.Year, Semester = x.Semester }).Distinct().ToList();
-            foreach (var period in periods)
-            {
-                string Mstkey = Public.GetRptMstKey(period.Year.ToString(), period.Semester);
-                dataList.Where(x => x.Year.Equals(period.Year) && x.Semester.Equals(period.Semester)).ToList().ForEach(x => x.PeriodKey = Mstkey);
-            }
             dataList.ToList().ForEach(x => x.DataSource = DataSource);
             string[] key = IPEntities.GetsysKey("SEQ_RPT", dataList.Count());
             DataTable insertDataTable = Data();
@@ -85,15 +83,15 @@ namespace ImportExcel.OpenData.Teacher
                 DataRow dr = insertDataTable.NewRow();
                 dr["FullTeacherArrearsKey"] = key[i].Replace('[', ' ').Replace(']', ' ').Trim();
                 dr["FullTeacherArrearsSerialKey"] = 1;
-                dr["PeriodKey"] = data.PeriodKey;
+                dr["PeriodKey"] = data.Period?.Key;
                 dr["DataSource"] = data.DataSource;
-                dr["UniversityKey"] = data.UniversityKey;
-                dr["DepartmentId"] = data.DepartmentId;
-                dr["DepartmentName"] = data.DepartmentName;
+                dr["UniversityKey"] = data.University?.Key;
+                dr["DepartmentId"] = data.Department?.ISCED;
+                dr["DepartmentName"] = data.Department?.Name;
                 dr["Name"] = data.Name;
-                dr["HasBackPay"] = data.HasBackPay;
-                dr["Date"] =string.IsNullOrEmpty( data.Date)==true?"-": data.Date;
-                dr["Reason"] = string.IsNullOrEmpty(data.Reason) == true ? "-" : data.Reason ;
+                dr["HasBackPay"] = data.HasBackPay?.Value;
+                dr["Date"] = FullTimeTeacherArrears.NormalizeNullableField(data.Date);
+                dr["Reason"] = FullTimeTeacherArrears.NormalizeNullableField(data.Reason);
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
                 dr["ACTIVE"] = Public.YN.N.ToString();
                 dr["TRX_DATE"] = IPEntities.GetSysDateTime();
@@ -167,83 +165,162 @@ namespace ImportExcel.OpenData.Teacher
 
                 #region Cell填值
 
-                FullTimeTeacherArrears objRequirement = new FullTimeTeacherArrears();
+                string year = null;
+                string semester = null;
+                string universityId = null;
+                string universityName = null;
+                string departmentId = null;
+                string departmentName = null;
+                string name = null;
+                string hasBackPay = null;
+                string date = null;
+                string reason = null;
                 foreach (ICell cell in row.Cells)
                 {
                     if (cell.CellType.Equals(CellType.Blank) && cell.ColumnIndex > row.Cells.Count)
                         break;
                     string cellValue = dataFormatter.FormatCellValue(cell).Trim();
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學年度"))
-                        objRequirement.Year = cellValue;
+                        year = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學期"))
                     {
-                        switch (cellValue)
-                        {
-                            case "上":
-                                objRequirement.Semester = "1";
-                                break;
-
-                            case "下":
-                                objRequirement.Semester = "2";
-                                break;
-
-                            default:
-                                objRequirement.Semester = cellValue;
-                                break;
-                        }
+                        semester = cellValue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校代碼"))
                     {
-                        objRequirement.UniversityId = cellValue;
-                        objRequirement.UniversityKey = Public.GetUniversityKey(objRequirement.UniversityId);
+                        universityId = cellValue;
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("學校名稱"))
-                        objRequirement.UniversityName = cellValue;
+                        universityName = cellValue;
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位代碼"))
                     {
-                        objRequirement.DepartmentId = cellValue.Trim();
+                        departmentId = cellValue.Trim();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("單位名稱"))
                     {
-                        objRequirement.DepartmentName = cellValue.Trim();
+                        departmentName = cellValue.Trim();
                     }
 
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("教師姓名"))
                     {
-                        objRequirement.Name = cellValue.Trim();
+                        name = cellValue.Trim();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("是否有積欠專任教師薪資情形"))
                     {
-                        switch (cellValue.Trim())
-                        {
-                            case "是":
-                                objRequirement.HasBackPay = Public.YN.Y.ToString();
-                                break;
-
-                            case "否":
-                                objRequirement.HasBackPay = Public.YN.N.ToString();
-                                break;
-
-                            default:
-                                objRequirement.HasBackPay = cellValue.Trim();
-                                break;
-                        }
+                        hasBackPay = cellValue.Trim();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("積欠年度月份"))
                     {
-                        objRequirement.Date = cellValue.ToString();
+                        date = cellValue.ToString();
                     }
                     if (iheaderRow.GetCell(cell.ColumnIndex).ToString().Trim().Equals("積欠原因"))
                     {
-                        objRequirement.Reason = cellValue.ToString();
+                        reason = cellValue.ToString();
                     }
                 }
 
                 #endregion Cell填值
+                var objRequirement = new FullTimeTeacherArrears
+                {
+                    Period = CreatePeriod(year, semester),
+                    University = CreateUniversity(universityId, universityName),
+                    Department = CreateDepartment(departmentId, departmentName),
+                    Name = name,
+                    HasBackPay = string.IsNullOrWhiteSpace(hasBackPay) ? YesOrNo.NoValue() : YesOrNo.FromString(hasBackPay),
+                    Date = date,
+                    Reason = reason
+                };
                 requirementList.Add(objRequirement);
             }
             Execute(requirementList);
             return true;
+        }
+
+        private Period CreatePeriod(string year, string semester)
+        {
+            if (string.IsNullOrWhiteSpace(year) || string.IsNullOrWhiteSpace(semester))
+            {
+                return Period.NoPeriod();
+            }
+            return Period.FromString(year, semester, _periodQueryService);
+        }
+
+        private UniversityInfo CreateUniversity(string universityId, string universityName)
+        {
+            if (string.IsNullOrWhiteSpace(universityId))
+            {
+                return UniversityInfo.NoUniversity();
+            }
+            var university = UniversityInfo.FromString(universityId, _universityQueryService);
+            if (!string.IsNullOrWhiteSpace(universityName))
+            {
+                university.UpdateName(universityName);
+            }
+            return university;
+        }
+
+        private AcademicDepartment CreateDepartment(string departmentId, string departmentName)
+        {
+            if (string.IsNullOrWhiteSpace(departmentId) && string.IsNullOrWhiteSpace(departmentName))
+            {
+                return AcademicDepartment.NoDepartment();
+            }
+            return AcademicDepartment.FromString(departmentId, departmentName);
+        }
+
+        private sealed class LegacyPeriodQueryService : IPeriodQueryService
+        {
+            private readonly Dictionary<string, PeriodViewModel> _cache =
+                new Dictionary<string, PeriodViewModel>(StringComparer.OrdinalIgnoreCase);
+
+            public PeriodViewModel Find(string year, string semester)
+            {
+                var key = $"{year}|{semester}";
+                if (_cache.TryGetValue(key, out var cached))
+                {
+                    return cached;
+                }
+                var periodKey = Public.GetRptMstKey(year, semester);
+                var viewModel = new PeriodViewModel(periodKey, year, semester);
+                _cache[key] = viewModel;
+                return viewModel;
+            }
+        }
+
+        private sealed class LegacyUniversityQueryService : IUniversityQueryService
+        {
+            private readonly Dictionary<string, UniversityViewModel> _cache =
+                new Dictionary<string, UniversityViewModel>(StringComparer.OrdinalIgnoreCase);
+
+            public IEnumerable<UniversityViewModel> UniversityList => _cache.Values;
+
+            public UniversityViewModel Find(string id, bool IsCurrent = true)
+            {
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    return null;
+                }
+                var normalizedId = id.PadLeft(4, '0');
+                if (_cache.TryGetValue(normalizedId, out var cached))
+                {
+                    return cached;
+                }
+                var info = Public.GetUniversityInfo(normalizedId);
+                if (info == null)
+                {
+                    return null;
+                }
+                var viewModel = new UniversityViewModel(
+                    info.BuildType,
+                    info.UniversityType,
+                    info.UniversityKey,
+                    info.UniversityId,
+                    info.UniversityName,
+                    info.Old ? "Y" : "N",
+                    string.Empty);
+                _cache[normalizedId] = viewModel;
+                return viewModel;
+            }
         }
     }
 }
