@@ -1,11 +1,6 @@
 ﻿using ImportExcel.OpenDataInputModel.Shared;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ImportExcel.OpenDataInputModel.Teacher.SirdFullTimeTeacherArrears
+namespace ImportExcel.OpenDataInputModel.Teacher.SirdFullTimeTeacherArrears.Entity
 {
     public class FullTimeTeacherArrears
     {

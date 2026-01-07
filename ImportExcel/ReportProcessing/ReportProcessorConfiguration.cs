@@ -151,6 +151,9 @@ namespace ImportExcel.ReportProcessing
 
                 factory.Register("InstituionalEvaluation", () =>
                     new InstituionalEvaluationProcessor(period, university, sysSequence));
+
+                factory.Register("SirdFullTimeTeacherArrears", () =>
+                    new SirdFullTimeTeacherArrearsProcessor(period, university, sysSequence));
             }
 
             // Special processor with InputDataAction dependency

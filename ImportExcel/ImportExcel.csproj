@@ -610,7 +610,11 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Entity\EmploymentCounselor.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Service\EmploymentCounselorAppService.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdEmpoymentCounselor\Validation\EmploymentCounselorValidation.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\FullTimeTeacherArrears.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\Commands\FullTimeTeacherArrearsImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\Commands\ImportFullTimeTeacherArrearsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\Commands\ImportFullTimeTeacherArrearsHandler.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\Dto\FullTimeTeacherArrearsDto.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdFullTimeTeacherArrears\Entity\FullTimeTeacherArrears.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherHourlyFare\PartTimeTeacherHourlyFare.cs" />
     <Compile Include="OpenData\Student\FrmMoePartTimeStudentAssistant.cs">
       <SubType>Form</SubType>
