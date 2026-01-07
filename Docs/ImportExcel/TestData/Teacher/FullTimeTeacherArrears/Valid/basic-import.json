@@ -1,0 +1,160 @@
+{
+  "testCase": {
+    "id": "TC-DP-001",
+    "category": "integration",
+    "description": "Basic successful import workflow with single row",
+    "acceptanceCriteria": "AC-F05",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學期": "1",
+        "學校代碼": "0001",
+        "學校名稱": "國立臺灣大學",
+        "單位代碼": "001",
+        "單位名稱": "文學院",
+        "教師姓名": "張三",
+        "是否有積欠專任教師薪資情形": "否",
+        "積欠年度月份": "",
+        "積欠原因": ""
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "teacher-arrears-111-1.xlsx",
+      "trxDate": "2026-01-06"
+    }
+  },
+  "mocks": {
+    "periodQueryService": {
+      "method": "GetPeriodKey",
+      "calls": [
+        {
+          "input": { "year": "111", "semester": "1" },
+          "output": "PERIOD_KEY_111_1"
+        }
+      ]
+    },
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    },
+    "sysSequenceService": {
+      "method": "GetsysKey",
+      "calls": [
+        {
+          "input": { "sequenceName": "SEQ_RPT", "count": 1 },
+          "output": ["[SEQ_0001]"]
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "dtoTransformation": {
+      "Year": "111",
+      "Semester": "1",
+      "UniversityId": "0001",
+      "UniversityName": "國立臺灣大學",
+      "DepartmentId": "001",
+      "DepartmentName": "文學院",
+      "Name": "張三",
+      "HasBackPay": "N",
+      "Date": "-",
+      "Reason": "-"
+    },
+    "databaseRows": [
+      {
+        "FullTeacherArrearsKey": "SEQ_0001",
+        "FullTeacherArrearsSerialKey": 1,
+        "PeriodKey": "PERIOD_KEY_111_1",
+        "DataSource": "HEDB",
+        "UniversityKey": "UNIVERSITY_KEY_0001",
+        "DepartmentId": "001",
+        "DepartmentName": "文學院",
+        "Name": "張三",
+        "HasBackPay": "N",
+        "Date": "-",
+        "Reason": "-",
+        "HAVE_DATA": "Y",
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-06",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "databaseState",
+      "description": "Exactly 1 row inserted into SIRD_FULL_TEACHER_ARREARS",
+      "expected": {
+        "rowCount": 1,
+        "tableName": "SIRD_FULL_TEACHER_ARREARS"
+      }
+    },
+    {
+      "type": "mockVerification",
+      "service": "periodQueryService",
+      "method": "GetPeriodKey",
+      "calledTimes": 1,
+      "calledWith": [{ "year": "111", "semester": "1" }]
+    },
+    {
+      "type": "mockVerification",
+      "service": "universityQueryService",
+      "method": "GetUniversityKey",
+      "calledTimes": 1,
+      "calledWith": ["0001"]
+    },
+    {
+      "type": "mockVerification",
+      "service": "sysSequenceService",
+      "method": "GetsysKey",
+      "calledTimes": 1,
+      "calledWith": [{ "sequenceName": "SEQ_RPT", "count": 1 }]
+    },
+    {
+      "type": "transformation",
+      "field": "Semester",
+      "input": "1",
+      "expected": "1",
+      "description": "Semester value correctly passed through"
+    },
+    {
+      "type": "transformation",
+      "field": "HasBackPay",
+      "input": "否",
+      "expected": "N",
+      "description": "HasBackPay transformed from 否 to N"
+    },
+    {
+      "type": "transformation",
+      "field": "Date",
+      "input": "",
+      "expected": "-",
+      "description": "Empty Date transformed to '-'"
+    },
+    {
+      "type": "transformation",
+      "field": "Reason",
+      "input": "",
+      "expected": "-",
+      "description": "Empty Reason transformed to '-'"
+    }
+  ],
+  "notes": [
+    "This is the simplest happy path test case",
+    "Verifies basic import workflow from Excel → DTO → Handler → Database",
+    "All transformations applied correctly",
+    "All services called with correct parameters",
+    "Database state matches expectations",
+    "Use this as baseline for regression testing"
+  ]
+}

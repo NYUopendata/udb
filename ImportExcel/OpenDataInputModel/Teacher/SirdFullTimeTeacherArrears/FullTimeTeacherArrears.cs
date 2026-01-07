@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImportExcel.OpenDataInputModel.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,28 +15,23 @@ namespace ImportExcel.OpenDataInputModel.Teacher.SirdFullTimeTeacherArrears
 
         public string DataSource { get; set; }
 
-        public string PeriodKey { get; set; }
+        public Period Period { get; set; }
 
-        public string Year { get; set; }
+        public UniversityInfo University { get; set; }
 
-        public string Semester { get; set; }
-
-        public string UniversityKey { get; set; }
-
-        public string UniversityId { get; set; }
-
-        public string UniversityName { get; set; }
-
-        public string DepartmentId { get; set; }
-
-        public string DepartmentName { get; set; }
+        public AcademicDepartment Department { get; set; }
 
         public string Name { get; set; }
 
-        public string HasBackPay { get; set; }
+        public YesOrNo HasBackPay { get; set; }
 
         public string Date { get; set; }
 
         public string Reason { get; set; }
+
+        public static string NormalizeNullableField(string value)
+        {
+            return string.IsNullOrWhiteSpace(value) ? "-" : value;
+        }
     }
 }

@@ -1,0 +1,233 @@
+{
+  "testCase": {
+    "id": "TC-DT-020",
+    "category": "transformation",
+    "description": "Nullable field handling: empty/null → '-'",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "medium"
+  },
+  "testSuite": {
+    "name": "Nullable Fields Handling Test Suite",
+    "totalCases": 6
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-020",
+      "description": "Null Date becomes '-'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "張三",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": null,
+            "積欠原因": ""
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Date": "-",
+          "Reason": "-"
+        },
+        "databaseRows": [
+          {
+            "Date": "-",
+            "Reason": "-"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Date",
+          "input": null,
+          "expected": "-",
+          "description": "Null Date must transform to '-'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-021",
+      "description": "Empty string Date becomes '-'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "李四",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Date": "-"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Date",
+          "input": "",
+          "expected": "-",
+          "description": "Empty string Date must transform to '-'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-022",
+      "description": "Valid Date passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "王五",
+            "是否有積欠專任教師薪資情形": "是",
+            "積欠年度月份": "111年03月",
+            "積欠原因": "預算延遲撥款"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Date": "111年03月"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Date",
+          "input": "111年03月",
+          "expected": "111年03月",
+          "description": "Valid Date must pass through unchanged"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-023",
+      "description": "Null Reason becomes '-'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "趙六",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": null
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Reason": "-"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Reason",
+          "input": null,
+          "expected": "-",
+          "description": "Null Reason must transform to '-'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-024",
+      "description": "Empty string Reason becomes '-'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "錢七",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Reason": "-"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Reason",
+          "input": "",
+          "expected": "-",
+          "description": "Empty string Reason must transform to '-'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-025",
+      "description": "Valid Reason passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "孫八",
+            "是否有積欠專任教師薪資情形": "是",
+            "積欠年度月份": "111年06月",
+            "積欠原因": "財務困難"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Reason": "財務困難"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Reason",
+          "input": "財務困難",
+          "expected": "財務困難",
+          "description": "Valid Reason must pass through unchanged"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Date and Reason are nullable fields",
+    "When HasBackPay is N/否, these fields are usually empty",
+    "Empty/null values must transform to '-' for database consistency",
+    "Whitespace-only strings should also transform to '-'",
+    "This ensures database has consistent default values instead of NULL"
+  ]
+}

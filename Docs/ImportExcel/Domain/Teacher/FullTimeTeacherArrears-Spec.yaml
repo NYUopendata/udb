@@ -1,0 +1,421 @@
+specification:
+  name: FullTimeTeacherArrears Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 專任教師欠薪情形 (Full-Time Teacher Salary Arrears)
+  databaseTable: SIRD_FULL_TEACHER_ARREARS
+
+  description: |
+    Specification for importing full-time teacher salary arrears data from Excel
+    into the IP_Web system using Command/Handler pattern as defined in ADR-002.
+
+dto:
+  name: FullTimeTeacherArrearsDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.Dto
+  purpose: Maps Excel columns to typed properties for command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+      description: Academic year
+
+    - name: Semester
+      type: string
+      excelColumn: 學期
+      required: true
+      description: Semester (上/下 or 1/2)
+      transformation:
+        rule: Map Chinese semester to numeric
+        mappings:
+          上: "1"
+          下: "2"
+        passthrough: true  # Pass through if already numeric
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+      description: University code (e.g., 0001, 0002)
+
+    - name: UniversityName
+      type: string
+      excelColumn: 學校名稱
+      required: false
+      description: University name (for reference only, not stored)
+
+    - name: DepartmentId
+      type: string
+      excelColumn: 單位代碼
+      required: true
+      description: Department/unit code
+
+    - name: DepartmentName
+      type: string
+      excelColumn: 單位名稱
+      required: true
+      description: Department/unit name
+
+    - name: Name
+      type: string
+      excelColumn: 教師姓名
+      required: true
+      description: Teacher name
+
+    - name: HasBackPay
+      type: string
+      excelColumn: 是否有積欠專任教師薪資情形
+      required: true
+      description: Whether salary arrears exist
+      transformation:
+        rule: Map Chinese yes/no to Y/N
+        mappings:
+          是: "Y"
+          否: "N"
+        passthrough: true  # Pass through if already Y/N
+
+    - name: Date
+      type: string
+      excelColumn: 積欠年度月份
+      required: false
+      nullable: true
+      description: Period of salary arrears (year-month)
+      defaultValue: "-"
+
+    - name: Reason
+      type: string
+      excelColumn: 積欠原因
+      required: false
+      nullable: true
+      description: Reason for salary arrears
+      defaultValue: "-"
+
+command:
+  name: ImportFullTimeTeacherArrearsCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.Commands
+  purpose: Immutable command carrying import data and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<FullTimeTeacherArrearsDto>
+        description: Collection of DTOs parsed from Excel
+      - name: dataSource
+        type: string
+        description: Data source identifier (HEDB/TVEDB/MOE)
+      - name: trxDate
+        type: string
+        description: Transaction date (system datetime)
+
+  properties:
+    - name: Rows
+      type: IEnumerable<FullTimeTeacherArrearsDto>
+      accessibility: public get
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+specification:
+  name: FullTimeTeacherArrearsImportSpecification
+  namespace: ImportExcel.OpenDataInputModel.Teacher.Commands
+  purpose: Pre-import validation rules
+
+  validationRules:
+    - rule: RowsNotNull
+      condition: command.Rows != null
+      errorMessage: "Rows collection cannot be null"
+      errorType: ArgumentNullException
+
+    - rule: RowsNotEmpty
+      condition: command.Rows.Any()
+      errorMessage: "No full-time teacher arrears data to import"
+      errorType: InvalidOperationException
+
+    - rule: RequiredFieldsPresent
+      fields:
+        - Year
+        - Semester
+        - UniversityId
+        - DepartmentId
+        - DepartmentName
+        - Name
+        - HasBackPay
+      condition: All required fields have non-empty values
+      errorMessage: "Required field {fieldName} is missing or empty"
+      errorType: ValidationException
+
+    - rule: SemesterValid
+      field: Semester
+      validValues: ["1", "2", "上", "下"]
+      errorMessage: "Semester must be 1, 2, 上, or 下"
+      errorType: ValidationException
+
+    - rule: HasBackPayValid
+      field: HasBackPay
+      validValues: ["Y", "N", "是", "否"]
+      errorMessage: "HasBackPay must be Y, N, 是, or 否"
+      errorType: ValidationException
+
+handler:
+  name: ImportFullTimeTeacherArrearsHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.Commands
+  interface: IEventHandler<ImportFullTimeTeacherArrearsCommand>
+  purpose: Orchestrates import process from validation to persistence
+
+  dependencies:
+    - name: _periodQueryService
+      type: IPeriodQueryService
+      purpose: Lookup PeriodKey from Year and Semester
+      injectionType: constructor
+
+    - name: _universityQueryService
+      type: IUniversityQueryService
+      purpose: Lookup UniversityKey from UniversityId
+      injectionType: constructor
+
+    - name: _sysSequenceService
+      type: ISysSequenceService
+      purpose: Generate primary key sequences
+      injectionType: constructor
+
+    - name: _agentRepository
+      type: Agent_Conn
+      purpose: Execute bulk insert operations
+      injectionType: constructor
+
+    - name: _specification
+      type: FullTimeTeacherArrearsImportSpecification
+      purpose: Validate command before processing
+      injectionType: constructor
+
+  responsibilities:
+    - Validate command using FullTimeTeacherArrearsImportSpecification
+    - Transform DTOs to entities with proper data type conversions
+    - Create Period value object (handles 上/下 semester mapping)
+    - Create YesOrNo value object for HasBackPay
+    - Handle nullable fields (Date, Reason) with default "-"
+    - Lookup PeriodKey via IPeriodQueryService for each unique (Year, Semester) pair
+    - Create UniversityInfo value object via IUniversityQueryService
+    - Create AcademicDepartment value object
+    - Generate sequence keys via ISysSequenceService
+    - Build DataTable matching SIRD_FULL_TEACHER_ARREARS schema
+    - Execute bulk insert via Agent_Conn
+
+  methods:
+    - signature: void Handle(ImportFullTimeTeacherArrearsCommand command)
+      purpose: Main entry point for command handling
+      preconditions:
+        - command is not null
+        - command passes specification validation
+      postconditions:
+        - All data inserted to SIRD_FULL_TEACHER_ARREARS
+        - Transaction date recorded
+        - Sequence keys assigned
+      algorithm: |
+        1. Validate command is not null
+        2. Execute specification validation
+        3. Group DTOs by (Year, Semester) and lookup PeriodKeys
+        4. For each DTO:
+           a. Create Period value object (handles 上/下 mapping)
+           b. Create YesOrNo value object for HasBackPay
+           c. Create UniversityInfo value object
+           d. Create AcademicDepartment value object
+           e. Handle nullable fields with defaults
+           f. Create entity
+        5. Generate sequence keys for all entities
+        6. Build DataTable with schema
+        7. Populate DataTable from entities
+        8. Execute bulk insert
+
+    - signature: DataTable CreateSchemaTable()
+      purpose: Define DataTable schema matching database table
+      returns: DataTable with correct column definitions
+      schema:
+        tableName: SIRD_FULL_TEACHER_ARREARS
+        columns:
+          - name: RptSeq
+            type: int
+            autoIncrement: true
+          - name: FullTeacherArrearsKey
+            type: string
+          - name: FullTeacherArrearsSerialKey
+            type: int
+          - name: PeriodKey
+            type: string
+          - name: DataSource
+            type: string
+          - name: UniversityKey
+            type: string
+          - name: DepartmentId
+            type: string
+          - name: DepartmentName
+            type: string
+          - name: Name
+            type: string
+          - name: HasBackPay
+            type: string
+          - name: Date
+            type: string
+          - name: Reason
+            type: string
+          - name: HAVE_DATA
+            type: string
+          - name: ACTIVE
+            type: string
+          - name: TRX_DATE
+            type: string
+          - name: TRX_USER_KEY
+            type: string
+          - name: TRX_USER_SERIAL_KEY
+            type: int
+
+form:
+  name: FrmFullTimeTeacherArrears
+  namespace: ImportExcel.OpenData.Teacher
+  baseClass: FrmImportBaseForm<FullTimeTeacherArrearsDto>
+  purpose: Windows Form for importing teacher arrears data
+
+  constructor:
+    parameters:
+      - type: IPeriodQueryService
+      - type: IUniversityQueryService
+      - type: ISysSequenceService
+    baseConstructorCall: base(periodQueryService, universityQueryService, sysSequence)
+
+  overrides:
+    - method: Execute
+      signature: void Execute(IEnumerable<FullTimeTeacherArrearsDto> commands)
+      purpose: Create and execute import command
+      implementation: |
+        1. Create handler with injected dependencies
+        2. Create command with DTOs, DataSource, and TrxDate
+        3. Call handler.Handle(command)
+
+  preservedLogic:
+    - DataSource determination from filename (HEDB vs TVEDB)
+    - File dialog and Excel opening handled by base class
+
+dataTransformations:
+  semester:
+    input: ["上", "下", "1", "2"]
+    output: ["1", "2"]
+    handledBy: Period (Transfer)
+    rules:
+      - if: value == "上" then "1"
+      - if: value == "下" then "2"
+      - else: passthrough
+
+  hasBackPay:
+    input: ["是", "否", "Y", "N"]
+    output: ["Y", "N"]
+    handledBy: YesOrNo
+    rules:
+      - if: value == "是" then "Y"
+      - if: value == "否" then "N"
+      - else: passthrough
+
+  nullableFields:
+    fields: [Date, Reason]
+    rule: if (string.IsNullOrEmpty(value)) then "-" else value
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    valid:
+      - file: Valid/basic-import.json
+        purpose: Basic happy path import workflow
+        coverage: [AC-F05, AC-F06]
+        testCases: [TC-DP-001]
+
+    transformations:
+      - file: Transformations/nullable-fields.json
+        purpose: Nullable field handling with default "-"
+        coverage: [AC-F02]
+        testCases: [TC-DT-020, TC-DT-021, TC-DT-022, TC-DT-023, TC-DT-024, TC-DT-025]
+
+  unitTests:
+    - test: FullTimeTeacherArrearsImportSpecification validation
+      scenarios:
+        - null rows collection throws ArgumentNullException
+        - empty rows collection throws InvalidOperationException
+        - missing required fields throws ValidationException
+        - invalid semester value throws ValidationException
+        - invalid HasBackPay value throws ValidationException
+        - valid data passes all validations
+
+    - test: Nullable field handling
+      scenarios:
+        - null Date becomes "-"
+        - empty Date becomes "-"
+        - valid Date passes through
+        - null Reason becomes "-"
+        - empty Reason becomes "-"
+        - valid Reason passes through
+
+  integrationTests:
+    - test: Full import workflow
+      setup:
+        - Create test Excel file with sample data
+        - Mock IPeriodQueryService
+        - Mock IUniversityQueryService
+        - Mock ISysSequenceService
+        - Mock Agent_Conn repository
+      execute:
+        - Load Excel via form
+        - Execute import
+      verify:
+        - All DTOs parsed correctly
+        - All transformations applied
+        - PeriodKey lookup called with correct parameters
+        - UniversityKey lookup called with correct parameters
+        - Bulk insert called with correct DataTable
+        - No data loss
+
+  comparisonTests:
+    - test: Compare with legacy implementation
+      approach:
+        - Run old FrmFullTimeTeacherArrears implementation
+        - Run new Command/Handler implementation
+        - Compare database results row-by-row
+      verifications:
+        - Same number of rows inserted
+        - All column values match
+        - Same sequence keys used
+        - Same transaction metadata
+
+performanceRequirements:
+  bulkInsert:
+    method: ExecuteSqlBulkInsert
+    expected: O(n) where n is number of rows
+    constraint: Should handle 10,000 rows in <5 seconds
+
+  lookupOptimization:
+    periodKey:
+      strategy: Batch lookup for unique (Year, Semester) pairs
+      expected: O(k) where k is unique period combinations
+    universityKey:
+      strategy: Cache lookups to avoid repeated queries
+      expected: O(m) where m is unique universities
+
+references:
+  adr: ADR-002 (ImportExcel Command Pattern Refactoring)
+  referenceImplementation: FrmInstituionalEvaluation
+  currentImplementation: ImportExcel/OpenData/Teacher/FrmFullTimeTeacherArrears.cs
+  entity: ImportExcel/OpenDataInputModel/Teacher/SirdFullTimeTeacherArrears/FullTimeTeacherArrears.cs
+
+metadata:
+  createdDate: 2026-01-06
+  version: 1.0.0
+  status: draft
+  reviewers: []
