@@ -301,7 +301,7 @@ public async Task<ActionResult> FileUpload() // CHANGED TO ASYNC
 {
     try
     {
-        const int FILE_MAX_LENGTH = 4194394; // 4MB
+        const int FILE_MAX_LENGTH = 4 * 1024 * 1024; // 4MB
         const int BUFFER_SIZE = 81920; // 80KB buffer
         
         string FileName = string.Empty;
