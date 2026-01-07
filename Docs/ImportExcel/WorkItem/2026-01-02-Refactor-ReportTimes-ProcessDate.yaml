@@ -5,7 +5,7 @@ workItem:
   component:
     - ReportTimes
   action: refactor
-  status: draft
+  status: merged
   scope:
     - ReportTime.cs
   rationale:

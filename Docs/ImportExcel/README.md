@@ -246,11 +246,12 @@ Architecture-Overview.md (Big Picture)
 
 | Document | Status | Last Updated | Audience |
 |----------|--------|--------------|----------|
-| Architecture-Overview.md | ✅ Current | 2026-01-03 | Developers, Architects |
-| ReportProcessor-Requirements.md | ✅ Current | 2026-01-03 | Developers |
-| FormConfigurator-Requirements.md | ✅ Current | 2026-01-03 | Developers |
-| Developer-Quickstart.md | ✅ Current | 2026-01-03 | Developers |
-| Domain/Services/*.yaml | ✅ Current | 2026-01-03 | AI Systems |
+| Architecture-Overview.md | ✅ Current | 2026-01-06 | Developers, Architects |
+| ReportProcessor-Requirements.md | ✅ Current | 2026-01-06 | Developers |
+| FormConfigurator-Requirements.md | ✅ Current | 2026-01-06 | Developers |
+| Developer-Quickstart.md | ✅ Current | 2026-01-06 | Developers |
+| Domain/Services/*.yaml | ✅ Current | 2026-01-06 | AI Systems |
+| WorkItem/*.yaml | ✅ Merged | 2026-01-06 | Project Management |
 
 ---
 
