@@ -32,8 +32,6 @@ Teacher/
     │   ├── multiple-periods.json
     │   └── multiple-universities.json
     ├── Transformations/
-    │   ├── semester-transformation.json
-    │   ├── hasbackpay-transformation.json
     │   └── nullable-fields.json
     ├── Invalid/
     │   ├── missing-required-fields.json
@@ -51,7 +49,7 @@ Each test data file follows this structure:
   "testCase": {
     "id": "TC-DT-001",
     "category": "transformation",
-    "description": "Semester transformation: 上 → 1",
+    "description": "Nullable field handling: empty → -",
     "acceptanceCriteria": "AC-F02",
     "priority": "high"
   },
@@ -59,8 +57,10 @@ Each test data file follows this structure:
     "excelRows": [
       {
         "學年度": "111",
-        "學期": "上",
+        "學期": "1",
         "學校代碼": "0001",
+        "積欠年度月份": "",
+        "積欠原因": "",
         ...
       }
     ],
@@ -83,8 +83,8 @@ Each test data file follows this structure:
   },
   "expectedOutput": {
     "dtoTransformation": {
-      "Year": "111",
-      "Semester": "1",
+      "Date": "-",
+      "Reason": "-",
       ...
     },
     "databaseRows": [
@@ -97,9 +97,9 @@ Each test data file follows this structure:
   "assertions": [
     {
       "type": "transformation",
-      "field": "Semester",
-      "input": "上",
-      "expected": "1"
+      "field": "Date",
+      "input": "",
+      "expected": "-"
     }
   ]
 }
@@ -131,7 +131,7 @@ npx ajv validate -s schema.json -d Teacher/FullTimeTeacherArrears/Valid/basic-im
 - **Purpose**: Verify data transformations work correctly
 - **Data**: Values requiring transformation (上→1, 是→Y, etc.)
 - **Expected**: Correct transformed values
-- **Example**: `Transformations/semester-transformation.json`
+- **Example**: `Transformations/nullable-fields.json`
 
 ### 3. Invalid (Validation Errors)
 - **Purpose**: Verify validation rules catch bad data
@@ -158,10 +158,10 @@ npx ajv validate -s schema.json -d Teacher/FullTimeTeacherArrears/Valid/basic-im
 ```csharp
 public class TestDataLoader
 {
-    public static TestData<T> LoadFromJson<T>(string relativePathstring filePath)
+    public static TestData<T> LoadFromJson<T>(string relativePath, string filePath)
     {
         var basePath = "Docs/ImportExcel/TestData/";
-        var fullPath = Path.Combine(basePath, relativeP, filePath);
+        var fullPath = Path.Combine(basePath, relativePath, filePath);
         var json = File.ReadAllText(fullPath);
         return JsonConvert.DeserializeObject<TestData<T>>(json);
     }
@@ -203,24 +203,24 @@ public void Handle_BasicImport_InsertsAllRows()
 ### xUnit Theory with JSON Data
 
 ```csharp
-public static IEnumerable<object[]> GetSemesterTransformationData()
+public static IEnumerable<object[]> GetNullableFieldData()
 {
     var testData = TestDataLoader.LoadFromJson(
-        "Teacher/FullTimeTeacherArrears/Transformations/semester-transformation.json");
+        "Teacher/FullTimeTeacherArrears/Transformations/nullable-fields.json");
 
     return testData.TestCases.Select(tc => new object[]
     {
-        tc.Input.學期,
-        tc.ExpectedOutput.Semester
+        tc.Input.積欠年度月份,
+        tc.ExpectedOutput.Date
     });
 }
 
 [Theory]
-[MemberData(nameof(GetSemesterTransformationData))]
-public void SemesterTransformation_ValidInput_ReturnsExpectedOutput(
+[MemberData(nameof(GetNullableFieldData))]
+public void NullableFieldHandling_ValidInput_ReturnsExpectedOutput(
     string input, string expected)
 {
-    var result = SemesterTransformer.Transform(input);
+    var result = FullTimeTeacherArrears.NormalizeNullableField(input);
     Assert.Equal(expected, result);
 }
 ```
@@ -228,9 +228,9 @@ public void SemesterTransformation_ValidInput_ReturnsExpectedOutput(
 ## Naming Conventions
 
 ### File Names
-- Use kebab-case: `basic-import.json`, `semester-transformation.json`
+- Use kebab-case: `basic-import.json`, `nullable-fields.json`
 - Be descriptive: File name should indicate what's being tested
-- Group related tests: `transformation-semester.json`, `transformation-hasbackpay.json`
+- Group related tests: `transformation-nullable-fields.json`, `transformation-basic-import.json`
 
 ### Test Case IDs
 - Pattern: `TC-{Category}-{Number}`
@@ -297,7 +297,7 @@ public void SemesterTransformation_ValidInput_ReturnsExpectedOutput(
 **Acceptance Criteria**:
 ```yaml
 - id: AC-F02
-  testDataFile: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/Transformations/semester-transformation.json
+  testDataFile: Docs/ImportExcel/TestData/Teacher/FullTimeTeacherArrears/Transformations/nullable-fields.json
 ```
 
 **Specification**:

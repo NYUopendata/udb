@@ -3,7 +3,7 @@
     "id": "TC-DT-020",
     "category": "transformation",
     "description": "Nullable field handling: empty/null → '-'",
-    "acceptanceCriteria": "AC-F04",
+    "acceptanceCriteria": "AC-F02",
     "priority": "medium"
   },
   "testSuite": {

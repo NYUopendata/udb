@@ -3,7 +3,7 @@
     "id": "TC-DP-001",
     "category": "integration",
     "description": "Basic successful import workflow with single row",
-    "acceptanceCriteria": "AC-F07",
+    "acceptanceCriteria": "AC-F05",
     "priority": "critical"
   },
   "input": {
