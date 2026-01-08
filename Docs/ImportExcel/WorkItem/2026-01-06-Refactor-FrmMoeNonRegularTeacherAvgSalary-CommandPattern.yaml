@@ -159,11 +159,11 @@ workItem:
       - Transformations/zero-to-wu-transformation.json
       - Transformations/percentage-parsing.json
       - Transformations/university-id-padding.json
-    totalTestCases: 16+
+    totalTestCases: 17
     coverage:
       - Transformation tests: 12 cases
       - Integration tests: 1 case
-      - 1-to-N expansion test: 1 case
+      - 1-to-N expansion tests: 4 cases
       - Invalid/edge cases: TBD
 
   definitionOfDone:
