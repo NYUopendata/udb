@@ -597,7 +597,11 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\Situation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\StudySituation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Service\StudySituationAppService.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\ImportPartTimeTeacherEmploymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\ImportPartTimeTeacherEmploymentHandler.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\PartTimeTeacherEmploymentImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Dto\PartTimeTeacherEmploymentDto.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Entity\PartTimeTeacherEmployment.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />
