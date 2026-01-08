@@ -323,7 +323,7 @@ acceptanceCriteria:
       benchmark: |
         Test with 1,000 rows Excel file (creates 4,000 database rows)
         Measure end-to-end import time
-      target: "< 8 seconds for 1,000 DTOs (4,000 database rows)"
+      target: "< 5 seconds for 1,000 DTOs (4,000 database rows)"
       comparison: Compare with legacy implementation
       acceptableDegradation: "< 10% slower than legacy"
       status: pending
