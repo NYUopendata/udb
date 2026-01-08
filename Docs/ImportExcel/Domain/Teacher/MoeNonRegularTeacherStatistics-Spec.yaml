@@ -134,69 +134,101 @@ entity:
   name: MoeNonRegularTeacherStatistics
   namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Entity
   purpose: Domain entity representing MOE non-regular teacher statistics with value objects
+  implementation: Fully implemented with value object properties (as of 2026-01-08)
 
   properties:
+    - name: NON_REGULAR_TEACHER_KEY
+      type: string
+      description: Primary key identifier (database generated)
+
+    - name: NON_REGULAR_TEACHER_SERIAL_KEY
+      type: string
+      description: Version/serial key (database generated)
+
     - name: Year
       type: AcademicYear
       description: Academic year as value object
+      transformation: AcademicYear.FromValue(dto.Year)
+      validation: Via AcademicYear.Validate() - must be non-negative
+      databaseStorage: Year.Value (via implicit int operator)
 
     - name: University
       type: UniversityInfo
       description: University information value object (contains Id, Key, Name, BuildType, etc.)
       transformation: UniversityInfo.FromString(dto.UniversityId, _universityQueryService)
+      validation: Validates university exists and is not obsolete
+      databaseStorage: University.Key (via implicit string operator)
+
+    - name: DataSource
+      type: string
+      description: Data source identifier (HEDB/TVEDB/STAT/ACCOUNTING/MOE)
 
     - name: TeacherType
       type: TeacherType
       description: Teacher type enumeration
+      transformation: TeacherType.FromValue(dto.TeacherType)
+      validation: Via TeacherType.Validate()
+      databaseStorage: TeacherType.Id
 
     - name: RegularTeacher
       type: Count
       description: Number of regular teachers as Count value object
       transformation: Count.FromString(dto.RegularTeacher)
       validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: RegularTeacher.Value (via implicit int operator)
 
     - name: NonRegularTeacher
       type: Count
       description: Total non-regular teachers as Count value object
       transformation: Count.FromString(dto.NonRegularTeacher)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularTeacher.Value (via implicit int operator)
 
     - name: NonRegularProf
       type: Count
       description: Non-regular professors as Count value object
       transformation: Count.FromString(dto.NonRegularProf)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularProf.Value (via implicit int operator)
 
     - name: NonRegularAp
       type: Count
       description: Non-regular associate professors as Count value object
       transformation: Count.FromString(dto.NonRegularAp)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularAp.Value (via implicit int operator)
 
     - name: NonRegularAsstProf
       type: Count
       description: Non-regular assistant professors as Count value object
       transformation: Count.FromString(dto.NonRegularAsstProf)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularAsstProf.Value (via implicit int operator)
 
     - name: NonRegularInstructor
       type: Count
       description: Non-regular instructors as Count value object
       transformation: Count.FromString(dto.NonRegularInstructor)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularInstructor.Value (via implicit int operator)
 
     - name: NonRegularRatio
       type: Percent
       description: Percentage ratio as Percent value object
-      transformation: Percent.Parse(dto.NonRegularRatio, detectFromColumnName)
-      validation: Via Percent internal validation
-
-    - name: DataSource
-      type: string
-      description: Data source identifier
+      transformation: Percent.Parse(dto.NonRegularRatio, isNeedTimes100=false)
+      validation: Via Percent internal regex validation
+      databaseStorage: NonRegularRatio.Value.ToString() (via implicit decimal operator)
 
   valueObjectBenefits:
     - Encapsulates validation logic within value objects
+    - AcademicYear validates positive integer year values
     - UniversityInfo validates school exists and is not obsolete
-    - Count validates non-negative integers
+    - Count validates non-negative integers for all teacher counts
     - Percent handles decimal conversion and formatting
-    - Implicit operators allow seamless conversion to primitive types
+    - TeacherType ensures valid teacher category mapping
+    - Implicit operators allow seamless conversion to primitive types for database storage
     - Type safety prevents invalid data at domain level
+    - Single responsibility: entity holds rich domain objects, handler extracts primitives for persistence
 
 specification:
   name: MoeNonRegularTeacherStatisticsImportSpecification
@@ -307,11 +339,17 @@ handler:
       algorithm: |
         1. Validate command is not null
         2. Execute specification validation
-        3. For each DTO:
-           a. Create UniversityInfo value object:
+        3. For each DTO, create value objects and entity:
+           a. Create AcademicYear value object:
+              - AcademicYear.FromValue(dto.Year)
+              - Validates non-negative integer year
+           b. Create UniversityInfo value object:
               - UniversityInfo.FromString(dto.UniversityId, _universityQueryService)
               - Validates university exists and is not obsolete
-           b. Create Count value objects for all numeric fields:
+           c. Create TeacherType enumeration:
+              - TeacherType.FromValue(dto.TeacherType)
+              - Validates valid teacher category
+           d. Create Count value objects for all numeric fields:
               - Count.FromString(dto.RegularTeacher)
               - Count.FromString(dto.NonRegularTeacher)
               - Count.FromString(dto.NonRegularProf)
@@ -319,20 +357,30 @@ handler:
               - Count.FromString(dto.NonRegularAsstProf)
               - Count.FromString(dto.NonRegularInstructor)
               - Each Count validates non-negative integer
-           c. Create Percent value object:
-              - Detect column format (with/without % symbol)
-              - Percent.Parse(dto.NonRegularRatio, isNeedTimes100)
-           d. Parse TeacherType via TeacherType.FromValue()
-           e. Validate all value objects (check error collections)
-           f. Create entity with value objects
+           e. Create Percent value object:
+              - Percent.Parse(dto.NonRegularRatio, isNeedTimes100=false)
+              - Note: Column name format detection handled by DTO [Header] attribute
+           f. Validate all value objects (collect all errors):
+              - year.Validate()
+              - university.Validate()
+              - teacherType.Validate()
+              - All count value objects: regularTeacher.Validate(), etc.
+              - Throw InvalidOperationException if any errors found
+           g. Create entity with value objects:
+              - Assign value objects directly to entity properties
+              - Entity properties: Year, University, TeacherType, RegularTeacher, etc.
+              - Entity holds rich domain objects, not primitives
         4. Generate sequence keys for all entities
         5. Build DataTable with schema
         6. Populate DataTable from entities:
-           - Use implicit operators to extract primitive values
-           - university.Key (implicit string operator)
-           - count.Value (implicit int operator)
-           - percent.Value (implicit decimal operator)
-        7. Execute bulk insert
+           - Extract primitive values using implicit operators:
+             • entity.Year → (int)entity.Year (AcademicYear → int)
+             • entity.University → (string)entity.University (UniversityInfo → string Key)
+             • entity.RegularTeacher → (int)entity.RegularTeacher (Count → int)
+             • entity.NonRegularRatio → ((decimal)entity.NonRegularRatio).ToString() (Percent → decimal → string)
+           - All teacher count fields use Count implicit int operator
+           - Database receives primitive types, entity maintains value objects
+        7. Execute bulk insert via Agent_Conn
 
     - signature: DataTable CreateSchemaTable()
       purpose: Define DataTable schema matching database table
@@ -635,10 +683,24 @@ references:
 
 metadata:
   createdDate: 2026-01-07
-  version: 1.1.0
-  status: draft
+  version: 1.2.0
+  status: implemented
   reviewers: []
   changelog:
+    - version: 1.2.0
+      date: 2026-01-08
+      changes:
+        - Fully implemented entity with value object properties (Year, University, RegularTeacher, etc.)
+        - Entity now uses AcademicYear value object instead of int YEAR
+        - Entity now uses UniversityInfo value object instead of UNIVERSITY_ID/UNIVERSITY_KEY
+        - Entity now uses Count value objects for all integer counts
+        - Entity now uses Percent value object for NON_REGULAR_RATIO
+        - Handler updated to assign value objects directly to entity
+        - BuildDataTable method extracts primitives using implicit operators
+        - Updated algorithm to reflect value object-first approach
+        - Enhanced documentation with databaseStorage mapping for each property
+        - Status changed from draft to implemented
+
     - version: 1.1.0
       date: 2026-01-07
       changes:

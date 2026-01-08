@@ -724,7 +724,11 @@
     <Compile Include="OpenDataInputModel\Student\StudbChineseDegreeDropOutStatus.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfDropOutStudentModel.cs" />
     <Compile Include="OpenDataInputModel\Student\StudbFllowUpOfStudentStatusModel.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics\Entity\MoeNonRegularTeacherStatistics.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics\Dto\MoeNonRegularTeacherStatisticsDto.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics\Commands\ImportMoeNonRegularTeacherStatisticsCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics\Commands\MoeNonRegularTeacherStatisticsImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\MoeNonRegularTeacherStatistics\Commands\ImportMoeNonRegularTeacherStatisticsHandler.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdRegularTeacherPromotionStatistics.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeacherAndRate.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdUniversityOutsideTeachingStaffPayAndRate.cs" />
