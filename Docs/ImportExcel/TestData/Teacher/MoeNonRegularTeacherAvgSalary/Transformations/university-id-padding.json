@@ -1,0 +1,171 @@
+{
+  "testCase": {
+    "id": "TC-DT-020",
+    "category": "transformation",
+    "description": "UniversityId padding to 4 digits with leading zeros",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "medium"
+  },
+  "testSuite": {
+    "name": "UniversityId Padding Test Suite",
+    "totalCases": 4
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-020",
+      "description": "'1' pads to '0001'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1",
+            "學校名稱": "國立臺灣大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "UniversityId": "0001"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "UniversityId",
+          "input": "1",
+          "expected": "0001",
+          "description": "Single digit pads to 4 digits: '1' → '0001'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-021",
+      "description": "'12' pads to '0012'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "12",
+            "學校名稱": "國立清華大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "UniversityId": "0012"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "UniversityId",
+          "input": "12",
+          "expected": "0012",
+          "description": "Two digits pad to 4 digits: '12' → '0012'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-022",
+      "description": "'123' pads to '0123'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "123",
+            "學校名稱": "私立東海大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "UniversityId": "0123"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "UniversityId",
+          "input": "123",
+          "expected": "0123",
+          "description": "Three digits pad to 4 digits: '123' → '0123'"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-023",
+      "description": "'1234' stays '1234'",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "1234",
+            "學校名稱": "私立輔仁大學",
+            "編制內/外": "編制外",
+            "教師類別": "專任教師",
+            "專任教授平均支給數額": "85000",
+            "專任教授與公立學校支給數額相較之比率%": "95",
+            "專任副教授平均支給數額": "75000",
+            "專任副教授與公立學校支給數額相較之比率%": "93",
+            "專任助理教授平均支給數額": "65000",
+            "專任助理教授與公立學校支給數額相較之比率%": "91",
+            "專任講師平均支給數額": "55000",
+            "專任講師與公立學校支給數額相較之比率%": "89"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "UniversityId": "1234"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "UniversityId",
+          "input": "1234",
+          "expected": "1234",
+          "description": "Four digits stay unchanged: '1234' → '1234'"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Excel may contain UniversityId with varying digit lengths",
+    "System requires 4-digit UniversityId for consistency",
+    "Padding rule: value.PadLeft(4, '0')",
+    "Already 4-digit IDs pass through unchanged",
+    "This ensures consistent lookup in IUniversityQueryService",
+    "Matches legacy implementation behavior"
+  ]
+}

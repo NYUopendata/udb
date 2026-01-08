@@ -1,0 +1,229 @@
+workItem:
+  id: Refactor-FrmMoeNonRegularTeacherAvgSalary-CommandPattern
+  title: Refactor FrmMoeNonRegularTeacherAvgSalary to Command/Handler Pattern
+  date: 2026-01-06
+  status: draft
+  priority: medium
+  domain: Teacher
+  estimatedEffort: 5-7 hours
+
+  specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherAvgSalary-Spec.yaml
+
+  context:
+    problem: |
+      FrmMoeNonRegularTeacherAvgSalary has manual NPOI parsing mixed into the form (~169 lines).
+      While it uses an Aggregate pattern internally, the form is tightly coupled to Excel parsing,
+      making it untestable and impossible to reuse from non-UI contexts. The form directly
+      creates commands and orchestrates business logic.
+
+    currentState:
+      file: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherAvgSalary.cs
+      lineCount: 169
+      pattern: Partial Aggregate pattern with form-level parsing
+      existingDomainModel: |
+        - MoeTeacherAvgSalaryReport (aggregate)
+        - CreateMoeTeacherAvgSalaryCommand/Handler (domain handlers)
+        - BatchInsertMoeTeacherAvgSalaryCommand/Handler (persistence)
+        - MoeTeacherAvgSalary entity with 1-to-N AvgSalary children
+      testability: Low (requires Windows Forms instantiation, NPOI parsing in form)
+      issues:
+        - Manual NPOI parsing in form (StudentImport method, lines 90-159)
+        - Complex transformation logic in form ("0" → "無", percentage parsing)
+        - Command has mutable properties (public setters)
+        - Form directly creates handlers and calls aggregate methods
+
+    targetState:
+      pattern: Command/Handler import layer wrapping existing Aggregate
+      lineCount: ~30 (form only)
+      testability: High (import handler testable independently)
+      architecture: |
+        Form → ImportHandler (new) → Aggregate (keep) → Domain handlers (keep)
+      preservedDomainModel: |
+        Keep existing aggregate, entities, and domain handlers.
+        Add DTO/Import layer following ADR-002 to separate parsing from business logic.
+      referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+
+  scope:
+    filesToCreate:
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Dto/MoeNonRegularTeacherAvgSalaryDto.cs
+        purpose: DTO with [Header] attributes mapping 13 Excel columns
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Commands/ImportMoeNonRegularTeacherAvgSalaryCommand.cs
+        purpose: Immutable import command carrying DTOs and metadata
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Commands/ImportMoeNonRegularTeacherAvgSalaryHandler.cs
+        purpose: Import handler wrapping existing aggregate pattern
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Commands/MoeNonRegularTeacherAvgSalaryImportSpecification.cs
+        purpose: Validation rules and pre-import checks
+
+    filesToModify:
+      - path: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherAvgSalary.cs
+        changes:
+          - Change base class to FrmImportBaseForm<MoeNonRegularTeacherAvgSalaryDto>
+          - Remove manual Excel parsing (StudentImport method)
+          - Remove manual cell iteration and header matching
+          - Override Execute(IEnumerable<MoeNonRegularTeacherAvgSalaryDto>)
+          - Create import handler and command in Execute()
+
+    filesToKeepUnchanged:
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/AggregateModel/MoeTeacherAvgSalaryReport.cs
+        reason: Solid domain aggregate, no changes needed
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Command/CreateMoeTeacherAvgSalaryCommand.cs
+        reason: Domain command works correctly, used internally by import handler
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Entity/MoeTeacherAvgSalary.cs
+        reason: Domain entity with proper 1-to-N relationship modeling
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Entity/AvgSalary.cs
+        reason: Value object for rank salary data
+
+  alignmentWithPrinciples:
+    charter:
+      - principle: Long-Term Maintainability
+        alignment: Separates Excel parsing from business logic, easier to test and modify
+
+      - principle: Reliability Over Features
+        alignment: Testable import handler reduces risk, preserves proven aggregate logic
+
+    principles:
+      - principle: Follow Existing Patterns
+        alignment: Uses Command/Handler pattern established in ADR-002
+
+      - principle: Separation of Concerns
+        alignment: UI, parsing, validation, and business logic are separated
+
+      - principle: Preserve Working Code
+        alignment: Keeps existing aggregate and domain handlers unchanged
+
+    adr:
+      - reference: ADR-002
+        section: Implementation Strategy
+        alignment: Part of systematic Teacher domain migration (Phase 3)
+
+  implementationPlan:
+    step1:
+      task: Create folder structure
+      commands:
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Dto
+      validation: Dto folder created (Commands and Entity folders already exist)
+
+    step2:
+      task: Create DTO
+      referTo: specification.dto
+      validation: Compiles, all 13 Excel columns mapped with [Header] attributes
+
+    step3:
+      task: Create Import Command
+      referTo: specification.importCommand
+      validation: Compiles, immutable properties
+
+    step4:
+      task: Create Import Specification
+      referTo: specification.importSpecification
+      validation: Unit tests pass for all validation rules
+
+    step5:
+      task: Create Import Handler
+      referTo: specification.importHandler
+      dependencies:
+        - IUniversityQueryService
+        - ISysSequenceService
+        - Agent_Conn
+        - MoeTeacherAvgSalaryReport (existing aggregate)
+        - MoeNonRegularTeacherAvgSalaryImportSpecification
+      validation: Unit tests pass, integration test with sample Excel
+
+    step6:
+      task: Refactor Form
+      referTo: specification.form
+      validation: Compiles, manual test with real Excel file
+
+    step7:
+      task: Update RptImportTime
+      validation: No compilation errors
+
+    step8:
+      task: Execute test plan
+      referTo: specification.testingSpecification
+      validation: All tests pass
+
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/MoeNonRegularTeacherAvgSalary-AC.yaml
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/
+    schema: Docs/ImportExcel/TestData/schema.json
+    sets:
+      - Valid/basic-import.json
+      - Transformations/zero-to-wu-transformation.json
+      - Transformations/percentage-parsing.json
+      - Transformations/university-id-padding.json
+    totalTestCases: 17
+    coverage:
+      - Transformation tests: 12 cases
+      - Integration tests: 1 case
+      - 1-to-N expansion tests: 4 cases
+      - Invalid/edge cases: TBD
+
+  definitionOfDone:
+    - [ ] All acceptance criteria verified (see AC document)
+    - [ ] Code reviewed and approved
+    - [ ] Unit tests pass (>80% coverage)
+    - [ ] Integration tests pass
+    - [ ] Comparison test with legacy implementation passes
+    - [ ] 1-to-N expansion verified (1 Excel row → 4 database rows)
+    - [ ] No compilation errors or warnings
+    - [ ] Documentation updated (specification, AC)
+    - [ ] Existing aggregate tests still pass
+    - [ ] Sign-off obtained from all stakeholders
+
+  risks:
+    - risk: Breaking existing import functionality
+      probability: Medium
+      impact: High
+      mitigation: Comparison testing with legacy implementation
+
+    - risk: Incorrect data transformation logic ("0" → "無", percentage)
+      probability: Medium
+      impact: High
+      mitigation: Unit tests for all transformations, comparison with legacy
+
+    - risk: 1-to-N expansion logic errors
+      probability: Low
+      impact: High
+      mitigation: Unit tests verifying 1 DTO creates 4 AvgSalary objects
+
+    - risk: Performance degradation
+      probability: Low
+      impact: Low
+      mitigation: Benchmark before/after, optimize if needed
+
+    - risk: Regression in existing aggregate behavior
+      probability: Low
+      impact: High
+      mitigation: Preserve existing aggregate tests, add integration tests
+
+  assignedTo: null
+  reviewer: null
+  estimatedCompletionDate: null
+  actualCompletionDate: null
+
+  references:
+    charter: CHARTER.md
+    principles: PRINCIPLES.md
+    implementationPrinciple: Implementation-principle.md
+    adr: ADR-002
+    specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherAvgSalary-Spec.yaml
+    referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+    currentImplementation: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherAvgSalary.cs
+    existingAggregate: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/AggregateModel/MoeTeacherAvgSalaryReport.cs
+
+  notes:
+    - Part of Teacher domain migration (Phase 3, ADR-002)
+    - Form has existing Aggregate pattern - we're adding import layer only
+    - Existing domain handlers preserved and reused
+    - 1-to-N relationship: 1 Excel row → 1 MoeTeacherAvgSalary → 4 AvgSalary objects
+    - Complex transformations: "0" → "無", percentage parsing, padding
+    - DataSource determination from filename preserved
+    - Aggregate pattern demonstrates good domain modeling - use as reference

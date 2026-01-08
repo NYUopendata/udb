@@ -1,0 +1,173 @@
+{
+  "testCase": {
+    "id": "TC-EXP-001",
+    "category": "expansion",
+    "description": "1-to-N expansion: 1 DTO creates 1 entity with 4 AvgSalary objects",
+    "acceptanceCriteria": "AC-F05",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "1",
+        "學校名稱": "國立臺灣大學",
+        "編制內/外": "編制外",
+        "教師類別": "專任教師",
+        "專任教授平均支給數額": "85000",
+        "專任教授與公立學校支給數額相較之比率%": "95",
+        "專任副教授平均支給數額": "75000",
+        "專任副教授與公立學校支給數額相較之比率%": "93",
+        "專任助理教授平均支給數額": "65000",
+        "專任助理教授與公立學校支給數額相較之比率%": "91",
+        "專任講師平均支給數額": "55000",
+        "專任講師與公立學校支給數額相較之比率%": "89"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "teacher-avg-salary-111.xlsx",
+      "trxDate": "2026-01-06"
+    }
+  },
+  "expectedOutput": {
+    "dtoCount": 1,
+    "entityCount": 1,
+    "avgSalaryCount": 4,
+    "databaseRowCount": 4,
+    "entity": {
+      "Year": "111",
+      "UniversityKey": "UNIVERSITY_KEY_0001",
+      "Organization": "編制外",
+      "TeacherType": "專任教師",
+      "avgSalaries": [
+        {
+          "contractRank": "Professor",
+          "salary": "85000",
+          "ratio": "95"
+        },
+        {
+          "contractRank": "AssociateProfessor",
+          "salary": "75000",
+          "ratio": "93"
+        },
+        {
+          "contractRank": "AssistantProfessor",
+          "salary": "65000",
+          "ratio": "91"
+        },
+        {
+          "contractRank": "Instructor",
+          "salary": "55000",
+          "ratio": "89"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "type": "expansion",
+      "description": "One DTO creates one MoeTeacherAvgSalary entity",
+      "expected": {
+        "dtoCount": 1,
+        "entityCount": 1
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "Entity has exactly 4 AvgSalary children",
+      "expected": {
+        "avgSalaryCount": 4,
+        "ranks": ["Professor", "AssociateProfessor", "AssistantProfessor", "Instructor"]
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "Each AvgSalary has correct ContractRank",
+      "expected": {
+        "avgSalary[0].contractRank": "Professor",
+        "avgSalary[1].contractRank": "AssociateProfessor",
+        "avgSalary[2].contractRank": "AssistantProfessor",
+        "avgSalary[3].contractRank": "Instructor"
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "Professor AvgSalary has correct salary and ratio",
+      "expected": {
+        "avgSalary[0].salary": "85000",
+        "avgSalary[0].ratio": "95"
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "AssociateProfessor AvgSalary has correct salary and ratio",
+      "expected": {
+        "avgSalary[1].salary": "75000",
+        "avgSalary[1].ratio": "93"
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "AssistantProfessor AvgSalary has correct salary and ratio",
+      "expected": {
+        "avgSalary[2].salary": "65000",
+        "avgSalary[2].ratio": "91"
+      }
+    },
+    {
+      "type": "expansion",
+      "description": "Instructor AvgSalary has correct salary and ratio",
+      "expected": {
+        "avgSalary[3].salary": "55000",
+        "avgSalary[3].ratio": "89"
+      }
+    },
+    {
+      "type": "databaseState",
+      "description": "4 rows inserted into SIRD_MOE_TEACHER_AVG_SALARY",
+      "expected": {
+        "rowCount": 4,
+        "tableName": "SIRD_MOE_TEACHER_AVG_SALARY"
+      }
+    },
+    {
+      "type": "sequenceKeys",
+      "description": "4 sequence keys generated for 1 DTO",
+      "expected": {
+        "sequenceKeyCount": 4,
+        "calculation": "DTOs.Count * 4"
+      }
+    }
+  ],
+  "domainLogic": {
+    "expansion": "1 DTO → 1 CreateMoeTeacherAvgSalaryCommand → 1 MoeTeacherAvgSalary entity → 4 AvgSalary objects",
+    "mapping": [
+      {
+        "source": ["RegularProSalary", "RegularProRatio"],
+        "target": "AvgSalary(ContractRank.CreateProF())"
+      },
+      {
+        "source": ["RegularApSalary", "RegularApRatio"],
+        "target": "AvgSalary(ContractRank.CreateAP())"
+      },
+      {
+        "source": ["RegularAsstProfSalary", "RegularAsstProRatio"],
+        "target": "AvgSalary(ContractRank.CreateAsstProf())"
+      },
+      {
+        "source": ["RegularInstructorSalary", "RegularInstructorRatio"],
+        "target": "AvgSalary(ContractRank.CreateInstructor())"
+      }
+    ]
+  },
+  "notes": [
+    "This is the core domain model complexity",
+    "1 Excel row represents 1 teacher type with 4 rank salary data",
+    "CreateMoeTeacherAvgSalaryCommandHandler creates entity with .AddAvgSalary() calls",
+    "Each AvgSalary is a value object with ContractRank, Salary, Ratio",
+    "Database persistence explodes 1 entity into 4 rows",
+    "Sequence key generation must account for this: DTOs.Count * 4",
+    "This demonstrates proper aggregate design with 1-to-N relationships"
+  ]
+}

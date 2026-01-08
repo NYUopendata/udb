@@ -132,10 +132,6 @@ namespace ImportExcel.ReportProcessing
             factory.Register("STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS", () =>
                 new StatUniversityDropOutStudentStatisticsProcessor(university));
 
-            // Processors with university, agentConnection dependencies
-            factory.Register("MoeNonRegularTeacherAvgSalary", () =>
-                new MoeNonRegularTeacherAvgSalaryProcessor(university, agentConnection));
-
             // Processors with university, period, agentConnection dependencies
             factory.Register("STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS", () =>
                 new StatDepartmentRegistrationRateStatisticsProcessor(university, period, agentConnection));
@@ -143,6 +139,9 @@ namespace ImportExcel.ReportProcessing
             // Processors with period, university, sysSequence dependencies
             if (sysSequence != null)
             {
+                factory.Register("MoeNonRegularTeacherAvgSalary", () =>
+                    new MoeNonRegularTeacherAvgSalaryProcessor(period, university, sysSequence));
+
                 factory.Register("SirdSpinOutAndCooperative", () =>
                     new SirdSpinOutAndCooperativeProcessor(period, university, sysSequence));
 

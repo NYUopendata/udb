@@ -1,0 +1,365 @@
+acceptanceCriteria:
+  feature: MoeNonRegularTeacherAvgSalary Command/Handler Pattern Migration
+  workItem: Docs/ImportExcel/WorkItem/2026-01-06-Refactor-FrmMoeNonRegularTeacherAvgSalary-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherAvgSalary-Spec.yaml
+  createdDate: 2026-01-06
+  status: pending
+
+  functional:
+    - id: AC-F01
+      category: DTO Mapping
+      criterion: All 13 Excel columns correctly mapped to DTO properties
+      verificationMethod: Code review + Compilation check
+      checklist:
+        - [ ] Year mapped to [Header("學年度")]
+        - [ ] UniversityId mapped to [Header("學校代碼")]
+        - [ ] UniversityName mapped to [Header("學校名稱")]
+        - [ ] Organization mapped to [Header("編制內/外")]
+        - [ ] TeacherType mapped to [Header("教師類別")]
+        - [ ] RegularProSalary mapped to [Header("專任教授平均支給數額")]
+        - [ ] RegularProRatio mapped to [Header("專任教授與公立學校支給數額相較之比率|專任教授與公立學校支給數額相較之比率%")]
+        - [ ] RegularApSalary mapped to [Header("專任副教授平均支給數額")]
+        - [ ] RegularApRatio mapped to [Header("專任副教授與公立學校支給數額相較之比率|專任副教授與公立學校支給數額相較之比率%")]
+        - [ ] RegularAsstProfSalary mapped to [Header("專任助理教授平均支給數額")]
+        - [ ] RegularAsstProRatio mapped to [Header("專任助理教授與公立學校支給數額相較之比率|專任助理教授與公立學校支給數額相較之比率%")]
+        - [ ] RegularInstructorSalary mapped to [Header("專任講師平均支給數額")]
+        - [ ] RegularInstructorRatio mapped to [Header("專任講師與公立學校支給數額相較之比率|專任講師與公立學校支給數額相較之比率%")]
+      testCases: []
+      status: pending
+      evidence: null
+
+    - id: AC-F02
+      category: Data Transformation
+      criterion: "0" → "無" transformation works for all 8 salary/ratio fields
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/Transformations/zero-to-wu-transformation.json
+      testCases:
+        - TC-DT-001: Salary "0" produces "無"
+        - TC-DT-002: Ratio "0" produces "無"
+        - TC-DT-003: Non-zero salary passes through unchanged
+        - TC-DT-004: Non-zero ratio passes through unchanged
+      automatedTest: MoeNonRegularTeacherAvgSalaryHandlerTests.ZeroToWuTransformation()
+      status: pending
+      evidence: null
+
+    - id: AC-F03
+      category: Data Transformation
+      criterion: Percentage parsing works correctly with and without % suffix
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/Transformations/percentage-parsing.json
+      testCases:
+        - TC-DT-010: "95%" parses to "95"
+        - TC-DT-011: "95" parses to "95"
+        - TC-DT-012: "0%" transforms to "無"
+        - TC-DT-013: "0" transforms to "無"
+      automatedTest: MoeNonRegularTeacherAvgSalaryHandlerTests.PercentageParsing()
+      status: pending
+      evidence: null
+
+    - id: AC-F04
+      category: Data Transformation
+      criterion: UniversityId padding to 4 digits works correctly
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/Transformations/university-id-padding.json
+      testCases:
+        - TC-DT-020: "1" pads to "0001"
+        - TC-DT-021: "12" pads to "0012"
+        - TC-DT-022: "123" pads to "0123"
+        - TC-DT-023: "1234" stays "1234"
+      automatedTest: MoeNonRegularTeacherAvgSalaryHandlerTests.UniversityIdPadding()
+      status: pending
+      evidence: null
+
+    - id: AC-F05
+      category: 1-to-N Expansion
+      criterion: Each DTO creates 1 entity with exactly 4 AvgSalary children
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/Expansion/one-to-n-expansion.json
+      testCases:
+        - TC-EXP-001: One DTO creates MoeTeacherAvgSalary with 4 AvgSalary objects
+      testVerifications:
+        - Entity created via CreateMoeTeacherAvgSalaryCommandHandler
+        - Entity has 4 AvgSalary children (Professor, AP, AsstProf, Instructor)
+        - Each AvgSalary has correct ContractRank
+        - Each AvgSalary has correct Salary and Ratio values
+      automatedTest: MoeNonRegularTeacherAvgSalaryHandlerTests.OneToNExpansion()
+      status: pending
+      evidence: null
+
+    - id: AC-F06
+      category: Service Integration
+      criterion: UniversityKey lookup via IUniversityQueryService succeeds
+      verificationMethod: Integration test + Mock verification
+      testCases:
+        - TC-SI-001: Lookup "0001" returns valid UniversityKey
+        - TC-SI-002: Lookup "0012" returns valid UniversityKey
+        - TC-SI-003: Invalid school code handled gracefully
+      mockVerification:
+        - IUniversityQueryService called with padded UniversityId
+        - Results cached if same university appears multiple times
+      status: pending
+      evidence: null
+
+    - id: AC-F07
+      category: Aggregate Integration
+      criterion: Import handler correctly uses existing aggregate pattern
+      verificationMethod: Integration test
+      testVerifications:
+        - MoeTeacherAvgSalaryReport aggregate created
+        - SetDataSource called with correct value
+        - SetTrxDate called with correct value
+        - AddDataRow called for each DTO
+        - CreateMoeTeacherAvgSalaryCommand created with transformed values
+        - Aggregate contains correct number of entities
+      status: pending
+      evidence: null
+
+    - id: AC-F08
+      category: Sequence Key Generation
+      criterion: Sequence keys generated for correct number of rows
+      verificationMethod: Integration test + Mock verification
+      testCases:
+        - TC-SI-010: 1 DTO generates 4 sequence keys
+        - TC-SI-011: 10 DTOs generate 40 sequence keys
+        - TC-SI-012: 100 DTOs generate 400 sequence keys
+      mockVerification:
+        - ISysSequenceService.GetsysKey called with "SEQ_RPT"
+        - Count parameter equals DTOs.Count * 4
+      status: pending
+      evidence: null
+
+    - id: AC-F09
+      category: Data Persistence
+      criterion: Bulk insert to SIRD_MOE_TEACHER_AVG_SALARY completes successfully
+      verificationMethod: Integration test + Database verification
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/Valid/basic-import.json
+      testCases:
+        - TC-DP-001: Insert 1 DTO, verify 4 rows in database
+        - TC-DP-002: Verify all column values match source DTOs
+        - TC-DP-003: Verify sequence keys assigned correctly
+        - TC-DP-004: Verify transaction metadata (TRX_DATE, DataSource)
+      databaseCheck:
+        - Row count equals (DTOs.Count * 4)
+        - All PKs unique
+        - All required fields non-null
+        - Four ranks present per teacher type
+      status: pending
+      evidence: null
+
+    - id: AC-F10
+      category: Data Integrity
+      criterion: No data loss compared to original implementation
+      verificationMethod: Comparison test (parallel run)
+      approach: |
+        1. Run legacy FrmMoeNonRegularTeacherAvgSalary with test Excel
+        2. Capture database results
+        3. Clear database
+        4. Run new Command/Handler implementation with same Excel
+        5. Compare results row-by-row
+      comparisonPoints:
+        - Same number of rows (DTOs * 4)
+        - All column values match
+        - Same UniversityKey values
+        - Same data transformations applied
+        - Same 1-to-N expansion behavior
+      tolerance: Zero differences allowed
+      status: pending
+      evidence: null
+
+  quality:
+    - id: AC-Q01
+      category: Code Metrics
+      criterion: Form reduced from ~169 lines to ~30 lines
+      verificationMethod: Line count tool
+      measurement: |
+        Before: wc -l FrmMoeNonRegularTeacherAvgSalary.cs (old)
+        After: wc -l FrmMoeNonRegularTeacherAvgSalary.cs (new)
+      target: "≤ 40 lines (allowing some variance)"
+      status: pending
+      evidence: null
+
+    - id: AC-Q02
+      category: Test Coverage
+      criterion: Import handler achieves >80% code coverage via unit tests
+      verificationMethod: Code coverage tool
+      command: dotnet test --collect:"XPlat Code Coverage"
+      target: "> 80% line coverage for ImportMoeNonRegularTeacherAvgSalaryHandler"
+      status: pending
+      evidence: null
+
+    - id: AC-Q03
+      category: Code Quality
+      criterion: No compilation errors or warnings
+      verificationMethod: Build verification
+      command: dotnet build --configuration Release
+      target: "0 errors, 0 warnings"
+      status: pending
+      evidence: null
+
+    - id: AC-Q04
+      category: Naming Convention
+      criterion: Follows ADR-002 naming conventions exactly
+      verificationMethod: Code review checklist
+      checklist:
+        - [ ] DTO named {Report}Dto (MoeNonRegularTeacherAvgSalaryDto)
+        - [ ] Import Command named Import{Report}Command
+        - [ ] Import Handler named Import{Report}Handler
+        - [ ] Specification named {Report}ImportSpecification
+        - [ ] Files in correct folders per ADR-002
+      status: pending
+      evidence: null
+
+    - id: AC-Q05
+      category: Dependency Injection
+      criterion: All dependencies injected via constructor
+      verificationMethod: Code review
+      checklist:
+        - [ ] Import Handler has constructor with all dependencies
+        - [ ] No static method calls for lookups
+        - [ ] No direct instantiation of services
+        - [ ] Dependencies are readonly fields
+      status: pending
+      evidence: null
+
+    - id: AC-Q06
+      category: Immutability
+      criterion: Import command properties are immutable
+      verificationMethod: Code review
+      checklist:
+        - [ ] All import command properties are { get; } only
+        - [ ] No setters on import command properties
+        - [ ] Constructor initializes all properties
+        - [ ] Properties are readonly collections where applicable
+      status: pending
+      evidence: null
+
+  maintainability:
+    - id: AC-M01
+      category: Separation of Concerns
+      criterion: Form only contains UI logic (Execute override)
+      verificationMethod: Code review
+      checklist:
+        - [ ] Form class inherits from FrmImportBaseForm<TDto>
+        - [ ] Only Execute(IEnumerable<TDto>) method present
+        - [ ] No business logic in form
+        - [ ] No validation logic in form
+        - [ ] No data access logic in form
+        - [ ] Constructor only does dependency injection
+      status: pending
+      evidence: null
+
+    - id: AC-M02
+      category: Separation of Concerns
+      criterion: Business logic isolated in handlers
+      verificationMethod: Code review
+      checklist:
+        - [ ] All transformation logic in Import Handler
+        - [ ] All validation logic in Specification
+        - [ ] Import Handler wraps existing aggregate
+        - [ ] Import Handler is unit testable
+        - [ ] Existing aggregate and domain handlers unchanged
+      status: pending
+      evidence: null
+
+    - id: AC-M03
+      category: Separation of Concerns
+      criterion: Validation logic isolated in Specification
+      verificationMethod: Code review + Unit test
+      checklist:
+        - [ ] Specification class contains validation rules
+        - [ ] Validation throws appropriate exceptions
+        - [ ] Validation is unit tested independently
+      status: pending
+      evidence: null
+
+    - id: AC-M04
+      category: Pattern Consistency
+      criterion: Code structure matches FrmInstituionalEvaluation exactly
+      verificationMethod: Side-by-side code comparison
+      comparisonPoints:
+        - Same inheritance pattern (FrmImportBaseForm<TDto>)
+        - Same constructor signature pattern
+        - Same Execute() implementation pattern
+        - Same handler instantiation pattern
+        - Same command creation pattern
+      status: pending
+      evidence: null
+
+    - id: AC-M05
+      category: Existing Code Preservation
+      criterion: Existing aggregate and domain handlers unchanged
+      verificationMethod: Git diff
+      checklist:
+        - [ ] MoeTeacherAvgSalaryReport.cs unchanged
+        - [ ] CreateMoeTeacherAvgSalaryCommand.cs unchanged
+        - [ ] CreateMoeTeacherAvgSalaryCommandHandler.cs unchanged
+        - [ ] BatchInsertMoeTeacherAvgSalaryCommand.cs unchanged
+        - [ ] BatchInsertMoeTeacherAvgSalaryCommandHandler.cs unchanged
+        - [ ] MoeTeacherAvgSalary.cs unchanged
+        - [ ] AvgSalary.cs unchanged
+        - [ ] Existing unit tests still pass
+      status: pending
+      evidence: null
+
+    - id: AC-M06
+      category: Documentation
+      criterion: Technical specification documented in spec file
+      verificationMethod: Documentation review
+      checklist:
+        - [ ] Specification file exists and is linked
+        - [ ] All contracts documented in spec
+        - [ ] All transformations documented in spec
+        - [ ] 1-to-N expansion documented in spec
+        - [ ] Testing requirements documented in spec
+        - [ ] Existing domain model documented in spec
+      status: pending
+      evidence: null
+
+  performance:
+    - id: AC-P01
+      category: Bulk Insert
+      criterion: Import performance within acceptable range
+      verificationMethod: Performance benchmark
+      benchmark: |
+        Test with 1,000 rows Excel file (creates 4,000 database rows)
+        Measure end-to-end import time
+      target: "< 5 seconds for 1,000 DTOs (4,000 database rows)"
+      comparison: Compare with legacy implementation
+      acceptableDegradation: "< 10% slower than legacy"
+      status: pending
+      evidence: null
+
+  signOff:
+    developer:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+    codeReviewer:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+    qaLead:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+      testingComplete: false
+      testResults: null
+
+    productOwner:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+  notes:
+    - All functional criteria must pass before code review sign-off
+    - All quality criteria must pass before QA sign-off
+    - Performance degradation >10% requires investigation
+    - Comparison test (AC-F10) is mandatory before production deployment
+    - Existing aggregate tests must continue to pass (AC-M05)
+    - 1-to-N expansion must be verified thoroughly (AC-F05)

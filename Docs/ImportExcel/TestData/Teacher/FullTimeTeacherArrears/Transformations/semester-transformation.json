@@ -1,0 +1,201 @@
+{
+  "testCase": {
+    "id": "TC-DT-001",
+    "category": "transformation",
+    "description": "Semester transformation: 上→1, 下→2, passthrough 1/2",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "high"
+  },
+  "testSuite": {
+    "name": "Semester Transformation Test Suite",
+    "totalCases": 4
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-001",
+      "description": "上 transforms to 1",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "上",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "張三",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ],
+        "metadata": {
+          "dataSource": "HEDB",
+          "fileName": "test-semester-上.xlsx",
+          "trxDate": "2026-01-06"
+        }
+      },
+      "mocks": {
+        "periodQueryService": {
+          "method": "GetPeriodKey",
+          "calls": [
+            {
+              "input": { "year": "111", "semester": "1" },
+              "output": "PERIOD_KEY_111_1"
+            }
+          ]
+        },
+        "universityQueryService": {
+          "method": "GetUniversityKey",
+          "calls": [
+            {
+              "input": "0001",
+              "output": "UNIVERSITY_KEY_0001"
+            }
+          ]
+        }
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Year": "111",
+          "Semester": "1",
+          "UniversityId": "0001",
+          "Name": "張三",
+          "HasBackPay": "N"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Semester",
+          "input": "上",
+          "expected": "1",
+          "description": "Chinese character 上 must transform to 1"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-002",
+      "description": "下 transforms to 2",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "下",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "李四",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ],
+        "metadata": {
+          "dataSource": "HEDB",
+          "fileName": "test-semester-下.xlsx",
+          "trxDate": "2026-01-06"
+        }
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Semester": "2"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Semester",
+          "input": "下",
+          "expected": "2",
+          "description": "Chinese character 下 must transform to 2"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-003",
+      "description": "1 passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "1",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "王五",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ],
+        "metadata": {
+          "dataSource": "HEDB",
+          "fileName": "test-semester-1.xlsx",
+          "trxDate": "2026-01-06"
+        }
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Semester": "1"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Semester",
+          "input": "1",
+          "expected": "1",
+          "description": "Numeric 1 must pass through unchanged"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-004",
+      "description": "2 passes through unchanged",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學期": "2",
+            "學校代碼": "0001",
+            "學校名稱": "國立臺灣大學",
+            "單位代碼": "001",
+            "單位名稱": "文學院",
+            "教師姓名": "趙六",
+            "是否有積欠專任教師薪資情形": "否",
+            "積欠年度月份": "",
+            "積欠原因": ""
+          }
+        ],
+        "metadata": {
+          "dataSource": "HEDB",
+          "fileName": "test-semester-2.xlsx",
+          "trxDate": "2026-01-06"
+        }
+      },
+      "expectedOutput": {
+        "dtoTransformation": {
+          "Semester": "2"
+        }
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "Semester",
+          "input": "2",
+          "expected": "2",
+          "description": "Numeric 2 must pass through unchanged"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Semester transformation is critical for data integrity",
+    "Must support both Chinese (上/下) and numeric (1/2) inputs",
+    "Transformation should be case-insensitive and trim whitespace",
+    "Invalid values should throw ValidationException"
+  ]
+}

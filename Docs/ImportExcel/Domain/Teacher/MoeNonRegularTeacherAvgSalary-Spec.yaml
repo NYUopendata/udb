@@ -1,0 +1,500 @@
+specification:
+  name: MoeNonRegularTeacherAvgSalary Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 編制外專任教師平均待遇 (Non-Regular Full-Time Teacher Average Salary)
+  databaseTable: SIRD_MOE_TEACHER_AVG_SALARY
+
+  description: |
+    Specification for importing non-regular full-time teacher average salary data from Excel
+    into the IP_Web system using Command/Handler pattern as defined in ADR-002.
+
+    This refactoring wraps the existing MoeTeacherAvgSalaryReport aggregate with a proper
+    import layer that separates Excel parsing from business logic.
+
+dto:
+  name: MoeNonRegularTeacherAvgSalaryDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Dto
+  purpose: Maps Excel columns to typed properties for import command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+      description: Academic year
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+      description: University code (e.g., 0001, 0002)
+      transformation:
+        rule: Pad left with zeros to 4 digits
+        example: "1" → "0001"
+
+    - name: UniversityName
+      type: string
+      excelColumn: 學校名稱
+      required: false
+      description: University name (for reference only)
+
+    - name: Organization
+      type: string
+      excelColumn: 編制內/外
+      required: true
+      description: Organization type (編制內/編制外)
+      validValues: ["編制內", "編制外"]
+
+    - name: TeacherType
+      type: string
+      excelColumn: 教師類別
+      required: true
+      description: Teacher type classification
+
+    - name: RegularProSalary
+      type: string
+      excelColumn: 專任教授平均支給數額
+      required: true
+      description: Regular professor average salary
+      transformation:
+        rule: "0" becomes "無"
+        example: "0" → "無", "50000" → "50000"
+
+    - name: RegularProRatio
+      type: string
+      excelColumn: 專任教授與公立學校支給數額相較之比率|專任教授與公立學校支給數額相較之比率%
+      required: true
+      description: Regular professor salary ratio to public schools
+      transformation:
+        rule: Parse percentage and convert to decimal string, "0" becomes "無"
+        formats:
+          - "95%" → Percent.Parse(value, false) → "95"
+          - "95" → Percent.Parse(value) → "95"
+          - "0" → "無"
+
+    - name: RegularApSalary
+      type: string
+      excelColumn: 專任副教授平均支給數額
+      required: true
+      description: Regular associate professor average salary
+      transformation:
+        rule: "0" becomes "無"
+
+    - name: RegularApRatio
+      type: string
+      excelColumn: 專任副教授與公立學校支給數額相較之比率|專任副教授與公立學校支給數額相較之比率%
+      required: true
+      description: Regular associate professor salary ratio
+      transformation:
+        rule: Parse percentage and convert to decimal string, "0" becomes "無"
+
+    - name: RegularAsstProfSalary
+      type: string
+      excelColumn: 專任助理教授平均支給數額
+      required: true
+      description: Regular assistant professor average salary
+      transformation:
+        rule: "0" becomes "無"
+
+    - name: RegularAsstProRatio
+      type: string
+      excelColumn: 專任助理教授與公立學校支給數額相較之比率|專任助理教授與公立學校支給數額相較之比率%
+      required: true
+      description: Regular assistant professor salary ratio
+      transformation:
+        rule: Parse percentage and convert to decimal string, "0" becomes "無"
+
+    - name: RegularInstructorSalary
+      type: string
+      excelColumn: 專任講師平均支給數額
+      required: true
+      description: Regular instructor average salary
+      transformation:
+        rule: "0" becomes "無"
+
+    - name: RegularInstructorRatio
+      type: string
+      excelColumn: 專任講師與公立學校支給數額相較之比率|專任講師與公立學校支給數額相較之比率%
+      required: true
+      description: Regular instructor salary ratio
+      transformation:
+        rule: Parse percentage and convert to decimal string, "0" becomes "無"
+
+importCommand:
+  name: ImportMoeNonRegularTeacherAvgSalaryCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Commands
+  purpose: Immutable import command carrying DTOs and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<MoeNonRegularTeacherAvgSalaryDto>
+        description: Collection of DTOs parsed from Excel
+      - name: dataSource
+        type: string
+        description: Data source identifier (HEDB/TVEDB/MOE)
+      - name: trxDate
+        type: string
+        description: Transaction date (system datetime)
+
+  properties:
+    - name: Rows
+      type: IEnumerable<MoeNonRegularTeacherAvgSalaryDto>
+      accessibility: public get
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+importSpecification:
+  name: MoeNonRegularTeacherAvgSalaryImportSpecification
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Commands
+  purpose: Pre-import validation rules
+
+  validationRules:
+    - rule: RowsNotNull
+      condition: command.Rows != null
+      errorMessage: "Rows collection cannot be null"
+      errorType: ArgumentNullException
+
+    - rule: RowsNotEmpty
+      condition: command.Rows.Any()
+      errorMessage: "No teacher average salary data to import"
+      errorType: InvalidOperationException
+
+    - rule: RequiredFieldsPresent
+      fields:
+        - Year
+        - UniversityId
+        - Organization
+        - TeacherType
+        - RegularProSalary
+        - RegularProRatio
+        - RegularApSalary
+        - RegularApRatio
+        - RegularAsstProfSalary
+        - RegularAsstProRatio
+        - RegularInstructorSalary
+        - RegularInstructorRatio
+      condition: All required fields have non-empty values
+      errorMessage: "Required field {fieldName} is missing or empty"
+      errorType: ValidationException
+
+    - rule: OrganizationValid
+      field: Organization
+      validValues: ["編制內", "編制外"]
+      errorMessage: "Organization must be 編制內 or 編制外"
+      errorType: ValidationException
+
+importHandler:
+  name: ImportMoeNonRegularTeacherAvgSalaryHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Commands
+  interface: IEventHandler<ImportMoeNonRegularTeacherAvgSalaryCommand>
+  purpose: Orchestrates import by wrapping existing aggregate pattern
+
+  dependencies:
+    - name: _universityQueryService
+      type: IUniversityQueryService
+      purpose: Lookup UniversityKey from UniversityId
+      injectionType: constructor
+
+    - name: _sysSequenceService
+      type: ISysSequenceService
+      purpose: Generate primary key sequences
+      injectionType: constructor
+
+    - name: _agentRepository
+      type: Agent_Conn
+      purpose: Execute bulk insert operations via aggregate
+      injectionType: constructor
+
+    - name: _specification
+      type: MoeNonRegularTeacherAvgSalaryImportSpecification
+      purpose: Validate command before processing
+      injectionType: constructor
+
+  responsibilities:
+    - Validate command using MoeNonRegularTeacherAvgSalaryImportSpecification
+    - Create MoeTeacherAvgSalaryReport aggregate
+    - Transform each DTO to CreateMoeTeacherAvgSalaryCommand (existing domain command)
+    - Apply "0" → "無" transformations for salary and ratio fields
+    - Apply percentage parsing transformations
+    - Apply UniversityId padding (PadLeft(4, '0'))
+    - Add each transformed command to aggregate via AddDataRow()
+    - Generate sequence keys via ISysSequenceService
+    - Execute batch insert via aggregate's BatchInsert() method
+
+  methods:
+    - signature: void Handle(ImportMoeNonRegularTeacherAvgSalaryCommand command)
+      purpose: Main entry point for import command handling
+      preconditions:
+        - command is not null
+        - command passes specification validation
+      postconditions:
+        - All data inserted to SIRD_MOE_TEACHER_AVG_SALARY
+        - Each DTO creates 4 database rows (one per rank)
+        - Transaction date recorded
+        - Sequence keys assigned
+      algorithm: |
+        1. Validate command is not null
+        2. Execute specification validation
+        3. Create MoeTeacherAvgSalaryReport aggregate
+        4. Set DataSource from command
+        5. Set TrxDate from command
+        6. For each DTO:
+           a. Apply UniversityId padding: PadLeft(4, '0')
+           b. Apply "0" → "無" transformation to all 8 salary/ratio fields
+           c. Apply percentage parsing to 4 ratio fields
+           d. Create CreateMoeTeacherAvgSalaryCommand with transformed values
+           e. Call aggregate.AddDataRow(domainCommand)
+        7. Calculate total rows needed: DTOs.Count * 4 (four ranks per teacher type)
+        8. Generate sequence keys via ISysSequenceService
+        9. Call aggregate.BatchInsert(keys)
+
+    - signature: string TransformZeroToWu(string value)
+      purpose: Transform "0" to "無", passthrough other values
+      returns: "無" if value is "0", otherwise original value
+
+    - signature: string TransformPercentage(string value, bool hasPercentSign)
+      purpose: Parse percentage string to decimal string, transform "0" to "無"
+      parameters:
+        - value: Raw percentage value from Excel
+        - hasPercentSign: True if column header has %, false otherwise
+      returns: Parsed decimal string or "無"
+      algorithm: |
+        1. If value is "0", return "無"
+        2. Parse using Percent.Parse(value, !hasPercentSign)
+        3. If parsed value is 0, return "無"
+        4. Otherwise return parsed value as string
+
+existingDomainModel:
+  aggregate:
+    name: MoeTeacherAvgSalaryReport
+    namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.AggregateModel
+    purpose: Orchestrates domain operations and maintains collection
+    status: Keep unchanged
+    methods:
+      - SetDataSource(string): Sets data source identifier
+      - SetTrxDate(string): Sets transaction date
+      - AddDataRow(CreateMoeTeacherAvgSalaryCommand): Creates entity and adds to collection
+      - BatchInsert(string[]): Executes bulk insert via BatchInsertHandler
+
+  domainCommand:
+    name: CreateMoeTeacherAvgSalaryCommand
+    namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Command
+    purpose: Creates one MoeTeacherAvgSalary entity with four AvgSalary children
+    status: Keep unchanged
+    properties:
+      - Year, UniversityId, UniversityName, Organization, TeacherType
+      - RegularProSalary, RegularProRatio
+      - RegularApSalary, RegularApRatio
+      - RegularAsstProfSalary, RegularAsstProRatio
+      - RegularInstructorSalary, RegularInstructorRatio
+
+  domainHandler:
+    name: CreateMoeTeacherAvgSalaryCommandHandler
+    namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Command
+    interface: IEventHandler<CreateMoeTeacherAvgSalaryCommand, MoeTeacherAvgSalary>
+    purpose: Creates entity with 1-to-N relationship (1 entity with 4 AvgSalary children)
+    status: Keep unchanged
+
+  entity:
+    name: MoeTeacherAvgSalary
+    namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Entity
+    purpose: Represents one teacher type with multiple rank salaries
+    status: Keep unchanged
+    relationship: Has four AvgSalary children (Professor, AP, AsstProf, Instructor)
+
+  valueObject:
+    name: AvgSalary
+    namespace: ImportExcel.OpenDataInputModel.Teacher.MoeTeacherAvgSalary.Entity
+    purpose: Represents one rank's salary and ratio data
+    status: Keep unchanged
+
+form:
+  name: FrmMoeNonRegularTeacherAvgSalary
+  namespace: ImportExcel.OpenData.Teacher
+  baseClass: FrmImportBaseForm<MoeNonRegularTeacherAvgSalaryDto>
+  purpose: Windows Form for importing teacher average salary data
+
+  constructor:
+    parameters:
+      - type: IUniversityQueryService
+      - type: ISysSequenceService
+      - type: Agent_Conn
+    baseConstructorCall: base(universityQueryService, sysSequenceService, agentRepository)
+
+  overrides:
+    - method: Execute
+      signature: void Execute(IEnumerable<MoeNonRegularTeacherAvgSalaryDto> commands)
+      purpose: Create and execute import command
+      implementation: |
+        1. Create handler with injected dependencies
+        2. Create command with DTOs, DataSource, and TrxDate
+        3. Call handler.Handle(command)
+
+  preservedLogic:
+    - DataSource determination from filename (HEDB vs TVEDB)
+    - File dialog and Excel opening handled by base class
+
+dataTransformations:
+  zeroToWu:
+    input: ["0", "50000", "無"]
+    output: ["無", "50000", "無"]
+    rule: if (value == "0") then "無" else passthrough
+
+  percentage:
+    input: ["95%", "95", "0%", "0"]
+    output: ["95", "95", "無", "無"]
+    rules:
+      - if: value == "0" then "無"
+      - if: column has % suffix then Percent.Parse(value, false)
+      - else: Percent.Parse(value)
+      - if: parsed value == 0 then "無"
+
+  universityIdPadding:
+    input: ["1", "12", "123", "1234"]
+    output: ["0001", "0012", "0123", "1234"]
+    rule: value.PadLeft(4, '0')
+
+  oneToNExpansion:
+    description: Each Excel row creates 1 MoeTeacherAvgSalary with 4 AvgSalary children
+    mapping:
+      - RegularProSalary + RegularProRatio → AvgSalary(Professor)
+      - RegularApSalary + RegularApRatio → AvgSalary(AssociateProfessor)
+      - RegularAsstProfSalary + RegularAsstProRatio → AvgSalary(AssistantProfessor)
+      - RegularInstructorSalary + RegularInstructorRatio → AvgSalary(Instructor)
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherAvgSalary/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    valid:
+      - file: Valid/basic-import.json
+        purpose: Basic happy path import workflow
+        coverage: [AC-F09, AC-F10]
+        testCases: [TC-DP-001]
+
+    transformations:
+      - file: Transformations/zero-to-wu-transformation.json
+        purpose: "0" → "無" transformations for salary and ratio fields
+        coverage: [AC-F02]
+        testCases: [TC-DT-001, TC-DT-002, TC-DT-003, TC-DT-004]
+
+      - file: Transformations/percentage-parsing.json
+        purpose: Percentage parsing with and without % suffix
+        coverage: [AC-F03]
+        testCases: [TC-DT-010, TC-DT-011, TC-DT-012, TC-DT-013]
+
+      - file: Transformations/university-id-padding.json
+        purpose: UniversityId padding to 4 digits
+        coverage: [AC-F04]
+        testCases: [TC-DT-020, TC-DT-021, TC-DT-022, TC-DT-023]
+
+    expansion:
+      - file: Expansion/one-to-n-expansion.json
+        purpose: Verify 1 DTO creates 4 AvgSalary objects
+        coverage: [AC-F05]
+        testCases: [TC-EXP-001]
+
+  unitTests:
+    - test: MoeNonRegularTeacherAvgSalaryImportSpecification validation
+      scenarios:
+        - null rows collection throws ArgumentNullException
+        - empty rows collection throws InvalidOperationException
+        - missing required fields throws ValidationException
+        - invalid organization value throws ValidationException
+        - valid data passes all validations
+
+    - test: "0" → "無" transformation
+      scenarios:
+        - "0" transforms to "無"
+        - Non-zero values pass through unchanged
+        - "無" passes through as "無"
+
+    - test: Percentage parsing
+      scenarios:
+        - "95%" parses to "95"
+        - "95" parses to "95"
+        - "0%" transforms to "無"
+        - "0" transforms to "無"
+
+    - test: UniversityId padding
+      scenarios:
+        - "1" pads to "0001"
+        - "12" pads to "0012"
+        - "123" pads to "0123"
+        - "1234" stays "1234"
+
+    - test: 1-to-N expansion
+      scenarios:
+        - One DTO creates one MoeTeacherAvgSalary entity
+        - Entity has exactly 4 AvgSalary children
+        - All ranks present: Professor, AP, AsstProf, Instructor
+        - Each AvgSalary has correct salary and ratio
+
+  integrationTests:
+    - test: Full import workflow with aggregate
+      setup:
+        - Create test Excel file with sample data
+        - Mock IUniversityQueryService
+        - Mock ISysSequenceService
+        - Mock Agent_Conn repository
+      execute:
+        - Load Excel via form
+        - Execute import
+      verify:
+        - All DTOs parsed correctly
+        - All transformations applied
+        - Aggregate created with correct DataSource and TrxDate
+        - Each DTO added to aggregate via AddDataRow
+        - Sequence keys generated for (DTOs.Count * 4) rows
+        - BatchInsert called with correct keys
+        - No data loss
+
+  comparisonTests:
+    - test: Compare with legacy implementation
+      approach:
+        - Run old FrmMoeNonRegularTeacherAvgSalary implementation
+        - Run new Command/Handler implementation
+        - Compare database results row-by-row
+      verifications:
+        - Same number of rows inserted (DTOs * 4)
+        - All column values match
+        - Same sequence keys used
+        - Same transaction metadata
+        - Same 1-to-N expansion behavior
+
+performanceRequirements:
+  bulkInsert:
+    method: ExecuteSqlBulkInsert via aggregate
+    expected: O(n) where n is number of rows (DTOs * 4)
+    constraint: Should handle 10,000 rows (2,500 DTOs) in <5 seconds
+
+  lookupOptimization:
+    universityKey:
+      strategy: Cache lookups in aggregate to avoid repeated queries
+      expected: O(m) where m is unique universities
+
+references:
+  adr: ADR-002 (ImportExcel Command Pattern Refactoring)
+  referenceImplementation: FrmInstituionalEvaluation
+  currentImplementation: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherAvgSalary.cs
+  existingAggregate: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/AggregateModel/MoeTeacherAvgSalaryReport.cs
+  domainCommand: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Command/CreateMoeTeacherAvgSalaryCommand.cs
+  entity: ImportExcel/OpenDataInputModel/Teacher/MoeTeacherAvgSalary/Entity/MoeTeacherAvgSalary.cs
+
+metadata:
+  createdDate: 2026-01-06
+  version: 1.0.0
+  status: draft
+  reviewers: []

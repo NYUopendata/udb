@@ -30,6 +30,7 @@ namespace ImportExcel.Base
         private string YearType;
         protected string FileName;
         protected string dataSource;
+        protected IReadOnlyList<string> HeaderNames { get; private set; }
         protected ISheet _sheet;
         protected TImportEntity _entity;
         protected XSSFWorkbook workbook;
@@ -140,6 +141,8 @@ namespace ImportExcel.Base
             List<TImportEntity> entities = new List<TImportEntity>();
             DataFormatter dataFormatter = new DataFormatter(CultureInfo.CurrentCulture);
             IRow iheaderRow = sheet.GetRow(0);
+            var headers = iheaderRow.Cells.Select(x => dataFormatter.FormatCellValue(x)).ToArray();
+            HeaderNames = headers;
             IEnumerator rows = sheet.GetRowEnumerator();
             while (rows.MoveNext())
             {
@@ -150,9 +153,8 @@ namespace ImportExcel.Base
 
                 #region Cell填值
 
-                var values = row.Cells.Select(x => dataFormatter.FormatCellValue(x));
-                var headers = iheaderRow.Cells.Select(x => dataFormatter.FormatCellValue(x));
-                var command = _commandParser.Parse<TImportEntity>(values.ToArray(), headers.ToArray(), true);
+                var values = row.Cells.Select(x => dataFormatter.FormatCellValue(x)).ToArray();
+                var command = _commandParser.Parse<TImportEntity>(values, headers, true);
                 entities.Add(command);
 
                 #endregion Cell填值
