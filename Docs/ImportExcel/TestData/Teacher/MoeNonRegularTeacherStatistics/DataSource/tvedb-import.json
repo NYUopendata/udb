@@ -1,0 +1,56 @@
+{
+  "testCase": {
+    "id": "TC-DS-002",
+    "category": "integration",
+    "description": "DataSource determination for TVEDB (Technical and Vocational Education Database)",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "high"
+  },
+  "input": {
+    "fileName": "技專-非編制內專任教師統計-111學年度.xlsx",
+    "fileNamePattern": "Contains '技專'",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0050",
+        "教師類別": "私立大專校院",
+        "專任教師數(不含其它教師)": "850",
+        "編制外總數": "30",
+        "編制外教授": "5",
+        "編制外副教授": "8",
+        "編制外助理教授": "10",
+        "編制外講師": "7",
+        "編制外專任教師比率%": "3.5%"
+      }
+    ]
+  },
+  "dataSourceDetermination": {
+    "method": "Initial()",
+    "logic": "if (FileName.Contains(\"技專\")) DataSource = \"TVEDB\";",
+    "result": "TVEDB"
+  },
+  "expectedOutput": {
+    "dataSource": "TVEDB",
+    "databaseRow": {
+      "DATA_SOURCE": "TVEDB"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSourceMapping",
+      "description": "Filename containing '技專' maps to TVEDB",
+      "expected": "TVEDB"
+    },
+    {
+      "type": "databaseValue",
+      "field": "DATA_SOURCE",
+      "expected": "TVEDB"
+    }
+  ],
+  "notes": [
+    "TVEDB = Technical and Vocational Education Database (技專校院資料庫)",
+    "This is one of 5 supported data sources",
+    "DataSource determination happens in Initial() method",
+    "Logic preserved from legacy implementation"
+  ]
+}

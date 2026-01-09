@@ -1,0 +1,200 @@
+workItem:
+  id: Refactor-FrmMoeNonRegularTeacherStatistics-CommandPattern
+  title: Refactor FrmMoeNonRegularTeacherStatistics to Command/Handler Pattern
+  date: 2026-01-07
+  status: draft
+  priority: medium
+  domain: Teacher
+  estimatedEffort: 4-6 hours
+
+  specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherStatistics-Spec.yaml
+
+  context:
+    problem: |
+      FrmMoeNonRegularTeacherStatistics is a monolithic form (~225 lines) that mixes UI logic,
+      Excel parsing, validation, business logic, and data access. This makes it
+      untestable, hard to maintain, and impossible to reuse from non-UI contexts.
+
+    currentState:
+      file: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherStatistics.cs
+      lineCount: 225
+      pattern: Monolithic (manual NPOI parsing, inline DataTable creation)
+      testability: Low (requires Windows Forms instantiation)
+      dataSource: Multiple sources (HEDB, TVEDB, STAT, ACCOUNTING, MOE) determined from filename
+
+    targetState:
+      pattern: Command/Handler (ADR-002)
+      lineCount: ~30 (form only)
+      testability: High (handler testable independently)
+      referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+
+  scope:
+    filesToCreate:
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Dto/MoeNonRegularTeacherStatisticsDto.cs
+        purpose: DTO with [Header] attributes mapping Excel columns
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Commands/ImportMoeNonRegularTeacherStatisticsCommand.cs
+        purpose: Immutable command carrying DTOs and metadata (DataSource, ImportDate)
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Commands/ImportMoeNonRegularTeacherStatisticsHandler.cs
+        purpose: Handler implementing IEventHandler<TCommand>
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Commands/MoeNonRegularTeacherStatisticsImportSpecification.cs
+        purpose: Validation rules and pre-import checks
+
+    filesToModify:
+      - path: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherStatistics.cs
+        changes:
+          - Change base class to FrmImportBaseForm<MoeNonRegularTeacherStatisticsDto>
+          - Remove manual Excel parsing (StudentImport method)
+          - Remove DataTable creation logic (Data method)
+          - Override Execute(IEnumerable<MoeNonRegularTeacherStatisticsDto>)
+          - Create handler and command in Execute()
+
+    filesToMove:
+      - from: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics.cs
+        to: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Entity/MoeNonRegularTeacherStatistics.cs
+        reason: Organize entity into Entity/ subfolder per ADR-002
+
+  alignmentWithPrinciples:
+    charter:
+      - principle: Long-Term Maintainability
+        alignment: Separates concerns, making code easier to understand and modify
+
+      - principle: Reliability Over Features
+        alignment: Testable handlers reduce risk of bugs in production
+
+    principles:
+      - principle: Follow Existing Patterns
+        alignment: Uses Command/Handler pattern established in ADR-002
+
+      - principle: Separation of Concerns
+        alignment: UI, validation, business logic, and data access are separated
+
+    adr:
+      - reference: ADR-002
+        section: Implementation Strategy
+        alignment: Part of systematic Teacher domain migration (Phase 3)
+
+  implementationPlan:
+    step1:
+      task: Create folder structure
+      commands:
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Dto
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Commands
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics/Entity
+      validation: Folders created successfully
+
+    step2:
+      task: Create DTO
+      referTo: specification.dto
+      validation: Compiles, all Excel columns mapped with [Header] attributes
+
+    step3:
+      task: Create Command
+      referTo: specification.command
+      validation: Compiles, immutable properties
+
+    step4:
+      task: Move Entity
+      action: Move MoeNonRegularTeacherStatistics.cs to Entity/ folder
+      validation: No compilation errors, all references updated
+
+    step5:
+      task: Create Specification
+      referTo: specification.specification
+      validation: Unit tests pass for all validation rules
+
+    step6:
+      task: Create Handler
+      referTo: specification.handler
+      dependencies:
+        - IUniversityQueryService
+        - ISysSequenceService
+        - Agent_Conn
+        - MoeNonRegularTeacherStatisticsImportSpecification
+      validation: Unit tests pass, integration test with sample Excel
+
+    step7:
+      task: Refactor Form
+      referTo: specification.form
+      validation: Compiles, manual test with real Excel file
+
+    step8:
+      task: Update RptImportTime
+      validation: No compilation errors
+
+    step9:
+      task: Execute test plan
+      referTo: specification.testingSpecification
+      validation: All tests pass
+
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/MoeNonRegularTeacherStatistics-AC.yaml
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/
+    schema: Docs/ImportExcel/TestData/schema.json
+    sets:
+      - Valid/basic-import.json
+      - Transformations/teacher-type.json
+      - Transformations/percentage-ratio.json
+    totalTestCases: 12+
+    coverage:
+      - Transformation tests: 10 cases (TeacherType, Percent parsing)
+      - Integration tests: 1 case
+      - DataSource tests: 5 cases (HEDB, TVEDB, STAT, ACCOUNTING, MOE)
+      - Invalid/edge cases: TBD
+
+  definitionOfDone:
+    - [ ] All acceptance criteria verified (see AC document)
+    - [ ] Code reviewed and approved
+    - [ ] Unit tests pass (>80% coverage)
+    - [ ] Integration tests pass
+    - [ ] Comparison test with legacy implementation passes
+    - [ ] No compilation errors or warnings
+    - [ ] Documentation updated (specification, AC)
+    - [ ] Sign-off obtained from all stakeholders
+
+  risks:
+    - risk: Breaking existing import functionality
+      probability: Medium
+      impact: High
+      mitigation: Comparison testing with legacy implementation
+
+    - risk: Incorrect data transformation logic (TeacherType, Percent parsing)
+      probability: Low
+      impact: High
+      mitigation: Unit tests for all transformations
+
+    - risk: DataSource determination from filename breaks
+      probability: Low
+      impact: Medium
+      mitigation: Test all filename patterns (高教, 技專, 統計處, 會計處, 教育部)
+
+    - risk: Performance degradation
+      probability: Low
+      impact: Low
+      mitigation: Benchmark before/after, optimize if needed
+
+  assignedTo: null
+  reviewer: null
+  estimatedCompletionDate: null
+  actualCompletionDate: null
+
+  references:
+    charter: CHARTER.md
+    principles: PRINCIPLES.md
+    implementationPrinciple: Implementation-principle.md
+    adr: ADR-002
+    specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherStatistics-Spec.yaml
+    referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+    currentImplementation: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherStatistics.cs
+
+  notes:
+    - Part of Teacher domain migration (Phase 3, ADR-002)
+    - Form follows monolithic pattern common to ~80% of forms
+    - See specification file for detailed technical contracts
+    - DataSource determination (HEDB/TVEDB/STAT/ACCOUNTING/MOE) from filename preserved
+    - Special handling for two percentage column variants (with/without % suffix)
+    - Uses TeacherType enum for teacher category mapping
+    - Uses Percent.Parse() utility for ratio transformation

@@ -1,0 +1,151 @@
+{
+  "testCase": {
+    "id": "TC-DI-001",
+    "category": "integration",
+    "description": "Basic successful import workflow with data integrity verification",
+    "acceptanceCriteria": "AC-F04",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "教師類別": "公立大專校院",
+        "專任教師數(不含其它教師)": "1250",
+        "編制外總數": "45",
+        "編制外教授": "10",
+        "編制外副教授": "12",
+        "編制外助理教授": "15",
+        "編制外講師": "8",
+        "編制外專任教師比率%": "3.6%"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-non-regular-teacher-111.xlsx",
+      "trxDate": "2026-01-07"
+    }
+  },
+  "mocks": {
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    },
+    "sysSequenceService": {
+      "method": "GetsysKey",
+      "calls": [
+        {
+          "input": { "sequenceName": "SEQ_RPT", "count": 1 },
+          "output": ["[SEQ_0001]"]
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "dtoTransformation": {
+      "Year": "111",
+      "UniversityId": "0001",
+      "TeacherType": "公立大專校院",
+      "RegularTeacher": "1250",
+      "NonRegularTeacher": "45",
+      "NonRegularProf": "10",
+      "NonRegularAp": "12",
+      "NonRegularAsstProf": "15",
+      "NonRegularInstructor": "8",
+      "NonRegularRatio": "3.6"
+    },
+    "databaseRows": [
+      {
+        "NON_REGULAR_TEACHER_KEY": "SEQ_0001",
+        "NON_REGULAR_TEACHER_SERIAL_KEY": 1,
+        "YEAR": 111,
+        "DATA_SOURCE": "HEDB",
+        "UNIVERSITY_KEY": "UNIVERSITY_KEY_0001",
+        "TeacherType": "1",
+        "REGULAR_TEACHER": 1250,
+        "NON_REGULAR_PROF": 10,
+        "NON_REGULAR_AP": 12,
+        "NON_REGULAR_ASST_PROF": 15,
+        "NON_REGULAR_INSTRUCTOR": 8,
+        "NON_REGULAR_TEACHER": 45,
+        "NON_REGULAR_RATIO": "3.6",
+        "HAVE_DATA": "Y",
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-07",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "dataIntegrity",
+      "description": "Exactly 1 row inserted into MOE_NON_REGULAR_TEACHER_STATISTICS",
+      "checks": {
+        "rowCount": 1,
+        "tableName": "MOE_NON_REGULAR_TEACHER_STATISTICS"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "UNIVERSITY_KEY is valid and non-empty",
+      "checks": {
+        "field": "UNIVERSITY_KEY",
+        "notNull": true,
+        "notEmpty": true,
+        "expectedValue": "UNIVERSITY_KEY_0001"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "All numeric columns are non-negative integers",
+      "checks": {
+        "fields": ["REGULAR_TEACHER", "NON_REGULAR_TEACHER", "NON_REGULAR_PROF", "NON_REGULAR_AP", "NON_REGULAR_ASST_PROF", "NON_REGULAR_INSTRUCTOR"],
+        "allGreaterThanOrEqualTo": 0
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "NON_REGULAR_RATIO stored as decimal string",
+      "checks": {
+        "field": "NON_REGULAR_RATIO",
+        "expectedValue": "3.6",
+        "format": "decimal string"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "TeacherType stored as enum Id",
+      "checks": {
+        "field": "TeacherType",
+        "expectedValue": "1"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "Transaction metadata correct",
+      "checks": {
+        "HAVE_DATA": "Y",
+        "ACTIVE": "N",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      }
+    }
+  ],
+  "notes": [
+    "Basic happy path test case for data integrity verification",
+    "Tests end-to-end workflow: Excel → DTO → Handler → Database",
+    "Verifies all data correctly persisted with proper transformations",
+    "Checks UNIVERSITY_KEY validity (from UniversityInfo)",
+    "Checks numeric fields are non-negative (from Count)",
+    "Checks NON_REGULAR_RATIO format (from Percent)",
+    "Checks TeacherType enum Id storage",
+    "Use this as baseline for regression testing"
+  ]
+}

@@ -1,0 +1,711 @@
+specification:
+  name: MoeNonRegularTeacherStatistics Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 教育部非編制內專任教師統計 (MOE Non-Regular Teacher Statistics)
+  databaseTable: MOE_NON_REGULAR_TEACHER_STATISTICS
+
+  description: |
+    Specification for importing MOE non-regular teacher statistics data from Excel
+    into the IP_Web system using Command/Handler pattern as defined in ADR-002.
+    This report tracks the number of non-regular (off-establishment) full-time teachers
+    across different academic ranks.
+
+dto:
+  name: MoeNonRegularTeacherStatisticsDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Dto
+  purpose: Maps Excel columns to typed properties for command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+      description: Academic year
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+      description: University code (e.g., 0001, 0002)
+
+    - name: TeacherType
+      type: string
+      excelColumn: 教師類別
+      required: true
+      description: Teacher category (e.g., 公立大專校院, 私立大專校院)
+      transformation:
+        rule: Parse teacher type value via TeacherType.FromValue()
+        handledBy: TeacherType enumeration
+        validation: Must be valid TeacherType enum value
+
+    - name: RegularTeacher
+      type: string
+      excelColumn: 專任教師數(不含其它教師)
+      required: true
+      description: Number of regular full-time teachers (excluding others)
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularTeacher
+      type: string
+      excelColumn: 編制外總數
+      required: true
+      description: Total number of non-regular teachers
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularProf
+      type: string
+      excelColumn: 編制外教授
+      required: true
+      description: Number of non-regular professors
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularAp
+      type: string
+      excelColumn: 編制外副教授
+      required: true
+      description: Number of non-regular associate professors
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularAsstProf
+      type: string
+      excelColumn: 編制外助理教授
+      required: true
+      description: Number of non-regular assistant professors
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularInstructor
+      type: string
+      excelColumn: 編制外講師
+      required: true
+      description: Number of non-regular instructors/lecturers
+      notes: Converted to Count value object in handler
+
+    - name: NonRegularRatio
+      type: string
+      excelColumn: 編制外專任教師比率% | 編制外專任教師比率
+      excelColumnAlternate: true
+      required: true
+      description: Ratio of non-regular teachers (percentage)
+      notes: Converted to Percent value object in handler
+      transformation:
+        rule: Parse percentage value using Percent.Parse()
+        formats:
+          - "編制外專任教師比率%" (with % symbol)
+          - "編制外專任教師比率" (without % symbol)
+        handledBy: Percent value object
+        parameter: false (for format without %)
+        output: Percent value object with decimal Value property
+
+command:
+  name: ImportMoeNonRegularTeacherStatisticsCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Commands
+  purpose: Immutable command carrying import data and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<MoeNonRegularTeacherStatisticsDto>
+        description: Collection of DTOs parsed from Excel
+      - name: dataSource
+        type: string
+        description: Data source identifier (HEDB/TVEDB/STAT/ACCOUNTING/MOE)
+      - name: trxDate
+        type: string
+        description: Transaction date (system datetime)
+
+  properties:
+    - name: Rows
+      type: IEnumerable<MoeNonRegularTeacherStatisticsDto>
+      accessibility: public get
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+entity:
+  name: MoeNonRegularTeacherStatistics
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Entity
+  purpose: Domain entity representing MOE non-regular teacher statistics with value objects
+  implementation: Fully implemented with value object properties (as of 2026-01-08)
+
+  properties:
+    - name: NON_REGULAR_TEACHER_KEY
+      type: string
+      description: Primary key identifier (database generated)
+
+    - name: NON_REGULAR_TEACHER_SERIAL_KEY
+      type: string
+      description: Version/serial key (database generated)
+
+    - name: Year
+      type: AcademicYear
+      description: Academic year as value object
+      transformation: AcademicYear.FromValue(dto.Year)
+      validation: Via AcademicYear.Validate() - must be non-negative
+      databaseStorage: Year.Value (via implicit int operator)
+
+    - name: University
+      type: UniversityInfo
+      description: University information value object (contains Id, Key, Name, BuildType, etc.)
+      transformation: UniversityInfo.FromString(dto.UniversityId, _universityQueryService)
+      validation: Validates university exists and is not obsolete
+      databaseStorage: University.Key (via implicit string operator)
+
+    - name: DataSource
+      type: string
+      description: Data source identifier (HEDB/TVEDB/STAT/ACCOUNTING/MOE)
+
+    - name: TeacherType
+      type: TeacherType
+      description: Teacher type enumeration
+      transformation: TeacherType.FromValue(dto.TeacherType)
+      validation: Via TeacherType.Validate()
+      databaseStorage: TeacherType.Id
+
+    - name: RegularTeacher
+      type: Count
+      description: Number of regular teachers as Count value object
+      transformation: Count.FromString(dto.RegularTeacher)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: RegularTeacher.Value (via implicit int operator)
+
+    - name: NonRegularTeacher
+      type: Count
+      description: Total non-regular teachers as Count value object
+      transformation: Count.FromString(dto.NonRegularTeacher)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularTeacher.Value (via implicit int operator)
+
+    - name: NonRegularProf
+      type: Count
+      description: Non-regular professors as Count value object
+      transformation: Count.FromString(dto.NonRegularProf)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularProf.Value (via implicit int operator)
+
+    - name: NonRegularAp
+      type: Count
+      description: Non-regular associate professors as Count value object
+      transformation: Count.FromString(dto.NonRegularAp)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularAp.Value (via implicit int operator)
+
+    - name: NonRegularAsstProf
+      type: Count
+      description: Non-regular assistant professors as Count value object
+      transformation: Count.FromString(dto.NonRegularAsstProf)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularAsstProf.Value (via implicit int operator)
+
+    - name: NonRegularInstructor
+      type: Count
+      description: Non-regular instructors as Count value object
+      transformation: Count.FromString(dto.NonRegularInstructor)
+      validation: Via Count.Validate() - must be non-negative integer
+      databaseStorage: NonRegularInstructor.Value (via implicit int operator)
+
+    - name: NonRegularRatio
+      type: Percent
+      description: Percentage ratio as Percent value object
+      transformation: Percent.Parse(dto.NonRegularRatio, isNeedTimes100=false)
+      validation: Via Percent internal regex validation
+      databaseStorage: NonRegularRatio.Value.ToString() (via implicit decimal operator)
+
+  valueObjectBenefits:
+    - Encapsulates validation logic within value objects
+    - AcademicYear validates positive integer year values
+    - UniversityInfo validates school exists and is not obsolete
+    - Count validates non-negative integers for all teacher counts
+    - Percent handles decimal conversion and formatting
+    - TeacherType ensures valid teacher category mapping
+    - Implicit operators allow seamless conversion to primitive types for database storage
+    - Type safety prevents invalid data at domain level
+    - Single responsibility: entity holds rich domain objects, handler extracts primitives for persistence
+
+specification:
+  name: MoeNonRegularTeacherStatisticsImportSpecification
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Commands
+  purpose: Pre-import validation rules
+
+  validationRules:
+    - rule: RowsNotNull
+      condition: command.Rows != null
+      errorMessage: "Rows collection cannot be null"
+      errorType: ArgumentNullException
+
+    - rule: RowsNotEmpty
+      condition: command.Rows.Any()
+      errorMessage: "No MOE non-regular teacher statistics data to import"
+      errorType: InvalidOperationException
+
+    - rule: RequiredFieldsPresent
+      fields:
+        - Year
+        - UniversityId
+        - TeacherType
+        - RegularTeacher
+        - NonRegularTeacher
+        - NonRegularProf
+        - NonRegularAp
+        - NonRegularAsstProf
+        - NonRegularInstructor
+        - NonRegularRatio
+      condition: All required fields have non-empty values
+      errorMessage: "Required field {fieldName} is missing or empty"
+      errorType: ValidationException
+
+    - rule: YearValid
+      field: Year
+      condition: Year is numeric and positive
+      errorMessage: "Year must be a positive numeric value"
+      errorType: ValidationException
+
+    - rule: NumericFieldsValid
+      fields: [RegularTeacher, NonRegularTeacher, NonRegularProf, NonRegularAp, NonRegularAsstProf, NonRegularInstructor]
+      condition: All numeric fields are parseable as integers
+      errorMessage: "Field {fieldName} must be a valid integer"
+      errorType: ValidationException
+
+    - rule: TeacherTypeValid
+      field: TeacherType
+      condition: TeacherType.FromValue(value) does not throw exception
+      errorMessage: "Invalid teacher type value: {value}"
+      errorType: ValidationException
+
+    - rule: DataSourceValid
+      field: DataSource
+      validValues: ["HEDB", "TVEDB", "STAT", "ACCOUNTING", "MOE"]
+      errorMessage: "DataSource must be one of: HEDB, TVEDB, STAT, ACCOUNTING, MOE"
+      errorType: ValidationException
+
+handler:
+  name: ImportMoeNonRegularTeacherStatisticsHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.MoeNonRegularTeacherStatistics.Commands
+  interface: IEventHandler<ImportMoeNonRegularTeacherStatisticsCommand>
+  purpose: Orchestrates import process from validation to persistence
+
+  dependencies:
+    - name: _universityQueryService
+      type: IUniversityQueryService
+      purpose: Lookup UniversityKey from UniversityId
+      injectionType: constructor
+
+    - name: _sysSequenceService
+      type: ISysSequenceService
+      purpose: Generate primary key sequences
+      injectionType: constructor
+
+    - name: _agentRepository
+      type: Agent_Conn
+      purpose: Execute bulk insert operations
+      injectionType: constructor
+
+    - name: _specification
+      type: MoeNonRegularTeacherStatisticsImportSpecification
+      purpose: Validate command before processing
+      injectionType: constructor
+
+  responsibilities:
+    - Validate command using MoeNonRegularTeacherStatisticsImportSpecification
+    - Transform DTOs to entities using value objects
+    - Create UniversityInfo value object via UniversityInfo.FromString(id, _universityQueryService)
+    - Create Count value objects for all numeric fields via Count.FromString()
+    - Create Percent value object via Percent.Parse() (auto-detect column format)
+    - Parse TeacherType enum via TeacherType.FromValue()
+    - Validate value objects (UniversityInfo.Validate(), Count.Validate())
+    - Extract primitive values from value objects for database insertion (via implicit operators)
+    - Generate sequence keys via ISysSequenceService
+    - Build DataTable matching MOE_NON_REGULAR_TEACHER_STATISTICS schema
+    - Execute bulk insert via Agent_Conn
+
+  methods:
+    - signature: void Handle(ImportMoeNonRegularTeacherStatisticsCommand command)
+      purpose: Main entry point for command handling
+      preconditions:
+        - command is not null
+        - command passes specification validation
+      postconditions:
+        - All data inserted to MOE_NON_REGULAR_TEACHER_STATISTICS
+        - Transaction date recorded
+        - Sequence keys assigned
+      algorithm: |
+        1. Validate command is not null
+        2. Execute specification validation
+        3. For each DTO, create value objects and entity:
+           a. Create AcademicYear value object:
+              - AcademicYear.FromValue(dto.Year)
+              - Validates non-negative integer year
+           b. Create UniversityInfo value object:
+              - UniversityInfo.FromString(dto.UniversityId, _universityQueryService)
+              - Validates university exists and is not obsolete
+           c. Create TeacherType enumeration:
+              - TeacherType.FromValue(dto.TeacherType)
+              - Validates valid teacher category
+           d. Create Count value objects for all numeric fields:
+              - Count.FromString(dto.RegularTeacher)
+              - Count.FromString(dto.NonRegularTeacher)
+              - Count.FromString(dto.NonRegularProf)
+              - Count.FromString(dto.NonRegularAp)
+              - Count.FromString(dto.NonRegularAsstProf)
+              - Count.FromString(dto.NonRegularInstructor)
+              - Each Count validates non-negative integer
+           e. Create Percent value object:
+              - Percent.Parse(dto.NonRegularRatio, isNeedTimes100=false)
+              - Note: Column name format detection handled by DTO [Header] attribute
+           f. Validate all value objects (collect all errors):
+              - year.Validate()
+              - university.Validate()
+              - teacherType.Validate()
+              - All count value objects: regularTeacher.Validate(), etc.
+              - Throw InvalidOperationException if any errors found
+           g. Create entity with value objects:
+              - Assign value objects directly to entity properties
+              - Entity properties: Year, University, TeacherType, RegularTeacher, etc.
+              - Entity holds rich domain objects, not primitives
+        4. Generate sequence keys for all entities
+        5. Build DataTable with schema
+        6. Populate DataTable from entities:
+           - Extract primitive values using implicit operators:
+             • entity.Year → (int)entity.Year (AcademicYear → int)
+             • entity.University → (string)entity.University (UniversityInfo → string Key)
+             • entity.RegularTeacher → (int)entity.RegularTeacher (Count → int)
+             • entity.NonRegularRatio → ((decimal)entity.NonRegularRatio).ToString() (Percent → decimal → string)
+           - All teacher count fields use Count implicit int operator
+           - Database receives primitive types, entity maintains value objects
+        7. Execute bulk insert via Agent_Conn
+
+    - signature: DataTable CreateSchemaTable()
+      purpose: Define DataTable schema matching database table
+      returns: DataTable with correct column definitions
+      schema:
+        tableName: MOE_NON_REGULAR_TEACHER_STATISTICS
+        columns:
+          - name: RPT_SEQ
+            type: int
+            autoIncrement: true
+          - name: NON_REGULAR_TEACHER_KEY
+            type: string
+          - name: NON_REGULAR_TEACHER_SERIAL_KEY
+            type: int
+          - name: YEAR
+            type: int
+          - name: DATA_SOURCE
+            type: string
+          - name: UNIVERSITY_KEY
+            type: string
+          - name: TeacherType
+            type: string (enum Id)
+          - name: REGULAR_TEACHER
+            type: int
+          - name: NON_REGULAR_PROF
+            type: int
+          - name: NON_REGULAR_AP
+            type: int
+          - name: NON_REGULAR_ASST_PROF
+            type: int
+          - name: NON_REGULAR_INSTRUCTOR
+            type: int
+          - name: NON_REGULAR_TEACHER
+            type: int
+          - name: NON_REGULAR_RATIO
+            type: string
+          - name: HAVE_DATA
+            type: string
+          - name: ACTIVE
+            type: string
+          - name: TRX_DATE
+            type: string
+          - name: TRX_USER_KEY
+            type: string
+          - name: TRX_USER_SERIAL_KEY
+            type: int
+
+form:
+  name: FrmMoeNonRegularTeacherStatistics
+  namespace: ImportExcel.OpenData.Teacher
+  baseClass: FrmImportBaseForm<MoeNonRegularTeacherStatisticsDto>
+  purpose: Windows Form for importing MOE non-regular teacher statistics
+
+  constructor:
+    parameters:
+      - type: IUniversityQueryService
+      - type: ISysSequenceService
+    baseConstructorCall: base(universityQueryService, sysSequence)
+
+  overrides:
+    - method: Execute
+      signature: void Execute(IEnumerable<MoeNonRegularTeacherStatisticsDto> commands)
+      purpose: Create and execute import command
+      implementation: |
+        1. Create handler with injected dependencies
+        2. Create command with DTOs, DataSource, and TrxDate
+        3. Call handler.Handle(command)
+
+  preservedLogic:
+    - DataSource determination from filename (HEDB/TVEDB/STAT/ACCOUNTING/MOE)
+    - File dialog and Excel opening handled by base class
+
+dataTransformations:
+  universityInfo:
+    input: UniversityId (string) from Excel
+    output: UniversityInfo value object
+    handledBy: UniversityInfo.FromString(id, IUniversityQueryService)
+    properties:
+      - Id: University code
+      - Key: University key (used for database FK)
+      - Name: University name
+      - BuildType: Public/Private
+      - EducationSystem: Education type
+      - Old: Whether university is obsolete
+      - State: University state
+    validation:
+      - Validates university exists in database
+      - Validates university is not obsolete (Old == false)
+    databaseStorage: university.Key (via implicit string operator)
+
+  teacherType:
+    input: ["公立大專校院", "私立大專校院", etc.]
+    output: TeacherType enum instance
+    handledBy: TeacherType.FromValue()
+    databaseStorage: teacherType.Id
+    notes: Uses existing TeacherType enumeration from shared models
+
+  countFields:
+    input: String from Excel (e.g., "1250", "45")
+    output: Count value object
+    handledBy: Count.FromString(value)
+    fields:
+      - RegularTeacher
+      - NonRegularTeacher
+      - NonRegularProf
+      - NonRegularAp
+      - NonRegularAsstProf
+      - NonRegularInstructor
+    validation:
+      - Must be parseable as integer
+      - Must be non-negative (>= 0)
+    databaseStorage: count.Value (via implicit int operator)
+    errorHandling: Count.Validate() returns IEnumerable<IErrorResult>
+
+  percentageRatio:
+    input:
+      - "15.5%" (with % symbol) - from column "編制外專任教師比率%"
+      - "0.155" (decimal) - from column "編制外專任教師比率"
+    output: Percent value object with decimal Value
+    handledBy: Percent value object
+    transformation:
+      - Detect column name format
+      - if columnName.Contains("%"): Percent.Parse(value, true) - no multiplication
+      - else: Percent.Parse(value, false) - multiply by 100
+    example:
+      - Input "15.5%" → Percent.Value = 15.5M
+      - Input "0.155" → Percent.Value = 15.5M
+    databaseStorage: percent.Value.ToString() (stored as string in DB)
+    validation: Must match DecimalNumberPattern regex
+    notes: |
+      Percent.Parse() auto-handles both formats and rounds to 2 decimal places.
+      Both input formats produce identical Percent value object.
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    valid:
+      - file: Valid/basic-import.json
+        purpose: Basic happy path import workflow
+        coverage: [AC-F05, AC-F06]
+        testCases: [TC-DP-001]
+
+    transformations:
+      - file: Transformations/teacher-type.json
+        purpose: TeacherType enum transformation
+        coverage: [AC-F02]
+        testCases: [TC-DT-001, TC-DT-002]
+
+      - file: Transformations/percentage-ratio.json
+        purpose: Percentage ratio parsing (both formats)
+        coverage: [AC-F03]
+        testCases: [TC-DT-010, TC-DT-011, TC-DT-012, TC-DT-013]
+
+    dataSource:
+      - file: DataSource/hedb-import.json
+        purpose: HEDB data source handling
+        coverage: [AC-F04]
+        testCases: [TC-DS-001]
+
+      - file: DataSource/tvedb-import.json
+        purpose: TVEDB data source handling
+        coverage: [AC-F04]
+        testCases: [TC-DS-002]
+
+      - file: DataSource/stat-import.json
+        purpose: STAT data source handling
+        coverage: [AC-F04]
+        testCases: [TC-DS-003]
+
+      - file: DataSource/accounting-import.json
+        purpose: ACCOUNTING data source handling
+        coverage: [AC-F04]
+        testCases: [TC-DS-004]
+
+      - file: DataSource/moe-import.json
+        purpose: MOE data source handling
+        coverage: [AC-F04]
+        testCases: [TC-DS-005]
+
+  unitTests:
+    - test: MoeNonRegularTeacherStatisticsImportSpecification validation
+      scenarios:
+        - null rows collection throws ArgumentNullException
+        - empty rows collection throws InvalidOperationException
+        - missing required fields throws ValidationException
+        - invalid Year value throws ValidationException
+        - invalid numeric field throws ValidationException
+        - invalid TeacherType value throws ValidationException
+        - invalid DataSource value throws ValidationException
+        - valid data passes all validations
+
+    - test: UniversityInfo value object creation
+      scenarios:
+        - Valid UniversityId creates UniversityInfo with all properties
+        - UniversityInfo.Validate() succeeds for active university
+        - UniversityInfo.Validate() fails for obsolete university (Old == true)
+        - UniversityInfo.Validate() fails for non-existent university
+        - Implicit string operator returns university.Key
+
+    - test: Count value object creation
+      scenarios:
+        - Valid numeric string creates Count with Value
+        - Count.Validate() succeeds for non-negative values
+        - Count.Validate() fails for negative values
+        - Count.Validate() fails for non-numeric strings
+        - Implicit int operator returns count.Value
+
+    - test: TeacherType transformation
+      scenarios:
+        - Valid teacher type string parsed correctly
+        - Invalid teacher type throws exception
+
+    - test: Percent value object creation
+      scenarios:
+        - "15.5%" (with %) creates Percent with Value 15.5
+        - "0.155" (decimal) creates Percent with Value 15.5
+        - Percent.Parse() with isNeedTimes100=true multiplies by 100
+        - Percent.Parse() with isNeedTimes100=false keeps value as-is
+        - Invalid format throws ArgumentException
+        - Implicit decimal operator returns percent.Value
+
+  integrationTests:
+    - test: Full import workflow
+      setup:
+        - Create test Excel file with sample data
+        - Mock IUniversityQueryService
+        - Mock ISysSequenceService
+        - Mock Agent_Conn repository
+      execute:
+        - Load Excel via form
+        - Execute import
+      verify:
+        - All DTOs parsed correctly
+        - All value objects created successfully
+        - UniversityInfo value object contains correct Id, Key, Name
+        - Count value objects contain correct numeric values
+        - Percent value object contains correct decimal value
+        - Value object validations executed
+        - UniversityKey lookup called with correct parameters
+        - Bulk insert called with correct DataTable
+        - Database values match value object primitive values (via implicit operators)
+        - No data loss
+
+  comparisonTests:
+    - test: Compare with legacy implementation
+      approach:
+        - Run old FrmMoeNonRegularTeacherStatistics implementation
+        - Run new Command/Handler implementation
+        - Compare database results row-by-row
+      verifications:
+        - Same number of rows inserted
+        - All column values match
+        - Same sequence keys used
+        - Same transaction metadata
+
+performanceRequirements:
+  bulkInsert:
+    method: ExecuteSqlBulkInsert
+    expected: O(n) where n is number of rows
+    constraint: Should handle 10,000 rows in <5 seconds
+
+  lookupOptimization:
+    universityKey:
+      strategy: Cache lookups to avoid repeated queries
+      expected: O(m) where m is unique universities
+
+references:
+  adr: ADR-002 (ImportExcel Command Pattern Refactoring)
+  referenceImplementation: FrmInstituionalEvaluation
+  currentImplementation: ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherStatistics.cs
+  entity: ImportExcel/OpenDataInputModel/Teacher/MoeNonRegularTeacherStatistics.cs
+  sharedValueObjects:
+    - name: Count
+      location: ImportExcel/OpenDataInputModel/Shared/Count.cs
+      purpose: Encapsulates integer counts with validation
+      factoryMethod: Count.FromString(string)
+      validation: IValidate interface
+      implicitOperator: int
+    - name: UniversityInfo
+      location: ImportExcel/OpenDataInputModel/Shared/UniversityInfo.cs
+      purpose: Encapsulates university information with validation
+      factoryMethod: UniversityInfo.FromString(string id, IUniversityQueryService)
+      validation: Custom Validate() method
+      implicitOperator: string (returns Key)
+    - name: Percent
+      location: ImportExcel/OpenDataInputModel/Shared/Percent.cs
+      purpose: Encapsulates percentage values with decimal conversion
+      factoryMethod: Percent.Parse(string, bool)
+      implicitOperator: decimal
+    - name: TeacherType
+      location: ImportExcel/OpenDataInputModel/Shared/TeacherType.cs
+      purpose: Enumeration for teacher categories
+      factoryMethod: TeacherType.FromValue(string)
+    - name: AcademicYear
+      location: ImportExcel/OpenDataInputModel/Shared/AcademicYear.cs
+      purpose: Encapsulates academic year with validation
+      factoryMethod: AcademicYear.FromValue(string)
+
+metadata:
+  createdDate: 2026-01-07
+  version: 1.2.0
+  status: implemented
+  reviewers: []
+  changelog:
+    - version: 1.2.0
+      date: 2026-01-08
+      changes:
+        - Fully implemented entity with value object properties (Year, University, RegularTeacher, etc.)
+        - Entity now uses AcademicYear value object instead of int YEAR
+        - Entity now uses UniversityInfo value object instead of UNIVERSITY_ID/UNIVERSITY_KEY
+        - Entity now uses Count value objects for all integer counts
+        - Entity now uses Percent value object for NON_REGULAR_RATIO
+        - Handler updated to assign value objects directly to entity
+        - BuildDataTable method extracts primitives using implicit operators
+        - Updated algorithm to reflect value object-first approach
+        - Enhanced documentation with databaseStorage mapping for each property
+        - Status changed from draft to implemented
+
+    - version: 1.1.0
+      date: 2026-01-07
+      changes:
+        - Added value object usage (Count, UniversityInfo, Percent)
+        - Updated entity definition with value object properties
+        - Enhanced handler responsibilities for value object creation
+        - Added value object validation scenarios to unit tests
+        - Updated data transformations to reflect value objects

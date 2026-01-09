@@ -1,0 +1,294 @@
+acceptanceCriteria:
+  feature: MoeNonRegularTeacherStatistics Command/Handler Pattern Migration
+  workItem: Docs/ImportExcel/WorkItem/2026-01-07-Refactor-FrmMoeNonRegularTeacherStatistics-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/MoeNonRegularTeacherStatistics-Spec.yaml
+  createdDate: 2026-01-07
+  version: 2.0.0
+  status: pending
+
+  functional:
+    - id: AC-F01
+      category: DTO Mapping
+      criterion: All Excel columns correctly mapped to DTO properties with [Header] attributes
+      verificationMethod: Code review + Compilation check
+      checklist:
+        - [ ] Year mapped to [Header("學年度")]
+        - [ ] UniversityId mapped to [Header("學校代碼")]
+        - [ ] TeacherType mapped to [Header("教師類別")]
+        - [ ] RegularTeacher mapped to [Header("專任教師數(不含其它教師)")]
+        - [ ] NonRegularTeacher mapped to [Header("編制外總數")]
+        - [ ] NonRegularProf mapped to [Header("編制外教授")]
+        - [ ] NonRegularAp mapped to [Header("編制外副教授")]
+        - [ ] NonRegularAsstProf mapped to [Header("編制外助理教授")]
+        - [ ] NonRegularInstructor mapped to [Header("編制外講師")]
+        - [ ] NonRegularRatio mapped to [Header("編制外專任教師比率%")] OR [Header("編制外專任教師比率")]
+      status: pending
+      evidence: null
+
+    - id: AC-F02
+      category: Handler Integration
+      criterion: Handler correctly processes all DTOs and creates valid entities using value objects
+      verificationMethod: Integration test
+      testDataFiles:
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/Valid/basic-import.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/Transformations/teacher-type.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/Transformations/percentage-ratio.json
+      testCases:
+        - TC-H-001: Handler accepts command with DTOs
+        - TC-H-002: Handler creates entities with value objects from DTOs
+        - TC-H-003: Handler handles TeacherType enumeration correctly
+        - TC-H-004: Handler processes percentage ratio for both column formats
+        - TC-H-005: Handler retrieves UniversityInfo via service
+        - TC-H-006: Handler extracts primitive values for database insertion
+      checklist:
+        - [ ] Handler constructs UniversityInfo from DTO.UniversityId
+        - [ ] Handler constructs Count objects from numeric DTO fields
+        - [ ] Handler constructs Percent object from DTO.NonRegularRatio
+        - [ ] Handler constructs TeacherType from DTO.TeacherType
+        - [ ] Handler extracts primitive values via implicit operators
+        - [ ] Handler builds DataTable with correct schema
+        - [ ] Handler executes bulk insert successfully
+      automatedTest: MoeNonRegularTeacherStatisticsHandlerTests.Handle_ValidCommand_ProcessesAllData()
+      status: pending
+      evidence: null
+
+    - id: AC-F03
+      category: DataSource Handling
+      criterion: DataSource correctly determined from filename for all 5 sources
+      verificationMethod: Unit test + Form initial logic test
+      testDataFiles:
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/DataSource/hedb-import.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/DataSource/tvedb-import.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/DataSource/stat-import.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/DataSource/accounting-import.json
+        - Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/DataSource/moe-import.json
+      testCases:
+        - TC-DS-001: Filename contains "高教" → DataSource = "HEDB"
+        - TC-DS-002: Filename contains "技專" → DataSource = "TVEDB"
+        - TC-DS-003: Filename contains "統計處" → DataSource = "STAT"
+        - TC-DS-004: Filename contains "會計處" → DataSource = "ACCOUNTING"
+        - TC-DS-005: Filename contains "教育部" → DataSource = "MOE"
+      automatedTest: FrmMoeNonRegularTeacherStatisticsTests.Initial_SetsCorrectDataSource()
+      status: pending
+      evidence: null
+
+    - id: AC-F04
+      category: Data Persistence and Integrity
+      criterion: All data correctly persisted to MOE_NON_REGULAR_TEACHER_STATISTICS with correct values
+      verificationMethod: Integration test + Database verification
+      testDataFile: Docs/ImportExcel/TestData/Teacher/MoeNonRegularTeacherStatistics/Valid/basic-import.json
+      testCases:
+        - TC-DI-001: Correct number of rows inserted
+        - TC-DI-002: All UNIVERSITY_KEY values valid (from UniversityInfo)
+        - TC-DI-003: All numeric columns are non-negative integers (from Count)
+        - TC-DI-004: NON_REGULAR_RATIO stored as decimal string (from Percent)
+        - TC-DI-005: TeacherType stored as enum Id
+        - TC-DI-006: Sequence keys assigned correctly
+        - TC-DI-007: Transaction metadata correct (TRX_DATE, TRX_USER_KEY)
+        - TC-DI-008: HAVE_DATA = "Y", ACTIVE = "N"
+      databaseChecks:
+        - Row count matches input count
+        - All PKs unique and non-null
+        - UNIVERSITY_KEY is valid (not empty, not null)
+        - All Count-based columns >= 0
+        - NON_REGULAR_RATIO matches expected format
+        - TeacherType Id is valid enum value
+        - No orphaned or inconsistent records
+      automatedTest: MoeNonRegularTeacherStatisticsHandlerTests.Handle_ValidCommand_InsertsCorrectData()
+      status: pending
+      evidence: null
+
+    - id: AC-F05
+      category: Data Integrity - Comparison Test
+      criterion: No data loss or transformation errors compared to legacy implementation
+      verificationMethod: Comparison test (parallel run)
+      approach: |
+        1. Run legacy FrmMoeNonRegularTeacherStatistics with test Excel
+        2. Capture database results
+        3. Clear database
+        4. Run new Command/Handler implementation with same Excel
+        5. Compare results row-by-row
+      comparisonPoints:
+        - Same number of rows
+        - Same UNIVERSITY_KEY values
+        - Same numeric field values
+        - Same NON_REGULAR_RATIO values
+        - Same TeacherType enum Id
+        - Same DataSource values
+      tolerance: Zero differences allowed (except auto-generated keys)
+      automatedTest: MoeNonRegularTeacherStatisticsComparisonTests.Compare_WithLegacy_IdenticalResults()
+      status: pending
+      evidence: null
+
+  quality:
+    - id: AC-Q01
+      category: Code Metrics
+      criterion: Form reduced from ~225 lines to ~40 lines
+      verificationMethod: Line count tool
+      command: wc -l ImportExcel/OpenData/Teacher/FrmMoeNonRegularTeacherStatistics.cs
+      target: "≤ 40 lines"
+      status: pending
+      evidence: null
+
+    - id: AC-Q02
+      category: Test Coverage
+      criterion: Handler achieves >80% code coverage via unit tests
+      verificationMethod: Code coverage tool
+      command: dotnet test --collect:"XPlat Code Coverage"
+      target: "> 80% line coverage for ImportMoeNonRegularTeacherStatisticsHandler"
+      status: pending
+      evidence: null
+
+    - id: AC-Q03
+      category: Code Quality
+      criterion: No compilation errors or warnings
+      verificationMethod: Build verification
+      command: dotnet build --configuration Release
+      target: "0 errors, 0 warnings"
+      status: pending
+      evidence: null
+
+    - id: AC-Q04
+      category: Naming Convention
+      criterion: Follows ADR-002 naming conventions exactly
+      verificationMethod: Code review checklist
+      checklist:
+        - [ ] DTO named MoeNonRegularTeacherStatisticsDto
+        - [ ] Command named ImportMoeNonRegularTeacherStatisticsCommand
+        - [ ] Handler named ImportMoeNonRegularTeacherStatisticsHandler
+        - [ ] Specification named MoeNonRegularTeacherStatisticsImportSpecification
+        - [ ] Dto/ subfolder contains DTO
+        - [ ] Commands/ subfolder contains Command, Handler, Specification
+        - [ ] Entity/ subfolder contains entity class
+      status: pending
+      evidence: null
+
+    - id: AC-Q05
+      category: Dependency Injection
+      criterion: All dependencies injected via constructor
+      verificationMethod: Code review
+      checklist:
+        - [ ] Handler has constructor with IUniversityQueryService
+        - [ ] Handler has constructor with ISysSequenceService
+        - [ ] Handler has constructor with Agent_Conn
+        - [ ] Handler has constructor with specification
+        - [ ] No static method calls for services
+        - [ ] Dependencies are readonly fields
+      status: pending
+      evidence: null
+
+  maintainability:
+    - id: AC-M01
+      category: Separation of Concerns
+      criterion: Form only contains UI logic
+      verificationMethod: Code review
+      checklist:
+        - [ ] Form inherits from FrmImportBaseForm<MoeNonRegularTeacherStatisticsDto>
+        - [ ] Only Execute() method override present
+        - [ ] No business logic in form
+        - [ ] No validation logic in form
+        - [ ] No data access logic in form
+        - [ ] Constructor only does dependency injection
+      status: pending
+      evidence: null
+
+    - id: AC-M02
+      category: Separation of Concerns
+      criterion: Business logic isolated in Handler
+      verificationMethod: Code review
+      checklist:
+        - [ ] Handler independent of UI framework
+        - [ ] Handler is unit testable
+        - [ ] All entity creation logic in Handler
+        - [ ] All value object construction in Handler
+        - [ ] All DataTable creation in Handler
+      status: pending
+      evidence: null
+
+    - id: AC-M03
+      category: Pattern Consistency
+      criterion: Code structure matches reference implementation
+      verificationMethod: Side-by-side code comparison
+      referenceImplementation: FrmInstituionalEvaluation
+      comparisonPoints:
+        - Same inheritance pattern
+        - Same constructor signature pattern
+        - Same Execute() implementation pattern
+        - Same handler instantiation pattern
+        - Same command creation pattern
+      status: pending
+      evidence: null
+
+    - id: AC-M04
+      category: Documentation
+      criterion: Technical specification complete and accurate
+      verificationMethod: Documentation review
+      checklist:
+        - [ ] Specification file linked in work item
+        - [ ] All handler responsibilities documented
+        - [ ] All data transformations documented
+        - [ ] Value object usage documented
+        - [ ] Testing requirements documented
+      status: pending
+      evidence: null
+
+  performance:
+    - id: AC-P01
+      category: Bulk Insert
+      criterion: Import performance within acceptable range
+      verificationMethod: Performance benchmark
+      benchmark: |
+        Test with 1,000 rows Excel file
+        Measure end-to-end import time
+      target: "< 5 seconds for 1,000 rows"
+      comparison: Compare with legacy implementation
+      acceptableDegradation: "< 10% slower than legacy"
+      status: pending
+      evidence: null
+
+  signOff:
+    developer:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+    codeReviewer:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+    qaLead:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+      testingComplete: false
+      testResults: null
+
+    productOwner:
+      name: null
+      date: null
+      signedOff: false
+      comments: null
+
+  notes:
+    - All functional criteria must pass before code review sign-off
+    - All quality criteria must pass before QA sign-off
+    - Performance degradation >10% requires investigation
+    - Comparison test (AC-F05) is MANDATORY before production deployment
+    - Value objects (Count, UniversityInfo, Percent) have their own unit tests
+    - AC focuses on handler integration and data integrity, not value object internals
+    - DataSource determination from filename must be preserved from legacy
+
+  changelog:
+    - version: 2.0.0
+      date: 2026-01-07
+      changes:
+        - Refocused AC on handler functionality and data integrity
+        - Removed value object internal testing (covered by value object unit tests)
+        - Consolidated functional criteria from 7 to 5
+        - Simplified quality and maintainability criteria
+        - Renamed test case IDs for clarity (TC-H, TC-DS, TC-DI)
+        - Added explicit data integrity checks in AC-F04
