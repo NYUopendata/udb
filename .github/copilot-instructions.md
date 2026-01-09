@@ -1,0 +1,28 @@
+# Copilot / 代理使用政策
+
+## 適用範圍
+
+- 適用於本倉庫中所有 AI 代理（含 GitHub Copilot）與協作者。
+- 代理可讀取倉庫內容（含 .github）以生成建議，但不得自動執行未授權的敏感操作。
+
+## Git 操作規範
+
+- 禁止對 main、release 及 release/\* 分支執行 `git push`。
+- 允許推送的分支範例：feature/_、fix/_、refactor/_、docs/_、test/_（可依需求新增，但需避開 main、release/_）。
+- 允許使用 destructive git 指令，但不得作用於受保護分支（main、release/\*）。
+
+## 需人工介入的敏感事項
+
+- 對 main、release、release/\* 的任何推送、合併或變更。
+- 安全、憑證、Secrets 或法務／授權相關決策。
+- CI / Infrastructure / Pipeline 的重大調整或停機風險作業。
+
+## 代理自治範圍
+
+- 一般開發、重構、測試、文件撰寫與對非受保護分支的推送均可由代理執行。
+- 若需例外於上述敏感事項，必須取得明確的人為同意並在 PR／紀錄中註明。
+
+## 參考文件
+
+- CHARTER.md、PRINCIPLES.md、Implementation-principle.md、AGENTS.md（層級治理需依序遵循）。
+- ADR 提案：Docs/ADR/003-governance-docs-update.md（本政策的對應治理變更提案）。
