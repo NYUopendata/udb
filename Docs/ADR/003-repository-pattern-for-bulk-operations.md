@@ -283,15 +283,15 @@ var handler = new ImportFullTimeTeacherArrearsHandler(
 
 ## 驗收條件
 
-- [x] 建立 IReportRepository、IBulkRepository<T>、IUnitOfWork 介面
-- [x] 實作 SqlReportRepository 用於目前 SQL Server 操作
-- [x] 實作 InMemoryDataWriter 用於測試
-- [x] 為 5 個處理程式類型建立測試資料建造者
-- [x] 重構 5 個處理程式以使用 IReportRepository
-- [x] 更新 5 個 Forms 注入 IReportRepository
-- [x] 達成 >80% 處理程式測試涵蓋率 (依據 ADR-002)
-- [x] 記錄 LSP 合規性與可擴展性策略
-- [x] 零破壞性變更至舊版程式碼
+- [ ] 建立 IReportRepository、IBulkRepository<T>、IUnitOfWork 介面
+- [ ] 實作 SqlReportRepository 用於目前 SQL Server 操作
+- [ ] 實作 InMemoryDataWriter 用於測試
+- [ ] 為 5 個處理程式類型建立測試資料建造者
+- [ ] 重構 5 個處理程式以使用 IReportRepository
+- [ ] 更新 5 個 Forms 注入 IReportRepository
+- [ ] 達成 >80% 處理程式測試涵蓋率 (依據 ADR-002)
+- [ ] 記錄 LSP 合規性與可擴展性策略
+- [ ] 零破壞性變更至舊版程式碼
 
 ## 相關文件
 
