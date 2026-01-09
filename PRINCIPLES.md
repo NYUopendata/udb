@@ -139,7 +139,7 @@ algorithm:
   - 若驗證失敗，將錯誤加入清單
 ```
 
-**Reference**: For detailed guidance on specification-agnostic documentation, see Implementation-principle.md §1 (Code Quality Standards).
+**Reference**: For detailed guidance on specification-agnostic documentation, see the implementation guidelines in `Implementation-principle.md`.
 
 ---
 
