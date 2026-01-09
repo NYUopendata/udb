@@ -1,5 +1,8 @@
 # IP_Web Codebase Architecture Overview
 
+## Assistant Response Language
+- Always respond in zh-TW (Traditional Chinese).
+
 ## Executive Summary
 
 IP_Web is a comprehensive **Educational Data Management System** built on a layered architecture pattern with elements of Domain-Driven Design (DDD). The system manages institutional data for Taiwan's higher education institutions, with specialized modules for Excel import/export, reporting, student records, financial data, and university administration.
