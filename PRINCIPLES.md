@@ -100,6 +100,49 @@ These principles operationalize the organization's charter values (educational m
 
 ---
 
+## 7. Specification Documents Must Be Implementation-Agnostic
+
+**Specifications describe WHAT and WHY, not HOW.**
+
+Specification files (Spec.yaml, WorkItem.yaml, AC.yaml) are source-of-truth documents that describe system behavior independent of implementation language or technology. They should never contain actual code.
+
+- ✓ Use semantic/symbolic descriptions: "validate all fields", not actual validation code
+- ✓ Describe data transformations as algorithms: "map Chinese reason to English code", not switch statements
+- ✓ Reference existing patterns: "Follow Repository Pattern as implemented in X", not code examples
+- ✓ Use input-processing-output format for complex operations
+- ✓ List mappings and rules as data structures, not implementation loops
+- ✗ Never embed C# code blocks in specification documents
+- ✗ Never copy method implementations into spec files
+- ✗ Never use language-specific syntax (LINQ, foreach, etc.) in specs
+
+**Why this matters**:
+1. **Reusability**: Specs should guide implementation in any language or framework
+2. **Clarity**: Code distracts from business logic; specifications focus on intent
+3. **Traceability**: Specifications become unambiguous requirements, not just code comments
+4. **Testing**: Acceptance criteria can be verified against spec, not against code
+
+**Example - WRONG (contains code)**:
+```yaml
+algorithm: |
+  foreach (var dto in dtos)
+  {
+      if (Regex.IsMatch(dto.Semester, @"^(上|下|1|2)$"))
+          errors.Add("Invalid semester");
+  }
+```
+
+**Example - RIGHT (semantic)**:
+```yaml
+algorithm:
+  - 迴圈遍歷每個 DTO
+  - 驗證 Semester 格式是否符合 ^(上|下|1|2)$
+  - 若驗證失敗，將錯誤加入清單
+```
+
+**Reference**: For detailed guidance on specification-agnostic documentation, see the implementation guidelines in `Implementation-principle.md`.
+
+---
+
 ## Principle Hierarchy (When Conflicts Arise)
 
 1. **Security** > All other concerns
@@ -107,6 +150,7 @@ These principles operationalize the organization's charter values (educational m
 3. **Correctness** > Elegance
 4. **User Safety** > User Convenience
 5. **Existing Patterns** > Novel Approaches (unless user approves)
+6. **Implementation-Agnostic Specs** > Code Examples (specs must not contain actual code)
 
 ---
 
@@ -143,6 +187,7 @@ When conflicts arise, higher authority supersedes lower.
 
 ---
 
-*Version: 1.0*
-*Word count: ~490*
-*Last updated: 2026-01-04*
+*Version: 1.1*
+*Word count: ~780*
+*Last updated: 2026-01-07*
+*Changes in 1.1*: Added Principle #7 (Specification Documents Must Be Implementation-Agnostic) to address the requirement that specification files must describe behavior independently of implementation language/code
