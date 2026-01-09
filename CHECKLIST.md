@@ -13,6 +13,7 @@
 - [ ] **Input validation present** - User inputs are validated and sanitized
 - [ ] **Authorization checks added** - Permissions verified before data access/modification
 - [ ] **No secrets in commit** - Check files for .env, credentials.json, connection strings
+- [ ] **No local AI settings in commit** - `.claude/settings.local.json` is not staged (local-only)
 
 ## Code Quality
 
@@ -51,6 +52,7 @@
 - [ ] **Did I verify current state?** - Read files, checked database schema before changes
 - [ ] **Are there any known bugs?** - No known issues in the code being committed
 - [ ] **Would I merge this in production?** - Code quality meets production standards
+- [ ] **No protected-branch push** - No direct `git push` to `main` or `release/*` (use PR flow)
 
 ## Quick Verification Commands
 
