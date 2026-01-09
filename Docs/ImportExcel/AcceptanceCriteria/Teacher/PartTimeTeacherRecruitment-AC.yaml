@@ -1,0 +1,205 @@
+acceptanceCriteria:
+  feature: PartTimeTeacherRecruitment Command/Handler Pattern Refactor
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherRecruitment-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherRecruitment-Spec.yaml
+  createdDate: 2026-01-09
+  status: pending
+
+  functional:
+    - id: AC-F01
+      category: DTO Mapping
+      criterion: All 8 Excel columns correctly mapped to DTO properties
+      verificationMethod: Code review + Compilation check
+      checklist:
+        - [ ] Year mapped to [Header("學年度")]
+        - [ ] UniversityId mapped to [Header("學校代碼")]
+        - [ ] HaveMajorJobNotRehire mapped to [Header("具本職不予再聘人數")]
+        - [ ] NoMajorJobNotRehire mapped to [Header("未具本職不予再聘人數")]
+        - [ ] HaveMajorJobRehire mapped to [Header("具本職再聘人數")]
+        - [ ] NoMajorJobRehire mapped to [Header("未具本職再聘人數")]
+        - [ ] HaveMajorJobNew mapped to [Header("具本職新聘人數")]
+        - [ ] NoMajorJobNew mapped to [Header("未具本職新聘人數")]
+      testCases: []
+      status: pending
+      evidence: null
+
+    - id: AC-F02
+      category: DTO → Entity Mapping
+      criterion: DTO maps to entity with all properties exactly mapped (6 situations per DTO)
+      verificationMethod: Unit test
+      testCases:
+        - TC-DT-001: 具本職不予再聘人數 → situation=fired, major_job=Y
+        - TC-DT-002: 未具本職不予再聘人數 → situation=fired, major_job=N
+        - TC-DT-003: 具本職再聘人數 → situation=rehired, major_job=Y
+        - TC-DT-004: 未具本職再聘人數 → situation=rehired, major_job=N
+        - TC-DT-005: 具本職新聘人數 → situation=new, major_job=Y
+        - TC-DT-006: 未具本職新聘人數 → situation=new, major_job=N
+      status: pending
+      evidence: null
+
+    - id: AC-F03
+      category: Entity Completeness
+      criterion: Entity values are complete (no required fields null) after mapping
+      verificationMethod: Unit test
+      checklist:
+        - [ ] Year is set and valid
+        - [ ] UniversityKey is resolved
+        - [ ] Situation id is not null
+        - [ ] MajorJob is Y/N
+        - [ ] Count is numeric (0 allowed)
+        - [ ] SerialNumber is assigned
+      testCases:
+        - TC-DT-010: Empty count → 0 and still valid
+        - TC-VR-001: Non-numeric count is rejected
+      status: pending
+      evidence: null
+
+    - id: AC-F04
+      category: Data Table Mapping
+      criterion: Flattened rows (DTO * 6) map 1:1 to DataTable rows
+      verificationMethod: Unit test
+      testCases:
+        - TC-DP-001: DTO count * 6 equals DataTable row count
+        - TC-DP-002: Each flattened row maps to exactly one DataRow
+      status: pending
+      evidence: null
+
+    - id: AC-F05
+      category: Data Persistence
+      criterion: Bulk insert to SIRD_PART_TIME_TEACHER_RECRUITMENT completes successfully
+      verificationMethod: Integration test + Database verification
+      testCases:
+        - TC-DP-010: Insert rows and verify row count
+        - TC-DP-011: Verify all column values match source DTOs
+        - TC-DP-012: Verify transaction metadata (TRX_DATE, TRX_USER_KEY)
+      status: pending
+      evidence: null
+
+    - id: AC-F06
+      category: Data Source Mapping
+      criterion: DataSource.Id derived from filename is stored in data_source
+      verificationMethod: Unit test
+      testCases:
+        - TC-DT-020: Filename contains 高教 → DataSource.Id=HEDB
+        - TC-DT-021: Filename contains 技專 → DataSource.Id=TVEDB
+        - TC-DT-022: Filename contains 教育部 → DataSource.Id=MOE
+      status: pending
+      evidence: null
+
+  quality:
+    - id: AC-Q01
+      category: Code Metrics
+      criterion: Form reduced to minimal orchestration logic only
+      verificationMethod: Line count tool
+      measurement: |
+        Before: wc -l FrmPartTimeTeacherRecruitment.cs (old)
+        After: wc -l FrmPartTimeTeacherRecruitment.cs (new)
+      target: "≤ 40 lines"
+      status: pending
+      evidence: null
+
+    - id: AC-Q02
+      category: Test Coverage
+      criterion: Handler achieves >80% code coverage via unit tests
+      verificationMethod: Code coverage tool
+      command: dotnet test --collect:"XPlat Code Coverage"
+      target: "> 80% line coverage for ImportPartTimeTeacherRecruitmentHandler"
+      status: pending
+      evidence: null
+
+    - id: AC-Q03
+      category: Code Quality
+      criterion: No compilation errors or warnings
+      verificationMethod: Build verification
+      command: dotnet build --configuration Release
+      target: "0 errors, 0 warnings"
+      status: pending
+      evidence: null
+
+    - id: AC-Q04
+      category: Naming Convention
+      criterion: Follows ADR-002 naming conventions
+      verificationMethod: Code review checklist
+      checklist:
+        - [ ] DTO named PartTimeTeacherRecruitmentDto
+        - [ ] Command named ImportPartTimeTeacherRecruitmentCommand
+        - [ ] Handler named ImportPartTimeTeacherRecruitmentHandler
+        - [ ] Specification named PartTimeTeacherRecruitmentImportSpecification
+        - [ ] Files in correct folders (Dto/Commands/Entity)
+      status: pending
+      evidence: null
+
+  maintainability:
+    - id: AC-M01
+      category: Separation of Concerns
+      criterion: Form contains only Execute override (no business logic)
+      verificationMethod: Code review
+      checklist:
+        - [ ] Form inherits FrmImportBaseForm<PartTimeTeacherRecruitmentDto>
+        - [ ] Execute creates handler + command only
+        - [ ] No validation logic in form
+        - [ ] No data access logic in form
+      status: pending
+      evidence: null
+
+    - id: AC-M02
+      category: Separation of Concerns
+      criterion: Single handler consolidates mapping + persistence
+      verificationMethod: Code review
+      checklist:
+        - [ ] No CreatePartTimeTeacherRecruitmentCommandHandler
+        - [ ] No BatchInsertPartTimeTeacherRecruitmentCommandHandler
+        - [ ] Import handler owns DTO→Entity mapping and DataTable build
+      status: pending
+      evidence: null
+
+    - id: AC-M03
+      category: Command Design
+      criterion: Command carries IEnumerable<Dto> and is immutable
+      verificationMethod: Code review
+      checklist:
+        - [ ] Rows is IEnumerable<PartTimeTeacherRecruitmentDto>
+        - [ ] No setters on command properties
+        - [ ] Constructor initializes all properties
+      status: pending
+      evidence: null
+
+    - id: AC-M04
+      category: Pattern Consistency
+      criterion: Code structure matches FrmInstituionalEvaluation
+      verificationMethod: Side-by-side comparison
+      comparisonPoints:
+        - Same Execute() orchestration pattern
+        - Same handler + command creation pattern
+      status: pending
+      evidence: null
+
+  performance:
+    - id: AC-P01
+      category: Bulk Insert
+      criterion: Bulk insert completes within acceptable time for 10,000 rows
+      verificationMethod: Benchmark
+      target: "< 5 seconds for 10,000 rows"
+      status: pending
+      evidence: null
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.2
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.2
+      date: 2026-01-09
+      changes:
+        - Added explicit rejection case for non-numeric count values
+    - version: 1.0.1
+      date: 2026-01-09
+      changes:
+        - Clarified flattened-row mapping requirement for DataTable
+        - Clarified DataSource.Id persistence requirement
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial acceptance criteria for PartTimeTeacherRecruitment refactor
+        - Added DTO mapping, entity completeness, and DataTable mapping checks

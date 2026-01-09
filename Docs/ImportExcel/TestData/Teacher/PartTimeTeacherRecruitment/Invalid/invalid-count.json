@@ -1,0 +1,42 @@
+{
+  "testCase": {
+    "id": "TC-VR-001",
+    "category": "validation",
+    "description": "Non-numeric count value is rejected",
+    "acceptanceCriteria": "AC-F03",
+    "priority": "high"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "具本職不予再聘人數": "abc",
+        "未具本職不予再聘人數": "0",
+        "具本職再聘人數": "0",
+        "未具本職再聘人數": "0",
+        "具本職新聘人數": "0",
+        "未具本職新聘人數": "0"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-兼任教師聘任情形-111.xlsx",
+      "trxDate": "2026-01-09"
+    }
+  },
+  "expectedOutput": {
+    "exceptionType": "ValidationException",
+    "exceptionMessage": "Count field HaveMajorJobNotRehire must be numeric or empty"
+  },
+  "assertions": [
+    {
+      "type": "validation",
+      "description": "ValidationException thrown for non-numeric count value"
+    }
+  ],
+  "notes": [
+    "Counts must be numeric or empty",
+    "This test confirms non-numeric values are explicitly rejected"
+  ]
+}

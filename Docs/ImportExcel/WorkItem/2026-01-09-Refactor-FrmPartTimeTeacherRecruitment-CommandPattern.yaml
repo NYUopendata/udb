@@ -1,0 +1,199 @@
+workItem:
+  id: Refactor-FrmPartTimeTeacherRecruitment-CommandPattern
+  title: Refactor FrmPartTimeTeacherRecruitment to DTO-based Command/Handler Pattern
+  date: 2026-01-09
+  status: draft
+  priority: medium
+  domain: Teacher
+  estimatedEffort: 4-6 hours
+
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherRecruitment-Spec.yaml
+
+  context:
+    problem: |
+      FrmPartTimeTeacherRecruitment currently uses a row-level command object as the Excel
+      mapping model, and splits logic into a Create handler plus a BatchInsert handler.
+      This violates SRP (command doubles as DTO), scatters mapping/validation logic, and
+      makes the flow redundant and harder to test.
+
+    currentState:
+      file: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherRecruitment.cs
+      lineCount: 36
+      pattern: Hybrid (Command-as-DTO + Create/Batch handlers)
+      testability: Medium (handlers exist but orchestration is fragmented)
+      dataMapping: Situation/major_job derived from header text in Entity
+
+    targetState:
+      pattern: DTO + ImportCommand + single handler (ADR-002)
+      lineCount: ~25 (form only)
+      testability: High (handler testable independently)
+      referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+
+  scope:
+    filesToCreate:
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Dto/PartTimeTeacherRecruitmentDto.cs
+        purpose: DTO with [Header] attributes mapping Excel columns
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Commands/ImportPartTimeTeacherRecruitmentCommand.cs
+        purpose: Immutable command carrying DTOs and metadata
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Commands/ImportPartTimeTeacherRecruitmentHandler.cs
+        purpose: Handler implementing IEventHandler<TCommand> (mapping + validation + bulk insert)
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Commands/PartTimeTeacherRecruitmentImportSpecification.cs
+        purpose: Validation rules and pre-import checks
+
+    filesToModify:
+      - path: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherRecruitment.cs
+        changes:
+          - Change base class to FrmImportBaseForm<PartTimeTeacherRecruitmentDto>
+          - Override Execute(IEnumerable<PartTimeTeacherRecruitmentDto>)
+          - Create handler + command and call Handle()
+
+      - path: ImportExcel/ImportExcel.csproj
+        changes:
+          - Add new DTO/Command/Handler/Specification compile entries
+          - Remove legacy Create/Batch command compile entries if deleted
+
+    filesToRemove:
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Command/CreatePartTimeTeacherRecruitmentCommand.cs
+        reason: Replaced by DTO + Import command pattern
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Command/BatchInsertPartTimeTeacherRecruitmentCommand.cs
+        reason: Batch insert merged into Import handler
+
+  alignmentWithPrinciples:
+    charter:
+      - principle: Long-Term Maintainability
+        alignment: SRP separation (DTO vs command vs handler) improves readability and testability
+
+      - principle: Reliability Over Features
+        alignment: Validation centralized in specification reduces silent data issues
+
+    principles:
+      - principle: Follow Existing Patterns
+        alignment: Uses ADR-002 Command/Handler pattern with DTO input
+
+      - principle: Separation of Concerns
+        alignment: Excel parsing, mapping, validation, and persistence are separated
+
+    adr:
+      - reference: ADR-002
+        section: Implementation Strategy
+        alignment: Matches established ImportExcel refactoring approach
+
+  implementationPlan:
+    step1:
+      task: Create folder structure
+      commands:
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Dto
+        - mkdir ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Commands
+      validation: Folders created successfully
+
+    step2:
+      task: Create DTO
+      referTo: specification.dto
+      validation: Compiles, all Excel columns mapped with [Header] attributes
+
+    step3:
+      task: Create Import command
+      referTo: specification.command
+      validation: Compiles, immutable properties
+
+    step4:
+      task: Create specification (validation)
+      referTo: specification.specification
+      validation: Unit tests pass for required-field and numeric rules
+
+    step5:
+      task: Create handler
+      referTo: specification.handler
+      dependencies:
+        - IUniversityQueryService
+        - ISysSequenceService
+        - Agent_Conn
+        - PartTimeTeacherRecruitmentImportSpecification
+      validation: Unit tests pass, integration test with sample Excel
+
+    step6:
+      task: Refactor form
+      referTo: specification.form
+      validation: Compiles, manual test with real Excel file
+
+    step7:
+      task: Remove legacy Create/Batch commands
+      validation: No references remain, project builds
+
+    step8:
+      task: Update ImportExcel.csproj
+      validation: All new files included, build passes
+
+    step9:
+      task: Execute test plan
+      referTo: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherRecruitment-TestPlan.yaml
+      validation: All tests pass
+
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherRecruitment-AC.yaml
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherRecruitment/
+    schema: Docs/ImportExcel/TestData/schema.json
+    sets:
+      - Valid/basic-import.json
+      - Transformations/situation-mapping.json
+      - Transformations/count-empty.json
+      - Invalid/invalid-count.json
+    totalTestCases: 12+
+    coverage:
+      - Transformation tests: 8 cases (situation + major_job mapping)
+      - Validation tests: 4 cases (required fields, numeric counts)
+      - Integration tests: 1 case
+
+  definitionOfDone:
+    - [ ] All acceptance criteria verified (see AC document)
+    - [ ] Code reviewed and approved
+    - [ ] Unit tests pass (>80% coverage)
+    - [ ] Integration tests pass
+    - [ ] Comparison test with legacy implementation passes
+    - [ ] No compilation errors or warnings
+    - [ ] Documentation updated (specification, AC, test plan)
+    - [ ] Sign-off obtained from all stakeholders
+
+  risks:
+    - risk: Situation mapping logic (header text → situation/major_job) diverges from legacy
+      probability: Medium
+      impact: High
+      mitigation: Unit tests for all 6 headers + comparison test with legacy
+
+    - risk: Numeric parsing for count values rejects legacy inputs
+      probability: Low
+      impact: Medium
+      mitigation: Allow empty as 0 and only reject non-numeric strings
+
+    - risk: DataSource mapping changes (Value vs Id)
+      probability: Low
+      impact: Medium
+      mitigation: Use DataSource.FromString(filename) and assert Id is stored
+
+  assignedTo: null
+  reviewer: null
+  estimatedCompletionDate: null
+  actualCompletionDate: null
+
+  references:
+    charter: CHARTER.md
+    principles: PRINCIPLES.md
+    implementationPrinciple: Implementation-principle.md
+    adr: ADR-002
+    specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherRecruitment-Spec.yaml
+    acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherRecruitment-AC.yaml
+    testPlan: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherRecruitment-TestPlan.yaml
+    referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+    currentImplementation: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherRecruitment.cs
+    referenceWorkItem: Docs/ImportExcel/WorkItem/2026-01-06-Refactor-FrmFullTimeTeacherArrears-CommandPattern.yaml
+    refactorGuide: Docs/ImportExcel/refactor.md
+
+  notes:
+    - Command carries IEnumerable<PartTimeTeacherRecruitmentDto> (see ImportInstituionalEvaluationsCommand)
+    - Handler merges mapping + bulk insert to avoid redundant Create/Batch handlers
+    - Keep existing Entity/Situation value objects; flatten in handler for persistence

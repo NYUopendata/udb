@@ -1,0 +1,96 @@
+implementationPhase:
+  feature: PartTimeTeacherRecruitment Import Refactor
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherRecruitment-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherRecruitment-Spec.yaml
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherRecruitment-AC.yaml
+  testPlan: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherRecruitment-TestPlan.yaml
+  status: draft
+
+  phases:
+    - id: P1
+      name: Preparation
+      goals:
+        - Align folder structure with ADR-002
+        - Confirm header mapping and data table schema
+      tasks:
+        - Create Dto/Commands folders
+        - Review existing entity and Situation mapping logic
+        - Confirm target table columns in handler schema
+      exitCriteria:
+        - Folder structure created
+        - Spec validated against current schema
+
+    - id: P2
+      name: Core Build
+      goals:
+        - Implement DTO, command, specification, handler
+        - Consolidate mapping + bulk insert in one handler
+      tasks:
+        - Implement PartTimeTeacherRecruitmentDto
+        - Implement ImportPartTimeTeacherRecruitmentCommand
+        - Implement PartTimeTeacherRecruitmentImportSpecification
+        - Implement ImportPartTimeTeacherRecruitmentHandler
+      exitCriteria:
+        - Code compiles
+        - Unit tests for validation and mapping pass
+
+    - id: P3
+      name: Form Integration
+      goals:
+        - Update WinForms entrypoint to DTO-based flow
+      tasks:
+        - Refactor FrmPartTimeTeacherRecruitment to use FrmImportBaseForm<Dto>
+        - Wire Execute to handler + command
+        - Remove legacy Create/Batch command references
+      exitCriteria:
+        - Form compiles and imports via new handler
+
+    - id: P4
+      name: Verification
+      goals:
+        - Validate against acceptance criteria
+      tasks:
+        - Run unit tests for mapping and validation
+        - Run integration test for bulk insert
+        - Compare results against legacy output if available
+      exitCriteria:
+        - AC-F01 ~ AC-F06 verified
+        - No regressions vs legacy
+
+    - id: P5
+      name: Closure
+      goals:
+        - Finalize documentation and cleanup
+      tasks:
+        - Update ImportExcel.csproj compile includes
+        - Remove obsolete Create/Batch command files
+        - Update documentation status if approved
+      exitCriteria:
+        - Documentation complete
+        - Build clean
+
+  deliverables:
+    - DTO, command, specification, and handler implementation
+    - Updated FrmPartTimeTeacherRecruitment
+    - Test coverage aligned with AC
+
+  dependencies:
+    - IUniversityQueryService
+    - ISysSequenceService
+    - Agent_Conn
+
+  risks:
+    - Header-based mapping mismatch with legacy behavior
+    - DataSource conversion differences (Value vs Id)
+    - Count parsing rejects legacy non-numeric inputs
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.0
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial implementation phase plan for PartTimeTeacherRecruitment refactor
