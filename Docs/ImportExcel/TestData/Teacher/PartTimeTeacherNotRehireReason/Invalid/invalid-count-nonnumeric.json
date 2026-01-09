@@ -1,0 +1,66 @@
+{
+  "testCase": {
+    "id": "TC-EC-001",
+    "category": "edge-case",
+    "description": "Non-numeric count is coerced to 0 (legacy compatibility)",
+    "acceptanceCriteria": "AC-F03",
+    "priority": "high"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "僅規劃單一學期開課": "abc",
+        "課程調整無開課需求": "1",
+        "兼任教師專業與課程不符": "0",
+        "原開設課程改由專任教師授課": "0",
+        "原開設課程改由其他兼任教師授課": "0",
+        "轉任校內專任教師": "0",
+        "轉任校內其他職務": "0",
+        "無繼續任教意願": "0",
+        "教學滿意度不佳": "0",
+        "因學生選課人數未達開課標準": "0",
+        "轉任其他學校(機關或組織)專任職務": "0",
+        "兼任教師本職機關未同意授課": "0",
+        "未能配合課程安排時間": "0",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "0",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "0"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-兼任教師不續聘原因-111.xlsx",
+      "trxDate": "2026-01-09"
+    }
+  },
+  "mocks": {
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "databaseRows": [
+      { "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 1, "count": 0 }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "validation",
+      "description": "Import does not fail; reason id=1 count is coerced to 0"
+    }
+  ],
+  "notes": [
+    "Compatibility decision: keep current Count.FromString int.TryParse behavior",
+    "TODO: future version should reject non-numeric values"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "testCase": {
+    "id": "TC-DI-001",
+    "category": "integration",
+    "description": "Basic successful import expands one row into 18 reason rows",
+    "acceptanceCriteria": "AC-F05",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "僅規劃單一學期開課": "2",
+        "課程調整無開課需求": "1",
+        "兼任教師專業與課程不符": "0",
+        "原開設課程改由專任教師授課": "0",
+        "原開設課程改由其他兼任教師授課": "0",
+        "轉任校內專任教師": "0",
+        "轉任校內其他職務": "0",
+        "無繼續任教意願": "0",
+        "教學滿意度不佳": "0",
+        "因學生選課人數未達開課標準": "0",
+        "轉任其他學校(機關或組織)專任職務": "0",
+        "兼任教師本職機關未同意授課": "0",
+        "未能配合課程安排時間": "0",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "0",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "3"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-兼任教師不續聘原因-111.xlsx",
+      "trxDate": "2026-01-09"
+    }
+  },
+  "mocks": {
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "databaseRows": [
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 1, "count": 2, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 2, "count": 1, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 3, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 4, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 5, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 6, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 7, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 8, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 9, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 10, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 11, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 12, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 13, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 14, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 15, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 16, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 17, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
+      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 18, "count": 3, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "databaseState",
+      "description": "Exactly 18 rows inserted for one DTO",
+      "checks": { "rowCount": 18, "tableName": "sird_part_time_teacher_not_rehire_reasons" }
+    }
+  ]
+}
