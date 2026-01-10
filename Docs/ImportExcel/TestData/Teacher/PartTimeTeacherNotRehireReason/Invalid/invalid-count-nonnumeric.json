@@ -50,7 +50,13 @@
   },
   "expectedOutput": {
     "databaseRows": [
-      { "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 1, "count": 0 }
+      {
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 1,
+        "count": 0
+      }
     ]
   },
   "assertions": [

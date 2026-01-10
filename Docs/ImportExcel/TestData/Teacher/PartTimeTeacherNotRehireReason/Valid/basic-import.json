@@ -50,31 +50,232 @@
   },
   "expectedOutput": {
     "databaseRows": [
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 1, "count": 2, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 2, "count": 1, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 3, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 4, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 5, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 6, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 7, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 8, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 9, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 10, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 11, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 12, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 13, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 14, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 15, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 16, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 17, "count": 0, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 },
-      { "serial_number": 1, "year": 111, "data_source": "HEDB", "university_key": "UNIVERSITY_KEY_0001", "reasons": 18, "count": 3, "ACTIVE": "N", "TRX_DATE": "2026-01-09", "TRX_USER_KEY": "Robot", "TRX_USER_SERIAL_KEY": 1 }
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 1,
+        "count": 2,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 2,
+        "count": 1,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 3,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 4,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 5,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 6,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 7,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 8,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 9,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 10,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 11,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 12,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 13,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 14,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 15,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 16,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 17,
+        "count": 0,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "reasons": 18,
+        "count": 3,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      }
     ]
   },
   "assertions": [
     {
       "type": "databaseState",
       "description": "Exactly 18 rows inserted for one DTO",
-      "checks": { "rowCount": 18, "tableName": "sird_part_time_teacher_not_rehire_reasons" }
+      "checks": {
+        "rowCount": 18,
+        "tableName": "sird_part_time_teacher_not_rehire_reasons"
+      }
     }
   ]
 }
