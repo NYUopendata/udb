@@ -304,6 +304,14 @@
     </Compile>
     <Compile Include="Infrastructure\OpendataContext.cs" />
     <Compile Include="Infrastructure\UlistContext.cs" />
+    <Compile Include="Infrastructure\Abstractions\IBulkRepository.cs" />
+    <Compile Include="Infrastructure\Abstractions\IReportRepository.cs" />
+    <Compile Include="Infrastructure\Abstractions\IUnitOfWork.cs" />
+    <Compile Include="Infrastructure\BulkOperationRunner.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\BulkDataTableBuilder.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlBulkRepository.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlReportRepository.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlUnitOfWork.cs" />
     <Compile Include="Kernal\Error\ErrorCollection.cs" />
     <Compile Include="Kernal\Error\ErrorResult.cs" />
     <Compile Include="Kernal\Event\IDomainEvent.cs" />
