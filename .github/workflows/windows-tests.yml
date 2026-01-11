@@ -14,9 +14,15 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
       - name: Restore
-        run: msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=Release
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=Release /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
       - name: Build
-        run: msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=Release
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=Release /p:SolutionDir="$solutionDir"
       - name: Run ImportExcel.UnitTests (vstest.console.exe)
         shell: pwsh
         run: |
