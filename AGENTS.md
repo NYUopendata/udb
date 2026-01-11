@@ -3,6 +3,10 @@
 ## Assistant Response Language
 - Always respond in zh-TW (Traditional Chinese).
 
+## Mandatory Governance
+- Must follow CHARTER.md.
+- Must follow PRINCIPLES.md.
+
 ## Executive Summary
 
 IP_Web is a comprehensive **Educational Data Management System** built on a layered architecture pattern with elements of Domain-Driven Design (DDD). The system manages institutional data for Taiwan's higher education institutions, with specialized modules for Excel import/export, reporting, student records, financial data, and university administration.
@@ -878,4 +882,3 @@ For new developers joining the project:
 IP_Web is a mature, well-structured enterprise system managing critical higher education data. While the legacy monolithic architecture has served well, the new ServicesAndWebApps initiative represents the strategic evolution toward modern, scalable microservices. The consistent use of design patterns and clear architectural layering makes the codebase maintainable despite its scale.
 
 Key to understanding IP_Web is recognizing the **dual architecture**: maintain the legacy while progressively extracting bounded contexts into independent services. The YAML-driven specifications and Expression Tree-based parsing demonstrate thoughtful, domain-driven engineering decisions that support long-term evolution.
-
