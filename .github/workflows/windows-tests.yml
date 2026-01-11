@@ -1,0 +1,32 @@
+name: windows-tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+
+jobs:
+  importexcel-unit-tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Restore
+        run: msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=Release
+      - name: Build
+        run: msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=Release
+      - name: Run ImportExcel.UnitTests (vstest.console.exe)
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installPath = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
+          if (-not $installPath) {
+            throw "Visual Studio installation not found."
+          }
+          $vstest = Join-Path $installPath "Common7\IDE\Extensions\TestPlatform\vstest.console.exe"
+          if (-not (Test-Path $vstest)) {
+            throw "vstest.console.exe not found at $vstest"
+          }
+          & $vstest "ImportExcel.UnitTests\bin\Release\ImportExcel.UnitTests.dll"
