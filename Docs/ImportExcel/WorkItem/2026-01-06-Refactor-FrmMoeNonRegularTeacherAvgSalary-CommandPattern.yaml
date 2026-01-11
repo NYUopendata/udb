@@ -169,8 +169,9 @@ workItem:
   definitionOfDone:
     - [ ] All acceptance criteria verified (see AC document)
     - [ ] Code reviewed and approved
-    - [ ] Unit tests pass (>80% coverage)
+    - [ ] Unit tests pass (handler coverage >80%)
     - [ ] Integration tests pass
+    - [ ] Manual verification completed
     - [ ] Comparison test with legacy implementation passes
     - [ ] 1-to-N expansion verified (1 Excel row → 4 database rows)
     - [ ] No compilation errors or warnings
