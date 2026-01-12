@@ -1,0 +1,278 @@
+{
+  "testCase": {
+    "id": "TC-DT-001",
+    "category": "transformation",
+    "description": "Situation mapping for all 6 headers",
+    "acceptanceCriteria": "AC-F02",
+    "priority": "high"
+  },
+  "testSuite": {
+    "name": "Situation Mapping Test Suite",
+    "totalCases": 6
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-001",
+      "description": "具本職不予再聘人數 → fired + Y",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "2",
+            "未具本職不予再聘人數": "0",
+            "具本職再聘人數": "0",
+            "未具本職再聘人數": "0",
+            "具本職新聘人數": "0",
+            "未具本職新聘人數": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "fired",
+            "major_job": "Y",
+            "count": 2
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "具本職不予再聘人數",
+          "expected": "fired",
+          "description": "Header maps to fired"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "具本職不予再聘人數",
+          "expected": "Y",
+          "description": "Header maps to major_job=Y"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-002",
+      "description": "未具本職不予再聘人數 → fired + N",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "0",
+            "未具本職不予再聘人數": "1",
+            "具本職再聘人數": "0",
+            "未具本職再聘人數": "0",
+            "具本職新聘人數": "0",
+            "未具本職新聘人數": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "fired",
+            "major_job": "N",
+            "count": 1
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "未具本職不予再聘人數",
+          "expected": "fired",
+          "description": "Header maps to fired"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "未具本職不予再聘人數",
+          "expected": "N",
+          "description": "Header maps to major_job=N"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-003",
+      "description": "具本職再聘人數 → rehired + Y",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "0",
+            "未具本職不予再聘人數": "0",
+            "具本職再聘人數": "3",
+            "未具本職再聘人數": "0",
+            "具本職新聘人數": "0",
+            "未具本職新聘人數": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "rehired",
+            "major_job": "Y",
+            "count": 3
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "具本職再聘人數",
+          "expected": "rehired",
+          "description": "Header maps to rehired"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "具本職再聘人數",
+          "expected": "Y",
+          "description": "Header maps to major_job=Y"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-004",
+      "description": "未具本職再聘人數 → rehired + N",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "0",
+            "未具本職不予再聘人數": "0",
+            "具本職再聘人數": "0",
+            "未具本職再聘人數": "4",
+            "具本職新聘人數": "0",
+            "未具本職新聘人數": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "rehired",
+            "major_job": "N",
+            "count": 4
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "未具本職再聘人數",
+          "expected": "rehired",
+          "description": "Header maps to rehired"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "未具本職再聘人數",
+          "expected": "N",
+          "description": "Header maps to major_job=N"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-005",
+      "description": "具本職新聘人數 → new + Y",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "0",
+            "未具本職不予再聘人數": "0",
+            "具本職再聘人數": "0",
+            "未具本職再聘人數": "0",
+            "具本職新聘人數": "5",
+            "未具本職新聘人數": "0"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "new",
+            "major_job": "Y",
+            "count": 5
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "具本職新聘人數",
+          "expected": "new",
+          "description": "Header maps to new"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "具本職新聘人數",
+          "expected": "Y",
+          "description": "Header maps to major_job=Y"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-006",
+      "description": "未具本職新聘人數 → new + N",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "0",
+            "未具本職不予再聘人數": "0",
+            "具本職再聘人數": "0",
+            "未具本職再聘人數": "0",
+            "具本職新聘人數": "0",
+            "未具本職新聘人數": "6"
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "situation": "new",
+            "major_job": "N",
+            "count": 6
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "situation",
+          "input": "未具本職新聘人數",
+          "expected": "new",
+          "description": "Header maps to new"
+        },
+        {
+          "type": "transformation",
+          "field": "major_job",
+          "input": "未具本職新聘人數",
+          "expected": "N",
+          "description": "Header maps to major_job=N"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Each DTO produces 6 rows; assertions focus on the specific header mapping",
+    "Major job is derived from header text",
+    "Situation id follows legacy mapping: fired, rehired, new"
+  ]
+}

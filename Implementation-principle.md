@@ -881,6 +881,51 @@ public class StudentViewModel : AbstractViewModel
 - Handle multi-header Excel formats (use `findByColumnAttribute: true`)
 - Use GemBox.Document for document generation
 
+### Bulk Repository / Unit of Work (ImportExcel)
+
+**Pattern:**
+```csharp
+public class ImportFullTimeTeacherArrearsHandler
+{
+    private readonly IUnitOfWork _unitOfWork;
+
+    public ImportFullTimeTeacherArrearsHandler(IUnitOfWork unitOfWork)
+    {
+        _unitOfWork = unitOfWork;
+    }
+
+    public void Handle(IEnumerable<FullTimeTeacherArrearsDto> dtos)
+    {
+        try
+        {
+            var entities = dtos.Select(MapToEntity).ToList();
+            _unitOfWork.GetRepository<REPORT_FULL_TIME_TEACHER_ARREARS>()
+                .BulkInsert(entities);
+            _unitOfWork.Commit();
+        }
+        catch
+        {
+            _unitOfWork.Rollback();
+            throw;
+        }
+    }
+}
+```
+
+**DataTable 版本:**
+```csharp
+var table = BuildDataTable(entities, "REPORT_FULL_TIME_TEACHER_ARREARS");
+_unitOfWork.ReportRepository.BulkInsertReport(table);
+_unitOfWork.Commit();
+```
+
+**Guidelines:**
+- 新增匯入流程請依賴 `IUnitOfWork`/`IReportRepository`/`IBulkRepository<T>`
+- 避免直接使用 `Agent_Conn.ExecuteSqlBulkInsert`，僅保留既有程式碼
+- 成功後 `Commit()`，例外時 `Rollback()` 並 rethrow
+- `SqlUnitOfWork` 需要為實體型別提供 table map
+- 單元測試使用 `InMemoryUnitOfWork` 取代資料庫
+
 ### Reporting (IP_Web.Service.Report*)
 
 **Pattern:**

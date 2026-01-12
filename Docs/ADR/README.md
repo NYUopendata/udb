@@ -79,6 +79,12 @@ Don't create ADRs for:
   - Improves testability, maintainability, and separation of concerns
   - Status: Awaiting team review and approval
 
+- [ADR-004: Repository Pattern for Bulk Operations](004-repository-pattern-for-bulk-operations.md) - **Proposed** (2026-01-08)
+  - Introduces repository and unit-of-work abstractions for bulk inserts
+  - Decouples handlers from Agent_Conn for testability
+  - Enables future support for EF Core, PostgreSQL, and Dapper
+  - Status: Proposed
+
 ### Deprecated
 
 *None yet*
@@ -184,5 +190,5 @@ Share the ADR with relevant stakeholders for feedback before marking as "Accepte
 
 ---
 
-*Last Updated: 2026-01-06*
+*Last Updated: 2026-01-10*
 *Maintained by: Engineering team*

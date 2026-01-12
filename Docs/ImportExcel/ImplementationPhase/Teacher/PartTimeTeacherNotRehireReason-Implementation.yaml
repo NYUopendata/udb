@@ -1,0 +1,94 @@
+implementationPhase:
+  feature: PartTimeTeacherNotRehireReason Import Refactor
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherNotRehireReasons-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherNotRehireReason-Spec.yaml
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherNotRehireReason-AC.yaml
+  testPlan: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherNotRehireReason-TestPlan.yaml
+  status: draft
+
+  phases:
+    - id: P1
+      name: Preparation
+      goals:
+        - Align folder structure with ADR-002 (Dto/Commands)
+        - Confirm reason header mapping and expansion behavior
+      tasks:
+        - Create Dto/Commands folders under SirdPartTimeTeacherNotRehireReason
+        - Confirm 18 reason headers and id mapping list
+        - Confirm persistence row-set schema for bulk insert
+      exitCriteria:
+        - Folder structure created
+        - Spec validated against current schema
+
+    - id: P2
+      name: Core Build
+      goals:
+        - Implement DTO, command, specification, handler
+        - Consolidate mapping + bulk insert in one handler
+      tasks:
+        - Implement PartTimeTeacherNotRehireReasonDto
+        - Implement ImportPartTimeTeacherNotRehireReasonCommand
+        - Implement PartTimeTeacherNotRehireReasonImportSpecification
+        - Implement ImportPartTimeTeacherNotRehireReasonHandler
+      exitCriteria:
+        - Code compiles
+        - Unit tests for mapping and validation pass
+
+    - id: P3
+      name: Form Integration
+      goals:
+        - Update WinForms entrypoint to DTO-based flow
+      tasks:
+        - Refactor FrmPartTimeTeacherNotRehireReasons to use DTO-based base import flow
+        - Wire Execute to handler + command
+        - Remove legacy Create/Batch command references
+      exitCriteria:
+        - Form compiles and imports via new handler
+
+    - id: P4
+      name: Verification
+      goals:
+        - Validate against acceptance criteria
+      tasks:
+        - Run unit tests for mapping and validation
+        - Run integration test for bulk insert
+        - Validate count coercion behavior (non-numeric → 0) as compatibility decision
+      exitCriteria:
+        - AC-F01 ~ AC-F06 verified
+        - No regressions vs legacy
+
+    - id: P5
+      name: Closure
+      goals:
+        - Finalize documentation and cleanup
+      tasks:
+        - Remove obsolete legacy command/handler code if fully migrated
+        - Update documentation status and changelog
+      exitCriteria:
+        - Documentation complete
+        - Build clean
+
+  deliverables:
+    - DTO, command, specification, and handler implementation
+    - Updated FrmPartTimeTeacherNotRehireReasons
+    - Test coverage aligned with AC and TestPlan
+
+  dependencies:
+    - University lookup service
+    - Bulk insert gateway
+
+  risks:
+    - Header string changes break reason id mapping (Id becomes -1)
+    - DB column type mismatch for reasons (string vs int)
+    - Count coercion masks data quality issues (tracked as TODO)
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.0
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial implementation phase plan for PartTimeTeacherNotRehireReason refactor

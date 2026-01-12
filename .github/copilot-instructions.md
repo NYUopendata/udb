@@ -7,13 +7,18 @@
 
 ## Git 操作規範
 
-- 禁止對 main、release 及 release/\* 分支執行 `git push`。
-- 允許推送的分支範例：feature/_、fix/_、refactor/_、docs/_、test/_（可依需求新增，但需避開 main、release/_）。
-- 允許使用 destructive git 指令，但不得作用於受保護分支（main、release/\*）。
+- 禁止對受保護分支（`main`、`release/*`）執行 `git push`（包含 `--force` / `--force-with-lease`）。
+- 允許推送的分支範例：`feature/*`、`fix/*`、`refactor/*`、`docs/*`、`test/*`（可依需求新增，但不得為受保護分支）。
+- 允許使用 destructive git 指令，但不得作用於受保護分支（`main`、`release/*`）。
+
+## AI / 本機設定檔
+
+- `.claude/settings.local.json` 為本機專用設定檔，**不得提交**至版控（已移出版控，請各自本機管理）。
+- 請以 `.claude/settings.template.json` 作為可追蹤的範本來源。
 
 ## 需人工介入的敏感事項
 
-- 對 main、release、release/\* 的任何推送、合併或變更。
+- 對受保護分支（`main`、`release/*`）的任何推送、合併或變更。
 - 安全、憑證、Secrets 或法務／授權相關決策。
 - CI / Infrastructure / Pipeline 的重大調整或停機風險作業。
 

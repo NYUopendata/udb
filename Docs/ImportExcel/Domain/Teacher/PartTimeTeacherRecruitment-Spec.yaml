@@ -1,0 +1,368 @@
+specification:
+  name: PartTimeTeacherRecruitment Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 兼任教師聘任情形 (Part-Time Teacher Recruitment)
+  databaseTable: SIRD_PART_TIME_TEACHER_RECRUITMENT
+
+  description: |
+    Specification for importing part-time teacher recruitment data from Excel
+    into the IP_Web system using the Command/Handler pattern defined in ADR-002.
+
+    This refactor separates Excel parsing (DTO) from orchestration (Command) and
+    persistence (Handler), and consolidates Create/Batch handlers into a single
+    import handler.
+
+dto:
+  name: PartTimeTeacherRecruitmentDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.Dto
+  purpose: Maps Excel columns to typed properties for import command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+      description: Academic year
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+      description: University code (e.g., 0001)
+
+    - name: HaveMajorJobNotRehire
+      type: string
+      excelColumn: 具本職不予再聘人數
+      required: true
+      description: Count of not rehired part-time teachers with major job
+
+    - name: NoMajorJobNotRehire
+      type: string
+      excelColumn: 未具本職不予再聘人數
+      required: true
+      description: Count of not rehired part-time teachers without major job
+
+    - name: HaveMajorJobRehire
+      type: string
+      excelColumn: 具本職再聘人數
+      required: true
+      description: Count of rehired part-time teachers with major job
+
+    - name: NoMajorJobRehire
+      type: string
+      excelColumn: 未具本職再聘人數
+      required: true
+      description: Count of rehired part-time teachers without major job
+
+    - name: HaveMajorJobNew
+      type: string
+      excelColumn: 具本職新聘人數
+      required: true
+      description: Count of newly hired part-time teachers with major job
+
+    - name: NoMajorJobNew
+      type: string
+      excelColumn: 未具本職新聘人數
+      required: true
+      description: Count of newly hired part-time teachers without major job
+
+command:
+  name: ImportPartTimeTeacherRecruitmentCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.Commands
+  purpose: Immutable import command carrying DTOs and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<PartTimeTeacherRecruitmentDto>
+        description: Collection of DTOs parsed from Excel
+      - name: dataSource
+        type: string
+        description: Data source identifier (derived from filename)
+      - name: trxDate
+        type: string
+        description: Transaction date (system datetime)
+
+  properties:
+    - name: Rows
+      type: IEnumerable<PartTimeTeacherRecruitmentDto>
+      accessibility: public get
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      accessibility: public get
+      mutability: immutable
+
+specification:
+  name: PartTimeTeacherRecruitmentImportSpecification
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.Commands
+  purpose: Pre-import validation rules
+
+  validationRules:
+    - rule: RowsNotNull
+      condition: command.Rows != null
+      errorMessage: "Rows collection cannot be null"
+      errorType: ArgumentNullException
+
+    - rule: RowsNotEmpty
+      condition: command.Rows.Any()
+      errorMessage: "No part-time teacher recruitment data to import"
+      errorType: InvalidOperationException
+
+    - rule: RequiredFieldsPresent
+      fields:
+        - Year
+        - UniversityId
+      condition: All required fields have non-empty values
+      errorMessage: "Required field {fieldName} is missing or empty"
+      errorType: ValidationException
+
+    - rule: CountFieldsNumericOrEmpty
+      fields:
+        - HaveMajorJobNotRehire
+        - NoMajorJobNotRehire
+        - HaveMajorJobRehire
+        - NoMajorJobRehire
+        - HaveMajorJobNew
+        - NoMajorJobNew
+      condition: All count fields are numeric or empty
+      errorMessage: "Count field {fieldName} must be numeric or empty"
+      errorType: ValidationException
+
+handler:
+  name: ImportPartTimeTeacherRecruitmentHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherRecruitment.Commands
+  interface: IEventHandler<ImportPartTimeTeacherRecruitmentCommand>
+  purpose: Orchestrates import process from validation to persistence
+
+  dependencies:
+    - name: _universityQueryService
+      type: IUniversityQueryService
+      purpose: Lookup UniversityKey from UniversityId
+      injectionType: constructor
+
+    - name: _sysSequenceService
+      type: ISysSequenceService
+      purpose: Generate sequence keys when schema adds key column (future)
+      injectionType: constructor
+      status: future
+
+    - name: _agentRepository
+      type: Agent_Conn
+      purpose: Execute bulk insert operations
+      injectionType: constructor
+
+    - name: _specification
+      type: PartTimeTeacherRecruitmentImportSpecification
+      purpose: Validate command before processing
+      injectionType: constructor
+
+  responsibilities:
+    - Validate command using PartTimeTeacherRecruitmentImportSpecification
+    - Transform DTOs to PartTimeTeacherRecruitment entities
+    - Convert header-based counts into Situation value objects
+    - Flatten entity + situation into persistence rows (1 row per situation)
+    - Generate sequence keys via ISysSequenceService (future)
+    - Build DataTable matching SIRD_PART_TIME_TEACHER_RECRUITMENT schema
+    - Execute bulk insert via Agent_Conn
+
+  methods:
+    - signature: void Handle(ImportPartTimeTeacherRecruitmentCommand command)
+      purpose: Main entry point for command handling
+      preconditions:
+        - command is not null
+        - command passes specification validation
+      postconditions:
+        - All data inserted to SIRD_PART_TIME_TEACHER_RECRUITMENT
+        - Transaction date recorded
+        - Sequence keys assigned
+      algorithm: |
+        1. Validate command is not null
+        2. Execute specification validation
+        3. For each DTO:
+           a. Create AcademicYear from dto.Year
+           b. Create UniversityInfo from dto.UniversityId
+           c. Create PartTimeTeacherRecruitment entity
+           d. Add 6 Situation objects (see mapping rules)
+        4. Flatten entities to persistence rows (DTOs * 6)
+        5. Future: generate sequence keys if schema adds key column
+        6. Build DataTable with schema
+        7. Populate DataTable from flattened rows
+        8. Execute bulk insert
+
+    - signature: DataTable CreateSchemaTable()
+      purpose: Define DataTable schema matching database table
+      returns: DataTable with correct column definitions
+      schema:
+        tableName: SIRD_PART_TIME_TEACHER_RECRUITMENT
+        columns:
+          - name: RPT_SEQ
+            type: int
+            autoIncrement: true
+          - name: serial_number
+            type: int
+          - name: year
+            type: int
+          - name: data_source
+            type: string
+          - name: university_key
+            type: string
+          - name: situation
+            type: string
+          - name: major_job
+            type: string
+          - name: count
+            type: int
+          - name: ACTIVE
+            type: string
+          - name: TRX_DATE
+            type: string
+          - name: TRX_USER_KEY
+            type: string
+          - name: TRX_USER_SERIAL_KEY
+            type: int
+
+form:
+  name: FrmPartTimeTeacherRecruitment
+  namespace: ImportExcel.OpenData.Teacher
+  baseClass: FrmImportBaseForm<PartTimeTeacherRecruitmentDto>
+  purpose: Windows Form for importing part-time teacher recruitment data
+
+  overrides:
+    - method: Execute
+      signature: void Execute(IEnumerable<PartTimeTeacherRecruitmentDto> commands)
+      purpose: Create and execute import command
+      implementation: |
+        1. Create handler with injected dependencies
+        2. Create command with DTOs, FileName, and TrxDate
+        3. Call handler.Handle(command)
+
+  preservedLogic:
+    - DataSource determination from filename handled by DataSource.FromString
+    - File dialog and Excel opening handled by base class
+
+dataTransformations:
+  dataSource:
+    input: FileName
+    output: DataSource.Id (HEDB/TVEDB/STAT/ACCOUNTING/MOE)
+    handledBy: DataSource.FromString
+    persistence: data_source column stores DataSource.Id
+
+  situationMapping:
+    inputHeaders:
+      - 具本職不予再聘人數
+      - 未具本職不予再聘人數
+      - 具本職再聘人數
+      - 未具本職再聘人數
+      - 具本職新聘人數
+      - 未具本職新聘人數
+    output:
+      - situation: fired
+        major_job: Y
+        header: 具本職不予再聘人數
+      - situation: fired
+        major_job: N
+        header: 未具本職不予再聘人數
+      - situation: rehired
+        major_job: Y
+        header: 具本職再聘人數
+      - situation: rehired
+        major_job: N
+        header: 未具本職再聘人數
+      - situation: new
+        major_job: Y
+        header: 具本職新聘人數
+      - situation: new
+        major_job: N
+        header: 未具本職新聘人數
+
+  countParsing:
+    input: string
+    output: int
+    rules:
+      - if: value is null or empty
+        then: treat as "0"
+      - else: parse int, throw ValidationException if non-numeric
+
+  serialNumber:
+    rule: fixed to 1 for all rows
+
+  rowExpansion:
+    rule: each DTO expands to 6 persistence rows
+    mapping: "IEnumerable<FlattenedRow> -> DataTable rows (1:1)"
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherRecruitment/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    valid:
+      - file: Valid/basic-import.json
+        purpose: Basic happy path import workflow
+        coverage: [AC-F04, AC-F05]
+        testCases: [TC-DP-001]
+
+    transformations:
+      - file: Transformations/situation-mapping.json
+        purpose: Situation + major_job mapping for all 6 headers
+        coverage: [AC-F02]
+        testCases: [TC-DT-001, TC-DT-002, TC-DT-003, TC-DT-004, TC-DT-005, TC-DT-006]
+
+      - file: Transformations/count-empty.json
+        purpose: Empty count fields map to 0
+        coverage: [AC-F03]
+        testCases: [TC-DT-010, TC-DT-011]
+
+    invalid:
+      - file: Invalid/invalid-count.json
+        purpose: Non-numeric count rejected
+        coverage: [AC-F03]
+        testCases: [TC-VR-001]
+
+  unitTests:
+    - test: PartTimeTeacherRecruitmentImportSpecification validation
+      scenarios:
+        - null rows collection throws ArgumentNullException
+        - empty rows collection throws InvalidOperationException
+        - missing Year or UniversityId throws ValidationException
+        - non-numeric count throws ValidationException
+        - empty count allowed and treated as 0
+
+    - test: Situation mapping
+      scenarios:
+        - each header maps to correct situation id and major_job
+
+references:
+  adr: ADR-002 (ImportExcel Command Pattern Refactoring)
+  referenceImplementation: FrmInstituionalEvaluation
+  currentImplementation: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherRecruitment.cs
+  entity: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Entity/PartTimeTeacherRecruitment.cs
+  valueObject: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherRecruitment/Entity/Situation.cs
+
+futureChanges:
+  - item: Sequence key generation
+    description: Reserve ISysSequenceService usage for future schema changes that add key columns.
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.1
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.1
+      date: 2026-01-09
+      changes:
+        - Clarified DataSource.Id persistence for data_source column
+        - Marked sequence key generation as future/deferred
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial specification for DTO-based Command/Handler refactor
+        - Defined DTO fields, command contract, handler responsibilities, and schema

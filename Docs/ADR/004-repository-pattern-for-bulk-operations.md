@@ -1,4 +1,4 @@
-# ADR-003: 引入倉儲模式與工作單元模式以實現可測試和可擴展的資料存取
+# ADR-004: 引入倉儲模式與工作單元模式以實現可測試和可擴展的資料存取
 
 **狀態**: 建議中
 **日期**: 2026-01-08
@@ -95,6 +95,7 @@ public interface IBulkRepository<T> where T : class
 /// </summary>
 public interface IUnitOfWork : IDisposable
 {
+    IReportRepository ReportRepository { get; }
     IBulkRepository<T> GetRepository<T>() where T : class;
     void Commit();
     void Rollback();
@@ -103,12 +104,32 @@ public interface IUnitOfWork : IDisposable
 
 ## 實作策略
 
-### 第一階段: 核心基礎設施 (第 1-2 週)
+### 第一階段: 介面與測試基礎 (第 1 週)
 
 **建立抽象:**
 - `ImportExcel/Infrastructure/Abstractions/IReportRepository.cs`
 - `ImportExcel/Infrastructure/Abstractions/IBulkRepository.cs`
 - `ImportExcel/Infrastructure/Abstractions/IUnitOfWork.cs`
+
+**建立測試專案:**
+- `ImportExcel.UnitTests`（MSTest + NSubstitute）
+
+**構建測試資料建造者:**
+- `ImportExcel.UnitTests/TestData/FullTimeTeacherArrearsDtoBuilder.cs`
+- `ImportExcel.UnitTests/TestData/InstituionalEvaluationDtoBuilder.cs`
+
+### 第二階段: 測試優先 (第 1-2 週)
+
+**測試策略:**
+- 包含 happy path、negative case、fail test、exception test
+- 一個 test method 對應一個 test goal
+- 命名規範: `test_{subject}_{test_case}_{expected_result}`
+
+**先寫測試 (紅燈):**
+- 使用 InMemory 實作驗證批次寫入與交易邊界
+- 測試資料建造者覆蓋合法/非法/空資料案例
+
+### 第三階段: New bulk version solution 實作 (第 2 週)
 
 **實作 SQL Server (現有):**
 - `ImportExcel/Infrastructure/Data/SqlServer/SqlReportRepository.cs`
@@ -120,68 +141,29 @@ public interface IUnitOfWork : IDisposable
 - `ImportExcel.UnitTests/Infrastructure/InMemory/InMemoryBulkRepository<T>.cs`
 - `ImportExcel.UnitTests/Infrastructure/InMemory/InMemoryUnitOfWork.cs`
 
-**構建測試資料建造者:**
-- `ImportExcel.UnitTests/TestData/FullTimeTeacherArrearsDtoBuilder.cs`
-- `ImportExcel.UnitTests/TestData/InstituionalEvaluationDtoBuilder.cs`
+**UoW 行為:**
+- 每次 Handle 建立一個 UoW scope
+- 完成 entity → data object 或 DataTable 後進入儲存層，成功後 Commit
+- 使用 try/catch 捕捉例外並 Rollback
 
-### 第二階段: 處理程式遷移 (第 2-3 週)
+### 第四階段: DI 註冊 (第 2 週)
 
-重構 5 個已現代化的匯入處理程式:
+**Unity 註冊:**
+- 在 `ImportExcel/Registry/RegisterComponents.cs` 註冊 `IUnitOfWork`、`IReportRepository`、`IBulkRepository<T>`
 
-1. **ImportFullTimeTeacherArrearsHandler**
-   - 修改前: `Agent_Conn` → 修改後: `IReportRepository`
-
-2. **ImportInstituionalEvaluationsHandler**
-   - 修改前: `Agent_Conn` → 修改後: `IReportRepository`
-
-3. **ImportAccountingBalanceOfPaymentsHandler**
-   - 修改前: `Agent_Conn` → 修改後: `IReportRepository`
-
-4. **ImportMoeNonRegularTeacherAvgSalaryHandler**
-   - 修改前: `Agent_Conn` → 修改後: `IReportRepository`
-
-5. **其他已現代化的處理程式**
-
-**處理程式轉換模式:**
-```csharp
-// 修改前
-public class ImportFullTimeTeacherArrearsHandler
-{
-    private readonly Agent_Conn _agentRepository;
-
-    public ImportFullTimeTeacherArrearsHandler(
-        IPeriodQueryService periodQueryService,
-        IUniversityQueryService universityQueryService,
-        ISysSequenceService sysSequenceService,
-        Agent_Conn agentRepository,  // ← 具體類別
-        FullTimeTeacherArrearsImportSpecification specification) { }
-}
-
-// 修改後
-public class ImportFullTimeTeacherArrearsHandler
-{
-    private readonly IReportRepository _reportRepository;
-
-    public ImportFullTimeTeacherArrearsHandler(
-        IPeriodQueryService periodQueryService,
-        IUniversityQueryService universityQueryService,
-        ISysSequenceService sysSequenceService,
-        IReportRepository reportRepository,  // ← 介面
-        FullTimeTeacherArrearsImportSpecification specification) { }
-}
-```
-
-### 第三階段: 測試與文件 (第 3 週)
+### 第五階段: 驗證與文件 (第 3 週)
 
 **撰寫單元測試:**
-- 使用 `InMemoryDataWriter` 測試處理程式
+- 使用 `InMemoryDataWriter` 測試 IReportRepository/IUnitOfWork 行為
 - 驗證批次插入行為而無需資料庫
-- 達成 >80% 處理程式涵蓋率 (依據 ADR-002)
+- 達成 >80% new bulk solution 涵蓋率 (參考 ADR-002)
 
 **更新文件:**
-- 建立 ADR-003 (本文件)
+- 建立 ADR-004 (本文件)
 - 更新 `Implementation-principle.md` 加入倉儲模式指南
 - 新增測試範例與最佳實踐
+
+> 本次 implementation-plan 不包含 Forms 與 Handlers 遷移；僅完成 new bulk version solution 的實作與測試。
 
 ## 結果
 
@@ -228,13 +210,15 @@ public class DapperReportRepository : IReportRepository { }
 - 使用簡單工廠模式而非 DI 容器可緩解
 
 ⚠️ **遷移工作量**:
-- 需更新 5 個處理程式與對應 forms
-- 必須構建測試基礎設施
+- 未來若啟動遷移，需更新處理程式與對應 forms
+- 仍需構建測試基礎設施
 - 文件需維護
 
 ## 遷移路徑
 
 ### 轉換期間 (混合架構)
+
+> 本次不進行 Forms/Handlers 遷移，下列為後續參考。
 
 ```csharp
 // 舊版 (100 個 forms 繼續運作)
@@ -244,14 +228,14 @@ Agent_Conn.ActiveucClient.ExecuteSqlBulkInsert(dataTable);
 var repository = new SqlReportRepository(Agent_Conn.ActiveucClient);
 handler = new ImportFullTimeTeacherArrearsHandler(
     services...,
-    repository,  // ← 介面
+    new SqlUnitOfWork(repository),  // ← 交易邊界
     specification);
 
 // 測試
 var testRepository = new InMemoryDataWriter();
 handler = new ImportFullTimeTeacherArrearsHandler(
     services...,
-    testRepository,  // ← 內存
+    new InMemoryUnitOfWork(testRepository),  // ← 內存
     specification);
 ```
 
@@ -261,23 +245,23 @@ handler = new ImportFullTimeTeacherArrearsHandler(
 
 ## Liskov 替換原則 (LSP) 合規性
 
-所有 `IReportRepository` 實作必須滿足:
+所有 `IReportRepository` 與 `IUnitOfWork` 實作必須滿足:
 
 ```csharp
 // 任何實作都可互換使用
-IReportRepository repo = environment switch
+IUnitOfWork uow = environment switch
 {
-    "production" => new SqlReportRepository(productionConnection),
-    "test" => new InMemoryDataWriter(),
-    "future-postgresql" => new NpgsqlReportRepository(pgConnection),
-    "future-efcore" => new EfCoreReportRepository(dbContext),
+    "production" => new SqlUnitOfWork(new SqlReportRepository(productionConnection)),
+    "test" => new InMemoryUnitOfWork(new InMemoryDataWriter()),
+    "future-postgresql" => new NpgsqlUnitOfWork(new NpgsqlReportRepository(pgConnection)),
+    "future-efcore" => new EfCoreUnitOfWork(new EfCoreReportRepository(dbContext)),
 };
 
 var handler = new ImportFullTimeTeacherArrearsHandler(
     periodService,
     universityService,
     sysSequence,
-    repo,  // ← 適用於任何實作
+    uow,  // ← 適用於任何實作
     specification);
 ```
 
@@ -286,10 +270,13 @@ var handler = new ImportFullTimeTeacherArrearsHandler(
 - [ ] 建立 IReportRepository、IBulkRepository<T>、IUnitOfWork 介面
 - [ ] 實作 SqlReportRepository 用於目前 SQL Server 操作
 - [ ] 實作 InMemoryDataWriter 用於測試
-- [ ] 為 5 個處理程式類型建立測試資料建造者
-- [ ] 重構 5 個處理程式以使用 IReportRepository
-- [ ] 更新 5 個 Forms 注入 IReportRepository
-- [ ] 達成 >80% 處理程式測試涵蓋率 (依據 ADR-002)
+- [ ] 建立 ImportExcel.UnitTests（MSTest + NSubstitute）
+- [ ] 測試命名遵循 `test_{subject}_{test_case}_{expected_result}`
+- [ ] 測試涵蓋 happy/negative/fail/exception，且一個 test method 對應一個 test goal
+- [ ] 為批次寫入用例建立測試資料建造者
+- [ ] UoW scope 與 try/catch rollback 行為落實
+- [ ] Unity 註冊可解析 IUnitOfWork 與 IReportRepository
+- [ ] 達成 >80% new bulk solution 測試涵蓋率 (參考 ADR-002)
 - [ ] 記錄 LSP 合規性與可擴展性策略
 - [ ] 零破壞性變更至舊版程式碼
 
@@ -320,4 +307,4 @@ var handler = new ImportFullTimeTeacherArrearsHandler(
 
 **版本**: 1.0
 **狀態**: 準備實作
-**最後更新**: 2026-01-08
+**最後更新**: 2026-01-10
