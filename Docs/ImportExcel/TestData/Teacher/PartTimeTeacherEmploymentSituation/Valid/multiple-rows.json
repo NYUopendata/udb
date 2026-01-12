@@ -1,0 +1,253 @@
+{
+  "testCase": {
+    "id": "TC-DE-005",
+    "category": "integration",
+    "description": "多列匯入測試：N DTOs → N Entities → N*22 列資料庫記錄",
+    "acceptanceCriteria": "AC-DE-01",
+    "priority": "high"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學期": "1",
+        "學校代碼": "0001",
+        "學校名稱": "國立臺灣大學",
+        "兼任教師類別": "具本職",
+        "前一學期兼任教師聘任人數(A)": "100",
+        "當學期兼任教師聘任人數再聘(B)": "80",
+        "當學期兼任教師聘任人數新聘(C)": "20",
+        "當學期兼任教師聘任人數不再續聘": "20",
+        "僅規劃單一學期開課": "5",
+        "課程調整無開課需求": "3",
+        "兼任教師專業與課程不符": "2",
+        "原開設課程改由專任教師授課": "1",
+        "原開設課程改由其他兼任教師授課": "1",
+        "轉任校內專任教師": "0",
+        "轉任校內其他職務": "1",
+        "無繼續任教意願": "2",
+        "教學滿意度不佳": "1",
+        "因學生選課人數未達開課標準": "1",
+        "轉任其他單位專任職務": "0",
+        "兼任教師本職機關未同意授課": "1",
+        "未能配合課程安排時間": "1",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "1",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "0"
+      },
+      {
+        "學年度": "111",
+        "學期": "1",
+        "學校代碼": "0002",
+        "學校名稱": "國立清華大學",
+        "兼任教師類別": "未具本職",
+        "前一學期兼任教師聘任人數(A)": "50",
+        "當學期兼任教師聘任人數再聘(B)": "40",
+        "當學期兼任教師聘任人數新聘(C)": "10",
+        "當學期兼任教師聘任人數不再續聘": "10",
+        "僅規劃單一學期開課": "2",
+        "課程調整無開課需求": "1",
+        "兼任教師專業與課程不符": "1",
+        "原開設課程改由專任教師授課": "1",
+        "原開設課程改由其他兼任教師授課": "1",
+        "轉任校內專任教師": "0",
+        "轉任校內其他職務": "0",
+        "無繼續任教意願": "2",
+        "教學滿意度不佳": "0",
+        "因學生選課人數未達開課標準": "1",
+        "轉任其他單位專任職務": "0",
+        "兼任教師本職機關未同意授課": "0",
+        "未能配合課程安排時間": "1",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "0",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "0"
+      },
+      {
+        "學年度": "111",
+        "學期": "2",
+        "學校代碼": "0001",
+        "學校名稱": "國立臺灣大學",
+        "兼任教師類別": "具本職",
+        "前一學期兼任教師聘任人數(A)": "105",
+        "當學期兼任教師聘任人數再聘(B)": "85",
+        "當學期兼任教師聘任人數新聘(C)": "25",
+        "當學期兼任教師聘任人數不再續聘": "15",
+        "僅規劃單一學期開課": "4",
+        "課程調整無開課需求": "2",
+        "兼任教師專業與課程不符": "1",
+        "原開設課程改由專任教師授課": "1",
+        "原開設課程改由其他兼任教師授課": "1",
+        "轉任校內專任教師": "1",
+        "轉任校內其他職務": "0",
+        "無繼續任教意願": "1",
+        "教學滿意度不佳": "1",
+        "因學生選課人數未達開課標準": "1",
+        "轉任其他單位專任職務": "0",
+        "兼任教師本職機關未同意授課": "1",
+        "未能配合課程安排時間": "1",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "0",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "0"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-part-time-teacher-111.xlsx",
+      "trxDate": "2026-01-07"
+    }
+  },
+  "mocks": {
+    "periodQueryService": {
+      "method": "Find",
+      "calls": [
+        {
+          "input": { "year": "111", "semester": "1" },
+          "output": { "PeriodKey": "PERIOD_KEY_111_1" }
+        },
+        {
+          "input": { "year": "111", "semester": "2" },
+          "output": { "PeriodKey": "PERIOD_KEY_111_2" }
+        }
+      ],
+      "note": "批次建立 Period VOs（去重 Year+Semester）"
+    },
+    "universityQueryService": {
+      "method": "Find",
+      "calls": [
+        {
+          "input": "0001",
+          "output": { "UniversityKey": "UNIVERSITY_KEY_0001" }
+        },
+        {
+          "input": "0002",
+          "output": { "UniversityKey": "UNIVERSITY_KEY_0002" }
+        }
+      ],
+      "note": "批次建立 UniversityInfo VOs（去重 UniversityId）"
+    },
+    "sysSequenceService": {
+      "method": "GetsysKey",
+      "calls": [
+        {
+          "input": { "sequenceName": "SEQ_RPT", "count": 66 },
+          "output": ["SEQ_0001", "...", "SEQ_0066"],
+          "note": "3 DTOs × 22 = 66 序號"
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "entityAggregation": {
+      "entityCount": 3,
+      "entities": [
+        {
+          "period": { "year": 111, "semester": "1", "key": "PERIOD_KEY_111_1" },
+          "university": { "id": "0001", "key": "UNIVERSITY_KEY_0001" },
+          "hasMainJob": "具本職",
+          "situationsCount": 22
+        },
+        {
+          "period": { "year": 111, "semester": "1", "key": "PERIOD_KEY_111_1" },
+          "university": { "id": "0002", "key": "UNIVERSITY_KEY_0002" },
+          "hasMainJob": "未具本職",
+          "situationsCount": 22
+        },
+        {
+          "period": { "year": 111, "semester": "2", "key": "PERIOD_KEY_111_2" },
+          "university": { "id": "0001", "key": "UNIVERSITY_KEY_0001" },
+          "hasMainJob": "具本職",
+          "situationsCount": 22
+        }
+      ]
+    },
+    "databaseRowCount": 66,
+    "dataGroups": [
+      {
+        "description": "第1個 Entity 的 22 列",
+        "sharedFields": {
+          "PERIOD_KEY": "PERIOD_KEY_111_1",
+          "UNIVERSITY_KEY": "UNIVERSITY_KEY_0001",
+          "HAS_MAIN_JOB": "具本職"
+        },
+        "rowCount": 22
+      },
+      {
+        "description": "第2個 Entity 的 22 列",
+        "sharedFields": {
+          "PERIOD_KEY": "PERIOD_KEY_111_1",
+          "UNIVERSITY_KEY": "UNIVERSITY_KEY_0002",
+          "HAS_MAIN_JOB": "未具本職"
+        },
+        "rowCount": 22
+      },
+      {
+        "description": "第3個 Entity 的 22 列",
+        "sharedFields": {
+          "PERIOD_KEY": "PERIOD_KEY_111_2",
+          "UNIVERSITY_KEY": "UNIVERSITY_KEY_0001",
+          "HAS_MAIN_JOB": "具本職"
+        },
+        "rowCount": 22
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "entityStructure",
+      "description": "3 個 DTOs 產生 3 個 Entities",
+      "checks": {
+        "entityCount": 3,
+        "entities.All(e => e.Situations.Count == 22)": true
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "資料庫插入 66 列 (3 × 22)",
+      "checks": {
+        "rowCount": 66
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "每 22 列共享相同基本欄位",
+      "checks": {
+        "rows[0-21].PERIOD_KEY": "PERIOD_KEY_111_1",
+        "rows[0-21].UNIVERSITY_KEY": "UNIVERSITY_KEY_0001",
+        "rows[22-43].PERIOD_KEY": "PERIOD_KEY_111_1",
+        "rows[22-43].UNIVERSITY_KEY": "UNIVERSITY_KEY_0002",
+        "rows[44-65].PERIOD_KEY": "PERIOD_KEY_111_2",
+        "rows[44-65].UNIVERSITY_KEY": "UNIVERSITY_KEY_0001"
+      }
+    },
+    {
+      "type": "performance",
+      "description": "批次 VO 建立最佳化",
+      "checks": {
+        "periodQueryService.Find.CallCount": 2,
+        "universityQueryService.Find.CallCount": 2,
+        "note": "去重後只需查詢 2 個 Period (111-1, 111-2) 和 2 個 University (0001, 0002)"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "所有序號鍵唯一",
+      "checks": {
+        "allKeys.Distinct().Count": 66
+      }
+    }
+  ],
+  "notes": [
+    "測試多列批次匯入流程",
+    "驗證資料展開邏輯: N DTOs → N Entities → N*22 DB rows",
+    "驗證每組 22 列資料的邊界正確",
+    "驗證批次 VO 建立最佳化（去重查詢）",
+    "測試不同 Period 和 University 組合",
+    "測試不同 HasMainJob 值"
+  ]
+}

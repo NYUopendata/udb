@@ -1,0 +1,536 @@
+workItem:
+  id: Refactor-FrmMoePartTimeTeacherEmploymentSituation-CommandPattern
+  title: 重構 FrmMoePartTimeTeacherEmploymentSituation 為 Command/Handler 模式
+  type: refactoring
+  priority: high
+  status: pending
+  createdDate: 2026-01-07
+  estimatedEffort: 12-16 hours
+  assignee: null
+  reviewer: null
+
+context:
+  currentImplementation:
+    file: ImportExcel/OpenData/Teacher/FrmMoePartTimeTeacherEmploymentSituation.cs
+    lineCount: 322
+    complexity: high
+    issues:
+      - 手動 NPOI 解析邏輯 (154-320 行)
+      - 內嵌式資料轉換邏輯 (學期轉換、原因映射)
+      - 動態資料結構建立 (MoePartTimeTeacherEmploymentStituation + 22 個 EmploymentSitutation)
+      - 複雜的一對多展開邏輯 (1 列 Excel → 22 列資料庫)
+      - UI 邏輯與業務邏輯耦合
+      - 難以進行單元測試
+
+  referenceImplementation:
+    workItem: Docs/ImportExcel/WorkItem/2026-01-06-Refactor-FrmFullTimeTeacherArrears-CommandPattern.yaml
+    adr: Docs/ADR/002-import-excel-command-handler-pattern.md
+    pattern: Command/Handler Pattern with Value Objects
+    baseClass: FrmImportBaseForm<TDto>
+
+  existingEntity:
+    file: ImportExcel/OpenDataInputModel/Teacher/MoePartTimeTeacherEmploymentStituation/MoePartTimeTeacherEmploymentStituation.cs
+    lineCount: 230
+    structure:
+      aggregateRoot:
+        name: MoePartTimeTeacherEmploymentStituation
+        properties:
+          basic:
+            - PeriodKey (string)
+            - Year (string)
+            - Semester (string)
+            - UniversityKey (string)
+            - HasMainJob (string)
+        collections:
+          - Rows: IEnumerable<EmploymentSitutation> (read-only)
+          - _rows: List<EmploymentSitutation> (private backing field)
+        methods:
+          - AddEmploymentStitutation(string, string, int)
+
+      childEntity:
+        name: EmploymentSitutation
+        properties:
+          - Situation (string): EX/REPEAT/NEW/NO
+          - Reason (string): 原因代碼（已映射）
+          - Count (int): 人數
+        methods:
+          - FormValue (static factory): 建立實例並執行 19 個原因映射
+
+    refactoringPlan:
+      - 將 MoePartTimeTeacherEmploymentStitutation.cs 移至 Entity/ 資料夾
+      - 重構為使用 Value Objects (Period, UniversityInfo, Count)
+      - 重命名 EmploymentSitutation → EmploymentSituation（拼寫修正）
+      - 更新工廠方法以支援 VO 參數
+      - 將原因映射邏輯整合到 EmploymentSituation.Create()
+
+    note: 現有實體結構已驗證與新規格相容，只需使用 VO 進行重構
+
+  excelStructure:
+    totalColumns: 27
+    basicColumns: 5
+      - 學年度
+      - 學期
+      - 學校代碼
+      - 學校名稱
+      - 兼任教師類別
+    numericColumns: 22
+      - 前一學期兼任教師聘任人數(A)              → EX, N/A
+      - 當學期兼任教師聘任人數再聘(B)            → REPEAT, N/A
+      - 當學期兼任教師聘任人數新聘(C)            → NEW, N/A
+      - 當學期兼任教師聘任人數不再續聘            → NO, N/A (總數)
+      - 僅規劃單一學期開課                       → NO, SINGLE_SEMESTER
+      - 課程調整無開課需求                       → NO, NO_CLASS
+      - 兼任教師專業與課程不符                   → NO, CLASS_NOT_MATCH
+      - 原開設課程改由專任教師授課               → NO, REGULAR_TEACHER_TEACH
+      - 原開設課程改由其他兼任教師授課           → NO, ADJUNCT_TEACHER_TEACH
+      - 轉任校內專任教師                         → NO, TRANSFER_REGULAR_TEACHER
+      - 轉任校內其他職務                         → NO, TRANSFER_OTHER_POST
+      - 無繼續任教意願                           → NO, UNWILLING
+      - 教學滿意度不佳                           → NO, POOR_SATISFACTION
+      - 因學生選課人數未達開課標準               → NO, NOT_ENOUGH
+      - 轉任其他單位專任職務                     → NO, TRANSFER_OTHER_UNIT
+      - 兼任教師本職機關未同意授課               → NO, NOT_AGREE_TEACH
+      - 未能配合課程安排時間                     → NO, NOT_ARRANGE_TIME
+      - 兼任教師個人健康因素                     → NO, HEALTH
+      - 兼任教師個人生涯規劃                     → NO, CAREER_PLANNING
+      - 經學校聘任程序審議後，未通過聘任         → NO, NOT_RENEW
+      - 死亡                                     → NO, DEATH
+      - 其他因素                                 → NO, OTHER
+
+    dataMapping: 1 列 Excel → 1 個 Entity → 22 個 EmploymentSituation → 22 列資料庫
+
+  databaseTable:
+    name: MOE_PART_TIME_TEACHER_EMPLOYMENT_SITUATION
+    keyColumns:
+      - EMPLOYMENT_SITUATION_KEY (PK, from SEQ_RPT)
+      - EMPLOYMENT_SITUATION_SERIAL_KEY (fixed: 1)
+    dataColumns:
+      - PERIOD_KEY (FK)
+      - DATA_SOURCE (HEDB/TVEDB)
+      - UNIVERSITY_KEY (FK)
+      - HAS_MAIN_JOB (兼任教師類別)
+      - EMPLOYMENT_TYPE (EX/REPEAT/NEW/NO)
+      - REASON (SINGLE_SEMESTER/NO_CLASS/... or N/A)
+      - COUNT (人數)
+    auditColumns:
+      - HAVE_DATA (Y)
+      - ACTIVE (N)
+      - TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY
+
+objectives:
+  primary:
+    - 將 FrmMoePartTimeTeacherEmploymentSituation 重構為 Command/Handler 模式
+    - 使用 FrmImportBaseForm<PartTimeTeacherEmploymentDto> 作為基底類別
+    - 實作實體聚合模式 (Entity with IEnumerable<EmploymentSituation>)
+    - 整合 Period, UniversityInfo, Count Value Objects
+    - 保持原因映射邏輯的正確性 (19 個規則)
+    - 維持資料展開邏輯的正確性 (1 → 22)
+
+  secondary:
+    - 將程式碼行數從 322 行減少到約 40 行
+    - 提升可測試性 (Handler 可獨立測試)
+    - 分離關注點 (Form 只處理 UI, Handler 處理業務邏輯)
+    - 移除 NPOI 依賴 (Form 層)
+    - 保留 DataSource 判斷邏輯 (從檔名判斷 HEDB/TVEDB)
+
+scope:
+  filesToCreate:
+    - name: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Dto/PartTimeTeacherEmploymentDto.cs
+      description: Excel 資料傳輸物件 (27 個屬性, 扁平化結構)
+      lines: ~60
+
+    - name: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Commands/ImportPartTimeTeacherEmploymentCommand.cs
+      description: 不可變 Command 物件 (包含 DTO 集合、DataSource、TrxDate)
+      lines: ~25
+
+    - name: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Commands/ImportPartTimeTeacherEmploymentHandler.cs
+      description: Handler 實作 (核心業務邏輯、資料展開、批次插入)
+      lines: ~200
+
+    - name: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Commands/PartTimeTeacherEmploymentImportSpecification.cs
+      description: 驗證規格 (ISpecification 實作)
+      lines: ~50
+
+  filesToModify:
+    - name: ImportExcel/OpenData/Teacher/FrmMoePartTimeTeacherEmploymentSituation.cs
+      before: 322 行 (手動解析、資料轉換、UI 邏輯)
+      after: ~40 行 (繼承 FrmImportBaseForm, 只保留 Execute 方法)
+      changes:
+        - 繼承 FrmImportBaseForm<PartTimeTeacherEmploymentDto>
+        - 實作 Execute(List<PartTimeTeacherEmploymentDto> dtos) 方法
+        - 保留 DataSource 判斷邏輯 (檔名含「高教」→ HEDB, 「技專」→ TVEDB)
+        - 建立並執行 ImportPartTimeTeacherEmploymentCommand
+        - 移除所有手動解析邏輯
+
+  filesToMove:
+    - from: ImportExcel/OpenDataInputModel/Teacher/MoePartTimeTeacherEmploymentStituation/MoePartTimeTeacherEmploymentStituation.cs
+      to: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Entity/PartTimeTeacherEmployment.cs
+      changes:
+        - 重命名類別: MoePartTimeTeacherEmploymentStituation → PartTimeTeacherEmployment
+        - 重命名子實體: EmploymentSitutation → EmploymentSituation (拼寫修正)
+        - 使用 Value Objects:
+          - string Year, Semester → Period Period
+          - string UniversityId, UniversityKey → UniversityInfo University
+          - int Count → Count Count (in EmploymentSituation)
+        - 重構 AddEmploymentStitutation → AddSituation
+        - 保留原因映射邏輯在 EmploymentSituation.Create() 內
+        - 加入建構函式 (使用 VOs)
+        - 加入 ToDataTable() 方法 (展開 22 個 Situation 為 DataRow)
+
+  filesToReference:
+    - ImportExcel/OpenDataInputModel/Shared/Period.cs (Value Object)
+    - ImportExcel/OpenDataInputModel/Shared/UniversityInfo.cs (Value Object)
+    - ImportExcel/OpenDataInputModel/Shared/Count.cs (Value Object)
+    - Infrastructure/FrmImportBaseForm.cs (Base class)
+
+valueObjects:
+  period:
+    responsibility: 整合 Year + Semester，自動查詢 PeriodKey
+    factory: Period.FromString(year, semester, IPeriodQueryService)
+    properties:
+      - Key: string (PeriodKey, 查詢後)
+      - Year: AcademicYear (學年度 VO)
+      - Semester: string (1/2)
+    transformation:
+      - 上 → 1
+      - 下 → 2
+    validation:
+      - 學期格式: ^([上下12])$
+      - PeriodKey 不可為 null (表示無此學年度學期)
+
+  universityInfo:
+    responsibility: 封裝學校資訊，自動查詢 UniversityKey
+    factory: UniversityInfo.FromString(universityId, IUniversityQueryService)
+    properties:
+      - Id: string (學校代碼)
+      - Name: string (學校名稱)
+      - Key: string (UniversityKey, 查詢後)
+    validation:
+      - 學校必須存在
+      - 學校未廢校
+    implicitOperator: UniversityInfo → string (返回 Key)
+
+  count:
+    responsibility: 封裝計數值，確保非負整數
+    factory: Count.FromString(value)
+    properties:
+      - Value: int
+      - OriginalValue: string
+    validation:
+      - 格式: ^\d+$
+      - 數值: >= 0
+    implicitOperator: Count → int (返回 Value)
+
+implementation:
+  steps:
+    step1:
+      name: 建立 DTO
+      details: |
+        在 Dto/ 子資料夾建立 PartTimeTeacherEmploymentDto.cs
+        - 27 個屬性全部為 string 類型 (Excel 原始值)
+        - 使用 [Header("欄位名稱")] 屬性標註
+        - 扁平化結構 (不使用巢狀 List)
+      estimatedTime: 1 hour
+
+    step2:
+      name: 建立 Command
+      details: |
+        在 Commands/ 子資料夾建立 ImportPartTimeTeacherEmploymentCommand.cs
+        - 不可變容器 (readonly properties, init-only setters)
+        - 屬性: List<PartTimeTeacherEmploymentDto> Rows, string DataSource, string TrxDate
+        - 實作 IEventData 介面
+      estimatedTime: 0.5 hour
+
+    step3:
+      name: 移動並重構現有實體
+      details: |
+        移動 MoePartTimeTeacherEmploymentStituation.cs 到 Entity/ 資料夾
+        1. 重命名類別與子實體 (拼寫修正)
+        2. 整合 Value Objects:
+           - Period Period { get; private set; }
+           - UniversityInfo University { get; private set; }
+           - Count Count { get; private set; } (in EmploymentSituation)
+        3. 重構建構函式:
+           public PartTimeTeacherEmployment(Period period, UniversityInfo university,
+               string hasMainJob, string dataSource)
+        4. 重構方法:
+           - AddEmploymentStitutation → AddSituation(employmentType, reason, Count count)
+           - 呼叫 EmploymentSituation.Create(employmentType, reason, count)
+        5. 保留原因映射邏輯在 EmploymentSituation.Create() 內
+        6. 加入 ToDataTable() 方法 (展開為 22 列)
+      estimatedTime: 3-4 hours
+
+    step4:
+      name: 建立 Specification
+      details: |
+        在 Commands/ 子資料夾建立 PartTimeTeacherEmploymentImportSpecification.cs
+        - 實作 ISpecification<List<PartTimeTeacherEmploymentDto>>
+        - 驗證規則:
+          - 必填欄位: Year, Semester, UniversityId, HasMainJob
+          - 學期格式: ^(上|下|1|2)$
+          - 數字欄位格式: ^\d+$
+          - 學校代碼格式: ^\d{4}$
+        - 返回 ValidationResult with error messages
+      estimatedTime: 1.5 hours
+
+    step5:
+      name: 建立 Handler
+      description: 實作 ImportPartTimeTeacherEmploymentHandler 處理核心業務邏輯
+      location: ImportExcel/OpenDataInputModel/Teacher/PartTimeTeacherEmploymentSituation/Commands/
+      filename: ImportPartTimeTeacherEmploymentHandler.cs
+
+      implementation:
+        className: ImportPartTimeTeacherEmploymentHandler
+        interface: IEventHandler<ImportPartTimeTeacherEmploymentCommand>
+
+        dependencies:
+          - IPeriodQueryService _periodQueryService
+          - IUniversityQueryService _universityQueryService
+          - ISysSequenceService _sysSequenceService
+          - Agent_Conn _repository
+          - PartTimeTeacherEmploymentImportSpecification _specification
+
+        handleMethod:
+          name: Handle
+          signature: public void Handle(ImportPartTimeTeacherEmploymentCommand command)
+          responsibility: 實作命令處理邏輯，詳見 Spec.yaml handler.algorithm 的 7 個步驟
+          algorithm:
+            - 步驟 1：驗證所有 DTO（呼叫 Specification.IsSatisfiedBy）
+            - 步驟 2：批次建立 Period VOs（去重 Year+Semester 組合）
+            - 步驟 3：批次建立 UniversityInfo VOs（去重 UniversityId）
+            - 步驟 4：建立實體聚合（迴圈遍歷 DTO，每個呼叫 AddSituation() 22 次）
+            - 步驟 5：批次生成序號鍵（計數 N × 22）
+            - 步驟 6：建立 DataTable（展開 N*22 列）
+            - 步驟 7：批次插入資料庫
+
+          dataExpansion: 1 DTO → 1 Entity → 22 Situations → 22 DataRows
+          referenceImplementation: 詳見 PartTimeTeacherEmploymentSituation-Spec.yaml
+
+      estimatedTime: 5-6 hours
+      keyChallenge: 正確實作資料展開邏輯與原因映射；詳細算法見 Spec.yaml
+
+    step6:
+      name: 重構 Form
+      description: 重構 FrmMoePartTimeTeacherEmploymentSituation 為 Command/Handler 模式
+      location: ImportExcel/OpenData/Teacher/
+      filename: FrmMoePartTimeTeacherEmploymentSituation.cs
+
+      refactoring:
+        baseClass: FrmImportBaseForm<PartTimeTeacherEmploymentDto>
+        dtoType: PartTimeTeacherEmploymentDto
+
+        dependencies: 與 Handler 相同注入（IPeriodQueryService、IUniversityQueryService、ISysSequenceService、Agent_Conn、Specification）
+
+        methodChanges:
+          initial:
+            responsibility: 判斷資料來源（HEDB/TVEDB）
+            logic: 根據檔案名稱判斷，保留現有邏輯
+            dataSource: DetermineDataSourceFromFileName(FileName)
+
+          execute:
+            signature: protected override void Execute(List<PartTimeTeacherEmploymentDto> dtos)
+            responsibility: 實作命令執行邏輯
+            processing:
+              - 判斷資料來源（HEDB/TVEDB/MOE）
+              - 建立 ImportPartTimeTeacherEmploymentCommand（傳入 dtos、dataSource、TrxDate）
+              - 建立 Handler 實例並注入所有依賴
+              - 呼叫 handler.Handle(command) 執行核心業務邏輯
+            note: 所有複雜邏輯已由 Handler 負責，Form 只負責 UI 和命令傳遞
+
+        deletions:
+          - 移除所有手動 NPOI 解析邏輯（現有實體的 154-320 行）
+          - 移除 Data() 方法（由 Handler 中的 step6 負責）
+          - 移除內嵌式資料轉換邏輯
+
+        benefits:
+          - UI 邏輯與業務邏輯分離
+          - 易於單元測試（Handler 可獨立測試）
+          - 程式碼可重用（Handler 可供其他 UI 使用）
+
+      estimatedTime: 1-2 hours
+
+    step7:
+      name: 單元測試
+      details: |
+        建立測試專案 (建議路徑: Tests/ImportExcel.UnitTests/)
+        - PartTimeTeacherEmploymentImportSpecificationTests
+        - ImportPartTimeTeacherEmploymentHandlerTests (重點)
+          - Handle_ValidCommand_CreatesCorrectEntities (1 DTO → 1 Entity with 22 Situations)
+          - Handle_ValidCommand_ExpandsToCorrectRowCount (N DTOs → N*22 DataRows)
+          - Handle_ValidCommand_CallsPeriodQueryServiceCorrectly
+          - Handle_ValidCommand_CallsUniversityQueryServiceCorrectly
+          - EmploymentSituation_Create_MapsReasonCorrectly (19 個映射測試)
+        - PartTimeTeacherEmploymentDto 解析測試
+      estimatedTime: 2-3 hours
+
+    step8:
+      name: 整合測試
+      details: |
+        使用測試資料 (Docs/ImportExcel/TestData/Teacher/PartTimeTeacherEmploymentSituation/)
+        - 執行新舊實作對照測試
+        - 驗證資料庫插入結果一致性
+        - 驗證資料展開邏輯正確性 (1 → 22)
+        - 驗證原因映射正確性 (19 個規則)
+      estimatedTime: 1-2 hours
+
+    step9:
+      name: 文件更新
+      details: |
+        - 更新 CLAUDE.md (如有架構變更)
+        - 撰寫 Migration Guide (for other developers)
+        - 更新測試資料檔案註解
+      estimatedTime: 0.5 hour
+
+dependencies:
+  services:
+    - IPeriodQueryService (查詢 PeriodKey)
+    - IUniversityQueryService (查詢 UniversityKey)
+    - ISysSequenceService (生成序號鍵)
+    - Agent_Conn (資料庫連線, BulkInsert)
+
+  valueObjects:
+    - Period (整合 Year + Semester)
+    - UniversityInfo (整合 UniversityId + Key)
+    - Count (封裝計數值)
+    - AcademicYear (Period 內部使用)
+
+  baseClasses:
+    - FrmImportBaseForm<TDto> (Form 基底類別)
+    - IEventHandler<TCommand> (Handler 介面)
+    - ISpecification<T> (Specification 介面)
+
+riskAssessment:
+  risks:
+    - id: RISK-001
+      description: 資料展開邏輯錯誤 (1 → 22)
+      probability: 高
+      impact: 高
+      mitigation: |
+        - 對照測試 (legacy vs new implementation)
+        - 單元測試驗證每個 Entity 包含 22 個 Situations
+        - 整合測試驗證資料庫插入數量 (N DTOs → N*22 rows)
+
+    - id: RISK-002
+      description: 原因映射遺漏或錯誤 (19 個規則)
+      probability: 中
+      impact: 中
+      mitigation: |
+        - 從現有實體複製映射邏輯 (lines 64-123)
+        - 為每個映射規則撰寫單元測試
+        - 使用測試資料驗證所有 19 個原因
+
+    - id: RISK-003
+      description: Period VO 首次使用，可能不熟悉 API
+      probability: 中
+      impact: 中
+      mitigation: |
+        - 參考 Period.cs 原始碼
+        - 撰寫 Period 整合測試
+        - 驗證學期轉換邏輯 (上/下 → 1/2)
+
+    - id: RISK-004
+      description: 實體聚合模式實作錯誤 (AddSituation × 22)
+      probability: 中
+      impact: 高
+      mitigation: |
+        - 單元測試驗證 AddSituation 方法正確呼叫
+        - 測試 entity.Situations.Count == 22
+        - 測試每個 Situation 的屬性正確
+
+    - id: RISK-005
+      description: DataSource 判斷失效 (檔名關鍵字變更)
+      probability: 低
+      impact: 中
+      mitigation: |
+        - 保留原有檔名判斷邏輯
+        - 加入測試案例驗證 HEDB/TVEDB 判斷
+
+    - id: RISK-006
+      description: 效能問題 (22 個數字欄位批次處理)
+      probability: 低
+      impact: 低
+      mitigation: |
+        - 使用批次生成序號 (一次查詢)
+        - 使用 BulkInsert 而非逐列插入
+        - 批次建立 Period 和 UniversityInfo VOs (去重)
+
+acceptanceCriteria:
+  - Form 程式碼減少到 40 行以下
+  - Handler 可獨立進行單元測試
+  - 所有現有測試通過
+  - 對照測試確認新舊實作結果一致 (資料庫插入結果相同)
+  - 資料展開邏輯正確 (1 列 Excel → 22 列資料庫)
+  - 原因映射邏輯正確 (19 個規則全部驗證)
+  - Period VO 整合成功 (Year + Semester → PeriodKey)
+  - 所有單元測試通過 (>80% Handler 覆蓋率)
+  - 程式碼符合 ADR-002 標準
+
+testingStrategy:
+  unitTests:
+    - Specification 驗證邏輯測試
+    - Handler 資料展開邏輯測試 (重點)
+    - Handler Value Object 建立測試
+    - EmploymentSituation 原因映射測試 (19 個)
+    - DTO 解析測試
+
+  integrationTests:
+    - 端對端匯入流程測試 (Form → Handler → Database)
+    - 對照測試 (legacy vs new, 使用真實資料)
+    - DataSource 判斷測試 (HEDB/TVEDB)
+    - 資料庫插入數量驗證 (N → N*22)
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherEmploymentSituation/
+    files:
+      - Valid/basic-import.json (基本匯入, 1-2 列)
+      - Valid/multiple-rows.json (批次匯入, 3 列)
+      - Transformations/entity-aggregation.json (實體聚合測試)
+      - Transformations/reason-mapping.json (19 個原因映射)
+      - Transformations/count-fields.json (22 個數字欄位)
+      - DataSource/hedb-import.json (HEDB)
+      - DataSource/tvedb-import.json (TVEDB)
+      - Invalid/missing-required-fields.json
+
+comparisonWithReference:
+  fullTimeTeacherArrears:
+    lineCount: 250 (vs 322)
+    excelColumns: 10 (vs 27)
+    dataMapping: 1→1 (vs 1→22)
+    periodVO: 未使用 (vs 應使用)
+    countVO: 無數字欄位 (vs 22 個)
+    complexity: 簡單 (vs 高複雜度)
+    estimatedEffort: 4-6 hours (vs 12-16 hours)
+
+  partTimeTeacherEmploymentSituation:
+    uniqueChallenges:
+      - 實體聚合模式 (Entity + IEnumerable<Situation>)
+      - 1→22 資料展開邏輯
+      - 19 個原因映射規則
+      - Period VO 首次使用
+      - 22 個 Count VO 驗證
+    estimatedComplexity: 2.5-3 倍
+
+notes:
+  - 此重構比 FullTimeTeacherArrears 更複雜，需要更多時間與測試
+  - 重點在於正確實作實體聚合模式 (AddSituation × 22)
+  - 原因映射邏輯已在現有實體內實作，需完整保留
+  - Period VO 首次使用，需特別注意 API 與驗證邏輯
+  - 建議先完成 FullTimeTeacherArrears 重構以熟悉模式
+  - 對照測試 (legacy vs new) 為 MANDATORY，不可省略
+
+relatedDocuments:
+  - Docs/ImportExcel/Domain/Teacher/PartTimeTeacherEmploymentSituation-Spec.yaml
+  - Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherEmploymentSituation-AC.yaml
+  - Docs/ADR/002-import-excel-command-handler-pattern.md
+  - Docs/ImportExcel/WorkItem/2026-01-06-Refactor-FrmFullTimeTeacherArrears-CommandPattern.yaml
+
+changelog:
+  - version: 1.0.0
+    date: 2026-01-07
+    changes:
+      - 初始版本
+      - 定義重構範圍與實作步驟
+      - 明確實體聚合模式設計 (Entity + IEnumerable<EmploymentSituation>)
+      - 整合 Period, UniversityInfo, Count Value Objects
+      - 定義 19 個原因映射規則
+      - 評估工作量: 12-16 小時

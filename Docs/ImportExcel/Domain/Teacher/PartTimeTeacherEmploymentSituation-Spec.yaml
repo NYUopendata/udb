@@ -1,0 +1,768 @@
+specification:
+  feature: MoePartTimeTeacherEmploymentSituation Command/Handler Pattern Migration
+  workItem: Docs/ImportExcel/WorkItem/2026-01-07-Refactor-FrmMoePartTimeTeacherEmploymentSituation-CommandPattern.yaml
+  createdDate: 2026-01-07
+  version: 1.0.0
+  status: draft
+
+overview:
+  purpose: |
+    定義 FrmMoePartTimeTeacherEmploymentSituation 重構為 Command/Handler 模式的技術規格
+    重點: 實體聚合模式（Entity + IEnumerable<EmploymentSituation>）與資料展開邏輯（1 → 22）
+
+  keyComplexity:
+    dataMapping: 1 列 Excel → 1 個 Entity → 22 個 EmploymentSituation → 22 列資料庫
+    reasonMapping: 19 個中文原因 → 英文代碼（在 EmploymentSituation.Create() 內處理）
+    valueObjects:
+      - Period (首次使用, 整合 Year + Semester)
+      - UniversityInfo (整合 UniversityId + Key)
+      - Count (22 個數字欄位)
+
+  estimatedComplexity: High (比 FullTimeTeacherArrears 高 2.5-3 倍)
+
+dto:
+  name: PartTimeTeacherEmploymentDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Dto
+  responsibility: Excel 資料傳輸物件（扁平化結構，純資料容器）
+
+  properties:
+    # 基本欄位 (5)
+    - name: Year
+      type: string
+      header: 學年度
+      source: Excel column
+      example: "111"
+      note: 將由 Period VO 使用
+
+    - name: Semester
+      type: string
+      header: 學期
+      source: Excel column
+      example: "上"
+      note: 將轉換為 1/2，由 Period VO 處理
+
+    - name: UniversityId
+      type: string
+      header: 學校代碼
+      source: Excel column
+      example: "0001"
+      note: 將由 UniversityInfo VO 使用
+
+    - name: UniversityName
+      type: string
+      header: 學校名稱
+      source: Excel column
+      example: "國立臺灣大學"
+      note: 僅供參考，不存入資料庫
+
+    - name: HasMainJob
+      type: string
+      header: 兼任教師類別
+      source: Excel column
+      example: "具本職", "未具本職"
+      note: 直接存入資料庫
+
+    # 數字欄位 (22) - EmploymentType 與 Reason 的組合
+    - name: PreviousSemesterCount
+      type: string
+      header: 前一學期兼任教師聘任人數(A)
+      source: Excel column
+      example: "100"
+      mapping:
+        employmentType: EX
+        reason: N/A (or NONE)
+      note: 將由 Count VO 驗證
+
+    - name: CurrentRepeatCount
+      type: string
+      header: 當學期兼任教師聘任人數再聘(B)
+      source: Excel column
+      example: "80"
+      mapping:
+        employmentType: REPEAT
+        reason: N/A (or NONE)
+
+    - name: CurrentNewCount
+      type: string
+      header: 當學期兼任教師聘任人數新聘(C)
+      source: Excel column
+      example: "20"
+      mapping:
+        employmentType: NEW
+        reason: N/A (or NONE)
+
+    - name: NoRehire_Total
+      type: string
+      header: 當學期兼任教師聘任人數不再續聘
+      source: Excel column
+      example: "20"
+      mapping:
+        employmentType: NO
+        reason: N/A (or NONE)
+      note: 總數（可能與下列 19 個原因總和不一致，仍需記錄）
+
+    # 不再續聘原因明細 (19)
+    - name: NoRehire_Reason01
+      type: string
+      header: 僅規劃單一學期開課
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 僅規劃單一學期開課 → SINGLE_SEMESTER
+
+    - name: NoRehire_Reason02
+      type: string
+      header: 課程調整無開課需求
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 課程調整無開課需求 → NO_CLASS
+
+    - name: NoRehire_Reason03
+      type: string
+      header: 兼任教師專業與課程不符
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 兼任教師專業與課程不符 → CLASS_NOT_MATCH
+
+    - name: NoRehire_Reason04
+      type: string
+      header: 原開設課程改由專任教師授課
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 原開設課程改由專任教師授課 → REGULAR_TEACHER_TEACH
+
+    - name: NoRehire_Reason05
+      type: string
+      header: 原開設課程改由其他兼任教師授課
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 原開設課程改由其他兼任教師授課 → ADJUNCT_TEACHER_TEACH
+
+    - name: NoRehire_Reason06
+      type: string
+      header: 轉任校內專任教師
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 轉任校內專任教師 → TRANSFER_REGULAR_TEACHER
+
+    - name: NoRehire_Reason07
+      type: string
+      header: 轉任校內其他職務
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 轉任校內其他職務 → TRANSFER_OTHER_POST
+
+    - name: NoRehire_Reason08
+      type: string
+      header: 無繼續任教意願
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 無繼續任教意願 → UNWILLING
+
+    - name: NoRehire_Reason09
+      type: string
+      header: 教學滿意度不佳
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 教學滿意度不佳 → POOR_SATISFACTION
+
+    - name: NoRehire_Reason10
+      type: string
+      header: 因學生選課人數未達開課標準
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 因學生選課人數未達開課標準 → NOT_ENOUGH
+
+    - name: NoRehire_Reason11
+      type: string
+      header: 轉任其他單位專任職務
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 轉任其他單位專任職務 → TRANSFER_OTHER_UNIT
+
+    - name: NoRehire_Reason12
+      type: string
+      header: 兼任教師本職機關未同意授課
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 兼任教師本職機關未同意授課 → NOT_AGREE_TEACH
+
+    - name: NoRehire_Reason13
+      type: string
+      header: 未能配合課程安排時間
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 未能配合課程安排時間 → NOT_ARRANGE_TIME
+
+    - name: NoRehire_Reason14
+      type: string
+      header: 兼任教師個人健康因素
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 兼任教師個人健康因素 → HEALTH
+
+    - name: NoRehire_Reason15
+      type: string
+      header: 兼任教師個人生涯規劃
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 兼任教師個人生涯規劃 → CAREER_PLANNING
+
+    - name: NoRehire_Reason16
+      type: string
+      header: 經學校聘任程序審議後，未通過聘任
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 經學校聘任程序審議後，未通過聘任 → NOT_RENEW
+
+    - name: NoRehire_Reason17
+      type: string
+      header: 死亡
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 死亡 → DEATH
+
+    - name: NoRehire_Reason18
+      type: string
+      header: 其他因素
+      source: Excel column
+      mapping:
+        employmentType: NO
+        reason: 其他因素 → OTHER
+
+  notes:
+    - DTO 為扁平化結構，所有屬性都是 string 類型
+    - 不包含巢狀 List<EmploymentSituationDto>
+    - ExcelToCommandParserService 自動解析 Header 屬性映射
+    - Handler 負責將 22 個數字欄位展開為 22 個 EmploymentSituation
+
+command:
+  name: ImportPartTimeTeacherEmploymentCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Commands
+  responsibility: 不可變 Command 物件，包含 DTO 集合與元資料
+  interface: IEventData
+
+  properties:
+    - name: Rows
+      type: List<PartTimeTeacherEmploymentDto>
+      accessibility: public get, init
+      description: DTO 集合（從 Excel 解析）
+
+    - name: DataSource
+      type: string
+      accessibility: public get, init
+      description: 資料來源（HEDB/TVEDB，從檔名判斷）
+      example: "HEDB", "TVEDB"
+
+    - name: TrxDate
+      type: string
+      accessibility: public get, init
+      description: 交易日期（匯入時間）
+      format: "yyyy-MM-dd"
+      example: "2026-01-07"
+
+  constructor:
+    signature: public ImportPartTimeTeacherEmploymentCommand(List<PartTimeTeacherEmploymentDto> rows, string dataSource, string trxDate)
+    validation:
+      - rows != null
+      - !rows.IsEmpty()
+      - !string.IsNullOrEmpty(dataSource)
+      - !string.IsNullOrEmpty(trxDate)
+
+entity:
+  aggregateRoot:
+    name: PartTimeTeacherEmployment
+    namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Entity
+    responsibility: |
+      聚合根實體，代表一列 Excel 資料
+      包含基本欄位（使用 Value Objects）與 22 個 EmploymentSituation 子實體
+
+    properties:
+      - name: Period
+        type: Period
+        accessibility: public get, private set
+        transformation: Period.FromString(dto.Year, dto.Semester, periodQueryService)
+        description: 學年度學期 VO（整合 Year + Semester，自動查詢 PeriodKey）
+
+      - name: University
+        type: UniversityInfo
+        accessibility: public get, private set
+        transformation: UniversityInfo.FromString(dto.UniversityId, universityQueryService)
+        description: 學校資訊 VO（整合 UniversityId + Key）
+
+      - name: HasMainJob
+        type: string
+        accessibility: public get, private set
+        description: 兼任教師類別（具本職/未具本職）
+
+      - name: DataSource
+        type: string
+        accessibility: public get, private set
+        description: 資料來源（HEDB/TVEDB）
+
+      - name: Situations
+        type: IEnumerable<EmploymentSituation>
+        accessibility: public get (ReadOnly)
+        implementation: private List<EmploymentSituation> _situations
+        description: 22 個 EmploymentSituation 子實體集合
+
+    constructor:
+      signature: |
+        public PartTimeTeacherEmployment(
+            Period period,
+            UniversityInfo university,
+            string hasMainJob,
+            string dataSource)
+      responsibility: 初始化聚合根，接收基本欄位參數與空白 Situations 集合
+      processing:
+        - 設定 Period 屬性為傳入的 Period VO
+        - 設定 University 屬性為傳入的 UniversityInfo VO
+        - 設定 HasMainJob 屬性
+        - 設定 DataSource 屬性
+        - 初始化 _situations 為空白 List<EmploymentSituation>
+
+    methods:
+      - name: AddSituation
+        signature: public void AddSituation(string employmentType, string reason, Count count)
+        responsibility: 新增 EmploymentSituation 到 Situations 集合
+        processing:
+          - 呼叫 EmploymentSituation.Create() 工廠方法，傳入 employmentType、reason、count
+          - Create() 內會執行原因映射
+          - 將建立的 EmploymentSituation 物件加入 _situations 清單
+        note: 對同一個 entity 呼叫 22 次，最終形成 IEnumerable<EmploymentSituation>
+
+      - name: ToDataTable
+        signature: public DataTable ToDataTable(string[] sequenceKeys)
+        responsibility: 展開 22 個 Situations 為 22 列 DataRow
+        processing:
+          - 建立新的 DataTable 物件
+          - 定義該 DataTable 的 14 個欄位（與 handler 的 step6 相同）
+          - 迴圈遍歷 _situations 集合（22 次迭代）
+          - 對每個 Situation 建立一個新列
+          - 填入欄位值：
+            - "EMPLOYMENT_SITUATION_KEY：來自 sequenceKeys 陣列的序號（依序）"
+            - "PERIOD_KEY、DATA_SOURCE、UNIVERSITY_KEY（已計算）、HAS_MAIN_JOB：來自聚合根屬性"
+            - "EMPLOYMENT_TYPE、REASON、COUNT：來自 Situation 物件"
+            - "其他固定欄位：HAVE_DATA、ACTIVE、TRX_DATE、TRX_USER_KEY、TRX_USER_SERIAL_KEY"
+          - 將列加入 DataTable
+          - 返回完整的 DataTable
+        note: 每個 entity 產生 22 列 DataRow；使用 VO 的隱式轉換取得最終值
+
+  childEntity:
+    name: EmploymentSituation
+    namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Entity
+    responsibility: 代表一個聘任狀況統計（EmploymentType + Reason + Count）
+
+    properties:
+      - name: EmploymentType
+        type: string
+        accessibility: public get, private set
+        values: [EX, REPEAT, NEW, NO]
+        description: 聘任類型
+
+      - name: Reason
+        type: string
+        accessibility: public get, private set
+        values: [NONE, SINGLE_SEMESTER, NO_CLASS, ... (19 codes)]
+        description: 原因代碼（已映射）
+
+      - name: Count
+        type: Count
+        accessibility: public get, private set
+        description: 人數 VO
+
+    constructor:
+      signature: private EmploymentSituation(string employmentType, string reason, Count count)
+      accessibility: private
+      note: 使用 Factory method 建立
+
+    factoryMethod:
+      name: Create
+      signature: public static EmploymentSituation Create(string employmentType, string reason, Count count)
+      responsibility: 建立 EmploymentSituation 並執行原因映射
+      processing:
+        - 呼叫 MapReason() 將中文原因映射為英文代碼
+        - 使用映射後的代碼與其他參數建立新的 EmploymentSituation 實例（呼叫私有建構子）
+        - 返回建立的實例
+
+      reasonMapping:
+        method: private static string MapReason(string reason)
+        responsibility: 將中文原因字串映射為英文代碼
+        processing:
+          - 對傳入的 reason 參數執行對應規則映射
+          - 支援 19 種有效映射（對應 19 個拒聘原因）
+          - 加上 2 種 NONE 映射（"無" 和 "N/A" 都映射為 NONE）
+          - 未能比對的輸入返回 "UNKNOWN"
+        mappingTable:
+          - "無" → "NONE"
+          - "N/A" → "NONE"
+          - "僅規劃單一學期開課" → "SINGLE_SEMESTER"
+          - "課程調整無開課需求" → "NO_CLASS"
+          - "兼任教師專業與課程不符" → "CLASS_NOT_MATCH"
+          - "原開設課程改由專任教師授課" → "REGULAR_TEACHER_TEACH"
+          - "原開設課程改由其他兼任教師授課" → "ADJUNCT_TEACHER_TEACH"
+          - "轉任校內專任教師" → "TRANSFER_REGULAR_TEACHER"
+          - "轉任校內其他職務" → "TRANSFER_OTHER_POST"
+          - "無繼續任教意願" → "UNWILLING"
+          - "教學滿意度不佳" → "POOR_SATISFACTION"
+          - "因學生選課人數未達開課標準" → "NOT_ENOUGH"
+          - "轉任其他單位專任職務" → "TRANSFER_OTHER_UNIT"
+          - "兼任教師本職機關未同意授課" → "NOT_AGREE_TEACH"
+          - "未能配合課程安排時間" → "NOT_ARRANGE_TIME"
+          - "兼任教師個人健康因素" → "HEALTH"
+          - "兼任教師個人生涯規劃" → "CAREER_PLANNING"
+          - "經學校聘任程序審議後，未通過聘任" → "NOT_RENEW"
+          - "死亡" → "DEATH"
+          - "其他因素" → "OTHER"
+        totalMappings: 19個有效映射 + 2個NONE映射 = 21個規則（包含 fallback）
+        note: 此映射邏輯源自現有實體 MoePartTimeTeacherEmploymentSituation.cs lines 64-123
+
+handler:
+  name: ImportPartTimeTeacherEmploymentHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Commands
+  responsibility: |
+    處理 ImportPartTimeTeacherEmploymentCommand
+    核心邏輯: 建立 Entity 聚合、展開為 DataTable、批次插入
+  interface: IEventHandler<ImportPartTimeTeacherEmploymentCommand>
+
+  dependencies:
+    - name: _periodQueryService
+      type: IPeriodQueryService
+      purpose: 查詢 PeriodKey
+
+    - name: _universityQueryService
+      type: IUniversityQueryService
+      purpose: 查詢 UniversityKey
+
+    - name: _sysSequenceService
+      type: ISysSequenceService
+      purpose: 生成序號鍵
+
+    - name: _repository
+      type: Agent_Conn
+      purpose: 資料庫連線與批次插入
+
+    - name: _specification
+      type: PartTimeTeacherEmploymentImportSpecification
+      purpose: 驗證 DTOs
+
+  algorithm:
+    step1:
+      name: Validation
+      purpose: 驗證所有 DTOs 符合 Specification 規則
+      input: ImportPartTimeTeacherEmploymentCommand
+      processing:
+        - 呼叫 Specification.IsSatisfiedBy(Command.Rows)
+        - 檢查驗證結果
+      output: ValidationResult
+      errorHandling: 若驗證失敗，拋出 ValidationException 並附上所有錯誤訊息
+
+    step2:
+      name: Batch Create Period VOs
+      purpose: 批次建立 Period Value Objects，避免重複查詢
+      input: Command.Rows (List<DTO>)
+      processing:
+        - 提取所有唯一的 Year+Semester 組合（去重）
+        - 對每個唯一組合呼叫 Period.FromString 建立 Period VO
+        - 驗證所有 Period VOs（呼叫 Validate 方法）
+        - 建立字典供後續快速查詢（key: "{Year}_{Semester}"）
+      output: Dictionary<string, Period>
+      optimization: 去重避免對相同 Year+Semester 重複查詢資料庫
+      errorHandling: 若有任何 Period 驗證失敗，拋出 ValidationException
+
+    step3:
+      name: Batch Create UniversityInfo VOs
+      purpose: 批次建立 UniversityInfo Value Objects，避免重複查詢
+      input: Command.Rows (List<DTO>)
+      processing:
+        - 提取所有唯一的 UniversityId（去重）
+        - 對每個唯一 Id 呼叫 UniversityInfo.FromString 建立 VO
+        - 驗證所有 UniversityInfo VOs（呼叫 Validate 方法）
+        - 建立字典供後續快速查詢（key: UniversityId）
+      output: Dictionary<string, UniversityInfo>
+      optimization: 去重避免對相同 UniversityId 重複查詢資料庫
+      errorHandling: 若有任何 University 驗證失敗，拋出 ValidationException
+
+    step4:
+      name: Create Entity Aggregates
+      purpose: 建立實體聚合（每個 Entity 包含 22 個 EmploymentSituation）
+      input: 已快取的 Period/UniversityInfo 字典 + N 個 DTO
+      processing:
+        - 迴圈遍歷每個 DTO
+        - 從 Period 字典取得對應的 Period VO（Year_Semester 為鍵）
+        - 從 UniversityInfo 字典取得對應的 UniversityInfo VO（UniversityId 為鍵）
+        - 建立新的 PartTimeTeacherEmployment 聚合實體，參數為：Period、UniversityInfo、HasMainJob、DataSource
+        - 對單一實體呼叫 AddSituation() 22 次映射所有就業情況：
+          - "前 3 個：EX（前一學期）、REPEAT（現學期重複）、NEW（現學期新聘）"
+          - "第 4 個：NO 聘任總數"
+          - "後 19 個：NO 聘任各拒聘原因明細（對應表中 19 個 NoRehire_Reason 欄位）"
+        - 每次 AddSituation 呼叫轉換該欄位的字串值為 Count VO
+        - 將完成的實體加入集合
+      output: List<PartTimeTeacherEmployment>（共 N 個實體，每個包含 22 個 EmploymentSituation）
+      dataExpansion: 1 DTO → 1 Entity → 22 Situations → 最終 N*22 DB 列
+      verification: 驗證每個 Entity 都恰好包含 22 個 Situations；所有 DTO 都成功轉換
+
+    step5:
+      name: Generate Sequence Keys
+      purpose: 批次生成序號鍵（N 個 Entity × 22 = N*22 個序號）
+      input: List<PartTimeTeacherEmployment>（共 N 個實體）
+      processing:
+        - 計算總列數：Σ(每個 Entity 的 Situation 個數) = N × 22
+        - 呼叫 SysSequenceService.GetSysKey("SEQ_RPT", totalRowCount) 批次取得所有序號
+        - 返回序號列表
+      output: List<string>（共 N*22 個序號）
+      optimization: 單次資料庫查詢取得所有序號，避免 N*22 次往返查詢
+      errorHandling: 若序號服務失敗或序號不足，拋出例外
+
+    step6:
+      name: Create DataTable
+      purpose: 將 Entity 聚合展開為 DataTable（N Entities → N*22 DataRows）
+      input: Entities、SequenceKeys、Command
+      schema:
+        - EMPLOYMENT_SITUATION_KEY (string) - 來自 sequenceKeys 陣列
+        - EMPLOYMENT_SITUATION_SERIAL_KEY (int) - 設為 1
+        - PERIOD_KEY (string) - 來自 Entity.Period.Key
+        - DATA_SOURCE (string) - 來自 Entity.DataSource
+        - UNIVERSITY_KEY (string) - 來自 Entity.University（VO 隱式轉換）
+        - HAS_MAIN_JOB (string) - 來自 Entity.HasMainJob
+        - EMPLOYMENT_TYPE (string) - 來自 Situation.EmploymentType
+        - REASON (string) - 來自 Situation.Reason（已映射）
+        - COUNT (int) - 來自 Situation.Count（VO 隱式轉換）
+        - HAVE_DATA (string) - 固定設為 "Y"
+        - ACTIVE (string) - 固定設為 "N"
+        - TRX_DATE (DateTime) - 來自 Command.TrxDate
+        - TRX_USER_KEY (string) - 固定設為 "Robot"
+        - TRX_USER_SERIAL_KEY (int) - 固定設為 1
+      processing:
+        - 建立 DataTable 並定義上述 14 個欄位
+        - 迴圈遍歷每個 Entity
+        - 對每個 Entity 內的每個 Situation 建立一列（巢狀雙層迴圈）
+        - 依序填入所有欄位值，序號從 sequenceKeys 陣列依順序取用
+        - 將列加入 DataTable
+      output: DataTable（共 N*22 列）
+      dataExpansion: 1 DTO → 1 Entity → 22 Situations → 22 DataRows（重複 N 次）
+      verification: 驗證 DataTable 列數 = N × 22；所有必填欄位都已填入
+
+    step7:
+      name: Bulk Insert
+      purpose: 批次插入資料庫
+      input: DataTable（共 N*22 列）
+      processing:
+        - 呼叫 Repository.Insert_Data_Upload()
+        - 參數：DataTable、目標資料庫名稱 "MOE_PART_TIME_TEACHER_EMPLOYMENT_SITUATION"
+        - 執行批次插入操作
+      output: 確認 N*22 列已插入資料庫
+      errorHandling: 若批次插入失敗（重複鍵、約束違反等），拋出例外並回滾交易
+      auditTrail: 所有插入的列都包含 TRX_DATE 和 TRX_USER_KEY，用於審計追蹤
+
+specification:
+  name: PartTimeTeacherEmploymentImportSpecification
+  namespace: ImportExcel.OpenDataInputModel.Teacher.PartTimeTeacherEmploymentSituation.Commands
+  responsibility: 驗證 DTO 集合
+  interface: ISpecification<List<PartTimeTeacherEmploymentDto>>
+
+  validationRules:
+    - rule: 必填欄位驗證
+      fields: [Year, Semester, UniversityId, HasMainJob]
+      check: !string.IsNullOrWhiteSpace(value)
+      errorMessage: "{FieldName} 為必填欄位"
+
+    - rule: 學期格式驗證
+      field: Semester
+      pattern: ^(上|下|1|2)$
+      errorMessage: "學期格式錯誤，應為：上、下、1、2"
+
+    - rule: 學校代碼格式驗證
+      field: UniversityId
+      pattern: ^\d{4}$
+      errorMessage: "學校代碼格式錯誤，應為 4 位數字"
+
+    - rule: 數字欄位格式驗證
+      fields: [PreviousSemesterCount, CurrentRepeatCount, CurrentNewCount, NoRehire_Total, NoRehire_Reason01, ... (共 22 個)]
+      pattern: ^\d+$
+      errorMessage: "{FieldName} 格式錯誤，應為非負整數"
+
+  implementation:
+    method: IsSatisfiedBy(List<PartTimeTeacherEmploymentDto> dtos)
+    returnType: ValidationResult
+    algorithm:
+      - 建立空白錯誤清單
+      - 迴圈遍歷每個 DTO
+      - 對每個 DTO 執行以下驗證規則：
+        - 檢查必填欄位（Year、Semester、UniversityId、HasMainJob）是否為空
+        - 驗證 Semester 格式是否符合 ^(上|下|1|2)$
+        - 驗證 UniversityId 格式是否符合 ^\d{4}$
+        - 驗證全部 22 個數字欄位格式是否符合 ^\d+$（非負整數）
+      - 若任何驗證失敗，將錯誤訊息（含列號）加入清單
+      - 返回 ValidationResult（包含所有收集的錯誤）
+    errorBehavior: 只收集不拋出，呼叫端可獲得完整的所有驗證錯誤清單
+
+dataTransformations:
+  periodTransformation:
+    input: dto.Year (string), dto.Semester (string)
+    output: Period (Value Object)
+    factory: Period.FromString(year, semester, periodQueryService)
+    steps:
+      - Semester 轉換: 上→1, 下→2
+      - 查詢 PeriodKey via IPeriodQueryService.Find(year, semester)
+      - 建立 Period VO with (Year: AcademicYear, Semester: string, Key: string)
+    validation:
+      - Semester 格式: ^(上|下|1|2)$
+      - PeriodKey 不可為 null (無此學年度學期)
+    example:
+      input: Year="111", Semester="上"
+      output: Period { Year=AcademicYear(111), Semester="1", Key="PERIOD_KEY_111_1" }
+
+  universityInfoTransformation:
+    input: dto.UniversityId (string)
+    output: UniversityInfo (Value Object)
+    factory: UniversityInfo.FromString(universityId, universityQueryService)
+    steps:
+      - Pad left to 4 digits (0001)
+      - 查詢 University via IUniversityQueryService.Find(id, includeObsolete=false)
+      - 建立 UniversityInfo VO with (Id, Name, Key)
+    validation:
+      - 學校必須存在
+      - 學校未廢校
+    implicitOperator: UniversityInfo → string (返回 Key)
+    example:
+      input: UniversityId="0001"
+      output: UniversityInfo { Id="0001", Name="國立臺灣大學", Key="UNIVERSITY_KEY_0001" }
+
+  countTransformation:
+    input: dto.{NumericField} (string, 共 22 個)
+    output: Count (Value Object)
+    factory: Count.FromString(value)
+    steps:
+      - 驗證格式: ^\d+$
+      - 驗證數值: >= 0
+      - 建立 Count VO with (Value: int, OriginalValue: string)
+    validation:
+      - 格式必須為純數字
+      - 數值不可為負數
+    implicitOperator: Count → int (返回 Value)
+    example:
+      input: "25"
+      output: Count { Value=25, OriginalValue="25" }
+
+  reasonMapping:
+    responsibility: 將中文原因映射為英文代碼
+    location: EmploymentSituation.Create() 內的 MapReason() 方法
+    totalMappings: 20 (包含 NONE)
+    mappings:
+      - "無" → "NONE"
+      - "N/A" → "NONE"
+      - "僅規劃單一學期開課" → "SINGLE_SEMESTER"
+      - "課程調整無開課需求" → "NO_CLASS"
+      - "兼任教師專業與課程不符" → "CLASS_NOT_MATCH"
+      - "原開設課程改由專任教師授課" → "REGULAR_TEACHER_TEACH"
+      - "原開設課程改由其他兼任教師授課" → "ADJUNCT_TEACHER_TEACH"
+      - "轉任校內專任教師" → "TRANSFER_REGULAR_TEACHER"
+      - "轉任校內其他職務" → "TRANSFER_OTHER_POST"
+      - "無繼續任教意願" → "UNWILLING"
+      - "教學滿意度不佳" → "POOR_SATISFACTION"
+      - "因學生選課人數未達開課標準" → "NOT_ENOUGH"
+      - "轉任其他單位專任職務" → "TRANSFER_OTHER_UNIT"
+      - "兼任教師本職機關未同意授課" → "NOT_AGREE_TEACH"
+      - "未能配合課程安排時間" => "NOT_ARRANGE_TIME"
+      - "兼任教師個人健康因素" → "HEALTH"
+      - "兼任教師個人生涯規劃" → "CAREER_PLANNING"
+      - "經學校聘任程序審議後，未通過聘任" → "NOT_RENEW"
+      - "死亡" → "DEATH"
+      - "其他因素" → "OTHER"
+    note: 此映射邏輯源自 MoePartTimeTeacherEmploymentStituation.cs lines 64-123
+
+formRefactoring:
+  name: FrmMoePartTimeTeacherEmploymentSituation
+  before:
+    lineCount: 322
+    structure: 手動 NPOI 解析 + 資料轉換 + UI 邏輯
+    issues: 高耦合、難測試、程式碼重複
+
+  after:
+    lineCount: ~40
+    structure: 繼承 FrmImportBaseForm<PartTimeTeacherEmploymentDto>
+    baseClass: FrmImportBaseForm<TDto>
+
+    constructor:
+      signature: |
+        public FrmMoePartTimeTeacherEmploymentSituation(
+            IPeriodQueryService periodQueryService,
+            IUniversityQueryService universityQueryService,
+            ISysSequenceService sysSequenceService,
+            Agent_Conn repository,
+            PartTimeTeacherEmploymentImportSpecification specification)
+          : base()
+      note: 依賴注入所有服務
+
+    overrideMethod:
+      name: Execute
+      signature: protected override void Execute(List<PartTimeTeacherEmploymentDto> dtos)
+      implementation: |
+        // 判斷 DataSource (保留原有邏輯)
+        var dataSource = DetermineDataSourceFromFileName(FileName);
+
+        // 建立 Command
+        var command = new ImportPartTimeTeacherEmploymentCommand(
+            dtos,
+            dataSource,
+            DateTime.Now.ToString("yyyy-MM-dd")
+        );
+
+        // 建立並執行 Handler
+        var handler = new ImportPartTimeTeacherEmploymentHandler(
+            _periodQueryService,
+            _universityQueryService,
+            _sysSequenceService,
+            _repository,
+            _specification
+        );
+
+        handler.Handle(command);
+
+    helperMethod:
+      name: DetermineDataSourceFromFileName
+      signature: private string DetermineDataSourceFromFileName(string fileName)
+      implementation: |
+        if (fileName.Contains("高教"))
+            return "HEDB";
+        if (fileName.Contains("技專"))
+            return "TVEDB";
+        return "MOE";  // default
+      note: 保留原有檔名判斷邏輯
+
+notes:
+  - 實體聚合模式: Entity + IEnumerable<EmploymentSituation>
+  - 資料展開: 1 DTO → 1 Entity → 22 Situations → 22 DataRows
+  - 原因映射在 EmploymentSituation.Create() 內處理
+  - Period VO 首次使用，需特別注意 API
+  - 批次建立 VOs 以優化效能（去重 + 字典查詢）
+  - Handler 負責所有業務邏輯，Form 只處理 UI
+  - Specification 驗證 27 個欄位（5 基本 + 22 數字）
+
+changelog:
+  - version: 1.0.0
+    date: 2026-01-07
+    changes:
+      - 初始版本
+      - 定義 DTO (27 屬性, 扁平化)
+      - 定義 Entity 聚合模式 (Entity + 22 Situations)
+      - 定義 Handler 演算法 (資料展開邏輯)
+      - 定義 19 個原因映射規則
+      - 整合 Period, UniversityInfo, Count Value Objects
