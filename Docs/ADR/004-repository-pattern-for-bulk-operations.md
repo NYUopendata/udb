@@ -280,6 +280,27 @@ var handler = new ImportFullTimeTeacherArrearsHandler(
 - [ ] 記錄 LSP 合規性與可擴展性策略
 - [ ] 零破壞性變更至舊版程式碼
 
+## Related ADRs
+
+### ADR-002: ImportExcel Command Pattern Refactoring
+
+ADR-004 builds upon and extends the architectural foundation established in ADR-002. While ADR-002 introduced the Command/Handler pattern to separate UI concerns from business logic, ADR-004 addresses the data access layer by introducing Repository and Unit of Work patterns.
+
+**Relationship**:
+- **ADR-002** focuses on the application layer (Command/Handler pattern for import workflows)
+- **ADR-004** focuses on the infrastructure layer (Repository/UnitOfWork for data access abstraction)
+- Both ADRs work together to achieve Clean Architecture principles across the ImportExcel module
+
+**Complementary Goals**:
+- ADR-002 made handlers testable by decoupling from Forms
+- ADR-004 makes handlers fully unit-testable by decoupling from concrete database implementations
+- Combined: Handlers can be tested in complete isolation with in-memory implementations
+
+**Migration Synergy**:
+- Forms refactored under ADR-002 can gradually adopt ADR-004's repository abstractions
+- New bulk solution infrastructure (ADR-004) supports both legacy and modernized handlers
+- Both ADRs maintain zero breaking changes to existing code during transition
+
 ## 相關文件
 
 - **PRINCIPLES.md**: 安全性、測試、模式遵循
