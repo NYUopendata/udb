@@ -12,7 +12,7 @@ from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
 SERVER = '140.125.243.100'
 DATABASE = 'msdb'
 USERNAME = 'loyc'
-PASSWORD = 'qwer%TGB'
+PASSWORD = ''
 OUTPUT_FILE = r'\\140.125.180.162\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\☆行政同仁共用資料夾\114年度\結案報告\備份還原演練紀錄表.xlsx'
 
 print("=" * 100)

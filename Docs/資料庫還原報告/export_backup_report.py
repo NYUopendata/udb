@@ -19,7 +19,7 @@ import sys
 # ============================================================================
 SERVER = '140.125.243.100'
 USERNAME = 'loyc'
-PASSWORD = 'qwer%TGB'
+PASSWORD = ''
 DATABASE = 'msdb'
 OUTPUT_PATH = r'\\140.125.180.162\OpenInfo\整合平台暨一覽表\★整合平台行政相關資料\☆行政同仁共用資料夾\114年度\結案報告\備份檔記錄.xlsx'
 
