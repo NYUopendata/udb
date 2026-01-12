@@ -1,4 +1,6 @@
 ﻿using ImportExcel.Infrastructure;
+using ImportExcel.Infrastructure.Abstractions;
+using ImportExcel.Infrastructure.Data.SqlServer;
 using ImportExcel.Interface;
 using ImportExcel.OpenData;
 using ImportExcel.OpenDataInputModel;
@@ -13,6 +15,7 @@ using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -27,6 +30,7 @@ namespace ImportExcel.Registry
         public static void RegisterComponents()
         {
             Container = new UnityContainer();
+            var connectionString = ResolveDefaultConnectionString();
 
             // Register your types here
             // with your actual logger
@@ -38,7 +42,24 @@ namespace ImportExcel.Registry
             Container.RegisterType<UlistContext>();
             Container.RegisterType<OpendataContext>();
             Container.RegisterType <IEventHandler<ImportAccountBalanceOfPaymentCommand>, ImportAccountingBalanceOfPaymentsHandler>();
+            Container.RegisterFactory<IUnitOfWork>(_ => new SqlUnitOfWork(connectionString));
+            Container.RegisterFactory<IReportRepository>(_ => new SqlReportRepository(connectionString));
+            Container.RegisterFactory(typeof(IBulkRepository<>), null, (c, type, name) =>
+            {
+                var entityType = type.GetGenericArguments()[0];
+                var repositoryType = typeof(SqlBulkRepository<>).MakeGenericType(entityType);
+                return Activator.CreateInstance(repositoryType, connectionString, entityType.Name);
+            });
             // ... register other services and interfaces
+        }
+
+        private static string ResolveDefaultConnectionString()
+        {
+            var name = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
+            var connectionString = ConfigurationManager.ConnectionStrings[name]?.ConnectionString;
+            if (string.IsNullOrWhiteSpace(connectionString))
+                throw new InvalidOperationException("DefaultConnectionStringName is not configured.");
+            return connectionString;
         }
     }
 }

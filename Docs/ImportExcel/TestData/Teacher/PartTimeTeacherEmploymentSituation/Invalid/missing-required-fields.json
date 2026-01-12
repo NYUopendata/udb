@@ -1,0 +1,86 @@
+{
+  "testCase": {
+    "id": "TC-INVALID-001",
+    "category": "validation",
+    "description": "必填欄位驗證：缺少必填欄位應拋出 ValidationException",
+    "acceptanceCriteria": "AC-F02 (Specification)",
+    "priority": "high"
+  },
+  "testScenarios": [
+    {
+      "scenarioId": "TC-INVALID-001-A",
+      "description": "缺少 Year",
+      "input": {
+        "excelRow": {
+          "學年度": "",
+          "學期": "1",
+          "學校代碼": "0001",
+          "兼任教師類別": "具本職"
+        }
+      },
+      "expectedBehavior": {
+        "validationResult": "failed",
+        "error": "學年度為必填欄位"
+      }
+    },
+    {
+      "scenarioId": "TC-INVALID-001-B",
+      "description": "缺少 Semester",
+      "input": {
+        "excelRow": {
+          "學年度": "111",
+          "學期": "",
+          "學校代碼": "0001",
+          "兼任教師類別": "具本職"
+        }
+      },
+      "expectedBehavior": {
+        "validationResult": "failed",
+        "error": "學期為必填欄位"
+      }
+    },
+    {
+      "scenarioId": "TC-INVALID-001-C",
+      "description": "缺少 UniversityId",
+      "input": {
+        "excelRow": {
+          "學年度": "111",
+          "學期": "1",
+          "學校代碼": "",
+          "兼任教師類別": "具本職"
+        }
+      },
+      "expectedBehavior": {
+        "validationResult": "failed",
+        "error": "學校代碼為必填欄位"
+      }
+    },
+    {
+      "scenarioId": "TC-INVALID-001-D",
+      "description": "缺少 HasMainJob",
+      "input": {
+        "excelRow": {
+          "學年度": "111",
+          "學期": "1",
+          "學校代碼": "0001",
+          "兼任教師類別": ""
+        }
+      },
+      "expectedBehavior": {
+        "validationResult": "failed",
+        "error": "兼任教師類別為必填欄位"
+      }
+    }
+  ],
+  "specification": {
+    "class": "PartTimeTeacherEmploymentImportSpecification",
+    "method": "IsSatisfiedBy(List<PartTimeTeacherEmploymentDto> dtos)",
+    "requiredFields": ["Year", "Semester", "UniversityId", "HasMainJob"],
+    "validation": "!string.IsNullOrWhiteSpace(value)"
+  },
+  "notes": [
+    "測試 Specification 必填欄位驗證",
+    "Handler 在 step1 執行驗證",
+    "驗證失敗應拋出 ValidationException"
+  ]
+}
