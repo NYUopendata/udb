@@ -61,7 +61,7 @@
 5. 實作 Import{Report}Handler（必要時加上 Specification）。
 6. 刪除舊 command/handler/batch insert，並更新 ImportExcel.csproj 與引用。
 7. 更新 Frm*.cs 繼承 FrmImportBaseForm<TDto> 並覆寫 Execute()。
-8. 確認/保留無參數建構子或同步修改 ReportProcessor。
+8. 若 Frm*.cs 仍由 ReportProcessor 以反射或預設方式建立執行個體，必須保留 public 無參數建構子；若改為使用 DI／Factory 或需要有參數建構子，則應同步調整 ReportProcessor 的建立邏輯（例如改用 service provider／factory）並於對應 work item 中明確註記。
 9. 必要時修正 RptImportTime 宣告。
 10. 更新 ImportExcel.csproj 的編譯項目（若尚未更新）。
 
