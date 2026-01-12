@@ -1,0 +1,90 @@
+{
+  "testCase": {
+    "id": "TC-VO-011 to TC-VO-015",
+    "category": "integration",
+    "description": "Count VO 測試：22 個數字欄位驗證",
+    "acceptanceCriteria": "AC-VO-03",
+    "priority": "high"
+  },
+  "testScenarios": [
+    {
+      "scenarioId": "TC-VO-011",
+      "description": "Count.FromString() 正確解析數字字串",
+      "testCases": [
+        { "input": "0", "expectedValue": 0 },
+        { "input": "1", "expectedValue": 1 },
+        { "input": "100", "expectedValue": 100 },
+        { "input": "999", "expectedValue": 999 }
+      ]
+    },
+    {
+      "scenarioId": "TC-VO-012",
+      "description": "Count.Validate() 檢查格式 (^\\d+$)",
+      "testCases": [
+        { "input": "123", "expectedValid": true },
+        { "input": "0", "expectedValid": true },
+        { "input": "-5", "expectedValid": false, "error": "格式錯誤" },
+        { "input": "12.5", "expectedValid": false },
+        { "input": "abc", "expectedValid": false },
+        { "input": "1,000", "expectedValid": false }
+      ]
+    },
+    {
+      "scenarioId": "TC-VO-013",
+      "description": "Count.Validate() 檢查非負數",
+      "testCases": [
+        { "input": "0", "expectedValid": true },
+        { "input": "100", "expectedValid": true },
+        { "input": "-1", "expectedValid": false, "error": "數值不可小於 0" }
+      ]
+    },
+    {
+      "scenarioId": "TC-VO-014",
+      "description": "Count implicit operator 正確返回 int",
+      "testCase": {
+        "input": "25",
+        "countVO": "Count.FromString('25')",
+        "implicitConversion": "int value = countVO;",
+        "expectedValue": 25,
+        "expectedType": "int"
+      }
+    },
+    {
+      "scenarioId": "TC-VO-015",
+      "description": "Handler 為 22 個欄位建立 Count VOs",
+      "dtoFields": [
+        "PreviousSemesterCount",
+        "CurrentRepeatCount",
+        "CurrentNewCount",
+        "NoRehire_Total",
+        "NoRehire_Reason01",
+        "NoRehire_Reason02",
+        "NoRehire_Reason03",
+        "NoRehire_Reason04",
+        "NoRehire_Reason05",
+        "NoRehire_Reason06",
+        "NoRehire_Reason07",
+        "NoRehire_Reason08",
+        "NoRehire_Reason09",
+        "NoRehire_Reason10",
+        "NoRehire_Reason11",
+        "NoRehire_Reason12",
+        "NoRehire_Reason13",
+        "NoRehire_Reason14",
+        "NoRehire_Reason15",
+        "NoRehire_Reason16",
+        "NoRehire_Reason17",
+        "NoRehire_Reason18"
+      ],
+      "totalFields": 22,
+      "handlerUsage": "entity.AddSituation('NO', reason, Count.FromString(dto.NoRehire_Reason01))",
+      "assertion": "每個 Entity 包含 22 個 EmploymentSituations，每個都有 Count VO"
+    }
+  ],
+  "notes": [
+    "Count VO 用於所有 22 個數字欄位",
+    "驗證格式與範圍",
+    "驗證 implicit operator 轉換",
+    "Handler 在 AddSituation() 時建立 Count VOs"
+  ]
+}

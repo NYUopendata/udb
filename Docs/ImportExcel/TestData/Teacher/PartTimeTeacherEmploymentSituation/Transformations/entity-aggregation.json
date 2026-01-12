@@ -1,0 +1,190 @@
+{
+  "testCase": {
+    "id": "TC-EA-001 to TC-EA-006",
+    "category": "unit + integration",
+    "description": "實體聚合模式測試：Entity + IEnumerable<EmploymentSituation>",
+    "acceptanceCriteria": "AC-EA-01",
+    "priority": "critical"
+  },
+  "testScenarios": [
+    {
+      "scenarioId": "TC-EA-001",
+      "description": "Entity 建構函式正確接受 Value Objects",
+      "input": {
+        "period": "Period(Year=111, Semester='1', Key='PERIOD_KEY_111_1')",
+        "university": "UniversityInfo(Id='0001', Key='UNIVERSITY_KEY_0001')",
+        "hasMainJob": "具本職",
+        "dataSource": "HEDB"
+      },
+      "construction": "new PartTimeTeacherEmployment(period, university, hasMainJob, dataSource)",
+      "expectedState": {
+        "entity.Period.Key": "PERIOD_KEY_111_1",
+        "entity.University.Key": "UNIVERSITY_KEY_0001",
+        "entity.HasMainJob": "具本職",
+        "entity.DataSource": "HEDB",
+        "entity.Situations.Count()": 0
+      },
+      "assertion": {
+        "type": "construction",
+        "description": "Entity 正確初始化，Situations 集合為空"
+      }
+    },
+    {
+      "scenarioId": "TC-EA-002",
+      "description": "AddSituation() 方法正確新增 EmploymentSituation",
+      "givenEntity": "PartTimeTeacherEmployment (已初始化)",
+      "methodCalls": [
+        {
+          "method": "AddSituation",
+          "args": ["EX", "無", "Count(100)"],
+          "internalCall": "EmploymentSituation.Create('EX', '無', Count(100))"
+        },
+        {
+          "method": "AddSituation",
+          "args": ["REPEAT", "無", "Count(80)"],
+          "internalCall": "EmploymentSituation.Create('REPEAT', '無', Count(80))"
+        },
+        {
+          "method": "AddSituation",
+          "args": ["NEW", "無", "Count(20)"],
+          "internalCall": "EmploymentSituation.Create('NEW', '無', Count(20))"
+        }
+      ],
+      "expectedState": {
+        "entity.Situations.Count()": 3,
+        "entity.Situations[0].EmploymentType": "EX",
+        "entity.Situations[0].Reason": "NONE",
+        "entity.Situations[0].Count.Value": 100,
+        "entity.Situations[1].EmploymentType": "REPEAT",
+        "entity.Situations[2].EmploymentType": "NEW"
+      },
+      "assertion": {
+        "type": "collection",
+        "description": "AddSituation() 正確新增項目到 Situations 集合"
+      }
+    },
+    {
+      "scenarioId": "TC-EA-003",
+      "description": "每個 Entity 包含 22 個 Situations",
+      "givenEntity": "PartTimeTeacherEmployment (已初始化)",
+      "methodCalls": [
+        { "method": "AddSituation", "args": ["EX", "無", "Count(100)"] },
+        { "method": "AddSituation", "args": ["REPEAT", "無", "Count(80)"] },
+        { "method": "AddSituation", "args": ["NEW", "無", "Count(20)"] },
+        { "method": "AddSituation", "args": ["NO", "無", "Count(20)"] },
+        { "method": "AddSituation", "args": ["NO", "僅規劃單一學期開課", "Count(5)"] },
+        { "method": "AddSituation", "args": ["NO", "課程調整無開課需求", "Count(3)"] },
+        { "method": "AddSituation", "args": ["NO", "兼任教師專業與課程不符", "Count(2)"] },
+        { "method": "AddSituation", "args": ["NO", "原開設課程改由專任教師授課", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "原開設課程改由其他兼任教師授課", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "轉任校內專任教師", "Count(0)"] },
+        { "method": "AddSituation", "args": ["NO", "轉任校內其他職務", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "無繼續任教意願", "Count(2)"] },
+        { "method": "AddSituation", "args": ["NO", "教學滿意度不佳", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "因學生選課人數未達開課標準", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "轉任其他單位專任職務", "Count(0)"] },
+        { "method": "AddSituation", "args": ["NO", "兼任教師本職機關未同意授課", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "未能配合課程安排時間", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "兼任教師個人健康因素", "Count(0)"] },
+        { "method": "AddSituation", "args": ["NO", "兼任教師個人生涯規劃", "Count(1)"] },
+        { "method": "AddSituation", "args": ["NO", "經學校聘任程序審議後，未通過聘任", "Count(0)"] },
+        { "method": "AddSituation", "args": ["NO", "死亡", "Count(0)"] },
+        { "method": "AddSituation", "args": ["NO", "其他因素", "Count(0)"] }
+      ],
+      "totalCalls": 22,
+      "expectedState": {
+        "entity.Situations.Count()": 22,
+        "entity.Situations.Count(s => s.EmploymentType == 'EX')": 1,
+        "entity.Situations.Count(s => s.EmploymentType == 'REPEAT')": 1,
+        "entity.Situations.Count(s => s.EmploymentType == 'NEW')": 1,
+        "entity.Situations.Count(s => s.EmploymentType == 'NO')": 19
+      },
+      "assertion": {
+        "type": "aggregation",
+        "description": "Handler 對同一個 Entity 呼叫 AddSituation() 22 次後，Entity 包含 22 個 Situations"
+      }
+    },
+    {
+      "scenarioId": "TC-EA-004",
+      "description": "Situations 集合為 ReadOnly (IEnumerable)",
+      "givenEntity": "PartTimeTeacherEmployment (已新增 3 個 Situations)",
+      "access": "entity.Situations",
+      "expectedType": "IEnumerable<EmploymentSituation>",
+      "expectedBehavior": {
+        "canEnumerate": true,
+        "cannotCastToList": true,
+        "cannotDirectlyAdd": true,
+        "note": "只能透過 AddSituation() 方法新增項目"
+      },
+      "assertion": {
+        "type": "encapsulation",
+        "description": "Situations 集合為 ReadOnly，保護內部狀態"
+      }
+    },
+    {
+      "scenarioId": "TC-EA-005",
+      "description": "EmploymentSituation.Create() 正確建立子實體",
+      "input": {
+        "employmentType": "NO",
+        "reason": "僅規劃單一學期開課",
+        "count": "Count(5)"
+      },
+      "factoryCall": "EmploymentSituation.Create('NO', '僅規劃單一學期開課', Count(5))",
+      "internalProcess": {
+        "step1": "MapReason('僅規劃單一學期開課') → 'SINGLE_SEMESTER'",
+        "step2": "new EmploymentSituation('NO', 'SINGLE_SEMESTER', Count(5))"
+      },
+      "expectedOutput": {
+        "situation.EmploymentType": "NO",
+        "situation.Reason": "SINGLE_SEMESTER",
+        "situation.Count.Value": 5
+      },
+      "assertion": {
+        "type": "factory",
+        "description": "EmploymentSituation.Create() 正確建立子實體並執行原因映射"
+      }
+    },
+    {
+      "scenarioId": "TC-EA-006",
+      "description": "EmploymentSituation 原因映射正確 (19 個規則)",
+      "factoryMethod": "EmploymentSituation.Create()",
+      "reasonMappings": [
+        { "input": "無", "expectedReason": "NONE" },
+        { "input": "N/A", "expectedReason": "NONE" },
+        { "input": "僅規劃單一學期開課", "expectedReason": "SINGLE_SEMESTER" },
+        { "input": "課程調整無開課需求", "expectedReason": "NO_CLASS" },
+        { "input": "兼任教師專業與課程不符", "expectedReason": "CLASS_NOT_MATCH" },
+        { "input": "原開設課程改由專任教師授課", "expectedReason": "REGULAR_TEACHER_TEACH" },
+        { "input": "原開設課程改由其他兼任教師授課", "expectedReason": "ADJUNCT_TEACHER_TEACH" },
+        { "input": "轉任校內專任教師", "expectedReason": "TRANSFER_REGULAR_TEACHER" },
+        { "input": "轉任校內其他職務", "expectedReason": "TRANSFER_OTHER_POST" },
+        { "input": "無繼續任教意願", "expectedReason": "UNWILLING" },
+        { "input": "教學滿意度不佳", "expectedReason": "POOR_SATISFACTION" },
+        { "input": "因學生選課人數未達開課標準", "expectedReason": "NOT_ENOUGH" },
+        { "input": "轉任其他單位專任職務", "expectedReason": "TRANSFER_OTHER_UNIT" },
+        { "input": "兼任教師本職機關未同意授課", "expectedReason": "NOT_AGREE_TEACH" },
+        { "input": "未能配合課程安排時間", "expectedReason": "NOT_ARRANGE_TIME" },
+        { "input": "兼任教師個人健康因素", "expectedReason": "HEALTH" },
+        { "input": "兼任教師個人生涯規劃", "expectedReason": "CAREER_PLANNING" },
+        { "input": "經學校聘任程序審議後，未通過聘任", "expectedReason": "NOT_RENEW" },
+        { "input": "死亡", "expectedReason": "DEATH" },
+        { "input": "其他因素", "expectedReason": "OTHER" },
+        { "input": "未知原因", "expectedReason": "UNKNOWN" }
+      ],
+      "totalMappings": 21,
+      "assertion": {
+        "type": "mapping",
+        "description": "所有原因映射規則正確實作，包含 19 個標準原因 + NONE + UNKNOWN"
+      }
+    }
+  ],
+  "notes": [
+    "測試實體聚合模式核心功能",
+    "驗證 Entity 建構函式接受 Value Objects",
+    "驗證 AddSituation() 方法正確運作",
+    "驗證 Situations 集合封裝性 (ReadOnly)",
+    "驗證 EmploymentSituation.Create() factory method",
+    "驗證所有 19 個原因映射規則",
+    "此測試案例為實體聚合模式的基準測試"
+  ]
+}
