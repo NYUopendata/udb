@@ -56,9 +56,19 @@ namespace ImportExcel.Registry
         private static string ResolveDefaultConnectionString()
         {
             var name = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
-            var connectionString = ConfigurationManager.ConnectionStrings[name]?.ConnectionString;
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new InvalidOperationException(
+                    "AppSettings key 'DefaultConnectionStringName' is missing or empty.");
+            }
+
+            var connectionStringSettings = ConfigurationManager.ConnectionStrings[name];
+            var connectionString = connectionStringSettings?.ConnectionString;
             if (string.IsNullOrWhiteSpace(connectionString))
-                throw new InvalidOperationException("DefaultConnectionStringName is not configured.");
+            {
+                throw new InvalidOperationException(
+                    $"Connection string '{name}' is not configured or is empty.");
+            }
             return connectionString;
         }
     }
