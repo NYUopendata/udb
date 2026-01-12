@@ -32,7 +32,7 @@
 - 相依: ISysSequence、IPeriodQueryService、IUniversityQueryService、Agent_Conn
 - 需保留的既有領域模型: entity/aggregate/commands
 - 測試/資料: 範例 Excel、測試資料位置、既有測試
-- Processor 呼叫方式: 是否由 ReportProcessor 以無參數建構子建立
+- Processor 呼叫方式: 是否由 ReportProcessor 以無參數建構子建立；若是，請在分析時註明原因與相依性，並於下文〈ReportProcessor 建立規則〉一節一併檢查或調整建立邏輯／註冊方式，避免重構後無法由既有機制正確建立 Processor。
 
 ### 目標模式
 - DTO + ImportCommand + ImportHandler + Specification（視需求）
