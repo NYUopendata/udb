@@ -1,0 +1,81 @@
+{
+  "testCase": {
+    "id": "TC-DS-001",
+    "category": "integration",
+    "description": "DataSource 判斷測試：檔名含「高教」→ HEDB",
+    "acceptanceCriteria": "AC-F03",
+    "priority": "medium"
+  },
+  "input": {
+    "fileName": "高教-part-time-teacher-111-1.xlsx",
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學期": "1",
+        "學校代碼": "0001",
+        "學校名稱": "國立臺灣大學",
+        "兼任教師類別": "具本職",
+        "前一學期兼任教師聘任人數(A)": "100",
+        "當學期兼任教師聘任人數再聘(B)": "80",
+        "當學期兼任教師聘任人數新聘(C)": "20",
+        "當學期兼任教師聘任人數不再續聘": "20",
+        "僅規劃單一學期開課": "5",
+        "課程調整無開課需求": "3",
+        "兼任教師專業與課程不符": "2",
+        "原開設課程改由專任教師授課": "1",
+        "原開設課程改由其他兼任教師授課": "1",
+        "轉任校內專任教師": "0",
+        "轉任校內其他職務": "1",
+        "無繼續任教意願": "2",
+        "教學滿意度不佳": "1",
+        "因學生選課人數未達開課標準": "1",
+        "轉任其他單位專任職務": "0",
+        "兼任教師本職機關未同意授課": "1",
+        "未能配合課程安排時間": "1",
+        "兼任教師個人健康因素": "0",
+        "兼任教師個人生涯規劃": "1",
+        "經學校聘任程序審議後，未通過聘任": "0",
+        "死亡": "0",
+        "其他因素": "0"
+      }
+    ]
+  },
+  "dataSourceLogic": {
+    "method": "DetermineDataSourceFromFileName(fileName)",
+    "implementation": |
+      if (fileName.Contains("高教"))
+          return "HEDB";
+      if (fileName.Contains("技專"))
+          return "TVEDB";
+      return "MOE";
+    "result": "HEDB"
+  },
+  "expectedOutput": {
+    "dataSource": "HEDB",
+    "databaseRows": {
+      "allRows.DATA_SOURCE": "HEDB"
+    }
+  },
+  "assertions": [
+    {
+      "type": "dataSource",
+      "description": "檔名含「高教」正確判斷為 HEDB",
+      "checks": {
+        "fileName.Contains('高教')": true,
+        "dataSource": "HEDB"
+      }
+    },
+    {
+      "type": "dataIntegrity",
+      "description": "所有資料庫列的 DATA_SOURCE 為 HEDB",
+      "checks": {
+        "allRows.Count(r => r.DATA_SOURCE == 'HEDB')": 22
+      }
+    }
+  ],
+  "notes": [
+    "測試 HEDB 資料來源判斷",
+    "保留原有檔名判斷邏輯",
+    "檔名關鍵字：高教"
+  ]
+}
