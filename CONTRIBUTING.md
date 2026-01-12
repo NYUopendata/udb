@@ -4,7 +4,7 @@
 
 ## 必讀政策
 
-- 行為與 Git 操作政策：請先閱讀 `.github/copilot-instructions.md`
+- 行為與 Git 操作政策：請先閱讀 `.github/copilot-instructions.md`（內含適用於所有貢獻者的行為與 Git 操作規範，非僅限 Copilot/AI 使用）
 
 ## 分支與 PR 流程
 
