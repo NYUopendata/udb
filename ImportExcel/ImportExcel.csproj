@@ -304,6 +304,14 @@
     </Compile>
     <Compile Include="Infrastructure\OpendataContext.cs" />
     <Compile Include="Infrastructure\UlistContext.cs" />
+    <Compile Include="Infrastructure\Abstractions\IBulkRepository.cs" />
+    <Compile Include="Infrastructure\Abstractions\IReportRepository.cs" />
+    <Compile Include="Infrastructure\Abstractions\IUnitOfWork.cs" />
+    <Compile Include="Infrastructure\BulkOperationRunner.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\BulkDataTableBuilder.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlBulkRepository.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlReportRepository.cs" />
+    <Compile Include="Infrastructure\Data\SqlServer\SqlUnitOfWork.cs" />
     <Compile Include="Kernal\Error\ErrorCollection.cs" />
     <Compile Include="Kernal\Error\ErrorResult.cs" />
     <Compile Include="Kernal\Event\IDomainEvent.cs" />
@@ -360,8 +368,10 @@
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\PartTimeTeacherRecruitment.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherRecruitment\Entity\Situation.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\AgreegateModel\PaymentOfAcademicResearchReport.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\BatchInsertPaymentOfAcademicResearchCommand.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\CreatePaymentOfAcademicResearchCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\ImportPaymentOfAcademicResearchCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\ImportPaymentOfAcademicResearchHandler.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Commands\PaymentOfAcademicResearchImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Dto\PaymentOfAcademicResearchDto.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPartTimeTeacherNotRehireReason\Entity\NotRehireReason.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPaymentOfAcademicResearch\Entity\PaymentOfAcademicResearch.cs" />
     <Compile Include="OpenDataInputModel\Teacher\SirdPrivateUniversityBackPay\AggregateModel\PrivateUniversityBackPayReport.cs" />
@@ -597,7 +607,11 @@
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\Situation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Entity\StudySituation.cs" />
     <Compile Include="OpenDataInputModel\Student\SirdStudySituation\Service\StudySituationAppService.cs" />
-    <Compile Include="OpenDataInputModel\Teacher\MoePartTimeTeacherEmploymentStituation\MoePartTimeTeacherEmploymentStituation.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\ImportPartTimeTeacherEmploymentCommand.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\ImportPartTimeTeacherEmploymentHandler.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Commands\PartTimeTeacherEmploymentImportSpecification.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Dto\PartTimeTeacherEmploymentDto.cs" />
+    <Compile Include="OpenDataInputModel\Teacher\PartTimeTeacherEmploymentSituation\Entity\PartTimeTeacherEmployment.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\AggregateModel\MoeTeacherAvgSalaryReport.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\BatchInsertMoeTeacherAvgSalaryCommand.cs" />
     <Compile Include="OpenDataInputModel\Teacher\MoeTeacherAvgSalary\Command\CreateMoeTeacherAvgSalaryCommand.cs" />

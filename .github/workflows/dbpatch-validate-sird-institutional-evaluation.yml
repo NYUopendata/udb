@@ -1,0 +1,101 @@
+name: dbpatch-validate-sird-institutional-evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      patchIdSuffix:
+        description: "PatchId suffix for SQLCMD variable PatchId (defaults to github.run_id)"
+        required: false
+        default: ""
+      patchPath:
+        description: "Relative path of the patch .sql file"
+        required: false
+        default: "Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql"
+      bootstrapPath:
+        description: "Relative path of the CI bootstrap schema/seed .sql file"
+        required: false
+        default: "Docs/DatabasePatches/_ci/bootstrap_sird_institutional_evaluation_schema_seed.sql"
+      databaseName:
+        description: "Database name used by bootstrap and patch"
+        required: false
+        default: "UDB_CI"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate runtime variables
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Generate a strong SA password at runtime (do not hardcode/secrets)
+          SA_PASSWORD="$(openssl rand -base64 32 | tr -d '=' | cut -c1-24)Aa1!"
+          echo "::add-mask::$SA_PASSWORD"
+          echo "SA_PASSWORD=$SA_PASSWORD" >> "$GITHUB_ENV"
+
+          PATCH_SUFFIX="${GITHUB_RUN_ID}"
+          if [ -n "${{ inputs.patchIdSuffix }}" ]; then
+            PATCH_SUFFIX="${{ inputs.patchIdSuffix }}"
+          fi
+          echo "PATCH_SUFFIX=$PATCH_SUFFIX" >> "$GITHUB_ENV"
+
+      - name: Start SQL Server (ephemeral)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name mssql-ci \
+            -e ACCEPT_EULA=Y \
+            -e MSSQL_PID=Developer \
+            -e SA_PASSWORD="$SA_PASSWORD" \
+            -p 14333:1433 \
+            mcr.microsoft.com/mssql/server:2019-latest
+
+      - name: Wait for SQL Server ready
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in {1..60}; do
+            if docker run --rm --network host mcr.microsoft.com/mssql-tools \
+              sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL Server is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "SQL Server did not become ready in time" >&2
+          docker logs mssql-ci || true
+          exit 1
+
+      - name: Bootstrap schema & seed data
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network host \
+            -v "$PWD:/workspace" \
+            mcr.microsoft.com/mssql-tools \
+            sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -b \
+              -i "/workspace/${{ inputs.bootstrapPath }}"
+
+      - name: Apply patch (SQLCMD variables)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network host \
+            -v "$PWD:/workspace" \
+            -e PatchId="$PATCH_SUFFIX" \
+            -e TrxUserKey="Robot" \
+            -e TrxUserSerialKey="1" \
+            mcr.microsoft.com/mssql-tools \
+            sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -d "${{ inputs.databaseName }}" -b \
+              -i "/workspace/${{ inputs.patchPath }}"
+
+      - name: Cleanup
+        if: always()
+        shell: bash
+        run: |
+          docker rm -f mssql-ci || true

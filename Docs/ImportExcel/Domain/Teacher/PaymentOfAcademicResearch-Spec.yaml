@@ -1,0 +1,211 @@
+specification:
+  name: PaymentOfAcademicResearch Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 學術研究支給數額調整情形
+  databaseTable: sird_payment_of_academic_research
+
+  description: |
+    Specification for importing payment of academic research adjustment data from Excel
+    into the IP_Web system using Command/Handler pattern (ADR-002).
+
+dto:
+  name: PaymentOfAcademicResearchDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Dto
+  purpose: Maps Excel columns to typed properties for command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+
+    - name: Semester
+      type: string
+      excelColumn: 學期
+      required: true
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+
+    - name: Adjustment
+      type: string
+      excelColumn: 是否調整
+      required: true
+
+    - name: Payment
+      type: string
+      excelColumn: 支給數額調整情形
+      required: false
+
+    - name: Agreement
+      type: string
+      excelColumn: 經教師協議同意調整
+      required: false
+
+command:
+  name: ImportPaymentOfAcademicResearchCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Commands
+  purpose: Immutable command carrying import rows and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<PaymentOfAcademicResearchDto>
+      - name: dataSource
+        type: string
+      - name: trxDate
+        type: string
+
+  properties:
+    - name: Rows
+      type: IEnumerable<PaymentOfAcademicResearchDto>
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      mutability: immutable
+
+entity:
+  name: PaymentOfAcademicResearch
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Entity
+  purpose: Report row representing payment adjustment data
+
+handler:
+  name: ImportPaymentOfAcademicResearchHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPaymentOfAcademicResearch.Commands
+  purpose: Consolidate validation + mapping + bulk insert into one handler
+
+  responsibilities:
+    - Validate rows before import
+    - Map each DTO to PaymentOfAcademicResearch entity
+    - Aggregate row-level errors and output to Console.WriteLine
+    - Build DataTable schema and execute bulk insert
+
+  dependencies:
+    - IUniversityQueryService
+    - IPeriodQueryService
+    - Agent_Conn
+    - PaymentOfAcademicResearchImportSpecification
+
+  dataTableSchema:
+    tableName: sird_payment_of_academic_research
+    columns:
+      - name: RPT_SEQ
+        type: int
+        notes: AutoIncrement
+      - name: serial_number
+        type: int
+      - name: period_key
+        type: string
+      - name: data_source
+        type: string
+      - name: university_key
+        type: string
+      - name: adjustment
+        type: string
+      - name: payment
+        type: string
+      - name: agreement
+        type: string
+      - name: ACTIVE
+        type: string
+      - name: TRX_DATE
+        type: string
+      - name: TRX_USER_KEY
+        type: string
+      - name: TRX_USER_SERIAL_KEY
+        type: int
+
+conversionRules:
+  year:
+    rule: AcademicYear.FromValue(dto.Year) via Period.FromString
+    error: non-numeric year throws ArgumentException
+
+  semester:
+    rule: "上" -> "1", "下" -> "2", default keep as-is
+    handledBy: Period.FromString
+
+  period_key:
+    rule: periodQueryService.Find(year, semester)?.PeriodKey
+    notes: may be null if period not found
+
+  university:
+    rule: UniversityInfo.FromString(dto.UniversityId, _universityQueryService)
+    notes: UniversityId is padded to 4 digits
+
+  adjustment:
+    rule: YesOrNo.FromString(dto.Adjustment)
+    mapping:
+      是: Y
+      否: N
+      default: ToUpper()
+    error: null adjustment causes NullReferenceException (value.ToUpper)
+
+  payment:
+    mapping:
+      "調高": h
+      "調低": l
+      default: "-"
+
+  agreement:
+    mapping:
+      "全部同意": all
+      "部分同意": part
+      "部分完成": part
+      "全部不同意": denied
+      "全部完成": finished
+      default: "-"
+
+validation:
+  rules:
+    - id: VR-001
+      name: RowsNotNull
+      condition: dtos != null
+      errorType: ArgumentNullException
+
+    - id: VR-002
+      name: RowsNotEmpty
+      condition: dtos.Any()
+      errorType: InvalidOperationException
+
+    - id: VR-003
+      name: RowMappingExceptions
+      condition: invalid year format / null adjustment / null university id
+      errorType: InvalidOperationException (after Console.WriteLine aggregation)
+
+form:
+  name: FrmPaymentOfAcademic
+  file: ImportExcel/OpenData/Teacher/FrmPaymentOfAcademic.cs
+  targetPattern: DTO-based base import flow; Execute(rows) delegates to handler
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/PaymentOfAcademicResearch/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    - file: Valid/basic-import.json
+      purpose: Happy path import
+
+    - file: Invalid/invalid-year.json
+      purpose: invalid year format triggers failure
+
+    - file: Invalid/null-adjustment.json
+      purpose: null adjustment triggers failure and error aggregation
+
+references:
+  currentForm: ImportExcel/OpenData/Teacher/FrmPaymentOfAcademic.cs
+  currentHandlers:
+    - ImportExcel/OpenDataInputModel/Teacher/SirdPaymentOfAcademicResearch/Commands/ImportPaymentOfAcademicResearchHandler.cs
+  specTest: Docs/ImportExcel/Domain/Teacher/PaymentOfAcademicResearch-spec-test.md
+
+metadata:
+  createdDate: 2026-01-10
+  status: draft
+  reviewers: []

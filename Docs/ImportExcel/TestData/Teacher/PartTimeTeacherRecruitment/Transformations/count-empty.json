@@ -1,0 +1,87 @@
+{
+  "testCase": {
+    "id": "TC-DT-010",
+    "category": "transformation",
+    "description": "Empty or null count fields map to 0",
+    "acceptanceCriteria": "AC-F03",
+    "priority": "medium"
+  },
+  "testSuite": {
+    "name": "Count Empty Handling Test Suite",
+    "totalCases": 2
+  },
+  "testCases": [
+    {
+      "id": "TC-DT-010",
+      "description": "Empty string count becomes 0",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": "",
+            "未具本職不予再聘人數": "",
+            "具本職再聘人數": "",
+            "未具本職再聘人數": "",
+            "具本職新聘人數": "",
+            "未具本職新聘人數": ""
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "count": 0
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "count",
+          "input": "",
+          "expected": 0,
+          "description": "Empty string should map to 0"
+        }
+      ]
+    },
+    {
+      "id": "TC-DT-011",
+      "description": "Null count becomes 0",
+      "input": {
+        "excelRows": [
+          {
+            "學年度": "111",
+            "學校代碼": "0001",
+            "具本職不予再聘人數": null,
+            "未具本職不予再聘人數": null,
+            "具本職再聘人數": null,
+            "未具本職再聘人數": null,
+            "具本職新聘人數": null,
+            "未具本職新聘人數": null
+          }
+        ]
+      },
+      "expectedOutput": {
+        "databaseRows": [
+          {
+            "count": 0
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "type": "transformation",
+          "field": "count",
+          "input": null,
+          "expected": 0,
+          "description": "Null should map to 0"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Count fields are allowed to be empty/null and should map to 0",
+    "Validation should not reject empty/null values"
+  ]
+}

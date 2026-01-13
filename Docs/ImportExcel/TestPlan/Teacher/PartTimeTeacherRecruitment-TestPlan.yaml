@@ -1,0 +1,143 @@
+testPlan:
+  name: PartTimeTeacherRecruitment Import Test Plan
+  version: 1.0.2
+  domain: Teacher
+  feature: PartTimeTeacherRecruitment Command/Handler Refactor
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherRecruitment-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherRecruitment-Spec.yaml
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherRecruitment-AC.yaml
+
+  scope:
+    included:
+      - DTO header mapping
+      - DTO → Entity mapping (situation + major_job)
+      - Validation rules for counts and required fields
+      - DataTable row expansion and 1:1 mapping
+      - Bulk insert integration
+      - DataSource mapping from filename
+    excluded:
+      - UI rendering and WinForms control behavior
+      - ReportProcessor wiring (handled by existing processor tests)
+
+  environment:
+    unitTestFramework: xUnit
+    mockFramework: NSubstitute
+    testProjects:
+      - ImportExcel.FunctionalTests
+    dependencies:
+      - Agent_Conn (mocked for unit tests, real for integration)
+      - IUniversityQueryService (mocked)
+      - ISysSequenceService (mocked)
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherRecruitment/
+    schema: Docs/ImportExcel/TestData/schema.json
+
+  testCases:
+    unit:
+      - id: TC-DT-001
+        description: 具本職不予再聘人數 → situation=fired, major_job=Y
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "fired", MajorJob == "Y"
+
+      - id: TC-DT-002
+        description: 未具本職不予再聘人數 → situation=fired, major_job=N
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "fired", MajorJob == "N"
+
+      - id: TC-DT-003
+        description: 具本職再聘人數 → situation=rehired, major_job=Y
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "rehired", MajorJob == "Y"
+
+      - id: TC-DT-004
+        description: 未具本職再聘人數 → situation=rehired, major_job=N
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "rehired", MajorJob == "N"
+
+      - id: TC-DT-005
+        description: 具本職新聘人數 → situation=new, major_job=Y
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "new", MajorJob == "Y"
+
+      - id: TC-DT-006
+        description: 未具本職新聘人數 → situation=new, major_job=N
+        relatedAC: [AC-F02]
+        expected: Situation.Id == "new", MajorJob == "N"
+
+      - id: TC-DT-010
+        description: Empty count maps to 0
+        relatedAC: [AC-F03]
+        expected: Count.Value == 0
+
+      - id: TC-VR-001
+        description: Non-numeric count triggers validation exception
+        relatedAC: [AC-F03]
+        expected: ValidationException thrown
+
+      - id: TC-VR-002
+        description: Null rows collection rejected
+        relatedAC: [AC-F03]
+        expected: ArgumentNullException thrown
+
+      - id: TC-VR-003
+        description: Empty rows collection rejected
+        relatedAC: [AC-F03]
+        expected: InvalidOperationException thrown
+
+      - id: TC-DP-001
+        description: Flattened row count (DTO * 6) equals DataTable row count
+        relatedAC: [AC-F04]
+        expected: RowCount == DtoCount * 6
+
+      - id: TC-DT-020
+        description: DataSource mapping from filename (高教 → HEDB)
+        relatedAC: [AC-F06]
+        expected: DataSource.Id == "HEDB"
+
+      - id: TC-DT-021
+        description: DataSource mapping from filename (技專 → TVEDB)
+        relatedAC: [AC-F06]
+        expected: DataSource.Id == "TVEDB"
+
+      - id: TC-DT-022
+        description: DataSource mapping from filename (教育部 → MOE)
+        relatedAC: [AC-F06]
+        expected: DataSource.Id == "MOE"
+
+    integration:
+      - id: TC-DP-010
+        description: Bulk insert writes correct row count
+        relatedAC: [AC-F05]
+        expected: Inserted rows == DtoCount * 6
+
+      - id: TC-DP-011
+        description: Inserted rows match DTO values
+        relatedAC: [AC-F05]
+        expected: All columns match mapped values
+
+  automation:
+    proposedTests:
+      - ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherRecruitmentHandlerTests
+      - ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherRecruitmentSpecificationTests
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.2
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.2
+      date: 2026-01-09
+      changes:
+        - Aligned document version with metadata
+        - Clarified flattened-row mapping and DataSource.Id expectations
+    - version: 1.0.1
+      date: 2026-01-09
+      changes:
+        - Added NSubstitute as the mock framework for tests
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial test plan aligned with acceptance criteria
+        - Added unit and integration coverage for mapping and bulk insert

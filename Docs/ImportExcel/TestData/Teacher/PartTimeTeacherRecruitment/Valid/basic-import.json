@@ -1,0 +1,160 @@
+{
+  "testCase": {
+    "id": "TC-DP-001",
+    "category": "integration",
+    "description": "Basic successful import workflow with single row (expanded to 6 rows)",
+    "acceptanceCriteria": "AC-F05",
+    "priority": "critical"
+  },
+  "input": {
+    "excelRows": [
+      {
+        "學年度": "111",
+        "學校代碼": "0001",
+        "具本職不予再聘人數": "2",
+        "未具本職不予再聘人數": "1",
+        "具本職再聘人數": "3",
+        "未具本職再聘人數": "4",
+        "具本職新聘人數": "5",
+        "未具本職新聘人數": "6"
+      }
+    ],
+    "metadata": {
+      "dataSource": "HEDB",
+      "fileName": "高教-兼任教師聘任情形-111.xlsx",
+      "trxDate": "2026-01-09"
+    }
+  },
+  "mocks": {
+    "universityQueryService": {
+      "method": "GetUniversityKey",
+      "calls": [
+        {
+          "input": "0001",
+          "output": "UNIVERSITY_KEY_0001"
+        }
+      ]
+    }
+  },
+  "expectedOutput": {
+    "dtoTransformation": {
+      "Year": "111",
+      "UniversityId": "0001",
+      "HaveMajorJobNotRehire": "2",
+      "NoMajorJobNotRehire": "1",
+      "HaveMajorJobRehire": "3",
+      "NoMajorJobRehire": "4",
+      "HaveMajorJobNew": "5",
+      "NoMajorJobNew": "6"
+    },
+    "databaseRows": [
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "fired",
+        "major_job": "Y",
+        "count": 2,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "fired",
+        "major_job": "N",
+        "count": 1,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "rehired",
+        "major_job": "Y",
+        "count": 3,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "rehired",
+        "major_job": "N",
+        "count": 4,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "new",
+        "major_job": "Y",
+        "count": 5,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      },
+      {
+        "serial_number": 1,
+        "year": 111,
+        "data_source": "HEDB",
+        "university_key": "UNIVERSITY_KEY_0001",
+        "situation": "new",
+        "major_job": "N",
+        "count": 6,
+        "ACTIVE": "N",
+        "TRX_DATE": "2026-01-09",
+        "TRX_USER_KEY": "Robot",
+        "TRX_USER_SERIAL_KEY": 1
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "type": "databaseState",
+      "description": "Exactly 6 rows inserted into SIRD_PART_TIME_TEACHER_RECRUITMENT",
+      "expected": {
+        "rowCount": 6,
+        "tableName": "SIRD_PART_TIME_TEACHER_RECRUITMENT"
+      }
+    },
+    {
+      "type": "mockVerification",
+      "service": "universityQueryService",
+      "method": "GetUniversityKey",
+      "calledTimes": 1,
+      "calledWith": ["0001"]
+    },
+    {
+      "type": "transformation",
+      "field": "data_source",
+      "input": "高教-兼任教師聘任情形-111.xlsx",
+      "expected": "HEDB",
+      "description": "DataSource.Id derived from filename stored in data_source"
+    }
+  ],
+  "notes": [
+    "Basic happy path test case",
+    "Each DTO expands to 6 persistence rows",
+    "Validates DataSource.Id persistence and situation mapping"
+  ]
+}

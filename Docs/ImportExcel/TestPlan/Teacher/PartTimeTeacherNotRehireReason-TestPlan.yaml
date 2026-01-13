@@ -1,0 +1,98 @@
+testPlan:
+  name: PartTimeTeacherNotRehireReason Import Test Plan
+  version: 1.0.0
+  domain: Teacher
+  feature: PartTimeTeacherNotRehireReason Command/Handler Refactor
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherNotRehireReasons-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherNotRehireReason-Spec.yaml
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherNotRehireReason-AC.yaml
+
+  scope:
+    included:
+      - DTO header mapping
+      - Reason header → reason id mapping (1..18)
+      - Count coercion behavior (legacy compatibility)
+      - Persistence row-set expansion (DtoCount * 18)
+      - Bulk insert integration
+      - DataSource mapping from filename
+    excluded:
+      - UI rendering and WinForms control behavior
+      - OpenFileDialog and file selection behavior
+
+  environment:
+    unitTestFramework: xUnit
+    mockFramework: NSubstitute
+    testProjects:
+      - ImportExcel.FunctionalTests
+    dependencies:
+      - Bulk insert gateway (mocked for unit tests, real for integration)
+      - University lookup service (mocked)
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/
+    schema: Docs/ImportExcel/TestData/schema.json
+
+  testCases:
+    unit:
+      - id: TC-DT-001
+        description: 18 reasons expand to ids 1..18
+        relatedAC: [AC-F02]
+        expected: All expanded rows have reasons in 1..18
+
+      - id: TC-DT-002
+        description: Non-numeric count coerced to 0 (legacy)
+        relatedAC: [AC-F03]
+        expected: Affected reason row has count == 0
+
+      - id: TC-VR-001
+        description: Invalid university id rejected
+        relatedAC: [AC-F04]
+        expected: ValidationException thrown
+
+      - id: TC-DP-001
+        description: DTO count * 18 equals expanded row-set count
+        relatedAC: [AC-F05]
+        expected: RowCount == DtoCount * 18
+
+      - id: TC-DT-020
+        description: DataSource mapping from filename (高教 → HEDB)
+        relatedAC: [AC-F06]
+        expected: DataSource == "HEDB"
+
+      - id: TC-DT-021
+        description: DataSource mapping from filename (技專 → TVEDB)
+        relatedAC: [AC-F06]
+        expected: DataSource == "TVEDB"
+
+      - id: TC-DT-022
+        description: DataSource mapping from filename (教育部 → MOE)
+        relatedAC: [AC-F06]
+        expected: DataSource == "MOE"
+
+    integration:
+      - id: TC-DP-010
+        description: Bulk insert writes correct row count (DtoCount * 18)
+        relatedAC: [AC-F05]
+        expected: Inserted rows == DtoCount * 18
+
+      - id: TC-DP-011
+        description: Inserted rows match DTO values for year/data_source/university/reasons/count
+        relatedAC: [AC-F05]
+        expected: All columns match expected mapping
+
+  automation:
+    proposedTests:
+      - ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherNotRehireReasonHandlerTests
+      - ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherNotRehireReasonSpecificationTests
+
+metadata:
+  createdDate: 2026-01-09
+  version: 1.0.0
+  status: draft
+  reviewers: []
+  changelog:
+    - version: 1.0.0
+      date: 2026-01-09
+      changes:
+        - Initial test plan aligned with acceptance criteria
+        - Includes legacy-compatible non-numeric count coercion test

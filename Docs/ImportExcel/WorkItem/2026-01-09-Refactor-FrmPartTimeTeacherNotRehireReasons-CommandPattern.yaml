@@ -1,0 +1,132 @@
+workItem:
+  id: Refactor-FrmPartTimeTeacherNotRehireReasons-CommandPattern
+  title: Refactor FrmPartTimeTeacherNotRehireReasons to Command/Handler Pattern
+  date: 2026-01-09
+  status: draft
+  priority: medium
+  domain: Teacher
+  estimatedEffort: 4-6 hours
+
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherNotRehireReason-Spec.yaml
+  acceptanceCriteria: Docs/ImportExcel/AcceptanceCriteria/Teacher/PartTimeTeacherNotRehireReason-AC.yaml
+  testPlan: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherNotRehireReason-TestPlan.yaml
+  implementationPhase: Docs/ImportExcel/ImplementationPhase/Teacher/PartTimeTeacherNotRehireReason-Implementation.yaml
+
+  context:
+    problem: |
+      FrmPartTimeTeacherNotRehireReasons currently uses legacy Create+BatchInsert handlers
+      and a Command class as the Excel mapping model. The flow is hard to test end-to-end,
+      mixes mapping with domain creation, and has silent failure risks (base form swallows exceptions).
+
+    currentState:
+      file: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherNotRehireReasons.cs
+      lineCount: 32
+      pattern: Legacy (CreateCommandHandler per row + BatchInsertCommandHandler)
+      dataSource: Determined by FrmImportBaseForm from filename
+      rowExpansion: One Excel row expands into 18 database rows (one per not-rehire reason)
+      risks:
+        - Count parsing uses int.TryParse; non-numeric becomes 0 (legacy behavior)
+        - UniversityInfo validation is not enforced; invalid university may insert null key
+        - NotRehireReason Id mapping relies on exact header string match (Id can become -1)
+
+    targetState:
+      pattern: Command/Handler (ADR-002)
+      formBehavior:
+        - Form uses DTO for Excel mapping (Header attributes)
+        - Command carries only Rows + metadata (DataSource, TrxDate)
+        - Single handler performs validation, transformation, and bulk insert
+      testability: High (handler and specification unit-testable)
+
+  scope:
+    filesToCreate:
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Dto/PartTimeTeacherNotRehireReasonDto.cs
+        purpose: DTO with [Header] attributes mapping Excel columns
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Commands/ImportPartTimeTeacherNotRehireReasonCommand.cs
+        purpose: Immutable command carrying DTO rows and metadata
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Commands/ImportPartTimeTeacherNotRehireReasonHandler.cs
+        purpose: Single handler consolidating create + bulk insert logic
+
+      - path: ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Commands/PartTimeTeacherNotRehireReasonImportSpecification.cs
+        purpose: Validation rules and pre-import checks
+
+    filesToModify:
+      - path: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherNotRehireReasons.cs
+        changes:
+          - Switch to a DTO-based base import flow
+          - Execute() builds command + calls handler
+          - Remove legacy Create/Batch command usage
+
+  alignmentWithPrinciples:
+    charter:
+      - principle: Reliability Over Features
+        alignment: Centralizes import validation and persistence into a testable handler to reduce silent failures
+
+      - principle: Long-Term Maintainability
+        alignment: Separates UI wiring from import logic; aligns with the standard import architecture
+
+      - principle: User Privacy and Data Security
+        alignment: Test data uses synthetic identifiers and avoids secrets; focus stays on schema-driven transformation
+
+    principles:
+      - principle: Follow Existing Patterns
+        alignment: Uses the established import DTO + command + handler structure
+
+      - principle: Data Integrity is Sacred
+        alignment: Adds explicit checks to prevent inserting empty university_key and invalid reason ids
+
+      - principle: Specification Documents Must Be Implementation-Agnostic
+        alignment: Documents behavior and contracts without embedding implementation code
+
+    adr:
+      - reference: ADR-002
+        alignment: Use DTO + Command/Handler as standard import architecture
+
+  implementationPlan:
+    step1:
+      task: Create documentation set (this work item)
+      validation: WorkItem/Spec/AC/TestPlan/ImplementationPhase/TestData created
+
+    step2:
+      task: Implement DTO/Command/Specification/Handler
+      validation: Builds clean and unit tests pass
+
+    step3:
+      task: Refactor Form to DTO-based flow
+      validation: Manual import with sample Excel succeeds
+
+    step4:
+      task: Execute test plan
+      validation: All AC verified
+
+  compatibilityDecisions:
+    - decision: Non-numeric count values are coerced to 0 (legacy compatibility)
+      rationale: Existing Count value object uses int.TryParse; current production behavior likely relies on coercion
+      todo: Future version should strictly validate numeric values (reject non-numeric, allow empty)
+
+  testData:
+    location: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/
+    schema: Docs/ImportExcel/TestData/schema.json
+    sets:
+      - Valid/basic-import.json
+      - Invalid/invalid-count-nonnumeric.json
+      - Invalid/invalid-university-id.json
+      - Transformations/reason-id-mapping.json
+
+  definitionOfDone:
+    - [ ] WorkItem/Spec/AC/TestPlan/ImplementationPhase are reviewed
+    - [ ] Acceptance criteria verified
+    - [ ] Handler unit tests and integration tests pass (handler coverage >80%)
+    - [ ] Manual verification completed
+    - [ ] No compilation errors or warnings
+
+  references:
+    charter: CHARTER.md
+    principles: PRINCIPLES.md
+    implementationPrinciple: Implementation-principle.md
+    adr: ADR-002
+    currentImplementation: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherNotRehireReasons.cs
+    relatedPattern:
+      - Docs/ImportExcel/WorkItem/2026-01-07-Refactor-FrmMoeNonRegularTeacherStatistics-CommandPattern.yaml
+      - Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherRecruitment-TestPlan.yaml

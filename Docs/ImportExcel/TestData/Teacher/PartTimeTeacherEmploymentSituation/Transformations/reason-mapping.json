@@ -1,0 +1,146 @@
+{
+  "testCase": {
+    "id": "TC-RM-001 to TC-RM-019",
+    "category": "unit",
+    "description": "原因映射測試：19 個中文原因 → 英文代碼",
+    "acceptanceCriteria": "AC-RM-01",
+    "priority": "critical"
+  },
+  "factoryMethod": "EmploymentSituation.Create(employmentType, reason, count)",
+  "internalMethod": "MapReason(reason)",
+  "source": "MoePartTimeTeacherEmploymentStituation.cs lines 64-123",
+  "reasonMappings": [
+    {
+      "testCaseId": "TC-RM-019",
+      "inputReason": "無",
+      "expectedCode": "NONE",
+      "note": "用於 EX, REPEAT, NEW, NO 總數"
+    },
+    {
+      "testCaseId": "TC-RM-019",
+      "inputReason": "N/A",
+      "expectedCode": "NONE",
+      "note": "替代格式"
+    },
+    {
+      "testCaseId": "TC-RM-001",
+      "inputReason": "僅規劃單一學期開課",
+      "expectedCode": "SINGLE_SEMESTER"
+    },
+    {
+      "testCaseId": "TC-RM-002",
+      "inputReason": "課程調整無開課需求",
+      "expectedCode": "NO_CLASS"
+    },
+    {
+      "testCaseId": "TC-RM-003",
+      "inputReason": "兼任教師專業與課程不符",
+      "expectedCode": "CLASS_NOT_MATCH"
+    },
+    {
+      "testCaseId": "TC-RM-004",
+      "inputReason": "原開設課程改由專任教師授課",
+      "expectedCode": "REGULAR_TEACHER_TEACH"
+    },
+    {
+      "testCaseId": "TC-RM-005",
+      "inputReason": "原開設課程改由其他兼任教師授課",
+      "expectedCode": "ADJUNCT_TEACHER_TEACH"
+    },
+    {
+      "testCaseId": "TC-RM-006",
+      "inputReason": "轉任校內專任教師",
+      "expectedCode": "TRANSFER_REGULAR_TEACHER"
+    },
+    {
+      "testCaseId": "TC-RM-007",
+      "inputReason": "轉任校內其他職務",
+      "expectedCode": "TRANSFER_OTHER_POST"
+    },
+    {
+      "testCaseId": "TC-RM-008",
+      "inputReason": "無繼續任教意願",
+      "expectedCode": "UNWILLING"
+    },
+    {
+      "testCaseId": "TC-RM-009",
+      "inputReason": "教學滿意度不佳",
+      "expectedCode": "POOR_SATISFACTION"
+    },
+    {
+      "testCaseId": "TC-RM-010",
+      "inputReason": "因學生選課人數未達開課標準",
+      "expectedCode": "NOT_ENOUGH"
+    },
+    {
+      "testCaseId": "TC-RM-011",
+      "inputReason": "轉任其他單位專任職務",
+      "expectedCode": "TRANSFER_OTHER_UNIT"
+    },
+    {
+      "testCaseId": "TC-RM-012",
+      "inputReason": "兼任教師本職機關未同意授課",
+      "expectedCode": "NOT_AGREE_TEACH"
+    },
+    {
+      "testCaseId": "TC-RM-013",
+      "inputReason": "未能配合課程安排時間",
+      "expectedCode": "NOT_ARRANGE_TIME"
+    },
+    {
+      "testCaseId": "TC-RM-014",
+      "inputReason": "兼任教師個人健康因素",
+      "expectedCode": "HEALTH"
+    },
+    {
+      "testCaseId": "TC-RM-015",
+      "inputReason": "兼任教師個人生涯規劃",
+      "expectedCode": "CAREER_PLANNING"
+    },
+    {
+      "testCaseId": "TC-RM-016",
+      "inputReason": "經學校聘任程序審議後，未通過聘任",
+      "expectedCode": "NOT_RENEW"
+    },
+    {
+      "testCaseId": "TC-RM-017",
+      "inputReason": "死亡",
+      "expectedCode": "DEATH"
+    },
+    {
+      "testCaseId": "TC-RM-018",
+      "inputReason": "其他因素",
+      "expectedCode": "OTHER"
+    },
+    {
+      "inputReason": "未知原因",
+      "expectedCode": "UNKNOWN",
+      "note": "Default case for unrecognized reasons"
+    }
+  ],
+  "totalMappings": 21,
+  "unitTest": {
+    "testClass": "EmploymentSituationTests",
+    "testMethod": "Create_MapsAllReasonsCorrectly",
+    "implementation": |
+      [TestMethod]
+      [DataRow("無", "NONE")]
+      [DataRow("僅規劃單一學期開課", "SINGLE_SEMESTER")]
+      [DataRow("課程調整無開課需求", "NO_CLASS")]
+      // ... all 21 mappings
+      public void Create_MapsReasonCorrectly(string inputReason, string expectedCode)
+      {
+          var count = Count.FromString("10");
+          var situation = EmploymentSituation.Create("NO", inputReason, count);
+
+          Assert.AreEqual(expectedCode, situation.Reason);
+      }
+  },
+  "notes": [
+    "所有 19 個標準原因必須正確映射",
+    "包含 NONE 和 UNKNOWN 共 21 個映射",
+    "映射邏輯在 EmploymentSituation.Create() 內執行",
+    "使用參數化測試驗證所有映射規則",
+    "此映射邏輯源自現有實體 (lines 64-123)"
+  ]
+}

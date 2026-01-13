@@ -1,0 +1,45 @@
+name: windows-tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+
+jobs:
+  importexcel-unit-tests:
+    runs-on: windows-latest
+    env:
+      CONFIGURATION: Debug
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Restore
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
+      - name: Build IP_Web.DataAccess.IP
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild IP_Web.DataAccess.IP/IP_Web.DataAccess.IP.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Build
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Run ImportExcel.UnitTests (vstest.console.exe)
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installPath = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
+          if (-not $installPath) {
+            throw "Visual Studio installation not found."
+          }
+          $vstest = Join-Path $installPath "Common7\IDE\Extensions\TestPlatform\vstest.console.exe"
+          if (-not (Test-Path $vstest)) {
+            throw "vstest.console.exe not found at $vstest"
+          }
+          & $vstest "ImportExcel.UnitTests\bin\Debug\ImportExcel.UnitTests.dll"
