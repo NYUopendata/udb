@@ -269,3 +269,6 @@ __pycache__/
 .specify
 .claude/settings.local.json
 .claude/commands/
+
+# Local env files
+docker/dbpatch/.env
