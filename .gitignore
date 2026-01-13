@@ -269,3 +269,10 @@ __pycache__/
 .specify
 .claude/settings.local.json
 .claude/commands/
+
+# Local dev secrets (never commit)
+docker/dbpatch/.env
+
+# Local tool installs
+.tool/
+.tools/
