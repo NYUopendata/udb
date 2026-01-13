@@ -11,8 +11,13 @@ Runner 會執行：bootstrap schema/seed → 套用 patch（含 Step 4 THROW 硬
 
 2) 啟動
 
-- 在本目錄執行：`docker compose --env-file .env up --build --abort-on-container-exit`
+- 建議用 wrapper（自動清理 volume）：
+	- Windows PowerShell：`./run.ps1`
+	- bash：`./run.sh`
+
+- 或手動執行（不自動清理）：`docker compose --env-file .env up --build --abort-on-container-exit`
 
 3) 結束清理
 
-- `docker compose --env-file .env down -v`
+- wrapper 會在結束後自動執行清理。
+- 若需手動清理：`docker compose --env-file .env down -v --remove-orphans`

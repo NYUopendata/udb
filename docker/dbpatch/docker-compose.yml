@@ -8,6 +8,8 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
       SA_PASSWORD: ${SA_PASSWORD}
+    volumes:
+      - mssql-data:/var/opt/mssql
 
   dbpatch:
     build:
@@ -31,3 +33,7 @@ services:
       BOOTSTRAP_PATH: ${BOOTSTRAP_PATH:-Docs/DatabasePatches/_ci/bootstrap_sird_institutional_evaluation_schema_seed.sql}
     volumes:
       - ../../:/workspace
+
+volumes:
+  mssql-data:
+
