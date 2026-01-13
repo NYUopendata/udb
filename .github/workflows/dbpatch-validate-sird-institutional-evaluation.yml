@@ -87,11 +87,12 @@ jobs:
           set -euo pipefail
           docker run --rm --network host \
             -v "$PWD:/workspace" \
+            -e PatchId="$PATCH_SUFFIX" \
+            -e TrxUserKey="Robot" \
+            -e TrxUserSerialKey="1" \
             mcr.microsoft.com/mssql-tools \
             sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -d "${{ inputs.databaseName }}" -b \
-              -v PatchId="$PATCH_SUFFIX" TrxUserKey="Robot" TrxUserSerialKey="1" \
               -i "/workspace/${{ inputs.patchPath }}"
-
 
       - name: Cleanup
         if: always()
