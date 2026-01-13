@@ -7,6 +7,18 @@ on:
         description: "PatchId suffix for SQLCMD variable PatchId (defaults to github.run_id)"
         required: false
         default: ""
+      patchPath:
+        description: "Relative path of the patch .sql file"
+        required: false
+        default: "Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql"
+      bootstrapPath:
+        description: "Relative path of the CI bootstrap schema/seed .sql file"
+        required: false
+        default: "Docs/DatabasePatches/_ci/bootstrap_sird_institutional_evaluation_schema_seed.sql"
+      databaseName:
+        description: "Database name used by bootstrap and patch"
+        required: false
+        default: "UDB_CI"
 
 jobs:
   validate:
@@ -67,7 +79,7 @@ jobs:
             -v "$PWD:/workspace" \
             mcr.microsoft.com/mssql-tools \
             sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -b \
-              -i /workspace/Docs/DatabasePatches/_ci/bootstrap_sird_institutional_evaluation_schema_seed.sql
+              -i "/workspace/${{ inputs.bootstrapPath }}"
 
       - name: Apply patch (SQLCMD variables)
         shell: bash
@@ -76,9 +88,10 @@ jobs:
           docker run --rm --network host \
             -v "$PWD:/workspace" \
             mcr.microsoft.com/mssql-tools \
-            sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -d UDB_CI -b \
+            sqlcmd -S localhost,14333 -U sa -P "$SA_PASSWORD" -d "${{ inputs.databaseName }}" -b \
               -v PatchId="$PATCH_SUFFIX" TrxUserKey="Robot" TrxUserSerialKey="1" \
-              -i /workspace/Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql
+              -i "/workspace/${{ inputs.patchPath }}"
+
 
       - name: Cleanup
         if: always()

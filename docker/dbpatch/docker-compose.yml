@@ -1,0 +1,33 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: mssql-dbpatch
+    ports:
+      - "14333:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      SA_PASSWORD: ${SA_PASSWORD}
+
+  dbpatch:
+    build:
+      context: .
+    container_name: dbpatch-runner
+    depends_on:
+      - mssql
+    environment:
+      MSSQL_HOST: mssql
+      MSSQL_PORT: 1433
+      MSSQL_USER: sa
+      MSSQL_PASSWORD: ${SA_PASSWORD}
+
+      DB_NAME: ${DB_NAME:-UDB_CI}
+
+      PATCH_ID_SUFFIX: ${PATCH_ID_SUFFIX}
+      TRX_USER_KEY: ${TRX_USER_KEY:-Robot}
+      TRX_USER_SERIAL_KEY: ${TRX_USER_SERIAL_KEY:-1}
+
+      PATCH_PATH: ${PATCH_PATH:-Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql}
+      BOOTSTRAP_PATH: ${BOOTSTRAP_PATH:-Docs/DatabasePatches/_ci/bootstrap_sird_institutional_evaluation_schema_seed.sql}
+    volumes:
+      - ../../:/workspace
