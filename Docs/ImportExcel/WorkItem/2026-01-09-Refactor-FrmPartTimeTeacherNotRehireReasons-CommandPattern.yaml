@@ -117,7 +117,8 @@ workItem:
   definitionOfDone:
     - [ ] WorkItem/Spec/AC/TestPlan/ImplementationPhase are reviewed
     - [ ] Acceptance criteria verified
-    - [ ] Handler unit tests and integration tests pass
+    - [ ] Handler unit tests and integration tests pass (handler coverage >80%)
+    - [ ] Manual verification completed
     - [ ] No compilation errors or warnings
 
   references:
