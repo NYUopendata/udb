@@ -14,6 +14,7 @@
 - 錯誤處理與訊息規範: 暫時使用集合收集後，再以 Console.WriteLine 輸出。
 - 轉換規則來源: 參考原程式碼為準。
 - 驗收門檻: handler 覆蓋率 >80%，且完成手動驗證。
+- 測試執行: push/PR 後由 GitHub Actions (`.github/workflows/windows-tests.yml`) 執行；若未本機測試需在 PR 明確註記。
 
 ## 重構工作項目分析規格（模板）
 請在實作前於 workitem 填妥以下項目，讓其他 Frm 可沿用相同的分析與重構
@@ -31,6 +32,7 @@
 - 相依: ISysSequence、IPeriodQueryService、IUniversityQueryService、Agent_Conn
 - 需保留的既有領域模型: entity/aggregate/commands
 - 測試/資料: 範例 Excel、測試資料位置、既有測試
+- Processor 呼叫方式: 是否由 ReportProcessor 以無參數建構子建立；若是，請在分析時註明原因與相依性，並於下文〈ReportProcessor 建立規則〉一節一併檢查或調整建立邏輯／註冊方式，避免重構後無法由既有機制正確建立 Processor。
 
 ### 目標模式
 - DTO + ImportCommand + ImportHandler + Specification（視需求）
@@ -38,10 +40,10 @@
 - 需要時更新 RptImportTime enum
 
 ### 範圍清單
-- 需新增檔案: Dto、Commands、Handler、Specification、Entity（視需求）
-- 需移動/移除檔案: 舊 command、entity 位置調整
-- 需修改檔案: Frm*.cs、ImportExcel.csproj
-- 需更新文件: specification、acceptance criteria、test plan
+- 需新增檔案: Dto、ImportCommand、ImportCommandHandler、Specification、Entity（視需求）
+- 需移動/移除檔案: 舊 command/handler/batch insert、entity 位置調整
+- 需修改檔案: Frm*.cs、ImportExcel.csproj、ReportProcessor（如需）
+- 需更新文件: specification、spec-test、acceptance criteria、test plan
 
 ### 風險與緩解
 - 與舊版 mapping 差異 -> 加入比對測試
@@ -57,9 +59,22 @@
 3. 建立 Import{Report}Command，承載 IEnumerable<{Report}Dto>。
 4. 將 entity 類別移至 Entity/ 或新增，命名採 PascalCase。
 5. 實作 Import{Report}Handler（必要時加上 Specification）。
-6. 更新 Frm*.cs 繼承 FrmImportBaseForm<TDto> 並覆寫 Execute()。
-7. 必要時修正 RptImportTime 宣告。
-8. 更新 ImportExcel.csproj 的編譯項目。
+6. 刪除舊 command/handler/batch insert，並更新 ImportExcel.csproj 與引用。
+7. 更新 Frm*.cs 繼承 FrmImportBaseForm<TDto> 並覆寫 Execute()。
+8. 若 Frm*.cs 仍由 ReportProcessor 以反射或預設方式建立執行個體，必須保留 public 無參數建構子；若改為使用 DI／Factory 或需要有參數建構子，則應同步調整 ReportProcessor 的建立邏輯（例如改用 service provider／factory）並於對應 work item 中明確註記。
+9. 必要時修正 RptImportTime 宣告。
+10. 更新 ImportExcel.csproj 的編譯項目（若尚未更新）。
+
+## 文件命名與路徑
+- Spec: Docs/ImportExcel/Domain/{Domain}/{Report}-Spec.yaml
+- Spec Test: Docs/ImportExcel/Domain/{Domain}/{Report}-spec-test.md
+- AC: Docs/ImportExcel/AcceptanceCriteria/{Domain}/{Report}-AC.yaml
+- Test Plan: Docs/ImportExcel/TestPlan/{Domain}/{Report}-TestPlan.yaml
+- Test Data: Docs/ImportExcel/TestData/{Domain}/{Report}/（schema: Docs/ImportExcel/TestData/schema.json）
+
+## 產出物清單與 PR 必填紀錄
+- 產出物: Spec、AC、Dto、ImportCommand、ImportCommandHandler
+- PR 必填: 產出物清單完成狀態、測試執行狀態（本機未跑需註記由 GitHub Actions 驗證）
 
 ## 測試
 - Handler/Specification 的單元測試（轉換 + 驗證）。
