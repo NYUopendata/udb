@@ -1,0 +1,126 @@
+acceptanceCriteria:
+  feature: PartTimeTeacherNotRehireReason Command/Handler Pattern Migration
+  workItem: Docs/ImportExcel/WorkItem/2026-01-09-Refactor-FrmPartTimeTeacherNotRehireReasons-CommandPattern.yaml
+  specification: Docs/ImportExcel/Domain/Teacher/PartTimeTeacherNotRehireReason-Spec.yaml
+  createdDate: 2026-01-09
+  version: 1.0.0
+  status: pending
+
+  functional:
+    - id: AC-F01
+      category: DTO Mapping
+      criterion: All Excel columns correctly mapped to DTO properties with [Header] attributes
+      verificationMethod: Code review + Compilation check
+      checklist:
+        - [ ] Year mapped to [Header("學年度")]
+        - [ ] UniversityId mapped to [Header("學校代碼")]
+        - [ ] SingleSemester mapped to [Header("僅規劃單一學期開課")]
+        - [ ] NoCourseRequirement mapped to [Header("課程調整無開課需求")]
+        - [ ] SpecialtyNotMatchCourse mapped to [Header("兼任教師專業與課程不符")]
+        - [ ] ChangeToFullTimeTeaching mapped to [Header("原開設課程改由專任教師授課")]
+        - [ ] ChangeToOtherPartTimeTeaching mapped to [Header("原開設課程改由其他兼任教師授課")]
+        - [ ] TransferFullTime mapped to [Header("轉任校內專任教師")]
+        - [ ] TransferOther mapped to [Header("轉任校內其他職務")]
+        - [ ] NoTeachingWill mapped to [Header("無繼續任教意願")]
+        - [ ] SatisfactionNotGood mapped to [Header("教學滿意度不佳")]
+        - [ ] NotEnoughCourseStandard mapped to [Header("因學生選課人數未達開課標準")]
+        - [ ] TransferToAdmin mapped to [Header("轉任其他學校(機關或組織)專任職務")]
+        - [ ] NotAgreeTeaching mapped to [Header("兼任教師本職機關未同意授課")]
+        - [ ] NoAvailableCourseTime mapped to [Header("未能配合課程安排時間")]
+        - [ ] Health mapped to [Header("兼任教師個人健康因素")]
+        - [ ] Career mapped to [Header("兼任教師個人生涯規劃")]
+        - [ ] NotPass mapped to [Header("經學校聘任程序審議後，未通過聘任")]
+        - [ ] Death mapped to [Header("死亡")]
+        - [ ] Other mapped to [Header("其他因素")]
+      status: pending
+      evidence: null
+
+    - id: AC-F02
+      category: Reason Id Mapping
+      criterion: All 18 reason headers map to reasons id 1..18 without falling back to -1
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/Transformations/reason-id-mapping.json
+      checklist:
+        - [ ] All expanded rows have reasons in 1..18
+      automatedTest: ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherNotRehireReasonHandlerTests.ReasonHeaders_MapToExpectedIds()
+      status: pending
+      evidence: null
+
+    - id: AC-F03
+      category: Count Parsing Compatibility
+      criterion: Non-numeric count values are coerced to 0 (legacy compatibility)
+      verificationMethod: Unit test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/Invalid/invalid-count-nonnumeric.json
+      checklist:
+        - [ ] Non-numeric count does not fail the import
+        - [ ] The affected reason row has count = 0
+      todo: Change to strict validation (reject non-numeric; allow empty => 0)
+      status: pending
+      evidence: null
+
+    - id: AC-F04
+      category: University Validation
+      criterion: Invalid university code is rejected and no rows are inserted with empty university_key
+      verificationMethod: Unit test + Integration test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/Invalid/invalid-university-id.json
+      checklist:
+        - [ ] Handler fails with a clear validation error
+        - [ ] No bulk insert is executed
+      automatedTest: ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherNotRehireReasonSpecificationTests.UniversityMustExist()
+      status: pending
+      evidence: null
+
+    - id: AC-F05
+      category: Data Persistence
+      criterion: One Excel row expands to 18 rows and persists with correct values
+      verificationMethod: Integration test
+      testDataFile: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/Valid/basic-import.json
+      checklist:
+        - [ ] Inserted rows == DtoCount * 18
+        - [ ] year is correct
+        - [ ] data_source is correct
+        - [ ] university_key is non-empty
+        - [ ] reasons values are 1..18
+        - [ ] count values match input (or coerced)
+      automatedTest: ImportExcel.FunctionalTests.TeacherTests.PartTimeTeacherNotRehireReasonHandlerTests.Handle_ValidCommand_InsertsCorrectRows()
+      status: pending
+      evidence: null
+
+    - id: AC-F06
+      category: DataSource Handling
+      criterion: DataSource correctly determined from filename for HEDB/TVEDB/MOE
+      verificationMethod: Unit test
+      checklist:
+        - [ ] Filename contains "高教" → DataSource = "HEDB"
+        - [ ] Filename contains "技專" → DataSource = "TVEDB"
+        - [ ] Filename contains "教育部" → DataSource = "MOE"
+      automatedTest: ImportExcel.FunctionalTests.TeacherTests.FrmPartTimeTeacherNotRehireReasonsTests.Initial_SetsCorrectDataSource()
+      status: pending
+      evidence: null
+
+  quality:
+    - id: AC-Q01
+      category: Code Quality
+      criterion: No compilation errors or warnings
+      verificationMethod: Build verification
+      command: dotnet build --configuration Release
+      target: 0 errors, 0 warnings
+      status: pending
+      evidence: null
+
+  maintainability:
+    - id: AC-M01
+      category: Separation of Concerns
+      criterion: Form only contains UI wiring and delegates logic to handler
+      verificationMethod: Code review
+      checklist:
+        - [ ] Form uses DTO-based base import flow
+        - [ ] Execute() only builds command and delegates to handler
+        - [ ] No persistence row-set construction in form
+      status: pending
+      evidence: null
+
+metadata:
+  createdDate: 2026-01-09
+  status: draft
+  reviewers: []

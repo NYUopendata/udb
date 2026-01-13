@@ -1,0 +1,322 @@
+specification:
+  name: PartTimeTeacherNotRehireReason Import
+  version: 1.0.0
+  domain: Teacher
+  reportName: 兼任教師不續聘原因
+  databaseTable: sird_part_time_teacher_not_rehire_reasons
+
+  description: |
+    Specification for importing part-time teacher not-rehire reasons from Excel
+    into the IP_Web system using Command/Handler pattern (ADR-002).
+
+dto:
+  name: PartTimeTeacherNotRehireReasonDto
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireReason.Dto
+  purpose: Maps Excel columns to typed properties for command processing
+
+  properties:
+    - name: Year
+      type: string
+      excelColumn: 學年度
+      required: true
+      description: Academic year (e.g., 111)
+
+    - name: UniversityId
+      type: string
+      excelColumn: 學校代碼
+      required: true
+      description: University code (e.g., 0001)
+
+    - name: SingleSemester
+      type: string
+      excelColumn: 僅規劃單一學期開課
+      required: false
+
+    - name: NoCourseRequirement
+      type: string
+      excelColumn: 課程調整無開課需求
+      required: false
+
+    - name: SpecialtyNotMatchCourse
+      type: string
+      excelColumn: 兼任教師專業與課程不符
+      required: false
+
+    - name: ChangeToFullTimeTeaching
+      type: string
+      excelColumn: 原開設課程改由專任教師授課
+      required: false
+
+    - name: ChangeToOtherPartTimeTeaching
+      type: string
+      excelColumn: 原開設課程改由其他兼任教師授課
+      required: false
+
+    - name: TransferFullTime
+      type: string
+      excelColumn: 轉任校內專任教師
+      required: false
+
+    - name: TransferOther
+      type: string
+      excelColumn: 轉任校內其他職務
+      required: false
+
+    - name: NoTeachingWill
+      type: string
+      excelColumn: 無繼續任教意願
+      required: false
+
+    - name: SatisfactionNotGood
+      type: string
+      excelColumn: 教學滿意度不佳
+      required: false
+
+    - name: NotEnoughCourseStandard
+      type: string
+      excelColumn: 因學生選課人數未達開課標準
+      required: false
+
+    - name: TransferToAdmin
+      type: string
+      excelColumn: 轉任其他學校(機關或組織)專任職務
+      required: false
+
+    - name: NotAgreeTeaching
+      type: string
+      excelColumn: 兼任教師本職機關未同意授課
+      required: false
+
+    - name: NoAvailableCourseTime
+      type: string
+      excelColumn: 未能配合課程安排時間
+      required: false
+
+    - name: Health
+      type: string
+      excelColumn: 兼任教師個人健康因素
+      required: false
+
+    - name: Career
+      type: string
+      excelColumn: 兼任教師個人生涯規劃
+      required: false
+
+    - name: NotPass
+      type: string
+      excelColumn: 經學校聘任程序審議後，未通過聘任
+      required: false
+
+    - name: Death
+      type: string
+      excelColumn: 死亡
+      required: false
+
+    - name: Other
+      type: string
+      excelColumn: 其他因素
+      required: false
+
+command:
+  name: ImportPartTimeTeacherNotRehireReasonCommand
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireReason.Commands
+  purpose: Immutable command carrying import rows and metadata
+
+  constructor:
+    parameters:
+      - name: rows
+        type: IEnumerable<PartTimeTeacherNotRehireReasonDto>
+      - name: dataSource
+        type: string
+      - name: trxDate
+        type: string
+
+  properties:
+    - name: Rows
+      type: IEnumerable<PartTimeTeacherNotRehireReasonDto>
+      mutability: immutable
+
+    - name: DataSource
+      type: string
+      mutability: immutable
+
+    - name: TrxDate
+      type: string
+      mutability: immutable
+
+entity:
+  name: PartTimeTeacherNotRehireReason
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireReason.Entity
+  purpose: Report row that expands into 18 NotRehireReason records
+
+reasonMapping:
+  note: |
+    Reasons are expanded into multiple rows. The Id mapping relies on exact header string.
+    Current implementation uses a switch statement inside NotRehireReason.
+  mapping:
+    - id: 1
+      header: 僅規劃單一學期開課
+    - id: 2
+      header: 課程調整無開課需求
+    - id: 3
+      header: 兼任教師專業與課程不符
+    - id: 4
+      header: 原開設課程改由專任教師授課
+    - id: 5
+      header: 原開設課程改由其他兼任教師授課
+    - id: 6
+      header: 轉任校內專任教師
+    - id: 7
+      header: 轉任校內其他職務
+    - id: 8
+      header: 無繼續任教意願
+    - id: 9
+      header: 教學滿意度不佳
+    - id: 10
+      header: 因學生選課人數未達開課標準
+    - id: 11
+      header: 轉任其他學校(機關或組織)專任職務
+    - id: 12
+      header: 兼任教師本職機關未同意授課
+    - id: 13
+      header: 未能配合課程安排時間
+    - id: 14
+      header: 兼任教師個人健康因素
+    - id: 15
+      header: 兼任教師個人生涯規劃
+    - id: 16
+      header: 經學校聘任程序審議後，未通過聘任
+    - id: 17
+      header: 死亡
+    - id: 18
+      header: 其他因素
+
+handler:
+  name: ImportPartTimeTeacherNotRehireReasonHandler
+  namespace: ImportExcel.OpenDataInputModel.Teacher.SirdPartTimeTeacherNotRehireReason.Commands
+  purpose: Consolidate validation + expansion + bulk insert into one handler
+
+  responsibilities:
+    - Validate command rows and required fields
+    - Resolve university identity and ensure a valid UNIVERSITY_KEY exists
+    - Expand each DTO row into 18 database rows (one per reason)
+    - Build a row-set matching the target table schema
+    - Execute bulk insert via the configured persistence gateway
+
+  dependencies:
+    - University lookup service
+    - Bulk insert gateway
+    - PartTimeTeacherNotRehireReasonImportSpecification
+
+  dataTableSchema:
+    tableName: sird_part_time_teacher_not_rehire_reasons
+    columns:
+      - name: RPT_SEQ
+        type: int
+        notes: AutoIncrement
+      - name: serial_number
+        type: int
+      - name: year
+        type: int
+      - name: data_source
+        type: string
+      - name: university_key
+        type: string
+      - name: reasons
+        type: string
+        notes: Current implementation treats this as a text column while inserting numeric ids; make the target type explicit in the new handler.
+      - name: count
+        type: int
+      - name: ACTIVE
+        type: string
+      - name: TRX_DATE
+        type: string
+      - name: TRX_USER_KEY
+        type: string
+      - name: TRX_USER_SERIAL_KEY
+        type: int
+
+conversionRules:
+  year:
+    rule: Parse dto.Year into an integer academic year
+    notes: Must be numeric and non-negative
+
+  counts:
+    rule: Parse each reason count cell into a non-negative integer
+    legacyBehavior:
+      - Non-numeric values are coerced to 0
+      - Empty values are coerced to 0
+    todo:
+      - Change to strict validation: reject non-numeric; allow empty => 0
+      - Ensure validation is null-safe for missing columns vs empty cells
+
+validation:
+  rules:
+    - id: VR-001
+      name: RowsNotNull
+      condition: command.Rows != null
+      errorType: ArgumentNullException
+
+    - id: VR-002
+      name: RowsNotEmpty
+      condition: command.Rows.Any()
+      errorType: InvalidOperationException
+
+    - id: VR-003
+      name: YearRequired
+      condition: dto.Year is not null/empty
+      errorType: ValidationException
+
+    - id: VR-004
+      name: UniversityIdRequired
+      condition: dto.UniversityId is not null/empty
+      errorType: ValidationException
+
+    - id: VR-005
+      name: UniversityMustExist
+      condition: UniversityInfo resolves to a non-empty Key
+      errorType: ValidationException
+
+    - id: VR-006
+      name: ReasonIdMustBeValid
+      condition: All expanded reasons have Id in 1..18
+      errorType: ValidationException
+
+form:
+  name: FrmPartTimeTeacherNotRehireReasons
+  file: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherNotRehireReasons.cs
+  targetPattern: DTO-based base import flow; Execute(rows) delegates to handler via command
+
+testingSpecification:
+  testDataLocation: Docs/ImportExcel/TestData/Teacher/PartTimeTeacherNotRehireReason/
+  testDataSchema: Docs/ImportExcel/TestData/schema.json
+
+  testDataSets:
+    - file: Valid/basic-import.json
+      purpose: Happy path import expands to 18 rows
+      coverage: [AC-F04, AC-F05]
+
+    - file: Invalid/invalid-count-nonnumeric.json
+      purpose: Legacy behavior - non-numeric count coerced to 0
+      coverage: [AC-F03]
+      todo: Future version should change this to validation failure
+
+    - file: Invalid/invalid-university-id.json
+      purpose: Invalid university code must be rejected (no null university_key)
+      coverage: [AC-F04]
+
+    - file: Transformations/reason-id-mapping.json
+      purpose: Verify 18 reason headers map to ids 1..18
+      coverage: [AC-F02]
+
+references:
+  currentForm: ImportExcel/OpenData/Teacher/FrmPartTimeTeacherNotRehireReasons.cs
+  currentHandlers:
+    - ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Command/CreatePartTimeTeacherNotRehireReasonCommand.cs
+    - ImportExcel/OpenDataInputModel/Teacher/SirdPartTimeTeacherNotRehireReason/Command/BatchInsertPartTimeTeacherNotRehireReasonCommand.cs
+  testPlan: Docs/ImportExcel/TestPlan/Teacher/PartTimeTeacherNotRehireReason-TestPlan.yaml
+
+metadata:
+  createdDate: 2026-01-09
+  status: draft
+  reviewers: []
