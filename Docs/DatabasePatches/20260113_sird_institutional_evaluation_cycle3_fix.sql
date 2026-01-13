@@ -7,7 +7,18 @@ SIRD 機構評鑑資料修正（cycle_seq=3）
 - 特性：更新前寫入 sird_institutional_evaluation_log、version+1、值不相同才更新
 - patch_id 格式：yyyyMMdd-{patch_id}
 
-注意：請先在非正式環境驗證，再於正式環境執行。
+注意：
+1) 本檔案必須在 SQLCMD Mode 下執行（SSMS：Query -> SQLCMD Mode；或使用 sqlcmd）。
+2) 請先在非正式環境驗證，再於正式環境執行。
+
+SQLCMD 變數（建議以 sqlcmd -v 傳入；或在 SSMS SQLCMD Mode 用 :setvar）：
+- PatchId（必填）：patch_id suffix（完整 patch_id 會自動組成 yyyyMMdd-$(PatchId)）
+- TrxUserKey（可選）：預設 Robot
+- TrxUserSerialKey（可選）：預設 1
+- RollbackPatchId（rollback 用）：完整 patch_id（例如 20260113-ABC123）
+
+範例（sqlcmd）：
+  sqlcmd ... -b -v PatchId="ABC123" TrxUserKey="Robot" TrxUserSerialKey="1" -i 20260113_sird_institutional_evaluation_cycle3_fix.sql
 */
 
 /* =========================
@@ -48,12 +59,21 @@ END;
 Step 2) 本次更新（含 log、version+1、值不相同才更新）
 ========================= */
 
-DECLARE @patch_id varchar(50) = CONVERT(char(8), GETDATE(), 112) + '-XXXX'; -- yyyyMMdd-{patch_id}
-DECLARE @op_trx_date varchar(19) = CONVERT(varchar(19), GETDATE(), 120);    -- 主表 trx_date
-DECLARE @op_user_key varchar(12) = 'Robot';
-DECLARE @op_user_serial_key int = 1;
+DECLARE @patch_id varchar(50) = CONVERT(char(8), GETDATE(), 112) + '-$(PatchId)'; -- yyyyMMdd-{patch_id}
+DECLARE @op_trx_date varchar(19) = CONVERT(varchar(19), GETDATE(), 120);         -- 主表 trx_date
+DECLARE @op_user_key varchar(12) = ISNULL(NULLIF('$(TrxUserKey)', ''), 'Robot');
+DECLARE @op_user_serial_key int = ISNULL(TRY_CAST(NULLIF('$(TrxUserSerialKey)', '') AS int), 1);
 
 DECLARE @log_trx_date varchar(19) = CONVERT(varchar(19), GETDATE(), 120);   -- log_trx_date
+
+IF NULLIF('$(PatchId)', '') IS NULL
+  THROW 50010, 'SQLCMD variable PatchId is required. Run in SQLCMD Mode and pass PatchId.', 1;
+
+IF NULLIF(@op_user_key, '') IS NULL
+  THROW 50011, 'SQLCMD variable TrxUserKey is empty.', 1;
+
+IF @op_user_serial_key IS NULL
+  THROW 50012, 'SQLCMD variable TrxUserSerialKey is invalid.', 1;
 
 -- 2-0) 事前檢核：預計會更新的筆數（值不相同才更新）
 SELECT u.UNIVERSITY_ID, u.UNIVERSITY_NAME, e.category, COUNT(*) AS will_update_cnt
@@ -119,11 +139,12 @@ SELECT @patch_id AS patch_id;
 Step 3) Rollback（先寫 rollback log，再用 patch_id 還原）
 ========================= */
 
--- 使用方式：將下方 @patch_id 改成 Step 2 輸出的 patch_id 再執行
---DECLARE @patch_id varchar(50) = 'yyyyMMdd-XXXX';
+-- 使用方式（rollback）：以 SQLCMD 變數 RollbackPatchId 指定要回復的 patch_id（完整值）
+-- 例如：sqlcmd ... -b -v RollbackPatchId="20260113-ABC123" TrxUserKey="Robot" TrxUserSerialKey="1" -i 20260113_sird_institutional_evaluation_cycle3_fix.sql
+--DECLARE @patch_id varchar(50) = '$(RollbackPatchId)';
 --DECLARE @rb_trx_date varchar(19) = CONVERT(varchar(19), GETDATE(), 120);
---DECLARE @rb_user_key varchar(12) = 'Robot';
---DECLARE @rb_user_serial_key int = 1;
+--DECLARE @rb_user_key varchar(12) = ISNULL(NULLIF('$(TrxUserKey)', ''), 'Robot');
+--DECLARE @rb_user_serial_key int = ISNULL(TRY_CAST(NULLIF('$(TrxUserSerialKey)', '') AS int), 1);
 --DECLARE @log_trx_date varchar(19) = CONVERT(varchar(19), GETDATE(), 120);
 --
 ---- 3-1) rollback 前：把 rollback 當下狀態寫入 log（trx_mode='Rollback'）
@@ -237,3 +258,151 @@ WHERE e.cycle_seq = 3
      OR (e.category = N'備註'       AND e.value <> N'-')
   )
 ORDER BY u.UNIVERSITY_ID, e.category, e.institutional_evaluation_key;
+
+/*
+Step 4 Hard Validation（失敗即 THROW，供 CI/自動化使用）
+注意：保留上述 SELECT 以便失敗時仍可看見對照與明細。
+*/
+
+;WITH expected AS
+(
+  SELECT '0002' AS UNIVERSITY_ID, N'國立清華大學' AS EXPECTED_NAME UNION ALL
+  SELECT '0004', N'國立臺灣師範大學' UNION ALL
+  SELECT '0005', N'國立成功大學' UNION ALL
+  SELECT '0008', N'國立中央大學' UNION ALL
+  SELECT '0012', N'國立臺灣海洋大學' UNION ALL
+  SELECT '0013', N'國立中正大學' UNION ALL
+  SELECT '1001', N'東海大學' UNION ALL
+  SELECT '1028', N'臺北醫學大學' UNION ALL
+  SELECT '1035', N'中國醫藥大學' UNION ALL
+  SELECT '1R08', N'中華福音神學研究學院'
+),
+agg AS
+(
+  SELECT
+    u.UNIVERSITY_ID,
+    u.UNIVERSITY_NAME,
+    COUNT(*) AS total_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' THEN 1 ELSE 0 END) AS acc_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' AND e.value = N'通過-效期六年' THEN 1 ELSE 0 END) AS acc_ok_rows,
+    SUM(CASE WHEN e.category = N'備註' THEN 1 ELSE 0 END) AS note_rows,
+    SUM(CASE WHEN e.category = N'備註' AND e.value = N'-' THEN 1 ELSE 0 END) AS note_ok_rows
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+  GROUP BY u.UNIVERSITY_ID, u.UNIVERSITY_NAME
+)
+IF EXISTS
+(
+  SELECT 1
+  FROM expected ex
+  LEFT JOIN agg a ON a.UNIVERSITY_ID = ex.UNIVERSITY_ID
+  WHERE a.UNIVERSITY_ID IS NULL
+)
+  THROW 50001, 'Validation failed: missing university rows (expected list not fully found in data).', 1;
+
+;WITH expected AS
+(
+  SELECT '0002' AS UNIVERSITY_ID, N'國立清華大學' AS EXPECTED_NAME UNION ALL
+  SELECT '0004', N'國立臺灣師範大學' UNION ALL
+  SELECT '0005', N'國立成功大學' UNION ALL
+  SELECT '0008', N'國立中央大學' UNION ALL
+  SELECT '0012', N'國立臺灣海洋大學' UNION ALL
+  SELECT '0013', N'國立中正大學' UNION ALL
+  SELECT '1001', N'東海大學' UNION ALL
+  SELECT '1028', N'臺北醫學大學' UNION ALL
+  SELECT '1035', N'中國醫藥大學' UNION ALL
+  SELECT '1R08', N'中華福音神學研究學院'
+),
+agg AS
+(
+  SELECT
+    u.UNIVERSITY_ID,
+    u.UNIVERSITY_NAME,
+    COUNT(*) AS total_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' THEN 1 ELSE 0 END) AS acc_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' AND e.value = N'通過-效期六年' THEN 1 ELSE 0 END) AS acc_ok_rows,
+    SUM(CASE WHEN e.category = N'備註' THEN 1 ELSE 0 END) AS note_rows,
+    SUM(CASE WHEN e.category = N'備註' AND e.value = N'-' THEN 1 ELSE 0 END) AS note_ok_rows
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+  GROUP BY u.UNIVERSITY_ID, u.UNIVERSITY_NAME
+)
+IF EXISTS
+(
+  SELECT 1
+  FROM expected ex
+  INNER JOIN agg a ON a.UNIVERSITY_ID = ex.UNIVERSITY_ID
+  WHERE a.UNIVERSITY_NAME IS NULL OR a.UNIVERSITY_NAME <> ex.EXPECTED_NAME
+)
+  THROW 50002, 'Validation failed: university name mismatch.', 1;
+
+;WITH agg AS
+(
+  SELECT
+    u.UNIVERSITY_ID,
+    COUNT(*) AS total_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' THEN 1 ELSE 0 END) AS acc_rows,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' AND e.value = N'通過-效期六年' THEN 1 ELSE 0 END) AS acc_ok_rows,
+    SUM(CASE WHEN e.category = N'備註' THEN 1 ELSE 0 END) AS note_rows,
+    SUM(CASE WHEN e.category = N'備註' AND e.value = N'-' THEN 1 ELSE 0 END) AS note_ok_rows
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+  GROUP BY u.UNIVERSITY_ID
+)
+IF EXISTS
+(
+  SELECT 1
+  FROM agg
+  WHERE total_rows <> 2 OR acc_rows <> 1 OR note_rows <> 1
+)
+  THROW 50003, 'Validation failed: row count per university is not 2 (acc=1, note=1).', 1;
+
+;WITH agg AS
+(
+  SELECT
+    u.UNIVERSITY_ID,
+    SUM(CASE WHEN e.category = N'評鑑認可結果' AND e.value = N'通過-效期六年' THEN 1 ELSE 0 END) AS acc_ok_rows,
+    SUM(CASE WHEN e.category = N'備註' AND e.value = N'-' THEN 1 ELSE 0 END) AS note_ok_rows
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+  GROUP BY u.UNIVERSITY_ID
+)
+IF EXISTS
+(
+  SELECT 1
+  FROM agg
+  WHERE acc_ok_rows <> 1 OR note_ok_rows <> 1
+)
+  THROW 50004, 'Validation failed: value is not updated to expected target.', 1;
+
+IF
+(
+  SELECT COUNT(*)
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+) <> 20
+  THROW 50005, 'Validation failed: total row count is not 20 (10 universities * 2 rows).', 1;
+
+IF EXISTS
+(
+  SELECT 1
+  FROM sird_institutional_evaluation e
+  INNER JOIN SYS_B_UNIVERSITY u ON e.university_key = u.UNIVERSITY_KEY
+  WHERE e.cycle_seq = 3
+    AND u.UNIVERSITY_ID IN ('0002','0004','0005','0008','0012','0013','1001','1028','1035','1R08')
+    AND (
+      (e.category = N'評鑑認可結果' AND e.value <> N'通過-效期六年')
+     OR (e.category = N'備註'       AND e.value <> N'-')
+    )
+)
+  THROW 50006, 'Validation failed: found rows not matching expected value (should be 0).', 1;
