@@ -16,30 +16,44 @@ namespace ImportExcel.Infrastructure.Data.SqlServer
                 throw new ArgumentException("Table name is required.", nameof(tableName));
 
             var entityList = entities.ToList();
-            var properties = typeof(T)
-                .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-                .Where(prop => prop.CanRead)
-                .ToArray();
+            var properties = GetMappableProperties(typeof(T));
+            var table = CreateTable(tableName, properties);
+            AddRows(table, entityList, properties);
+            return table;
+        }
 
+        private static PropertyInfo[] GetMappableProperties(Type entityType)
+        {
+            return entityType
+                .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(prop => prop.CanRead && prop.GetIndexParameters().Length == 0)
+                .ToArray();
+        }
+
+        private static DataTable CreateTable(string tableName, IEnumerable<PropertyInfo> properties)
+        {
             var table = new DataTable(tableName);
             foreach (var property in properties)
             {
-                var columnType = GetColumnType(property.PropertyType);
-                table.Columns.Add(property.Name, columnType);
+                table.Columns.Add(property.Name, GetColumnType(property.PropertyType));
             }
 
-            foreach (var entity in entityList)
+            return table;
+        }
+
+        private static void AddRows<T>(DataTable table, IEnumerable<T> entities, IEnumerable<PropertyInfo> properties)
+            where T : class
+        {
+            foreach (var entity in entities)
             {
                 var row = table.NewRow();
                 foreach (var property in properties)
                 {
-                    var value = property.GetValue(entity, null);
-                    row[property.Name] = value ?? DBNull.Value;
+                    row[property.Name] = property.GetValue(entity, null) ?? DBNull.Value;
                 }
+
                 table.Rows.Add(row);
             }
-
-            return table;
         }
 
         private static Type GetColumnType(Type propertyType)
