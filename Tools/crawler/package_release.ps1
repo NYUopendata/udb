@@ -1,40 +1,49 @@
-# UDB 爬蟲工具打包腳本
-# 此腳本會將爬蟲程式打包成 exe 並複製到網路共享路徑
-
+﻿# UDB Crawler Tool Package Script
 param(
     [string]$TargetPath = "\\140.125.180.162\OpenInfo\03.驗證網站\表冊數據異動檢測工具"
 )
 
 Write-Host "======================================" -ForegroundColor Cyan
-Write-Host "UDB 資訊公開爬蟲工具 - 打包腳本" -ForegroundColor Cyan
+Write-Host "UDB Crawler Tool - Package Script" -ForegroundColor Cyan
 Write-Host "======================================" -ForegroundColor Cyan
 Write-Host ""
 
-# 取得腳本所在目錄
+# Get script directory
 $ScriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $ScriptPath
 
-Write-Host "[1/5] 清理舊的編譯檔案..." -ForegroundColor Yellow
+# Read packagePath from Setting.txt
+$settingFile = ".\Setting.txt"
+if (Test-Path $settingFile) {
+    $content = Get-Content $settingFile -Encoding UTF8
+    $packageLine = $content | Where-Object { $_ -match '^packagePath:(.+)$' }
+    if ($packageLine -and $Matches[1]) {
+        $TargetPath = $Matches[1].Trim()
+        Write-Host "Target path from Setting.txt: $TargetPath" -ForegroundColor Green
+    }
+}
+
+Write-Host "[1/5] Cleaning old build files..." -ForegroundColor Yellow
 if (Test-Path ".\build") {
     Remove-Item ".\build" -Recurse -Force
-    Write-Host "  ✓ Cleaned build directory" -ForegroundColor Green
+    Write-Host "  OK Cleaned build directory" -ForegroundColor Green
 }
 if (Test-Path ".\dist") {
     Remove-Item ".\dist" -Recurse -Force
-    Write-Host "  ✓ Cleaned dist directory" -ForegroundColor Green
+    Write-Host "  OK Cleaned dist directory" -ForegroundColor Green
 }
 
 Write-Host ""
-Write-Host "[2/5] 使用 PyInstaller 打包程式..." -ForegroundColor Yellow
+Write-Host "[2/5] Building with PyInstaller..." -ForegroundColor Yellow
 python -m PyInstaller main.spec --clean
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "  ✗ Build failed!" -ForegroundColor Red
+    Write-Host "  ERROR Build failed!" -ForegroundColor Red
     exit 1
 }
-Write-Host "  ✓ Build completed" -ForegroundColor Green
+Write-Host "  OK Build completed" -ForegroundColor Green
 
 Write-Host ""
-Write-Host "[3/5] 建立發布資料夾..." -ForegroundColor Yellow
+Write-Host "[3/5] Creating release folder..." -ForegroundColor Yellow
 $ReleaseFolder = ".\release"
 if (Test-Path $ReleaseFolder) {
     Remove-Item $ReleaseFolder -Recurse -Force
@@ -43,97 +52,84 @@ New-Item -ItemType Directory -Path $ReleaseFolder | Out-Null
 New-Item -ItemType Directory -Path "$ReleaseFolder\crawler_result_csv" | Out-Null
 New-Item -ItemType Directory -Path "$ReleaseFolder\crawler_result_excel" | Out-Null
 New-Item -ItemType Directory -Path "$ReleaseFolder\log" | Out-Null
-Write-Host "  ✓ Created release folder structure" -ForegroundColor Green
+Write-Host "  OK Created release folder structure" -ForegroundColor Green
 
 Write-Host ""
 Write-Host "[4/5] Copying files..." -ForegroundColor Yellow
 Copy-Item ".\dist\main.exe" "$ReleaseFolder\UdbCrawler.exe"
-Write-Host "  ✓ Copied: UdbCrawler.exe" -ForegroundColor Green
+Write-Host "  OK Copied: UdbCrawler.exe" -ForegroundColor Green
 
 Copy-Item ".\Setting.txt" "$ReleaseFolder\"
-Write-Host "  ✓ Copied: Setting.txt" -ForegroundColor Green
+Write-Host "  OK Copied: Setting.txt" -ForegroundColor Green
 
-# 建立說明文件
-$ReadmeContent = @"
+# Create README file
+$BuildDate = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+$PythonVersion = (python --version 2>&1) -replace 'Python ', ''
+$Separator = "=" * 50
+$Line = "-" * 50
+
+$Readme = @"
 UDB Information Disclosure Crawler Tool
-========================================
+$Separator
 
 Build Information
------------------
-Build Date: $(Get-Date -Format "yyyy/MM/dd HH:mm:ss")
-Python Version: $(python --version 2>&1)
+$Line
+Build Date: $BuildDate
+Python Version: $PythonVersion
 
 Usage
------
-1. Run UDB資訊公開爬蟲.exe
-2. Select function:
-   1) Data change detection - Crawl latest data
-   2) Data comparison - Compare historical data
-   9) Exit
+$Line
+1. Run UdbCrawler.exe
+2. Select function
+   [1] Data change detection
+   [2] Data comparison
+   [9] Exit
 
-3. Results will be saved in:
-   - crawler_result_csv/ (CSV format)
-   - crawler_result_excel/ (Excel format)
-   - log/ (Execution logs)
+Output directories:
+- crawler_result_csv/
+- crawler_result_excel/
+- log/
 
-Configuration File
-------------------
-Edit Setting.txt to adjust:
-- delayTime: Request interval (seconds)
-- rootUrl: Information disclosure website URL
-- categoryUrl: Category list page URL
-- categories: Categories to crawl
-- packagePath: Package output path
+Configuration
+$Line
+Edit Setting.txt to adjust settings
 
-Notes
------
-- First execution may take longer time
-- Ensure network connection is stable
-- Do not close the window during execution
-
-Supported Categories
---------------------
-- Student
-- Teacher
-- Research
-- School Affairs
-- Finance
-- School Evaluation (NEW)
-
+Categories
+$Line
+Student, Teacher, Research, School, Finance, Evaluation
 "@
 
-$ReadmeContent | Out-File -FilePath "$ReleaseFolder\README.txt" -Encoding UTF8
-Write-Host "  ✓ Created: README.txt" -ForegroundColor Green
+$Readme | Out-File -FilePath "$ReleaseFolder\README.txt" -Encoding UTF8
+Write-Host "  OK Created: README.txt" -ForegroundColor Green
 
 Write-Host ""
-Write-Host "[5/5] 複製到目標路徑..." -ForegroundColor Yellow
+Write-Host "[5/5] Deploying to target path..." -ForegroundColor Yellow
 
-# 檢查目標路徑是否可存取
+# Check target path accessibility
 $TargetPathExists = Test-Path $TargetPath
 if (-not $TargetPathExists) {
-    # 嘗試建立目錄
     try {
         New-Item -ItemType Directory -Path $TargetPath -Force -ErrorAction Stop | Out-Null
         $TargetPathExists = $true
     }
     catch {
-        Write-Host "  ✗ Cannot create target path: $_" -ForegroundColor Red
+        Write-Host "  ERROR Cannot create target path: $_" -ForegroundColor Red
         $TargetPathExists = $false
     }
 }
 
 if ($TargetPathExists) {
     try {
-        # 清空目標路徑
+        # Clear target path
         if (Test-Path "$TargetPath\*") {
             Remove-Item "$TargetPath\*" -Recurse -Force -ErrorAction Stop
         }
         
-        # 複製所有檔案
+        # Copy all files
         Copy-Item "$ReleaseFolder\*" -Destination $TargetPath -Recurse -Force -ErrorAction Stop
-        Write-Host "  ✓ Copied to: $TargetPath" -ForegroundColor Green
+        Write-Host "  OK Copied to: $TargetPath" -ForegroundColor Green
         
-        # 顯示檔案清單
+        # Show file list
         Write-Host ""
         Write-Host "Deployed files:" -ForegroundColor Cyan
         Get-ChildItem $TargetPath -Recurse | Where-Object { -not $_.PSIsContainer } | ForEach-Object {
@@ -143,21 +139,21 @@ if ($TargetPathExists) {
         }
     }
     catch {
-        Write-Host "  ✗ Failed to copy to network path: $_" -ForegroundColor Red
-        Write-Host "  ℹ Files saved locally: $ReleaseFolder" -ForegroundColor Yellow
+        Write-Host "  ERROR Failed to copy to network path: $_" -ForegroundColor Red
+        Write-Host "  INFO Files saved locally: $ReleaseFolder" -ForegroundColor Yellow
     }
 }
 else {
-    Write-Host "  ⚠ Target path does not exist or is inaccessible: $TargetPath" -ForegroundColor Yellow
-    Write-Host "  ℹ Files saved locally: $ReleaseFolder" -ForegroundColor Yellow
-    Write-Host "  ℹ Please check network connection or path permissions" -ForegroundColor Yellow
+    Write-Host "  WARNING Target path does not exist or is inaccessible: $TargetPath" -ForegroundColor Yellow
+    Write-Host "  INFO Files saved locally: $ReleaseFolder" -ForegroundColor Yellow
+    Write-Host "  INFO Please check network connection or path permissions" -ForegroundColor Yellow
 }
 
 Write-Host ""
-Write-Host "====================================== " -ForegroundColor Cyan
+Write-Host "======================================" -ForegroundColor Cyan
 Write-Host "Build completed!" -ForegroundColor Green
 Write-Host "Local location: $ScriptPath\release" -ForegroundColor Gray
 if (Test-Path $TargetPath) {
     Write-Host "Network location: $TargetPath" -ForegroundColor Gray
 }
-Write-Host "====================================== " -ForegroundColor Cyan
+Write-Host "======================================" -ForegroundColor Cyan
