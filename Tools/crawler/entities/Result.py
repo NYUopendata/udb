@@ -4,7 +4,7 @@ class Result:
     def __init__(self, tableName:str) -> None:
         self.tableName = tableName
         self.shortTableName = tableName.split('.')[0]
-        for category in ['學生類', '教職類', '研究類', '校務類', '財務類']:
+        for category in ['學生類', '教職類', '研究類', '校務類', '財務類', '校務評鑑']:
             if category.find(tableName[0:1]) != -1:
                 self.category = category
         self.shortCategory = self.shortTableName if self.shortTableName.find('-') == -1 else self.shortTableName.split('-')[0]

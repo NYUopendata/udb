@@ -11,7 +11,7 @@ def exportCrawerResult(resultList:list[Result], fileName:str = '.\\crawler_resul
     path=_path
     date = datetime.now().strftime('%Y%m%d')
     borderStyle = 1
-    for category in ['學生類', '教職類', '研究類', '校務類', '財務類']:
+    for category in ['學生類', '教職類', '研究類', '校務類', '財務類', '校務評鑑']:
         workbook = xlsxwriter.Workbook(fileName.format(date=date, category=category))
         titleFormat = workbook.add_format({'align':'center', 'valign':'vcenter', 'bold':borderStyle, 'left':borderStyle, 'right':borderStyle, 'top':borderStyle, 'bottom':borderStyle})
         tableNameFormat = workbook.add_format({'text_wrap':True, 'left':borderStyle, 'right':borderStyle})

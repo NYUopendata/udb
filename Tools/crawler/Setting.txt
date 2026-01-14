@@ -11,8 +11,8 @@ rootUrl:http://140.125.243.112:5375
 categoryUrl:http://140.125.243.112:5375/udata/DetailReportList/
 
 #預計要抓取哪些表冊分類
-#categories:學生類,教職類,研究類,校務類,財務類
-categories:教職類
+categories:學生類,教職類,研究類,校務類,財務類,校務評鑑
+
 
 #網站中下拉式篩選條件的dom物件，其 name 值所對應的 post 請求條件。
 #舉例而言，表冊學1-1 學年度的下拉式選單dom物件為: <select class="selectpicker" id="ddlYearList" multiple="" name="ddlYearList" title="請選擇" tabindex="-98">...</select>

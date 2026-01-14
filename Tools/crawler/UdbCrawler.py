@@ -18,7 +18,7 @@ class UdbCrawler:
             setting = {
                 'rootUrl': 'http://140.125.243.97:5375/',
                 'categoryUrl': 'http://140.125.243.97:5375/DetailReportList/',
-                'categories': ['學生類', '教職類', '研究類', '校務類', '財務類'],
+                'categories': ['學生類', '教職類', '研究類', '校務類', '財務類', '校務評鑑'],
                 'parametersDict': {
                     'ddlYearList': 'Year',
                     'ddlBuildTypeList': 'BuildType',

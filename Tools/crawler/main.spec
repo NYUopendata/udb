@@ -5,10 +5,10 @@ block_cipher = None
 
 
 a = Analysis(['main.py'],
-             pathex=['D:\\zhenghua\\python'],
+             pathex=[],
              binaries=[],
-             datas=[],
-             hiddenimports=[],
+             datas=[('Setting.txt', '.')],
+             hiddenimports=['bs4', 'xlsxwriter', 'requests'],
              hookspath=[],
              runtime_hooks=[],
              excludes=[],
