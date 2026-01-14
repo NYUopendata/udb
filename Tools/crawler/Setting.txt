@@ -1,0 +1,22 @@
+#此檔案為參數檔，可以在不修改程式語法狀態下部分調整程式內容
+
+#每次發送 Request 的時間間隔(單位為秒)，預設為 0.5 秒。用於避免造成伺服器負擔。
+delayTime:0.5
+
+#資訊公開網址
+rootUrl:http://140.125.243.112:5375
+
+
+#抓取各表冊分類的網址
+categoryUrl:http://140.125.243.112:5375/udata/DetailReportList/
+
+#預計要抓取哪些表冊分類
+#categories:學生類,教職類,研究類,校務類,財務類
+categories:教職類
+
+#網站中下拉式篩選條件的dom物件，其 name 值所對應的 post 請求條件。
+#舉例而言，表冊學1-1 學年度的下拉式選單dom物件為: <select class="selectpicker" id="ddlYearList" multiple="" name="ddlYearList" title="請選擇" tabindex="-98">...</select>
+#送出篩選條件時的內容為 parameters={"Year":["106"],"BuildType":[],"UniversityType":[],"UniversityList":[],"DepartmentName":"","EduSystem":[],"PageSize":"10","PageNumber":1}
+#此時在下表呈現的值應為: ddlYearList=Year ，以此類推其餘篩選條件。
+#如運行時的錯誤內容中有出現 KeyError: 'xxxxxxx'，即代表有新增的下拉式選單未加入下面的清單
+parametersDict:ddlYearList=Year,ddlBuildTypeList=BuildType,ddlUniversityType=UniversityType,ddluniversityList=UniversityList,ddlEduSystem=EduSystem,ddlGender=Gender,ddlAreaNation=AreaNation,ddlPromotionType=PromotionType,ddlTeacherType=TeacherType,ddlSubjectCategory=SubjectCategory,ddlCourseCategory=CourseCategory,ddlCountyList=County,ddlSemesterList=Semester,ddlPeriodList=Year,ddlsemesterList=Semester,ddlType=TypeList,ddlPreparedBy=preparedByList,ddlAgeRangeList=AgeList,ddlDegreeList=DegreeList,ddlClassList=Class,ddlTimeType=TimeType,ddlRankList=Rank
