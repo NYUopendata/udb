@@ -276,5 +276,3 @@ docker/dbpatch/.env
 # Local tool installs
 .tool/
 .tools/
-# Local env files
-docker/dbpatch/.env
