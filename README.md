@@ -208,13 +208,13 @@ IP_Web.Git/
 ### 建置與執行
 ```bash
 # 還原 NuGet 套件
-dotnet restore IP_Web.sln
+nuget restore IP_Web.sln
 
 # 建置專案
-dotnet build IP_Web.sln --configuration Release
+msbuild IP_Web.sln /p:Configuration=Release
 
 # 執行測試
-dotnet test IP_Web.sln
+vstest.console.exe
 ```
 
 ### 執行應用程式
