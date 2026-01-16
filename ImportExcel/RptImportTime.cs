@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.Infrastructure.Abstractions;
 using ImportExcel.OpenData;
 using ImportExcel.OpenData.Evaluation;
 using ImportExcel.OpenData.Research;
@@ -39,17 +40,20 @@ namespace ImportExcel
         private IPeriodQueryService _period;
         private InputDataAction<STAT_STUDENT_STATISTICS> _statStudentStatistics;
         private ISysSequenceService _sysSequence;
+        private Func<IUnitOfWork> _unitOfWorkFactory;
         private Dictionary<string, Action> _processDateHandlers;
         private ReportProcessorFactory _processorFactory;
         public RptImportTime(
             IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,
             InputDataAction<STAT_STUDENT_STATISTICS> FrmStatStudentStatistics,
-            ISysSequenceService sysSequence
+            ISysSequenceService sysSequence,
+            Func<IUnitOfWork> unitOfWorkFactory
             )
         {
             _university = universityQueryService;
             _sysSequence = sysSequence;
+            _unitOfWorkFactory = unitOfWorkFactory;
             string defaultConnection = ConfigurationManager.AppSettings["DefaultConnectionStringName"];
             if (defaultConnection == ConnectionName.HEIP_Conn.ToString())
             {
@@ -69,6 +73,7 @@ namespace ImportExcel
                 _period,
                 AC,
                 _sysSequence,
+                _unitOfWorkFactory,
                 _statStudentStatistics);
         }
 

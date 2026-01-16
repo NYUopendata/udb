@@ -3,8 +3,9 @@ using ImportExcel.OpenDataInputModel.Evaluation.Dto;
 using ImportExcel.OpenDataInputModel.Evaluation.Entity;
 using ImportExcel.OpenDataInputModel.Shared;
 using ImportExcel.OpenDataInputModel.Shared.Command;
+using ImportExcel.Infrastructure;
+using ImportExcel.Infrastructure.Abstractions;
 using ImportExcel.Queries;
-using IP_Web.DataAccess.IP;
 using IP_Web.Service.System.Interface;
 using System;
 using System.Collections.Generic;
@@ -35,19 +36,19 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.Commands
     {
         private readonly IUniversityQueryService _universityQueryService;
         private readonly ISysSequenceService _sysSequenceService;
-        private readonly Agent_Conn _agentRepository;
+        private readonly Func<IUnitOfWork> _unitOfWorkFactory;
         private readonly InstituionalEvaluationImportSpecification _specification;
         private readonly DataTable _dataTableTemplate;
 
         public ImportInstituionalEvaluationsHandler(
             IUniversityQueryService universityQueryService,
             ISysSequenceService sysSequenceService,
-            Agent_Conn agentRepository,
+            Func<IUnitOfWork> unitOfWorkFactory,
             InstituionalEvaluationImportSpecification specification)
         {
             _universityQueryService = universityQueryService;
             _sysSequenceService = sysSequenceService;
-            _agentRepository = agentRepository;
+            _unitOfWorkFactory = unitOfWorkFactory;
             _specification = specification;
             _dataTableTemplate = CreateSchemaTable();
         }
@@ -69,7 +70,9 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.Commands
             }
 
             var insertTable = BuildDataTable(report);
-            _agentRepository.ExecuteSqlBulkInsert(insertTable);
+            BulkOperationRunner.Execute(
+                _unitOfWorkFactory(),
+                repo => repo.BulkInsertReport(insertTable));
         }
 
         private InstituionalEvaluationRows CreateRow(int index, InstituionalEvaluationDto dto)

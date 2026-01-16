@@ -74,91 +74,53 @@ domain:
           source: explicit
 interface:
   commands:
-    - name: CreateInstituionalEvaluationCommand
-      description: Input row for a single institutional evaluation item.
+    - name: ImportInstituionalEvaluationsCommand
+      description: Batch import payload for institutional evaluation rows.
       type: command
       source: explicit
       properties:
-        - name: Seq
-          description: Cycle sequence header field.
-          type: int
+        - name: Rows
+          description: Parsed input rows for institutional evaluation import.
+          type: collection<InstituionalEvaluationDto>
           source: explicit
-        - name: Start
-          description: Cycle start header field.
-          type: int
-          source: explicit
-        - name: End
-          description: Cycle end header field.
-          type: int
-          source: explicit
-        - name: UniversityId
-          description: University code header field.
+        - name: DataSource
+          description: Data source identifier string derived from input file name.
           type: string
           source: explicit
-        - name: UniversityName
-          description: University name header field.
+        - name: TrxDate
+          description: Transaction date string attached to the report.
           type: string
-          source: explicit
-        - name: Item
-          description: Evaluation item header field.
-          type: string
-          source: explicit
-        - name: Value
-          description: Evaluation value header field.
-          type: string
-          source: explicit
-    - name: BatchInsertInstituionalEvaluationCommand
-      description: Batch insert payload for institutional evaluation report rows.
-      type: command
-      source: explicit
-      properties:
-        - name: Report
-          description: Institutional evaluation report containing rows to persist.
-          type: InstituionalEvaluationReport
           source: explicit
   handlers:
-    - name: CreateInstituionalEvaluationCommandHandler
-      description: Builds institutional evaluation row from command using university lookup.
+    - name: ImportInstituionalEvaluationsHandler
+      description: Validates, maps, and bulk persists institutional evaluation rows.
       type: handler
       source: explicit
       inputs:
-        - description: CreateInstituionalEvaluationCommand instance.
-          type: CreateInstituionalEvaluationCommand
+        - description: ImportInstituionalEvaluationsCommand instance.
+          type: ImportInstituionalEvaluationsCommand
           source: explicit
       outputs:
-        - description: InstituionalEvaluationRows instance.
-          type: InstituionalEvaluationRows
-          source: explicit
-      dependencies:
-        - description: University query service for retrieving university entity by id.
-          type: IUniversityQueryService
-          source: explicit
-    - name: BatchInsertInstituionalEvaluationCommandHandler
-      description: Persists institutional evaluation rows via bulk insert.
-      type: handler
-      source: explicit
-      inputs:
-        - description: BatchInsertInstituionalEvaluationCommand instance.
-          type: BatchInsertInstituionalEvaluationCommand
-          source: explicit
-      outputs:
-        - description: None (side-effecting bulk insert).
+        - description: None (side-effecting bulk persistence).
           type: void
           source: explicit
       dependencies:
-        - description: Agent_Conn repository for executing bulk insert.
-          type: Agent_Conn
+        - description: University query service for resolving university info by id.
+          type: IUniversityQueryService
           source: explicit
-        - description: Sequence service for allocating institutional evaluation keys.
+        - description: Sequence service for allocating report keys.
           type: ISysSequenceService
           source: explicit
+        - description: Unit of work provider for bulk persistence with commit/rollback semantics (created per execution).
+          type: IUnitOfWork
+          source: explicit
     - name: FrmInstituionalEvaluation.Execute
-      description: Orchestrates import pipeline from commands to bulk insert.
+      description: Orchestrates import pipeline from DTOs to bulk persistence.
       type: orchestration
       source: explicit
       inputs:
-        - description: Enumerable of CreateInstituionalEvaluationCommand.
-          type: collection<CreateInstituionalEvaluationCommand>
+        - description: Enumerable of InstituionalEvaluationDto.
+          type: collection<InstituionalEvaluationDto>
           source: explicit
       outputs:
         - description: None (side-effecting batch insert).
@@ -176,31 +138,35 @@ interface:
           source: explicit
 behavior:
   flows:
+    - name: Pre-validation
+      description: Reject null input rows and reject empty row collections before any persistence.
+      type: validation
+      source: explicit
     - name: Create evaluation row
-      description: Handler loads university by id, converts to UniversityInfo, constructs InstituionalEvaluation with provided cycle/item values, wraps into InstituionalEvaluationRows with index 0.
+      description: Resolve university by id, build InstituionalEvaluation with cycle/item values, wrap as InstituionalEvaluationRows; row index starts at 1 and increments per row.
       type: transformation
       source: explicit
     - name: Report accumulation
-      description: Report collects InstituionalEvaluationRows via AddDataRow; CreateNewRow helper constructs row and appends.
+      description: Report collects InstituionalEvaluationRows via AddDataRow with DataSource and TrxDate from the command.
       type: aggregation
       source: explicit
-    - name: Batch insert
-      description: Batch handler builds DataTable with institutional evaluation columns, fetches keys via sequence service sized to report row count, assigns per-row values, sets flags HAVE_DATA=Y and ACTIVE=N, transaction metadata, then executes bulk insert through Agent_Conn.
+    - name: Bulk persistence
+      description: Allocate report keys sized to row count; map row values to persistence columns; set version=1, HAVE_DATA=Y, ACTIVE=N, TRX metadata; commit on success and rollback on failure.
       type: persistence
       source: explicit
     - name: Form execution pipeline
-      description: Form creates InstituionalEvaluationReport with file name and sys date, iterates commands constructing rows through Create handler, adds to report, then invokes batch insert handler with Agent_Conn and sequence service.
+      description: Form creates command with DTOs, file name, and system datetime; invokes handler to persist results.
       type: orchestration
       source: explicit
 constraints:
   items:
     - name: Row validation
-      description: RowValidate returns empty, indicating no validation rules enforced in this component.
+      description: RowValidate returns empty, indicating no row-level validation rules enforced.
       type: none
       source: explicit
 usage:
   scenarios:
     - name: Import and persist institutional evaluations
-      description: Invoke FrmInstituionalEvaluation.Execute with parsed CreateInstituionalEvaluationCommand collection to build report rows and bulk insert to sird_institutional_evaluation table using generated keys and supplied cycle/item values.
+      description: Execute import with parsed DTOs to bulk persist sird_institutional_evaluation rows using generated keys and supplied cycle/item values.
       type: process
       source: explicit

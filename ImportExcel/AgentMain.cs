@@ -1,4 +1,5 @@
 ﻿using ImportExcel.Interface;
+using ImportExcel.Infrastructure.Abstractions;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.Registry;
@@ -15,12 +16,14 @@ namespace ImportExcel
         private IUniversityQueryService _universityQueryService;
         InputDataAction<STAT_STUDENT_STATISTICS> _frmStatStudentStatistics;
         private ISysSequenceService _sysSequence;
+        private Func<IUnitOfWork> _unitOfWorkFactory;
         public AgentMain()
         {
             _periodQueryService= UnityConfig.Container.Resolve<IPeriodQueryService>();
             _universityQueryService = UnityConfig.Container.Resolve<IUniversityQueryService>();
             _sysSequence = UnityConfig.Container.Resolve<ISysSequenceService>();
             _frmStatStudentStatistics = UnityConfig.Container.Resolve<InputDataAction<STAT_STUDENT_STATISTICS>>();
+            _unitOfWorkFactory = () => UnityConfig.Container.Resolve<IUnitOfWork>();
             InitializeComponent();
         }
 
@@ -34,7 +37,9 @@ namespace ImportExcel
             RptImportTime fr = new RptImportTime(
                 _periodQueryService,
                 _universityQueryService,
-                _frmStatStudentStatistics, _sysSequence)
+                _frmStatStudentStatistics,
+                _sysSequence,
+                _unitOfWorkFactory)
             {
                 strSumType = SumType
             };

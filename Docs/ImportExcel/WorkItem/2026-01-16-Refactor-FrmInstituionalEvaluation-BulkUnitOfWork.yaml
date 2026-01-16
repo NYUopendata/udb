@@ -1,0 +1,108 @@
+workItem:
+  id: Refactor-FrmInstituionalEvaluation-BulkUnitOfWork
+  title: Refactor FrmInstituionalEvaluation bulk persistence to Unit of Work
+  date: 2026-01-16
+  status: implemented
+  priority: medium
+  domain: Evaluation
+  estimatedEffort: 2-4 hours
+
+  specification: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/InstitutionEvaluation-spec.yaml
+
+  context:
+    problem: |
+      Institutional evaluation import relied on direct Agent_Conn bulk insert,
+      which bypassed unit-of-work boundaries and made bulk behavior harder to
+      test in isolation.
+
+    currentState:
+      file: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+      pattern: Direct bulk insert through Agent_Conn
+      testability: Limited (requires database and UI entry point)
+
+    targetState:
+      pattern: Unit of Work with report repository bulk persistence
+      testability: Integration tests using in-memory unit of work
+      transaction: Commit on success, rollback on failure
+
+  scope:
+    filesToModify:
+      - path: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Commands/ImportInstituionalEvaluationsHandler.cs
+        changes:
+          - Replace direct bulk insert with unit-of-work bulk persistence
+          - Keep validation and mapping behavior unchanged
+
+      - path: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+        changes:
+          - Inject unit-of-work factory and pass to handler
+
+      - path: ImportExcel/ReportProcessing/Processors/InstituionalEvaluationProcessor.cs
+        changes:
+          - Pass unit-of-work factory into the form
+
+      - path: ImportExcel/ReportProcessing/ReportProcessorConfiguration.cs
+        changes:
+          - Allow processor registration with unit-of-work factory
+
+      - path: ImportExcel/RptImportTime.cs
+        changes:
+          - Thread unit-of-work factory through processor registration
+
+      - path: ImportExcel/AgentMain.cs
+        changes:
+          - Resolve unit-of-work factory from DI container
+
+      - path: ImportExcel/Infrastructure/Data/SqlServer/SqlReportRepository.cs
+        changes:
+          - Align bulk copy batch size with legacy behavior
+
+    filesToCreate:
+      - path: ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj
+        purpose: Integration test project for ImportExcel (xUnit)
+
+      - path: ImportExcel.IntegrationTests/EvaluationTests/InstituionalEvaluationHandlerTests.cs
+        purpose: Validate bulk persistence using in-memory unit of work
+
+      - path: Docs/ImportExcel/CHANGELOG.md
+        purpose: Track ImportExcel changes
+
+  changes:
+    - Bulk persistence now goes through unit-of-work with commit/rollback semantics
+    - Institutional evaluation import is covered by in-memory integration tests
+    - Bulk copy batch size aligned to 5000 for parity with legacy behavior
+    - Processor pipeline updated to supply unit-of-work factory
+    - Specification aligned with current handler behavior and validation
+
+  definitionOfDone:
+    - [ ] Integration tests executed and passing
+    - [ ] Build completed without errors
+    - [ ] Checklist reviewed and updated
+    - [ ] Specification updated and reviewed
+    - [ ] PR created and reviewed
+
+  risks:
+    - risk: Performance variance due to transactional bulk insert
+      probability: Low
+      impact: Medium
+      mitigation: Verify large-file behavior and monitor timing
+
+    - risk: Processor registration skipped if unit-of-work factory not provided
+      probability: Low
+      impact: Medium
+      mitigation: Ensure DI wiring supplies unit-of-work factory in entry point
+
+  assignedTo: null
+  reviewer: null
+  estimatedCompletionDate: 2026-01-16
+  actualCompletionDate: 2026-01-16
+
+  references:
+    charter: CHARTER.md
+    principles: PRINCIPLES.md
+    implementationPrinciple: Implementation-principle.md
+    specification: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/InstitutionEvaluation-spec.yaml
+    referenceImplementation: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+
+  notes:
+    - Focused on InstitutionalEvaluation to keep change set contained
+    - Unit-of-work factory injected from AgentMain to avoid static dependencies
