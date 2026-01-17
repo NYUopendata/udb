@@ -18,6 +18,7 @@ jobs:
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel/ImportExcel.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
           msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
           msbuild ImportExcel.functionalTests/ImportExcel.FunctionalTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
           msbuild ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
@@ -26,6 +27,11 @@ jobs:
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild IP_Web.DataAccess.IP/IP_Web.DataAccess.IP.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Build ImportExcel
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel/ImportExcel.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
       - name: Build ImportExcel.UnitTests
         shell: pwsh
         run: |

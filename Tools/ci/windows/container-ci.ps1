@@ -56,11 +56,24 @@ if (-not (Test-Path $projectPath)) {
     throw "Project not found: $projectPath"
 }
 
+$importExcelProjectPath = Join-Path $repoRoot 'ImportExcel\ImportExcel.csproj'
+if (-not (Test-Path $importExcelProjectPath)) {
+    throw "Project not found: $importExcelProjectPath"
+}
+
 $solutionDir = $repoRoot + '\\'
 
 Write-Section "Build IP_Web.DataAccess.IP ($Configuration)"
 Invoke-ExternalCommand $msbuild @(
     $projectPath,
+    '/t:Build',
+    "/p:Configuration=$Configuration",
+    "/p:SolutionDir=$solutionDir"
+)
+
+Write-Section "Build ImportExcel ($Configuration)"
+Invoke-ExternalCommand $msbuild @(
+    $importExcelProjectPath,
     '/t:Build',
     "/p:Configuration=$Configuration",
     "/p:SolutionDir=$solutionDir"
