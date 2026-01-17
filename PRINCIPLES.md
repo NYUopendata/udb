@@ -31,6 +31,7 @@ These principles operationalize the organization's charter values (educational m
 - ✓ Run `dotnet build` and `dotnet test` before committing
 - ✓ If local build/tests are skipped with explicit user approval, require equivalent remote CI coverage on push/PR and document the exception in the commit message (include workflow name)
 - ✓ Fix all failing tests immediately
+- ✓ When CI fails, start a COE loop: capture evidence, iterate until fixed or escalate with a risk summary
 - ✓ Add tests for new business logic
 - ✗ Never disable tests without documented justification
 - ✗ Never commit code that doesn't compile

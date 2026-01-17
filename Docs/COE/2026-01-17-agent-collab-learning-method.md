@@ -25,6 +25,10 @@
 - 缺少關鍵證據或無法定位根因。
 - 無決策邊界，導致重複嘗試或無限循環。
 
+## Enforcement（強制執行）
+- CI 失敗即啟動 COE 流程，持續迭代直到修復或升級風險通知人為介入。
+- 未經人員明確決策不得停止或跳過 COE 流程。
+
 ## Learning Method（學習方法）
 1. 觀察問題與影響範圍，確認目標工作流。
 2. 收集證據（run ID、raw log、對應 commit/ref）。
@@ -92,3 +96,8 @@ stateDiagram-v2
 - 自動標記常見警告並指向既有解法或決策。
 - 自動產生 COE 模板與迭代紀錄摘要。
 - 自動檢核中斷狀態，提示人/agent 下一步決策。
+
+## 相關文件
+- [README.md](README.md)
+- [coe-agent-general-process.md](coe-agent-general-process.md)
+- [2026-01-17-windows-tests-loop-models.md](2026-01-17-windows-tests-loop-models.md)

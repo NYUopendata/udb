@@ -128,8 +128,22 @@ flowchart TD
   L --> B
 ```
 
+## Case Mapping (this incident)
+- ConfigUpdated: updated windows-tests workflow and local CI parity scripts.
+- Dispatched/Running: workflow_dispatch run ids 21087093796 and 21087279516.
+- Failed -> EvidenceCaptured: raw log downloaded to Docs/COE/raw.log.
+- Fixing: added missing project reference, fixed out parameter capture, aligned restore steps.
+- WarningReview: System.Runtime.CompilerServices.Unsafe warning accepted as known warning.
+- Succeeded: workflow_dispatch run id 21087279516 passed.
+
 ## Reflection (three iterations)
 - Iteration 1: dispatch ran on an older commit SHA; missing SHA verification slowed triage.
 - Iteration 2: failure was due to out parameter capture; fix applied and validated.
 - Iteration 3: build passed with a remaining assembly warning; decision required to fix now vs accept as known warning.
 - Action: enforce raw log capture and SHA verification before deciding fixes; always review warnings on success.
+
+## Related Docs
+- [README.md](README.md)
+- [coe-agent-general-process.md](coe-agent-general-process.md)
+- [2026-01-17-agent-collab-learning-method.md](2026-01-17-agent-collab-learning-method.md)
+- [2026-01-17-windows-tests-importexcel-integrationtests.md](2026-01-17-windows-tests-importexcel-integrationtests.md)

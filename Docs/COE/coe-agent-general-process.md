@@ -84,3 +84,9 @@ stateDiagram-v2
   Validating --> Investigating: failure persists
   Closed --> [*]
 ```
+
+## Related Docs
+- [README.md](README.md)
+- [2026-01-17-agent-collab-learning-method.md](2026-01-17-agent-collab-learning-method.md)
+- [2026-01-17-windows-tests-loop-models.md](2026-01-17-windows-tests-loop-models.md)
+- [2026-01-17-windows-tests-importexcel-integrationtests.md](2026-01-17-windows-tests-importexcel-integrationtests.md)

@@ -11,10 +11,10 @@
 - `ImportExcel.IntegrationTests` 建置錯誤: `CS0246` 找不到 `IP_Web` 命名空間（已修正）
 - `ImportExcel.IntegrationTests` 建置錯誤: `CS1628` out 參數被 lambda 捕捉（`InstituionalEvaluationHandlerTests.cs:131`）
 - 相關警告:
-  - `Dapper` 組件無法解析（`IP_Web.Service.ReportVerification`）
-  - `System.Threading.Tasks.Extensions` 版本衝突（IntegrationTests 依賴與 `ImportExcel` 輸出不同版本）
-  - raw.log 顯示 workflow 仍使用較舊 commit（`a95c24b50`），需確認 dispatch 指向最新 commit
-  - 修正後仍有警告：`System.Runtime.CompilerServices.Unsafe` 版本衝突（待決定是否處理）
+- `Dapper` 組件無法解析（`IP_Web.Service.ReportVerification`）
+- `System.Threading.Tasks.Extensions` 版本衝突（IntegrationTests 依賴與 `ImportExcel` 輸出不同版本）
+- raw.log 顯示 workflow 仍使用較舊 commit（`a95c24b50`），需確認 dispatch 指向最新 commit
+- 修正後仍有警告：`System.Runtime.CompilerServices.Unsafe` 版本衝突（已接受為已知警告，後續追蹤）
 
 ## 根因
 - `ImportExcel.IntegrationTests` 使用 `IP_Web.Service.System.Interface`，但專案未引用 `IP_Web.Service.System`，導致編譯時缺少命名空間。
@@ -37,6 +37,7 @@
 ## 驗證
 - workflow_dispatch run id: 21087093796（success）
 - workflow_dispatch run id: 21087279516（success，Dapper 與 System.Threading.Tasks.Extensions 警告已消失）
+- 警告處置：`System.Runtime.CompilerServices.Unsafe` 版本衝突已接受並納入後續追蹤
 
 ## 相關變更
 - `ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj`
