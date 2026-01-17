@@ -123,12 +123,13 @@ namespace ImportExcel.IntegrationTests.EvaluationTests
         {
             var universityQuery = Substitute.For<IUniversityQueryService>();
             var sysSequence = Substitute.For<ISysSequenceService>();
-            unitOfWork = new InMemoryUnitOfWork();
+            var localUnitOfWork = new InMemoryUnitOfWork();
+            unitOfWork = localUnitOfWork;
 
             return new ImportInstituionalEvaluationsHandler(
                 universityQuery,
                 sysSequence,
-                () => unitOfWork,
+                () => localUnitOfWork,
                 new InstituionalEvaluationImportSpecification());
         }
     }
