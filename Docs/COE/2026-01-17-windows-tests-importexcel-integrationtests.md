@@ -2,7 +2,7 @@
 
 日期: 2026-01-17
 範圍: GitHub Actions `windows-tests`（push/workflow_dispatch）
-狀態: 已處理警告修正，待重新驗證 workflow_dispatch
+狀態: 已通過 workflow_dispatch 驗證（run id: 21087279516）
 
 ## 影響
 - Windows CI 建置失敗，阻斷 `ImportExcel.IntegrationTests` 的執行與後續合併流程
@@ -14,6 +14,7 @@
   - `Dapper` 組件無法解析（`IP_Web.Service.ReportVerification`）
   - `System.Threading.Tasks.Extensions` 版本衝突（IntegrationTests 依賴與 `ImportExcel` 輸出不同版本）
   - raw.log 顯示 workflow 仍使用較舊 commit（`a95c24b50`），需確認 dispatch 指向最新 commit
+  - 修正後仍有警告：`System.Runtime.CompilerServices.Unsafe` 版本衝突（待決定是否處理）
 
 ## 根因
 - `ImportExcel.IntegrationTests` 使用 `IP_Web.Service.System.Interface`，但專案未引用 `IP_Web.Service.System`，導致編譯時缺少命名空間。
@@ -34,8 +35,8 @@
 - 確保 dispatch 使用最新 commit（必要時重新觸發）。
 
 ## 驗證
-- 前次 workflow_dispatch run id: 21087093796（success）
-- 目前變更待重新驗證（warnings 修正）
+- workflow_dispatch run id: 21087093796（success）
+- workflow_dispatch run id: 21087279516（success，Dapper 與 System.Threading.Tasks.Extensions 警告已消失）
 
 ## 相關變更
 - `ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj`
