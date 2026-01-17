@@ -1,0 +1,137 @@
+skill_process_spec:
+  version: 1.0.0
+  id: refactor-skill-candidate
+  name: 重構候選流程（待實驗與補強）
+  scope: refactor_candidate
+  status_note:
+    - 待實驗與補強
+  goal:
+    - 行為合約不變
+    - 測試與驗收完整通過
+    - 程式碼易於擴充與可閱讀性提升
+  description:
+    - 用於評估與執行可轉為 skill 的重構流程
+    - 在不變更行為合約的前提下提升結構與可維護性
+  inputs:
+    - name: target_component
+      description: 目標元件或模組範圍
+      owner: Human
+    - name: current_contract
+      description: 現有行為合約與對外介面
+      owner: Human
+    - name: tests_and_specs
+      description: 現有測試、Spec、AC 資料
+      owner: Agent
+  expected_outputs:
+    - name: refactor_changes
+      description: 重構後的程式碼變更
+    - name: test_results
+      description: 測試結果與覆蓋補強紀錄
+    - name: spec_updates
+      description: Spec/AC 補強與根因更新
+  gates:
+    - id: gate-1
+      description: 目標元件具備測試專案、Spec、AC 支援
+      owner: Human
+    - id: gate-2
+      description: 行為合約確認且不可變更
+      owner: Human
+    - id: gate-3
+      description: 測試失敗時已完成 COE-fix exit flow
+      owner: Agent
+  decision_table:
+    - condition: 缺少測試專案或 Spec/AC
+      owner: Human
+      action: 停止重構並補齊基礎支援
+      next_state: Blocked
+      record: 缺口清單
+    - condition: 測試失敗
+      owner: Agent
+      action: 進入 COE-fix exit flow
+      next_state: CoeFixing
+      record: 根因與修復
+    - condition: COE 完成且根因已更新 Spec
+      owner: Agent
+      action: 重新進行重構
+      next_state: Refactoring
+      record: Spec 更新
+    - condition: AC 驗收失敗
+      owner: Human
+      action: 停止並回報
+      next_state: Failed
+      record: AC 失敗紀錄
+    - condition: 測試與 AC 通過
+      owner: Agent
+      action: 結案並補強測試
+      next_state: Succeeded
+      record: 測試補強紀錄
+  state_machine:
+    states:
+      - Scoping
+      - Blocked
+      - Refactoring
+      - Validating
+      - CoeFixing
+      - Failed
+      - Succeeded
+    transitions:
+      - from: Scoping
+        to: Blocked
+        trigger: 缺少基礎支援
+      - from: Scoping
+        to: Refactoring
+        trigger: Gate 完成
+      - from: Refactoring
+        to: Validating
+        trigger: 變更完成
+      - from: Validating
+        to: CoeFixing
+        trigger: 測試失敗
+      - from: CoeFixing
+        to: Refactoring
+        trigger: Spec 更新後
+      - from: Validating
+        to: Failed
+        trigger: AC 失敗
+      - from: Validating
+        to: Succeeded
+        trigger: 測試與 AC 通過
+  process:
+    - step: 1
+      description: 確認目標元件具備測試專案、Spec、AC
+      owner: Human
+      output: Gate-1 完成
+    - step: 2
+      description: 確認行為合約不可變更
+      owner: Human
+      output: Gate-2 完成
+    - step: 3
+      description: 執行重構並保持行為合約不變
+      owner: Agent
+      output: 重構變更
+    - step: 4
+      description: 執行測試與 AC 驗收
+      owner: Agent
+      output: 測試/驗收結果
+    - step: 5
+      description: 測試失敗時進入 COE-fix exit flow，更新 Spec 後重構
+      owner: Agent
+      output: COE 與 Spec 更新
+    - step: 6
+      description: 成功後補強測試並結案
+      owner: Agent
+      output: 測試補強紀錄
+  success:
+    - 測試通過且已補強測試
+    - AC 驗收通過
+  failure:
+    - 測試失敗
+    - AC 驗收失敗
+  forbidden:
+    - 更改結構或變更現有行為合約
+  exceptions:
+    - condition: 需變更行為合約或結構
+      required: 需操作者授權
+  references:
+    - path: Docs/Instructions/skill-candidates/README.md
+      description: skill 候選清單

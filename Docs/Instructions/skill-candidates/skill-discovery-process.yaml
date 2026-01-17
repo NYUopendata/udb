@@ -1,0 +1,124 @@
+skill_process_spec:
+  version: 1.0.0
+  id: skill-discovery-process
+  name: Skill 發掘流程
+  scope: skill_discovery
+  goal:
+    - 協助 agent 自動辨識固定互動模式或流程
+    - 擷取具邊界、條件與狀態判斷的行為
+    - 將可重用流程記錄為 skill 候選
+  description:
+    - 適用於長期或重複的操作流程與對話模式
+    - 聚焦於可規則化、可驗證、且具決策與狀態的互動
+  inputs:
+    - name: interaction_history
+      description: 近期互動紀錄與操作序列
+      owner: Agent
+    - name: repetition_threshold
+      description: 判定固定模式的次數或頻率門檻
+      owner: Human
+    - name: boundary_constraints
+      description: 邊界條件與不可違反限制
+      owner: Human
+    - name: decision_points
+      description: 主要決策點與分支條件
+      owner: Agent
+  expected_outputs:
+    - name: pattern_summary
+      description: 固定模式摘要（步驟、條件、狀態）
+    - name: skill_candidate
+      description: YAML 格式的 skill 候選規格
+    - name: validation_notes
+      description: 驗證與風險說明
+  gates:
+    - id: gate-1
+      description: 確認固定模式達到門檻
+      owner: Agent
+    - id: gate-2
+      description: 邊界與禁止事項已定義
+      owner: Human
+    - id: gate-3
+      description: 決策點與狀態可明確描述
+      owner: Agent
+  decision_table:
+    - condition: 模式重複次數不足
+      owner: Agent
+      action: 暫不建議轉 skill
+      next_state: Monitoring
+      record: 重複次數
+    - condition: 決策點不清楚
+      owner: Agent
+      action: 需補充決策描述
+      next_state: Scoping
+      record: 缺口清單
+    - condition: 邊界不明確
+      owner: Human
+      action: 補上邊界條件
+      next_state: Scoping
+      record: 邊界補充
+    - condition: 模式穩定且可規則化
+      owner: Agent
+      action: 產出 skill 候選規格
+      next_state: Drafted
+      record: 候選檔案
+    - condition: 使用者同意
+      owner: Human
+      action: 納入 skill 候選清單
+      next_state: Accepted
+      record: 決策紀錄
+  state_machine:
+    states:
+      - Monitoring
+      - Scoping
+      - Drafted
+      - Accepted
+      - Rejected
+    transitions:
+      - from: Monitoring
+        to: Scoping
+        trigger: 達到重複門檻
+      - from: Scoping
+        to: Drafted
+        trigger: 邊界與決策完整
+      - from: Drafted
+        to: Accepted
+        trigger: 使用者同意
+      - from: Drafted
+        to: Rejected
+        trigger: 使用者拒絕
+  process:
+    - step: 1
+      description: 分析互動歷程並判斷重複模式
+      owner: Agent
+      output: 模式摘要
+    - step: 2
+      description: 標註邊界、條件與狀態判斷
+      owner: Agent
+      output: 決策與狀態清單
+    - step: 3
+      description: 取得使用者補充或確認
+      owner: Human
+      output: 補充資訊
+    - step: 4
+      description: 產出 skill 候選規格
+      owner: Agent
+      output: YAML 候選文件
+    - step: 5
+      description: 取得使用者決策並更新清單
+      owner: Human
+      output: 決策紀錄
+  success:
+    - 固定模式被完整描述並轉為 YAML 候選
+    - 邊界與決策點明確可驗證
+  failure:
+    - 模式不穩定或重複不足
+    - 無法界定邊界或決策點
+  forbidden:
+    - 未經使用者同意即列為正式 skill
+    - 無邊界條件即導出候選
+  exceptions:
+    - condition: 緊急情況需先記錄
+      required: 需使用者補充確認
+  references:
+    - path: Docs/Instructions/skill-candidates/README.md
+      description: skill 候選清單

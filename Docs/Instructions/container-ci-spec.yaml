@@ -1,0 +1,103 @@
+ci_script_spec:
+  version: 1.2.0
+  scope: local_container_ci
+  reference_workflows:
+    - .github/workflows/windows-tests.yml
+
+  目標:
+    - 提供可重現的容器化本地 CI
+    - 與對應 CI 工作流程的建置與測試行為一致
+    - 支援不同目標平台 profile 以便跨環境實作
+
+  輸入:
+    - name: target_profile
+      description: 目標平台設定檔名稱，用於指定 OS/執行階段/工具鏈需求
+      default: project-default
+    - name: configuration
+      description: 建置組態（例如 Debug/Release）
+      default: Debug
+    - name: image_tag
+      description: 容器映像標籤（由實作者定義）
+    - name: skip_image_build
+      description: 是否略過映像建置
+    - name: repo_mount_path
+      description: 容器內掛載的專案根目錄路徑
+    - name: build_targets
+      description: 建置目標清單
+    - name: test_targets
+      description: 測試目標清單
+
+  target_profiles:
+    - name: windows-net48
+      os: windows
+      container_mode: windows
+      runtime: .NET Framework 4.8
+      build_tools: MSBuild
+      test_tools: VSTest
+      package_restore:
+        - 支援 packages.config 還原
+    - name: linux-dotnet
+      os: linux
+      container_mode: linux
+      runtime: dotnet-sdk
+      build_tools: dotnet-sdk
+      test_tools: dotnet-test-runner
+      package_restore:
+        - 支援套件還原（專案定義）
+
+  功能:
+    - 準備或取得目標平台的容器映像與必要工具
+    - 將專案掛載進容器並設定工作目錄
+    - 在容器內執行相依套件還原（含對應格式）
+    - 在容器內建置指定專案與目標
+    - 在容器內執行指定測試集合
+    - 提供可配置參數（組態、映像標籤、略過映像建置）
+    - 於每個主要步驟輸出清楚的日誌與結束碼
+
+  流程:
+    - 階段1_環境與映像準備:
+        目的: 確保目標平台容器可用且具備工具鏈
+        行為:
+          - 驗證主機支援目標平台（OS/容器模式）
+          - 建置或取得目標平台容器映像
+          - 驗證必要工具可用
+    - 階段2_掛載與工作目錄設定:
+        目的: 讓容器能存取專案內容
+        行為:
+          - 將專案根目錄掛載到容器路徑
+          - 設定容器工作目錄為專案根目錄
+    - 階段3_建置:
+        目的: 驗證關鍵專案可成功建置
+        行為:
+          - 執行相依套件還原
+          - 使用目標工具鏈建置指定專案與目標
+          - 採用可配置組態
+    - 階段4_測試:
+        目的: 驗證指定測試集合可成功執行
+        行為:
+          - 使用目標測試工具執行指定測試集合
+          - 產出測試結果檔案或可追溯紀錄
+
+  成功:
+    - 容器映像可用且容器可正常啟動
+    - 建置步驟完成且返回成功狀態
+    - 測試步驟完成且返回成功狀態
+    - 日誌可清楚辨識每個階段的開始/結束與結果
+
+  失敗:
+    - 目標平台不被主機支援或容器模式不符
+    - 容器映像無法建置或啟動
+    - 建置失敗或測試未通過
+    - 關鍵檔案或專案路徑不存在
+    - 相依套件還原失敗
+
+  禁止:
+    - 不得在規格中包含任何語言或工具的具體指令格式
+    - 不得內嵌認證資訊、機密或個人資料
+    - 不得要求互動式輸入或人工介入
+    - 不得任意變更或刪除來源檔案
+
+  限制:
+    - 需符合 target_profile 的 OS/容器模式/工具鏈需求
+    - 若需套件還原，需可存取對應套件來源
+    - 測試與建置目標需與對應 CI 工作流程保持一致

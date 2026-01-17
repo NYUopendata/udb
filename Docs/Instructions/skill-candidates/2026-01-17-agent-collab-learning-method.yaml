@@ -1,0 +1,175 @@
+skill_process_spec:
+  version: 1.0.0
+  id: agent-collab-learning-method-2026-01-17
+  name: Agent 協作學習方法與邊界
+  scope: refactor_to_ci_recovery
+  goal:
+    - 讓 CI 穩定可重現並可追溯修復過程
+    - 形成可泛化的學習方法與決策模型
+    - 明確人與 agent 的責任與中斷處置
+  description:
+    - 用於重構後 CI 失敗的協作與修復循環
+    - 強調證據、決策、與自動化改善
+  inputs:
+    - name: refactor_changes
+      description: 變更內容與範圍
+      owner: Human
+    - name: ci_run_info
+      description: CI run 與 raw log
+      owner: Agent
+    - name: risk_tolerance
+      description: 風險接受度與停止條件
+      owner: Human
+  expected_outputs:
+    - name: coe_records
+      description: COE 紀錄（根因、解法、預防）
+    - name: decision_models
+      description: Decision table 與 state machine
+    - name: automation_notes
+      description: 自動化改進方向
+  gates:
+    - id: gate-1
+      description: 影響範圍與成功/失敗定義確認
+      owner: Human
+    - id: gate-2
+      description: 證據已蒐集並可追溯
+      owner: Agent
+    - id: gate-3
+      description: 修復或升級決策已確認
+      owner: Human
+  decision_table:
+    - condition: 需求或範圍不清
+      owner: Human
+      action: 釐清目標與邊界
+      next_state: Scoping
+      record: 決策紀錄
+    - condition: CI 失敗且有 raw log
+      owner: Agent
+      action: 分類根因並提出修復
+      next_state: Fixing
+      record: 根因與方案
+    - condition: CI 成功但有警告
+      owner: Human+Agent
+      action: 決定修復或接受
+      next_state: WarningReview
+      record: 決策與追蹤
+    - condition: 連續失敗超過上限
+      owner: Human
+      action: 升級或暫停
+      next_state: Escalated
+      record: 升級紀錄
+    - condition: 發生中斷
+      owner: Human+Agent
+      action: 暫停、摘要、重啟
+      next_state: WaitingHuman
+      record: 中斷紀錄
+    - condition: 政策或風險變更
+      owner: Human
+      action: 更新規範與門檻
+      next_state: Scoping
+      record: 政策紀錄
+  state_machine:
+    states:
+      - Scoping
+      - EvidenceCaptured
+      - Fixing
+      - RetestPending
+      - Validating
+      - WarningReview
+      - WaitingHuman
+      - Closed
+      - Escalated
+    transitions:
+      - from: Scoping
+        to: EvidenceCaptured
+        trigger: scope confirmed
+      - from: EvidenceCaptured
+        to: Fixing
+        trigger: deterministic failure
+      - from: EvidenceCaptured
+        to: RetestPending
+        trigger: infra or flake
+      - from: Fixing
+        to: Validating
+        trigger: changes applied
+      - from: RetestPending
+        to: Validating
+        trigger: rerun requested
+      - from: Validating
+        to: WarningReview
+        trigger: success with warnings
+      - from: WarningReview
+        to: Closed
+        trigger: warning accepted
+      - from: WarningReview
+        to: Fixing
+        trigger: warning needs fix
+      - from: Validating
+        to: Closed
+        trigger: success
+      - from: Validating
+        to: EvidenceCaptured
+        trigger: failure persists
+      - from: Scoping
+        to: WaitingHuman
+        trigger: interrupt
+      - from: WaitingHuman
+        to: Scoping
+        trigger: decision provided
+  process:
+    - step: 1
+      description: 確認目標工作流與成功/失敗定義
+      owner: Human
+      output: 範圍與目標
+    - step: 2
+      description: 蒐集證據並驗證版本一致性
+      owner: Agent
+      output: 證據包
+    - step: 3
+      description: 分類失敗類型並選擇行動
+      owner: Human+Agent
+      output: 行動決策
+    - step: 4
+      description: 修復或重試並驗證
+      owner: Agent
+      output: 驗證結果
+    - step: 5
+      description: 成功後審視警告並做決策
+      owner: Human+Agent
+      output: 警告決策
+    - step: 6
+      description: 更新 COE 並反思可自動化項目
+      owner: Agent
+      output: COE 與改進摘要
+  success:
+    - CI 穩定通過且證據完整
+    - 決策模型與 COE 已更新
+    - 人/agent 邊界清楚可執行
+  failure:
+    - CI 無法復原且無升級決策
+    - 缺乏證據或決策紀錄
+    - 無上限重試導致循環
+  forbidden:
+    - 未經人員決策即停止 COE 迴圈
+    - 無證據下進行修復
+    - 忽略中斷狀態
+  exceptions:
+    - condition: 需跳過部分流程
+      required: 人員明確核准並記錄風險
+  extensions:
+    - name: Enforcement
+      items:
+        - CI 失敗即啟動 COE 流程直到修復或升級
+        - 未經人員明確決策不得停止流程
+    - name: 人與 Agent 邊界
+      items:
+        - 人員負責範圍/風險/停止條件
+        - Agent 負責證據蒐集與修復執行
+    - name: Automation
+      items:
+        - 自動擷取 run 資訊與 raw log
+        - 自動比對 commit/ref
+        - 自動標記常見警告並指向解法
+  references:
+    - path: Docs/COE/2026-01-17-agent-collab-learning-method.md
+      description: 原始學習方法文件
