@@ -29,6 +29,7 @@ These principles operationalize the organization's charter values (educational m
 **Code that breaks the build or fails tests cannot be committed.**
 
 - ✓ Run `dotnet build` and `dotnet test` before committing
+- ✓ If local build/tests are skipped with explicit user approval, require equivalent remote CI coverage on push/PR and document the exception in the commit message (include workflow name)
 - ✓ Fix all failing tests immediately
 - ✓ Add tests for new business logic
 - ✗ Never disable tests without documented justification

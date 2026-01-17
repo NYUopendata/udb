@@ -2,7 +2,6 @@ name: windows-tests
 
 on:
   workflow_dispatch:
-  pull_request:
   push:
 
 jobs:
@@ -20,17 +19,29 @@ jobs:
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
+          msbuild ImportExcel.functionalTests/ImportExcel.FunctionalTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
+          msbuild ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
       - name: Build IP_Web.DataAccess.IP
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild IP_Web.DataAccess.IP/IP_Web.DataAccess.IP.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
-      - name: Build
+      - name: Build ImportExcel.UnitTests
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
-      - name: Run ImportExcel.UnitTests (vstest.console.exe)
+      - name: Build ImportExcel.FunctionalTests
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.functionalTests/ImportExcel.FunctionalTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Build ImportExcel.IntegrationTests
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Run ImportExcel tests (vstest.console.exe)
         shell: pwsh
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -42,4 +53,10 @@ jobs:
           if (-not (Test-Path $vstest)) {
             throw "vstest.console.exe not found at $vstest"
           }
-          & $vstest "ImportExcel.UnitTests\bin\Debug\ImportExcel.UnitTests.dll"
+          $configuration = $env:CONFIGURATION
+          $unitTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.UnitTests\bin\$configuration\ImportExcel.UnitTests.dll"
+          $functionalTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.functionalTests\bin\$configuration\ImportExcel.FunctionalTests.dll"
+          $integrationTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.IntegrationTests\bin\$configuration\ImportExcel.IntegrationTests.dll"
+          & $vstest $unitTestDll
+          & $vstest $functionalTestDll
+          & $vstest $integrationTestDll

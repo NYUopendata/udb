@@ -1,0 +1,64 @@
+ci_script_spec:
+  version: 1.0.0
+  scope: local_windows_container_ci
+  reference_workflow: .github/workflows/windows-tests.yml
+
+  目標:
+    - 在 Windows 容器中執行 .NET Framework 4.8 專案的本地 CI
+    - 與既有 Windows CI 工作流程的建置與測試行為一致
+    - 可由不同腳本語言實作且維持可重現性
+
+  功能:
+    - 準備或建置 Windows 容器映像，包含 .NET Framework 4.8 與 MSBuild/VSTest 能力
+    - 將本專案掛載進容器並設定工作目錄
+    - 在容器內建置指定專案（至少包含 IP_Web.DataAccess.IP）
+    - 在容器內執行指定測試集合（ImportExcel.UnitTests、ImportExcel.FunctionalTests、ImportExcel.IntegrationTests）
+    - 提供可配置參數（例如組態 Debug/Release、映像標籤、是否略過映像建置）
+    - 於每個主要步驟輸出清楚的日誌與結束碼
+
+  流程:
+    - 階段1_環境與映像準備:
+        目的: 確保可用的 Windows 容器映像與必要工具
+        行為:
+          - 驗證執行環境為 Windows 且已啟用 Windows containers
+          - 建置或取得指定的 Windows 容器映像
+    - 階段2_掛載與工作目錄設定:
+        目的: 讓容器能存取本專案內容
+        行為:
+          - 將專案根目錄掛載到容器路徑
+          - 設定容器工作目錄為專案根目錄
+    - 階段3_建置:
+        目的: 驗證關鍵專案可成功建置
+        行為:
+          - 執行 MSBuild 建置指定專案
+          - 採用可配置的組態（Debug/Release）
+    - 階段4_測試:
+        目的: 驗證指定測試集合可成功執行
+        行為:
+          - 使用 VSTest 執行指定測試集合的測試 DLL
+          - 產出測試結果檔案或可追溯的執行紀錄
+
+  成功:
+    - 容器映像可用且容器可正常啟動
+    - 建置步驟完成且返回成功狀態
+    - 測試步驟完成且返回成功狀態
+    - 日誌可清楚辨識每個階段的開始/結束與結果
+
+  失敗:
+    - 執行環境非 Windows 或未啟用 Windows containers
+    - 容器映像無法建置或啟動
+    - MSBuild 建置失敗
+    - VSTest 執行失敗或測試未通過
+    - 關鍵檔案或專案路徑不存在
+
+  禁止:
+    - 不得在規格中包含任何語言或工具的具體指令格式
+    - 不得內嵌認證資訊、機密或個人資料
+    - 不得要求互動式輸入或人工介入
+    - 不得任意變更或刪除來源檔案
+
+  限制:
+    - 僅適用於 Windows 主機與 Windows 容器模式
+    - 需可取得 .NET Framework 4.8 與 MSBuild/VSTest 相關工具
+    - 若需套件還原，需可存取對應套件來源
+    - 測試與建置目標需與既有 CI 工作流程保持一致

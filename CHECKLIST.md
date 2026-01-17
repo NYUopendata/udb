@@ -19,6 +19,7 @@
 
 - [ ] **Code compiles** - Run `dotnet build` successfully
 - [ ] **All tests pass** - Run `dotnet test` with zero failures
+- [ ] **Remote CI coverage confirmed** - If local build/tests are skipped with approval, ensure an equivalent remote CI workflow runs on push/PR
 - [ ] **No disabled tests** - Tests are enabled (or documented if disabled)
 - [ ] **Files read before editing** - Used Read tool before Edit/Write
 - [ ] **Layer boundaries respected** - No data access in presentation layer, no UI in domain
@@ -81,6 +82,7 @@ If any checklist item is ✗ (no):
 2. **Get user approval** if exception required:
    - State which checklist item(s) violated
    - Explain why exception necessary
+   - Confirm equivalent remote CI coverage on push/PR (document workflow name)
    - Document exception in commit message
 3. **Mark in commit message**: Add `[CHECKLIST-EXCEPTION: reason]` to message
 
