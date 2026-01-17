@@ -14,6 +14,7 @@ Purpose: document the feedback loop used to stabilize CI after workflow changes
 - Decide rerun vs fix; set retry limits to avoid infinite loops.
 - Record each iteration in COE (cause, action, evidence).
 - Record root cause and solution summary for reuse.
+- If success with warnings, triage warnings and decide fix vs accept; record decision and follow-up.
 - Sync local CI scripts/specs with workflow changes.
 - Verify exception policy: local tests skipped only with remote CI coverage.
 - Close the loop on success (update status and next steps).
@@ -28,7 +29,8 @@ Purpose: document the feedback loop used to stabilize CI after workflow changes
 7. If infra/flake and retry budget remains, rerun without code changes.
 8. If code/config/dependency, apply fixes, update COE (root cause + solution), commit, push.
 9. Repeat from step 3 until success or escalation threshold is reached.
-10. On success, record evidence and summarize reusable fix patterns.
+10. If success with warnings, triage and decide fix vs accept; if fix needed, loop back.
+11. On success, record evidence and summarize reusable fix patterns.
 
 ## Decision Table
 
@@ -43,6 +45,7 @@ Purpose: document the feedback loop used to stabilize CI after workflow changes
 | Run status = failure, infra/flake | Rerun if retries remain | RetestPending | Record retry |
 | Run status = failure, dependency restore | Add restore step and push | Fixing | Record dependency fix |
 | Run status = failure, build or test | Fix code/config and push | Fixing | Record root cause + solution |
+| Run status = success with warnings | Review warnings; fix now or accept | WarningReview | Record warning decision |
 | Retry limit exceeded | Escalate to user | Escalated | Record escalation |
 
 ## State Machine
@@ -56,6 +59,7 @@ States:
 - EvidenceCaptured
 - Fixing
 - RetestPending
+- WarningReview
 - Succeeded
 - Escalated
 
@@ -65,11 +69,14 @@ Transitions:
 - Dispatched -> Running: run started
 - Running -> Succeeded: run passes
 - Running -> Failed: run fails
+- Running -> WarningReview: run passes with warnings
 - Failed -> EvidenceCaptured: raw log downloaded
 - EvidenceCaptured -> RetestPending: infra/flake and retries remain
 - EvidenceCaptured -> Fixing: root cause requires changes
 - Fixing -> ConfigUpdated: fixes committed and pushed
 - RetestPending -> Dispatched: rerun requested
+- WarningReview -> Fixing: warning requires change
+- WarningReview -> Succeeded: warning accepted or tracked
 - Failed -> Escalated: retries exhausted or unknown failure
 
 ```mermaid
@@ -80,11 +87,14 @@ stateDiagram-v2
   Dispatched --> Running: run started
   Running --> Succeeded: run passes
   Running --> Failed: run fails
+  Running --> WarningReview: run passes with warnings
   Failed --> EvidenceCaptured: raw log downloaded
   EvidenceCaptured --> RetestPending: infra/flake, retry budget
   EvidenceCaptured --> Fixing: root cause requires change
   Fixing --> ConfigUpdated: fixes pushed
   RetestPending --> Dispatched: rerun requested
+  WarningReview --> Fixing: fix warning
+  WarningReview --> Succeeded: accept warning
   Failed --> Escalated: retry limit or unknown
   Escalated --> [*]
   Succeeded --> [*]
@@ -95,9 +105,10 @@ stateDiagram-v2
 2. Push changes and note expected commit SHA.
 3. Dispatch the workflow for the branch.
 4. Track the run, capture run ID, and download raw log.
-5. If success, finalize and document.
+5. If success, review warnings and decide fix vs accept.
 6. If failure, classify and decide rerun or fix.
 7. Apply fixes and repeat until success or escalation.
+8. If warnings are accepted, document decision and close.
 
 ```mermaid
 flowchart TD
@@ -105,16 +116,20 @@ flowchart TD
   B --> C[Dispatch workflow]
   C --> D[Track run and download raw log]
   D --> E{Run success?}
-  E -->|Yes| F[Document evidence and close]
-  E -->|No| G[Classify root cause]
-  G --> H{Infra or flake?}
-  H -->|Yes| I[Rerun within retry budget]
-  H -->|No| J[Fix code/config/dependency]
-  I --> C
-  J --> B
+  E -->|Yes| F[Review warnings]
+  F --> G{Warnings need fix?}
+  G -->|Yes| L[Fix code/config/dependency]
+  G -->|No| H[Document evidence and close]
+  E -->|No| I[Classify root cause]
+  I --> J{Infra or flake?}
+  J -->|Yes| K[Rerun within retry budget]
+  J -->|No| L[Fix code/config/dependency]
+  K --> C
+  L --> B
 ```
 
-## Reflection (two iterations)
+## Reflection (three iterations)
 - Iteration 1: dispatch ran on an older commit SHA; missing SHA verification slowed triage.
 - Iteration 2: failure was due to out parameter capture; fix applied and validated.
-- Action: enforce raw log capture and SHA verification before deciding fixes.
+- Iteration 3: build passed with a remaining assembly warning; decision required to fix now vs accept as known warning.
+- Action: enforce raw log capture and SHA verification before deciding fixes; always review warnings on success.

@@ -12,6 +12,7 @@ Purpose: provide a reusable process for incident response and CI stabilization.
 - COE record with evidence, root cause, and actions
 - Root cause and solution summary for reuse
 - Decision table, state machine, and workflow models (when a loop is involved)
+- Warning triage decision and follow-up (when CI passes with warnings)
 
 ## Process
 1. Detect and scope the incident.
@@ -23,8 +24,9 @@ Purpose: provide a reusable process for incident response and CI stabilization.
    - Fix code/config/dependency (deterministic failure)
 6. Apply fixes with minimal risk and follow existing patterns.
 7. Validate via remote CI; loop until success or escalation threshold.
-8. Document findings, root cause, and solution for reuse in COE.
-9. Close the incident and communicate next steps.
+8. If success with warnings, triage warnings and decide fix vs accept; record the decision.
+9. Document findings, root cause, and solution for reuse in COE.
+10. Close the incident and communicate next steps.
 
 ## Guardrails
 - Security and data integrity take priority over speed.
@@ -32,6 +34,7 @@ Purpose: provide a reusable process for incident response and CI stabilization.
 - Avoid infinite retries; define a retry cap and escalation path.
 - Always store raw logs locally for evidence.
 - Keep documentation implementation-agnostic (no code or commands).
+- Review warnings on success; accept only with documented rationale and follow-up.
 
 ## Escalation Criteria
 - Repeat failures beyond retry cap.
@@ -41,6 +44,7 @@ Purpose: provide a reusable process for incident response and CI stabilization.
 ## Completion Criteria
 - CI passes for the target workflow.
 - COE updated with evidence, fix, prevention steps, and reusable solution summary.
+- Any remaining warnings are documented with a decision and follow-up.
 - Stakeholders informed of resolution and remaining risks.
 
 ## Process Diagram (Mermaid)
@@ -56,7 +60,10 @@ flowchart TD
   F --> H[Validate via CI]
   G --> H
   H --> I{Success?}
-  I -->|Yes| J[Document and close]
+  I -->|Yes| J[Review warnings]
+  J --> K{Warnings need fix?}
+  K -->|Yes| G
+  K -->|No| L[Document and close]
   I -->|No| D
 ```
 
@@ -70,6 +77,9 @@ stateDiagram-v2
   EvidenceCaptured --> RetestPending: infra or flake
   Fixing --> Validating: changes applied
   RetestPending --> Validating: rerun requested
+  Validating --> WarningReview: success with warnings
+  WarningReview --> Closed: warning accepted
+  WarningReview --> Investigating: warning needs fix
   Validating --> Closed: success
   Validating --> Investigating: failure persists
   Closed --> [*]
