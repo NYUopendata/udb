@@ -2,7 +2,7 @@
 
 日期: 2026-01-17
 範圍: GitHub Actions `windows-tests`（push/workflow_dispatch）
-狀態: 已通過 workflow_dispatch 驗證（run id: 21087093796）
+狀態: 已處理警告修正，待重新驗證 workflow_dispatch
 
 ## 影響
 - Windows CI 建置失敗，阻斷 `ImportExcel.IntegrationTests` 的執行與後續合併流程
@@ -24,6 +24,8 @@
 ## 處置
 - 新增 `ImportExcel.IntegrationTests` 對 `IP_Web.Service.System` 的 `ProjectReference`，修正 `CS0246`。
 - 以區域變數取代 `out` 參數捕捉，修正 `CS1628`。
+- 在 workflow 與本地 CI 加入 NuGet restore，確保 packages.config 相依可還原。
+- 為 `ImportExcel.IntegrationTests` 加入 `System.Threading.Tasks.Extensions` 版本對齊。
 
 ## 後續預防
 - 確認 `windows-tests` 在含 packages.config 的專案上可完整還原相依（若需，補上 NuGet 還原步驟）。
@@ -32,8 +34,8 @@
 - 確保 dispatch 使用最新 commit（必要時重新觸發）。
 
 ## 驗證
-- workflow_dispatch run id: 21087093796（success）
-- 目標分支: refactor/instituional-evaluation-uow
+- 前次 workflow_dispatch run id: 21087093796（success）
+- 目前變更待重新驗證（warnings 修正）
 
 ## 相關變更
 - `ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj`

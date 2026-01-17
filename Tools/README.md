@@ -65,7 +65,7 @@
 
 - 建置 Windows 容器（`Tools/ci/windows/Dockerfile`）
 - 將 repo 掛載至容器 `C:\repo`
-- 於容器內建置 `IP_Web.DataAccess.IP` 與 `ImportExcel`，並執行 `ImportExcel.UnitTests`、`ImportExcel.FunctionalTests`、`ImportExcel.IntegrationTests`
+- 於容器內還原套件、建置 `IP_Web.DataAccess.IP` 與 `ImportExcel`，並執行 `ImportExcel.UnitTests`、`ImportExcel.FunctionalTests`、`ImportExcel.IntegrationTests`
 
 ## 覆蓋率產生（ImportExcel Functional / Unit）
 

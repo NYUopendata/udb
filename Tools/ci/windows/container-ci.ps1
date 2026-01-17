@@ -51,6 +51,11 @@ if (-not $msbuild) {
     throw "MSBuild.exe not found under '$installationPath'."
 }
 
+$nugetExe = Join-Path $repoRoot '.nuget\NuGet.exe'
+if (-not (Test-Path $nugetExe)) {
+    throw "NuGet.exe not found: $nugetExe"
+}
+
 $projectPath = Join-Path $repoRoot 'IP_Web.DataAccess.IP\IP_Web.DataAccess.IP.csproj'
 if (-not (Test-Path $projectPath)) {
     throw "Project not found: $projectPath"
@@ -62,6 +67,14 @@ if (-not (Test-Path $importExcelProjectPath)) {
 }
 
 $solutionDir = $repoRoot + '\\'
+
+Write-Section "Restore NuGet packages"
+Invoke-ExternalCommand $nugetExe @(
+    'restore',
+    (Join-Path $repoRoot 'IP_Web.sln'),
+    '-NonInteractive',
+    '-SolutionDirectory', $repoRoot
+)
 
 Write-Section "Build IP_Web.DataAccess.IP ($Configuration)"
 Invoke-ExternalCommand $msbuild @(

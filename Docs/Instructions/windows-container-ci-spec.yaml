@@ -11,6 +11,7 @@ ci_script_spec:
   功能:
     - 準備或建置 Windows 容器映像，包含 .NET Framework 4.8 與 MSBuild/VSTest 能力
     - 將本專案掛載進容器並設定工作目錄
+    - 在容器內執行相依套件還原（含 packages.config）
     - 在容器內建置指定專案（至少包含 IP_Web.DataAccess.IP 與 ImportExcel）
     - 在容器內執行指定測試集合（ImportExcel.UnitTests、ImportExcel.FunctionalTests、ImportExcel.IntegrationTests）
     - 提供可配置參數（例如組態 Debug/Release、映像標籤、是否略過映像建置）
@@ -30,6 +31,7 @@ ci_script_spec:
     - 階段3_建置:
         目的: 驗證關鍵專案可成功建置
         行為:
+          - 執行相依套件還原
           - 執行 MSBuild 建置指定專案（至少包含 IP_Web.DataAccess.IP 與 ImportExcel）
           - 採用可配置的組態（Debug/Release）
     - 階段4_測試:
