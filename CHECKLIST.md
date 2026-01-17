@@ -44,6 +44,7 @@
 - [ ] **Public APIs documented** - XML doc comments for public methods
 - [ ] **Complex logic explained** - Comments explain "why" for non-obvious code
 - [ ] **Architecture docs updated** - CLAUDE.md updated if architectural changes made
+- [ ] **Governance docs reviewed** - If CHARTER/PRINCIPLES/Implementation-principle changed, ADR created, overlap check recorded, PR review planned
 - [ ] **Commit message clear** - Descriptive message following format guidelines
 
 ## Verification Questions (Ask Before Committing)

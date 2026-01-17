@@ -1007,6 +1007,7 @@ using (var heipContext = ContextManager.GetObjectContext(DataAccessContext.DataA
 - ✓ Use specialized tools (Read/Edit/Write) over bash for file operations
 - ✓ Run builds and tests before committing
 - ✓ Start the COE loop on CI failure; continue until success or escalation with risk summary
+- ✓ Governance docs changes (CHARTER/PRINCIPLES/Implementation-principle) require ADR proposal, overlap check, and PR review
 - ✓ Follow existing code patterns
 - ✓ Respect layer boundaries
 - ✓ Validate inputs and outputs
