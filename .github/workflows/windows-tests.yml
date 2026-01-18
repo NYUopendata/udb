@@ -71,6 +71,12 @@ jobs:
           $unitTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.UnitTests\bin\$configuration\ImportExcel.UnitTests.dll"
           $functionalTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.functionalTests\bin\$configuration\ImportExcel.FunctionalTests.dll"
           $integrationTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.IntegrationTests\bin\$configuration\ImportExcel.IntegrationTests.dll"
-          & $vstest $unitTestDll
-          & $vstest $functionalTestDll
-          & $vstest $integrationTestDll
+          function Invoke-VsTest($testDll) {
+            & $vstest $testDll
+            if ($LASTEXITCODE -ne 0) {
+              throw "vstest failed for $testDll with exit code $LASTEXITCODE"
+            }
+          }
+          Invoke-VsTest $unitTestDll
+          Invoke-VsTest $functionalTestDll
+          Invoke-VsTest $integrationTestDll
