@@ -105,7 +105,7 @@ namespace ImportExcel.OpenDataInputModel.Evaluation.Commands
                 dr["cycle_seq"] = data.Row.Cycle.Seq;
                 dr["data_source"] = report.DataSource.Id;
                 dr["university_key"] = data.Row.University.Key;
-                dr["name"] = data.Row.Name;
+                dr["name"] = data.Row.University.Name;
                 dr["category"] = data.Row.Item.Name;
                 dr["value"] = data.Row.Item.Value;
                 dr["HAVE_DATA"] = Public.YN.Y.ToString();
