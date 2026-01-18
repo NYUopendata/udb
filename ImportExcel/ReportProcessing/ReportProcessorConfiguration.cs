@@ -151,11 +151,11 @@ namespace ImportExcel.ReportProcessing
                 factory.Register("ACCOUNTING_BALANCE_OF_PAYMENTS", () =>
                     new AccountingBalanceOfPaymentsProcessor(period, university, sysSequence));
 
-                if (unitOfWorkFactory != null)
-                {
-                    factory.Register("InstituionalEvaluation", () =>
-                        new InstituionalEvaluationProcessor(period, university, sysSequence, unitOfWorkFactory));
-                }
+                if (unitOfWorkFactory == null)
+                    throw new InvalidOperationException("unitOfWorkFactory is required to register InstituionalEvaluation processor.");
+
+                factory.Register("InstituionalEvaluation", () =>
+                    new InstituionalEvaluationProcessor(period, university, sysSequence, unitOfWorkFactory));
             }
 
             // Special processor with InputDataAction dependency
