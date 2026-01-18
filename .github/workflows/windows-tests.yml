@@ -1,8 +1,13 @@
-name: windows-tests
+name: ImportExcel-tests
 
 on:
   workflow_dispatch:
   push:
+    paths:
+      - "ImportExcel/**"
+      - "ImportExcel.UnitTests/**"
+      - "ImportExcel.functionalTests/**"
+      - "ImportExcel.IntegrationTests/**"
 
 jobs:
   importexcel-unit-tests:
