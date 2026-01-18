@@ -47,9 +47,14 @@
     <Compile Include="BulkComponentTests\BulkOperationRunnerFunctionalTests.cs" />
     <Compile Include="BulkComponentTests\SqlBulkComponentLocalDbFunctionalTests.cs" />
     <Compile Include="CharaectorTests\ValidateToolTests.cs" />
+    <Compile Include="EvaluationTests\InstituionalEvaluationAppServiceTests.cs" />
     <Compile Include="ParserTests\ExcelToCommandParserServiceTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TeacherTests\FullTimeTeacherArrearsHandlerTests.cs" />
+    <Compile Include="..\ImportExcel.UnitTests\Infrastructure\InMemory\InMemoryBulkRepository.cs" Link="Infrastructure\InMemory\InMemoryBulkRepository.cs" />
+    <Compile Include="..\ImportExcel.UnitTests\Infrastructure\InMemory\InMemoryDataWriter.cs" Link="Infrastructure\InMemory\InMemoryDataWriter.cs" />
+    <Compile Include="..\ImportExcel.UnitTests\Infrastructure\InMemory\InMemoryUnitOfWork.cs" Link="Infrastructure\InMemory\InMemoryUnitOfWork.cs" />
+    <Compile Include="..\ImportExcel.UnitTests\Infrastructure\InMemory\InMemoryUnitOfWorkState.cs" Link="Infrastructure\InMemory\InMemoryUnitOfWorkState.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="xunit">
@@ -69,6 +74,10 @@
     <ProjectReference Include="..\ImportExcel\ImportExcel.csproj">
       <Project>{693bf86d-6eb2-4681-b3bb-81bd24ecaa56}</Project>
       <Name>ImportExcel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IP_Web.Service.System\IP_Web.Service.System.csproj">
+      <Project>{4746898B-E2AA-4486-906E-239C4017E4C0}</Project>
+      <Name>IP_Web.Service.System</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
