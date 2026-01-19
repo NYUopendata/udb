@@ -45,6 +45,7 @@ ImportExcel/
 ### YAML Specification (v1.1.0)
 
 **Location:** `Docs/ImportExcel/Domain/Services/ExcelToCommandParserService.yaml`
+**Status:** Planned/target path for the YAML spec as part of the ImportExcel documentation migration. Update this note once the file is created or relocated.
 
 ```yaml
 domain_service:
