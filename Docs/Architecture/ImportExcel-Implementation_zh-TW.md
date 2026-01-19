@@ -16,8 +16,7 @@ ImportExcel/
 ├── OpenDataInputModel/
 │   ├── Shared/Services/
 │   │   ├── ExcelToCommandParserService.cs      # 核心解析器
-│   │   ├── IExcelToCommandParser.cs             # 解析器介面
-│   │   └── ExcelToCommandParserService.yaml     # YAML 規格
+│   │   └── IExcelToCommandParser.cs            # 解析器介面
 │   ├── Student/                                  # 學生領域匯入
 │   │   ├── SirdStudySituation/
 │   │   ├── DepartmentRegistrationRate/
@@ -45,7 +44,7 @@ ImportExcel/
 
 ### YAML 規格 (v1.1.0)
 
-**位置：** `ImportExcel/OpenDataInputModel/Shared/Services/ExcelToCommandParserService.yaml`
+**位置：** `Docs/ImportExcel/Domain/Services/ExcelToCommandParserService.yaml`
 
 ```yaml
 domain_service:
