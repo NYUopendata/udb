@@ -44,7 +44,7 @@ ImportExcel/
 
 ### YAML 規格 (v1.1.0)
 
-**位置：** `Docs/ImportExcel/Domain/Services/ExcelToCommandParserService.yaml`
+**目標路徑：** `Docs/ImportExcel/Domain/Services/ExcelToCommandParserService.yaml`（若此檔案尚未建立，以下區段即為目前權威規格；請在匯出獨立 YAML 時使用此路徑）
 
 ```yaml
 domain_service:
