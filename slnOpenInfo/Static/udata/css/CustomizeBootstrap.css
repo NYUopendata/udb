@@ -20,7 +20,10 @@
   padding-left: 650px !important;
 }
 
-.panel-info > .panel-heading {
+.border-info {
+    border-color: #bce8f1 !important;
+}
+.border-info > .card-header {
     color: #31708f !important;
     background-color: #d9edf7 !important;
     border-color: #bce8f1 !important;

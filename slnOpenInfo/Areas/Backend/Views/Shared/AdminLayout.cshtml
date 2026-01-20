@@ -32,7 +32,7 @@
 
                 <!-- Sidebar toggle button-->
                 <a class="glyphicon glyphicon-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
-                data-toggle="push-menu" role="button">
+                data-bs-toggle="push-menu" role="button">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -47,7 +47,7 @@
                         @Html.Partial("_LoginPartial")
                         <!-- Control Sidebar Toggle Button -->
                         @* <li>
-                            <a href="#" data-toggle="control-sidebar"><i class="glyphicon glyphicon-cog"></i></a>
+                            <a href="#" data-bs-toggle="control-sidebar"><i class="glyphicon glyphicon-cog"></i></a>
                         </li> *@
                     </ul>
                 </div>
@@ -118,8 +118,8 @@
         <aside class="control-sidebar control-sidebar-dark">
             <!-- Create the tabs -->
             <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-                <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="glyphicon glyphicon-home"></i></a></li>
-                <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="glyphicon glyphicon-cog"></i></a></li>
+                <li><a href="#control-sidebar-home-tab" data-bs-toggle="tab"><i class="glyphicon glyphicon-home"></i></a></li>
+                <li><a href="#control-sidebar-settings-tab" data-bs-toggle="tab"><i class="glyphicon glyphicon-cog"></i></a></li>
             </ul>
             <!-- Tab panes -->
             <div class="tab-content">
@@ -337,7 +337,7 @@
             }
         });
     </script>
-    <script src="~/Static/udata/css/adminBootstrap/Js/adminlte.min.js"></script>
+    <script src="~/Static/udata/css/adminBootstrap/Js/adminlte.js"></script>
     @RenderSection("scripts", required: false)
 </body>
 </html>

@@ -113,9 +113,9 @@
     <script type="text/javascript">
         $("button").click(function () {
             var $btn = $(this);
-            $btn.button('loading');
+            bsButton.setLoading($btn);
             setTimeout(function () {
-                $btn.button('reset');
+                bsButton.reset($btn);
             }, 2000);
         });
 
@@ -136,10 +136,10 @@
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
-                                        backdrop: true,
-                                        keyboard: true}, 'show');
-                                    $("#EditFormModal").on('hidden.bs.modal', function () {
+                                        bsModal.show('#EditFormModal', {
+                                            backdrop: true,
+                                            keyboard: true
+                                        });
                                         $("#EditFormModalDialog").removeAttr("style").hide();
 
                                     });

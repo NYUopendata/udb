@@ -123,7 +123,7 @@
                                     @Html.DisplayFor(modelItem => item.D_8_COUNT)
                                 </td>
                                 <td headers="@sWCAG_Current @sWCAG_CurrentDescription" class="text-left">
-                                    <a href="javascript:return false;" title="全校招生特色說明" data-toggle="popover" data-trigger="hover" data-content="@Html.DisplayFor(modelItem => item.D_9_COUNT)">特色說明</a>
+                                    <a href="javascript:return false;" title="全校招生特色說明" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="@Html.DisplayFor(modelItem => item.D_9_COUNT)">特色說明</a>
                                 </td>
                             </tr>
                         }
@@ -145,7 +145,7 @@
 {
     <script>
         $(document).ready(function () {
-            $('[data-toggle="popover"]').popover({
+            bsPopover.init('[data-bs-toggle="popover"]', {
                 container: 'body'
             });
         });

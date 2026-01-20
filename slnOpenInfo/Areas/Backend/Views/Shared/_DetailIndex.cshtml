@@ -36,11 +36,10 @@
             e.preventDefault();
             $("#EditFormModalDialog").show();
             $('#EditFormModalContent').load(this.href, function () {
-                $('#EditFormModal').modal({
+                bsModal.show('#EditFormModal', {
                     backdrop: true,
-                    keyboard: true,
-
-                }, 'show');
+                    keyboard: true
+                });
 
                 $("#EditFormModal").on('hidden.bs.modal', function () {
                     $("#EditFormModalDialog").removeAttr("style").hide();
@@ -63,9 +62,8 @@
         function bindForm(dialog) {
             var messageUrl;
             $('form', dialog).submit(function () {
-                $(".btn btn-primary").click(function () {
-                    var $btn = $(this);
-                    $btn.button('作業中');
+                $('.btn.btn-primary').click(function () {
+                    bsButton.setLoading(this, '作業中');
                 });
             $.ajax({
                 url: this.action,
@@ -85,7 +83,7 @@
 
                         }
                         else {
-                            $('#EditFormModal').modal('hide');
+                            bsModal.hide('#EditFormModal');
                             $('#' + result.target).load(result.url);
                         }
                     } else {

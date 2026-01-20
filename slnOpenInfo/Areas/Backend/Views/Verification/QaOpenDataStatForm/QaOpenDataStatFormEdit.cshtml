@@ -24,12 +24,12 @@
         string jsonParameter = JsonConvert.SerializeObject(Param);
     }
     <ul class="nav nav-tabs">
-        <li class="active"><a data-toggle="tab" href="#Sum">填寫檢核結果</a></li>
-        <li><a data-toggle="tab" href="#Detail">明細資料</a></li>
+        <li class="active"><a data-bs-toggle="tab" href="#Sum">填寫檢核結果</a></li>
+        <li><a data-bs-toggle="tab" href="#Detail">明細資料</a></li>
     </ul>
 
     <div class="tab-content">
-        <div id="Sum" class="tab-pane fade in active">
+        <div id="Sum" class="tab-pane fade show active">
 
             <div class="panel-group">
                 <div class="panel panel-default margin">
@@ -113,7 +113,7 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <button type="button" class="close" data-bs-dismiss="modal">&times;</button>
                     <h4 class="modal-title">提醒！</h4>
                 </div>
                 <div class="modal-body">
@@ -226,7 +226,7 @@
 
          //匯出
     function ExportFile(exportType) {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
         
         var exportUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Export';
         //alert('Export 完整路徑: ' + window.location.protocol + '//' + window.location.host + exportUrl);
@@ -241,7 +241,7 @@
             traditional: true,
             async: true,
             success: function (data) {
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 
                 //檢查是否有錯誤
                 if (data.success === false || !data.handle || !data.fileName) {
@@ -252,7 +252,7 @@
                 //執行下載
                 if (data.handle && data.fileName) {
                     if (data.fileResult == false)
-                        $('#ExportNoData').modal('show');
+                        bsModal.show('#ExportNoData');
                     //use window.location.href for redirect to download action for download the file
                     var downloadUrl = "/Backend/" + "@Model.Entity.REPORT_ID" + "/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     //alert('Download 完整路徑: ' + window.location.protocol + '//' + window.location.host + downloadUrl);
@@ -260,8 +260,8 @@
                 }
             },
             error: function (jqXHR, exception) {
-                $('#DataProcessModal').modal('hide');
-                $('#ErrorData').modal('show');
+                bsModal.hide('#DataProcessModal');
+                bsModal.show('#ErrorData');
             }
         });
     }

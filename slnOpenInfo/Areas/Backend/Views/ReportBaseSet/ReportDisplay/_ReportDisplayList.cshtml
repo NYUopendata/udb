@@ -106,14 +106,14 @@
                     url: '@Url.Action("ClearCache", "ReportDisplay", new { area = "Backend" })',
                     type: 'POST',
                     success: function (htmlVal) {
-                        $('#DataProcessModal').modal('hide');
+                        bsModal.hide('#DataProcessModal');
                         if (htmlVal.messageUrl != null) {
                             $("#EditFormModalDialog").show();
                             $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                $('#EditFormModal').modal({
+                                bsModal.show('#EditFormModal', {
                                     backdrop: true,
                                     keyboard: true
-                                }, 'show');
+                                });
                                 $("#EditFormModal").on('hidden.bs.modal', function () {
                                     $("#EditFormModalDialog").removeAttr("style").hide();
                                 });

@@ -53,7 +53,7 @@
             }
             <div class="dropdown">
                 每頁筆數：
-                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                     @PageSize
                     <span class="caret"></span>
                 </button>
@@ -267,7 +267,7 @@
 
     document.getElementById("commit").addEventListener("click", function (e) {
         e.preventDefault()
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
         e.target.disabled = true;
         $.ajax({
             url: "/Backend/QaOpenDataStatForm/Commit",
@@ -278,14 +278,14 @@
             async: true,
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 if (htmlVal.messageUrl != null) {
                     $("#EditFormModalDialog").show();
                     $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                        $('#EditFormModal').modal({
+                        bsModal.show('#EditFormModal', {
                             backdrop: true,
                             keyboard: true
-                        }, 'show');
+                        });
                         $("#EditFormModal").on('hidden.bs.modal', function () {
                             $("#EditFormModalDialog").removeAttr("style").hide();
                         });

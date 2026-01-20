@@ -90,10 +90,10 @@
             //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
 
             $('#EditFormModalContent').load(this.href, function () {
-                $('#EditFormModal').modal({
+                bsModal.show('#EditFormModal', {
                     /*backdrop: 'static',*/
                     keyboard: true
-                }, 'show');
+                });
                 bindForm(this);
             });
             return false;
@@ -108,7 +108,7 @@
                 data: $(this).serialize(),
                 success: function (result) {
                     if (result.success) {
-                        $('#EditFormModal').modal('hide');
+                        bsModal.hide('#EditFormModal');
                         $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
                     } else {
                         $('#EditFormModalContent').html(result);

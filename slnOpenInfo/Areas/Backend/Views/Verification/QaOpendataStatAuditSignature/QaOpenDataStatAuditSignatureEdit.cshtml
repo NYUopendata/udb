@@ -27,10 +27,10 @@
             @using (Html.BeginForm())
             {
                 <ul class="nav nav-tabs">
-                    <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
+                    <li class="active"><a data-bs-toggle="tab" href="#home">@Model.FormName</a></li>
                 </ul>
                 <div class="tab-content">
-                    <div id="home" class="tab-pane fade in active">
+                    <div id="home" class="tab-pane fade show active">
                         <div class="panel-body">
                             @Html.AntiForgeryToken()
                             <div class="form-horizontal">
@@ -134,13 +134,13 @@
     @Scripts.Render("~/bundles/jqueryval")
     <script>
         function showPleaseWait() {
-            var pleaseWait = $('#pleaseWaitDialog');
-            pleaseWait.modal('show');
+            var pleaseWait = '#pleaseWaitDialog';
+            bsModal.show(pleaseWait);
         }
 
         function hidePleaseWait() {
-            var pleaseWait = $('#pleaseWaitDialog');
-            pleaseWait.modal('hide');
+            var pleaseWait = '#pleaseWaitDialog';
+            bsModal.hide(pleaseWait);
         }
 
         function SaveFileData(fileid,filename,filepath)

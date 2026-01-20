@@ -163,13 +163,12 @@
        }
 
     $("button").click(function() {
-        var $btn = $(this);
-        $btn.button('處理中...');
+        bsButton.setLoading(this, '處理中...');
 
     });
 
         function SendMail(UserId) {
-            var $btn = $( ".btn btn-success" );
+            var $btn = $('.btn.btn-success');
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {UserId: UserId},
@@ -179,15 +178,15 @@
                     async: true,
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                         //$("#EditFormModalDialog").attr("style", "display:none");
@@ -204,7 +203,7 @@
         }
 
         function SendAlarmNotify(UserId) {
-            var $btn = $( ".btn btn-danger" );
+            var $btn = $('.btn.btn-danger');
                 $.ajax({
                     url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
                     data: { UserId: UserId},
@@ -214,15 +213,15 @@
                     async: true,
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                     });
@@ -240,7 +239,7 @@
 
         function PermissionReset(UserId) {
             var form = $('#__AjaxAntiForgeryForm');
-            var $btn = $(".btn btn-success");
+            var $btn = $('.btn.btn-success');
                     $.ajax({
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
                         data: { UserId: UserId},
@@ -250,15 +249,15 @@
                         async: true,
                         success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                     });

@@ -129,7 +129,7 @@
 
         $("#quick_validate").click(function() {
         var $btn = $(this);
-        $btn.button('loading');
+        bsButton.setLoading($btn);
     });
 
     function AjaxCorrect(qcTeacherKey, page) {
@@ -146,7 +146,7 @@
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
+                        bsButton.reset($btn);
                         //setTimeout(function () {
                         //    $btn.button('reset');
                         //}, 100);
@@ -171,7 +171,7 @@
                         //置換<div >裡的文字
                         $('#token').val(htmlVal.token);
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
+                        bsButton.reset($btn);
                     }
                 });
         }

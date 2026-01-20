@@ -113,7 +113,7 @@
 
     $("button").click(function() {
         var $btn = $(this);
-        $btn.button('loading');
+        bsButton.setLoading($btn);
 
     });
 
@@ -134,7 +134,7 @@
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
+                        bsButton.reset($btn);
                         //setTimeout(function () {
                         //    $btn.button('reset');
                         //}, 100);

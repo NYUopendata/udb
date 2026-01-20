@@ -15,12 +15,12 @@
         <div class="panel-body">
 
             <ul class="nav nav-tabs">
-                <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
-                <li id="tabReportDisplayContact"><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdlist" href="#menu1">表冊聯絡窗口</a></li>
-                <li id="tabReportOperator"><a class="tbs" data-toggle="tab" aria-expanded="true" data-info="stdaddedit" href="#menu2">表冊作業人員</a></li>
+                <li class="active"><a data-bs-toggle="tab" href="#home">@Model.FormName</a></li>
+                <li id="tabReportDisplayContact"><a class="tbs" data-bs-toggle="tab" aria-expanded="true" data-info="stdlist" href="#menu1">表冊聯絡窗口</a></li>
+                <li id="tabReportOperator"><a class="tbs" data-bs-toggle="tab" aria-expanded="true" data-info="stdaddedit" href="#menu2">表冊作業人員</a></li>
             </ul>
             <div class="tab-content">
-                <div id="home" class="tab-pane fade in active">
+                <div id="home" class="tab-pane fade show active">
                     @using (Html.BeginForm())
                     {
                         <div class="panel-body">

@@ -151,7 +151,7 @@
 
     $("#QueryData").click(function (event) {
         event.preventDefault(); /* prevent form submiting here */
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
             $.ajax({
             type: "POST",
             url: '@Url.Action("Filter", Model.ControllerName)',
@@ -164,7 +164,7 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 }
                 ,
                 error: function (request, textStatus, errorThrown) {
@@ -175,11 +175,11 @@
 
     //各表冊資料查詢鈕(放大鏡的圖示)
     function QueryData() {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
     }
     //匯出
     function ExportFile(exportType) {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
         event.preventDefault();
         $.ajax({
             url: '@Url.Action("Export", Model.ControllerName)',
@@ -191,7 +191,7 @@
             traditional: true,
             async: true,
             success: function (data) {
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 
                 //檢查是否有錯誤
                 if (data.success === false || !data.handle || !data.fileName) {
@@ -202,15 +202,15 @@
                 //執行下載
                 if (data.handle && data.fileName) {
                     if (data.fileResult == false)
-                        $('#ExportNoData').modal('show');
+                        bsModal.show('#ExportNoData');
                     //use window.location.href for redirect to download action for download the file
                     window.location.href = "@Url.RouteUrl(new
                                        { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                 }
             },
             error: function (jqXHR, exception) {
-                $('#DataProcessModal').modal('hide');
-                $('#ErrorData').modal('show');
+                bsModal.hide('#DataProcessModal');
+                bsModal.show('#ErrorData');
             }
         });
     }

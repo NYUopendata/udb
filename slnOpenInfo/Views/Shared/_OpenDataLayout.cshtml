@@ -18,14 +18,14 @@
     <title>@ViewBag.Title</title>
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
     <link href="~/Static/udata/css/Query.css" type="text/css" rel="stylesheet">
-    @*自訂的css樣式表*@
-    <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
-
+    
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
+    @*自訂的css樣式表*@
+    <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-J106S0H5JQ"></script>
@@ -299,6 +299,7 @@
         }
     </script>
     <script src="../static/public/js/Scripts/stop_notice.js"></script>
+    <script src="../Static/udata/js/Scripts/bootstrap.bundle.min.js"></script>   
 </body>
 
 </html>

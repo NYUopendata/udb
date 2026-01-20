@@ -139,24 +139,24 @@
             <div class="bordered-tab-contents">
                 <ul id="Query_Tab" class="nav nav-tabs">
                     <li id="Student" class="active">
-                        <a data-toggle="pill" href="#Student_List">學生類</a>
+                        <a data-bs-toggle="pill" href="#Student_List">學生類</a>
                     </li>
 
                     <li id="Teacher" >
-                        <a data-toggle="pill" href="#Teacher_List">教職類</a>
+                        <a data-bs-toggle="pill" href="#Teacher_List">教職類</a>
                     </li>
 
                     <li id="School">
-                        <a data-toggle="pill" href="#School_List">校務類</a>
+                        <a data-bs-toggle="pill" href="#School_List">校務類</a>
                     </li>
 
                     <li id="Finance">
-                        <a data-toggle="pill" href="#Finance_List">財務類</a>
+                        <a data-bs-toggle="pill" href="#Finance_List">財務類</a>
                     </li>
                 </ul>
 
                 <div class="tab-content">
-                    <div id="Student_List" class="tab-pane fade in active">
+                    <div id="Student_List" class="tab-pane fade show active">
                         <table class="table table-striped">
 
                             @*學生類titile*@
@@ -1575,8 +1575,9 @@
             $('#Head_Title').text("教育部大專校院校務資訊公開- 資料下載");
             
             //切換Tab時,
-            $(".nav-tabs a").click(function () {
-                $(this).tab('show');
+            $(".nav-tabs a").on('click', function (event) {
+                event.preventDefault();
+                bsTab.show(this);
                 //當Tab改變,改變HideRptType Lable值
                 $("#HideRptType").val($(this).text());
             });

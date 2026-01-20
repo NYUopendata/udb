@@ -218,7 +218,7 @@
     }
         //匯出
         function ExportFile(exportType) {
-            $('#DataProcessModal').modal('show');
+            bsModal.show('#DataProcessModal');
             event.preventDefault();
             $.ajax({
                 url: '@Url.Action("Export", Model.ControllerName,new { FileType="xlsx" })',
@@ -230,7 +230,7 @@
                 traditional: true,
                 async: true,
                 success: function (data) {
-                    $('#DataProcessModal').modal('hide');
+                    bsModal.hide('#DataProcessModal');
                     
                     //檢查是否有錯誤
                     if (data.success === false || !data.handle || !data.fileName) {
@@ -245,8 +245,8 @@
                 },
 
                 error: function (jqXHR, exception) {
-                    $('#DataProcessModal').modal('hide');
-                    $('#ErrorData').modal('show');
+                    bsModal.hide('#DataProcessModal');
+                    bsModal.show('#ErrorData');
                 }
             });
         }
