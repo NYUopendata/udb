@@ -13,77 +13,79 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁</a>
+            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁</a>
         </div>
     </div>
 
     <article>
-        <div class="container table-responsive">
+        <div class="container">
             <div id="pContent" class="cleanBoth">
                 <div class="h20"></div>
                 <section id="pBQbox">
 
-                    <div class="cataArea qBox">
+                    <div class="card border-0 cataArea qBox">
                         <div class="top"></div>
-                        <div class="cnt">
+                        <div class="card-body cnt">
                             <h3>@Model.BUILD_TYPE  @Model.UNIVERSITY_TYPE</h3>
 
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th class="kiketable-th">設立別</th>
-                                        <th class="kiketable-th">學校類別</th>
-                                        <th class="kiketable-th">學校名稱</th>
-                                    </tr>
-                                </thead>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="kiketable-th">設立別</th>
+                                            <th class="kiketable-th">學校類別</th>
+                                            <th class="kiketable-th">學校名稱</th>
+                                        </tr>
+                                    </thead>
 
-                                <tbody>
+                                    <tbody>
 
-                                    @if (Model.GetUniversityMtlList.Count() > 0)
-                                    {
-                                        foreach (var item in Model.GetUniversityMtlList)
+                                        @if (Model.GetUniversityMtlList.Count() > 0)
                                         {
-                                            <tr>
-                                                <td>
-                                                    @{if (item.BUILD_TYPE == "Public")
-                                                        { <p>公立</p>}
-                                                        else
-                                                        { <p>私立</p>}
-                                                    }
-                                                </td>
-                                                <td>
-                                                    @{ switch (item.UNIVERSITY_TYPE)
-                                                        {
-                                                            case "Reg":
-                                                                <p>一般大學</p>
-                                                                break;
-                                                            case "Rel":
-                                                                <p>宗教研修學院</p>
-                                                                break;
-                                                            case "Tech":
-                                                                <p>技專校院</p>
-                                                                break;
+                                            foreach (var item in Model.GetUniversityMtlList)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @{if (item.BUILD_TYPE == "Public")
+                                                            { <p class="mb-0">公立</p>}
+                                                            else
+                                                            { <p class="mb-0">私立</p>}
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @{ switch (item.UNIVERSITY_TYPE)
+                                                            {
+                                                                case "Reg":
+                                                                    <p class="mb-0">一般大學</p>
+                                                                    break;
+                                                                case "Rel":
+                                                                    <p class="mb-0">宗教研修學院</p>
+                                                                    break;
+                                                                case "Tech":
+                                                                    <p class="mb-0">技專校院</p>
+                                                                    break;
                                                         }}
-                                                </td>
-                                                <td>
-                                                    @Html.ActionLink(@item.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
+                                                    </td>
+                                                    <td>
+                                                        @Html.ActionLink(@item.UNIVERSITY_CHT_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "University",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY,
                                                    UNIVERSITY_ID = item.STAT_UNIVERSITY_ID,
                                                    UNIVERSITY_NAME = item.UNIVERSITY_CHT_NAME,
                                                }, new { title = @item.UNIVERSITY_CHT_NAME })
-                                                </td>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="3" class="text-center">查無相關學校</td>
                                             </tr>
                                         }
-                                    }
-                                    else
-                                    {
-                                        <tr>
-                                            <td colspan="3" class="text-center">查無相關學校</td>
-                                        </tr>
-                                    }
-                                </tbody>
-                            </table>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                         <div class="bot"></div>
                     </div>

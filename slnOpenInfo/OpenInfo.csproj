@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0" DefaultTargets="Build">
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
   <Import Project="..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
@@ -778,6 +778,8 @@
     <Content Include="Static\udata\fonts\fontawesome-webfont.svg" />
     <Content Include="Static\udata\fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Static\udata\fonts\ionicons.svg" />
+    <Content Include="Static\udata\js\Scripts\bootstrap.bundle.js" />
+    <Content Include="Static\udata\js\Scripts\bootstrap.bundle.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.slim.js" />

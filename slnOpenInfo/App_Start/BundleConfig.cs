@@ -22,8 +22,7 @@ namespace OpenData
 
             ///OpenData資訊公開Bootstrap Css樣式
             bundles.Add(new StyleBundle("~/Content/bootstrap").Include(
-                 "~/Static/udata/css/bootstrap.css",
-                  "~/Static/udata/css/bootstrap-theme.min.css"
+                 "~/Static/udata/css/bootstrap.css"
                 ));
 
             ///OpenData資訊公開Css樣式
@@ -67,8 +66,6 @@ namespace OpenData
                       //2017/04/02
                       //必要CSS檔案如下
                       "~/Static/udata/css/bootstrap.css",                      //放在01_New_CSS資料夾,filter的搜尋放大鏡和(X)圖示無法顯示.  使用bootstrap.min.css modal背景黑色無法呈現
-                      "~/Static/udata/css/bootstrap-theme.min.css",
-
                       /*"~/Content/bootstrap-multiselect.css",*/         //[新版]下拉選單,新舊無法同時使用
                                                                          //"~/Content/jquery.multiselect.css",            //[舊版]下拉選單CSS  (速度較快,無過濾功能)
                       "~/Static/udata/css/font-awesome.min.css",              //放在01_New_CSS資料夾,會抓不到 font-awesome.min.css

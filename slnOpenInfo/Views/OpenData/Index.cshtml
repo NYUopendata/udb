@@ -13,20 +13,14 @@
     bool is_messges = Convert.ToBoolean(ConfigurationSettings.AppSettings["is_messges"]);
     string CurrentAcademicYear = ConfigurationSettings.AppSettings["CurrentAcademicYear"];
     bool default_rate_page = Convert.ToBoolean(ConfigurationSettings.AppSettings["default_rate_page"]);
-    string rate_active_tab = "";
-    string area_active_tab = "";
-
-
-    if (default_rate_page)
-    {
-        rate_active_tab = "in active";
-    }
-    else
-    {
-        area_active_tab = "in active";
-    }
+    string depTabActiveClass = default_rate_page ? string.Empty : "active";
+    string depPaneActiveClass = default_rate_page ? string.Empty : "show active";
+    string rateTabActiveClass = default_rate_page ? "active" : string.Empty;
+    string ratePaneActiveClass = default_rate_page ? "show active" : string.Empty;
 
 }
+
+<!-- TODO(BS5): 確認 Bootstrap Icons 已在共用版面載入 -->
 
 @section MainContent
 {
@@ -36,26 +30,33 @@
     }-->
 
     <script>
-        $(document).ready(function () {
-            $("#top_notice").modal();
+        document.addEventListener('DOMContentLoaded', function () {
+            var modalElement = document.getElementById('top_notice');
+            if (!modalElement) {
+                return;
+            }
+            if (typeof bootstrap === 'undefined' || !bootstrap.Modal) {
+                console.warn('Bootstrap 5 Modal 未載入，無法顯示 #top_notice');
+                return;
+            }
+            var modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modalInstance.show();
         });
-
     </script>
     @if (is_messges)
     {
-       <div class="modal fade" id="top_notice" role="dialog">
-            <div class="modal-dialog">
-                <!-- Modal content-->
+       <div class="modal fade" id="top_notice" tabindex="-1" aria-labelledby="top_notice_title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h2 class="modal-title"><font color="red"><b>重要通知</b></font></h2>
+                        <h2 class="modal-title text-danger fw-bold" id="top_notice_title">重要通知</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
                     </div>
                     <div class="modal-body">
-                        <p><h3>@AlertMessage</h3></p>
+                        <h3 class="mb-0">@AlertMessage</h3>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" onclick="cancel()" onkeypress="cancel()">關閉</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="cancel()" onkeypress="cancel()">關閉</button>
                     </div>
                 </div>
             </div>
@@ -68,23 +69,23 @@
 
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-info">
-                <div id="iSearch" class="panel-heading ">
-                    <p class="quick-search-style">
-                        <i class="glyphicon glyphicon-search"></i>快速搜尋
+            <div class="card border-info shadow-sm">
+                <div id="iSearch" class="card-header bg-info text-white py-2">
+                    <p class="quick-search-style mb-0">
+                        <i class="bi bi-search"></i>快速搜尋
 
                     </p>
                 </div>
-                <div class="panel-body">
-                    <div class="row">
+                <div class="card-body px-3 py-3">
+                    <div class="row gx-2 align-items-center">
                         @using (Html.BeginForm("QuickSearch", "OpenData", new { KeyWord = string.Empty }))
                         {
                             @Html.AntiForgeryToken()
                             <div class="col-sm-10">
                                 @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title = "KeyWord" })
                             </div>
-                            <div class="col-sm-2">
-                                <input type="submit" value="查詢" class="btn btn-default fs-1" />
+                            <div class="col-sm-2 d-grid">
+                                <input type="submit" value="查詢"  class="btn btn-secondary fs-1 w-100"/>
                             </div>
                         }
                     </div>
@@ -95,69 +96,42 @@
     <div class="row">
         <div class="col-md-12">
             @*TabPage*@
-            <div class="panel with-nav-tabs panel-info">
-                <div class="CustomizePanel-Heading">
+            <div class="card border-info shadow-sm">
+                <div class="CustomizePanel-Heading card-header">
 
-                    <ul id="Query_Tab" class="nav nav-tabs">
-                        <li class="Container_Brick">
-                            <a accesskey="C" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">
-                            :::
-                        </a>
+                    <ul id="Query_Tab" class="nav nav-tabs card-header-tabs" role="tablist">
+                        <li class="nav-item Container_Brick">
+                            <a accesskey="C" class="nav-link" href="#Container_Brick" id="Container_Brick" title="中央內容區塊">:::</a>
                         </li>
-                        @if (default_rate_page)
-                        {
-                            <li id="Dep">
-                                <a data-toggle="pill" href="#Dep_List" title="以領域查詢"><h2 class="index-tab-style">以領域查詢</h2></a>
-                            </li>
-                        }
-                        else
-                        {
-                            <li id="Dep" class="active">
-                                <a data-toggle="pill" href="#Dep_List" title="以領域查詢"><h2 class="index-tab-style">以領域查詢</h2></a>
-                            </li>
-                        }
-
-
-
-                        <li id="School">
-                            <a data-toggle="pill" href="#School_List" title="以學校設立別查詢"><h2 class="index-tab-style">以學校設立別查詢</h2></a>
+                        <li class="nav-item" id="Dep">
+                            <a class="nav-link @(depTabActiveClass)" data-bs-toggle="pill" href="#Dep_List" id="Dep_Tab" role="tab" aria-controls="Dep_List" aria-selected="@(depTabActiveClass == "active" ? "true" : "false")" title="以領域查詢">
+                                <h2 class="index-tab-style">以領域查詢</h2>
+                            </a>
+                        </li>
+                        <li class="nav-item" id="School">
+                            <a class="nav-link" data-bs-toggle="pill" href="#School_List" id="School_Tab" role="tab" aria-controls="School_List" aria-selected="false" title="以學校設立別查詢"><h2 class="index-tab-style">以學校設立別查詢</h2></a>
                         </li>
 
-                        <li id="Area">
-                            <a data-toggle="pill" href="#Area_List" title="以地區查詢"><h2 class="index-tab-style">以地區查詢</h2></a>
+                        <li class="nav-item" id="Area">
+                            <a class="nav-link" data-bs-toggle="pill" href="#Area_List" id="Area_Tab" role="tab" aria-controls="Area_List" aria-selected="false" title="以地區查詢"><h2 class="index-tab-style">以地區查詢</h2></a>
                         </li>
 
-                        <li id="Degree">
-                            <a data-toggle="pill" href="#Degree_List" title="以學位查詢"><h2 class="index-tab-style">以學位查詢</h2></a>
+                        <li class="nav-item" id="Degree">
+                            <a class="nav-link" data-bs-toggle="pill" href="#Degree_List" id="Degree_Tab" role="tab" aria-controls="Degree_List" aria-selected="false" title="以學位查詢"><h2 class="index-tab-style">以學位查詢</h2></a>
                         </li>
-                        @if (default_rate_page)
-                        {
-                            <li id="RegistrationRate" class="active">
-                                <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校(含境外生)新生註冊率">
-                                    <h2 class="index-tab-style">
-                                        @ViewBag.currentYear  學年度全校新生(含境外生)註冊率   <span class="glyphicon glyphicon-download-alt" style="color: #EA0000 "></span>
-                                    </h2>
-                                </a>
-                            </li>
-                        }
-                        else
-                        {
-                            <li id="RegistrationRate" >
-                                <a data-toggle="pill" href="#RegistrationRate_List" title="@ViewBag.currentYear 學年度全校(含境外生)新生註冊率">
-                                    <h2 class="index-tab-style">
-                                        @ViewBag.currentYear  學年度全校新生(含境外生)註冊率   <span class="glyphicon glyphicon-download-alt" style="color: #EA0000 "></span>
-                                    </h2>
-                                </a>
-                            </li>
-                        }
-
-
+                        <li class="nav-item" id="RegistrationRate">
+                            <a class="nav-link @(rateTabActiveClass)" data-bs-toggle="pill" href="#RegistrationRate_List" id="RegistrationRate_Tab" role="tab" aria-controls="RegistrationRate_List" aria-selected="@(rateTabActiveClass == "active" ? "true" : "false")" title="@ViewBag.currentYear 學年度全校(含境外生)新生註冊率">
+                                <h2 class="index-tab-style">
+                                        @ViewBag.currentYear  學年度全校新生(含境外生)註冊率   <i class="bi bi-download" style="color: #EA0000"></i>
+                                </h2>
+                            </a>
+                        </li>
                     </ul>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <div class="tab-content">
                       
-                        <div id="Dep_List" class="tab-pane fade @area_active_tab">
+                        <div id="Dep_List" class="tab-pane fade @depPaneActiveClass" role="tabpanel" aria-labelledby="Dep_Tab">
                             <div class="table-responsive">
                                 <section id="pBQ">
                                     <p class="dep-style">領域</p>
@@ -192,9 +166,9 @@
                                                                             , new
                                                                             {
                                                                                 title = displine.CHT_NAME,
-                                                                                data_toggle = "popover",
-                                                                                data_trigger = "hover",
-                                                                                data_content = displine.COMMENT,
+                                                                                data_bs_toggle = "popover",
+                                                                                data_bs_trigger = "hover",
+                                                                                data_bs_content = displine.COMMENT,
                                                                             }
                                                                         )
                                                                     }
@@ -593,7 +567,7 @@
                             </div>
                         </div>
 
-                        <div id="RegistrationRate_List" class="tab-pane fade @rate_active_tab">
+                        <div id="RegistrationRate_List" class="tab-pane fade @ratePaneActiveClass" role="tabpanel" aria-labelledby="RegistrationRate_Tab">
                             <div class="row">
                                 <p class="col-md-9 ml-3">
                                     資料說明：<br />
@@ -604,9 +578,9 @@
                                 </p>
                                 <p class="col-md-3 ml-3">
                                     <div class="FilterDownLoad">
-                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.xlsx" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.xlsx</a>
-                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.ods"  class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.ods</a>
-                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.csv"  class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>.csv</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.xlsx" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.xlsx</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.ods"  class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.ods</a>
+                                        <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.csv"  class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.csv</a>
                                     </div>
 
                                 </p>
@@ -797,6 +771,7 @@
 {
     <script type="text/javascript" src="../Static/udata/js/Scripts/TreeGridJS/jquery.treegrid.js"></script>
     <script type="text/javascript" src="../Static/udata/js/Scripts/TreeGridJS/jquery.treegrid.bootstrap3.js"></script>
+    <!-- TODO(BS5): TreeGrid 外掛仍使用 bootstrap3 版本，需評估替換或自訂樣式 -->
     <script type="text/javascript">
         $(document).ready(function () {
             $('#schooltree').treegrid();
@@ -806,32 +781,43 @@
             $('#PrivateRegTreeNode').treegrid('collapse');
             $('#PrivateTechTreeNode').treegrid('collapse');
             $('#PrivateRelTreeNode').treegrid('collapse');
-            $('[data-toggle="popover"]').popover({ container: 'body' });
+            if (typeof bootstrap !== 'undefined' && bootstrap.Popover) {
+                var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                popoverTriggerList.forEach(function (popoverTriggerEl) {
+                    bootstrap.Popover.getOrCreateInstance(popoverTriggerEl, { container: 'body' });
+                });
+            }
             $('.treegridOption').on("click", treegridClick);
             $('.treegridOption').on("focusin", treegridFocusin);
             $('.treegridOption').on("focusout", treegridFocusout);
 
-            $("#Query_Tab > li").bind("click", (e) => {
-                if (e.currentTarget.id === "Dep") {
-                    if ($(e.currentTarget).hasClass("active")) {
+            $("#Query_Tab > li").on("click", function (e) {
+                var tabId = e.currentTarget.id;
+                var link = $(e.currentTarget).find('a[data-bs-toggle="pill"]');
+                if (!link.length) {
+                    return;
+                }
+                var isActive = link.hasClass("active");
+                if (tabId === "Dep") {
+                    if (isActive) {
                         $("#Dep_List .box .itemBox a").first().focus();
                     } else {
                         setTimeout(() => { $("#Dep_List .box .itemBox a").first().focus(); }, 200);
                     }
-                } else if (e.currentTarget.id === "School") {
-                    if ($(e.currentTarget).hasClass("active")) {
+                } else if (tabId === "School") {
+                    if (isActive) {
                         $("#School_List table tbody td label").first().focus();
                     } else {
                         setTimeout(() => { $("#School_List table tbody td label").first().focus(); }, 200);
                     }
-                } else if (e.currentTarget.id === "Area") {
-                    if ($(e.currentTarget).hasClass("active")) {
+                } else if (tabId === "Area") {
+                    if (isActive) {
                         $("#Area_List table tbody td a").first().focus();
                     } else {
                         setTimeout(() => { $("#Area_List table tbody td a").first().focus(); }, 200);
                     }
-                } else if (e.currentTarget.id === "Degree") {
-                    if ($(e.currentTarget).hasClass("active")) {
+                } else if (tabId === "Degree") {
+                    if (isActive) {
                         $("#Degree_List table tbody td a").first().focus();
                     } else {
                         setTimeout(() => { $("#Degree_List table tbody td a").first().focus(); }, 200);
@@ -842,17 +828,20 @@
             TabPageSelect();
         });
         //決定要show那個tabPage，EX:從EDU_SYSTEM.cshtml返回首頁時，tabPage要show以地區查詢
-        function TabPageSelect()
-        {
+        function TabPageSelect() {
             var item = '@ViewBag.TabPageIndex';
-            if (item != '') {
-                $('#Query_Tab li').each(function () {
-                    $(this).removeClass();
-                });
-
-                item = '#' + item + ' a';
-                $(item).tab('show');
+            if (!item) {
+                return;
             }
+            if (typeof bootstrap === 'undefined' || !bootstrap.Tab) {
+                console.warn('Bootstrap 5 Tab 未載入，無法切換至 ' + item);
+                return;
+            }
+            var trigger = document.querySelector('#' + item + '_Tab');
+            if (!trigger) {
+                return;
+            }
+            bootstrap.Tab.getOrCreateInstance(trigger).show();
         }
 
         function treegridClick(e) {

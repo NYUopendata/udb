@@ -22,15 +22,18 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
             <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=ViewBag.Dis_ID })" title='移至@(ViewBag.Dis_Name)學門'>@(ViewBag.Dis_Name)學門</a>
         </div>
     </div>
 
     <div class="container">
-        <div class="panel panel-default">
-            <h2>@(ViewBag.Class_Name)細學類</h2>
+        <div class="card border-0">
+            <div class="card-header bg-light">
+                <h2 class="mb-0">@(ViewBag.Class_Name)細學類</h2>
+            </div>
+            <div class="card-body p-0">
             <table class="table table-striped">
 
                 <thead>
@@ -72,6 +75,7 @@
                     }
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 }

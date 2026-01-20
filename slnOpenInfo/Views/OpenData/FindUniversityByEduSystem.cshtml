@@ -13,43 +13,44 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })" title="首頁(以學位查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.HEIP_SYSTEM_ID, HEIP_SYSTEM_NAME=Model.HEIP_SYSTEM_NAME})" title=@Model.HEIP_SYSTEM_NAME>@Model.HEIP_SYSTEM_NAME</a>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })" title="首頁(以學位查詢)"><!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+            <!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Model.HEIP_SYSTEM_ID, HEIP_SYSTEM_NAME=Model.HEIP_SYSTEM_NAME})" title="@Model.HEIP_SYSTEM_NAME">@Model.HEIP_SYSTEM_NAME</a>
         </div>
     </div>
     <article>
-        <div class="container table-responsive">
+        <div class="container">
             <div id="pContent" class="cleanBoth">
                 <section id="pBQbox">
-                    <div class="cataArea qBox">
+                    <div class="card border-0 cataArea qBox">
                         <div class="top"></div>
-                        <div class="cnt">
+                        <div class="card-body cnt">
                             <h2 class="edu-system-title">@Model.HEIP_SYSTEM_NAME</h2>
 
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th class="kiketable-th">設立別</th>
-                                        <th class="kiketable-th">學校類別</th>
-                                        <th class="kiketable-th">學校名稱</th>
-                                    </tr>
-                                </thead>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="kiketable-th">設立別</th>
+                                            <th class="kiketable-th">學校類別</th>
+                                            <th class="kiketable-th">學校名稱</th>
+                                        </tr>
+                                    </thead>
 
-                                <tbody>
-                                    @if (Model.GetUniversitybyEduSystemList.Count() > 0)
-                                    {
-                                        foreach (var item in Model.GetUniversitybyEduSystemList)
+                                    <tbody>
+                                        @if (Model.GetUniversitybyEduSystemList.Count() > 0)
                                         {
-                                            <tr>
-                                                <td>
-                                                    @item.BUILD_TYPE_NAME
-                                                </td>
-                                                <td>
-                                                    @item.UNIVERSITY_TYPE_NAME
-                                                </td>
-                                                <td>
-                                                    @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
+                                            foreach (var item in Model.GetUniversitybyEduSystemList)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <p class="mb-0">@item.BUILD_TYPE_NAME</p>
+                                                    </td>
+                                                    <td>
+                                                        <p class="mb-0">@item.UNIVERSITY_TYPE_NAME</p>
+                                                    </td>
+                                                    <td>
+                                                        @Html.ActionLink(@item.UNIVERSITY_NAME, "StatCardList", "OpenData", new {
                                                    CardType = "EduSystem",
                                                    UNIVERSITY_KEY = item.UNIVERSITY_KEY
                                                    , UNIVERSITY_ID = item.UNIVERSITY_ID
@@ -57,12 +58,13 @@
                                                    , HEIP_SYSTEM_ID = Model.HEIP_SYSTEM_ID
                                                    , HEIP_SYSTEM_NAME = Model.HEIP_SYSTEM_NAME
                                                }, new { title = @item.UNIVERSITY_NAME })
-                                                </td>
-                                            </tr>
+                                                    </td>
+                                                </tr>
+                                            }
                                         }
-                                    }
-                                </tbody>
-                            </table>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                         <div class="bot"></div>
                     </div>

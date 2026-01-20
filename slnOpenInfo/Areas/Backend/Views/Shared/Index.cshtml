@@ -31,7 +31,44 @@
         handlebutton();
     });
 
+    function getBsModalInstance(elementId, options) {
+        if (typeof bootstrap === "undefined" || !bootstrap.Modal) {
+            console.warn('Bootstrap 5 Modal 未載入，無法操作 ' + elementId);
+            return null;
+        }
+        var modalElement = document.getElementById(elementId);
+        if (!modalElement) {
+            return null;
+        }
+        return options
+            ? bootstrap.Modal.getOrCreateInstance(modalElement, options)
+            : bootstrap.Modal.getOrCreateInstance(modalElement);
+    }
+
+    function showModal(elementId, options) {
+        var modal = getBsModalInstance(elementId, options);
+        if (modal) {
+            modal.show();
+        }
+    }
+
+    function hideModal(elementId) {
+        if (typeof bootstrap === "undefined" || !bootstrap.Modal) {
+            return;
+        }
+        var modalElement = document.getElementById(elementId);
+        if (!modalElement) {
+            return;
+        }
+        var instance = bootstrap.Modal.getInstance(modalElement);
+        if (instance) {
+            instance.hide();
+        }
+    }
+    // TODO(BS5): 待逐步移除 jQuery 對話框控制寫法
+
     function handledropdown() {
+        // TODO(BS5): caret 標記仍沿用舊樣式，需替換為 Bootstrap 5 相容圖示
         $(".dropdown-menu li a").click(function () {
             $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
             $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
@@ -56,10 +93,10 @@
             $("#EditFormModalDialog").show();
 
             $('#EditFormModalContent').load(this.href, function () {
-                $('#EditFormModal').modal({
+                showModal('EditFormModal', {
                     backdrop: true,
                     keyboard: true
-                }, 'show');
+                });
                 $("#EditFormModal").on('hidden.bs.modal', function () {
                     $("#EditFormModalDialog").removeAttr("style").hide();
                     //$("#EditFormModalDialog").attr("style", "display:none");
@@ -80,7 +117,7 @@
                 data: $(this).serialize(),
                 success: function (result) {
                     if (result.success) {
-                        $('#EditFormModal').modal('hide');
+                        hideModal('EditFormModal');
                         window.location.href = result.url;
                         //$('#replacetarget').load(result.url);
                         //  Load data from the server and place the returned HTML into the matched element
@@ -116,7 +153,7 @@
         }
     $("#QueryData").click(function (event) {
             event.preventDefault(); /* prevent form submiting here */
-              $('#DataProcessModal').modal('show');
+              showModal('DataProcessModal');
             $.ajax({
             type: "POST",
             url: '@Url.Action("Filter", Model.ControllerName)',
@@ -129,7 +166,7 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
-                $('#DataProcessModal').modal('hide');
+                hideModal('DataProcessModal');
                 $("#PageNumber").val(1);
                 }
                 ,error: function (request, textStatus, errorThrown) {
@@ -138,7 +175,7 @@
         });
     });
     function QueryData() {
-            $('#DataProcessModal').modal('show');
+            showModal('DataProcessModal');
         }
     function AjaxPaging(page) {
         page = page.split("&");

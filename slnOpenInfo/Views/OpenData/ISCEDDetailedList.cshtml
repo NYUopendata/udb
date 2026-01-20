@@ -18,8 +18,8 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <!-- TODO(BS5): Glyphicons 已移除，請改用 Bootstrap Icons 或 Font Awesome --><i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
             <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId=Model.ISCED_ID })" title='@(Model.CHT_NAME)學門'>@(Model.CHT_NAME)學門</a>
         </div>
     </div>
@@ -31,30 +31,30 @@
         @foreach (var Detailed in Model.DetailedList)
         {
             <div class="row">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h3 class="isced-title-style">@Detailed.CHT_NAME@Class.ToString()</h3>
+                <div class="card border-success mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="isced-title-style mb-0">@Detailed.CHT_NAME@Class.ToString()</h3>
                     </div>
-                    <div class="panel-body">
+                    <div class="card-body">
                         <ul class="list-group" style="box-shadow: 0 0px 0px #ccc !important;">
                             @foreach (var MoreDetailed in Detailed.DetailedList)
                             {
                                 @*細學類*@
-                                <li class="list-group-item ml-3 pull-left">
+                                <li class="list-group-item ms-3 float-start">
                                     @Html.ActionLink(MoreDetailed.CHT_NAME, "FindUniversityByISCED", "OpenData"
                                                    , new { ISCED = "ISCED", DiscplineId = Model.ISCED_ID, DiscplineName = Model.CHT_NAME, ClassId = MoreDetailed.ISCED_ID, ClassName = MoreDetailed.CHT_NAME }
                                                    , new
                                                    {
                                                        title = MoreDetailed.CHT_NAME,
-                                                       data_toggle = "popover",
-                                                       data_trigger = "hover",
-                                                       data_content = MoreDetailed.COMMENT,
+                                                       data_bs_toggle = "popover",
+                                                       data_bs_trigger = "hover",
+                                                       data_bs_content = MoreDetailed.COMMENT,
                                                    })
                                 </li>
                             }
                         </ul>
                     </div>
-                    <div class="panel-footer">
+                    <div class="card-footer">
                         <strong>學類說明：</strong>
                         <span>@Detailed.COMMENT</span>
                     </div>
@@ -69,7 +69,12 @@
 
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
-            $('[data-toggle="popover"]').popover({ container: 'body' });
+            if (typeof bootstrap !== 'undefined' && bootstrap.Popover) {
+                var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                popoverTriggerList.forEach(function (popoverTriggerEl) {
+                    bootstrap.Popover.getOrCreateInstance(popoverTriggerEl, { container: 'body' });
+                });
+            }
 
         });
         function SetRoot(id) {

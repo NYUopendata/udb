@@ -1,32 +1,29 @@
 ﻿@using Microsoft.AspNet.Identity
 @if (Request.IsAuthenticated)
 {
-    using (Html.BeginForm("LogOff", "Account", new { Area = "Backend" }, FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    using (Html.BeginForm("LogOff", "Account", new { Area = "Backend" }, FormMethod.Post, new { id = "logoutForm", @class = "d-flex" }))
     {
-        @Html.AntiForgeryToken() 
-
-<ul class="nav navbar-nav navbar-right">
-    @* <li>
-        <a href="/udata/Index">首頁</a>
-    </li> *@
-    <li>
-        
-        <a href="/Backend/Home" title="移至管理功能">
-                <i class="glyphicon glyphicon-cog" aria-hidden="true"></i>
-                管理功能
-        </a>
-    </li>
-
-
-    <li>
-        <a href="javascript:document.getElementById('logoutForm').submit()">@User.Identity.GetUserName() 登出</a>
-    </li>
-</ul>
+        @Html.AntiForgeryToken()
+        <ul class="navbar-nav flex-row gap-3 align-items-center mb-0">
+            <li class="nav-item">
+                <a class="nav-link" href="/Backend/Home" title="移至管理功能">
+                    <i class="bi bi-gear"></i>
+                    管理功能
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="javascript:document.getElementById('logoutForm').submit()">
+                    @User.Identity.GetUserName() 登出
+                </a>
+            </li>
+        </ul>
     }
 }
 else
 {
-    <ul class="nav navbar-nav navbar-right">
-        <li>@Html.ActionLink("登入", "Login", "Account", routeValues: new { Area = "Backend" }, htmlAttributes: new { data_modal = "", id = "loginLink" })</li>
+    <ul class="navbar-nav flex-row gap-3 align-items-center mb-0">
+        <li class="nav-item">
+            @Html.ActionLink("登入", "Login", "Account", routeValues: new { Area = "Backend" }, htmlAttributes: new { data_modal = "", id = "loginLink", @class = "nav-link" })
+        </li>
     </ul>
 }
