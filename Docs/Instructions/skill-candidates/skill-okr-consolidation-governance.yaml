@@ -1,0 +1,181 @@
+skill_candidate:
+  version: 0.4.3
+  id: skill-okr-consolidation-governance
+  name: "OKR 整併與任務分配治理（可驗證版）"
+  scope: okr_planning_and_governance
+  changelog:
+    ref:
+      type: file
+      target: docs/skills/okr-consolidation-governance/CHANGELOG.md
+      note: "主文件不內嵌歷史，避免過長；以外部 changelog 為準"
+  goal:
+    - "把多份OKR/清單/工作執掌整併為單一真實來源(SSoT)文件"
+    - "強制KR可計算/可驗證/可追溯，並對應可檢核產出物"
+    - "建立任務分配矩陣與PD/月工作量模型(含情境A/B；若輸入提供)"
+    - "識別並維持風險清單，防止口徑漂移與不可驗收"
+  required_documents:
+    - doc_type: okr_spec
+      name: "OKR 規格文件"
+      owner: Human
+      required: true
+      description: "O/KR 定義與量測(公式/門檻/週期/來源)、關鍵產出物、DRI/第二責任人。"
+    - doc_type: delivery_spec
+      name: "交付規格文件"
+      owner: Human
+      required: true
+      description: "各 KR/任務對應的可檢核產出物規格(輸出型態/證據欄位/驗收口徑)。"
+    - doc_type: system_ops_checklist
+      name: "系統運維任務清單"
+      owner: Human
+      required: true
+      description: "任務清單(項目集合由輸入決定)與任務名稱/範圍/最低產出物類型。"
+    - doc_type: raci_ownership
+      name: "角色與工作執掌文件（RACI/Ownership）"
+      owner: Human
+      required: true
+      description: "角色(PM/SA/QA/SRE)對應人員、責任領域與分派準則。"
+    - doc_type: capacity_effort_model
+      name: "工作量估算文件（Capacity & Effort Model）"
+      owner: Human
+      required: true
+      description: "PD/月口徑、每人可用產能、緩衝規則、情境A/B與任務→人員投入(摘要/明細；若輸入提供)。"
+    - doc_type: doc_governance_policy
+      name: "文件治理與變更紀錄規範"
+      owner: Human
+      required: true
+      description: "SSoT政策、不得臆測補值、最終版呈現、必備Changelog、術語一致性等。"
+    - doc_type: ai_model_profile
+      name: "AI 協作工具/模型屬性（可選）"
+      owner: Human
+      required: false
+      description: "用於估算情境的工具/模型與假設記錄（例如：chatgpt-5.2、claude-sonnet-4.5、GitHub Copilot；適用範圍、品質前提、人審要求、可用係數或待填）。"
+  outputs:
+    - name: okr_final_doc
+      description: "最終版整併文件(SSoT)：OKR/任務/工作量/風險/待確認/Changelog（以主題集合呈現）。輸出路徑由外部指定（例如 CLI -o）。"
+      path: null
+  output_topics:
+    description: "輸出需涵蓋下列主題；章節名稱/順序/數量可自由組織，但不得省略主題。"
+    required:
+      - changelog
+      - role_ownership
+      - project_goals_and_scope
+      - okr_and_measurement_definition
+      - evidence_artifacts_spec
+      - task_allocation
+      - risks_and_notes
+      - capacity_and_effort
+      - open_questions
+  policies:
+    ssot_policy:
+      - "主文件為唯一口徑(SSoT)；其他既存文件的處置方式依 doc_governance_policy。"
+    task_set_policy:
+      - "任務清單項目集合以 system_ops_checklist 為準，不得硬編固定數量。"
+    tbd_policy:
+      - "所有（待填）必須同時出現在對應內容段落與『待確認事項』，不得漏列。"
+    ai_estimation_policy:
+      - "ai_model_profile 為可選；未提供或內容不足時，不得由模型名稱推導估算係數。"
+      - "若 capacity_effort_model 未提供情境B係數，情境B相關欄位必須（待填）並列入待確認事項。"
+    output_form_policy:
+      - "只輸出最終文件內容，不輸出執行過程、多輪敘述或自我描述。"
+      - "輸出需覆蓋 output_topics.required 全部主題，但章節名稱/順序/數量可自由組織。"
+  success:
+    - "產出 SSoT 主文件，內容涵蓋 output_topics.required 全部主題。"
+    - "所有（待填）均已同步列入『待確認事項』。"
+    - "文件未出現未提供依據的門檻/數字/係數。"
+  failure:
+    - "出現未提供依據的門檻/數字/係數。"
+    - "（待填）未同步列入『待確認事項』或待確認事項遗漏。"
+    - "核心專用術語被改寫或混用，導致口徑不一致。"
+    - "出現自造詞或發明新縮寫，且不在輸入文件中。"
+  forbidden:
+    - "不得自主推論補值；未知不得補值，只能標記（待填）並列入待確認事項。"
+    - "禁止將核心專用術語改寫為近義詞或其他說法（例如：DRI 不可改寫為 owner/負責人；第二責任人不可改寫為 backup/協作）。"
+    - "禁止自行造詞或發明新縮寫；除非該名詞已出現在輸入文件中，否則不得新增自訂名詞。"
+    - "禁止輸出執行過程、多輪敘述或自我描述。"
+    - "禁止由 ai_model_profile 的模型名稱推導或臆測任何節省係數/門檻。"
+  exceptions:
+    - condition: "需要使用專業名詞但輸入文件未定義"
+      handling: "僅能使用通用業界詞彙，且全文保持一致；不得新增自訂名詞或新縮寫。"
+  gates:
+    - id: G0_required_documents
+      owner: PM
+      description: "六類必備專有文件皆提供；若任何文件缺少或內容不足，相關欄位必須標記（待填）並列入『待確認事項』；禁止補值推論。"
+    - id: G1_measurable_kr
+      owner: QA
+      description: "每個KR的量測要素可被驗證；缺漏一律（待填）並列入待確認事項。"
+    - id: G2_ssot
+      owner: System_Architect
+      description: "主文件為唯一口徑(SSoT)；其他既存文件的處置方式依 doc_governance_policy。"
+    - id: G3_capacity_model
+      owner: PM
+      description: "PD/月口徑一致；含緩衝；情境A/B若存在需可對照；缺漏一律（待填）。"
+    - id: G4_migration_dod
+      owner: SRE
+      description: "若 OKR 規格包含遷移類目標，必須有DoD與可審計證據定義；缺漏一律（待填）並列入待確認事項。"
+    - id: G5_risk_register
+      owner: PM
+      description: "風險清單需可映射到輸入缺口與交付路徑；缺漏不得省略，至少列為待確認風險。"
+    - id: G6_terminology
+      owner: QA
+      description: "核心專用術語一致且不得替換；不得自造詞或發明新縮寫。"
+    - id: G7_tbd_accounting
+      owner: PM
+      description: "所有（待填）皆已在對應內容段落與『待確認事項』雙重列示。"
+  decision_table:
+    - condition: "KR缺量測必要元素"
+      owner: QA
+      action: "缺漏欄位標記（待填）並加入待確認事項；不得臆測補值"
+      next_state: Scoping
+      record: "okr gaps"
+    - condition: "缺少任一類必備專有文件或內容不足"
+      owner: PM
+      action: "受影響欄位標記（待填）；輸出待確認事項；不得推論補齊"
+      next_state: Scoping
+      record: "missing-docs list"
+    - condition: "需要AI協作情境但 capacity_effort_model 未提供係數"
+      owner: PM
+      action: "情境B欄位標記（待填）並列入待確認事項；不得自行套用節省係數"
+      next_state: Scoping
+      record: "copilot assumptions tbd"
+    - condition: "提供 ai_model_profile 但未提供可用係數/適用範圍/品質前提"
+      owner: QA
+      action: "相關欄位標記（待填）並列入待確認事項；不得從模型名稱推導係數"
+      next_state: Scoping
+      record: "ai model profile tbd"
+    - condition: "輸入包含遷移類目標但缺少DoD或驗收證據規格"
+      owner: SRE
+      action: "相關欄位標記（待填）並列入待確認事項；禁止補值推論"
+      next_state: Scoping
+      record: "migration dod/evidence tbd"
+  state_machine:
+    states: [Monitoring, Scoping, Drafted, Governance, Accepted, Rejected]
+    transitions:
+      - from: Monitoring
+        to: Scoping
+        trigger: "讀取 required_documents 並抽取缺口/決策點"
+      - from: Scoping
+        to: Drafted
+        trigger: "依 output_topics 組織輸出骨架；缺口以（待填）呈現"
+      - from: Drafted
+        to: Governance
+        trigger: "套用 doc_governance_policy 與 ssot_policy，確保口徑一致"
+      - from: Governance
+        to: Accepted
+        trigger: "通過 gates"
+      - from: Governance
+        to: Rejected
+        trigger: "違反 forbidden 或出現 failure"
+  prompt_template_rewrite:
+    objective: "生成最終SSoT主文件"
+    template: |
+      你是一名PM。輸入為六類必備專有文件與一類可選文件（AI 協作工具/模型屬性）。產出一份可供全員檢視的最終版 SSoT 主文件。文件必須涵蓋以下主題（章節名稱/順序/數量可自由組織）：
+      - Changelog
+      - 角色對應與責任歸屬
+      - 專案目標與範圍
+      - OKR 與量測定義
+      - 可檢核產出物規格
+      - 任務分配（以輸入任務清單項目集合為準）
+      - 分工風險與注意事項
+      - 工作量與產能（若輸入提供情境A/B則一併呈現）
+      - 待確認事項
+      只輸出最終文件內容。
