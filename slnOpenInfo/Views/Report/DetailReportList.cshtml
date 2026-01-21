@@ -20,9 +20,9 @@
         @*<a href="@Url.Action("/udata/DetailReportList","Report" ,new {RptType=@Model.RptType })" title=@Model.RptType> @Model.RptType</a>*@
     </div>
 </div>
-<div class="panel  panel-info">
-    <div class="panel-heading">@Model.RptType</div>
-    <div class="panel-body">
+<div class="card card-info">
+    <div class="card-header">@Model.RptType</div>
+    <div class="card-body">
         @Html.Partial(Model.partialReportListPage)
     </div>
 </div>
