@@ -18,11 +18,11 @@
     <title>@ViewBag.Title</title>
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
     <link href="~/Static/udata/css/Query.css" type="text/css" rel="stylesheet">
-    <link href="~/Static/udata/css/font-awesome.min.css" type="text/css" rel="stylesheet">
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
+    @Scripts.Render("~/bundles/bootstrap5")
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
     @*自訂的css樣式表*@
     <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
