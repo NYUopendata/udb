@@ -28,3 +28,19 @@
     background-color: #d9edf7 !important;
     border-color: #bce8f1 !important;
 }
+
+
+.btn-bs3 {
+    display: inline-block; /* 不撐滿父容器 */
+    font-size: 14px; /* BS3 預設字體大小 */
+    padding: 6px 12px; /* BS3 預設內邊距 */
+    border-radius: 4px; /* BS3 預設圓角 */
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    width: 80px; /* 自適應內容寬度 */
+}
+
+    .btn-bs3:hover {
+        background-color: #e6e6e6;
+    }

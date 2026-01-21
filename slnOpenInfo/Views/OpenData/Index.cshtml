@@ -81,10 +81,10 @@
                     {
                         @Html.AntiForgeryToken()
                         <div class="col-12 col-lg-10">
-                            @Html.TextBox("KeyWord", "", new { @class = "form-control fs-2", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title = "KeyWord" })
+                            @Html.TextBox("KeyWord", "", new { @class = "form-control", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title = "KeyWord" })
                         </div>
                         <div class="col-12 col-lg-2 d-grid">
-                            <input type="submit" value="查詢" class="btn btn-secondary fs-1" />
+                            <input type="submit" value="查詢" class="btn-bs3" >
                         </div>
                     }
                 </div>
@@ -622,7 +622,7 @@
                                     </p>
                                 </div>
                                 <div class="col-12 col-lg-3">
-                                    <div class="FilterDownLoad d-grid gap-2">
+                                    <div class="FilterDownLoad d-grid gap-2" style="grid-auto-flow: column;">
                                         <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.xlsx" class="btn btn-success" title="[下載 匯出為EXCEL檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.xlsx</a>
                                         <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.ods"  class="btn btn-primary" title="[下載 匯出為ODF檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.ods</a>
                                         <a href="/download/udata/static_file/@CurrentAcademicYear/rate/學12-3.新生(含境外生)註冊率-以「校」統計.csv"  class="btn btn-warning" title="[下載 匯出為CSV通用檔案格式] "><i class="bi bi-download" aria-hidden="true"></i>.csv</a>

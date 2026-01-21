@@ -10,16 +10,21 @@ namespace OpenData
         public static void RegisterBundles(BundleCollection bundles)
         {
             BundleTable.EnableOptimizations = false;
+            
+            /* ===============================
+             * Bootstrap 5 + helpers（合併、安全）
+             * =============================== */
+            bundles.Add(new Bundle("~/bundles/bootstrap5").Include(
+                "~/Static/udata/js/Scripts/bootstrap.bundle.min.js",
+                "~/Static/udata/js/Scripts/bootstrap5-helpers.js"
+            ));
 
             ///OpenData資料公開Jquery
             bundles.Add(new ScriptBundle("~/Static/udata/js/Scripts/Jquery").Include(
-                "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",                     //JQuery
+                "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",
                 "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",
-                "~/Static/udata/js/Scripts/bootstrap.bundle.min.js",
-                "~/Static/udata/js/Scripts/bootstrap5-helpers.js",
-                "~/Static/udata/js/Scripts/jquery.validate",                           //驗證欄位使用
-                "~/Static/udata/js/Scripts/jquery",                                    //驗證欄位使用
-                "~/Static/udata/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
+                "~/Static/udata/js/Scripts/jquery.validate.min.js",
+                "~/Static/udata/js/Scripts/messages_zh_TW.js"                         //驗證欄位使用訊息
                 ));
 
             ///OpenData資訊公開Bootstrap Css樣式
@@ -49,15 +54,12 @@ namespace OpenData
 
             //JS 外掛 (新版)
             bundles.Add(new ScriptBundle("~/bundles/JS_File").Include(
-                       //2017/04/02
-                       //必要JS檔案如下
-                       "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",                     //JQuery
-                       "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",                   //JQuery UI
-                       "~/Static/udata/js/Scripts/bootstrap5-helpers.js",
-                       "~/Static/udata/js/Scripts/jquery.validate",                           //驗證欄位使用
-                       "~/Static/udata/js/Scripts/jquery",                                    //驗證欄位使用
-                       "~/Static/udata/js/Scripts/messages_zh_TW"                             //驗證欄位使用訊息
-                       ));
+                        "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",
+                        "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",
+                        "~/Static/udata/js/Scripts/jquery.validate.min.js",
+                        "~/Static/udata/js/Scripts/messages_zh_TW.js"
+                        ));
+
 
             //CSS (新版)
             bundles.Add(new StyleBundle("~/Content/CSS_File").Include(
@@ -74,18 +76,14 @@ namespace OpenData
                        "~/Static/udata/js/Scripts/jquery.validate*"));
 
             bundles.Add(new StyleBundle("~/bundles/Css/Jasny").Include(
-                  "~/Static/udata/css/adminBootstrap/slidebar.css",
-                  "~/Static/udata/css/adminBootstrap/Css/test.css",
-                  "~/Static/udata/css/adminBootstrap/Css/Skins/_all-skins.min.css",
-                  "~/Static/udata/css/adminBootstrap/jasny-bootstrap.css",
-                  "~/Static/udata/css/Ionicons/css/ionicons.min.css"
+                    "~/Static/udata/css/adminBootstrap/slidebar.css",
+                    "~/Static/udata/css/adminBootstrap/Css/test.css",
+                    "~/Static/udata/css/adminBootstrap/Css/Skins/_all-skins.min.css",
+                    "~/Static/udata/css/adminBootstrap/jasny-bootstrap.css",
+                    "~/Static/udata/css/Ionicons/css/ionicons.min.css"
                   ));
 
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
-                "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",
-                "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",
-                "~/Static/udata/js/Scripts/bootstrap.bundle.min.js",
-                "~/Static/udata/js/Scripts/bootstrap5-helpers.js",
                 "~/Static/udata/css/adminBootstrap/Js/app.js"
                 ));
         }

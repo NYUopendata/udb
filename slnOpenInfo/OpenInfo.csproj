@@ -780,6 +780,7 @@
     <Content Include="Static\udata\fonts\ionicons.svg" />
     <Content Include="Static\udata\js\Scripts\bootstrap.bundle.js" />
     <Content Include="Static\udata\js\Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Static\udata\js\Scripts\bootstrap5-helpers.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.slim.js" />

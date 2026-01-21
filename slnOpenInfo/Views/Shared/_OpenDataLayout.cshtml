@@ -23,6 +23,7 @@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
     @Scripts.Render("~/bundles/JS_File")
+    @Scripts.Render("~/bundles/bootstrap5")
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
     @*自訂的css樣式表*@
     <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
@@ -299,7 +300,7 @@
         }
     </script>
     <script src="../static/public/js/Scripts/stop_notice.js"></script>
-    <script src="../Static/udata/js/Scripts/bootstrap.bundle.min.js"></script>   
+    @* <script src="../Static/udata/js/Scripts/bootstrap.bundle.min.js"></script>    *@
 </body>
 
 </html>
