@@ -41,6 +41,14 @@
     width: 80px; /* 自適應內容寬度 */
 }
 
-    .btn-bs3:hover {
-        background-color: #e6e6e6;
-    }
+.btn-bs3:hover {
+    background-color: #e6e6e6;
+}
+
+a {
+    color: #337ab7;
+    text-decoration: none;
+}
+.path a {
+    color: #666;
+}

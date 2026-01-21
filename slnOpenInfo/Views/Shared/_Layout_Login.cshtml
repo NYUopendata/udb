@@ -11,6 +11,7 @@
     <title>@ViewBag.Title</title>
     <title id="Head_Title">教育部大專校院校務資訊公開平臺</title>
     <link href="~/Static/udata/css/Query.css" type="text/css" rel="stylesheet">
+    <link href="~/Static/udata/css/font-awesome.min.css" type="text/css" rel="stylesheet">
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
@@ -94,7 +95,7 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/udata/Index" title="移至首頁">
-                            <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
+                            <i class="fa fa-home" aria-hidden="true"></i>
                             @*new首頁*@
                             @*學門查詢*@
                             首頁
@@ -102,20 +103,20 @@
                     </li>
                     <li>
                         <a href="/udata/Sitemap" title="移至網站導覽">
-                            <i class="glyphicon glyphicon-screenshot" aria-hidden="true"></i>
+                            <i class="fa fa-crosshairs" aria-hidden="true"></i>
                             網站導覽
                         </a>
                     </li>
                     <li>
                         <a href="/udata/AboutProject" title="移至計畫緣起">
-                            <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
+                            <i class="fa fa-book" aria-hidden="true"></i>
                             計畫緣起
                         </a>
                     </li>
 
                     <li>
                         <a href="/udata/Contact" title="移至聯絡我們">
-                            <i class="glyphicon glyphicon-earphone" aria-hidden="true"></i>
+                            <i class="fa fa-phone" aria-hidden="true"></i>
                             聯絡我們
                         </a>
                     </li>

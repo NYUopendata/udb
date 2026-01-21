@@ -25,6 +25,7 @@
 
     @* 載入CSS檔案 (CSS屬於網頁美化, 優先載入, 行動設備網路較慢, 先載入CSS較好) *@
     @Styles.Render("~/Content/CSS_File")
+    <link href="~/Static/udata/css/font-awesome.min.css" type="text/css" rel="stylesheet">
     @Styles.Render("~/Content/CSS_scrolltabs")
 
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
@@ -60,7 +61,7 @@
                     <ul class="nav nav-tabs">
                         <li>
                             <a href="/udata/Query" style="">
-                                <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
+                                <i class="fa fa-home" aria-hidden="true"></i>
                                 @*new首頁*@
                                 @*學門查詢*@
                                 首頁
@@ -68,20 +69,20 @@
                         </li>
                         <li>
                             <a href="/udata/Home/Sitemap">
-                                <i class="glyphicon glyphicon-screenshot" aria-hidden="true"></i>
+                                <i class="fa fa-crosshairs" aria-hidden="true"></i>
                                 網站導覽
                             </a>
                         </li>
 
                         <li>
                             <a href="/udata/Home/AboutProject">
-                                <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
+                                <i class="fa fa-book" aria-hidden="true"></i>
                                 計畫緣起
                             </a>
                         </li>
                         <li>
                             <a href="/udata/Home/Contact">
-                                <i class="glyphicon glyphicon-earphone" aria-hidden="true"></i>
+                                <i class="fa fa-phone" aria-hidden="true"></i>
                                 聯絡我們
                             </a>
                         </li>
@@ -130,7 +131,7 @@
 
                             <li>
                                 <a href="/udata/Home/Index">
-                                    <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
+                                    <i class="fa fa-book" aria-hidden="true"></i>
                                     首頁
                                     @*訊息公告*@
                                 </a>
@@ -138,28 +139,28 @@
 
                             <li>
                                 <a href="/udata/Form/AllFormList?RptType=教學面">
-                                    <i class="glyphicon glyphicon-book" aria-hidden="true"></i>
+                                    <i class="fa fa-book" aria-hidden="true"></i>
                                     校務資訊查詢
                                 </a>
                             </li>
 
                             <li>
                                 <a href="/udata/Home/DataDownload?RptType=教學面">
-                                    <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i>
+                                    <i class="fa fa-download" aria-hidden="true"></i>
                                     校務資訊表單下載
                                 </a>
                             </li>
 
                             <li>
                                 <a href="/udata/Home/RelationLink">
-                                    <i class="glyphicon glyphicon-link" aria-hidden="true"></i>
+                                    <i class="fa fa-link" aria-hidden="true"></i>
                                     相關連結
                                 </a>
                             </li>
 
                             <li>
                                 <a href="/udata/Query" style="">
-                                    <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
+                                    <i class="fa fa-home" aria-hidden="true"></i>
                                     以領域學門查詢
                                 </a>
                             </li>

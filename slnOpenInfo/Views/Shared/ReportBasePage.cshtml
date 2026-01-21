@@ -22,12 +22,12 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="/udata/ReportCategories" title="移至資訊查詢">資訊查詢</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })" title="移至 @Model.RptType">@Model.RptType</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index",@Model.ControllerName)" title=@Model.FormName.Replace(" ", "")>@Model.FormName</a>
 
 
