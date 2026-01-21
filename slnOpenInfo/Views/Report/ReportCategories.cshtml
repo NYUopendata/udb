@@ -16,8 +16,8 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index", "ReportCategories")" title="移至資訊查詢">資訊查詢</a>
         </div>
     </div>
@@ -25,56 +25,50 @@
     @Html.Hidden("HideRptType")
     <article>
         <div class="container-fluid">
+            <div class="row g-4">
             @foreach (var item in Model)
             {
-                <div class="col-md-6" style="min-height:150px">
-                    <div class="panel panel-success">
-                        <div class="panel-heading">
-                            <h2 class="panel-title pull-left">
-                                @item.GROUP_NAME
-                            </h2>
-                        
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = item.GROUP_NAME }) " title='@(item.GROUP_NAME)表冊' class="pull-right more-style">More</a>
-
-                            <div class="clearfix"></div>
+                <div class="col-12 col-md-6">
+                    <div class="card border-success-subtle h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h2 class="card-title h5 mb-0">@item.GROUP_NAME</h2>
+                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = item.GROUP_NAME })" title='@(item.GROUP_NAME)表冊' class="more-style">More</a>
                         </div>
-                        <div class="panel-body" style="min-height:150px">
-                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = item.GROUP_NAME })" title='@(item.GROUP_NAME)表冊'}>
+                        <div class="card-body" style="min-height:150px">
+                            <a href="@Url.Action("DetailReportList", "Report", new { RptType = item.GROUP_NAME })" title='@(item.GROUP_NAME)表冊' class="text-decoration-none">
                                 @item.GROUP_DESC
-                                <i class="glyphicon glyphicon-circle-arrow-right"></i>
+                                <span class="ms-2"><i class="fa fa-angle-right" aria-hidden="true"></i></span>
                             </a>
                         </div>
                     </div>
                 </div>
             }
 
-            <div class="col-md-6" style="min-height:150px">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h2 class="panel-title pull-left">
+            <div class="col-12 col-md-6">
+                <div class="card border-success-subtle h-100">
+                    <div class="card-header">
+                        <h2 class="card-title h5 mb-0">
                             教育統計
                         </h2>
-                                            
-                        <div class="clearfix"></div>
                     </div>
-                    <div class="panel-body" style="min-height:150px">
-                        <div style="color:#337AB7">
+                    <div class="card-body" style="min-height:150px">
+                        <div class="text-primary">
                             係由教育部統計處彙整之相關應用統計分析及不定期公開之統計簡訊
                             <br />
                             <br />
-                            <a href="https://depart.moe.edu.tw/ED4500/Content_List.aspx?n=E316EA4999034915" target="_blank"  title="應用統計分析">
+                            <a href="https://depart.moe.edu.tw/ED4500/Content_List.aspx?n=E316EA4999034915" target="_blank" title="應用統計分析" class="text-decoration-none">
                                 ● 應用統計分析
-                                <i class="glyphicon glyphicon-circle-arrow-right"></i>
+                                <span class="ms-2"><i class="fa fa-angle-right" aria-hidden="true"></i></span>
                             </a>
                             <br />
-                            <a href="https://depart.moe.edu.tw/ED4500/News21.aspx?n=B31EC9E6E57BFA50&sms=0D85280A66963793"  target="_blank"  title="教育統計簡訊">
+                            <a href="https://depart.moe.edu.tw/ED4500/News21.aspx?n=B31EC9E6E57BFA50&sms=0D85280A66963793" target="_blank" title="教育統計簡訊" class="text-decoration-none">
                                 ● 教育統計簡訊
-                                <i class="glyphicon glyphicon-circle-arrow-right"></i>
+                                <span class="ms-2"><i class="fa fa-angle-right" aria-hidden="true"></i></span>
                             </a>
                         </div>
-                       
-                    </div>               
+                    </div>
                 </div>
+            </div>
             </div>
         </div>
     </article>

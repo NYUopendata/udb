@@ -52,3 +52,9 @@ a {
 .path a {
     color: #666;
 }
+/*  資訊查詢-標題列 */
+.border-success-subtle > .card-header {
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
