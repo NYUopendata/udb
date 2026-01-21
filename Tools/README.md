@@ -40,6 +40,33 @@
 - `0`：全部測試通過
 - `1`：測試有失敗，或還原/建置/執行任一步驟失敗
 
+## Windows 容器本地 CI（net4.8）
+
+用途：在 Windows 容器中執行與 `.github/workflows/windows-tests.yml` 對齊的建置與測試流程。
+
+### 需求
+
+- Windows 主機（Windows 10/11 或 Windows Server）
+- Docker Desktop / Docker Engine 已切換為 Windows containers
+
+### 用法
+
+在 repo root 執行：
+
+- `powershell -NoProfile -ExecutionPolicy Bypass -File "Tools/ci/windows/run-local-ci.ps1"`
+
+可選參數：
+
+- `-Configuration Debug|Release`（預設 `Debug`）
+- `-ImageTag <tag>`（預設 `ipweb/windows-ci:net48`）
+- `-SkipBuild`（略過 Docker image build）
+
+### 流程
+
+- 建置 Windows 容器（`Tools/ci/windows/Dockerfile`）
+- 將 repo 掛載至容器 `C:\repo`
+- 於容器內還原套件、建置 `IP_Web.DataAccess.IP` 與 `ImportExcel`，並執行 `ImportExcel.UnitTests`、`ImportExcel.FunctionalTests`、`ImportExcel.IntegrationTests`
+
 ## 覆蓋率產生（ImportExcel Functional / Unit）
 
 ### 需求

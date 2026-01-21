@@ -1,9 +1,13 @@
-name: windows-tests
+name: ImportExcel-tests
 
 on:
   workflow_dispatch:
-  pull_request:
   push:
+    paths:
+      - "ImportExcel/**"
+      - "ImportExcel.UnitTests/**"
+      - "ImportExcel.functionalTests/**"
+      - "ImportExcel.IntegrationTests/**"
 
 jobs:
   importexcel-unit-tests:
@@ -15,22 +19,48 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
+      - name: NuGet Restore (packages.config)
+        shell: pwsh
+        run: |
+          $nuget = Join-Path $env:GITHUB_WORKSPACE ".nuget\NuGet.exe"
+          if (-not (Test-Path $nuget)) {
+            throw "NuGet.exe not found at $nuget"
+          }
+          & $nuget restore "$env:GITHUB_WORKSPACE\IP_Web.sln" -NonInteractive -SolutionDirectory "$env:GITHUB_WORKSPACE"
       - name: Restore
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel/ImportExcel.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
           msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
+          msbuild ImportExcel.functionalTests/ImportExcel.FunctionalTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
+          msbuild ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj /t:Restore /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir" /p:RestoreSolutionDirectory="$solutionDir"
       - name: Build IP_Web.DataAccess.IP
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild IP_Web.DataAccess.IP/IP_Web.DataAccess.IP.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
-      - name: Build
+      - name: Build ImportExcel
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel/ImportExcel.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Build ImportExcel.UnitTests
         shell: pwsh
         run: |
           $solutionDir = $env:GITHUB_WORKSPACE + "\"
           msbuild ImportExcel.UnitTests/ImportExcel.UnitTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
-      - name: Run ImportExcel.UnitTests (vstest.console.exe)
+      - name: Build ImportExcel.FunctionalTests
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.functionalTests/ImportExcel.FunctionalTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Build ImportExcel.IntegrationTests
+        shell: pwsh
+        run: |
+          $solutionDir = $env:GITHUB_WORKSPACE + "\"
+          msbuild ImportExcel.IntegrationTests/ImportExcel.IntegrationTests.csproj /t:Build /p:Configuration=$env:CONFIGURATION /p:SolutionDir="$solutionDir"
+      - name: Run ImportExcel tests (vstest.console.exe)
         shell: pwsh
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -42,4 +72,16 @@ jobs:
           if (-not (Test-Path $vstest)) {
             throw "vstest.console.exe not found at $vstest"
           }
-          & $vstest "ImportExcel.UnitTests\bin\Debug\ImportExcel.UnitTests.dll"
+          $configuration = $env:CONFIGURATION
+          $unitTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.UnitTests\bin\$configuration\ImportExcel.UnitTests.dll"
+          $functionalTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.functionalTests\bin\$configuration\ImportExcel.FunctionalTests.dll"
+          $integrationTestDll = Join-Path $env:GITHUB_WORKSPACE "ImportExcel.IntegrationTests\bin\$configuration\ImportExcel.IntegrationTests.dll"
+          function Invoke-VsTest($testDll) {
+            & $vstest $testDll
+            if ($LASTEXITCODE -ne 0) {
+              throw "vstest failed for $testDll with exit code $LASTEXITCODE"
+            }
+          }
+          Invoke-VsTest $unitTestDll
+          Invoke-VsTest $functionalTestDll
+          Invoke-VsTest $integrationTestDll

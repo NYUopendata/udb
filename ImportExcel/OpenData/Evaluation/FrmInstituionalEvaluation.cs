@@ -1,5 +1,6 @@
 ﻿using ImportExcel.Base;
-using ImportExcel.OpenDataInputModel.Evaluation.Commands;
+using ImportExcel.Infrastructure.Abstractions;
+using ImportExcel.OpenDataInputModel.Evaluation.AppService;
 using ImportExcel.OpenDataInputModel.Evaluation.Dto;
 using ImportExcel.Queries;
 using IP_Web.DataAccess.IP;
@@ -18,24 +19,22 @@ namespace ImportExcel.OpenData.Evaluation
 {
     public partial class FrmInstituionalEvaluation : FrmImportBaseForm<InstituionalEvaluationDto>
     {
+        private readonly InstituionalEvaluationAppService _service;
+
         public FrmInstituionalEvaluation(IPeriodQueryService periodQueryService,
             IUniversityQueryService universityQueryService,
-            ISysSequenceService sysSequence) : base(periodQueryService, universityQueryService, sysSequence)
+            ISysSequenceService sysSequence,
+            Func<IUnitOfWork> unitOfWorkFactory) : base(periodQueryService, universityQueryService, sysSequence)
         {
-
+            _service = new InstituionalEvaluationAppService(
+                universityQueryService,
+                sysSequence,
+                unitOfWorkFactory);
         }
 
         public override void Execute(IEnumerable<InstituionalEvaluationDto> commands)
         {
-            var handler = new ImportInstituionalEvaluationsHandler(
-                _universityQuery,
-                _sysSequence,
-                Agent_Conn.ActiveucClient,
-                new InstituionalEvaluationImportSpecification());
-
-            var command = new ImportInstituionalEvaluationsCommand(
-                commands, base.FileName, IPEntities.GetSysDateTime());
-            handler.Handle(command);
+            _service.Import(commands, base.FileName, IPEntities.GetSysDateTime());
         }
     }
 }

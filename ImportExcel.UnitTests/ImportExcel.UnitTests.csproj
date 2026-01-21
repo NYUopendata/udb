@@ -49,6 +49,7 @@
     <Compile Include="Infrastructure\InMemory\InMemoryDataWriter.cs" />
     <Compile Include="Infrastructure\InMemory\InMemoryUnitOfWork.cs" />
     <Compile Include="Infrastructure\InMemory\InMemoryUnitOfWorkState.cs" />
+    <Compile Include="Evaluation\InstituionalEvaluationTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestData\FullTimeTeacherArrearsDtoBuilder.cs" />
     <Compile Include="TestData\InstituionalEvaluationDtoBuilder.cs" />

@@ -1,4 +1,5 @@
 using ImportExcel.Interface;
+using ImportExcel.Infrastructure.Abstractions;
 using ImportExcel.OpenDataInputModel;
 using ImportExcel.Queries;
 using ImportExcel.ReportProcessing.Processors;
@@ -31,6 +32,7 @@ namespace ImportExcel.ReportProcessing
             IPeriodQueryService period = null,
             Agent_Conn agentConnection = null,
             ISysSequenceService sysSequence = null,
+            Func<IUnitOfWork> unitOfWorkFactory = null,
             InputDataAction<STAT_STUDENT_STATISTICS> statStudentStatistics = null)
         {
             if (factory == null)
@@ -42,7 +44,7 @@ namespace ImportExcel.ReportProcessing
             // Register processors that require dependencies
             if (university != null && eduSystem != null && period != null && agentConnection != null)
             {
-                RegisterProcessorsWithDependencies(factory, university, eduSystem, period, agentConnection, sysSequence, statStudentStatistics);
+                RegisterProcessorsWithDependencies(factory, university, eduSystem, period, agentConnection, sysSequence, unitOfWorkFactory, statStudentStatistics);
             }
         }
 
@@ -93,6 +95,7 @@ namespace ImportExcel.ReportProcessing
             IPeriodQueryService period,
             Agent_Conn agentConnection,
             ISysSequenceService sysSequence,
+            Func<IUnitOfWork> unitOfWorkFactory,
             InputDataAction<STAT_STUDENT_STATISTICS> statStudentStatistics)
         {
             // Batch 1: Original POC processors with dependencies
@@ -148,8 +151,11 @@ namespace ImportExcel.ReportProcessing
                 factory.Register("ACCOUNTING_BALANCE_OF_PAYMENTS", () =>
                     new AccountingBalanceOfPaymentsProcessor(period, university, sysSequence));
 
+                if (unitOfWorkFactory == null)
+                    throw new InvalidOperationException("unitOfWorkFactory is required to register InstituionalEvaluation processor.");
+
                 factory.Register("InstituionalEvaluation", () =>
-                    new InstituionalEvaluationProcessor(period, university, sysSequence));
+                    new InstituionalEvaluationProcessor(period, university, sysSequence, unitOfWorkFactory));
             }
 
             // Special processor with InputDataAction dependency

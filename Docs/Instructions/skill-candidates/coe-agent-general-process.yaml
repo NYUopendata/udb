@@ -1,0 +1,173 @@
+skill_process_spec:
+  version: 1.0.0
+  id: coe-agent-general-process
+  name: COE 一般流程（Agent）
+  scope: ci_incident_response
+  goal:
+    - 提供可重用的事件回應與 CI 穩定化流程
+    - 確保證據、決策與修復可追溯
+  description:
+    - 適用於 CI 失敗或工作流程不穩定的情境
+    - 以證據蒐集、分類、修復、驗證與文件化為核心
+  inputs:
+    - name: incident_scope
+      description: 事件描述與範圍
+      owner: Human
+    - name: ci_run_ids
+      description: CI run ID 與記錄
+      owner: Agent
+    - name: recent_changes
+      description: 近期 workflow 或程式變更
+      owner: Agent
+    - name: raw_logs
+      description: 下載並保存的 raw log
+      owner: Agent
+  expected_outputs:
+    - name: coe_record
+      description: 含證據、根因與行動的 COE 紀錄
+    - name: decision_record
+      description: 修復/重試/升級的決策紀錄
+    - name: evidence_bundle
+      description: run 資訊與 raw log 的本地證據
+    - name: loop_models
+      description: Decision table、state machine 與流程模型
+  gates:
+    - id: gate-1
+      description: 證據已蒐集並保存
+      owner: Agent
+    - id: gate-2
+      description: commit/ref 已驗證
+      owner: Agent
+    - id: gate-3
+      description: 根因分類完成
+      owner: Agent
+    - id: gate-4
+      description: 修復或重試決策已確認
+      owner: Human
+    - id: gate-5
+      description: 驗證通過且文件化完成
+      owner: Agent
+  decision_table:
+    - condition: raw log 未取得
+      owner: Agent
+      action: 下載 raw log
+      next_state: EvidenceCaptured
+      record: log 路徑
+    - condition: commit/ref 不一致
+      owner: Agent
+      action: 重新觸發或修正
+      next_state: RetestPending
+      record: ref 差異
+    - condition: infra 或 flake
+      owner: Agent
+      action: 於重試上限內重試
+      next_state: RetestPending
+      record: 重試紀錄
+    - condition: deterministic failure
+      owner: Agent
+      action: 修復並再驗證
+      next_state: Fixing
+      record: 根因與解法
+    - condition: success with warnings
+      owner: Human+Agent
+      action: 判斷修復或接受
+      next_state: WarningReview
+      record: 警告決策
+    - condition: retry 超過上限
+      owner: Human
+      action: 升級與風險通報
+      next_state: Escalated
+      record: 升級紀錄
+  state_machine:
+    states:
+      - Investigating
+      - EvidenceCaptured
+      - Fixing
+      - RetestPending
+      - Validating
+      - WarningReview
+      - Closed
+      - Escalated
+    transitions:
+      - from: Investigating
+        to: EvidenceCaptured
+        trigger: raw log 保存
+      - from: EvidenceCaptured
+        to: Fixing
+        trigger: deterministic failure
+      - from: EvidenceCaptured
+        to: RetestPending
+        trigger: infra or flake
+      - from: Fixing
+        to: Validating
+        trigger: 修復完成
+      - from: RetestPending
+        to: Validating
+        trigger: 重試開始
+      - from: Validating
+        to: WarningReview
+        trigger: success with warnings
+      - from: WarningReview
+        to: Closed
+        trigger: 警告接受
+      - from: WarningReview
+        to: Investigating
+        trigger: 警告需修復
+      - from: Validating
+        to: Closed
+        trigger: success
+      - from: Validating
+        to: Investigating
+        trigger: failure persists
+      - from: Investigating
+        to: Escalated
+        trigger: 超出重試上限
+  process:
+    - step: 1
+      description: 偵測並界定事件範圍
+      owner: Human
+      output: 範圍摘要
+    - step: 2
+      description: 蒐集 run 資訊並下載 raw log
+      owner: Agent
+      output: 證據包
+    - step: 3
+      description: 驗證 commit/ref 一致性
+      owner: Agent
+      output: 版本驗證紀錄
+    - step: 4
+      description: 分類根因並決定修復或重試
+      owner: Human+Agent
+      output: 決策紀錄
+    - step: 5
+      description: 修復並以 CI 驗證
+      owner: Agent
+      output: 驗證結果
+    - step: 6
+      description: 成功但有警告時進行審視
+      owner: Human+Agent
+      output: 警告決策
+    - step: 7
+      description: 更新 COE 並結案
+      owner: Agent
+      output: COE 紀錄
+  success:
+    - 目標 CI 通過且證據完整
+    - COE 更新含根因、解法、預防與重用摘要
+    - 警告決策已記錄
+  failure:
+    - CI 未通過且無法定位根因
+    - 證據不足或流程未完成
+    - 重試超過上限未升級
+  forbidden:
+    - 未保存 raw log 即做決策
+    - 無上限的無限重試
+    - 忽略警告未記錄決策
+  exceptions:
+    - condition: 需要跳過部分流程
+      required: 需有人員明確核准並記錄風險
+  references:
+    - path: Docs/COE/coe-agent-general-process.md
+      description: 原始流程文件
+    - path: Docs/COE/2026-01-17-windows-tests-loop-models.md
+      description: loop 模型範例

@@ -8,6 +8,7 @@ namespace ImportExcel.Infrastructure.Data.SqlServer
 {
     public sealed class SqlReportRepository : IReportRepository
     {
+        private const int DefaultBatchSize = 5000;
         private readonly SqlConnection _connection;
         private readonly SqlTransaction _transaction;
         private readonly bool _ownsConnection;
@@ -40,6 +41,7 @@ namespace ImportExcel.Infrastructure.Data.SqlServer
             {
                 using (var bulkCopy = new SqlBulkCopy(_connection, SqlBulkCopyOptions.KeepNulls, _transaction))
                 {
+                    bulkCopy.BatchSize = DefaultBatchSize;
                     bulkCopy.DestinationTableName = $"dbo.{dataTable.TableName}";
                     bulkCopy.WriteToServer(dataTable);
                 }

@@ -342,6 +342,7 @@
     <Compile Include="Kernal\Event\IInternalRequestHandler.cs" />
     <Compile Include="Kernal\Seed\AbstractEntity.cs" />
     <Compile Include="Kernal\Seed\AggregateRoot.cs" />
+    <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\AppService\InstituionalEvaluationAppService.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\AggregateModel\InstituionalEvaluationReport.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsCommand.cs" />
     <Compile Include="OpenDataInputModel\Evaluation\InstituionalEvaluation\Commands\ImportInstituionalEvaluationsHandler.cs" />

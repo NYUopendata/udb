@@ -1,0 +1,203 @@
+skill_process_spec:
+  version: 1.2.0
+  id: container-ci
+  name: 容器本地 CI
+  scope: local_container_ci
+  goal:
+    - 提供可重現的容器化本地 CI
+    - 與對應 CI 工作流程的建置與測試行為一致
+    - 支援多個 target profile 的環境建置與測試
+  description:
+    - 使用容器建置與測試以確保一致性
+    - 規格為實作無關，不包含任何語言或工具的指令格式
+  inputs:
+    - name: target_profile
+      description: 目標平台設定檔名稱
+      default: project-default
+      owner: Agent
+    - name: configuration
+      description: 建置組態（Debug/Release）
+      default: Debug
+      owner: Agent
+    - name: image_tag
+      description: 容器映像標籤
+      owner: Agent
+    - name: skip_image_build
+      description: 是否略過映像建置
+      owner: Agent
+    - name: repo_mount_path
+      description: 容器內專案根目錄掛載路徑
+      owner: Agent
+    - name: build_targets
+      description: 建置目標清單
+      owner: Agent
+    - name: test_targets
+      description: 測試目標清單
+      owner: Agent
+  profiles:
+    - name: windows-net48
+      os: windows
+      container_mode: windows
+      runtime: .NET Framework 4.8
+      build_tools:
+        - MSBuild
+      test_tools:
+        - VSTest
+      package_restore:
+        - packages.config
+    - name: linux-dotnet
+      os: linux
+      container_mode: linux
+      runtime: dotnet-sdk
+      build_tools:
+        - dotnet-sdk
+      test_tools:
+        - dotnet-test-runner
+      package_restore:
+        - project-defined
+  expected_outputs:
+    - name: image_ready
+      description: 目標平台容器映像可用
+    - name: build_result
+      description: 建置結果與記錄
+    - name: test_result
+      description: 測試結果與記錄
+    - name: logs
+      description: 可追溯的步驟日誌
+  gates:
+    - id: gate-1
+      description: 目標平台與主機相容性確認
+      owner: Agent
+    - id: gate-2
+      description: 容器映像可用
+      owner: Agent
+    - id: gate-3
+      description: 相依套件還原完成
+      owner: Agent
+    - id: gate-4
+      description: 建置完成
+      owner: Agent
+    - id: gate-5
+      description: 測試完成
+      owner: Agent
+  decision_table:
+    - condition: 主機不支援 target profile
+      owner: Agent
+      action: 停止並升級
+      next_state: Escalated
+      record: 失敗原因
+    - condition: 容器映像不可用且允許建置
+      owner: Agent
+      action: 建置或取得映像
+      next_state: ImageReady
+      record: 映像來源
+    - condition: 相依還原失敗
+      owner: Agent
+      action: 停止並回報
+      next_state: Failed
+      record: 還原失敗紀錄
+    - condition: 建置失敗
+      owner: Agent
+      action: 停止並回報
+      next_state: Failed
+      record: 建置失敗紀錄
+    - condition: 測試失敗
+      owner: Agent
+      action: 停止並回報
+      next_state: Failed
+      record: 測試失敗紀錄
+    - condition: 全部成功
+      owner: Agent
+      action: 結案
+      next_state: Succeeded
+      record: 成功紀錄
+  state_machine:
+    states:
+      - Scoping
+      - ImageReady
+      - Mounted
+      - Restored
+      - Built
+      - Tested
+      - Succeeded
+      - Failed
+      - Escalated
+    transitions:
+      - from: Scoping
+        to: ImageReady
+        trigger: 環境相容且映像可用
+      - from: ImageReady
+        to: Mounted
+        trigger: 掛載完成
+      - from: Mounted
+        to: Restored
+        trigger: 相依還原完成
+      - from: Restored
+        to: Built
+        trigger: 建置完成
+      - from: Built
+        to: Tested
+        trigger: 測試完成
+      - from: Tested
+        to: Succeeded
+        trigger: 成功
+      - from: Scoping
+        to: Escalated
+        trigger: 主機不支援
+      - from: Restored
+        to: Failed
+        trigger: 建置失敗
+      - from: Built
+        to: Failed
+        trigger: 測試失敗
+  process:
+    - step: 1
+      description: 驗證主機與 target profile 相容性
+      owner: Agent
+      output: 相容性確認紀錄
+    - step: 2
+      description: 建置或取得容器映像並驗證工具鏈可用
+      owner: Agent
+      output: 映像可用紀錄
+    - step: 3
+      description: 掛載專案並設定工作目錄
+      owner: Agent
+      output: 掛載與路徑紀錄
+    - step: 4
+      description: 執行相依套件還原
+      owner: Agent
+      output: 還原紀錄
+    - step: 5
+      description: 建置指定目標
+      owner: Agent
+      output: 建置紀錄
+    - step: 6
+      description: 執行指定測試集合
+      owner: Agent
+      output: 測試紀錄
+    - step: 7
+      description: 收集日誌與結果並結案
+      owner: Agent
+      output: 日誌與結果摘要
+  success:
+    - 容器映像可用且可正常啟動
+    - 建置與測試皆成功
+    - 日誌可追溯每個階段結果
+  failure:
+    - 主機不支援目標平台或容器模式不符
+    - 映像不可用或工具鏈缺失
+    - 相依還原、建置或測試失敗
+    - 專案路徑或目標不存在
+  forbidden:
+    - 在規格中包含任何語言或工具的具體指令格式
+    - 內嵌認證資訊、機密或個人資料
+    - 要求互動式輸入或人工介入
+    - 任意變更或刪除來源檔案
+  exceptions:
+    - condition: 必須跳過測試或映像建置
+      required: 需有人員明確核准並記錄
+  references:
+    - path: .github/workflows/windows-tests.yml
+      description: 對應 CI 工作流程
+    - path: Docs/Instructions/container-ci-spec.yaml
+      description: 原始規格（泛化）

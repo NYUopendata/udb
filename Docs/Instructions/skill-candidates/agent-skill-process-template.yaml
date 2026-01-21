@@ -1,0 +1,59 @@
+skill_process_spec:
+  version: 1.0.0
+  id: example-skill
+  name: 範例流程
+  scope: example_scope
+  goal:
+    - 明確描述流程的目標與可量化成果。
+  description:
+    - 說明流程用途、適用情境、與限制邊界。
+  inputs:
+    - name: input_name
+      description: 輸入說明
+      owner: Agent
+  expected_outputs:
+    - name: output_name
+      description: 輸出說明
+  gates:
+    - id: gate-1
+      description: 範例 Gate
+      owner: Human
+  decision_table:
+    - condition: 條件描述
+      owner: Agent
+      action: 行動描述
+      next_state: NextState
+      record: 紀錄項目
+  state_machine:
+    states:
+      - Scoping
+      - Processing
+      - Closed
+      - Escalated
+    transitions:
+      - from: Scoping
+        to: Processing
+        trigger: ready
+      - from: Processing
+        to: Closed
+        trigger: success
+      - from: Processing
+        to: Escalated
+        trigger: blocked
+  process:
+    - step: 1
+      description: 第一步行動
+      owner: Agent
+      output: 產出摘要
+  success:
+    - 定義可驗證的成功條件。
+  failure:
+    - 定義失敗條件與風險訊號。
+  forbidden:
+    - 列出禁止事項與不可跳過的步驟。
+  exceptions:
+    - condition: 需要例外時
+      required: 需有人員明確核准並記錄
+  references:
+    - path: Docs/Instructions/skill-candidates/agent-skill-process-template.yaml
+      description: 模板本身

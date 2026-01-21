@@ -1,0 +1,206 @@
+skill_process_spec:
+  version: 1.0.0
+  id: governance-docs-change
+  name: 治理文件變更行動指南
+  scope: governance_docs
+  goal:
+    - 確保治理文件變更遵循正式審查流程
+    - 避免層級重疊或衝突
+    - 具備可追溯的決策紀錄
+  description:
+    - 適用於 CHARTER、PRINCIPLES、Implementation-principle 的變更
+    - 流程為實作無關，重點為證據、決策與人/agent 邊界
+  inputs:
+    - name: change_scope
+      description: 變更範圍與理由
+      owner: Human
+    - name: target_docs
+      description: 目標治理文件清單
+      owner: Agent
+    - name: policy_refs
+      description: 既有治理政策引用
+      owner: Agent
+    - name: overlap_check_notes
+      description: 重疊/衝突分析紀錄
+      owner: Agent
+    - name: review_decision
+      description: 審查決策與核准紀錄
+      owner: Human
+  expected_outputs:
+    - name: adr_proposal
+      description: ADR 提案（變更理由與決策）
+    - name: overlap_record
+      description: 重疊/衝突檢查紀錄
+    - name: pr_package
+      description: PR 審查包與範圍摘要
+    - name: decision_record
+      description: 通過/退回/例外核准決策
+    - name: coe_record
+      description: 流程被跳過或違反時的 COE 紀錄
+  gates:
+    - id: gate-1
+      description: 範圍確認與責任人指派
+      owner: Human
+    - id: gate-2
+      description: ADR 已建立並引用
+      owner: Agent
+    - id: gate-3
+      description: 重疊/衝突檢查已記錄
+      owner: Agent
+    - id: gate-4
+      description: PR 審查包完成
+      owner: Agent
+    - id: gate-5
+      description: 審查決策已記錄
+      owner: Human
+  decision_table:
+    - condition: 治理文件有變更
+      owner: Agent
+      action: 啟動治理變更流程
+      next_state: Scoping
+      record: 範圍摘要
+    - condition: 變更包含 CHARTER
+      owner: Human
+      action: 確認組織級核准路徑
+      next_state: Scoping
+      record: 核准計畫
+    - condition: ADR 缺失
+      owner: Agent
+      action: 製作 ADR 提案
+      next_state: ADRDrafted
+      record: ADR 參考
+    - condition: 發現重疊或衝突
+      owner: Human+Agent
+      action: 解決或升級
+      next_state: Resolving
+      record: 衝突紀錄
+    - condition: 尚未建立 PR
+      owner: Agent
+      action: 建立審查包
+      next_state: PRReady
+      record: PR 摘要
+    - condition: 審查退回
+      owner: Human+Agent
+      action: 修正或撤回
+      next_state: Revising
+      record: 決策紀錄
+    - condition: 申請例外
+      owner: Human
+      action: 決定是否同意
+      next_state: ExceptionRequested
+      record: 例外紀錄
+    - condition: 例外核准
+      owner: Human+Agent
+      action: 依例外流程執行並記錄 COE
+      next_state: ExceptionGranted
+      record: COE 紀錄
+    - condition: 審查通過
+      owner: Human
+      action: 結案並更新狀態
+      next_state: Closed
+      record: 決策紀錄
+  state_machine:
+    states:
+      - Scoping
+      - ADRDrafted
+      - OverlapChecked
+      - PRReady
+      - UnderReview
+      - Revising
+      - Rejected
+      - ExceptionRequested
+      - ExceptionGranted
+      - Closed
+    transitions:
+      - from: Scoping
+        to: ADRDrafted
+        trigger: ADR 已建立
+      - from: ADRDrafted
+        to: OverlapChecked
+        trigger: 重疊檢查完成
+      - from: OverlapChecked
+        to: PRReady
+        trigger: 審查包完成
+      - from: PRReady
+        to: UnderReview
+        trigger: 審查開始
+      - from: UnderReview
+        to: Revising
+        trigger: 需修正
+      - from: UnderReview
+        to: Closed
+        trigger: 通過
+      - from: UnderReview
+        to: Rejected
+        trigger: 拒絕
+      - from: Rejected
+        to: Scoping
+        trigger: 重新定義範圍
+      - from: Revising
+        to: PRReady
+        trigger: 修正完成
+      - from: Scoping
+        to: ExceptionRequested
+        trigger: 需要例外
+      - from: ExceptionRequested
+        to: ExceptionGranted
+        trigger: 人員核准
+      - from: ExceptionGranted
+        to: Closed
+        trigger: 記錄並結案
+  process:
+    - step: 1
+      description: 識別治理文件變更並確認範圍
+      owner: Human
+      output: 範圍與責任歸屬
+    - step: 2
+      description: 建立 ADR 提案與決策意圖
+      owner: Agent
+      output: ADR 提案
+    - step: 3
+      description: 進行重疊/衝突檢查
+      owner: Agent
+      output: 重疊檢查紀錄
+    - step: 4
+      description: 建立 PR 審查包
+      owner: Agent
+      output: PR 摘要
+    - step: 5
+      description: 取得審查決策並回饋修正
+      owner: Human
+      output: 決策紀錄
+    - step: 6
+      description: 例外核准時建立 COE 紀錄
+      owner: Human+Agent
+      output: COE 紀錄
+    - step: 7
+      description: 結案並更新狀態
+      owner: Agent
+      output: 結案紀錄
+  success:
+    - ADR 存在且可追溯
+    - 重疊檢查完成且無衝突
+    - 審查完成並完成決策紀錄
+  failure:
+    - 無 ADR 或無審查紀錄
+    - 重疊或衝突未解決
+    - 需人員核准時未取得同意
+  forbidden:
+    - 未取得組織級核准即變更 CHARTER
+    - 跳過重疊/衝突檢查
+    - 未有審查決策即合併
+    - 把例外當作常態
+  exceptions:
+    - condition: 必須跳過正式流程
+      required: 需有人員明確核准並記錄 COE
+  references:
+    - path: Docs/Instructions/governance-docs-change-action-guide.md
+      description: 原始指南
+    - path: Docs/ADR/003-governance-docs-update.md
+      description: 治理文件更新要求
+    - path: Docs/ADR/005-governance-docs-change-process-enforcement.md
+      description: 治理變更流程強制化
+    - path: Implementation-principle.md
+      description: 實作層規範
+    - path: CHECKLIST.md
+      description: 檢核清單

@@ -85,6 +85,11 @@ Don't create ADRs for:
   - Enables future support for EF Core, PostgreSQL, and Dapper
   - Status: Proposed
 
+- [ADR-005: Governance Docs Change Process Enforcement](005-governance-docs-change-process-enforcement.md) - **Proposed** (2026-01-17)
+  - Enforces ADR + PR review for governance docs changes
+  - Requires overlap/conflict checks with recorded results
+  - Status: Proposed
+
 ### Deprecated
 
 *None yet*

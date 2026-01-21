@@ -332,6 +332,14 @@ dotnet test /p:CollectCoverage=true
 - Fix broken tests immediately
 - No disabled tests without documented justification
 
+### CI Failure Response (COE Loop)
+
+- Start the COE loop immediately on CI failures tied to your changes.
+- Capture evidence (run IDs, timestamps, raw logs) and verify commit/ref.
+- Classify infra/flake vs deterministic failure; rerun only within a retry cap.
+- Apply fixes and revalidate until success or escalation to a human with risk summary.
+- If CI passes with warnings, triage and record fix vs accept decisions.
+
 ### Testing Tools & Frameworks
 
 > **Implements**: Tests Must Pass (PRINCIPLES.md §2)
@@ -998,6 +1006,8 @@ using (var heipContext = ContextManager.GetObjectContext(DataAccessContext.DataA
 - ✓ Read files before editing
 - ✓ Use specialized tools (Read/Edit/Write) over bash for file operations
 - ✓ Run builds and tests before committing
+- ✓ Start the COE loop on CI failure; continue until success or escalation with risk summary
+- ✓ Governance docs changes (CHARTER/PRINCIPLES/Implementation-principle) require ADR proposal, overlap check, and PR review
 - ✓ Follow existing code patterns
 - ✓ Respect layer boundaries
 - ✓ Validate inputs and outputs
