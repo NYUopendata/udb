@@ -10,13 +10,13 @@
 }
 <div class="bordered-tab-contents ">
     <div class="CustomizePanel-Heading">
-        <ul id="Query_Tab" class="nav nav-pills">
-            <li id="Public" class="active">
-                <a data-bs-toggle="pill" href="#Public_List">國立</a>
+        <ul id="Query_Tab" class="nav nav-pills" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a id="Public" class="nav-link active" data-bs-toggle="pill" href="#Public_List" role="tab" aria-controls="Public_List" aria-selected="true">國立</a>
             </li>
 
-            <li id="Private">
-                <a data-bs-toggle="pill" href="#Private_List">私立</a>
+            <li class="nav-item" role="presentation">
+                <a id="Private" class="nav-link" data-bs-toggle="pill" href="#Private_List" role="tab" aria-controls="Private_List" aria-selected="false">私立</a>
             </li>
         </ul>
     </div>
@@ -275,20 +275,16 @@
 
 <script language="javascript" type="text/javascript">
     $(document).ready(function () {
-        $("#Query_Tab li").bind("click", (e) => {
-            if (e.currentTarget.id === "Public") {
-                if ($("#Public_List").hasClass("active")) {
-                    $("#Public_List table tbody a").first().focus();
-                } else {
-                    setTimeout(() => { $("#Public_List table tbody a").first().focus(); }, 200);
-                }
-            } else if (e.currentTarget.id === "Private") {
-                if ($("#Private_List").hasClass("active")) {
-                    $("#Private_List table tbody a").first().focus();
-                } else {
-                    setTimeout(() => { $("#Private_List table tbody a").first().focus(); }, 200);
-                }
-            }
+        $('#Query_Tab a[data-bs-toggle="pill"]').on('shown.bs.tab', function (e) {
+            const target = $(e.target).attr('href');
+            const $panel = $(target);
+            setTimeout(() => { $panel.find('table tbody a').first().focus(); }, 0);
         });
+
+        // 初次載入時，將焦點移到目前顯示分頁的第一個連結
+        const $activePanel = $('.tab-pane.active.show');
+        if ($activePanel.length) {
+            setTimeout(() => { $activePanel.find('table tbody a').first().focus(); }, 0);
+        }
     });
-</script>
+    </script>
