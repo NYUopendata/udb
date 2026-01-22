@@ -98,7 +98,7 @@
                                 檢核無誤
                             </button>
                             @*<input class="btn btn-primary" data-loading-text="Loading..." type="button" value="Correct" id="AjaxCorrectButton" onclick="AjaxCorrect('@item.QC_TEACHER_KEY',@paging.PageNumber)">*@
-                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                            @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                             , routeValues: new FormDataRequest { PrimaryKey = item.QC_TEACHER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                            , htmlAttributes: new { @class = "btn btn-default" })
                         </div>

@@ -14,18 +14,18 @@
 @section FilterDownLoadContent
 {
     <div class="FilterDownLoad">
-        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx</a>
-        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods</a>
-        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv</a>
+        <a href="#" class="btn btn-success" onclick="ExportFile('xlsx')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx</a>
+        <a href="#" class="btn btn-primary" onclick="ExportFile('ods')" title="[下載 匯出為ODF檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods</a>
+        <a href="#" class="btn btn-warning" onclick="ExportFile('csv')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv</a>
         
         @if (debugEnabled)
         {
             <br/><br/>
             <div class="debug-buttons" style="border-top: 1px dashed #ccc; padding-top: 10px; margin-top: 10px;">
                 <small class="text-muted">偵錯工具</small><br/>
-                <a href="#" class="btn btn-info btn-sm" onclick="DebugExportTest()" title="[偵錯] 測試基本資訊"><i class="glyphicon glyphicon-info-sign" aria-hidden="true"></i> 基本資訊</a>
-                <a href="#" class="btn btn-warning btn-sm" onclick="DebugDataTest()" title="[偵錯] 測試資料資訊"><i class="glyphicon glyphicon-list" aria-hidden="true"></i> 資料資訊</a>
-                <a href="#" class="btn btn-danger btn-sm" onclick="TestExportFile('xlsx')" title="[偵錯] 測試實際匯出"><i class="glyphicon glyphicon-flash" aria-hidden="true"></i> 測試匯出</a>
+                <a href="#" class="btn btn-info btn-sm" onclick="DebugExportTest()" title="[偵錯] 測試基本資訊"><i class="fa-solid fa-info-sign" aria-hidden="true"></i> 基本資訊</a>
+                <a href="#" class="btn btn-warning btn-sm" onclick="DebugDataTest()" title="[偵錯] 測試資料資訊"><i class="fa-solid fa-list" aria-hidden="true"></i> 資料資訊</a>
+                <a href="#" class="btn btn-danger btn-sm" onclick="TestExportFile('xlsx')" title="[偵錯] 測試實際匯出"><i class="fa-solid fa-flash" aria-hidden="true"></i> 測試匯出</a>
             </div>
         }
     </div>

@@ -84,7 +84,7 @@
                                 case "Administrator":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                            , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                         @*<input class="btn btn-default" type="button" value="開始學術專長檢核" onclick="AjaxCheck('@item.UNIVERSITY_ID',@ViewData["page"],'BEGIN')">
@@ -94,7 +94,7 @@
                                 case "HEIP":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                         <input class="btn btn-default" type="button" value="開始學術專長檢核" onclick="AjaxCheck('@item.UNIVERSITY_ID',@ViewData["page"],'BEGIN')">
@@ -104,7 +104,7 @@
                                 case "PART-TIME":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                     }

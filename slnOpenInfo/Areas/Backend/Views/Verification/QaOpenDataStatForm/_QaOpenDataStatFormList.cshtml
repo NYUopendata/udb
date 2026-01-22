@@ -15,16 +15,16 @@
     <div class="btn-group pull-right">
         @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
         {
-        <a class="btn btn-success" href="#" title="Close" id="close"><span class="glyphicon glyphicon-ok-sign">作業完成</span></a>
+        <a class="btn btn-success" href="#" title="Close" id="close"><span class="fa-solid fa-ok-sign">作業完成</span></a>
         }
-        <a class="btn btn-success" href="#" title="commit" id="commit"><span class="glyphicon glyphicon-ok-sign">檢核完成</span></a>
+        <a class="btn btn-success" href="#" title="commit" id="commit"><span class="fa-solid fa-ok-sign">檢核完成</span></a>
         <div class="btn btn-warning">
-            <span class='glyphicon glyphicon-print'>
+            <span class='fa-solid fa-print'>
                 <a style="color:white" href=@Url.Action("Download", "QaOpenDataStatForm", new { User = User.Identity.Name,fileType="zip" })>完整下載</a>
             </span>
         </div>
 
-        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-eye-open'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
+        @Html.NoEncodeActionLink("<span class='fa-solid fa-eye-open'>檢核表預覽</span>", "Preview", "Preview", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = User.GetUserGroupUniversity(), PageNumber = Model.PageNumber, PageSize = Model.PageSize }
 , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
     </div>
@@ -105,7 +105,7 @@
                     @if (User.GetGroupID().Equals("HEIP") || User.GetGroupID().Equals("Administrator"))
                     {
 
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
+                    @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
 , htmlAttributes: new { @class = "btn btn-primary" })
 
@@ -196,7 +196,7 @@
                         {
                             <div class="row align-middle" style="margin-top:10px;">
                                 <div class="col-sm-12">
-                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-eye-open'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
+                                    @Html.NoEncodeActionLink("<span class='fa-solid fa-eye-open'>開始檢核</span>", "Edit", "Edit", Model.ControllerName
                                    , routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                    , htmlAttributes: new { @class = "btn btn-default" })
                                 </div>
@@ -207,7 +207,7 @@
                     {
                 <div class="row  align-middle" style="margin-top:10px;">
                     <div>
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'>刪除作業</span>", "Delete", "Delete"
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'>刪除作業</span>", "Delete", "Delete"
                        , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.QA_OPENDATA_STAT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-danger" })
                     </div>

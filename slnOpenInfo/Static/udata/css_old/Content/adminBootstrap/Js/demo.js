@@ -170,7 +170,7 @@ $(function () {
   // Create the tab button
   var $tabButton = $('<li />', { 'class': 'active' })
     .html('<a href=\'#control-sidebar-theme-demo-options-tab\' data-toggle=\'tab\'>'
-      + '<i class="glyphicon glyphicon-wrench"></i>'
+      + '<i class="fa-solid fa-wrench"></i>'
       + '</a>')
 
   // Add the tab button to the right sidebar tabs

@@ -29,8 +29,8 @@
             </th>
             <th>
                 <div class="pull-right">
-                    @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new { Value = ViewData["key"] }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })*@
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
+                    @*@Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new { Value = ViewData["key"] }, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })*@
+                    @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName
                    , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
                    , htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })
                 </div>
@@ -54,15 +54,15 @@
                 </th>
                 <td>
                     <div class="pull-right">
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_OPERATOR_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-search'></span>", "Details", "Details", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_OPERATOR_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_OPERATOR_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
                     </div>

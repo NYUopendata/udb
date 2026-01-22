@@ -32,7 +32,7 @@
             <nav class="navbar navbar-static-top">
 
                 <!-- Sidebar toggle button-->
-                <a class="glyphicon glyphicon-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
+                <a class="fa-solid fa-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
                 data-bs-toggle="push-menu" role="button">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="icon-bar"></span>
@@ -48,14 +48,14 @@
                         @Html.Partial("_LoginPartial")
                         <!-- Control Sidebar Toggle Button -->
                         @* <li>
-                            <a href="#" data-bs-toggle="control-sidebar"><i class="glyphicon glyphicon-cog"></i></a>
+                            <a href="#" data-bs-toggle="control-sidebar"><i class="fa-solid fa-cog"></i></a>
                         </li> *@
                     </ul>
                 </div>
             <ul class="nav navbar-nav navbar-right">
                 <li> 
                     <a href="/udata/Index">
-                        <i class="glyphicon glyphicon-home" title="移至首頁" aria-hidden="true"></i>
+                        <i class="fa-solid fa-home" title="移至首頁" aria-hidden="true"></i>
                         首頁
                     </a>
                 </li> 
@@ -119,8 +119,8 @@
         <aside class="control-sidebar control-sidebar-dark">
             <!-- Create the tabs -->
             <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-                <li><a href="#control-sidebar-home-tab" data-bs-toggle="tab"><i class="glyphicon glyphicon-home"></i></a></li>
-                <li><a href="#control-sidebar-settings-tab" data-bs-toggle="tab"><i class="glyphicon glyphicon-cog"></i></a></li>
+                <li><a href="#control-sidebar-home-tab" data-bs-toggle="tab"><i class="fa-solid fa-home"></i></a></li>
+                <li><a href="#control-sidebar-settings-tab" data-bs-toggle="tab"><i class="fa-solid fa-cog"></i></a></li>
             </ul>
             <!-- Tab panes -->
             <div class="tab-content">
@@ -130,7 +130,7 @@
                     <ul class="control-sidebar-menu">
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-gift bg-red"></i>
+                                <i class="menu-icon fa-solid fa-gift bg-red"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
                                     <p>Will be 23 on April 24th</p>
@@ -139,7 +139,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-user bg-yellow"></i>
+                                <i class="menu-icon fa-solid fa-user bg-yellow"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
                                     <p>New phone +1(800)555-1234</p>
@@ -148,7 +148,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-envelope bg-light-blue"></i>
+                                <i class="menu-icon fa-solid fa-envelope bg-light-blue"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
                                     <p>nora@example.com</p>
@@ -157,7 +157,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-file bg-green"></i>
+                                <i class="menu-icon fa-solid fa-file bg-green"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
                                     <p>Execution time 5 seconds</p>
@@ -271,7 +271,7 @@
                         <div class="form-group">
                             <label class="control-sidebar-subheading">
                                 Delete chat history
-                                <a href="javascript:void(0)" class="text-red pull-right"><i class="glyphicon glyphicon-trash"></i></a>
+                                <a href="javascript:void(0)" class="text-red pull-right"><i class="fa-solid fa-trash"></i></a>
                             </label>
                         </div>
                         <!-- /.form-group -->
@@ -291,13 +291,13 @@
             e.preventDefault(); $("#wrapper").toggleClass("toggled");
 
             var $this = $(this);
-            if ($this.hasClass('glyphicon glyphicon-menu-left')) {
-                $('#menu-toggle').removeClass('glyphicon glyphicon-menu-left');
-                $this.addClass('glyphicon glyphicon-menu-right');
+            if ($this.hasClass('fa-solid fa-menu-left')) {
+                $('#menu-toggle').removeClass('fa-solid fa-menu-left');
+                $this.addClass('fa-solid fa-menu-right');
             }
-            else if ($this.hasClass('glyphicon glyphicon-menu-right')) {
-                $('#menu-toggle').removeClass('glyphicon glyphicon-menu-right');
-                $this.addClass('glyphicon glyphicon-menu-left');
+            else if ($this.hasClass('fa-solid fa-menu-right')) {
+                $('#menu-toggle').removeClass('fa-solid fa-menu-right');
+                $this.addClass('fa-solid fa-menu-left');
             }
         });
 
