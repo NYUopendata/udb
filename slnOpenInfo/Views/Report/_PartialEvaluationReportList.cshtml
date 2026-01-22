@@ -68,34 +68,34 @@
                                 <!--NEW_xlsx    /download/udata/static_file/-->
                                 <td headers="xlsx" class="text-center">
                                     <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx
+                                        <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                     </a>
                                 </td>
 
                                 <!--NEW_ods-->
                                 <td headers="ods" class="text-center">
                                     <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods
+                                        <i class="fas fa-download" aria-hidden="true"></i> .ods
                                     </a>
                                 </td>
 
                                 <!--NEW_csv-->
                                 <td headers="csv" class="text-center">
                                     <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv
+                                        <i class="fas fa-download" aria-hidden="true"></i> .csv
                                     </a>
                                 </td>
                             }
                             else
                             {
                                 <td headers="xlsx" class="text-center">
-                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .xlsx</button>
                                 </td>
                                 <td headers="ods" class="text-center">
-                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods</button>
+                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .ods</button>
                                 </td>
                                 <td headers="csv" class="text-center">
-                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv</button>
+                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .csv</button>
                                 </td>
                             }
 
@@ -114,34 +114,34 @@
                             <!--NEW_xlsx    /download/udata/static_file/-->
                             <td headers="xlsx" class="text-center">
                                 <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx
+                                    <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                 </a>
                             </td>
 
                             <!--NEW_ods-->
                             <td headers="ods" class="text-center">
                                 <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods
+                                    <i class="fas fa-download" aria-hidden="true"></i> .ods
                                 </a>
                             </td>
 
                             <!--NEW_csv-->
                             <td headers="csv" class="text-center">
                                 <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv
+                                    <i class="fas fa-download" aria-hidden="true"></i> .csv
                                 </a>
                             </td>
                         }
                         else
                         {
                             <td headers="xlsx" class="text-center">
-                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .xlsx</button>
                             </td>
                             <td headers="ods" class="text-center">
-                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods</button>
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .ods</button>
                             </td>
                             <td headers="csv" class="text-center">
-                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv</button>
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .csv</button>
                             </td>
                         }
 
@@ -183,34 +183,34 @@
                                 <!--NEW_xlsx    /download/udata/static_file/-->
                                 <td headers="xlsx" class="text-center">
                                     <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "") [下載 匯出為EXCEL檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx
+                                        <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                     </a>
                                 </td>
 
                                 <!--NEW_ods-->
                                 <td headers="ods" class="text-center">
                                     <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".ods").Replace("#", "") [下載 匯出為ods檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods
+                                        <i class="fas fa-download" aria-hidden="true"></i> .ods
                                     </a>
                                 </td>
 
                                 <!--NEW_csv-->
                                 <td headers="csv" class="text-center">
                                     <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="@string.Concat(report.REPORT_NAME,".csv").Replace("#", "") [下載 匯出為csv檔案格式]">
-                                        <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv
+                                        <i class="fas fa-download" aria-hidden="true"></i> .csv
                                     </a>
                                 </td>
                             }
                             else
                             {
                                 <td headers="xlsx" class="text-center">
-                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                    <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .xlsx</button>
                                 </td>
                                 <td headers="ods" class="text-center">
-                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods</button>
+                                    <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .ods</button>
                                 </td>
                                 <td headers="csv" class="text-center">
-                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv</button>
+                                    <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .csv</button>
                                 </td>
                             }
 
@@ -229,34 +229,34 @@
                             <!--NEW_xlsx    /download/udata/static_file/-->
                             <td headers="xlsx" class="text-center">
                                 <a class="btn  btn-success" href="@(folderPath)@string.Concat(report.REPORT_NAME,".xlsx").Replace("#", "")" target="_blank" title="[下載 匯出為EXCEL檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx
+                                    <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                 </a>
                             </td>
 
                             <!--NEW_ods-->
                             <td headers="ods" class="text-center">
                                 <a class="btn  btn-primary" href="@(folderPath)@string.Concat(report.REPORT_NAME,".ods").Replace("#", "")" target="_blank" title="[下載 匯出為ods檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods
+                                    <i class="fas fa-download" aria-hidden="true"></i> .ods
                                 </a>
                             </td>
 
                             <!--NEW_csv-->
                             <td headers="csv" class="text-center">
                                 <a class="btn  btn-warning" href="@(folderPath)@string.Concat(report.REPORT_NAME,".csv").Replace("#", "")" target="_blank" title="[下載 匯出為csv檔案格式]">
-                                    <i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv
+                                    <i class="fas fa-download" aria-hidden="true"></i> .csv
                                 </a>
                             </td>
                         }
                         else
                         {
                             <td headers="xlsx" class="text-center">
-                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .xlsx</button>
+                                <button class="btn  btn-success" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "xlsx", Parameter = string.Empty })')" title="[下載 匯出為EXCEL檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .xlsx</button>
                             </td>
                             <td headers="ods" class="text-center">
-                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .ods</button>
+                                <button class="btn  btn-primary" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "ods", Parameter = string.Empty })')" title="[下載 匯出為ODF檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .ods</button>
                             </td>
                             <td headers="csv" class="text-center">
-                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fa-solid fa-download-alt" aria-hidden="true"></i> .csv</button>
+                                <button class="btn  btn-warning" onclick="CatalogExportFile('@Url.Action("Export", report.REPORT_ID, new { FileType = "csv", Parameter = string.Empty })')" title="[下載 匯出為CSV通用檔案格式] "><i class="fas fa-download" aria-hidden="true"></i> .csv</button>
                             </td>
                         }
 

@@ -12,7 +12,7 @@
 {
     <div class="form-horizontal">
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label" for="ddluserGroupList">使用者群組：</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddluserGroupList">使用者群組：</label>
             <div class="col-sm-10">
 
                 @Html.DropDownList("ddluserGroupList", ViewBag.userGroupList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
@@ -21,7 +21,7 @@
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label" for="ddlauthorityList">使用權限：</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlauthorityList">使用權限：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlauthorityList", ViewBag.authorityList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
 
@@ -30,7 +30,7 @@
         <hr />
       
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label" for="userName">使用者名稱：</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="userName">使用者名稱：</label>
             <div class="col-sm-4">
                 <input class="form-control text-box single-line" id="userName" type="text" value="" />
             </div>

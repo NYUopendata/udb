@@ -12,7 +12,7 @@
 {
     <div class="form-horizontal">
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label" for="ddlauthorityList">網站：</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlauthorityList">網站：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlWebsiteList", ViewBag.WebsiteList as SelectList, new { @class = "selectpicker", @title = "請選擇" })
             </div>

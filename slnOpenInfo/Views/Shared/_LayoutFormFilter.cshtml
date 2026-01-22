@@ -4,9 +4,11 @@
         @RenderSection("FormheadingContent", required: false)
     </div>
     <div class="card-body">
-        <div class="row col-sm-12">
-            <label class="control-label">查詢條件</label>
+        <div class="row">
+          <div class="col-12">
+            <label class="text-sm-end">查詢條件</label>
             @RenderSection("FilterContent", required: false)
+        </div>
         </div>
     </div>
 </div>

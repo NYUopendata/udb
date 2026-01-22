@@ -15,28 +15,28 @@
 {
     <div class="form-horizontal">
         <div class="row mb-3">
-            <label class="col-form-label col-sm-2" for="ddlYearList">學年度：</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlYearList">學年度：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-form-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-form-label col-sm-2" for="ddlUniversityType">學校類別：</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3" id="replacetargetComboBox">
-            <label class="col-form-label col-sm-2" for="ddluniversityList">學校名稱：</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddluniversityList">學校名稱：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new
             {
@@ -51,7 +51,7 @@
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-form-label col-sm-2" for="ddlEduSystem">學制班別：</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlEduSystem">學制班別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
