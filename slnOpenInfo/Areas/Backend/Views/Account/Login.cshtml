@@ -22,14 +22,14 @@
                     <h2>請輸入帳號密碼登入</h2>
                     <hr />
                     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
                         <div class="col-md-10">
                             @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @maxlength = "40", autocomplete = "off" })
                             @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
                         <div class="col-md-10">
                             @Html.PasswordFor(m => m.Password, new { @class = "form-control", @maxlength = "35", autocomplete = "off" })
@@ -37,12 +37,12 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <div class="col-md-offset-2 col-md-10">
                             <input type="submit" value="登入" class="btn btn-default " />
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @*@Html.Label("資訊公開作業小組:", new { @class = "col-md-4 control-label" })*@
                         <div class="col-md-offset-2 col-md-10">
                             <h4 style='color:red'>提醒：總承辦人帳號僅能1人在線使用，且無法拆分子帳號！</h4>

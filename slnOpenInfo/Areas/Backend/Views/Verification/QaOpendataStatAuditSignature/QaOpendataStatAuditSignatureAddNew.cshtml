@@ -18,14 +18,14 @@
 
                 <div class="form-horizontal">
                     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @Html.LabelFor(model => model.PERIOD_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownListFor(model => model.PERIOD_KEY, ViewBag.ComboPeriod as SelectList, new { @class = "form-control" })
                             @Html.ValidationMessageFor(model => model.PERIOD_KEY, "", new { @class = "text-danger" })
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @Html.LabelFor(model => model.UNIVERSITY_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.DropDownListFor(model => model.UNIVERSITY_KEY, ViewBag.comboUniversity as SelectList, new { @class = "form-control" })
@@ -33,7 +33,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="row mb-3">
                         @Html.LabelFor(model => model.HAVE_FILE, htmlAttributes: new { @class = "control-label col-md-2" })
                         <div class="col-md-10">
                             @Html.EditorFor(model => model.HAVE_FILE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
@@ -41,7 +41,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="row mb-3">
                         <div class="col-md-offset-2 col-md-10">
                             <button class="btn btn-default">新增</button>
                         </div>

@@ -15,14 +15,14 @@
     @Html.HiddenFor(model => model.Entity.TRX_DATE)
     @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
     @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.WEB_ADDRESS, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.WEB_ADDRESS, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @*  @Html.ValidationMessageFor(model => model.Entity.WEB_ADDRESS, "", new { @class = "text-danger" })*@
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.TRX_DATE, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.TRX_DATE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })

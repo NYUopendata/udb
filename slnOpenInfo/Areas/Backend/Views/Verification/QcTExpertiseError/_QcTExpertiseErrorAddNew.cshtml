@@ -15,21 +15,21 @@
                 @Html.AntiForgeryToken()
                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                 @Html.HiddenFor(model => model.TEACHER_KEY)
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.ERROR_COLUMN_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.DropDownListFor(model => model.ERROR_COLUMN, ViewBag.ERROR_COLUMN as IEnumerable<SelectListItem>, new { @class = "form-control" })
                         @Html.ValidationMessageFor(model => model.ERROR_COLUMN, "", new { @class = "text-danger" })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.ERROR_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.DropDownListFor(model => model.ERROR_ID, ViewBag.ERROR_ID as IEnumerable<SelectListItem>, new { @class = "form-control" })
                         @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })

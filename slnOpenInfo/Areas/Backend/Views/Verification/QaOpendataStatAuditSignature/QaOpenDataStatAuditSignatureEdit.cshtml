@@ -44,14 +44,14 @@
                                 @Html.HiddenFor(model => model.Entity.TRX_DATE)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.UNIVERSITY_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-4">
                                         @Html.EditorFor(model => model.Entity.UNIVERSITY_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" }, @autocomplete = "off" })
                                         @Html.ValidationMessageFor(model => model.Entity.UNIVERSITY_NAME, "", new { @class = "text-danger" })
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @*@Html.LabelFor(model => model.Entity.HAVE_FILE, htmlAttributes: new { @class = "control-label col-md-2" })*@
                                     <label class="control-label col-md-2">檔案位置</label>
                                     @*<label class="control-label">File upload with different text</label>*@
@@ -80,7 +80,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     <label class="control-label col-md-2">提醒</label>
                                     <div class="col-md-4">
                                         <p class="alert bg-danger text-danger text-wrap">1：上傳檔案數量僅限5個，且上傳檔案總容量限制4MB以內。</p>
@@ -88,12 +88,12 @@
                                     </div>
                                 </div>
                             </div>
-                            @*<div class="form-group">
+                            @*<div class="row mb-3">
                                     <div class="col-md-offset-2 col-md-10">
                                     </div>
                                 </div>*@
                             <br />
-                            <div class="form-group">
+                            <div class="row mb-3">
                                 <div class="panel-body" id="replacetarget">
                                     @{ Html.RenderAction("Index", "SysFile", new { PrimaryKey = Model.Entity.AUDIT_SIGNATURE_KEY }); }
                                 </div>

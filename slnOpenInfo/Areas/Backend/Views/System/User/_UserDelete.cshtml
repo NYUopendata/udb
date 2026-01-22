@@ -7,25 +7,25 @@
         @Html.HiddenFor(model => model.PageSize)
         @Html.HiddenFor(model => model.Entity.USER_KEY)
         @Html.HiddenFor(model => model.Entity.USER_SERIAL_KEY)
-        <div class="form-group">
+        <div class="row mb-3">
             @Html.LabelFor(model => model.Entity.USER_ID, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Entity.USER_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
             </div>
         </div>
-        <div class="form-group">
+        <div class="row mb-3">
             @Html.LabelFor(model => model.Entity.USER_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Entity.USER_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
             </div>
         </div>
-        <div class="form-group">
+        <div class="row mb-3">
             @Html.LabelFor(model => model.Entity.JOB_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Entity.JOB_TITLE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
             </div>
         </div>
-        <div class="form-group">
+        <div class="row mb-3">
             @Html.LabelFor(model => model.Entity.E_MAIL, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Entity.E_MAIL, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })

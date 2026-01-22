@@ -33,7 +33,7 @@
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
                                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.DATA_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-10">
                                         @Html.EditorFor(model => model.Entity.DATA_TYPE, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
@@ -41,7 +41,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.DATA_TYPE_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-10">
                                         @Html.EditorFor(model => model.Entity.DATA_TYPE_NAME, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
@@ -49,7 +49,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.DATA_TYPE_DISPLAN, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-10">
                                         @Html.EditorFor(model => model.Entity.DATA_TYPE_DISPLAN, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
@@ -57,7 +57,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.DATA_LENGTH, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-10">
                                         @Html.EditorFor(model => model.Entity.DATA_LENGTH, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
@@ -65,7 +65,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     <div class="col-md-offset-2 col-md-10">
                                         <button class="btn btn-default">Confirmed</button>
                                     </div>

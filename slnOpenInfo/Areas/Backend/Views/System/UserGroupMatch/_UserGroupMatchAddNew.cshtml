@@ -15,7 +15,7 @@
                 @Html.AntiForgeryToken()
                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                 @Html.HiddenFor(model => model.USER_GROUP_KEY)
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.USER_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.DropDownListFor(model => model.USER_KEY, ViewBag.USER as IEnumerable<SelectListItem>, new { @class = "form-control" })

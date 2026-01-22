@@ -16,77 +16,77 @@
     @Html.HiddenFor(model => model.Entity.TRX_DATE)
     @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
     @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.USER_ID, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.USER_ID, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.USER_ID, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.USER_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.USER_NAME, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.USER_NAME, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.PWD, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.PasswordFor(model => model.Entity.PWD, new { @class = "form-control", @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.PWD, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.ORGAN_ID, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.ORGAN_ID, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.ORGAN_ID, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.ORGAN_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.ORGAN_NAME, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.ORGAN_NAME, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.JOB_TITLE, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.JOB_TITLE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.JOB_TITLE, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.E_MAIL, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.E_MAIL, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.E_MAIL, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.IP_ADR, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.IP_ADR, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.IP_ADR, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.TELEPHONE, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.TELEPHONE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.TELEPHONE, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.EXTENSION, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.EXTENSION, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
             @Html.ValidationMessageFor(model => model.Entity.EXTENSION, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.MOBILE_PHONE, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.EditorFor(model => model.Entity.MOBILE_PHONE, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
