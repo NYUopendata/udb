@@ -3,7 +3,7 @@ name: OpenInfo build and tests
 on:
   workflow_dispatch:
   push:
-    paths:
+    paths: &openinfo_paths
       - .github/workflows/OpenInfo-build-tests.yaml
       - slnOpenInfo/OpenInfo.csproj
       - slnOpenInfo/**
@@ -28,30 +28,7 @@ on:
       - IP_Web.Service.System/**
       - Service/Research/IP_Web.Domain.Research/**
   pull_request:
-    paths:
-      - .github/workflows/OpenInfo-build-tests.yaml
-      - slnOpenInfo/OpenInfo.csproj
-      - slnOpenInfo/**
-      - Infrastructure.WebExtension/**
-      - Infrastructure/**
-      - IP_Web.DataAccess.Heip/**
-      - IP_Web.DataAccess.IP/**
-      - IP_Web.DataAccess.Repository/**
-      - IP_Web.Domain.Common/**
-      - IP_Web.Domain.Evaluation/**
-      - IP_Web.Domain.Finance/**
-      - IP_Web.Domain.ReportBase/**
-      - IP_Web.Domain.ReportVerification/**
-      - IP_Web.Domain.School/**
-      - IP_Web.Domain.Student/**
-      - IP_Web.Domain.System/**
-      - IP_Web.Domain.Teacher/**
-      - IP_Web.Domain/**
-      - IP_Web.Service.ReportBase/**
-      - IP_Web.Service.ReportVerification/**
-      - IP_Web.Service.Report/**
-      - IP_Web.Service.System/**
-      - Service/Research/IP_Web.Domain.Research/**
+    paths: *openinfo_paths
 
 jobs:
   build-test:
