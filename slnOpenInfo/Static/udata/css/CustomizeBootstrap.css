@@ -105,11 +105,6 @@ a {
     width: 100%;
 }
 
-/* 禁用底色 */
-.nav-link {
-    background-color: transparent !important;
-}
-
 /* 設定 nav-item hover 時的背景顏色 */
 .nav-item {
     position: relative;
@@ -155,3 +150,33 @@ a {
         .nav > li > .nav > li .nav-link {
             padding: 8px 15px;
         }
+
+.nav-pills > li > a {
+    border-radius: 4px;
+}
+
+.nav > li > a {
+    position: relative;
+    display: block;
+    padding: 10px 15px;
+}
+
+.tab-pane:not(.show):not(.active)
+.card.card-info td:first-child > a {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    background-color: #337ab7 !important;
+}
+
+#Query_Tab .nav-link {
+    color: #337ab7;
+}
+
+#Query_Tab .nav-link.active {
+    color: #fff; /* active 時的文字色，可依你原本需求 */
+    background-color: #337ab7; /* 若是 nav-pills 常見設定 */
+}
