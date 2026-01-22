@@ -41,7 +41,7 @@
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
-    <div class="row" id="replacetarget">
+    <div id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
     <div class="row well">

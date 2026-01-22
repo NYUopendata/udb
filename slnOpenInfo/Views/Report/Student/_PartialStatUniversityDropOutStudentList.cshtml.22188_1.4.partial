@@ -11,14 +11,14 @@
 
 @*@section FormheadingContent
     {
-        <h3 class="panel-title">@Model.FormName</h3>
+        <h3 class="card-title">@Model.FormName</h3>
     }*@
 
 
 
 @section ResultheadingContent
 {
-    <h3 class="panel-title">查詢結果</h3>
+    <h3 class="card-title">查詢結果</h3>
 }
 @section ResultBodyContent
 {

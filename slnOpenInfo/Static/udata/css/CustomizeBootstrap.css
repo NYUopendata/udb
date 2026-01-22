@@ -52,7 +52,8 @@ a {
 .path a {
     color: #666;
 }
-border-success{
+
+.border-success{
     border-color: #d6e9c6 !important;
 }
 
@@ -60,6 +61,12 @@ border-success{
     color: #3c763d!important;
     background-color: #dff0d8 !important;
     border-color: #d6e9c6 !important;
+}
+
+.card-primary > .card-header {
+    color: #fff;
+    background-color: #337ab7;
+    border-color: #337ab7;
 }
 
 .card-header {
@@ -80,6 +87,7 @@ border-success{
     background-color: #d9edf7;
     border-color: #bce8f1;
 }
+
  .border-info > .card-header a {
      color: #31708f; 
      text-decoration: none; 
@@ -99,13 +107,67 @@ border-success{
     text-align: right;
 }
 
+.card {
+    margin-bottom: 20px;
+    background-color: #fff;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-title {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 16px;
+    color: inherit;
+}
+.card-info {
+    border-color: #bce8f1;
+}
 .card-info > .card-header {
     color: #31708f;
     background-color: #d9edf7;
     border-color: #bce8f1;
 }
 
-/* 基本設置，確保所有 a 元素填滿 li */
+/* --- BS5 Compatibility: Restore BS3-like panel primary look --- */
+.card.card-primary {
+    border: 1px solid #337ab7; /* BS3 panel-primary border */
+    border-radius: 4px; /* BS3 rounded corner */
+}
+.card.card-primary > .card-header {
+    color: #fff;
+    background-color: #337ab7;
+    border-color: #337ab7;
+}
+.card.card-primary > .card-header a {
+    color: #fff;
+}
+.card.card-primary > .card-header a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.row.col-sm-12 {
+    --bs-gutter-x: 0; /* equals g-0 */
+}
+
+.row:has(> .card.card-primary) {
+    --bs-gutter-x: 0;
+}
+.row:has(> .card.card-primary) > .card.card-primary {
+    width: 100%;
+}
+
+.control-label {
+    display: inline-block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
 .nav > li > a {
     position: relative;
     display: block;
@@ -113,44 +175,38 @@ border-success{
     width: 100%;
 }
 
-/* 設定 nav-item hover 時的背景顏色 */
 .nav-item {
     position: relative;
 }
 
     .nav-item:hover {
-        background-color: #e2e6ea; /* 設定 hover 時整個項目的底色 */
+        background-color: #e2e6ea;
     }
 
-/* 設定 active 項目的底色 */
+
 .nav-link.active {
     background-color: #007bff;
     color: white;
 }
 
-/* 設定 hover 時的底色 */
 .nav-link:hover {
     background-color: #e2e6ea !important;
     color: #333;
 }
 
-/* 不隱藏資訊查詢子選單 */
 .nav-item:hover > .nav {
-    display: block; /* 顯示子選單 */
+    display: block; 
 }
 
-/* 取消其他項目子選單的隱藏 */
 .nav > li > .nav {
-    display: block !important; /* 永久顯示子選單 */
-    padding-left: 20px; /* 設定縮排 */
+    display: block !important; 
+    padding-left: 20px; 
 }
 
-    /* 針對子選單的樣式 */
     .nav > li > .nav > li {
         position: relative;
     }
 
-        /* 設定子選單項目的 hover 效果 */
         .nav > li > .nav > li:hover {
             background-color: #f1f1f1;
         }
