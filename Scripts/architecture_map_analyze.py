@@ -5,7 +5,7 @@ import collections
 from datetime import datetime
 
 
-ROOT = '/mnt/d/E/repos/ip_web'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_DIR = os.path.join(ROOT, 'Docs', 'Architecture', 'map')
 
 COMPONENT_ROOTS = [
