@@ -53,7 +53,10 @@
 
         $("#@replaceTargetArea .pagination a").on("click", function (e) {
             e.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
+            if (isNaN(pageindex)) {
+                return false;
+            }
             AjaxPaging("&"+pageindex);
         });
 

@@ -167,7 +167,10 @@
         });
         $(".pagination a").on("click", function (event) {
             event.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
+            if (isNaN(pageindex)) {
+                return false;
+            }
             AjaxPaging("&" + pageindex);
         });
     }
