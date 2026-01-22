@@ -172,11 +172,11 @@ a {
     background-color: #337ab7 !important;
 }
 
-#Query_Tab .nav-link {
+.bordered-tab-contents ul.nav.nav-pills#Query_Tab .nav-link {
     color: #337ab7;
 }
 
-#Query_Tab .nav-link.active {
-    color: #fff; /* active 時的文字色，可依你原本需求 */
-    background-color: #337ab7; /* 若是 nav-pills 常見設定 */
-}
+    .bordered-tab-contents ul.nav.nav-pills#Query_Tab .nav-link.active {
+        color: #fff;
+        background-color: #337ab7;
+    }
