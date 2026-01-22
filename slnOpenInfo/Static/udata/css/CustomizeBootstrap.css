@@ -52,15 +52,24 @@ a {
 .path a {
     color: #666;
 }
-/*  ��T�d��-���D�C */
-.border-success-subtle > .card-header {
-    color: #3c763d;
-    background-color: #dff0d8;
-    border-color: #d6e9c6;
+border-success{
+    border-color: #d6e9c6 !important;
 }
 
-/*  �p�e�t�_-���D�C */
 .border-success > .card-header {
+    color: #3c763d!important;
+    background-color: #dff0d8 !important;
+    border-color: #d6e9c6 !important;
+}
+
+.card-header {
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+
+.border-success-subtle > .card-header {
     color: #3c763d;
     background-color: #dff0d8;
     border-color: #d6e9c6;
@@ -71,10 +80,9 @@ a {
     background-color: #d9edf7;
     border-color: #bce8f1;
 }
-
  .border-info > .card-header a {
-     color: #31708f; /* �i�H�]�m�W�s�����C�� */
-     text-decoration: none; /* �w�]����ܩ��u */
+     color: #31708f; 
+     text-decoration: none; 
  }
 
  .border-info > .card-header a:hover {
@@ -176,7 +184,7 @@ a {
     color: #337ab7;
 }
 
-    .bordered-tab-contents ul.nav.nav-pills#Query_Tab .nav-link.active {
-        color: #fff;
-        background-color: #337ab7;
-    }
+.bordered-tab-contents ul.nav.nav-pills#Query_Tab .nav-link.active {
+    color: #fff;
+    background-color: #337ab7;
+}
