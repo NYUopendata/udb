@@ -275,25 +275,74 @@ label {
 }
 
 .bootstrap-select > .dropdown-toggle {
-    border: 1px solid #ced4da; /* 淺灰色 */
+    border: 1px solid #ced4da;
     background-color: #fff;
-}
-
-.bootstrap-select > .dropdown-toggle:focus,
-.bootstrap-select.show > .dropdown-toggle {
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+    color: #666666 !important;
+    background-image: linear-gradient(to bottom, #fff 0, #e0e0e0 100%);
 }
 
 .bootstrap-select > .dropdown-toggle:hover {
-    background-color: #8c8c8c;
-    color: #f7f7f7 !important;
-    border-color: #8d8d8d;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    background-color: #eef5fc; 
+    border-color: #4f8fc9; 
+    color: #333; 
+    background-image: none; 
 }
 
-.bootstrap-select.show > .dropdown-toggle:hover {
-    background-color: #8c8c8c;
-    color: #f7f7f7 !important;
+.bootstrap-select .dropdown-menu li a:hover {
+    background-color: #d6e6f7; 
+    color: #333;
 }
 
+.bootstrap-select .dropdown-menu li.selected a {
+    background-color: #4f8fc9; 
+    color: #fff;
+}
+
+.bootstrap-select .dropdown-menu li.active a {
+    background-color: #3f7fbf; 
+    color: #fff;
+}
+
+.bootstrap-select .dropdown-menu li a:active {
+    background-color: #366fa8;
+    color: #fff;
+}
+
+.bootstrap-select .bs-actionsbox .actions-btn {
+    background-color: #f1f1f1; 
+    border: 1px solid #bfc7d1; 
+    color: #555;
+    font-weight: 500;
+}
+
+    .bootstrap-select .bs-actionsbox .actions-btn:hover {
+        background-color: #e2e2e2;
+        color: #333;
+    }
+
+    .bootstrap-select .bs-actionsbox .actions-btn:active {
+        background-color: #d4d4d4;
+        border-color: #aeb6c1;
+        color: #222;
+    }
+
+nav.navbar.bg-light.my-0 .nav-link {
+    color: #777;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.1;
+    color: inherit;
+}
+b, strong {
+    font-weight: bold;
+}
+
+.card-body .card-title strong {
+    font-size: 30px;
+    font-weight: 700; /* 粗體 */
+}
+
+.fs-3 { font-size: 1.5rem !important; }
