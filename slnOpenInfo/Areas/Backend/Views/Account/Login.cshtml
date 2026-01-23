@@ -14,7 +14,7 @@
 @section MainContent
 {
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-8 col-md-offset-2">
             <section id="loginForm">
                 @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
                 {
@@ -38,10 +38,11 @@
                     </div>
 
                     <div class="row mb-3">
-                        <div class="col-md-offset-2 col-md-10">
-                            <input type="submit" value="登入" class="btn btn-default " />
+                        <div class="col-sm-10 offset-sm-2">
+                            <input type="submit" value="登入" class="btn btn-primary" />
                         </div>
                     </div>
+
                     <div class="row mb-3">
                         @*@Html.Label("資訊公開作業小組:", new { @class = "col-md-4 control-label" })*@
                         <div class="col-md-offset-2 col-md-10">
