@@ -13,6 +13,8 @@
     @Styles.Render("~/Content/CSS_File")
     @RenderSection("css", required: false)
     <link rel="stylesheet" href="~/Static/udata/css/adminBootstrap/Css/Skins/test_new.css" />
+    <!-- TODO(BS5): 本頁使用到的 Bootstrap 元件：Navbar；其餘為 AdminLTE 自訂樣式與側欄。
+         jQuery 仍用於 AdminLTE pushMenu 事件，暫不移除。Jasny Bootstrap 與 BS5 相容性需後續檢視。 -->
 </head>
 
 <body class="hold-transition skin-blue fixed sidebar-mini">
@@ -29,19 +31,17 @@
             </a>
 
             <!-- Header Navbar: style can be found in header.less -->
-            <nav class="navbar navbar-static-top">
+            <nav class="navbar navbar-expand">
 
                 <!-- Sidebar toggle button-->
                 <a class="fa-solid fa-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
-                data-bs-toggle="push-menu" role="button">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
+                data-bs-toggle="push-menu" role="button" aria-label="切換側邊欄">
+                    <span class="visually-hidden">Toggle navigation</span>
+                    <!-- TODO(BS5): push-menu 為 AdminLTE 插件屬性，非 Bootstrap 原生 API；保留現有行為。 -->
                 </a>
-                <div class="navbar-custom-menu" style="margin-right:3%">
+                <div class="navbar-custom-menu ms-auto">
 
-                    <ul class="nav navbar-nav">
+                    <ul class="navbar-nav flex-row gap-3 align-items-center mb-0">
 
                         <!-- User Account: style can be found in dropdown.less -->
 
@@ -52,7 +52,7 @@
                         </li> *@
                     </ul>
                 </div>
-            <ul class="nav navbar-nav navbar-right">
+            <ul class="navbar-nav ms-auto">
                 <li> 
                     <a href="/udata/Index">
                         <i class="fa-solid fa-home" title="移至首頁" aria-hidden="true"></i>
@@ -111,7 +111,7 @@
         </div>
         <!-- /.content-wrapper -->
         <footer class="main-footer">
-            <div class="pull-right hidden-xs">
+            <div class="float-end d-none d-sm-block">
                 <b>Version</b> 1.0.0
             </div>
         </footer>
@@ -287,6 +287,7 @@
     </div>
     <!-- ./wrapper -->
     <script type="text/javascript">
+        <!-- TODO(BS5): 仍依賴 jQuery（#menu-toggle 與 AdminLTE pushMenu 事件）。後續需評估改為原生或更新 AdminLTE 版本。 -->
         $("#menu-toggle").click(function (e) {
             e.preventDefault(); $("#wrapper").toggleClass("toggled");
 
