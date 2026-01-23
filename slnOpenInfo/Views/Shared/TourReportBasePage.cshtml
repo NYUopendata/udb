@@ -115,16 +115,21 @@
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.Hidden("Parameter", DataRequest.FilterParameters)
     <div class="row">
-        <div class="panel-default">
-            <div class="panel-heading">
-                <h2>@Header</h2>
+        <div class="col-12 px-0">
+            <div class="card mb-3 border-0">
+                <div class="card-header border-0 p-0 bg-light" style="background-color:#dee2e6;">
+                    <h2 class="h5 m-0" style="font-size:30px;background-color: #e8e8e8;">@Header</h2>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row" id="replacetarget">
-        @Html.Partial(Model.DisplayForm, Model)
+    <div class="row">
+        <div class="col-12 px-0" id="replacetarget">
+            @Html.Partial(Model.DisplayForm, Model)
+        </div>
     </div>
     <div class="row well">
+        <div class="col-12 p-3 rounded">
         @if (Model.DefinitionCollection != null)
         {
             @MvcHtmlString.Create(Html.DefinitionTable()
@@ -132,6 +137,7 @@
               .AddRange(Model.DefinitionCollection.GetVersion(User.Identity.IsAuthenticated))
               .Render())
         }
+        </div>
     </div>
 }
 
@@ -155,7 +161,7 @@
         $(".dropdown-menu li a").click(function (event) {
             ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
             if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
-                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <i class="fa fa-caret-down" aria-hidden="true"></i>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                 event.preventDefault();
                 $('#PageSize').val($(this).data('value'));
