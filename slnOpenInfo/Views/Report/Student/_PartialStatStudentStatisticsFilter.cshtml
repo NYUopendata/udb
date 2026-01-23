@@ -74,7 +74,7 @@
         </div>
         <hr />
         <div class="row mb-3">
-            <div class="col-sm-10 float-end">
+            <div class="col-sm-10 offset-sm-2">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
                     <button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢">  <i class="fa-solid fa-magnifying-glass" aria-hidden="true" onclick="QueryData()"></i> </button>
@@ -88,7 +88,8 @@
 
 @section FilterScriptContent
 {
-<script src="~/Scripts/Select/bootstrap-select.js"></script>
+@Styles.Render("~/Content/bootstrap-select")
+@Scripts.Render("~/bundles/bootstrap-select")
 <script type="text/javascript">
     //$('.selectpicker').selectpicker();
     //$('#ddluniversityList').on('click', function () {
