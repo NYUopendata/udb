@@ -87,6 +87,15 @@ namespace OpenData
             bundles.Add(new ScriptBundle("~/bundles/js/Jasny").Include(
                 "~/Static/udata/css/adminBootstrap/Js/app.js"
                 ));
+
+            // bootstrap-select (BS5 相容)
+            bundles.Add(new StyleBundle("~/Content/bootstrap-select").Include(
+                "~/Static/udata/css/Select/bootstrap-select.min.css"
+            ));
+
+            bundles.Add(new ScriptBundle("~/bundles/bootstrap-select").Include(
+                "~/Static/udata/js/Scripts/Select/bootstrap-select.min.js"
+            ));
         }
     }
 }

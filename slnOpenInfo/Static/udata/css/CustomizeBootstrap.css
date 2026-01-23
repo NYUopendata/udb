@@ -274,3 +274,26 @@ label {
     font-weight: 700;
 }
 
+.bootstrap-select > .dropdown-toggle {
+    border: 1px solid #ced4da; /* 淺灰色 */
+    background-color: #fff;
+}
+
+.bootstrap-select > .dropdown-toggle:focus,
+.bootstrap-select.show > .dropdown-toggle {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+.bootstrap-select > .dropdown-toggle:hover {
+    background-color: #8c8c8c;
+    color: #f7f7f7 !important;
+    border-color: #8d8d8d;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bootstrap-select.show > .dropdown-toggle:hover {
+    background-color: #8c8c8c;
+    color: #f7f7f7 !important;
+}
+

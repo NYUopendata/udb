@@ -607,7 +607,10 @@
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Static\udata\css\fontawesome.min.css" />
+    <Content Include="Static\udata\css\Select\bootstrap-select.min.css" />
     <Content Include="Static\udata\css\solid.min.css" />
+    <Content Include="Static\udata\css_old\Content\Select\Select\bootstrap-select.js" />
+    <Content Include="Static\udata\css_old\Content\Select\Select\bootstrap-select.min.js" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.eot" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.ttf" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.woff" />
@@ -924,7 +927,6 @@
     <Content Include="Static\udata\css\Print\bootstrap320.css" />
     <Content Include="Static\udata\css\Print\QaOpenDataResult.css" />
     <Content Include="Static\udata\css\Query.css" />
-    <Content Include="Static\udata\css\Select\bootstrap-select.css" />
     <Content Include="Static\udata\css\themes\base\images\ui-icons_444444_256x240.png" />
     <Content Include="Static\udata\css\themes\base\images\ui-icons_555555_256x240.png" />
     <Content Include="Static\udata\css\themes\base\images\ui-icons_777620_256x240.png" />
@@ -1442,7 +1444,6 @@
     <Content Include="Static\udata\js\Scripts\jquery.validate.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20143.59.min.js" />
     <Content Include="Static\udata\js\Scripts\messages_zh_TW.js" />
-    <Content Include="Static\udata\js\Scripts\Select\bootstrap-select.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.cookie.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.treegrid.bootstrap2.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.treegrid.bootstrap3.js" />
@@ -1661,7 +1662,7 @@
     <Folder Include="Areas\Backend\Views\Default\" />
     <Folder Include="Static\udata\css\adminBootstrap\Images\" />
     <Folder Include="Static\udata\css\datatables.net-bs\css\" />
-    <Folder Include="Static\udata\css_old\Content\" />
+    <Folder Include="Static\udata\js\Scripts\Select\" />
     <Folder Include="Uploads\" />
   </ItemGroup>
   <ItemGroup>
