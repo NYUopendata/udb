@@ -67,6 +67,7 @@ namespace OpenData
                       "~/Static/udata/css/bootstrap.css",    //放在01_New_CSS資料夾,filter的搜尋放大鏡和(X)圖示無法顯示.  使用bootstrap.min.css modal背景黑色無法呈現
                       "~/Static/udata/css/bootstrap-glyphicons.css",
                       "~/Static/udata/css/OpenInfoStyle.css",    //資訊公開自訂的CSS
+                      "~/Static/udata/css/all.min.css",
                       "~/Static/udata/css/fontawesome.min.css",
                       "~/Static/udata/css/regular.min.css",
                       "~/Static/udata/css/brands.min.css",

@@ -606,6 +606,7 @@
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Static\udata\css\all.min.css" />
     <Content Include="Static\udata\css\fontawesome.min.css" />
     <Content Include="Static\udata\css\Select\bootstrap-select.min.css" />
     <Content Include="Static\udata\css\solid.min.css" />
@@ -791,7 +792,6 @@
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.slim.js" />
     <Content Include="Static\udata\js\Scripts\jquery-3.7.1.slim.min.js" />
     <Content Include="Static\udata\css\adminBootstrap\Css\Skins\test_new.css" />
-    <Content Include="Static\udata\css\adminBootstrap\font-awesome.min.css" />
     <Content Include="Static\udata\css\adminBootstrap\ionicons.min.css" />
     <Content Include="Static\udata\css\adminBootstrap\jasny-bootstrap.css" />
     <Content Include="Static\udata\css\adminBootstrap\jasny-bootstrap.min.css" />
@@ -1316,10 +1316,10 @@
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2Filter.cshtml" />
     <Content Include="Views\Report\Evaluation\_PartialInstitutionalEvaluationCycleTech2List.cshtml" />
     <Content Include="Views\Shared\_LayoutFormFilteEvaluationCycle.cshtml" />
-    <Content Include="Static\udata\webfonts\webfonts\fa-brands-400.woff2" />
-    <Content Include="Static\udata\webfonts\webfonts\fa-regular-400.woff2" />
-    <Content Include="Static\udata\webfonts\webfonts\fa-solid-900.woff2" />
-    <Content Include="Static\udata\webfonts\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="Static\udata\webfonts\fa-brands-400.woff2" />
+    <Content Include="Static\udata\webfonts\fa-regular-400.woff2" />
+    <Content Include="Static\udata\webfonts\fa-solid-900.woff2" />
+    <Content Include="Static\udata\webfonts\fa-v4compatibility.woff2" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
