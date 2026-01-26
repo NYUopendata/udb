@@ -1,0 +1,102 @@
+name: OpenInfo build and tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/OpenInfo-build-tests.yaml
+      - slnOpenInfo/OpenInfo.csproj
+      - slnOpenInfo/**
+      - Infrastructure.WebExtension/**
+      - Infrastructure/**
+      - IP_Web.DataAccess.Heip/**
+      - IP_Web.DataAccess.IP/**
+      - IP_Web.DataAccess.Repository/**
+      - IP_Web.Domain.Common/**
+      - IP_Web.Domain.Evaluation/**
+      - IP_Web.Domain.Finance/**
+      - IP_Web.Domain.ReportBase/**
+      - IP_Web.Domain.ReportVerification/**
+      - IP_Web.Domain.School/**
+      - IP_Web.Domain.Student/**
+      - IP_Web.Domain.System/**
+      - IP_Web.Domain.Teacher/**
+      - IP_Web.Domain/**
+      - IP_Web.Service.ReportBase/**
+      - IP_Web.Service.ReportVerification/**
+      - IP_Web.Service.Report/**
+      - IP_Web.Service.System/**
+      - Service/Research/IP_Web.Domain.Research/**
+  pull_request:
+    paths:
+      - .github/workflows/OpenInfo-build-tests.yaml
+      - slnOpenInfo/OpenInfo.csproj
+      - slnOpenInfo/**
+      - Infrastructure.WebExtension/**
+      - Infrastructure/**
+      - IP_Web.DataAccess.Heip/**
+      - IP_Web.DataAccess.IP/**
+      - IP_Web.DataAccess.Repository/**
+      - IP_Web.Domain.Common/**
+      - IP_Web.Domain.Evaluation/**
+      - IP_Web.Domain.Finance/**
+      - IP_Web.Domain.ReportBase/**
+      - IP_Web.Domain.ReportVerification/**
+      - IP_Web.Domain.School/**
+      - IP_Web.Domain.Student/**
+      - IP_Web.Domain.System/**
+      - IP_Web.Domain.Teacher/**
+      - IP_Web.Domain/**
+      - IP_Web.Service.ReportBase/**
+      - IP_Web.Service.ReportVerification/**
+      - IP_Web.Service.Report/**
+      - IP_Web.Service.System/**
+      - Service/Research/IP_Web.Domain.Research/**
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore packages
+        run: nuget restore IP_Web.sln
+
+      - name: Build OpenInfo projects
+        shell: pwsh
+        run: |
+          $projects = @(
+            "Infrastructure.WebExtension/Infrastructure.WebExtension.csproj",
+            "Infrastructure/Infrastructure.csproj",
+            "IP_Web.DataAccess.Heip/IP_Web.DataAccess.Heip.csproj",
+            "IP_Web.DataAccess.IP/IP_Web.DataAccess.IP.csproj",
+            "IP_Web.DataAccess.Repository/IP_Web.DataAccess.Repository.csproj",
+            "IP_Web.Domain.Common/IP_Web.Domain.Common.csproj",
+            "IP_Web.Domain.Evaluation/IP_Web.Domain.Evaluation.csproj",
+            "IP_Web.Domain.Finance/IP_Web.Domain.Finance.csproj",
+            "IP_Web.Domain.ReportBase/IP_Web.Domain.ReportBase.csproj",
+            "IP_Web.Domain.ReportVerification/IP_Web.Domain.ReportVerification.csproj",
+            "IP_Web.Domain.School/IP_Web.Domain.School.csproj",
+            "IP_Web.Domain.Student/IP_Web.Domain.Student.csproj",
+            "IP_Web.Domain.System/IP_Web.Domain.System.csproj",
+            "IP_Web.Domain.Teacher/IP_Web.Domain.Teacher.csproj",
+            "IP_Web.Domain/IP_Web.Domain.csproj",
+            "IP_Web.Service.ReportBase/IP_Web.Service.ReportBase.csproj",
+            "IP_Web.Service.ReportVerification/IP_Web.Service.ReportVerification.csproj",
+            "IP_Web.Service.Report/IP_Web.Service.Report.csproj",
+            "IP_Web.Service.System/IP_Web.Service.System.csproj",
+            "Service/Research/IP_Web.Domain.Research/IP_Web.Domain.Research.csproj",
+            "slnOpenInfo/OpenInfo.csproj"
+          )
+
+          foreach ($project in $projects) {
+            msbuild $project /p:Configuration=Debug /p:Platform=AnyCPU
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
