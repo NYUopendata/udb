@@ -25,7 +25,11 @@
         $('#QueryData').on("focusout", treegridFocusout);
     });
 
-    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    if ($.fn && $.fn.selectpicker) {
+        $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    } else {
+        console.warn('bootstrap-select 未載入或 jQuery 不可用，略過 selectpicker 初始化');
+    }
     $('#ddlUniversityType').on('changed.bs.select', function (e) {
         var buildType = ["PUBLIC"];
         var universityType = $('#ddlUniversityType').selectpicker('val');
@@ -42,18 +46,20 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
-                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
-                $('#ddluniversityList').selectpicker(
-                  {
-                      selectAllText: "全選", deselectAllText: "取消全選",
-                      countSelectedText: function (num) {
-                          if (num == 1) {
-                              return "{0} 間學校";
-                          } else {
-                              return "{0} 間學校";
-                          }
-                      }
-                  });
+                if ($.fn && $.fn.selectpicker) {
+                    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+                    $('#ddluniversityList').selectpicker({
+                        selectAllText: "全選", deselectAllText: "取消全選",
+                        countSelectedText: function (num) {
+                            if (num == 1) {
+                                return "{0} 間學校";
+                            } else {
+                                return "{0} 間學校";
+                            }
+                        }
+                    });
+                    $('.selectpicker').selectpicker('refresh');
+                }
             }
         });
     });
@@ -72,7 +78,10 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
-                $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
+                if ($.fn && $.fn.selectpicker) {
+                    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選" });
+                    $('.selectpicker').selectpicker('refresh');
+                }
             }
         });
     });

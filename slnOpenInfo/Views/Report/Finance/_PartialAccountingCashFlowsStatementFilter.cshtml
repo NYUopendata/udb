@@ -64,7 +64,7 @@
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
         // 初始化 selectpicker（BS5 相容版本）
-        if ($.fn.selectpicker) {
+        if ($.fn && $.fn.selectpicker) {
             $('.selectpicker').selectpicker({
                 selectAllText: "全選",
                 deselectAllText: "取消全選",
@@ -91,7 +91,7 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
-                if ($.fn.selectpicker) {
+                if ($.fn && $.fn.selectpicker) {
                     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                     $('#ddluniversityList').selectpicker({
                         selectAllText: "全選",
@@ -100,6 +100,7 @@
                             return "{0} 間學校";
                         }
                     });
+                    $('.selectpicker').selectpicker('refresh');
                 } else {
                     console.error('bootstrap-select 未載入或版本不相容（需 1.14.0-beta2 以上）。');
                 }

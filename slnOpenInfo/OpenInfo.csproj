@@ -606,6 +606,10 @@
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Static\public\Images\banner-portal.svg" />
+    <Content Include="Static\public\Images\banner-udata.svg" />
+    <Content Include="Static\public\Images\banner-ulist.svg" />
+    <Content Include="Static\public\Images\banner_short-udata.svg" />
     <Content Include="Static\udata\css\all.min.css" />
     <Content Include="Static\udata\css\fontawesome.min.css" />
     <Content Include="Static\udata\css\Select\bootstrap-select.min.css" />
@@ -1053,6 +1057,7 @@
     <Content Include="Static\udata\js\Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Static\udata\js\Scripts\rpage.js" />
     <Content Include="Static\udata\js\Scripts\scrollsaver.min.js" />
+    <Content Include="Static\udata\js\Scripts\Select\bootstrap-select.min.js" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -1662,7 +1667,6 @@
     <Folder Include="Areas\Backend\Views\Default\" />
     <Folder Include="Static\udata\css\adminBootstrap\Images\" />
     <Folder Include="Static\udata\css\datatables.net-bs\css\" />
-    <Folder Include="Static\udata\js\Scripts\Select\" />
     <Folder Include="Uploads\" />
   </ItemGroup>
   <ItemGroup>

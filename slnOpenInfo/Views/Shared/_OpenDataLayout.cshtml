@@ -22,8 +22,11 @@
     @*每頁[不強制]要有css區段*@
     @RenderSection("css", required: false)
     @Styles.Render("~/Content/CSS_File")
+    @Styles.Render("~/Content/bootstrap-select")
     @Scripts.Render("~/bundles/JS_File")
     @Scripts.Render("~/bundles/bootstrap5")
+    @Scripts.Render("~/bundles/bootstrap-select")
+    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.min.js"></script>
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
     @*自訂的css樣式表*@
     <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
@@ -254,6 +257,35 @@
 
     @*每頁[不強制]要有scripts區段*@
     @RenderSection("scripts", required: false)
+    <script type="text/javascript">
+        (function ($) {
+            if (typeof $ !== 'undefined' && $.fn && !$.fn.selectpicker) {
+                $.fn.selectpicker = function () {
+                    console.warn('bootstrap-select 未載入或不可用，略過 selectpicker 呼叫');
+                    return this;
+                };
+            }
+
+            window.initSelectPicker = function () {
+                if (typeof $ !== 'undefined' && $.fn && $.fn.selectpicker) {
+                    $('.selectpicker').selectpicker({
+                        selectAllText: '全選',
+                        deselectAllText: '取消全選',
+                        noneResultsText: '查無此結果'
+                    });
+                }
+            };
+
+            $(function () {
+                window.initSelectPicker();
+                $(document).ajaxSuccess(function () {
+                    if (typeof $ !== 'undefined' && $.fn && $.fn.selectpicker) {
+                        $('.selectpicker').selectpicker('refresh');
+                    }
+                });
+            });
+        })(window.jQuery);
+    </script>
     <script type="text/javascript">
         const dataProcessModalElement = document.getElementById('DataProcessModal');
         const dataProcessModal = dataProcessModalElement ? bootstrap.Modal.getOrCreateInstance(dataProcessModalElement) : null;

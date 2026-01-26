@@ -60,6 +60,7 @@
     $(function () {
         $.ajaxSetup({ cache: false });
         handledropdown();
+        initSelectPicker();
     });
 
      function handledropdown() {
@@ -85,24 +86,41 @@
         });
     }
 
-        $('.selectpicker').selectpicker({
-            selectAllText: "全選", deselectAllText: "取消全選"
-        })
-        $('#ddluniversityList').selectpicker({
-            countSelectedText: function (num) {return '{0} 間學校';}
-        });
-        $('#ddlEduSystem').selectpicker({
-            countSelectedText: function (num) { return "{0} 種學制"; }
-        });
-        $('#ddlAreaNation').selectpicker({
-            countSelectedText: function (num) { return "{0} 個區域"; }
-        });
-        $('#ddlPromotionType').selectpicker({
-            countSelectedText: function (num) { return "{0} 種升等方式"; }
-        });
-        $('#ddlCountyList').selectpicker({
-            countSelectedText: function (num) { return "{0} 個縣市"; }
-        });
+        function initSelectPicker() {
+            if (typeof $ !== 'undefined' && $.fn && $.fn.selectpicker) {
+                $('.selectpicker').selectpicker({
+                    selectAllText: "全選",
+                    deselectAllText: "取消全選"
+                });
+                if ($('#ddluniversityList').length) {
+                    $('#ddluniversityList').selectpicker({
+                        countSelectedText: function (num) { return '{0} 間學校'; }
+                    });
+                }
+                if ($('#ddlEduSystem').length) {
+                    $('#ddlEduSystem').selectpicker({
+                        countSelectedText: function (num) { return "{0} 種學制"; }
+                    });
+                }
+                if ($('#ddlAreaNation').length) {
+                    $('#ddlAreaNation').selectpicker({
+                        countSelectedText: function (num) { return "{0} 個區域"; }
+                    });
+                }
+                if ($('#ddlPromotionType').length) {
+                    $('#ddlPromotionType').selectpicker({
+                        countSelectedText: function (num) { return "{0} 種升等方式"; }
+                    });
+                }
+                if ($('#ddlCountyList').length) {
+                    $('#ddlCountyList').selectpicker({
+                        countSelectedText: function (num) { return "{0} 個縣市"; }
+                    });
+                }
+            } else {
+                console.warn('bootstrap-select 未載入或 jQuery 不可用，略過 selectpicker 初始化');
+            }
+        }
 
     function AjaxPaging(page) {
         page = page.split("&");
@@ -123,6 +141,7 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
@@ -143,6 +162,7 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
@@ -163,6 +183,7 @@
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
                 bsModal.hide('#DataProcessModal');
+                initSelectPicker();
                 }
                 ,
                 error: function (request, textStatus, errorThrown) {

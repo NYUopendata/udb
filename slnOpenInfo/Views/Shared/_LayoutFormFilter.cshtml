@@ -14,3 +14,36 @@
 </div>
 
 @RenderSection("FilterScriptContent", required: false)
+
+<script type="text/javascript">
+    (function ($) {
+        // 提供全域 shim，避免未載入 bootstrap-select 時呼叫報錯
+        if ($ && $.fn && !$.fn.selectpicker) {
+            $.fn.selectpicker = function () {
+                console.warn('bootstrap-select 未載入或不可用，略過 selectpicker 呼叫');
+                return this;
+            };
+        }
+
+        // 全域初始化函式，供各頁面或事件重用
+        window.initSelectPicker = function () {
+            if ($ && $.fn && $.fn.selectpicker) {
+                $('.selectpicker').selectpicker({
+                    selectAllText: '全選',
+                    deselectAllText: '取消全選',
+                    noneResultsText: '查無此結果'
+                });
+            }
+        };
+
+        // 首次載入與每次 AJAX 成功後刷新
+        $(function () {
+            window.initSelectPicker();
+            $(document).ajaxSuccess(function () {
+                if ($ && $.fn && $.fn.selectpicker) {
+                    $('.selectpicker').selectpicker('refresh');
+                }
+            });
+        });
+    })(window.jQuery);
+</script>

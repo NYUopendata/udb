@@ -70,7 +70,7 @@
         $.ajaxSetup({ cache: false });
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
-        if ($.fn.selectpicker) {
+        if ($.fn && $.fn.selectpicker) {
             $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
         }
     });

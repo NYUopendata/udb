@@ -104,7 +104,7 @@
         $.ajaxSetup({ cache: false });
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
-        if ($.fn.selectpicker) {
+        if ($.fn && $.fn.selectpicker) {
             $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
             if ($('#ddluniversityList').length) {
                 $('#ddluniversityList').selectpicker({
@@ -130,7 +130,7 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
-                if ($.fn.selectpicker) {
+                if ($.fn && $.fn.selectpicker) {
                     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
@@ -159,7 +159,7 @@
             success: function (htmlVal) {//執行成功的話
                 //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
-                if ($.fn.selectpicker) {
+                if ($.fn && $.fn.selectpicker) {
                     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
@@ -216,7 +216,7 @@
     <script>
         $(document).ready(function () {
             //初始化 Bootstrap 選擇器
-            if ($.fn.selectpicker) {
+            if ($.fn && $.fn.selectpicker) {
                 $('.selectpicker').selectpicker();
             }
 

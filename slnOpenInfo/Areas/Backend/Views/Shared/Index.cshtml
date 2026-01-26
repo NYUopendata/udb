@@ -6,7 +6,7 @@
 }
 @section css
 {
-    <link href="~/Static/udata/css/Select/bootstrap-select.min.css" type="text/css" rel="stylesheet">
+    @Styles.Render("~/Content/bootstrap-select")
 }
 @section MainContent
 {
@@ -22,11 +22,24 @@
     <div class="row" id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.js"></script>
+    @Scripts.Render("~/bundles/bootstrap-select")
     <script type="text/javascript">
-     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    function initSelectPicker() {
+        // 安全檢查：避免 jQuery 或外掛未載入時拋錯
+        if (typeof $ !== "undefined" && $.fn && $.fn.selectpicker) {
+            $('.selectpicker').selectpicker({
+                selectAllText: "全選",
+                deselectAllText: "取消全選",
+                noneResultsText: "查無此結果"
+            });
+        } else {
+            console.warn('bootstrap-select 未載入或 jQuery 不可用，略過 selectpicker 初始化');
+        }
+    }
+
     $(function() {
         $.ajaxSetup({ cache: false });
+        initSelectPicker();
         handledropdown();
         handlebutton();
     });
@@ -151,6 +164,7 @@
                 $('#replacetarget').html(htmlVal);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
             }
         });
         }
@@ -171,6 +185,7 @@
                 handledropdown();
                 hideModal('DataProcessModal');
                 $("#PageNumber").val(1);
+                initSelectPicker();
                 }
                 ,error: function (request, textStatus, errorThrown) {
 
@@ -207,6 +222,7 @@
                 $('#PageNumber').val(page[1]);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
@@ -230,6 +246,7 @@
                 $('#replacetarget').html(htmlVal);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
                 //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
             }
         });

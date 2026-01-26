@@ -7,9 +7,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - 教育部大專校院校務資訊公開平臺</title>
+    @Scripts.Render("~/bundles/JS_File")
     @Scripts.Render("~/bundles/bootstrap5")
+    @Styles.Render("~/Content/bootstrap-select")
     @Styles.Render("~/bundles/Css/Jasny")
     @Scripts.Render("~/bundles/js/Jasny")
+    @Scripts.Render("~/bundles/bootstrap-select")
     @Styles.Render("~/Content/CSS_File")
     @RenderSection("css", required: false)
     <link rel="stylesheet" href="~/Static/udata/css/adminBootstrap/Css/Skins/test_new.css" />
