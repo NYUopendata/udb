@@ -344,8 +344,8 @@
 	noneSelectedText: 'Nothing selected',
 	noneResultsText: 'No results matched {0}',
 	countSelectedText: function (numSelected, numTotal) {
-	    return (numSelected == 1) ? "{0} item selected" : "{0} items selected"
-	    //return (numSelected == 1) ? "{0} ¶¡¾Ç®Õ" : "{0} ¶¡¾Ç®Õ";
+	    return (numSelected == 1) ? "{0} item selected" : "{0}  é–“å­¸æ ¡"
+	    //return (numSelected == 1) ? "{0} ï¿½ï¿½ï¿½Ç®ï¿½" : "{0} ï¿½ï¿½ï¿½Ç®ï¿½";
 	},
 	maxOptionsText: function (numAll, numGroup) {
 	  return [
@@ -354,10 +354,10 @@
 	  ];
 	},
 	  ///
-	selectAllText: 'Select All',
-	deselectAllText: 'Deselect All',
+	selectAllText: 'å…¨é¸',
+	deselectAllText: 'å–æ¶ˆå…¨é¸',
 	doneButton: false,
-	doneButtonText: 'Close',
+	doneButtonText: 'é—œé–‰',
 	multipleSeparator: ', ',
 	styleBase: 'btn',
 	style: 'btn-default',

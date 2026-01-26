@@ -95,7 +95,8 @@ namespace OpenData
             ));
 
             bundles.Add(new ScriptBundle("~/bundles/bootstrap-select").Include(
-                "~/Static/udata/js/Scripts/Select/bootstrap-select.min.js"
+                "~/Static/udata/js/Scripts/Select/bootstrap-select.min.js",
+                "~/Static/udata/js/Scripts/Select/bootstrap-select.defaults.zh-TW.js"
             ));
         }
     }

@@ -1057,6 +1057,7 @@
     <Content Include="Static\udata\js\Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Static\udata\js\Scripts\rpage.js" />
     <Content Include="Static\udata\js\Scripts\scrollsaver.min.js" />
+    <Content Include="Static\udata\js\Scripts\Select\bootstrap-select.defaults.zh-TW.js" />
     <Content Include="Static\udata\js\Scripts\Select\bootstrap-select.min.js" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
     <Content Include="Web.config">

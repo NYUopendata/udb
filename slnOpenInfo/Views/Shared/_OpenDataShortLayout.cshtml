@@ -25,7 +25,6 @@
     @Scripts.Render("~/bundles/JS_File")
     @Scripts.Render("~/bundles/bootstrap5")
     @Scripts.Render("~/bundles/bootstrap-select")
-    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.min.js"></script>
     @* 載入JQuery檔案 (JQuery屬於功能性, 次要載入)*@
     @*自訂的css樣式表*@
     <link href="~/Static/udata/css/CustomizeBootstrap.css" type="text/css" rel="stylesheet">
@@ -302,7 +301,7 @@
                 if (typeof $ !== 'undefined' && $.fn && $.fn.selectpicker) {
                     $('.selectpicker').selectpicker({
                         selectAllText: '全選',
-                        deselectAllText: '取消全選',
+                        deselectAllText: '取消重選',
                         noneResultsText: '查無此結果'
                     });
                 }

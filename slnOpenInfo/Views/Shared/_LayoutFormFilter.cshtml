@@ -31,8 +31,26 @@
                 $('.selectpicker').selectpicker({
                     selectAllText: '全選',
                     deselectAllText: '取消全選',
-                    noneResultsText: '查無此結果'
+                    noneResultsText: '找不到符合項目'
                 });
+                // Ensure elements carry zh-TW attributes for plugin-created buttons
+                $('.selectpicker')
+                    .attr('data-select-all-text', '全選')
+                    .attr('data-deselect-all-text', '取消全選');
+                // Re-render and refresh to apply attributes and localized labels
+                $('.selectpicker').selectpicker('render');
+                $('.selectpicker').selectpicker('refresh');
+                // Ensure actions buttons show zh-TW labels after init
+                $('.bootstrap-select .bs-actionsbox .bs-select-all').text('全選');
+                $('.bootstrap-select .bs-actionsbox .bs-deselect-all').text('取消全選');
+                // Bind plugin lifecycle events to keep labels localized
+                $('.selectpicker')
+                    .off('loaded.bs.select rendered.bs.select refreshed.bs.select changed.bs.select shown.bs.select')
+                    .on('loaded.bs.select rendered.bs.select refreshed.bs.select changed.bs.select shown.bs.select', function () {
+                        var $container = $(this).parent();
+                        $container.find('.bs-actionsbox .bs-select-all').text('全選');
+                        $container.find('.bs-actionsbox .bs-deselect-all').text('取消全選');
+                    });
             }
         };
 
@@ -42,6 +60,8 @@
             $(document).ajaxSuccess(function () {
                 if ($ && $.fn && $.fn.selectpicker) {
                     $('.selectpicker').selectpicker('refresh');
+                    $('.bootstrap-select .bs-actionsbox .bs-select-all').text('全選');
+                    $('.bootstrap-select .bs-actionsbox .bs-deselect-all').text('取消全選');
                 }
             });
         });
