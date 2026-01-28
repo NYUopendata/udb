@@ -604,7 +604,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\jquery.validate-vsdoc.js" />
-    <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Static\public\Images\banner-portal.svg" />
     <Content Include="Static\public\Images\banner-udata.svg" />
     <Content Include="Static\public\Images\banner-ulist.svg" />
@@ -613,8 +612,6 @@
     <Content Include="Static\udata\css\fontawesome.min.css" />
     <Content Include="Static\udata\css\Select\bootstrap-select.min.css" />
     <Content Include="Static\udata\css\solid.min.css" />
-    <Content Include="Static\udata\css_old\Content\Select\Select\bootstrap-select.js" />
-    <Content Include="Static\udata\css_old\Content\Select\Select\bootstrap-select.min.js" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.eot" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.ttf" />
     <Content Include="Static\udata\fonts\fontawesome-webfont.woff" />
@@ -1412,21 +1409,15 @@
     <Content Include="Static\public\Images\windowsLive.png" />
     <Content Include="Static\udata\js\Scripts\bootstrap-multiselect.js" />
     <Content Include="Static\udata\js\Scripts\01_Form_JQuery.js" />
-    <Content Include="Static\udata\js\Scripts\bootstrap.js" />
-    <Content Include="Static\udata\js\Scripts\bootstrap.min.js" />
     <Content Include="Static\udata\js\Scripts\CardList\DisplayCard.js" />
     <Content Include="Static\udata\js\Scripts\esm\popper-utils.js" />
     <Content Include="Static\udata\js\Scripts\esm\popper-utils.min.js" />
     <Content Include="Static\udata\js\Scripts\esm\popper.js" />
     <Content Include="Static\udata\js\Scripts\esm\popper.min.js" />
-    <Content Include="Static\udata\js\Scripts\jquery-2.1.4.js" />
     <Content Include="Static\udata\js\Scripts\esm\popper.min.js.map" />
     <Content Include="Static\udata\js\Scripts\esm\popper.js.map" />
     <Content Include="Static\udata\js\Scripts\esm\popper-utils.min.js.map" />
     <Content Include="Static\udata\js\Scripts\esm\popper-utils.js.map" />
-    <Content Include="Static\udata\js\Scripts\jquery-ui-1.11.4.min.js" />
-    <Content Include="Static\udata\js\Scripts\jquery-ui-1.12.1.js" />
-    <Content Include="Static\udata\js\Scripts\jquery-ui-1.12.1.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery.js" />
     <None Include="Static\udata\js\Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20172.118.js" />
@@ -1445,7 +1436,6 @@
     <Content Include="Static\udata\js\Scripts\respond.matchmedia.addListener.min.js" />
     <Content Include="Static\udata\js\Scripts\respond.min.js" />
     <Content Include="Static\udata\js\Scripts\scrolltabs.js" />
-    <Content Include="Static\udata\js\Scripts\jquery.validate.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20143.59.min.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.cookie.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.treegrid.bootstrap2.js" />
@@ -1477,7 +1467,6 @@
     <Content Include="Static\udata\js\Scripts\popper-utils.min.js.map" />
     <Content Include="Static\udata\js\Scripts\popper-utils.js.map" />
     <Content Include="Areas\Backend\Views\Account\Login.cshtml" />
-    <None Include="Static\udata\js\Scripts\jquery-2.1.4.intellisense.js" />
     <Content Include="Views\Home\Notice_Content.cshtml" />
     <Content Include="Views\Error\Error.cshtml" />
     <Content Include="Views\Home\RelationLink.cshtml" />
