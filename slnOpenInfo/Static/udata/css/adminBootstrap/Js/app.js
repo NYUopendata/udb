@@ -642,7 +642,7 @@ function _init() {
     }, options);
 
     //The overlay
-    var overlay = $('<div class="overlay"><div class="fa-solid fa-refresh fa-spin"></div></div>');
+    var overlay = $('<div class="overlay"><div class="fa-solid fa-arrows-rotate fa-spin"></div></div>');
 
     return this.each(function () {
       //if a source is specified
