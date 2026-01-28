@@ -24,13 +24,16 @@ namespace IP_Web.Domain.Finance.ServiceLayer
         private bool isNextVersionField;
         private readonly CurrentStateSpecification<AccountingPublicFinanceRatioViewModel> _currentStateSpecification;
         public AccountingPublicFinanceRatioService(
-            IAccountingPublicFinanceRatio accountingPublicFinanceRatio
-                , IReportDisplayFormService reportDisplayFormService
-            , AccountingPublicFinanceRatioDefinitionCollection accountingPublicFinanceRatioDefinitionCollection
-            ) : base(accountingPublicFinanceRatio, accountingPublicFinanceRatioDefinitionCollection)
+            IAccountingPublicFinanceRatio accountingPublicFinanceRatio,
+            IReportDisplayFormService reportDisplayFormService,
+            AccountingPublicFinanceRatioDefinitionCollection accountingPublicFinanceRatioDefinitionCollection
+        ) : base(accountingPublicFinanceRatio, accountingPublicFinanceRatioDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
+
+            // 新增初始化
+            _currentStateSpecification = new CurrentStateSpecification<AccountingPublicFinanceRatioViewModel>();
         }
 
         public override string[] ExportSheetHeader(string FormName, bool IsAuthenticated)

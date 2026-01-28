@@ -35,77 +35,76 @@
             網站尋覽列：
             @if (!string.IsNullOrEmpty(Model.Parameter.EduSystemName) && !Model.Parameter.EduSystemName.Equals("N"))
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Degree" })" title="首頁(以學位查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Degree" })" title="首頁(以學位查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByEduSystem", "OpenData", new { HEIP_SYSTEM_ID = Model.Parameter.EduSystemId, HEIP_SYSTEM_NAME = Model.Parameter.EduSystemName })">@Model.Parameter.EduSystemName</a>
             }
             else if (!string.IsNullOrEmpty(Model.Parameter.IscedName) && !Model.Parameter.IscedName.Equals("N"))
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Dep" })" title="移至首頁(以領域查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId = Model.Parameter.IscedId.Substring(0, 3) })" title="移至@(Model.Parameter.IscedName)學門">@(Model.Parameter.IscedName)學門</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByISCED", "OpenData", new { ISCED = "ISCED", DiscplineId = Model.Parameter.IscedId.Substring(0, 3), DiscplineName = Model.Parameter.IscedName, ClassId = Model.Parameter.IscedId, ClassName = Model.Parameter.IscedName })"  title="移至@(Model.Parameter.IscedName)細學類">@(Model.Parameter.IscedName)細學類</a>
             }
             else if (!string.IsNullOrEmpty(Model.Parameter.AreaId) && !Model.Parameter.AreaId.Equals("N"))
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Area" })"  title="移至首頁(以地區查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Area" })"  title="移至首頁(以地區查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByArea", "OpenData", new { City_id = Model.Parameter.AreaId, City_name = Model.Parameter.AreaName })">@(Model.Parameter.AreaName)</a>
             }
             else
             {
-                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "School" })"  title="移至首頁(以學校設立別查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+                <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "School" })"  title="移至首頁(以學校設立別查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
             }
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="#" title="移至統計資訊一覽"> 統計資訊一覽</a>
         </div>
     </div>
     <article>
 
         <div class="container">
-            <div class="panel-group">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h2>
-                            <string>@Header</string>
-                        </h2>
-                    </div>
-                    <div class="panel-body">
-                        @*TabPage*@
-                        <div class="bordered-tab-contents">
+            <div class="card border-success shadow-sm">
+                <div class="card-header text-bg-success">
+                    <h2 class="mb-0">
+                        <span>@Header</span>
+                    </h2>
+                </div>
+                <div class="card-body">
+                    @*TabPage*@
+                    <div class="bordered-tab-contents">
 
-                            <ul id="Query_Tab" class="nav nav-tabs">
-                                <li id="StudentClass" class="active">
-                                    <a data-toggle="pill" href="#Student_List">學生類</a>
+                        <ul id="Query_Tab" class="nav nav-tabs" role="tablist">
+                                <li id="StudentClass" class="nav-item">
+                                    <a class="nav-link active" data-bs-toggle="pill" href="#Student_List" role="tab" aria-controls="Student_List" aria-selected="true">學生類</a>
                                 </li>
                                 @if (Model.CardList.Any(x => x.ReportType.Equals("Teacher")))
                                 {
-                                    <li id="TeacherClass">
-                                        <a data-toggle="pill" href="#Teacher_List">教職類</a>
+                                    <li id="TeacherClass" class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="pill" href="#Teacher_List" role="tab" aria-controls="Teacher_List" aria-selected="false">教職類</a>
                                     </li>
                                 }
                                 @if (Model.CardList.Any(x => x.ReportType.Equals("Research")))
                                 {
-                                    <li id="ResearchClass">
-                                        <a data-toggle="pill" href="#Research_List">研究類</a>
+                                    <li id="ResearchClass" class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="pill" href="#Research_List" role="tab" aria-controls="Research_List" aria-selected="false">研究類</a>
                                     </li>
                                 }
                                 @if (Model.CardList.Any(x => x.ReportType.Equals("School")))
                                 {
-                                    <li id="SchoolClass">
-                                        <a data-toggle="pill" href="#School_List">校務類</a>
+                                    <li id="SchoolClass" class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="pill" href="#School_List" role="tab" aria-controls="School_List" aria-selected="false">校務類</a>
                                     </li>
                                 }
                                 @if (Model.CardList.Any(x => x.ReportType.Equals("Finance")))
                                 {
-                                    <li id="FinanceClass">
-                                        <a data-toggle="pill" href="#Finance_List">財務類</a>
+                                    <li id="FinanceClass" class="nav-item">
+                                        <a class="nav-link" data-bs-toggle="pill" href="#Finance_List" role="tab" aria-controls="Finance_List" aria-selected="false">財務類</a>
                                     </li>
                                 }
-                            </ul>
+                        </ul>
 
-                            <div class="tab-content">
+                        <div class="tab-content">
                                 @{
                                     int firstTab = 0;
                                     foreach (string type in reportType)
@@ -114,7 +113,7 @@
                                         string tabClass = "tab-pane fade";
                                         if (firstTab.Equals(0))
                                         {
-                                            tabClass = "tab-pane fade in active";
+                                            tabClass = "tab-pane fade show active";
                                         }
                                         int TotalRow = (int)Math.Ceiling((double)Model.CardList.Where(x => x.ReportType.Equals(type)).Count() / 3);
                                         <div id="@string.Format("{0}_List",type)" class="@tabClass">
@@ -136,14 +135,13 @@
                                         firstTab++;
                                     }
                                 }
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </article>
-    <div class="modal fade" id="CardModal" role="dialog">
+    <div class="modal fade" id="CardModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg" id="CardModalDialog">
             <div class="modal-content" id='CardModalContent'>
             </div>
@@ -176,40 +174,31 @@
                 }
             })
 
-            $("#Query_Tab > li").bind("click", (e) => {
-                if (e.currentTarget.id === "StudentClass") {
-                    console.log("StudentClass");
-                    if ($("#Student_List").hasClass("active")) {
-                        console.log("active");
-                        $("#Student_List .card a").first().focus();
-                    } else {
-                        console.log("no active");
-                        setTimeout(() => { $("#Student_List .card a").first().focus(); }, 200);
-                    }
-                } else if (e.currentTarget.id === "TeacherClass") {
-                    if ($("#Teacher_List").hasClass("active")) {
-                        $("#Teacher_List .card a").first().focus();
-                    } else {
-                        setTimeout(() => { $("#Teacher_List .card a").first().focus(); }, 200);
-                    }
-                } else if (e.currentTarget.id === "ResearchClass") {
-                    if ($("#Research_List").hasClass("active")) {
-                        $("#Research_List .card a").first().focus();
-                    } else {
-                        setTimeout(() => { $("#Research_List .card a").first().focus(); }, 200);
-                    }
-                } else if (e.currentTarget.id === "SchoolClass") {
-                    if ($("#School_List").hasClass("active")) {
-                        $("#School_List .card a").first().focus();
-                    } else {
-                        setTimeout(() => { $("#School_List .card a").first().focus(); }, 200);
-                    }
-                } else if (e.currentTarget.id === "FinanceClass") {
-                    if ($("#Finance_List").hasClass("active")) {
-                        $("#Finance_List .card a").first().focus();
-                    } else {
-                        setTimeout(() => { $("#Finance_List .card a").first().focus(); }, 200);
-                    }
+            $("#Query_Tab > li").on("click", function (e) {
+                var tabId = e.currentTarget.id;
+                var link = $(this).find('a[data-bs-toggle="pill"]');
+                if (!link.length) {
+                    return;
+                }
+                var focusSelector = null;
+                if (tabId === "StudentClass") {
+                    focusSelector = "#Student_List .card a";
+                } else if (tabId === "TeacherClass") {
+                    focusSelector = "#Teacher_List .card a";
+                } else if (tabId === "ResearchClass") {
+                    focusSelector = "#Research_List .card a";
+                } else if (tabId === "SchoolClass") {
+                    focusSelector = "#School_List .card a";
+                } else if (tabId === "FinanceClass") {
+                    focusSelector = "#Finance_List .card a";
+                }
+                if (!focusSelector) {
+                    return;
+                }
+                if (link.hasClass("active")) {
+                    $(focusSelector).first().focus();
+                } else {
+                    setTimeout(function () { $(focusSelector).first().focus(); }, 200);
                 }
             });
         });

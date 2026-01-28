@@ -11,14 +11,14 @@
     @Html.HiddenFor(model => model.Entity.TRX_DATE)
     @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
     @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.USER_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.DropDownListFor(model => model.Entity.USER_TYPE, ViewBag.USER as SelectList, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Entity.USER_TYPE, "", new { @class = "text-danger" })
         </div>
     </div>
-    <div class="form-group">
+    <div class="row mb-3">
         @Html.LabelFor(model => model.Entity.USER_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
         <div class="col-md-10">
             @Html.DropDownListFor(model => model.Entity.USER_KEY, ViewBag.USER as SelectList, new { @class = "form-control" })

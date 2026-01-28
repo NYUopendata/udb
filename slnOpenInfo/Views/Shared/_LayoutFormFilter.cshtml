@@ -1,14 +1,69 @@
 ﻿
-<div class="panel panel-primary">
-    <div class="panel-heading">
+<div class="card card-primary">
+    <div class="card-header">
         @RenderSection("FormheadingContent", required: false)
     </div>
-    <div class="panel-body">
-        <div class="row col-sm-12">
-            <label class="control-label">查詢條件</label>
+    <div class="card-body">
+        <div class="row">
+          <div class="col-12">
+            <label class="text-sm-end">查詢條件</label>
             @RenderSection("FilterContent", required: false)
+        </div>
         </div>
     </div>
 </div>
 
 @RenderSection("FilterScriptContent", required: false)
+
+<script type="text/javascript">
+    (function ($) {
+        // 提供全域 shim，避免未載入 bootstrap-select 時呼叫報錯
+        if ($ && $.fn && !$.fn.selectpicker) {
+            $.fn.selectpicker = function () {
+                console.warn('bootstrap-select 未載入或不可用，略過 selectpicker 呼叫');
+                return this;
+            };
+        }
+
+        // 全域初始化函式，供各頁面或事件重用
+        window.initSelectPicker = function () {
+            if ($ && $.fn && $.fn.selectpicker) {
+                $('.selectpicker').selectpicker({
+                    selectAllText: '全選',
+                    deselectAllText: '取消全選',
+                    noneResultsText: '找不到符合項目'
+                });
+                // Ensure elements carry zh-TW attributes for plugin-created buttons
+                $('.selectpicker')
+                    .attr('data-select-all-text', '全選')
+                    .attr('data-deselect-all-text', '取消全選');
+                // Re-render and refresh to apply attributes and localized labels
+                $('.selectpicker').selectpicker('render');
+                $('.selectpicker').selectpicker('refresh');
+                // Ensure actions buttons show zh-TW labels after init
+                $('.bootstrap-select .bs-actionsbox .bs-select-all').text('全選');
+                $('.bootstrap-select .bs-actionsbox .bs-deselect-all').text('取消全選');
+                // Bind plugin lifecycle events to keep labels localized
+                $('.selectpicker')
+                    .off('loaded.bs.select rendered.bs.select refreshed.bs.select changed.bs.select shown.bs.select')
+                    .on('loaded.bs.select rendered.bs.select refreshed.bs.select changed.bs.select shown.bs.select', function () {
+                        var $container = $(this).parent();
+                        $container.find('.bs-actionsbox .bs-select-all').text('全選');
+                        $container.find('.bs-actionsbox .bs-deselect-all').text('取消全選');
+                    });
+            }
+        };
+
+        // 首次載入與每次 AJAX 成功後刷新
+        $(function () {
+            window.initSelectPicker();
+            $(document).ajaxSuccess(function () {
+                if ($ && $.fn && $.fn.selectpicker) {
+                    $('.selectpicker').selectpicker('refresh');
+                    $('.bootstrap-select .bs-actionsbox .bs-select-all').text('全選');
+                    $('.bootstrap-select .bs-actionsbox .bs-deselect-all').text('取消全選');
+                }
+            });
+        });
+    })(window.jQuery);
+</script>

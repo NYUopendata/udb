@@ -58,7 +58,7 @@ namespace OpenData.Helpers
             return MvcHtmlString.Create(li.ToString());
         }
 
-        // As the text the: "<span class='glyphicon glyphicon-plus'></span>" can be entered
+        // As the text the: "<span class='fa-solid fa-plus'></span>" can be entered
         public static MvcHtmlString NoEncodeActionLink(this HtmlHelper htmlHelper,
                                              string text, string title, string action,
                                              string controller,

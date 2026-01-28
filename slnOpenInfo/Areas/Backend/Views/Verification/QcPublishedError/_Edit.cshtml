@@ -1,6 +1,6 @@
 ﻿@model IP_Web.DataAccess.IP.SYS_PAPER_ERROR_LIST
 <div class="modal-header">
-    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true">&times;</button>
     <h4 class="modal-title" id="myModalLabel">Edit ErrorList</h4>
 </div>
 
@@ -21,14 +21,14 @@
 
 
 
-            @*<div class="form-group">
+            @*<div class="row mb-3">
                     @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.DATA_ID, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
                     </div>
                 </div>*@
 
-            <div class="form-group">
+            <div class="row mb-3">
                 @Html.Label("錯誤欄位", htmlAttributes: new { @class = "control -label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(model => model.ERROR_KIND, ViewBag.ERROR_KIND as SelectList, new { @class = "form-control" })
@@ -36,14 +36,14 @@
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="row mb-3">
                 @Html.Label("錯誤代碼", htmlAttributes: new { @class = "control -label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(model => model.ERROR_ID, ViewBag.ERROR_ID as SelectList, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
                 </div>
             </div>
-            <div class="form-group">
+            <div class="row mb-3">
                 @Html.Label("備註", htmlAttributes: new { @class = "control -label col-md-2" })
                 <div class="col-md-10">
                     @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control" }, @autocomplete = "off" })
@@ -55,7 +55,7 @@
 
     </div>
     <div class="modal-footer">
-        <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+        <button class="btn" type="button" data-bs-dismiss="modal">Cancel</button>
         <input class="btn btn-primary" type="submit" value="Save" />
     </div>
 }

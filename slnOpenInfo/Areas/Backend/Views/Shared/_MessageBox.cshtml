@@ -9,7 +9,7 @@
 <div class="modal-body">
     <div class="alert alert-info alert-white rounded">
         <div class="icon">
-            <i class="glyphicon glyphicon-info-sign"></i>
+            <i class="fa-solid fa-circle-info"></i>
         </div>
         <strong>@Model.Messages</strong>
     </div>
@@ -27,7 +27,7 @@
                 break;
             case ResultLevel.Success:
                 levelCss = "alert-success";
-                IconCss = "glyphicon glyphicon-check";
+                IconCss = "fa-solid fa-check";
                 break;
             case ResultLevel.Danger:
                 levelCss = "alert-danger";
@@ -53,5 +53,5 @@
     }
 </div>
 <div class="modal-footer">
-    <button class="btn" type="button" data-dismiss="modal">關閉</button>
+    <button class="btn" type="button" data-bs-dismiss="modal">關閉</button>
 </div>

@@ -7,36 +7,36 @@
 
 @section FormheadingContent
 {
-    <h2 class="panel-title">@Model.FormName</h2>
+    <h2 class="card-title">@Model.FormName</h2>
 }
 
 @Html.AntiForgeryToken()
 @section FilterContent
 {
     <div class="form-horizontal">
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="ddlYearList">年度：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlYearList">年度：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="ddlBuildTypeList">設立別：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="ddlUniversityType">學校類別：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
-        <div class="form-group" id="replacetargetComboBox">
-            <label class="control-label col-sm-2" for="ddluniversityList">學校名稱：</label>
+        <div class="row mb-3" id="replacetargetComboBox">
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddluniversityList">學校名稱：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new
                 {
@@ -50,10 +50,10 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <div class="col-sm-10 pull-right">
+        <div class="row mb-3">
+            <div class="col-sm-10 offset-sm-2">
                 <div class="submit">
-                    <div class="btn btn-primary" id="QueryData" title="查詢" tabindex="0"><i class="glyphicon glyphicon-search" aria-hidden="true"></i></div>
+                    <div class="btn btn-primary" id="QueryData" title="查詢" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
                 </div>
             </div>
         </div>
@@ -63,15 +63,18 @@
 
 @section FilterScriptContent
 {
-    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.js"></script>
+    @Styles.Render("~/Content/bootstrap-select")
+    @Scripts.Render("~/bundles/bootstrap-select")
     <script type="text/javascript">
     $(function () {
         $.ajaxSetup({ cache: false });
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
+        if ($.fn && $.fn.selectpicker) {
+            $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+        }
     });
-
-    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    
     $('#ddlUniversityType').on('changed.bs.select', function (e) {
         var buildType = $('#ddlBuildTypeList').selectpicker('val');
         var universityType = $('#ddlUniversityType').selectpicker('val');

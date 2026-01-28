@@ -12,11 +12,11 @@
             </a>
             網站尋覽列：
             <a href="@Url.Action("Index", "OpenData")" title="移至首頁">
-                <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
+                <i class="fa fa-home" aria-hidden="true"></i>
                 首頁
             </a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="@Url.Action("RelationLink", "Home")" title="移至相關連結"><i class="glyphicon glyphicon-link" aria-hidden="true"></i>相關連結</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
+            <a href="@Url.Action("RelationLink", "Home")" title="移至相關連結"><i class="fa fa-link" aria-hidden="true"></i>相關連結</a>
         </div>
     </div>
 
@@ -24,9 +24,9 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-4">
-                        <div class="panel panel-info">
-                            <div class="panel-heading">入大學前</div>
-                            <div class="panel-body relation-style">
+                    <div class="card border-info mb-4">
+                        <div class="card-header bg-info text-white">入大學前</div>
+                        <div class="card-body relation-style">
                                 <ul class="list-group">
                                     <li class="list-group-item"><a href="http://www.jbcrc.edu.tw/" target="_blank" class="linkItem1" title="大學招生資料資訊網(另開視窗)"><span></span>大學招生資料資訊網</a></li>
                                     <li class="list-group-item"><a href="https://collego.edu.tw/" target="_blank" class="linkItem1" title="大學選才與高中育才輔助系統(另開視窗)"><span></span>大學選才與高中育才輔助系統</a></li>
@@ -34,13 +34,13 @@
                                     <li class="list-group-item"><a href="http://nsdua.moe.edu.tw" target="_blank" class="linkItem1" title="大學多元入學升學網(另開視窗)"><span></span>大學多元入學升學網</a></li>
                                     <li class="list-group-item"><a href="https://www.ceec.edu.tw/" target="_blank" class="linkItem1" title="大學入學考試中心(另開視窗)"><span></span>大學入學考試中心</a></li>
                                 </ul>
-                            </div>
                         </div>
+                    </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="panel panel-info">
-                        <div class="panel-heading">入大學後</div>
-                        <div class="panel-body relation-style">
+                    <div class="card border-info mb-4">
+                        <div class="card-header bg-info text-white">入大學後</div>
+                        <div class="card-body relation-style">
                             <ul class="list-group">
                                 <li class="list-group-item"><a href="https://udb.moe.edu.tw/" target="_blank" class="linkItem1" title="大專校院一覽表(另開視窗)"><span></span>大專校院一覽表</a></li>
                                 <li class="list-group-item"><a href="https://course-tvc.yuntech.edu.tw/webU/index.aspx" target="_blank" class="linkItem1" title="大學校院課程資源網(另開視窗)"><span></span>大學校院課程資源網</a></li>
@@ -53,9 +53,9 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="panel panel-info">
-                        <div class="panel-heading">入大學後</div>
-                        <div class="panel-body relation-style">
+                    <div class="card border-info mb-4">
+                        <div class="card-header bg-info text-white">入大學後</div>
+                        <div class="card-body relation-style">
                             <ul class="list-group">
                                 <li class="list-group-item"><a href="http://depart.moe.edu.tw/ED2200/" target="_blank" class="linkItem1" title="教育部高教司(另開視窗)"><span></span>教育部高教司</a></li>
                                 <li class="list-group-item"><a href="http://depart.moe.edu.tw/ED2300/" target="_blank" class="linkItem1" title="教育部技職司(另開視窗)"><span></span>教育部技職司</a></li>
@@ -75,11 +75,13 @@
 {
     <script language="javascript" type="text/javascript">
 
-    $(document).ready(function ()
+    document.addEventListener('DOMContentLoaded', function ()
     {
-        //無障礙2.0分頁名稱
-        //更改title名稱以符合EV1080200　提供網頁的描述性標題
-        $('#Head_Title').text("教育部大專校院校務資訊公開-相關連結");
+        // 無障礙2.0分頁名稱：更改標題以符合 EV1080200 要求
+        var headTitle = document.getElementById('Head_Title');
+        if (headTitle) {
+            headTitle.textContent = "教育部大專校院校務資訊公開-相關連結";
+        }
     });
 
     </script>

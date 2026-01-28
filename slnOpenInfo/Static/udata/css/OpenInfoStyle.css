@@ -52,7 +52,6 @@ footer {
 /* nav標纖 */
 nav {
 	background-color: #F5F5F5;          /* #F5F5F5:淺灰色*/ 
-	border-bottom: 5px solid #333333;   /*#333333:黑色*/ 
 }
 
 
@@ -1083,7 +1082,7 @@ font-size: 1.313rem !important;
 	  -webkit-animation: spin 2s linear infinite;
 }
 .tooltip-inner {
-	min-width: 250px; //the minimum width
+	min-width: 250px; /*the minimum width*/
 }
 
 #custom-bootstrap-menu.navbar-default .navbar-brand {
@@ -1203,7 +1202,7 @@ font-size: 1.313rem !important;
 .notice-style {
 	line-height: 1.5em;
 	letter-spacing: 5px;
-	font-size: 1rem;
+	font-size: 1.2rem;
 }
 
 .notice-title {

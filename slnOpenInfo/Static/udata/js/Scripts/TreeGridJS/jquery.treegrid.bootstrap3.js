@@ -1,4 +1,4 @@
 $.extend($.fn.treegrid.defaults, {
-    expanderExpandedClass: 'glyphicon glyphicon-chevron-down',
-    expanderCollapsedClass: 'glyphicon glyphicon-chevron-right'
+    expanderExpandedClass: 'fa-solid fa-chevron-down',
+    expanderCollapsedClass: 'fa-solid fa-chevron-right'
 });

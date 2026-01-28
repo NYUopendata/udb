@@ -6,7 +6,7 @@
 }
 @section css
 {
-    <link href="~/Static/udata/css/Select/bootstrap-select.css" type="text/css" rel="stylesheet">
+    @Styles.Render("~/Content/bootstrap-select")
 }
 @section MainContent
 {
@@ -22,16 +22,66 @@
     <div class="row" id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
-    <script src="~/Static/udata/js/Scripts/Select/bootstrap-select.js"></script>
+    @Scripts.Render("~/bundles/bootstrap-select")
     <script type="text/javascript">
-     $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
+    function initSelectPicker() {
+        // 安全檢查：避免 jQuery 或外掛未載入時拋錯
+        if (typeof $ !== "undefined" && $.fn && $.fn.selectpicker) {
+            $('.selectpicker').selectpicker({
+                selectAllText: "全選",
+                deselectAllText: "取消全選",
+                noneResultsText: "查無此結果"
+            });
+        } else {
+            console.warn('bootstrap-select 未載入或 jQuery 不可用，略過 selectpicker 初始化');
+        }
+    }
+
     $(function() {
         $.ajaxSetup({ cache: false });
+        initSelectPicker();
         handledropdown();
         handlebutton();
     });
 
+    function getBsModalInstance(elementId, options) {
+        if (typeof bootstrap === "undefined" || !bootstrap.Modal) {
+            console.warn('Bootstrap 5 Modal 未載入，無法操作 ' + elementId);
+            return null;
+        }
+        var modalElement = document.getElementById(elementId);
+        if (!modalElement) {
+            return null;
+        }
+        return options
+            ? bootstrap.Modal.getOrCreateInstance(modalElement, options)
+            : bootstrap.Modal.getOrCreateInstance(modalElement);
+    }
+
+    function showModal(elementId, options) {
+        var modal = getBsModalInstance(elementId, options);
+        if (modal) {
+            modal.show();
+        }
+    }
+
+    function hideModal(elementId) {
+        if (typeof bootstrap === "undefined" || !bootstrap.Modal) {
+            return;
+        }
+        var modalElement = document.getElementById(elementId);
+        if (!modalElement) {
+            return;
+        }
+        var instance = bootstrap.Modal.getInstance(modalElement);
+        if (instance) {
+            instance.hide();
+        }
+    }
+    // TODO(BS5): 待逐步移除 jQuery 對話框控制寫法
+
     function handledropdown() {
+        // TODO(BS5): caret 標記仍沿用舊樣式，需替換為 Bootstrap 5 相容圖示
         $(".dropdown-menu li a").click(function () {
             $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
             $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
@@ -44,7 +94,10 @@
 
         $(".pagination a").on("click", function (e) {
             e.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
+            if (isNaN(pageindex)) {
+                return false;
+            }
             AjaxPaging("&" + pageindex);
         });
     }
@@ -56,10 +109,10 @@
             $("#EditFormModalDialog").show();
 
             $('#EditFormModalContent').load(this.href, function () {
-                $('#EditFormModal').modal({
+                showModal('EditFormModal', {
                     backdrop: true,
                     keyboard: true
-                }, 'show');
+                });
                 $("#EditFormModal").on('hidden.bs.modal', function () {
                     $("#EditFormModalDialog").removeAttr("style").hide();
                     //$("#EditFormModalDialog").attr("style", "display:none");
@@ -80,7 +133,7 @@
                 data: $(this).serialize(),
                 success: function (result) {
                     if (result.success) {
-                        $('#EditFormModal').modal('hide');
+                        hideModal('EditFormModal');
                         window.location.href = result.url;
                         //$('#replacetarget').load(result.url);
                         //  Load data from the server and place the returned HTML into the matched element
@@ -111,12 +164,13 @@
                 $('#replacetarget').html(htmlVal);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
             }
         });
         }
     $("#QueryData").click(function (event) {
             event.preventDefault(); /* prevent form submiting here */
-              $('#DataProcessModal').modal('show');
+              showModal('DataProcessModal');
             $.ajax({
             type: "POST",
             url: '@Url.Action("Filter", Model.ControllerName)',
@@ -129,8 +183,9 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
-                $('#DataProcessModal').modal('hide');
+                hideModal('DataProcessModal');
                 $("#PageNumber").val(1);
+                initSelectPicker();
                 }
                 ,error: function (request, textStatus, errorThrown) {
 
@@ -138,7 +193,7 @@
         });
     });
     function QueryData() {
-            $('#DataProcessModal').modal('show');
+            showModal('DataProcessModal');
         }
     function AjaxPaging(page) {
         page = page.split("&");
@@ -167,6 +222,7 @@
                 $('#PageNumber').val(page[1]);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
@@ -190,6 +246,7 @@
                 $('#replacetarget').html(htmlVal);
                 handlebutton();
                 handledropdown();
+                initSelectPicker();
                 //$(".dropdown-menu li a").parents(".dropdown").find('.btn').val(PageSize);
             }
         });

@@ -12,11 +12,11 @@
             </a>
             網站尋覽列：
             <a href="@Url.Action("Index", "OpenData")" title="移至首頁">
-                <i class="glyphicon glyphicon-home" aria-hidden="true"></i>
+                <i class="fa fa-home" aria-hidden="true"></i>
                 首頁
             </a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-            <a href="@Url.Action("Sitemap", "Home")" title="移至網站導覽"><i class="glyphicon glyphicon-screenshotglyphicon glyphicon-screenshot" aria-hidden="true"></i>網站導覽</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Sitemap", "Home")" title="移至網站導覽"><i class="fa fa-sitemap" aria-hidden="true"></i>網站導覽</a>
         </div>
     </div>
 
@@ -34,60 +34,62 @@
         <p>
             如果您的瀏覽器是Firefox，快速鍵的使用方法是 Shift+Alt+(快速鍵字母)，例如 Shift+Alt+C會跳至網頁中央區塊，以此類推。
         </p>
-        <ul class="nav nav-list">
-            <li class="nav-header">
-                <a href="@Url.Action("Index", "OpenData")" title="移至首頁">1.首頁</a>
-            </li>
+        <nav aria-label="網站導覽">
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item">
+                    <a class="nav-link px-0 fw-bold" href="@Url.Action("Index", "OpenData")" title="移至首頁">1.首頁</a>
+                </li>
 
-            <li class="nav-header">
-                <a href="@Url.Action("Introduction", "Home")" title="移至資訊介紹">2.資訊介紹</a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link px-0 fw-bold" href="@Url.Action("Introduction", "Home")" title="移至資訊介紹">2.資訊介紹</a>
+                </li>
 
-            <li class="nav-header">
-                <a href="/udata/ReportCategories" title="移至資訊查詢">3.資訊查詢</a>
-                <ul class="list-type-none">
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })" title="移至學生類">學生類</a>
-                    </li>
+                <li class="nav-item">
+                    <a class="nav-link px-0 fw-bold" href="/udata/ReportCategories" title="移至資訊查詢">3.資訊查詢</a>
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "學生類" })" title="移至學生類">學生類</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })" title="移至教職類">教職類</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "教職類" })" title="移至教職類">教職類</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "研究類" })" title="研究類">研究類</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "研究類" })" title="研究類">研究類</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "校務類" })" title="校務類">校務類</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "校務類" })" title="校務類">校務類</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "財務類" })" title="財務類">財務類</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "財務類" })" title="財務類">財務類</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("DetailReportList", "Report", new { RptType = "校務評鑑" })" title="校務評鑑">校務評鑑</a>
-                    </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("DetailReportList", "Report", new { RptType = "校務評鑑" })" title="校務評鑑">校務評鑑</a>
+                        </li>
 
-                    <li>
-                        <a href="@Url.Action("Index", "ReportCategories")" title="教育統計">教育統計</a>
-                    </li>
-                </ul>
-            </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-0 py-1" href="@Url.Action("Index", "ReportCategories")" title="教育統計">教育統計</a>
+                        </li>
+                    </ul>
+                </li>
 
-            <li>
-                <a href="@Url.Action("Index", "Historical")" title="4.歷史資訊(105學年度以前)">4.歷史資訊(105學年度以前)</a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link px-0" href="@Url.Action("Index", "Historical")" title="4.歷史資訊(105學年度以前)">4.歷史資訊(105學年度以前)</a>
+                </li>
 
-            <li>
-                <a href="@Url.Action("Sitemap", "Home")" title="5.網站導覽">5.網站導覽</a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link px-0" href="@Url.Action("Sitemap", "Home")" title="5.網站導覽">5.網站導覽</a>
+                </li>
 
-            <li>
-                <a href="@Url.Action("RelationLink", "Home")" title="6.相關連結">6.相關連結</a>
-            </li>
-        </ul>
+                <li class="nav-item">
+                    <a class="nav-link px-0" href="@Url.Action("RelationLink", "Home")" title="6.相關連結">6.相關連結</a>
+                </li>
+            </ul>
+        </nav>
     </div>
 }
 

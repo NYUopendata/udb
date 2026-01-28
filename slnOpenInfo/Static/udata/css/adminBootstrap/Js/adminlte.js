@@ -203,7 +203,7 @@ throw new Error('AdminLTE requires jQuery')
  * Adds the push menu functionality to the sidebar.
  *
  * @usage: $('.btn').pushMenu(options)
- *          or add [data-toggle="push-menu"] to any button
+ *          or add [data-bs-toggle="push-menu"] to any button
  *          Pass any option as data-option="value"
  */
 +function ($) {
@@ -223,7 +223,7 @@ throw new Error('AdminLTE requires jQuery')
     mainSidebar   : '.main-sidebar',
     contentWrapper: '.content-wrapper',
     searchInput   : '.sidebar-form .form-control',
-    button        : '[data-toggle="push-menu"]',
+    button        : '[data-toggle="push-menu"], [data-bs-toggle="push-menu"]',
     mini          : '.sidebar-mini',
     expanded      : '.sidebar-expanded-on-hover',
     layoutFixed   : '.fixed'
@@ -528,7 +528,7 @@ throw new Error('AdminLTE requires jQuery')
  * Toggles the state of the control sidebar
  *
  * @Usage: $('#control-sidebar-trigger').controlSidebar(options)
- *         or add [data-toggle="control-sidebar"] to the trigger
+ *         or add [data-bs-toggle="control-sidebar"] to the trigger
  *         Pass any option as data-option="value"
  */
 +function ($) {
@@ -542,7 +542,7 @@ throw new Error('AdminLTE requires jQuery')
 
   var Selector = {
     sidebar: '.control-sidebar',
-    data   : '[data-toggle="control-sidebar"]',
+    data   : '[data-toggle="control-sidebar"], [data-bs-toggle="control-sidebar"]',
     open   : '.control-sidebar-open',
     bg     : '.control-sidebar-bg',
     wrapper: '.wrapper',

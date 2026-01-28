@@ -140,22 +140,19 @@ namespace OpenData.Helpers.UI.Pagination
             }
             var builder = new StringBuilder();
 
-            builder.Append("<ul class='pagination'>");
-            //RenderLeftSideOfPager(builder);
+            builder.Append("<ul class=\"pagination\">");
+
             if (showTotalSummary && (_pagination.TotalPages > 0))
             {
-                builder.Append("<li>");
-                builder.Append(string.Format("<a>{0}</a>", string.Format(_paginationFormat, _pagination.TotalItems)));
-                //builder.Append(CreatePageLink(1, string.Format(_paginationFormat, _pagination.TotalItems)));
-                builder.Append("</li>");
+                builder.Append(CreateSummaryItem(string.Format(_paginationFormat, _pagination.TotalItems)));
             }
             if (_pagination.PageNumber - 4 > 1)
             {
-                builder.Append(string.Format("<li >{0}</li>", CreatePageLink(1, _paginationFirst)));
+                builder.Append(CreatePageItem(1, _paginationFirst));
             }
             if (_pagination.HasPreviousPage)
             {
-                builder.Append(string.Format("<li >{0}</li>", CreatePageLink(_pagination.PageNumber - 1, _paginationPrev)));
+                builder.Append(CreatePageItem(_pagination.PageNumber - 1, _paginationPrev));
             }
             if (_pagination.TotalPages > 1)
             {
@@ -173,21 +170,18 @@ namespace OpenData.Helpers.UI.Pagination
                 }
                 for (int i = FirstIndividualPageIndex; i <= LastIndividualPageIndex; i++)
                 {
-                    if (_pagination.PageNumber == i)
-                        builder.Append(string.Format("<li class=\"active\">{0}</li>", CreatePageLink(i, i.ToString())));
-                    else
-                        builder.Append(string.Format("<li>{0}</li>", CreatePageLink(i, i.ToString())));
+                    builder.Append(CreatePageItem(i, i.ToString(), _pagination.PageNumber == i));
                 }
             }
             if (_pagination.HasNextPage)
             {
-                builder.Append(string.Format("<li >{0}</li>", CreatePageLink(_pagination.PageNumber + 1, _paginationNext)));
+                builder.Append(CreatePageItem(_pagination.PageNumber + 1, _paginationNext));
             }
             if (_pagination.PageNumber + 4 < _pagination.TotalPages)
             {
-                builder.Append(string.Format("<li >{0}</li>", CreatePageLink(_pagination.TotalPages, _paginationLast)));
+                builder.Append(CreatePageItem(_pagination.TotalPages, _paginationLast));
             }
-            builder.Append(@"</ul>");
+            builder.Append("</ul>");
 
             return builder.ToString();
         }
@@ -307,14 +301,45 @@ namespace OpenData.Helpers.UI.Pagination
 
         private string CreatePageLink(int pageNumber, string text)
         {
-            var routeValues = new RouteValueDictionary();
             var builder = new TagBuilder("a");
+            builder.AddCssClass("page-link");
             builder.SetInnerText(text);
-            //builder.MergeAttribute("href", CreateDefaultUrl(pageNumber));
-            builder.MergeAttribute("onclick", "AjaxPaging('" + routeValues["Filter"] + "&" + pageNumber + "');");
-            //builder.MergeAttribute("onclick", "AjaxPaging('" + string.Join("&",CreateRouteValues(pageNumber).ToArray()) +"');");
-            //CreateDefaultUrl(pageNumber);
+
+            var targetUrl = _urlBuilder != null ? _urlBuilder(pageNumber) : CreateDefaultUrl(pageNumber);
+            builder.MergeAttribute("href", string.IsNullOrWhiteSpace(targetUrl) ? "#" : targetUrl);
+            builder.MergeAttribute("data-page", pageNumber.ToString());
+            builder.MergeAttribute("role", "button");
+
             return builder.ToString(TagRenderMode.Normal);
+        }
+
+        private string CreatePageItem(int pageNumber, string text, bool isActive = false)
+        {
+            var listItem = new TagBuilder("li");
+            listItem.AddCssClass("page-item");
+
+            if (isActive)
+            {
+                listItem.AddCssClass("active");
+                listItem.MergeAttribute("aria-current", "page");
+            }
+
+            listItem.InnerHtml = CreatePageLink(pageNumber, text);
+            return listItem.ToString(TagRenderMode.Normal);
+        }
+
+        private string CreateSummaryItem(string text)
+        {
+            var listItem = new TagBuilder("li");
+            listItem.AddCssClass("page-item disabled");
+
+            var content = new TagBuilder("span");
+            content.AddCssClass("page-link text-nowrap");
+            content.MergeAttribute("aria-disabled", "true");
+            content.SetInnerText(text);
+
+            listItem.InnerHtml = content.ToString(TagRenderMode.Normal);
+            return listItem.ToString(TagRenderMode.Normal);
         }
 
         private List<string> CreateRouteValues(int pageNumber)

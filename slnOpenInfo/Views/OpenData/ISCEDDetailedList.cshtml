@@ -18,8 +18,8 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("ISCEDDetailedList", "OpenData", new { ISCEDId=Model.ISCED_ID })" title='@(Model.CHT_NAME)學門'>@(Model.CHT_NAME)學門</a>
         </div>
     </div>
@@ -31,32 +31,35 @@
         @foreach (var Detailed in Model.DetailedList)
         {
             <div class="row">
-                <div class="panel panel-success">
-                    <div class="panel-heading">
-                        <h3 class="isced-title-style">@Detailed.CHT_NAME@Class.ToString()</h3>
+                <div class="col-12">
+                    <div class="card border-success mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="isced-title-style mb-0">@Detailed.CHT_NAME@Class.ToString()</h3>
                     </div>
-                    <div class="panel-body">
-                        <ul class="list-group" style="box-shadow: 0 0px 0px #ccc !important;">
+                    <div class="card-body">
+                        <!-- 已改為橫向且不換行（超出則可水平卷動） -->
+                        <ul class="list-group list-group-horizontal flex-nowrap overflow-auto" style="box-shadow: 0 0px 0px #ccc !important;">
                             @foreach (var MoreDetailed in Detailed.DetailedList)
                             {
                                 @*細學類*@
-                                <li class="list-group-item ml-3 pull-left">
+                                <li class="list-group-item">
                                     @Html.ActionLink(MoreDetailed.CHT_NAME, "FindUniversityByISCED", "OpenData"
                                                    , new { ISCED = "ISCED", DiscplineId = Model.ISCED_ID, DiscplineName = Model.CHT_NAME, ClassId = MoreDetailed.ISCED_ID, ClassName = MoreDetailed.CHT_NAME }
                                                    , new
                                                    {
                                                        title = MoreDetailed.CHT_NAME,
-                                                       data_toggle = "popover",
-                                                       data_trigger = "hover",
-                                                       data_content = MoreDetailed.COMMENT,
+                                                       data_bs_toggle = "popover",
+                                                       data_bs_trigger = "hover",
+                                                       data_bs_content = MoreDetailed.COMMENT,
                                                    })
                                 </li>
                             }
                         </ul>
                     </div>
-                    <div class="panel-footer">
+                    <div class="card-footer">
                         <strong>學類說明：</strong>
                         <span>@Detailed.COMMENT</span>
+                    </div>
                     </div>
                 </div>
             </div>
@@ -69,7 +72,13 @@
 
     <script language="javascript" type="text/javascript">
         $(document).ready(function () {
-            $('[data-toggle="popover"]').popover({ container: 'body' });
+            // TODO(BS5): 本頁仍使用 jQuery（自訂動畫/就緒事件），後續視情況改為原生 JS。
+            if (typeof bootstrap !== 'undefined' && bootstrap.Popover) {
+                var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                popoverTriggerList.forEach(function (popoverTriggerEl) {
+                    bootstrap.Popover.getOrCreateInstance(popoverTriggerEl, { container: 'body' });
+                });
+            }
 
         });
         function SetRoot(id) {

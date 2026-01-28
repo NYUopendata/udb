@@ -3,7 +3,6 @@
 
 @section Styles
 {
-    <link href="~/Static/udata/css/font-awesome.min.css" type="text/css" rel="stylesheet" />
 }
 
 
@@ -22,9 +21,9 @@
                     :::
                 </a>
                 網站尋覽列：
-                <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
-                <i class="glyphicon glyphicon-menu-right" aria-hidden="true"></i>
-                <a href="@Url.Action("Notice", "Home")" title="移至訊息公告"><i class="glyphicon glyphicon-bullhorn" aria-hidden="true"></i> 訊息公告</a>
+                <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+                <i class="fa-solid fa-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Notice", "Home")" title="移至訊息公告"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> 訊息公告</a>
             </div>
 
             <ul class="NoticeItem">
@@ -39,7 +38,7 @@
                     sHyperLink = "Home/Notice_Content?sNotice_Key=" + item.NOTICE_KEY;
 
                     <li>
-                        <i class="glyphicon glyphicon-link" aria-hidden="true"></i>
+                        <i class="fa-solid fa-link" aria-hidden="true"></i>
                         <a href="@sHyperLink" aria-hidden="true" title=@sTitle.Replace(" ", "")>
                             <span>@item.TRX_DATE.ToString().Substring(0, 10)</span>
                             @if (Convert.ToDateTime(item.TRX_DATE) > maxDate)

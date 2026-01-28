@@ -19,7 +19,7 @@
 }
 @section headingContent
 {
-    <h3 class="panel-title pull-left align-middle">@Model.FormName</h3>
+    <h3 class="card-title pull-left align-middle">@Model.FormName</h3>
     <div class="btn-group pull-right">
         <button type="button" id="quick_validate" data-loading-text="處理中，請稍候" class="btn btn-success" onclick="AjaxValidateFinished(@pageNumber)">
             驗證完成
@@ -98,7 +98,7 @@
                                 檢核無誤
                             </button>
                             @*<input class="btn btn-primary" data-loading-text="Loading..." type="button" value="Correct" id="AjaxCorrectButton" onclick="AjaxCorrect('@item.QC_TEACHER_KEY',@paging.PageNumber)">*@
-                            @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                            @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                             , routeValues: new FormDataRequest { PrimaryKey = item.QC_TEACHER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                            , htmlAttributes: new { @class = "btn btn-default" })
                         </div>
@@ -129,7 +129,7 @@
 
         $("#quick_validate").click(function() {
         var $btn = $(this);
-        $btn.button('loading');
+        bsButton.setLoading($btn);
     });
 
     function AjaxCorrect(qcTeacherKey, page) {
@@ -146,7 +146,7 @@
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
+                        bsButton.reset($btn);
                         //setTimeout(function () {
                         //    $btn.button('reset');
                         //}, 100);
@@ -171,7 +171,7 @@
                         //置換<div >裡的文字
                         $('#token').val(htmlVal.token);
                         AjaxPaging('&' + htmlVal.Page);
-                        $btn.button('reset');
+                        bsButton.reset($btn);
                     }
                 });
         }
