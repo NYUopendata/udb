@@ -76,9 +76,9 @@ namespace OpenData.Controllers.ReportBase
 
         protected int DefaultPageNumber = 1;
 
-        protected int DefaultPageSize = 50;
+        protected int DefaultPageSize = 10;
 
-        private readonly int[] _allowedPageSizes = new[] { 1, 50, 100 };
+        private readonly int[] _allowedPageSizes = new[] { 10, 50, 100 };
 
         private static readonly Regex SuspiciousFilterParameterPattern = new Regex(
             @"(\b(select|union|from|where|join|or|and|insert|update|delete|drop|exec|execute)\b|--|/\*|\*/|;|\bpg_sleep\b|\bsleep\b|\bwaitfor\b|\bbenchmark\b)",
