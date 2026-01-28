@@ -113,7 +113,7 @@ namespace OpenData.Helpers.UI.Menu
                             break;
 
                         case "資訊公開表冊核章":
-                            RootCss = "fa-solid fa-eye-open";
+                            RootCss = "fa-solid fa-eye";
                             break;
 
                         case "校務統計表冊":
