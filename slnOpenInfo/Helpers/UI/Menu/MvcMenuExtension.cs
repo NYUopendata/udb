@@ -101,7 +101,7 @@ namespace OpenData.Helpers.UI.Menu
                             break;
 
                         case "圖表分析":
-                            RootCss = "fa-solid fa-object-align-bottom";
+                            RootCss = "fa-solid fa-chart-column";
                             break;
 
                         case "整合平台檢核功能":
