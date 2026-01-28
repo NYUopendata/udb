@@ -5,7 +5,7 @@
     @Html.AntiForgeryToken()
     <div class="panel-default">
         <div class="panel-heading">
-            <div class="panel-title">
+            <div class="card-title">
                 新增
             </div>
         </div>
@@ -15,7 +15,7 @@
                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                 @Html.HiddenFor(model => model.QA_OPENDATA_STAT_KEY)
 
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.ERROR_ID, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         <input class="form-control text-box single-line" data-val="true" data-val-length="錯誤識別碼字串長度不可超出12個字元"
@@ -24,7 +24,7 @@
                         @Html.ValidationMessageFor(model => model.ERROR_ID, "", new { @class = "text-danger" })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.COMMENT, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.COMMENT, new { htmlAttributes = new { @class = "form-control", @Value = "" }, @autocomplete = "off" })
@@ -34,7 +34,7 @@
             </div>
         </div>
         <div class="panel-footer">
-            <button class="btn" type="button" data-dismiss="modal">取消</button>
+            <button class="btn" type="button" data-bs-dismiss="modal">取消</button>
             <input class="btn btn-primary" type="submit" value="確認" />
         </div>
     </div>

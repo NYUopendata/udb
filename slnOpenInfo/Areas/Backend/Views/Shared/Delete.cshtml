@@ -7,7 +7,7 @@
 @using (Html.BeginForm())
 {
     <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true">&times;</button>
         <h4 class="modal-title" id="myModalLabel">刪除</h4>
     </div>
     <div class="modal-body">
@@ -15,7 +15,7 @@
         @Html.Partial(Model.DeleteForm, Model)
     </div>
     <div class="modal-footer">
-        <button class="btn" type="button" data-dismiss="modal">取消</button>
+        <button class="btn" type="button" data-bs-dismiss="modal">取消</button>
         @*<input class="btn btn-danger" type="submit" value="Delete" />*@
         <button type="submit" class="btn btn-danger">刪除</button>
     </div>

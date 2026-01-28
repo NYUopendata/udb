@@ -8,7 +8,7 @@
 {
     <div class="panel panel-default">
         <div class="panel-heading">
-            <h3 class="panel-title">刪除</h3>
+            <h3 class="card-title">刪除</h3>
         </div>
         <div class="panel-body">
             @using (Html.BeginForm())
@@ -17,35 +17,35 @@
             <div class="form-horizontal">
                 @Html.HiddenFor(model => model.Entity.DATA_TYPE)
                 @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.Entity.DATA_TYPE, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.Entity.DATA_TYPE, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.Entity.DATA_TYPE_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.Entity.DATA_TYPE_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.Entity.DATA_TYPE_DISPLAN, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.Entity.DATA_TYPE_DISPLAN, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="row mb-3">
                     @Html.LabelFor(model => model.Entity.DATA_LENGTH, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.Entity.DATA_LENGTH, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
                     </div>
                 </div>
-                @*<div class="form-group">
-            <button class="btn" type="button" data-dismiss="modal">Cancel</button>
+                @*<div class="row mb-3">
+            <button class="btn" type="button" data-bs-dismiss="modal">Cancel</button>
             <button class="btn btn-danger">Delete</button>
         </div>*@
-                <div class="form-group">
+                <div class="row mb-3">
                     <div class="col-md-offset-2 col-md-10">
                         <button class="btn btn-danger">Delete</button>
                     </div>

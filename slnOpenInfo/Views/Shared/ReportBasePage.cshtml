@@ -9,8 +9,6 @@
 }
 @section css
 {
-    <link href="~/Static/udata/css/Select/bootstrap-select.css"  type="text/css" rel="stylesheet">
-
 }
 
 @section MainContent
@@ -22,12 +20,12 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <a href="@Url.Action("Index","OpenData")" title="移至首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="/udata/ReportCategories" title="移至資訊查詢">資訊查詢</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("DetailReportList","Report" ,new {RptType=@Model.RptType })" title="移至 @Model.RptType">@Model.RptType</a>
-            <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("Index",@Model.ControllerName)" title=@Model.FormName.Replace(" ", "")>@Model.FormName</a>
 
 
@@ -41,7 +39,7 @@
     </div>
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.HiddenFor(p => DataRequest.PageNumber, new { id = "PageNumber" })
-    <div class="row" id="replacetarget">
+    <div id="replacetarget">
         @Html.Partial(Model.DisplayForm, Model)
     </div>
     <div class="row well">
@@ -62,6 +60,7 @@
     $(function () {
         $.ajaxSetup({ cache: false });
         handledropdown();
+        initSelectPicker();
     });
 
      function handledropdown() {
@@ -78,7 +77,7 @@
         });
         $(".pagination a").on("click", function (event) {
             event.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
             if (isNaN(pageindex)) {
                 false
             } else {
@@ -87,24 +86,41 @@
         });
     }
 
-        $('.selectpicker').selectpicker({
-            selectAllText: "全選", deselectAllText: "取消全選"
-        })
-        $('#ddluniversityList').selectpicker({
-            countSelectedText: function (num) {return '{0} 間學校';}
-        });
-        $('#ddlEduSystem').selectpicker({
-            countSelectedText: function (num) { return "{0} 種學制"; }
-        });
-        $('#ddlAreaNation').selectpicker({
-            countSelectedText: function (num) { return "{0} 個區域"; }
-        });
-        $('#ddlPromotionType').selectpicker({
-            countSelectedText: function (num) { return "{0} 種升等方式"; }
-        });
-        $('#ddlCountyList').selectpicker({
-            countSelectedText: function (num) { return "{0} 個縣市"; }
-        });
+        function initSelectPicker() {
+            if (typeof $ !== 'undefined' && $.fn && $.fn.selectpicker) {
+                $('.selectpicker').selectpicker({
+                    selectAllText: "全選",
+                    deselectAllText: "取消重選"
+                });
+                if ($('#ddluniversityList').length) {
+                    $('#ddluniversityList').selectpicker({
+                        countSelectedText: function (num) { return '{0} 間學校'; }
+                    });
+                }
+                if ($('#ddlEduSystem').length) {
+                    $('#ddlEduSystem').selectpicker({
+                        countSelectedText: function (num) { return "{0} 種學制"; }
+                    });
+                }
+                if ($('#ddlAreaNation').length) {
+                    $('#ddlAreaNation').selectpicker({
+                        countSelectedText: function (num) { return "{0} 個區域"; }
+                    });
+                }
+                if ($('#ddlPromotionType').length) {
+                    $('#ddlPromotionType').selectpicker({
+                        countSelectedText: function (num) { return "{0} 種升等方式"; }
+                    });
+                }
+                if ($('#ddlCountyList').length) {
+                    $('#ddlCountyList').selectpicker({
+                        countSelectedText: function (num) { return "{0} 個縣市"; }
+                    });
+                }
+            } else {
+                console.warn('bootstrap-select 未載入或 jQuery 不可用，略過 selectpicker 初始化');
+            }
+        }
 
     function AjaxPaging(page) {
         page = page.split("&");
@@ -125,6 +141,7 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
@@ -145,13 +162,14 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
+                initSelectPicker();
             }
         });
     }
 
     $("#QueryData").click(function (event) {
         event.preventDefault(); /* prevent form submiting here */
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
             $.ajax({
             type: "POST",
             url: '@Url.Action("Filter", Model.ControllerName)',
@@ -164,7 +182,8 @@
                 //置換<div >裡的文字
                 $('#replacetarget').html(htmlVal);
                 handledropdown();
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
+                initSelectPicker();
                 }
                 ,
                 error: function (request, textStatus, errorThrown) {
@@ -175,11 +194,11 @@
 
     //各表冊資料查詢鈕(放大鏡的圖示)
     function QueryData() {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
     }
     //匯出
     function ExportFile(exportType) {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
         event.preventDefault();
         $.ajax({
             url: '@Url.Action("Export", Model.ControllerName)',
@@ -191,7 +210,7 @@
             traditional: true,
             async: true,
             success: function (data) {
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 
                 //檢查是否有錯誤
                 if (data.success === false || !data.handle || !data.fileName) {
@@ -202,15 +221,15 @@
                 //執行下載
                 if (data.handle && data.fileName) {
                     if (data.fileResult == false)
-                        $('#ExportNoData').modal('show');
+                        bsModal.show('#ExportNoData');
                     //use window.location.href for redirect to download action for download the file
                     window.location.href = "@Url.RouteUrl(new
                                        { Controller = Model.ControllerName, Action = "Download"})/?fileGuid=" + data.handle + "&filename=" + data.fileName;
                 }
             },
             error: function (jqXHR, exception) {
-                $('#DataProcessModal').modal('hide');
-                $('#ErrorData').modal('show');
+                bsModal.hide('#DataProcessModal');
+                bsModal.show('#ErrorData');
             }
         });
     }

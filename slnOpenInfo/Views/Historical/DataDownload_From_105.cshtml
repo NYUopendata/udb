@@ -128,35 +128,36 @@
                 :::
             </a>
             網站尋覽列：
-            <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>
-            <i class="glyphicon glyphicon-menu-right	" aria-hidden="true"></i>
+            <a href="@Url.Action("Index", "OpenData")" title="移至首頁"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>
+            <i class="fa fa-angle-right" aria-hidden="true"></i>
             <a href="@Url.Action("DataDownload", "Historical",new {  Year = "105"})" title="移至歷史資訊(105學年度以前)"> 歷史資訊(105學年度以前)</a>
         </div>
     </div>
 
     <article>
+        @*TabPage*@
         <div class="container">
             <div class="bordered-tab-contents">
-                <ul id="Query_Tab" class="nav nav-tabs">
-                    <li id="Student" class="active">
-                        <a data-toggle="pill" href="#Student_List">學生類</a>
+                <ul id="Query_Tab" class="nav nav-tabs" role="tablist">
+                    <li id="Student" class="nav-item active">
+                        <a class="nav-link active" data-bs-toggle="pill" href="#Student_List" role="tab" aria-controls="Student_List" aria-selected="true">學生類</a>
                     </li>
 
-                    <li id="Teacher" >
-                        <a data-toggle="pill" href="#Teacher_List">教職類</a>
+                    <li id="Teacher" class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#Teacher_List" role="tab" aria-controls="Teacher_List" aria-selected="false">教職類</a>
                     </li>
 
-                    <li id="School">
-                        <a data-toggle="pill" href="#School_List">校務類</a>
+                    <li id="School" class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#School_List" role="tab" aria-controls="School_List" aria-selected="false">校務類</a>
                     </li>
 
-                    <li id="Finance">
-                        <a data-toggle="pill" href="#Finance_List">財務類</a>
+                    <li id="Finance" class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#Finance_List" role="tab" aria-controls="Finance_List" aria-selected="false">財務類</a>
                     </li>
                 </ul>
 
                 <div class="tab-content">
-                    <div id="Student_List" class="tab-pane fade in active">
+                    <div id="Student_List" class="tab-pane fade show active">
                         <table class="table table-striped">
 
                             @*學生類titile*@
@@ -182,7 +183,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_01"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -191,7 +192,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_01"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -200,7 +201,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_01"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_01"] 下載]  @dicWCAG_File["StuFile_01"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -214,7 +215,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_02"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -223,7 +224,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_02"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -232,7 +233,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_02"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_02"] 下載]  @dicWCAG_File["StuFile_02"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -246,7 +247,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_03"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -255,7 +256,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_03"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -264,7 +265,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_03"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_03"] 下載]  @dicWCAG_File["StuFile_03"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -278,7 +279,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_04"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -287,7 +288,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_04"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -296,7 +297,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_04"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_04"] 下載]  @dicWCAG_File["StuFile_04"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -310,7 +311,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_05"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -319,7 +320,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_05"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -328,7 +329,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_05"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_05"] 下載]  @dicWCAG_File["StuFile_05"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -342,7 +343,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_06"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -351,7 +352,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_06"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -360,7 +361,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_06"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_06"] 下載]  @dicWCAG_File["StuFile_06"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -374,7 +375,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_07"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -383,7 +384,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_07"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -392,7 +393,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_07"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_07"] 下載]  @dicWCAG_File["StuFile_07"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -406,7 +407,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_08"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -415,7 +416,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_08"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -424,7 +425,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_08"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_08"] 下載]  @dicWCAG_File["StuFile_08"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -438,7 +439,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_09"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -447,7 +448,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_09"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -456,7 +457,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_09"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_09"] 下載]  @dicWCAG_File["StuFile_09"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -470,7 +471,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_10"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -479,7 +480,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_10"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -488,7 +489,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_10"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_10"] 下載]  @dicWCAG_File["StuFile_10"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -502,7 +503,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_11"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -511,7 +512,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_11"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -520,7 +521,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_11"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_11"] 下載]  @dicWCAG_File["StuFile_11"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -534,7 +535,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_14"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -543,7 +544,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_14"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -552,7 +553,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_14"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_14"] 下載]  @dicWCAG_File["StuFile_14"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -566,7 +567,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -575,7 +576,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -584,7 +585,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_1"] 下載]  @dicWCAG_File["StuFile_17_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -599,7 +600,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -608,7 +609,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -617,7 +618,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_17_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_17_2"] 下載]  @dicWCAG_File["StuFile_17_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -631,7 +632,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_05"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -640,7 +641,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_05"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -649,7 +650,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_05"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_05"] 下載]  @dicWCAG_File["SchFile_05"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -662,7 +663,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_06"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -671,7 +672,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_06"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -680,7 +681,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_06"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_06"] 下載]  @dicWCAG_File["SchFile_06"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -694,7 +695,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -703,7 +704,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -712,7 +713,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_1"] 下載]  @dicWCAG_File["StuFile_18_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -726,7 +727,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -735,7 +736,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -744,7 +745,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_18_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_18_2"] 下載]  @dicWCAG_File["StuFile_18_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -758,7 +759,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_19"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -767,7 +768,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_19"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -776,7 +777,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_19"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_19"] 下載]  @dicWCAG_File["StuFile_19"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -787,7 +788,7 @@
                                     <td colspan="3">
                                         <a class="btn btn-danger" title="[下載  統計說明] Student_RPT_19.pdf"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_19"],".pdf")">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> 統計說明下載
+                                            <i class="fas fa-download" aria-hidden="true"></i> 統計說明下載
                                         </a>
                                     </td>
                                 </tr>
@@ -824,7 +825,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -833,7 +834,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -842,7 +843,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_1"] 下載]  @dicWCAG_File["StuFile_15_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -856,7 +857,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -865,7 +866,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -874,7 +875,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_15_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_15_2"] 下載]  @dicWCAG_File["StuFile_15_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -888,7 +889,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_16"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -897,7 +898,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_16"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -906,7 +907,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_16"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_16"] 下載]  @dicWCAG_File["StuFile_16"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -942,7 +943,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_01"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -951,7 +952,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_01"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -960,7 +961,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_01"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_01"] 下載]  @dicWCAG_File["SchFile_01"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -973,7 +974,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_02"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -982,7 +983,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_02"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -991,7 +992,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_02"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_02"] 下載]  @dicWCAG_File["SchFile_02"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1004,7 +1005,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_03"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1013,7 +1014,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_03"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1022,7 +1023,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_03"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_03"] 下載]  @dicWCAG_File["SchFile_03"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1035,7 +1036,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_04"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1044,7 +1045,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_04"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1053,7 +1054,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/02_School/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["SchFile_04"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["SchFileName_04"] 下載]  @dicWCAG_File["SchFile_04"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1066,7 +1067,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_12"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1075,7 +1076,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_12"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1084,7 +1085,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_12"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_12"] 下載]  @dicWCAG_File["StuFile_12"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1097,7 +1098,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_13"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1106,7 +1107,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_13"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1115,7 +1116,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/01_Student/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["StuFile_13"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["StuFileName_13"] 下載]  @dicWCAG_File["StuFile_13"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1149,7 +1150,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1158,7 +1159,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1167,7 +1168,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_1"] 下載]  @dicWCAG_File["FinFile_01_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1181,7 +1182,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1190,7 +1191,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1199,7 +1200,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_01_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_01_2"] 下載]  @dicWCAG_File["FinFile_01_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1213,7 +1214,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1222,7 +1223,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1231,7 +1232,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_1"] 下載]  @dicWCAG_File["FinFile_02_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1245,7 +1246,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1254,7 +1255,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1263,7 +1264,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_1"] 下載]  @dicWCAG_File["FinFile_02_2_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1277,7 +1278,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1286,7 +1287,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1295,7 +1296,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_2"] 下載]  @dicWCAG_File["FinFile_02_2_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1309,7 +1310,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_3"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1318,7 +1319,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_3"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1327,7 +1328,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_3"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_3"] 下載]  @dicWCAG_File["FinFile_02_2_3"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1341,7 +1342,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_4"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1350,7 +1351,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_4"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1359,7 +1360,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_02_2_4"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_02_2_4"] 下載]  @dicWCAG_File["FinFile_02_2_4"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1373,7 +1374,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1382,7 +1383,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1391,7 +1392,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_1"] 下載]  @dicWCAG_File["FinFile_03_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1405,7 +1406,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1414,7 +1415,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1423,7 +1424,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_03_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_03_2"] 下載]  @dicWCAG_File["FinFile_03_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1437,7 +1438,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1446,7 +1447,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1455,7 +1456,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_1"] 下載]  @dicWCAG_File["FinFile_04_1_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1469,7 +1470,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1478,7 +1479,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1487,7 +1488,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_1_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_1_2"] 下載]  @dicWCAG_File["FinFile_04_1_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1501,7 +1502,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_1"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1510,7 +1511,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_1"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1519,7 +1520,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_1"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_1"] 下載]  @dicWCAG_File["FinFile_04_2_1"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1533,7 +1534,7 @@
                                         <a class="btn  btn-success"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_2"],".xlsx")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .xlsx">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .xlsx
+                                            <i class="fas fa-download" aria-hidden="true"></i> .xlsx
                                         </a>
                                     </td>
 
@@ -1542,7 +1543,7 @@
                                         <a class="btn  btn-warning"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_2"],".ods")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .ods">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .ods
+                                            <i class="fas fa-download" aria-hidden="true"></i> .ods
                                         </a>
                                     </td>
 
@@ -1551,7 +1552,7 @@
                                         <a class="btn  btn-primary"
                                            href="/download/udata/historical/03_Finance/01_XLSX_CSV_ODS/@string.Concat(dicWCAG_File["FinFile_04_2_2"],".csv")"
                                            target="_blank" title="[@dicWCAG_FileName["FinFileName_04_2_2"] 下載]  @dicWCAG_File["FinFile_04_2_2"] .csv">
-                                            <i class="glyphicon glyphicon-download-alt" aria-hidden="true"></i> .csv
+                                            <i class="fas fa-download" aria-hidden="true"></i> .csv
                                         </a>
                                     </td>
                                 </tr>
@@ -1575,8 +1576,9 @@
             $('#Head_Title').text("教育部大專校院校務資訊公開- 資料下載");
             
             //切換Tab時,
-            $(".nav-tabs a").click(function () {
-                $(this).tab('show');
+            $(".nav-tabs a").on('click', function (event) {
+                event.preventDefault();
+                bsTab.show(this);
                 //當Tab改變,改變HideRptType Lable值
                 $("#HideRptType").val($(this).text());
             });

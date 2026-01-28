@@ -11,9 +11,6 @@
 }
 @section css
 {
-    <link href="~/Static/udata/css/Select/bootstrap-select.css" type="text/css" rel="stylesheet">
-
-    @*<link href="~/Static/udata/css/BootstrapCrad.css" rel="stylesheet">*@
 }
 @section MainContent
 {
@@ -38,11 +35,11 @@
                 :::
             </a>
             網站尋覽列：
-            @*<a href="@Url.Action("Index","OpenData")"><i class="glyphicon glyphicon-home" aria-hidden="true"></i> 首頁</a>*@
+            @*<a href="@Url.Action("Index","OpenData")"><i class="fa fa-home" aria-hidden="true"></i> 首頁</a>*@
             @if (Param.IscedId == "N" && Param.EduSystemId == "N" && Param.AreaId == "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })" title="移至首頁(以學校設立別查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="School" })" title="移至首頁(以學校設立別查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學校設立別查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                                     CardType = "University",
                                     UNIVERSITY_NAME =Param.UniversityName,
@@ -51,17 +48,17 @@
                                 })" title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
             @if (Param.IscedId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Dep" })" title="移至首頁(以領域查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以領域查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("ISCEDDetailedList","OpenData",new { ISCEDId=Param.IscedId.Substring(0, 3) })" title="@(IscednarrowName)學門">@(IscednarrowName)學門</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByISCED","OpenData",new { DiscplineId=Param.IscedId.Substring(0, 3),DiscplineName="N",ClassId=Param.IscedId,ClassName=Param.IscedName })" title="@(Param.IscedName)細學類">@(Param.IscedName)細學類</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                         CardType = "ISCED",
                                     UNIVERSITY_NAME =Param.UniversityName,
@@ -72,15 +69,15 @@
                 })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="#">@Model.FormName</a>
             }
             @if (Param.EduSystemId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Degree" })"><i class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByEduSystem","OpenData",new { HEIP_SYSTEM_ID=Param.EduSystemId, HEIP_SYSTEM_NAME=Param.EduSystemName})" title="移至 @Param.EduSystemName">@Param.EduSystemName</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "EduSystem",
                                     UNIVERSITY_NAME =Param.UniversityName,
@@ -91,15 +88,15 @@
                 })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
             @if (Param.AreaId != "N")
             {
-                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })" title="移至首頁(以地區查詢)"><i class="glyphicon glyphicon-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <a href="@Url.Action("Index","OpenData",new { TabPageIndex="Area" })" title="移至首頁(以地區查詢)"><i class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("FindUniversityByArea","OpenData",new { City_id= Param.AreaId,City_name=Param.AreaName})" title="移至 @(Param.AreaName)">@(Param.AreaName)</a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="@Url.Action("StatCardList","OpenData",new {
                      CardType = "Area",
                                     UNIVERSITY_NAME =Param.UniversityName,
@@ -110,7 +107,7 @@
                 })"  title="移至統計資訊一覽">
                     統計資訊一覽
                 </a>
-                <i class="fa glyphicon glyphicon-menu-right" aria-hidden="true"></i>
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
                 <a href="#" title="@Model.FormName">@Model.FormName</a>
             }
         </div>
@@ -118,16 +115,21 @@
     @Html.HiddenFor(p => DataRequest.PageSize, new { id = "PageSize" })
     @Html.Hidden("Parameter", DataRequest.FilterParameters)
     <div class="row">
-        <div class="panel-default">
-            <div class="panel-heading">
-                <h2>@Header</h2>
+        <div class="col-12 px-0">
+            <div class="card mb-3 border-0">
+                <div class="card-header border-0 p-0 bg-light" style="background-color:#dee2e6;">
+                    <h2 class="h5 m-0" style="font-size:30px;background-color: #e8e8e8;">@Header</h2>
+                </div>
             </div>
         </div>
     </div>
-    <div class="row" id="replacetarget">
-        @Html.Partial(Model.DisplayForm, Model)
+    <div class="row">
+        <div class="col-12 px-0" id="replacetarget">
+            @Html.Partial(Model.DisplayForm, Model)
+        </div>
     </div>
     <div class="row well">
+        <div class="col-12 p-3 rounded">
         @if (Model.DefinitionCollection != null)
         {
             @MvcHtmlString.Create(Html.DefinitionTable()
@@ -135,6 +137,7 @@
               .AddRange(Model.DefinitionCollection.GetVersion(User.Identity.IsAuthenticated))
               .Render())
         }
+        </div>
     </div>
 }
 
@@ -158,7 +161,7 @@
         $(".dropdown-menu li a").click(function (event) {
             ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
             if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
-                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <i class="fa fa-caret-down" aria-hidden="true"></i>');
                 $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                 event.preventDefault();
                 $('#PageSize').val($(this).data('value'));
@@ -167,7 +170,10 @@
         });
         $(".pagination a").on("click", function (event) {
             event.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
+            if (isNaN(pageindex)) {
+                return false;
+            }
             AjaxPaging("&" + pageindex);
         });
     }
@@ -218,7 +224,7 @@
     }
         //匯出
         function ExportFile(exportType) {
-            $('#DataProcessModal').modal('show');
+            bsModal.show('#DataProcessModal');
             event.preventDefault();
             $.ajax({
                 url: '@Url.Action("Export", Model.ControllerName,new { FileType="xlsx" })',
@@ -230,7 +236,7 @@
                 traditional: true,
                 async: true,
                 success: function (data) {
-                    $('#DataProcessModal').modal('hide');
+                    bsModal.hide('#DataProcessModal');
                     
                     //檢查是否有錯誤
                     if (data.success === false || !data.handle || !data.fileName) {
@@ -245,8 +251,8 @@
                 },
 
                 error: function (jqXHR, exception) {
-                    $('#DataProcessModal').modal('hide');
-                    $('#ErrorData').modal('show');
+                    bsModal.hide('#DataProcessModal');
+                    bsModal.show('#ErrorData');
                 }
             });
         }

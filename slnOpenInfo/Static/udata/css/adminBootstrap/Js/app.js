@@ -46,7 +46,7 @@ $.AdminLTE.options = {
   //'fast', 'normal', or 'slow'
   animationSpeed: 500,
   //Sidebar push menu toggle button selector
-  sidebarToggleSelector: "[data-toggle='offcanvas']",
+  sidebarToggleSelector: "[data-toggle='offcanvas'], [data-bs-toggle='offcanvas']",
   //Activate sidebar push menu
   sidebarPushMenu: true,
   //Activate sidebar slimscroll if the fixed layout is set (requires SlimScroll Plugin)
@@ -59,7 +59,7 @@ $.AdminLTE.options = {
   enableBoxRefresh: true,
   //Bootstrap.js tooltip
   enableBSToppltip: true,
-  BSTooltipSelector: "[data-toggle='tooltip']",
+  BSTooltipSelector: "[data-toggle='tooltip'], [data-bs-toggle='tooltip']",
   //Enable Fast Click. Fastclick.js creates a more
   //native touch experience with touch devices. If you
   //choose to enable the plugin, make sure you load the script
@@ -71,7 +71,7 @@ $.AdminLTE.options = {
   enableControlSidebar: true,
   controlSidebarOptions: {
     //Which button should trigger the open/close event
-    toggleBtnSelector: "[data-toggle='control-sidebar']",
+    toggleBtnSelector: "[data-toggle='control-sidebar'], [data-bs-toggle='control-sidebar']",
     //The sidebar selector
     selector: ".control-sidebar",
     //Enable slide over content
@@ -217,7 +217,7 @@ $(function () {
    * INITIALIZE BUTTON TOGGLE
    * ------------------------
    */
-  $('.btn-group[data-toggle="btn-toggle"]').each(function () {
+  $('.btn-group[data-toggle="btn-toggle"], .btn-group[data-bs-toggle="btn-toggle"]').each(function () {
     var group = $(this);
     $(this).find(".btn").on('click', function (e) {
       group.find(".btn.active").removeClass("active");
@@ -642,7 +642,7 @@ function _init() {
     }, options);
 
     //The overlay
-    var overlay = $('<div class="overlay"><div class="glyphicon glyphicon-refresh fa-spin"></div></div>');
+    var overlay = $('<div class="overlay"><div class="fa-solid fa-arrows-rotate fa-spin"></div></div>');
 
     return this.each(function () {
       //if a source is specified

@@ -23,24 +23,27 @@
         Param.AuditStatus = "Y";
         string jsonParameter = JsonConvert.SerializeObject(Param);
     }
-    <ul class="nav nav-tabs">
-        <li class="active"><a data-toggle="tab" href="#Sum">填寫檢核結果</a></li>
-        <li><a data-toggle="tab" href="#Detail">明細資料</a></li>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" data-bs-toggle="tab" href="#Sum" role="tab" aria-controls="Sum" aria-selected="true">填寫檢核結果</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#Detail" role="tab" aria-controls="Detail" aria-selected="false">明細資料</a>
+        </li>
     </ul>
 
     <div class="tab-content">
-        <div id="Sum" class="tab-pane fade in active">
+        <div id="Sum" class="tab-pane fade show active">
 
-            <div class="panel-group">
-                <div class="panel panel-default margin">
-                    <div class="panel-heading">
-                            <h3 class="panel-title">@Model.Entity.REPORT_NAME</h3>
-                        </div>
-                    <div class="panel-body">
+            <div class="card margin">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">@Model.Entity.REPORT_NAME</h3>
+                </div>
+                <div class="card-body">
                         @using (Html.BeginForm())
                         {
                             @Html.AntiForgeryToken()
-                            <div class="form-horizontal">
+                            <div>
                                 @Html.HiddenFor(model => model.Entity.RPT_SEQ)
                                 @Html.HiddenFor(model => model.Entity.QA_OPENDATA_STAT_KEY)
                                 @Html.HiddenFor(model => model.Entity.QA_OPENDATA_STAT_SERIAL_KEY)
@@ -55,29 +58,29 @@
                                 @Html.Action("Index", "QaOpenDataStatAuditResult", new { PrimaryKey = Model.Entity.QA_OPENDATA_STAT_KEY })
                             </div>
                         }
-                    </div>
-                    <div class="panel-footer">
+                </div>
+                <div class="card-footer">
                         <div>
                             @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
                         </div>
-                    </div>
                 </div>
             </div>
         </div>
         <div id="Detail" class="tab-pane fade">
-            <div class="panel panel-default margin">
-                <div class="panel-heading">
-                    <h3 class="panel-title">@Model.Entity.REPORT_NAME</h3>
+            <div class="card margin">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">@Model.Entity.REPORT_NAME</h3>
                 </div>
-                <div class="row margin panel-body" id="replacetarget">
+                <div class="card-body row margin" id="replacetarget">
                     @{Html.RenderAction("Read", Model.Entity.REPORT_ID, new { Area = "", FilterParameters = jsonParameter });}
                 </div>
-                <div class="panel-footer">
+                <div class="card-footer">
                     @Html.ActionLink("回上頁", "Index", new { PageNumber = Model.PageNumber, PageSize = Model.PageSize })
                 </div>
             </div>
 
-            <div class="row margin well">
+            <div class="card margin">
+                <div class="card-body">
                 @if (ViewData["Definition"] != null)
                 {
                     @MvcHtmlString.Create(Html.DefinitionTable()
@@ -85,7 +88,7 @@
                    .AddRange(ViewData["Definition"] as List<IStatDefinition>)
                    .Render())
                 }
-
+                </div>
             </div>
         </div>
     </div>
@@ -97,7 +100,7 @@
             <div class="modal-content">
                 <div class="modal-header">
 
-                    <h4 class="modal-title">資料處理中，請稍待…</h4>
+                    <h5 class="modal-title">資料處理中，請稍待…</h5>
                 </div>
                 <div class="modal-body">
 
@@ -113,8 +116,8 @@
             <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">提醒！</h4>
+                    <h5 class="modal-title">提醒！</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <p>所匯出的檔案，無相關統計資料…</p>
@@ -128,6 +131,7 @@
 @section Scripts {
 
     <script type="text/javascript">
+                // TODO(BS5): 本頁使用 jQuery 的 .ajax()、事件處理與分頁互動，暫保留 jQuery 依賴。
         $(function () {
             $.ajaxSetup({ cache: false });
             //alert('當前頁面完整路徑: ' + window.location.href);
@@ -155,7 +159,8 @@
             $(".dropdown-menu li a").click(function () {
                 ///暫時解，因會影響mutiselect ，同樣參考dropdown-menu css樣式
                 if ($(this).data('value') == 10 || $(this).data('value') == 50 || $(this).data('value') == 100) {
-                    $(this).parents(".dropdown").find('.btn').html($(this).text() + ' <span class="caret"></span>');
+                    // BS5 已移除 caret 元素，交由 .dropdown-toggle::after 顯示箭頭
+                    $(this).parents(".dropdown").find('.btn').text($(this).text());
                     $(this).parents(".dropdown").find('.btn').val($(this).data('value'));
                     $('#PageSize').val($(this).data('value'));
 
@@ -165,7 +170,10 @@
 
             $("#replacetarget .pagination a").on("click", function (e) {
             e.preventDefault(); /* prevent form submiting here */
-            var pageindex = $(this).attr("value");
+            var pageindex = $(this).data("page");
+            if (isNaN(pageindex)) {
+                return false;
+            }
             AjaxPaging("&"+pageindex);
         });
         }
@@ -226,7 +234,7 @@
 
          //匯出
     function ExportFile(exportType) {
-        $('#DataProcessModal').modal('show');
+        bsModal.show('#DataProcessModal');
         
         var exportUrl = '/Backend/' + '@Model.Entity.REPORT_ID' + '/Export';
         //alert('Export 完整路徑: ' + window.location.protocol + '//' + window.location.host + exportUrl);
@@ -241,7 +249,7 @@
             traditional: true,
             async: true,
             success: function (data) {
-                $('#DataProcessModal').modal('hide');
+                bsModal.hide('#DataProcessModal');
                 
                 //檢查是否有錯誤
                 if (data.success === false || !data.handle || !data.fileName) {
@@ -252,7 +260,7 @@
                 //執行下載
                 if (data.handle && data.fileName) {
                     if (data.fileResult == false)
-                        $('#ExportNoData').modal('show');
+                        bsModal.show('#ExportNoData');
                     //use window.location.href for redirect to download action for download the file
                     var downloadUrl = "/Backend/" + "@Model.Entity.REPORT_ID" + "/Download?fileGuid=" + data.handle + "&filename=" + data.fileName;
                     //alert('Download 完整路徑: ' + window.location.protocol + '//' + window.location.host + downloadUrl);
@@ -260,8 +268,8 @@
                 }
             },
             error: function (jqXHR, exception) {
-                $('#DataProcessModal').modal('hide');
-                $('#ErrorData').modal('show');
+                bsModal.hide('#DataProcessModal');
+                bsModal.show('#ErrorData');
             }
         });
     }

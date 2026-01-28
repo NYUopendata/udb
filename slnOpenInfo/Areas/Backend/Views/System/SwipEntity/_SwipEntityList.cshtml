@@ -9,7 +9,7 @@
 }
 @section headingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h3 class="card-title">@Model.FormName</h3>
 }
 @section bodyContent
 {
@@ -50,7 +50,7 @@
             </th>
             <th>
                 <div class="pull-right">
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }, htmlAttributes: new { @class = "btn btn-primary" })
+                    @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName, routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }, htmlAttributes: new { @class = "btn btn-primary" })
                 </div>
             </th>
         </tr>
@@ -107,15 +107,15 @@
                 </td>
                 <td>
                     <div class="pull-right">
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-ok-sign'>作業完成</span>", "Close", "Close", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-circle-check'>作業完成</span>", "Close", "Close", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-success" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-danger" })
                     </div>
@@ -139,7 +139,7 @@
 
     }
     <div class="dropdown">
-        <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+        <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
             @PageSize
             <span class="caret"></span>
         </button>

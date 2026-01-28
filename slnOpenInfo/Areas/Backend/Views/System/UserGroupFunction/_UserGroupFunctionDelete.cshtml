@@ -6,7 +6,7 @@
         @Html.HiddenFor(model => model.Entity.USER_GROUP_FUN_KEY)
         @Html.HiddenFor(model => model.Entity.USER_GROUP_FUN_SERIAL_KEY)
         @Html.HiddenFor(model => model.Entity.USER_GROUP_KEY)
-        <div class="form-group">
+        <div class="row mb-3">
             @Html.LabelFor(model => model.Entity.FUNCTION_KEY, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
                 @Html.EditorFor(model => model.Entity.FUNCTION_KEY, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })

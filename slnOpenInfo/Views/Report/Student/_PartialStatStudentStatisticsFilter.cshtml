@@ -9,15 +9,15 @@
 
 @section FormheadingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h3 class="card-title">@Model.FormName</h3>
 }
 
 
 @section FilterContent
 {
     <div class="form-horizontal">
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="email">學年度：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="email">學年度：</label>
             <div class="col-sm-10">
                 @*@Html.DropDownList("ddlPeriodList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })*@
                 <select id="ddlYearList" class="selectpicker" multiple title="請選擇">
@@ -26,8 +26,8 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="pwd">設立別：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="pwd">設立別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
                 @*<select class="selectpicker" multiple title="請選擇">
@@ -38,8 +38,8 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="pwd">學校類別：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="pwd">學校類別：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
                 @*<select class="selectpicker" multiple title="請選擇">
@@ -49,8 +49,8 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="pwd">學校名稱：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="pwd">學校名稱：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
                 @*<select class="selectpicker" multiple title="請選擇">
@@ -60,8 +60,8 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <label class="control-label col-sm-2" for="pwd">系所名稱：</label>
+        <div class="row mb-3">
+            <label class="col-sm-2 col-form-label text-sm-end"for="pwd">系所名稱：</label>
             <div class="col-sm-4">
                 <input class="form-control text-box single-line" id="DepartmentName" type="text" value="" />
 
@@ -73,11 +73,11 @@
             </div>
         </div>
         <hr />
-        <div class="form-group">
-            <div class="col-sm-10 pull-right">
+        <div class="row mb-3">
+            <div class="col-sm-10 offset-sm-2">
                 <div class="submit">
                     @*<button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢" value="查詢" />*@
-                    <button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢">  <i class="glyphicon glyphicon-search" aria-hidden="true" onclick="QueryData()"></i> </button>
+                    <button type="button" class="btn btn-primary" id="QueryData" onclick="QueryData()" title="查詢">  <i class="fa-solid fa-magnifying-glass" aria-hidden="true" onclick="QueryData()"></i> </button>
                 </div>
             </div>
         </div>
@@ -88,7 +88,8 @@
 
 @section FilterScriptContent
 {
-<script src="~/Scripts/Select/bootstrap-select.js"></script>
+@Styles.Render("~/Content/bootstrap-select")
+@Scripts.Render("~/bundles/bootstrap-select")
 <script type="text/javascript">
     //$('.selectpicker').selectpicker();
     //$('#ddluniversityList').on('click', function () {

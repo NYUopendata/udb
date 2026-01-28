@@ -24,7 +24,7 @@
                 @*<button type="button" class="close" >關閉視窗</button>*@
             </div>
             <div class="row">
-                <h3 class="panel-title text-center"><span>【@Model.UniversityName】</span>@Model.Year 年度大專校院校務資訊公開-學校檢核表</h3>
+                <h3 class="card-title text-center"><span>【@Model.UniversityName】</span>@Model.Year 年度大專校院校務資訊公開-學校檢核表</h3>
                 <h4>本檢核表請學校於<span class="text-danger">108年12月18日(三)下午16時前回傳，逾期回復或未回復，將視同放棄數據校對事宜</span></h4>
             </div>
         </div>

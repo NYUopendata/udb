@@ -21,16 +21,16 @@
 {
     <div class="panel panel-default">
         <div class="panel-heading">
-            <h3 class="panel-title">修改</h3>
+            <h3 class="card-title">修改</h3>
         </div>
         <div class="panel-body">
             @using (Html.BeginForm())
             {
                 <ul class="nav nav-tabs">
-                    <li class="active"><a data-toggle="tab" href="#home">@Model.FormName</a></li>
+                    <li class="active"><a data-bs-toggle="tab" href="#home">@Model.FormName</a></li>
                 </ul>
                 <div class="tab-content">
-                    <div id="home" class="tab-pane fade in active">
+                    <div id="home" class="tab-pane fade show active">
                         <div class="panel-body">
                             @Html.AntiForgeryToken()
                             <div class="form-horizontal">
@@ -44,14 +44,14 @@
                                 @Html.HiddenFor(model => model.Entity.TRX_DATE)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_KEY)
                                 @Html.HiddenFor(model => model.Entity.TRX_USER_SERIAL_KEY)
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @Html.LabelFor(model => model.Entity.UNIVERSITY_NAME, htmlAttributes: new { @class = "control-label col-md-2" })
                                     <div class="col-md-4">
                                         @Html.EditorFor(model => model.Entity.UNIVERSITY_NAME, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" }, @autocomplete = "off" })
                                         @Html.ValidationMessageFor(model => model.Entity.UNIVERSITY_NAME, "", new { @class = "text-danger" })
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     @*@Html.LabelFor(model => model.Entity.HAVE_FILE, htmlAttributes: new { @class = "control-label col-md-2" })*@
                                     <label class="control-label col-md-2">檔案位置</label>
                                     @*<label class="control-label">File upload with different text</label>*@
@@ -59,7 +59,7 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <div id="uploadgroup" class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                                    <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                                    <div class="form-control" data-trigger="fileinput"><i class="fa-solid fa-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                                     <span class="input-group-addon btn btn-default btn-file">
                                                         <span class="fileinput-new">請選擇檔案</span>
                                                         <span class="fileinput-exists">更換</span>
@@ -80,7 +80,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="row mb-3">
                                     <label class="control-label col-md-2">提醒</label>
                                     <div class="col-md-4">
                                         <p class="alert bg-danger text-danger text-wrap">1：上傳檔案數量僅限5個，且上傳檔案總容量限制4MB以內。</p>
@@ -88,12 +88,12 @@
                                     </div>
                                 </div>
                             </div>
-                            @*<div class="form-group">
+                            @*<div class="row mb-3">
                                     <div class="col-md-offset-2 col-md-10">
                                     </div>
                                 </div>*@
                             <br />
-                            <div class="form-group">
+                            <div class="row mb-3">
                                 <div class="panel-body" id="replacetarget">
                                     @{ Html.RenderAction("Index", "SysFile", new { PrimaryKey = Model.Entity.AUDIT_SIGNATURE_KEY }); }
                                 </div>
@@ -134,13 +134,13 @@
     @Scripts.Render("~/bundles/jqueryval")
     <script>
         function showPleaseWait() {
-            var pleaseWait = $('#pleaseWaitDialog');
-            pleaseWait.modal('show');
+            var pleaseWait = '#pleaseWaitDialog';
+            bsModal.show(pleaseWait);
         }
 
         function hidePleaseWait() {
-            var pleaseWait = $('#pleaseWaitDialog');
-            pleaseWait.modal('hide');
+            var pleaseWait = '#pleaseWaitDialog';
+            bsModal.hide(pleaseWait);
         }
 
         function SaveFileData(fileid,filename,filepath)
@@ -238,7 +238,7 @@
                     progressLabel.text("");
                     hidePleaseWait();
                     progressbar.hide(); //Hiding the progress bar
-                    //var markup = "<tr><td>" + result + "</td><td><a href='#' onclick='DeleteFile(\"" + result + "\")'><span class='glyphicon glyphicon-remove red'></span></a></td></tr>"; // Binding the file name
+                    //var markup = "<tr><td>" + result + "</td><td><a href='#' onclick='DeleteFile(\"" + result + "\")'><span class='fa-solid fa-remove red'></span></a></td></tr>"; // Binding the file name
                     //$("#ListofFiles tbody").append(markup);
                     $('#Files').val('');
 

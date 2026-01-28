@@ -12,7 +12,7 @@
 }
 @section headingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h3 class="card-title">@Model.FormName</h3>
 }
 @section bodyContent
 {
@@ -48,7 +48,7 @@
             </th>
             <th>
                 <div class="pull-right">
-                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-plus'></span>", "AddNew", "AddNew", Model.ControllerName
+                    @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName
                    , routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }
                    , htmlAttributes: new { @class = "btn btn-primary" })
                 </div>
@@ -111,15 +111,15 @@
                             @permissionStatus
                         </button>
 
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.USER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-search'></span>", "Details", "Details", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-search'></span>", "Details", "Details", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.USER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Delete", "Delete"
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete"
                        , Model.ControllerName, routeValues: new FormDataRequest { PrimaryKey = item.USER_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
                     </div>
@@ -163,13 +163,12 @@
        }
 
     $("button").click(function() {
-        var $btn = $(this);
-        $btn.button('處理中...');
+        bsButton.setLoading(this, '處理中...');
 
     });
 
         function SendMail(UserId) {
-            var $btn = $( ".btn btn-success" );
+            var $btn = $('.btn.btn-success');
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {UserId: UserId},
@@ -179,15 +178,15 @@
                     async: true,
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                         //$("#EditFormModalDialog").attr("style", "display:none");
@@ -204,7 +203,7 @@
         }
 
         function SendAlarmNotify(UserId) {
-            var $btn = $( ".btn btn-danger" );
+            var $btn = $('.btn.btn-danger');
                 $.ajax({
                     url: '@Url.Action("SendAlarmNotify", Model.ControllerName)',
                     data: { UserId: UserId},
@@ -214,15 +213,15 @@
                     async: true,
                     success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                     });
@@ -240,7 +239,7 @@
 
         function PermissionReset(UserId) {
             var form = $('#__AjaxAntiForgeryForm');
-            var $btn = $(".btn btn-success");
+            var $btn = $('.btn.btn-success');
                     $.ajax({
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
                         data: { UserId: UserId},
@@ -250,15 +249,15 @@
                         async: true,
                         success: function (htmlVal) {//執行成功的話
                         //置換<div >裡的文字
-                        $btn.button('reset');
+                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
                                 $('#EditFormModalContent').load(htmlVal.messageUrl, function () {
-                                    $('#EditFormModal').modal({
+                                    bsModal.show('#EditFormModal', {
                                         backdrop: true,
                                         keyboard: true
-                                    }, 'show');
+                                    });
                                     $("#EditFormModal").on('hidden.bs.modal', function () {
                                         $("#EditFormModalDialog").removeAttr("style").hide();
                                     });

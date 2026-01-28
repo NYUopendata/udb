@@ -7,11 +7,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - 教育部大專校院校務資訊公開平臺</title>
+    @Scripts.Render("~/bundles/JS_File")
+    @Scripts.Render("~/bundles/bootstrap5")
+    @Styles.Render("~/Content/bootstrap-select")
     @Styles.Render("~/bundles/Css/Jasny")
     @Scripts.Render("~/bundles/js/Jasny")
+    @Scripts.Render("~/bundles/bootstrap-select")
+    @Styles.Render("~/Content/CSS_File")
     @RenderSection("css", required: false)
     <link rel="stylesheet" href="~/Static/udata/css/adminBootstrap/Css/Skins/test_new.css" />
-   
+    <!-- TODO(BS5): 本頁使用到的 Bootstrap 元件：Navbar；其餘為 AdminLTE 自訂樣式與側欄。
+         jQuery 仍用於 AdminLTE pushMenu 事件，暫不移除。Jasny Bootstrap 與 BS5 相容性需後續檢視。 -->
 </head>
 
 <body class="hold-transition skin-blue fixed sidebar-mini">
@@ -28,33 +34,31 @@
             </a>
 
             <!-- Header Navbar: style can be found in header.less -->
-            <nav class="navbar navbar-static-top">
+            <nav class="navbar navbar-expand">
 
                 <!-- Sidebar toggle button-->
-                <a class="glyphicon glyphicon-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
-                data-toggle="push-menu" role="button">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
+                <a class="fa-solid fa-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
+                data-bs-toggle="push-menu" role="button" aria-label="切換側邊欄">
+                    <span class="visually-hidden">Toggle navigation</span>
+                    <!-- TODO(BS5): push-menu 為 AdminLTE 插件屬性，非 Bootstrap 原生 API；保留現有行為。 -->
                 </a>
-                <div class="navbar-custom-menu" style="margin-right:3%">
+                <div class="navbar-custom-menu ms-auto">
 
-                    <ul class="nav navbar-nav">
+                    <ul class="navbar-nav flex-row gap-3 align-items-center mb-0">
 
                         <!-- User Account: style can be found in dropdown.less -->
 
                         @Html.Partial("_LoginPartial")
                         <!-- Control Sidebar Toggle Button -->
                         @* <li>
-                            <a href="#" data-toggle="control-sidebar"><i class="glyphicon glyphicon-cog"></i></a>
+                            <a href="#" data-bs-toggle="control-sidebar"><i class="fa-solid fa-cog"></i></a>
                         </li> *@
                     </ul>
                 </div>
-            <ul class="nav navbar-nav navbar-right">
+            <ul class="navbar-nav ms-auto">
                 <li> 
                     <a href="/udata/Index">
-                        <i class="glyphicon glyphicon-home" title="移至首頁" aria-hidden="true"></i>
+                        <i class="fa-solid fa-home" title="移至首頁" aria-hidden="true"></i>
                         首頁
                     </a>
                 </li> 
@@ -110,7 +114,7 @@
         </div>
         <!-- /.content-wrapper -->
         <footer class="main-footer">
-            <div class="pull-right hidden-xs">
+            <div class="float-end d-none d-sm-block">
                 <b>Version</b> 1.0.0
             </div>
         </footer>
@@ -118,8 +122,8 @@
         <aside class="control-sidebar control-sidebar-dark">
             <!-- Create the tabs -->
             <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-                <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="glyphicon glyphicon-home"></i></a></li>
-                <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="glyphicon glyphicon-cog"></i></a></li>
+                <li><a href="#control-sidebar-home-tab" data-bs-toggle="tab"><i class="fa-solid fa-home"></i></a></li>
+                <li><a href="#control-sidebar-settings-tab" data-bs-toggle="tab"><i class="fa-solid fa-cog"></i></a></li>
             </ul>
             <!-- Tab panes -->
             <div class="tab-content">
@@ -129,7 +133,7 @@
                     <ul class="control-sidebar-menu">
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-gift bg-red"></i>
+                                <i class="menu-icon fa-solid fa-gift bg-red"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
                                     <p>Will be 23 on April 24th</p>
@@ -138,7 +142,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-user bg-yellow"></i>
+                                <i class="menu-icon fa-solid fa-user bg-yellow"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
                                     <p>New phone +1(800)555-1234</p>
@@ -147,7 +151,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-envelope bg-light-blue"></i>
+                                <i class="menu-icon fa-solid fa-envelope bg-light-blue"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
                                     <p>nora@example.com</p>
@@ -156,7 +160,7 @@
                         </li>
                         <li>
                             <a href="javascript:void(0)">
-                                <i class="menu-icon glyphicon glyphicon-file bg-green"></i>
+                                <i class="menu-icon fa-solid fa-file bg-green"></i>
                                 <div class="menu-info">
                                     <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
                                     <p>Execution time 5 seconds</p>
@@ -222,7 +226,7 @@
                 <div class="tab-pane" id="control-sidebar-settings-tab">
                     <form method="post">
                         <h3 class="control-sidebar-heading">General Settings</h3>
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Report panel usage
                                 <input type="checkbox" class="pull-right" checked>
@@ -232,7 +236,7 @@
                             </p>
                         </div>
                         <!-- /.form-group -->
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Allow mail redirect
                                 <input type="checkbox" class="pull-right" checked>
@@ -242,7 +246,7 @@
                             </p>
                         </div>
                         <!-- /.form-group -->
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Expose author name in posts
                                 <input type="checkbox" class="pull-right" checked>
@@ -253,24 +257,24 @@
                         </div>
                         <!-- /.form-group -->
                         <h3 class="control-sidebar-heading">Chat Settings</h3>
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Show me as online
                                 <input type="checkbox" class="pull-right" checked>
                             </label>
                         </div>
                         <!-- /.form-group -->
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Turn off notifications
                                 <input type="checkbox" class="pull-right">
                             </label>
                         </div>
                         <!-- /.form-group -->
-                        <div class="form-group">
+                        <div class="row mb-3">
                             <label class="control-sidebar-subheading">
                                 Delete chat history
-                                <a href="javascript:void(0)" class="text-red pull-right"><i class="glyphicon glyphicon-trash"></i></a>
+                                <a href="javascript:void(0)" class="text-red pull-right"><i class="fa-solid fa-trash"></i></a>
                             </label>
                         </div>
                         <!-- /.form-group -->
@@ -286,17 +290,18 @@
     </div>
     <!-- ./wrapper -->
     <script type="text/javascript">
+        <!-- TODO(BS5): 仍依賴 jQuery（#menu-toggle 與 AdminLTE pushMenu 事件）。後續需評估改為原生或更新 AdminLTE 版本。 -->
         $("#menu-toggle").click(function (e) {
             e.preventDefault(); $("#wrapper").toggleClass("toggled");
 
             var $this = $(this);
-            if ($this.hasClass('glyphicon glyphicon-menu-left')) {
-                $('#menu-toggle').removeClass('glyphicon glyphicon-menu-left');
-                $this.addClass('glyphicon glyphicon-menu-right');
+            if ($this.hasClass('fa-solid fa-menu-left')) {
+                $('#menu-toggle').removeClass('fa-solid fa-menu-left');
+                $this.addClass('fa-solid fa-menu-right');
             }
-            else if ($this.hasClass('glyphicon glyphicon-menu-right')) {
-                $('#menu-toggle').removeClass('glyphicon glyphicon-menu-right');
-                $this.addClass('glyphicon glyphicon-menu-left');
+            else if ($this.hasClass('fa-solid fa-menu-right')) {
+                $('#menu-toggle').removeClass('fa-solid fa-menu-right');
+                $this.addClass('fa-solid fa-menu-left');
             }
         });
 
@@ -337,7 +342,7 @@
             }
         });
     </script>
-    <script src="~/Static/udata/css/adminBootstrap/Js/adminlte.min.js"></script>
+    <script src="~/Static/udata/css/adminBootstrap/Js/adminlte.js"></script>
     @RenderSection("scripts", required: false)
 </body>
 </html>

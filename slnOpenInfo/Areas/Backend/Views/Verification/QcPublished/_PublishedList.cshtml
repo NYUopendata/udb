@@ -12,7 +12,7 @@
 }
 @section headingContent
 {
-    <h3 class="panel-title">@Model.FormName</h3>
+    <h3 class="card-title">@Model.FormName</h3>
 }
 @section bodyContent
 {
@@ -31,7 +31,7 @@
             }
             <div class="dropdown">
                 每頁筆數：
-                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                     @PageSize
                     <span class="caret"></span>
                 </button>
@@ -84,7 +84,7 @@
                                 case "Administrator":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                            , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                         @*<input class="btn btn-default" type="button" value="開始學術專長檢核" onclick="AjaxCheck('@item.UNIVERSITY_ID',@ViewData["page"],'BEGIN')">
@@ -94,7 +94,7 @@
                                 case "HEIP":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                         <input class="btn btn-default" type="button" value="開始學術專長檢核" onclick="AjaxCheck('@item.UNIVERSITY_ID',@ViewData["page"],'BEGIN')">
@@ -104,7 +104,7 @@
                                 case "PART-TIME":
                                     if (Request.IsAuthenticated)
                                     {
-                                        @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-pencil'></span>", "Edit", "Edit", "QcPublished"
+                                        @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", "QcPublished"
                                        , routeValues: new FormDataRequest { PrimaryKey = item.UNIVERSITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                                        , htmlAttributes: new { @class = "btn btn-default" })
                                     }
