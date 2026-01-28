@@ -107,7 +107,7 @@
                 </td>
                 <td>
                     <div class="pull-right">
-                        @Html.NoEncodeActionLink("<span class='fa-solid fa-ok-sign'>作業完成</span>", "Close", "Close", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-circle-check'>作業完成</span>", "Close", "Close", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.ENTITY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-success" })
                         &nbsp;
