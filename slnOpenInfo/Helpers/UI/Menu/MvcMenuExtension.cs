@@ -105,11 +105,11 @@ namespace OpenData.Helpers.UI.Menu
                             break;
 
                         case "整合平台檢核功能":
-                            RootCss = "fa-solid fa-floppy-saved";
+                            RootCss = "fa-solid fa-floppy-disk";
                             break;
 
                         case "一覽表檢核功能":
-                            RootCss = "fa-solid fa-floppy-saved";
+                            RootCss = "fa-solid fa-floppy-disk";
                             break;
 
                         case "資訊公開表冊核章":
