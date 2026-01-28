@@ -22,9 +22,7 @@ namespace OpenData
             ///OpenData資料公開Jquery
             bundles.Add(new ScriptBundle("~/Static/udata/js/Scripts/Jquery").Include(
                 "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",
-                "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",
-                "~/Static/udata/js/Scripts/jquery.validate.min.js",
-                "~/Static/udata/js/Scripts/messages_zh_TW.js"                         //驗證欄位使用訊息
+                "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js"
                 ));
 
             ///OpenData資訊公開Bootstrap Css樣式
@@ -54,9 +52,7 @@ namespace OpenData
             //JS 外掛 (新版)
             bundles.Add(new ScriptBundle("~/bundles/JS_File").Include(
                         "~/Static/udata/js/Scripts/jquery-3.7.1.min.js",
-                        "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js",
-                        "~/Static/udata/js/Scripts/jquery.validate.min.js",
-                        "~/Static/udata/js/Scripts/messages_zh_TW.js"
+                        "~/Static/udata/js/Scripts/jquery-ui-1.13.1.min.js"
                         ));
 
 
@@ -65,7 +61,6 @@ namespace OpenData
                       //2017/04/02
                       //必要CSS檔案如下
                       "~/Static/udata/css/bootstrap.css",    //放在01_New_CSS資料夾,filter的搜尋放大鏡和(X)圖示無法顯示.  使用bootstrap.min.css modal背景黑色無法呈現
-                      "~/Static/udata/css/bootstrap-glyphicons.css",
                       "~/Static/udata/css/OpenInfoStyle.css",    //資訊公開自訂的CSS
                       "~/Static/udata/css/all.min.css",
                       "~/Static/udata/css/fontawesome.min.css",

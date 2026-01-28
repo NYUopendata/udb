@@ -77,20 +77,48 @@
                     </p>
                 </div>
                 <div class="card-body px-3 py-3">
-                    @using (Html.BeginForm("QuickSearch", "OpenData", new { KeyWord = string.Empty }, FormMethod.Post, new { @class = "row g-2 align-items-center" }))
+                    @using (Html.BeginForm(
+                        "QuickSearch",
+                        "OpenData",
+                        new { KeyWord = string.Empty },
+                        FormMethod.Post,
+                        new System.Collections.Generic.Dictionary<string, object>
+                        {
+                            { "class", "row g-2 align-items-center" },
+                            { "id", "QuickSearchForm" },
+                            { "data-validate", "lite" }
+                        }))
                     {
                         @Html.AntiForgeryToken()
-                        <div class="col-12 col-lg-10">
-                            @Html.TextBox("KeyWord", "", new { @class = "form-control", id = "KeyWord", name = "KeyWord", size = "30", @maxlength = "30", autocomplete = "off", placeholder = "請輸入學校名稱", title = "KeyWord" })
-                        </div>
-                        <div class="col-12 col-lg-2 d-grid">
-                            <input type="submit" value="查詢" class="btn-bs3" >
+                        <div class="col-12">
+                            <div class="input-group">
+                                @Html.TextBox(
+                                    "KeyWord",
+                                    "",
+                                    new System.Collections.Generic.Dictionary<string, object>
+                                    {
+                                        { "class", "form-control" },
+                                        { "id", "KeyWord" },
+                                        { "name", "KeyWord" },
+                                        { "size", "30" },
+                                        { "maxlength", "30" },
+                                        { "required", "required" },
+                                        { "autocomplete", "off" },
+                                        { "placeholder", "請輸入學校名稱" },
+                                        { "title", "請輸入學校名稱（最多 30 字）" },
+                                        { "aria-describedby", "KeyWordError" },
+                                        { "data-error-target", "KeyWordError" }
+                                    })
+                                <button type="submit" class="btn btn-bs3">查詢</button>
+                            </div>
+                            <div id="KeyWordError" class="invalid-feedback d-none" aria-live="polite"></div>
                         </div>
                     }
                 </div>
             </div>
         </div>
     </div>
+    
     <div class="row">
         <div class="col-12 py-3">
             @*TabPage*@

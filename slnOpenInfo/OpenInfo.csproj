@@ -605,7 +605,6 @@
   <ItemGroup>
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery.validate.js" />
-    <Content Include="Scripts\jquery.validate.min.js" />
     <Content Include="Static\public\Images\banner-portal.svg" />
     <Content Include="Static\public\Images\banner-udata.svg" />
     <Content Include="Static\public\Images\banner-ulist.svg" />
@@ -1430,7 +1429,6 @@
     <Content Include="Static\udata\js\Scripts\jquery-ui-1.12.1.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery.js" />
     <None Include="Static\udata\js\Scripts\jquery.validate-vsdoc.js" />
-    <Content Include="Static\udata\js\Scripts\jquery.validate.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20172.118.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20172.118.min.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-pro.all.3.20172.118.js" />
@@ -1449,7 +1447,6 @@
     <Content Include="Static\udata\js\Scripts\scrolltabs.js" />
     <Content Include="Static\udata\js\Scripts\jquery.validate.js" />
     <Content Include="Static\udata\js\Scripts\jquery.wijmo-open.all.3.20143.59.min.js" />
-    <Content Include="Static\udata\js\Scripts\messages_zh_TW.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.cookie.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.treegrid.bootstrap2.js" />
     <Content Include="Static\udata\js\Scripts\TreeGridJS\jquery.treegrid.bootstrap3.js" />
