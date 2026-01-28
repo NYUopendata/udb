@@ -97,7 +97,7 @@ namespace OpenData.Helpers.UI.Menu
                     switch (item.MenuItem.Text)
                     {
                         case "管理者功能":
-                            RootCss = "fa-solid fa-edit";
+                            RootCss = "fa-solid fa-pen-to-square";
                             break;
 
                         case "圖表分析":
