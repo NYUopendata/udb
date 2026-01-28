@@ -2,6 +2,7 @@
 using IP_Web.Domain.Service.Interface;
 using IP_Web.Service.System.ViewModel;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using OpenData.ActionFilter;
 using OpenData.Models.ComBoBoxList;
 using OpenData.Models.CustomResult;
@@ -75,7 +76,13 @@ namespace OpenData.Controllers.ReportBase
 
         protected int DefaultPageNumber = 1;
 
-        protected int DefaultPageSize = 10;
+        protected int DefaultPageSize = 50;
+
+        private readonly int[] _allowedPageSizes = new[] { 1, 50, 100 };
+
+        private static readonly Regex SuspiciousFilterParameterPattern = new Regex(
+            @"(\b(select|union|from|where|join|or|and|insert|update|delete|drop|exec|execute)\b|--|/\*|\*/|;|\bpg_sleep\b|\bsleep\b|\bwaitfor\b|\bbenchmark\b)",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
         /// <summary>
         /// 匯出環境參數
@@ -113,9 +120,9 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            IParameterRequest Param = DeserializeParam(Parameter);
-            return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
+            var pagination = NormalizePagination(Parameter, out var safeParameter);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(safeParameter);
+            return FilterDate.AsPagination(pagination.PageNumber, pagination.PageSize);
         }
 
         private IParameterRequest DeserializeParam(string Parameter)
@@ -123,22 +130,88 @@ namespace OpenData.Controllers.ReportBase
             return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
         }
 
+        private ParameterRequest NormalizePagination(string parameter, out string normalizedParameter)
+        {
+            normalizedParameter = string.IsNullOrWhiteSpace(parameter) ? "{}" : parameter;
+            ParameterRequest pagination = new ParameterRequest { PageNumber = DefaultPageNumber, PageSize = DefaultPageSize };
+
+            try
+            {
+                var jObject = JObject.Parse(normalizedParameter);
+
+                var pageSizeToken = jObject["PageSize"];
+                if (pageSizeToken != null)
+                {
+                    int requestedSize;
+                    if (pageSizeToken.Type == JTokenType.Integer)
+                    {
+                        requestedSize = (int)pageSizeToken;
+                        pagination.PageSize = _allowedPageSizes.Contains(requestedSize) ? requestedSize : DefaultPageSize;
+                    }
+                    else if (pageSizeToken.Type == JTokenType.String && int.TryParse((string)pageSizeToken, out requestedSize))
+                    {
+                        pagination.PageSize = _allowedPageSizes.Contains(requestedSize) ? requestedSize : DefaultPageSize;
+                    }
+                    else
+                    {
+                        pagination.PageSize = DefaultPageSize;
+                    }
+
+                    jObject["PageSize"] = pagination.PageSize;
+                }
+                else
+                {
+                    pagination.PageSize = DefaultPageSize;
+                    jObject["PageSize"] = pagination.PageSize;
+                }
+
+                var pageNumberToken = jObject["PageNumber"];
+                if (pageNumberToken != null)
+                {
+                    int requestedNumber;
+                    if (pageNumberToken.Type == JTokenType.Integer)
+                    {
+                        requestedNumber = (int)pageNumberToken;
+                        pagination.PageNumber = requestedNumber < 1 ? DefaultPageNumber : requestedNumber;
+                    }
+                    else if (pageNumberToken.Type == JTokenType.String && int.TryParse((string)pageNumberToken, out requestedNumber))
+                    {
+                        pagination.PageNumber = requestedNumber < 1 ? DefaultPageNumber : requestedNumber;
+                    }
+                    else
+                    {
+                        pagination.PageNumber = DefaultPageNumber;
+                    }
+
+                    jObject["PageNumber"] = pagination.PageNumber;
+                }
+                else
+                {
+                    pagination.PageNumber = DefaultPageNumber;
+                    jObject["PageNumber"] = pagination.PageNumber;
+                }
+
+                normalizedParameter = jObject.ToString(Formatting.None);
+            }
+            catch
+            {
+                pagination.PageNumber = DefaultPageNumber;
+                pagination.PageSize = DefaultPageSize;
+                normalizedParameter = JsonConvert.SerializeObject(pagination);
+            }
+
+            return pagination;
+        }
+
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            string pattern = @"\b(?:select|from|or|where|join)\b";
-            MatchCollection matches = Regex.Matches(Parameter, pattern);
-
-            if (matches.Count > 0)
+            if (!string.IsNullOrWhiteSpace(Parameter) && SuspiciousFilterParameterPattern.IsMatch(Parameter))
             {
-                // 如果匹配到關鍵字，返回空集合
-                Console.WriteLine("輸入包含不法字元。");
+                Console.WriteLine("輸入包含不合法字元。");
                 return new List<TViewModel>();
             }
-            else
-            {
-                // 如果沒有匹配到關鍵字，返回 ReadOnlyAppReportService.GetAll(Parameter) 的結果
-                return ReadOnlyAppReportService.GetAll(Parameter);
-            }
+
+            return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);
@@ -167,10 +240,11 @@ namespace OpenData.Controllers.ReportBase
         [HttpPost]
         public ActionResult Filter(string parameters)
         {
-            FormModel.FilterParameters = parameters;
-            FormModel.DataList = FilterExecuted(parameters);
-            FormModel.PageNumber = FormModel.DataList.PageNumber;
-            FormModel.PageSize = FormModel.DataList.PageSize;
+            var pagination = NormalizePagination(parameters, out var safeParameters);
+            FormModel.FilterParameters = safeParameters;
+            FormModel.DataList = FilterExecuting(safeParameters).AsPagination(pagination.PageNumber, pagination.PageSize);
+            FormModel.PageNumber = pagination.PageNumber;
+            FormModel.PageSize = pagination.PageSize;
             return PartialView(FormModel.DisplayForm, FormModel);
         }
 
@@ -192,12 +266,13 @@ namespace OpenData.Controllers.ReportBase
 
         public ActionResult TourFilter(string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
-            FormModel.PageNumber = Param.PageNumber;
-            FormModel.PageSize = Param.PageSize;
-            FormModel.FilterParameters = Parameter;
+            var pagination = NormalizePagination(Parameter, out var safeParameters);
+            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(safeParameters);
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(safeParameters);
+            FormModel.DataList = FilterDate.AsPagination(pagination.PageNumber, pagination.PageSize);
+            FormModel.PageNumber = pagination.PageNumber;
+            FormModel.PageSize = pagination.PageSize;
+            FormModel.FilterParameters = safeParameters;
             return View("TourReportBasePage", FormModel);
         }
 
@@ -206,12 +281,11 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
-                if (Param.PageSize == 0)
-                    Param.PageSize = DefaultPageSize;
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
+                var pagination = NormalizePagination(Parameter.FilterParameters, out var safeParameters);
+                FormModel.DataList = FilterExecuting(safeParameters).AsPagination(pagination.PageNumber, pagination.PageSize);
+                FormModel.PageNumber = pagination.PageNumber;
+                FormModel.PageSize = pagination.PageSize;
+                FormModel.FilterParameters = safeParameters;
             }
             catch (Exception ex)
             {
@@ -227,12 +301,11 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
-                if (Param.PageSize == 0)
-                    Param.PageSize = DefaultPageSize;
-                FormModel.PageNumber = Parameter.PageNumber;
-                FormModel.PageSize = Parameter.PageSize;
+                var pagination = NormalizePagination(Parameter.FilterParameters, out var safeParameters);
+                FormModel.DataList = FilterExecuting(safeParameters).AsPagination(pagination.PageNumber, pagination.PageSize);
+                FormModel.PageNumber = pagination.PageNumber;
+                FormModel.PageSize = pagination.PageSize;
+                FormModel.FilterParameters = safeParameters;
             }
             catch (Exception ex)
             {
@@ -248,14 +321,12 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
+                var pagination = NormalizePagination(Parameter, out var safeParameters);
+
                 ViewData["fileName"] = this.FormName + "." + FileType;
 
-                IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-                //通知UI所撈的資料是否為空
-                bool FilterDateResult = true;
-                if (FilterDate.Count() == 0)
-                    FilterDateResult = false;
-                string exportFileName = string.Empty;
+                IEnumerable<TViewModel> FilterDate = FilterExecuting(safeParameters).AsPagination(pagination.PageNumber, pagination.PageSize);
+                bool FilterDateResult = FilterDate.Any();
                 SaveOptions fileType;
                 switch (FileType)
                 {
