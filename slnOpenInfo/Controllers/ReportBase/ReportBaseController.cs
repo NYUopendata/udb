@@ -125,20 +125,55 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            string pattern = @"\b(?:select|from|or|where|join)\b";
-            MatchCollection matches = Regex.Matches(Parameter, pattern);
+            // 驗證參數字串不包含 SQL 關鍵字（包含時間型注入攻擊關鍵字）
+            string pattern = @"\b(?:select|from|or|where|join|insert|update|delete|drop|exec|union|script|pg_sleep|waitfor|delay|sleep|benchmark|;--|xp_|sp_)\b";
+            MatchCollection matches = Regex.Matches(Parameter, pattern, RegexOptions.IgnoreCase);
 
             if (matches.Count > 0)
             {
-                // 如果匹配到關鍵字，返回空集合
-                Console.WriteLine("輸入包含不法字元。");
-                return new List<TViewModel>();
+                // 如果匹配到關鍵字，拋出異常讓 Export 方法返回明確錯誤
+                throw new InvalidOperationException("參數包含不允許的字元");
             }
-            else
+
+            // 驗證 PageSize 和 PageNumber 參數
+            try
             {
-                // 如果沒有匹配到關鍵字，返回 ReadOnlyAppReportService.GetAll(Parameter) 的結果
-                return ReadOnlyAppReportService.GetAll(Parameter);
+                var paramObj = JsonConvert.DeserializeObject<Dictionary<string, object>>(Parameter);
+                if (paramObj != null)
+                {
+                    if (paramObj.ContainsKey("PageSize"))
+                    {
+                        string pageSizeStr = paramObj["PageSize"]?.ToString();
+                        if (!string.IsNullOrEmpty(pageSizeStr) && !int.TryParse(pageSizeStr, out int pageSize))
+                        {
+                            throw new InvalidOperationException("PageSize 參數格式錯誤");
+                        }
+                        if (int.TryParse(pageSizeStr, out int validPageSize) && (validPageSize <= 0 || validPageSize > 10000))
+                        {
+                            throw new InvalidOperationException("PageSize 超出允許範圍（1-10000）");
+                        }
+                    }
+
+                    if (paramObj.ContainsKey("PageNumber"))
+                    {
+                        string pageNumberStr = paramObj["PageNumber"]?.ToString();
+                        if (!string.IsNullOrEmpty(pageNumberStr) && !int.TryParse(pageNumberStr, out int pageNumber))
+                        {
+                            throw new InvalidOperationException("PageNumber 參數格式錯誤");
+                        }
+                        if (int.TryParse(pageNumberStr, out int validPageNumber) && (validPageNumber <= 0 || validPageNumber > 100000))
+                        {
+                            throw new InvalidOperationException("PageNumber 超出允許範圍（1-100000）");
+                        }
+                    }
+                }
             }
+            catch (JsonException ex)
+            {
+                throw new InvalidOperationException("參數格式錯誤", ex);
+            }
+
+            return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);
@@ -248,6 +283,55 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
+                // 驗證 FileType 參數（白名單驗證）
+                string[] allowedFileTypes = { "xlsx", "ods", "csv" };
+                if (!allowedFileTypes.Contains(FileType?.ToLower()))
+                {
+                    return Json(new { success = false, message = "不支援的檔案格式" });
+                }
+
+                // 驗證 Parameter 不為空且格式正確
+                if (string.IsNullOrWhiteSpace(Parameter))
+                {
+                    return Json(new { success = false, message = "參數不可為空" });
+                }
+
+                // 驗證 PageSize 和 PageNumber（在 FilterExecuting 中也會驗證，這裡是雙重保護）
+                try
+                {
+                    var paramObj = JsonConvert.DeserializeObject<Dictionary<string, object>>(Parameter);
+                    if (paramObj != null)
+                    {
+                        if (paramObj.ContainsKey("PageSize"))
+                        {
+                            string pageSizeStr = paramObj["PageSize"]?.ToString();
+                            if (!string.IsNullOrEmpty(pageSizeStr))
+                            {
+                                if (!int.TryParse(pageSizeStr, out int pageSize) || pageSize <= 0 || pageSize > 10000)
+                                {
+                                    return Json(new { success = false, message = "PageSize 參數無效或超出範圍（1-10000）" });
+                                }
+                            }
+                        }
+
+                        if (paramObj.ContainsKey("PageNumber"))
+                        {
+                            string pageNumberStr = paramObj["PageNumber"]?.ToString();
+                            if (!string.IsNullOrEmpty(pageNumberStr))
+                            {
+                                if (!int.TryParse(pageNumberStr, out int pageNumber) || pageNumber <= 0 || pageNumber > 100000)
+                                {
+                                    return Json(new { success = false, message = "PageNumber 參數無效或超出範圍（1-100000）" });
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (JsonException ex)
+                {
+                    return Json(new { success = false, message = "參數格式錯誤" });
+                }
+
                 ViewData["fileName"] = this.FormName + "." + FileType;
 
                 IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
@@ -296,8 +380,6 @@ namespace OpenData.Controllers.ReportBase
                 // 驗證 SheetHeader 是否有效
                 if (sheetHeader == null || sheetHeader.Length == 0 || string.IsNullOrEmpty(sheetHeader[0]))
                 {
-                    string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                    new WriteLog().Log($"Export Error: SheetHeader is null or empty. Controller: {ControllerContext.Controller}, User Authenticated: {User.Identity.IsAuthenticated}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
                     return Json(new { success = false, message = "匯出設定錯誤，請聯絡管理員" });
                 }
 
@@ -313,9 +395,6 @@ namespace OpenData.Controllers.ReportBase
                     }
                     catch (Exception ex)
                     {
-                        var error = ex.Message;
-                        string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                        new WriteLog().Log($"Export Error in EntityToExcel: {error}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
                         throw;
                     }
 
@@ -329,11 +408,17 @@ namespace OpenData.Controllers.ReportBase
                 s.Reset();
                 return Json(new { handle, fileName, fileResult = FilterDateResult });
             }
+            catch (InvalidOperationException ex)
+            {
+                // 安全驗證失敗：返回 400 Bad Request 並使用通用訊息
+                Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                return Json(new { success = false, message = "請求參數無效" });
+            }
             catch (Exception ex)
             {
-                string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                new WriteLog().Log($"Export Error: {ex.Message}, StackTrace: {ex.StackTrace}, Request: {ControllerContext.HttpContext.Request.Url}", errorLogPath);
-                return Json(new { success = false, message = $"匯出失敗: {ex.Message}" });
+                // 一般錯誤：返回 500 Internal Server Error
+                Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                return Json(new { success = false, message = "系統錯誤，請稍後再試" });
             }
         }
 
@@ -348,8 +433,6 @@ namespace OpenData.Controllers.ReportBase
             string file = Path.Combine(exportPath, fileName);
             if (!System.IO.File.Exists(file))
             {
-                string errorLogPath = $@"\\140.125.243.83\debainSmb\webserver\opendata\web\ErrorLog";
-                new WriteLog().Log($"{ControllerContext.HttpContext.Request.Url}||controller:{ControllerContext.Controller}||browser:{ControllerContext.HttpContext.Request.Browser}{ControllerContext.HttpContext.Request.Browser.Version}||ip:{ControllerContext.HttpContext.Request.UserHostAddress}{ControllerContext.HttpContext.Request.ServerVariables["REMOTE_ADDR"]}", errorLogPath);
                 return Content($@"操作頻繁,請稍後再次下載，若再次發生請與管理者連絡確認,request:{ControllerContext.HttpContext.Request.Url}");
             }
 
