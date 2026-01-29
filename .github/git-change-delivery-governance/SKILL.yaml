@@ -1,0 +1,191 @@
+skill_candidate:
+  version: 0.4.0
+  id: skill-git-change-delivery-governance
+  name: "Git 變更提交與交付治理（可驗證版）"
+  scope: source_control_change_delivery
+
+  changelog:
+    ref:
+      type: file
+      target: docs/skills/git-change-delivery-governance/CHANGELOG.yaml
+      note: "主文件不內嵌歷史；以外部 changelog 為唯一權威"
+
+  goal:
+    - "將變更以可驗證格式完成 commit 或交付 PR"
+    - "將 commit 定位為『意圖與影響的原子標記』，而非交付敘事"
+    - "以 PR 作為唯一交付、驗收與治理成立單位"
+    - "確保語言、結構、權限與結果不可逆性皆被明確治理"
+
+  required_documents:
+    - doc_type: commit_message_spec
+      name: "Commit Message 規格"
+      owner: Human
+      required: true
+      path:
+        type: file
+        value: "<HUMAN_PROVIDED_PATH>"
+        constraint: "repository 內可讀實體檔案"
+      description: "commit 結構、intent / impact 最小 schema、語言與必填 slot 定義"
+
+    - doc_type: pr_template
+      name: "Pull Request Template"
+      owner: Human
+      required: true
+      path:
+        type: file
+        value: "<HUMAN_PROVIDED_PATH>"
+        constraint: "repository 內可讀實體檔案"
+      description: "PR 結構、段落 ID、交付報告與驗收欄位定義"
+
+    - doc_type: repo_access_policy
+      name: "Repository 權限與授權規範"
+      owner: Human
+      required: true
+
+  commit_intent_schema:
+    description: "commit 最小可驗證結構；不承擔交付敘事責任"
+    required_sections:
+      - header
+      - intent
+      - impact
+    header:
+      format: "<type>(<scope>): <summary>"
+      language: zh-tw
+    intent:
+      required_fields:
+        - category
+        - delivery_expectation
+      category_enum:
+        - change
+        - fix
+        - refactor
+        - docs
+        - governance
+        - infra
+      delivery_expectation_enum:
+        - local_only
+        - to_be_delivered
+        - unknown
+    impact:
+      required_fields:
+        - surface
+        - breaking_change
+      surface:
+        type: list
+        description: "受影響模組 / 邊界 / 文件"
+      breaking_change_enum:
+        - yes
+        - no
+        - unknown
+    notes:
+      optional: true
+      language: zh-tw
+
+  policies:
+    language_policy:
+      - "commit 與 PR 僅允許 zh-tw"
+    commit_role_policy:
+      - "commit 為可重寫、可合併之中間產物"
+      - "commit 不構成治理成立條件"
+    structure_policy:
+      - "commit 必須符合 commit_intent_schema"
+      - "PR 必須符合 pr_template 結構定義"
+    no_change_no_op_policy:
+      - "無變更禁止任何提交或交付行為"
+    pr_source_policy:
+      - "PR 描述必須完整覆蓋 branch 全部 commits 的變更集"
+    document_path_policy:
+      - "所有文件 path 僅能由 Human 明示提供"
+    output_form_policy:
+      - "只允許輸出結果事件"
+
+  gates:
+    - id: G0_has_changes
+      owner: QA
+    - id: G1_commit_intent_schema
+      owner: QA
+    - id: G2_pr_schema
+      owner: QA
+    - id: G3_language
+      owner: QA
+    - id: G4_document_paths
+      owner: QA
+    - id: G5_local_git_permission
+      owner: System_Architect
+    - id: G6_remote_network_permission
+      owner: SRE
+
+  decision_table:
+    dimensions:
+      - change_present
+      - delivery_mode        # local_commit | delivery_pr
+      - local_authorized
+      - network_authorized
+      - commit_schema_valid
+      - pr_schema_valid
+      - language_valid
+    rules:
+      - when: [false, any, any, any, any, any, any]
+        result: reject
+      - when: [true, local_commit, true, false, true, any, true]
+        result: commit_only
+      - when: [true, delivery_pr, true, true, true, true, true]
+        result: create_pr
+      - when: [true, any, false, any, any, any, any]
+        result: reject
+      - when: [true, any, any, any, false, any, any]
+        result: reject
+      - when: [true, delivery_pr, any, any, any, false, any]
+        result: reject
+      - when: [true, any, any, any, any, any, false]
+        result: reject
+
+  state_machine:
+    states:
+      - Idle
+      - Detecting
+      - CommitPrepared
+      - PRPrepared
+      - Accepted
+      - Rejected
+      - Error
+    transitions:
+      - from: Detecting
+        to: Rejected
+        trigger: "no changes"
+      - from: Detecting
+        to: CommitPrepared
+        trigger: "local_commit"
+      - from: Detecting
+        to: PRPrepared
+        trigger: "delivery_pr"
+      - from: CommitPrepared
+        to: Accepted
+        trigger: "commit completed"
+      - from: PRPrepared
+        to: Accepted
+        trigger: "pr created"
+      - from: any
+        to: Rejected
+        trigger: "gate violated"
+      - from: any
+        to: Error
+        trigger: "unexpected system error"
+
+  result_event_policy:
+    description: "所有結果必須事件化；成功結果具不可逆性"
+    allowed_event_types: [success, failure, error]
+    irreversibility:
+      - "success 事件一經產生，不得被後續流程推翻"
+      - "修正僅能以新事件表示"
+
+  event_envelope:
+    schema_version: "1.0.0"
+    required:
+      - event_id
+      - event_type
+      - occurred_at
+      - actor
+      - correlation_id
+      - payload
+      - schema_version

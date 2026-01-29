@@ -262,14 +262,6 @@ __pycache__/
 *.pyc
 /slnOpenInfo/Views/Historical/_PartialHistoricalDataDownloadList.cshtml
 
-# PyInstaller
-Tools/crawler/build/
-Tools/crawler/dist/
-Tools/crawler/*.spec.bak
-Tools/crawler/crawler_result_csv/
-Tools/crawler/crawler_result_excel/
-Tools/crawler/log/
-
 #sonarqube
 .sonarqube/
 
@@ -281,6 +273,5 @@ Tools/crawler/log/
 # Local dev secrets (never commit)
 docker/dbpatch/.env
 
-# Local tool installs
-.tool/
-.tools/
+# architecture map
+Docs\Architecture\map\recipes
