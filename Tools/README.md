@@ -2,6 +2,87 @@
 
 本資料夾放置本倉庫的輔助腳本/工具。
 
+## create-monitoring-issue.ps1
+
+用途：快速建立監控改善計畫的 GitHub Issue
+
+### 需求
+
+- GitHub CLI (`gh`) 已安裝並登入
+- 對目標 repository 有 write 權限
+
+### 快速開始
+
+```powershell
+# 預覽模式
+.\create-monitoring-issue.ps1 -DryRun
+
+# 建立 issue（使用預設值 NYUopendata/udb）
+.\create-monitoring-issue.ps1
+
+# 指定不同 repository
+.\create-monitoring-issue.ps1 -Repository "myorg/myrepo"
+```
+
+### 參數
+
+- `-Repository` - **(必填)** 目標 repository（例：`NYUopendata/udb`）
+- `-Title` - **(必填)** Issue 標題
+- `-Content` - **(必填)** Issue 內容（markdown 格式）
+- `-Labels` - 標籤（逗號分隔，選填）
+- `-Assignees` - 指定 assignees（陣列）
+- `-Milestone` - Milestone 名稱
+- `-DryRun` - 預覽模式（不實際建立）
+- `-SkipBrowser` - 跳過瀏覽器開啟提示（自動化用）
+
+> **設計原則**：內容由 AI 生成，腳本只負責執行 GitHub CLI 操作。暫存檔案管理由腳本自動處理。
+
+### 範例
+
+```powershell
+# 基本使用（三個必填參數）
+$content = @"
+## 問題描述
+StatCardList 頁面載入失敗
+
+## 改善計畫
+1. 前端追蹤
+2. 後端監控
+"@
+
+.\create-monitoring-issue.ps1 `
+  -Repository "NYUopendata/udb" `
+  -Title "[PLAN] StatCardList 監控改善" `
+  -Content $content
+
+# 完整設定
+.\create-monitoring-issue.ps1 `
+  -Repository "NYUopendata/udb" `
+  -Title "[PLAN] Q1 監控改善" `
+  -Content $content `
+  -Labels "enhancement,high-priority" `
+  -Assignees @("alice", "bob") `
+  -Milestone "2026 Q1"
+
+# 自動化模式（供 CI/CD 使用）
+$issueUrl = .\create-monitoring-issue.ps1 `
+  -Repository "NYUopendata/udb" `
+  -Title "[AUTO] 自動建立" `
+  -Content $aiGeneratedContent `
+  -SkipBrowser
+
+# 預覽模式（檢查內容）
+.\create-monitoring-issue.ps1 `
+  -Repository "NYUopendata/udb" `
+  -Title "[TEST] 測試" `
+  -Content $content `
+  -DryRun
+```
+
+詳細說明請參考 [HOW-TO-CREATE-MONITORING-ISSUE.md](../Docs/HOW-TO-CREATE-MONITORING-ISSUE.md)
+
+---
+
 ## Run-ImportExcel-UnitTests.ps1
 
 用途：在 Windows + Visual Studio 2022（或 Build Tools）環境下，完成指定測試專案（csproj）的還原、建置與測試執行，並輸出 TRX 與失敗摘要（純文字）。
