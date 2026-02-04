@@ -46,6 +46,41 @@ class UdbCrawler:
         self.categories = setting['categories']
         self.parametersDict = setting['parametersDict']
 
+    def _extract_count(self, soup):
+        """從回應中提取資料筆數（支援多種格式）"""
+        # 方法1: 舊版格式 - .pagination > li:first-child > a
+        count_select = soup.select('.pagination > li:first-child > a')
+        if count_select:
+            count_text = count_select[0].text.replace('共有', '').replace('項結果', '').strip()
+            try:
+                return int(count_text)
+            except ValueError:
+                pass
+        
+        # 方法2: 查找包含「共有」或「共」的文字
+        pagination_text = soup.select('.dataTables_info')
+        if pagination_text:
+            text = pagination_text[0].text
+            import re
+            match = re.search(r'共[有]?\s*(\d+)\s*[項筆]', text)
+            if match:
+                return int(match.group(1))
+        
+        # 方法3: 從表格資料行數推算
+        # 注意：這只能給出當前頁面的資料數，不是總筆數
+        data_rows = soup.select('table tbody tr')
+        if data_rows:
+            # 如果有資料，至少有這些筆數
+            return len(data_rows)
+        
+        # 方法4: 檢查是否真的沒有資料
+        no_data_msg = soup.select('.dataTables_empty, .alert-info, .alert-warning')
+        if no_data_msg:
+            return 0
+        
+        # 無法確定時返回 0
+        return 0
+
     def fetch_table_data(self, category):
         table_datas = []
         target_url = self.categoryUrl + category
@@ -102,8 +137,10 @@ class UdbCrawler:
                 parameters = {'PageSize': '10', 'PageNumber': 1}
                 table_request = Request.post(table_data.filterUrl, f'parameters={json.dumps(parameters)}')
                 table_soup = BeautifulSoup(table_request.text, 'html.parser')
-                count_select = table_soup.select('.pagination > li:first-child > a')
-                count = count_select[0].text.replace('共有', '').replace('項結果', '') if count_select else 0
+                
+                # 嘗試多種方式找到筆數
+                count = self._extract_count(table_soup)
+                
                 self.logger.print(f'篩選條件: 無, 共 {count} 筆資料')
                 table_result.details.append(ResultDetail('不篩條件', '-', count))
 
@@ -116,8 +153,7 @@ class UdbCrawler:
                         str_parameters = json.dumps(parameters)
                         table_request = Request.post(table_data.filterUrl, f'parameters={str_parameters}')
                         table_soup = BeautifulSoup(table_request.text, 'html.parser')
-                        count_select = table_soup.select('.pagination > li:first-child > a')
-                        count = count_select[0].text.replace('共有', '').replace('項結果', '') if count_select else 0
+                        count = self._extract_count(table_soup)
                         self.logger.print(f'篩選條件: {f.chtName} = {len(f.chtOptions)} {unit_text}，共 {count} 筆資料')
                         table_result.details.append(ResultDetail(f.chtName, f'{len(f.chtOptions)} {unit_text}', count))
                         parameters[f.name].clear()
@@ -130,8 +166,7 @@ class UdbCrawler:
                             str_parameters = json.dumps(parameters)
                             table_request = Request.post(table_data.filterUrl, f'parameters={str_parameters}')
                             table_soup = BeautifulSoup(table_request.text, 'html.parser')
-                            count_select = table_soup.select('.pagination > li:first-child > a')
-                            count = count_select[0].text.replace('共有', '').replace('項結果', '') if count_select else 0
+                            count = self._extract_count(table_soup)
                             self.logger.print(f'篩選條件: {f.chtName} = {f.chtOptions[f.options.index(f_value)]}，共有 {count} 筆資料')
                             table_result.details.append(ResultDetail(f.chtName, f.chtOptions[f.options.index(f_value)], count))
                             if table_result.shortTableName == '校6' and f.name == 'Year':
