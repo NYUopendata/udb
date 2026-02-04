@@ -30,6 +30,7 @@ namespace IP_Web.Domain.School.ServiceLayer
             ) : base(statStudentDormitory, statStudentDormitoryDefinitionCollection)
         {
             _reportDisplayFormService = reportDisplayFormService;
+            _currentStateSpecification = new CurrentStateSpecification<StatStudentDormitoryViewModel>();
             isNextVersionField = _reportDisplayFormService.GetAll(x => x.REPORT_ID.Equals(ServiceName)).Any(x => x.STATUS.Contains("NEXT"));
         }
 
@@ -88,23 +89,35 @@ namespace IP_Web.Domain.School.ServiceLayer
         {
             var sumList = source
                 .Where(_currentStateSpecification.IsSatisfiedBy)
+                .Where(x => !string.IsNullOrEmpty(x.CITY) && !string.IsNullOrEmpty(x.UNIVERSITY_KEY))
+                // RESIDENCE_PERCENT 在資料庫是 nullable，必須過濾 null 值和 0 值
+                .Where(x => x.RESIDENCE_PERCENT > 0)
                 .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY, x.CITY })
                 .Select(m => new OpenDataSampleData
                 {
                     Year = m.Key.YEAR,
                     ObjectId = m.Key.UNIVERSITY_KEY,
                     ItemType = m.Key.CITY,
-                    Total = m.Sum(x => double.Parse(x.RESIDENCE_PERCENT.ToString()))
+                    Total = m.Sum(x => (double)x.RESIDENCE_PERCENT)
                 }).ToList();
-  
 
-            string[] cityList = sumList                
-                .Where(x => x.ObjectId.Equals(objectId)).Select(x => x.ItemType).Distinct().ToArray();
+
+            string[] cityList = sumList
+                .Where(x => x.ObjectId != null && x.ObjectId.Equals(objectId))
+                .Select(x => x.ItemType)
+                .Where(x => x != null) // 確保 ItemType 不為 null
+                .Distinct()
+                .ToArray();
             StatStudentDormitoryCardModel card = new StatStudentDormitoryCardModel(sumList, objectId);
             card.ReportName = "提供學生住宿比率";
             card.UnitOfMeasurement = "%";
             foreach (var city in cityList)
-                card.AddSampleData(sumList.Where(x => x.ItemType.Equals(city)), objectId, city, "%");
+            {
+                if (city != null) // 額外的安全檢查
+                {
+                    card.AddSampleData(sumList.Where(x => x.ItemType != null && x.ItemType.Equals(city)), objectId, city, "%");
+                }
+            }
             return card;
         }
     }
