@@ -162,6 +162,7 @@ class TestStatCardErrorHandling:
 class TestStatCardRetryMechanism:
     """重試機制測試"""
     
+    @pytest.mark.skip(reason="需要單一卡片測試環境：多報表並發導致無法精確測量重試間隔（詳見 .github/ISSUE_TEMPLATE/playwright-retry-tests-issue.md）")
     def test_should_implement_exponential_backoff(self, stat_card_list_page: Page):
         """應實作 exponential backoff 重試"""
         page = stat_card_list_page
@@ -255,6 +256,7 @@ class TestStatCardRetryMechanism:
         expect(retry_btn).to_be_visible()
         expect(retry_btn).to_be_enabled()
     
+    @pytest.mark.skip(reason="需要單一卡片測試環境：多報表環境下錯誤卡片顯示不一致（詳見 .github/ISSUE_TEMPLATE/playwright-retry-tests-issue.md）")
     def test_manual_retry_button_should_work(self, stat_card_list_page: Page):
         """手動重試按鈕應正常運作"""
         page = stat_card_list_page
