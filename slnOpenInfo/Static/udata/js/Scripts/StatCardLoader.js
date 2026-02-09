@@ -245,7 +245,7 @@
       if (retryCount >= this.maxRetries) {
         this.renderError(
           cardElement,
-          url,
+          true,
           new Error("Max retries exceeded"),
           false,
         );
