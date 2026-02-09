@@ -170,6 +170,11 @@ class TestStatCardRetryMechanism:
         request_count = [0]
         
         def handle_route(route):
+            url = route.request.url
+            if 'TourCard' not in url:
+                route.continue_()
+                return
+            
             request_count[0] += 1
             request_times.append(time.time())
             
@@ -180,7 +185,7 @@ class TestStatCardRetryMechanism:
                 route.continue_()
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/TourCard*', handle_route)
+        page.context.route('**/*', handle_route)
         
         page.reload(wait_until="domcontentloaded")
         
@@ -207,11 +212,16 @@ class TestStatCardRetryMechanism:
         request_count = [0]
         
         def handle_route(route):
+            url = route.request.url
+            if 'TourCard' not in url:
+                route.continue_()
+                return
+            
             request_count[0] += 1
             route.abort("failed")
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/TourCard*', handle_route)
+        page.context.route('**/*', handle_route)
         
         page.reload(wait_until="domcontentloaded")
         
@@ -240,6 +250,11 @@ class TestStatCardRetryMechanism:
         request_count = [0]
         
         def handle_route(route):
+            url = route.request.url
+            if 'TourCard' not in url:
+                route.continue_()
+                return
+            
             request_count[0] += 1
             if request_count[0] == 1:
                 route.abort("failed")
@@ -251,7 +266,7 @@ class TestStatCardRetryMechanism:
                 )
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/TourCard*', handle_route)
+        page.context.route('**/*', handle_route)
         
         page.reload(wait_until="domcontentloaded")
         

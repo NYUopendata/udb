@@ -122,20 +122,32 @@ def mock_network_error(page: Page):
 def mock_http_error(page: Page):
     """Mock HTTP 錯誤回應（使用 context-level route，在 reload 後依然有效）"""
     def mock_error(pattern: str, status_code: int = 500):
-        page.context.route(pattern, lambda route: route.fulfill(
-            status=status_code,
-            content_type="text/html",
-            body="Internal Server Error"
-        ))
+        def handle_route(route):
+            url = route.request.url
+            if 'TourCard' in url:
+                route.fulfill(
+                    status=status_code,
+                    content_type="text/html",
+                    body="Internal Server Error"
+                )
+            else:
+                route.continue_()
+        page.context.route('**/*', handle_route)
     return mock_error
 
 
 @pytest.fixture
 def mock_timeout(page: Page):
-    """Mock Timeout（永不回應，使用 context-level route，在 reload 後依然有效）"""
+    """Mock Timeout（模擬超時，使用 context-level route，在 reload 後依然有效）"""
     def mock_timeout_error(pattern: str):
-        # 不呼叫 route.continue() 或 route.fulfill()，請求會 hang
-        page.context.route(pattern, lambda route: None)
+        def handle_route(route):
+            url = route.request.url
+            if 'TourCard' in url:
+                # 使用 abort('timedout') 模擬 timeout 錯誤
+                route.abort('timedout')
+            else:
+                route.continue_()
+        page.context.route('**/*', handle_route)
     return mock_timeout_error
 
 
