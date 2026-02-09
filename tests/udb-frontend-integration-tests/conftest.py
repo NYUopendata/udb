@@ -127,11 +127,17 @@ def wait_for_cards_loaded(page: Page):
         page.wait_for_function(
             """() => {
                 const loaders = document.querySelectorAll('.loader:not(.hidden)');
-                const cards = document.querySelectorAll('.card.h-100');
+                const allCards = document.querySelectorAll('.card.h-100');
+                // 排除錯誤卡片與包含重試 spinner 的卡片，只計算成功載入的卡片
+                const successfulCards = Array.from(allCards).filter(card => {
+                    const isErrorCard = card.classList.contains('card-error');
+                    const hasRetrySpinner = card.querySelector('.spinner-border') !== null;
+                    return !isErrorCard && !hasRetrySpinner;
+                });
                 const totalContainers = document.querySelectorAll('.partialContents').length;
-                // 寬鬆條件：至少 90% 的卡片已載入（cards > 0.9 * totalContainers）
+                // 寬鬆條件：至少 90% 的「成功載入」卡片已出現
                 // 且可見的 loader 少於 10%
-                return loaders.length <= totalContainers * 0.1 && cards.length >= totalContainers * 0.9;
+                return loaders.length <= totalContainers * 0.1 && successfulCards.length >= totalContainers * 0.9;
             }""",
             timeout=timeout
         )
