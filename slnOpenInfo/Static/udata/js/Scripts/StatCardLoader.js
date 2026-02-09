@@ -95,7 +95,47 @@
     }
 
     /**
-     * 載入單一卡片
+     * 載入單一卡片（內部方法，不含重試）
+     * @param {HTMLElement} cardElement - 卡片 DOM 元素
+     * @param {string} url - API endpoint URL
+     * @returns {Promise<void>}
+     * @private
+     */
+    async _loadCardOnce(cardElement, url) {
+      const reportName = cardElement.id;
+      const startTime = performance.now();
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+
+      const response = await fetchPolyfill(url, {
+        method: "GET",
+        headers: {
+          "X-Correlation-Id": this.correlationId,
+          "X-Requested-With": "XMLHttpRequest",
+        },
+        signal: controller.signal,
+        timeout: this.timeout,
+      });
+
+      clearTimeout(timeoutId);
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      const html = await response.text();
+      const duration = performance.now() - startTime;
+
+      // 成功：替換 HTML
+      cardElement.innerHTML = html;
+
+      // 結構化日誌（開發環境）
+      this._logSuccess(reportName, url, duration);
+    }
+
+    /**
+     * 載入單一卡片（包含自動重試）
      * @param {HTMLElement} cardElement - 卡片 DOM 元素
      * @param {string} url - API endpoint URL
      * @returns {Promise<void>}
@@ -105,37 +145,13 @@
       const startTime = performance.now();
 
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), this.timeout);
-
-        const response = await fetchPolyfill(url, {
-          method: "GET",
-          headers: {
-            "X-Correlation-Id": this.correlationId,
-            "X-Requested-With": "XMLHttpRequest",
-          },
-          signal: controller.signal,
-          timeout: this.timeout,
-        });
-
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-
-        const html = await response.text();
-        const duration = performance.now() - startTime;
-
-        // 成功：替換 HTML
-        cardElement.innerHTML = html;
-
-        // 結構化日誌（開發環境）
-        this._logSuccess(reportName, url, duration);
+        await this._loadCardOnce(cardElement, url);
       } catch (error) {
         const duration = performance.now() - startTime;
         this._logError(reportName, url, error, duration);
-        this.renderError(cardElement, url, error);
+        
+        // 啟動自動重試機制
+        await this.retryCard(cardElement, url, 0);
       }
     }
 
@@ -243,7 +259,7 @@
       await new Promise((resolve) => setTimeout(resolve, delay));
 
       try {
-        await this.loadCard(cardElement, url);
+        await this._loadCardOnce(cardElement, url);
       } catch (error) {
         await this.retryCard(cardElement, url, retryCount + 1);
       }
@@ -314,7 +330,12 @@
       // 顯示 loading
       cardElement.innerHTML =
         '<div class="loader keyframes loader-style"></div>';
-      this.retryCard(cardElement, url, 0);
+      
+      // 手動重試：直接嘗試載入，不延遲
+      this._loadCardOnce(cardElement, url).catch(() => {
+        // 如果失敗，啟動自動重試機制
+        this.retryCard(cardElement, url, 0);
+      });
     }
 
     /**
