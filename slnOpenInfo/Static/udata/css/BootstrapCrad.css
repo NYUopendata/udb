@@ -319,8 +319,9 @@
   margin-right: 0.5rem;
 }
 
-/* Retry message styles */
-.spinner-border {
+/* Retry message styles - scoped to StatCard containers to avoid global conflicts */
+.partialContents .spinner-border,
+.card-error .spinner-border {
   display: inline-block;
   width: 2rem;
   height: 2rem;
@@ -337,11 +338,15 @@
   }
 }
 
-.spinner-border.text-primary {
+/* Scope spinner styles to StatCard containers to avoid global conflicts */
+.partialContents .spinner-border.text-primary,
+.card-error .spinner-border.text-primary {
   color: #0d6efd;
 }
 
-.visually-hidden {
+/* Scope visually-hidden to StatCard containers to avoid overriding Bootstrap globally */
+.partialContents .visually-hidden,
+.card-error .visually-hidden {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -358,8 +363,9 @@
   /* ARIA live region 已在 HTML 設定 */
 }
 
-/* Ensure sufficient color contrast (WCAG AA) */
-.text-muted {
+/* Ensure sufficient color contrast (WCAG AA) - scoped to StatCard */
+.partialContents .text-muted,
+.card-error .text-muted {
   color: #6c757d !important; /* Contrast ratio: 4.54:1 */
 }
 
