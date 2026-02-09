@@ -182,7 +182,7 @@
      * 載入單一卡片（包含自動重試）
      * @param {HTMLElement} cardElement - 卡片 DOM 元素
      * @param {string} url - API endpoint URL
-     * @returns {Promise<void>}
+     * @returns {Promise<boolean>} - 返回 true 表示成功，false 表示最終失敗
      */
     async loadCard(cardElement, url) {
       const reportName = cardElement.id;
@@ -190,12 +190,13 @@
 
       try {
         await this._loadCardOnce(cardElement, url);
+        return true; // 成功載入
       } catch (error) {
         const duration = performance.now() - startTime;
         this._logError(reportName, url, error, duration);
-        
+
         // 啟動自動重試機制
-        await this.retryCard(cardElement, url, 0);
+        return await this.retryCard(cardElement, url, 0);
       }
     }
 
@@ -236,11 +237,14 @@
         total: this.totalCount,
         success: this.successCount,
         failure: this.failureCount,
-        successRate: this.totalCount > 0 ? (this.successCount / this.totalCount * 100).toFixed(1) : 0
+        successRate:
+          this.totalCount > 0
+            ? ((this.successCount / this.totalCount) * 100).toFixed(1)
+            : 0,
       };
 
       console.log(
-        `[StatCardLoader] Loading completed: ${result.success}/${result.total} succeeded (${result.successRate}%), ${result.failure} failed`
+        `[StatCardLoader] Loading completed: ${result.success}/${result.total} succeeded (${result.successRate}%), ${result.failure} failed`,
       );
 
       return result;
@@ -256,18 +260,16 @@
         if (!task) break;
 
         this.activeRequests++;
-        let success = false;
 
-        try {
-          await this.loadCard(task.card, task.url);
-          success = true;
+        const success = await this.loadCard(task.card, task.url);
+        if (success) {
           this.successCount++;
-        } catch (error) {
-          // 錯誤已在 loadCard 中處理
+        } else {
           this.failureCount++;
-        } finally {
-          this.activeRequests--;
-          this.completedCount++;
+        }
+
+        this.activeRequests--;
+        this.completedCount++;
 
           // 呼叫進度回調
           if (onProgress && typeof onProgress === "function") {
@@ -298,17 +300,17 @@
      * @param {HTMLElement} cardElement - 卡片 DOM 元素
      * @param {string} url - API endpoint URL
      * @param {number} retryCount - 當前重試次數
-     * @returns {Promise<void>}
+     * @returns {Promise<boolean>} - 返回 true 表示成功，false 表示最終失敗
      */
     async retryCard(cardElement, url, retryCount = 0) {
       if (retryCount >= this.maxRetries) {
         this.renderError(
           cardElement,
-          true,
+          url,
           new Error("Max retries exceeded"),
           false,
         );
-        return;
+        return false; // 最終失敗
       }
 
       // Exponential backoff: 2^n * retryDelay
@@ -321,8 +323,9 @@
 
       try {
         await this._loadCardOnce(cardElement, url);
+        return true; // 重試成功
       } catch (error) {
-        await this.retryCard(cardElement, url, retryCount + 1);
+        return await this.retryCard(cardElement, url, retryCount + 1);
       }
     }
 
@@ -383,7 +386,7 @@
       // 顯示 loading
       cardElement.innerHTML =
         '<div class="loader keyframes loader-style"></div>';
-      
+
       // 手動重試：直接嘗試載入，不延遲
       this._loadCardOnce(cardElement, url).catch(() => {
         // 如果失敗，啟動自動重試機制

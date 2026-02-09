@@ -38,7 +38,8 @@
                 <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Degree" })" title="首頁(以學位查詢)"><i
                     class="fa fa-home" aria-hidden="true"></i>首頁(以學位查詢)</a>
                     <i class="fa fa-angle-right" aria-hidden="true"></i>
-                    <a href="@Url.Action("FindUniversityByEduSystem", "OpenData", new { HEIP_SYSTEM_ID = Model.Parameter.EduSystemId, HEIP_SYSTEM_NAME = Model.Parameter.EduSystemName })">@Model.Parameter.EduSystemName</a>
+                    <a
+                    href="@Url.Action("FindUniversityByEduSystem", "OpenData", new { HEIP_SYSTEM_ID = Model.Parameter.EduSystemId, HEIP_SYSTEM_NAME = Model.Parameter.EduSystemName })">@Model.Parameter.EduSystemName</a>
                 }
             else if (!string.IsNullOrEmpty(Model.Parameter.IscedName) && !Model.Parameter.IscedName.Equals("N"))
                 {
@@ -56,7 +57,8 @@
                         <a href="@Url.Action("Index", "OpenData", new { TabPageIndex = "Area" })" title="移至首頁(以地區查詢)"><i
                             class="fa fa-home" aria-hidden="true"></i>首頁(以地區查詢)</a>
                             <i class="fa fa-angle-right" aria-hidden="true"></i>
-                            <a href="@Url.Action("FindUniversityByArea", "OpenData", new { City_id = Model.Parameter.AreaId, City_name = Model.Parameter.AreaName })">@(Model.Parameter.AreaName)</a>
+                            <a
+                            href="@Url.Action("FindUniversityByArea", "OpenData", new { City_id = Model.Parameter.AreaId, City_name = Model.Parameter.AreaName })">@(Model.Parameter.AreaName)</a>
                         }
             else
                         {
@@ -195,12 +197,12 @@
                         })
                         .then(result => {
                         if (result) {
-                            console.log(`StatCard loading completed: ${result.success}/${result.total} cards succeeded (${result.successRate}%)`);
-                            if (result.failure > 0) {
-                                console.warn(`${result.failure} cards failed to load. Users can retry manually.`);
-                            }
+                        console.log(`StatCard loading completed: ${result.success}/${result.total} cards succeeded (${result.successRate}%)`);
+                        if (result.failure > 0) {
+                        console.warn(`${result.failure} cards failed to load. Users can retry manually.`);
+                        }
                         } else {
-                            console.log('All StatCards loading process completed');
+                        console.log('All StatCards loading process completed');
                         }
                         hideProgressIndicator();
                         })
