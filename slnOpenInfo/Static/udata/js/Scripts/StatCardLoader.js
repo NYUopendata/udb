@@ -271,14 +271,13 @@
         this.activeRequests--;
         this.completedCount++;
 
-          // 呼叫進度回調
-          if (onProgress && typeof onProgress === "function") {
-            onProgress(this.completedCount, this.totalCount);
-          }
-
-          // 記錄進度
-          this._logProgress();
+        // 呼叫進度回調
+        if (onProgress && typeof onProgress === "function") {
+          onProgress(this.completedCount, this.totalCount);
         }
+
+        // 記錄進度
+        this._logProgress();
       }
     }
 

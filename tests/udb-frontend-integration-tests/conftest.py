@@ -88,22 +88,28 @@ def stat_card_list_page(page: Page, base_url: str):
     """導覽至 StatCardList 頁面"""
     url = f"{base_url}/StatCardList/University/0001/0001/測試大學"
     page.goto(url, wait_until="domcontentloaded")
-    return page
+    yield page
+    # 清理：測試結束後移除所有 context-level routes
+    # 避免影響後續測試
+    try:
+        page.context.unroute_all()
+    except:
+        pass  # 如果 context 已關閉則忽略
 
 
 @pytest.fixture
 def mock_network_error(page: Page):
-    """Mock 網路錯誤"""
+    """Mock 網路錯誤（使用 context-level route，在 reload 後依然有效）"""
     def mock_error(pattern: str):
-        page.route(pattern, lambda route: route.abort("failed"))
+        page.context.route(pattern, lambda route: route.abort("failed"))
     return mock_error
 
 
 @pytest.fixture
 def mock_http_error(page: Page):
-    """Mock HTTP 錯誤回應"""
+    """Mock HTTP 錯誤回應（使用 context-level route，在 reload 後依然有效）"""
     def mock_error(pattern: str, status_code: int = 500):
-        page.route(pattern, lambda route: route.fulfill(
+        page.context.route(pattern, lambda route: route.fulfill(
             status=status_code,
             content_type="text/html",
             body="Internal Server Error"
@@ -113,10 +119,10 @@ def mock_http_error(page: Page):
 
 @pytest.fixture
 def mock_timeout(page: Page):
-    """Mock Timeout（永不回應）"""
+    """Mock Timeout（永不回應，使用 context-level route，在 reload 後依然有效）"""
     def mock_timeout_error(pattern: str):
         # 不呼叫 route.continue() 或 route.fulfill()，請求會 hang
-        page.route(pattern, lambda route: None)
+        page.context.route(pattern, lambda route: None)
     return mock_timeout_error
 
 

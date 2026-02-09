@@ -179,7 +179,8 @@ class TestStatCardRetryMechanism:
             else:
                 route.continue_()
         
-        page.route('**/StatStudent/TourCard*', handle_route)
+        # 使用 context.route 以便在 reload 後依然有效
+        page.context.route('**/StatStudent/TourCard*', handle_route)
         
         page.reload()
         page.wait_for_load_state("networkidle")
@@ -210,7 +211,8 @@ class TestStatCardRetryMechanism:
             request_count[0] += 1
             route.abort("failed")
         
-        page.route('**/StatResearch/TourCard*', handle_route)
+        # 使用 context.route 以便在 reload 後依然有效
+        page.context.route('**/StatResearch/TourCard*', handle_route)
         
         page.reload()
         page.wait_for_load_state("networkidle")
@@ -247,7 +249,8 @@ class TestStatCardRetryMechanism:
                     body='<div class="card"><div class="card-body"><h2>測試卡片</h2></div></div>'
                 )
         
-        page.route('**/StatStudent/TourCard*', handle_route)
+        # 使用 context.route 以便在 reload 後依然有效
+        page.context.route('**/StatStudent/TourCard*', handle_route)
         
         page.reload()
         page.wait_for_load_state("networkidle")

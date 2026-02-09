@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatCardLoader 錯誤訊息測試</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .test-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .card-error {
+            border: 2px solid #dc3545;
+        }
+        .test-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .test-pass {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .test-fail {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="mb-4">StatCardLoader 錯誤訊息測試</h1>
+        
+        <div class="alert alert-info">
+            <strong>測試目的：</strong>驗證 renderError() 在達到最大重試次數時顯示正確訊息
+        </div>
+
+        <h3>測試場景 1: maxRetriesExceeded = true</h3>
+        <div id="card1" class="mb-4"></div>
+
+        <h3>測試場景 2: maxRetriesExceeded = false</h3>
+        <div id="card2" class="mb-4"></div>
+
+        <div id="results"></div>
+
+        <button class="btn btn-primary" onclick="runTests()">重新測試</button>
+    </div>
+
+    <script>
+        // 模擬 StatCardLoader.renderError() 方法
+        function renderError(cardElement, url, error, maxRetriesExceeded = false) {
+            const reportName = cardElement.id;
+            const errorMessage = maxRetriesExceeded
+                ? "載入失敗，已達最大重試次數。您可以點擊下方按鈕手動重試。"
+                : "載入失敗，請稍後再試。";
+
+            const _escapeHtml = (str) => {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            };
+
+            const errorHtml = `
+                <div class="card h-100 card-error" role="alert">
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                            <strong>載入錯誤</strong>
+                        </h2>
+                        <p class="card-text" aria-live="polite">${errorMessage}</p>
+                        <button class="btn btn-outline-primary btn-sm retry-btn" 
+                                data-report="${_escapeHtml(reportName)}" 
+                                data-url="${_escapeHtml(url)}"
+                                tabindex="0"
+                                aria-label="重新載入 ${_escapeHtml(reportName)}">
+                            <i class="fa fa-refresh" aria-hidden="true"></i> 重新載入
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            cardElement.innerHTML = errorHtml;
+        }
+
+        function runTests() {
+            const resultsDiv = document.getElementById('results');
+            const results = [];
+
+            // 測試 1: maxRetriesExceeded = true
+            const card1 = document.getElementById('card1');
+            renderError(card1, '/test/url', new Error('Test error'), true);
+            const cardText1 = card1.querySelector('.card-text').textContent;
+            const test1Pass = cardText1.includes('已達最大重試次數');
+            results.push({
+                name: '測試 1: maxRetriesExceeded = true',
+                pass: test1Pass,
+                actual: cardText1,
+                expected: '應包含「已達最大重試次數」'
+            });
+
+            // 測試 2: maxRetriesExceeded = false
+            const card2 = document.getElementById('card2');
+            renderError(card2, '/test/url', new Error('Test error'), false);
+            const cardText2 = card2.querySelector('.card-text').textContent;
+            const test2Pass = !cardText2.includes('已達最大重試次數') && cardText2.includes('載入失敗');
+            results.push({
+                name: '測試 2: maxRetriesExceeded = false',
+                pass: test2Pass,
+                actual: cardText2,
+                expected: '不應包含「已達最大重試次數」，應顯示「載入失敗，請稍後再試。」'
+            });
+
+            // 顯示結果
+            const allPass = results.every(r => r.pass);
+            resultsDiv.innerHTML = `
+                <div class="test-result ${allPass ? 'test-pass' : 'test-fail'}">
+                    <h4>${allPass ? '✅ 所有測試通過' : '❌ 部分測試失敗'}</h4>
+                    ${results.map(r => `
+                        <div class="mt-3">
+                            <strong>${r.pass ? '✅' : '❌'} ${r.name}</strong><br>
+                            <small>預期: ${r.expected}</small><br>
+                            <small>實際: ${r.actual}</small>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 自動運行測試
+        window.onload = runTests;
+    </script>
+</body>
+</html>
