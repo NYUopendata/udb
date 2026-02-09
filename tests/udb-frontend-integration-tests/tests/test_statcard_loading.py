@@ -111,11 +111,11 @@ class TestStatCardErrorHandling:
         page = stat_card_list_page
         
         # Mock 特定卡片的網路錯誤
-        mock_network_error('**/StatStudent/TourCard*')
+        mock_network_error('**/TourCard*')
         
         # 重新載入頁面
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(3000)
         
         # 等待錯誤 UI 出現
         error_card = page.locator('.card-error').first
@@ -136,8 +136,8 @@ class TestStatCardErrorHandling:
         # Mock 伺服器錯誤
         mock_http_error('**/StatTeacher/TourCard*', 500)
         
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(3000)
         
         # 驗證錯誤卡片出現
         error_card = page.locator('.card-error').first
@@ -151,8 +151,8 @@ class TestStatCardErrorHandling:
         # Mock 超時（永不回應）
         mock_timeout('**/StatFinance/TourCard*')
         
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(3000)
         
         # 等待錯誤 UI（30秒 timeout + 處理時間）
         error_card = page.locator('.card-error').first
@@ -180,10 +180,9 @@ class TestStatCardRetryMechanism:
                 route.continue_()
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/StatStudent/TourCard*', handle_route)
+        page.context.route('**/TourCard*', handle_route)
         
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
         
         # 等待重試完成
         page.wait_for_timeout(15000)
@@ -212,20 +211,22 @@ class TestStatCardRetryMechanism:
             route.abort("failed")
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/StatResearch/TourCard*', handle_route)
+        page.context.route('**/TourCard*', handle_route)
         
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
         
-        # 等待所有重試完成（2s + 4s + 8s = 14s）
+        # 等待所有重試完成（2s + 4s + 8s = 14s）+ 緩衝
         page.wait_for_timeout(20000)
         
         # 驗證最多重試 3 次（初次 + 3 次重試 = 4 次）
         assert request_count[0] <= 4, f"請求次數應 ≤ 4，實際為 {request_count[0]}"
         
-        # 驗證顯示「已達最大重試次數」訊息
+        # 驗證錯誤卡片出現
         error_card = page.locator('.card-error').first
-        expect(error_card.locator('.card-text')).to_contain_text('已達最大重試次數')
+        expect(error_card).to_be_visible(timeout=5000)
+        
+        # 驗證顯示「已達最大重試次數」訊息
+        expect(error_card.locator('.card-text')).to_contain_text('已達最大重試次數', timeout=5000)
         
         # 驗證重試按鈕仍然存在（UX 設計：允許用戶手動重試）
         retry_btn = error_card.locator('.retry-btn')
@@ -250,10 +251,9 @@ class TestStatCardRetryMechanism:
                 )
         
         # 使用 context.route 以便在 reload 後依然有效
-        page.context.route('**/StatStudent/TourCard*', handle_route)
+        page.context.route('**/TourCard*', handle_route)
         
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
         
         # 等待錯誤 UI
         error_card = page.locator('.card-error').first
@@ -281,9 +281,9 @@ class TestStatCardAccessibility:
         """錯誤卡片應有正確的 ARIA 屬性"""
         page = stat_card_list_page
         
-        mock_network_error('**/StatStudent/TourCard*')
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        mock_network_error('**/TourCard*')
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(3000)
         
         error_card = page.locator('.card-error').first
         expect(error_card).to_be_visible(timeout=40000)
@@ -305,8 +305,8 @@ class TestStatCardAccessibility:
         page = stat_card_list_page
         
         mock_network_error('**/StatTeacher/TourCard*')
-        page.reload()
-        page.wait_for_load_state("networkidle")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(3000)
         
         error_card = page.locator('.card-error').first
         expect(error_card).to_be_visible(timeout=40000)

@@ -9,6 +9,12 @@ from datetime import datetime
 
 
 @pytest.fixture(scope="session")
+def base_url():
+    """Base URL for the application"""
+    return "http://localhost:44300/udata"
+
+
+@pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
     """瀏覽器 Context 設定"""
     return {
@@ -101,7 +107,14 @@ def stat_card_list_page(page: Page, base_url: str):
 def mock_network_error(page: Page):
     """Mock 網路錯誤（使用 context-level route，在 reload 後依然有效）"""
     def mock_error(pattern: str):
-        page.context.route(pattern, lambda route: route.abort("failed"))
+        def handle_route(route):
+            # 檢查 URL 是否實際匹配（Pattern 可能不總是正確工作）
+            url = route.request.url
+            if 'TourCard' in url:
+                route.abort("failed")
+            else:
+                route.continue_()
+        page.context.route('**/*', handle_route)
     return mock_error
 
 

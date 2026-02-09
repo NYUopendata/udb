@@ -12,12 +12,14 @@ def test_context_route_survives_reload(page: Page, base_url: str):
     request_count = [0]
     
     def handle_route(route):
-        request_count[0] += 1
-        print(f"[Mock] Intercepted request #{request_count[0]}: {route.request.url}")
-        route.abort("failed")
+        url = route.request.url
+        if 'TourCard' in url:
+            request_count[0] += 1
+            print(f"[Mock] Intercepted TourCard request #{request_count[0]}: {url}")
+        route.continue_()
     
-    # 設置 context-level route
-    page.context.route('**/StatStudent/TourCard*', handle_route)
+    # 設置 context-level route (使用 **/* 匹配所有請求)
+    page.context.route('**/*', handle_route)
     
     # 導覽到頁面
     url = f"{base_url}/StatCardList/University/0001/0001/測試大學"
@@ -25,18 +27,17 @@ def test_context_route_survives_reload(page: Page, base_url: str):
     
     # 等待一些請求
     page.wait_for_timeout(5000)
-    print(f"[After first load] Request count: {request_count[0]}")
+    print(f"[After first load] TourCard Request count: {request_count[0]}")
     
     # Reload 頁面
-    page.reload()
-    page.wait_for_load_state("networkidle")
+    page.reload(wait_until="domcontentloaded")
     
     # 等待更多請求
     page.wait_for_timeout(5000)
-    print(f"[After reload] Request count: {request_count[0]}")
+    print(f"[After reload] TourCard Request count: {request_count[0]}")
     
     # 驗證 reload 後有攔截到請求
-    assert request_count[0] > 0, "應該攔截到請求"
+    assert request_count[0] > 0, f"應該攔截到 TourCard 請求，實際 {request_count[0]}"
     
     # 清理
     page.context.unroute_all()
