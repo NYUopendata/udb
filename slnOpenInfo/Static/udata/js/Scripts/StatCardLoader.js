@@ -108,30 +108,32 @@
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
-      const response = await fetchPolyfill(url, {
-        method: "GET",
-        headers: {
-          "X-Correlation-Id": this.correlationId,
-          "X-Requested-With": "XMLHttpRequest",
-        },
-        signal: controller.signal,
-        timeout: this.timeout,
-      });
+      try {
+        const response = await fetchPolyfill(url, {
+          method: "GET",
+          headers: {
+            "X-Correlation-Id": this.correlationId,
+            "X-Requested-With": "XMLHttpRequest",
+          },
+          signal: controller.signal,
+          timeout: this.timeout,
+        });
 
-      clearTimeout(timeoutId);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const html = await response.text();
+        const duration = performance.now() - startTime;
+
+        // 成功：替換 HTML
+        cardElement.innerHTML = html;
+
+        // 結構化日誌（開發環境）
+        this._logSuccess(reportName, url, duration);
+      } finally {
+        clearTimeout(timeoutId);
       }
-
-      const html = await response.text();
-      const duration = performance.now() - startTime;
-
-      // 成功：替換 HTML
-      cardElement.innerHTML = html;
-
-      // 結構化日誌（開發環境）
-      this._logSuccess(reportName, url, duration);
     }
 
     /**
