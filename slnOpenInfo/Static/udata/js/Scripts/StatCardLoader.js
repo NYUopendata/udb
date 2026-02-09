@@ -289,10 +289,10 @@
                         </h2>
                         <p class="card-text" aria-live="polite">${errorMessage}</p>
                         <button class="btn btn-outline-primary btn-sm retry-btn" 
-                                data-report="${reportName}" 
+                                data-report="${this._escapeHtml(reportName)}" 
                                 data-url="${this._escapeHtml(url)}"
                                 tabindex="0"
-                                aria-label="重新載入 ${reportName}">
+                                aria-label="重新載入 ${this._escapeHtml(reportName)}">
                             <i class="fa fa-refresh" aria-hidden="true"></i> 重新載入
                         </button>
                     </div>
