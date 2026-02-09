@@ -308,7 +308,7 @@
           cardElement,
           url,
           new Error("Max retries exceeded"),
-          false,
+          true, // 已達最大重試次數
         );
         return false; // 最終失敗
       }
