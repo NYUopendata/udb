@@ -245,7 +245,7 @@
           cardElement,
           url,
           new Error("Max retries exceeded"),
-          true,
+          false,
         );
         return;
       }
@@ -275,7 +275,7 @@
     renderError(cardElement, url, error, maxRetriesExceeded = false) {
       const reportName = cardElement.id;
       const errorMessage = maxRetriesExceeded
-        ? "載入失敗，已達最大重試次數。請稍後重新整理頁面再試。"
+        ? "載入失敗，已達最大重試次數。您可以點擊下方按鈕手動重試。"
         : "載入失敗，請稍後再試。";
 
       const errorHtml = `
@@ -286,19 +286,13 @@
                             <strong>載入錯誤</strong>
                         </h2>
                         <p class="card-text" aria-live="polite">${errorMessage}</p>
-                        ${
-                          !maxRetriesExceeded
-                            ? `
-                            <button class="btn btn-outline-primary btn-sm retry-btn" 
-                                    data-report="${reportName}" 
-                                    data-url="${this._escapeHtml(url)}"
-                                    tabindex="0"
-                                    aria-label="重新載入 ${reportName}">
-                                <i class="fa fa-refresh" aria-hidden="true"></i> 重新載入
-                            </button>
-                        `
-                            : ""
-                        }
+                        <button class="btn btn-outline-primary btn-sm retry-btn" 
+                                data-report="${reportName}" 
+                                data-url="${this._escapeHtml(url)}"
+                                tabindex="0"
+                                aria-label="重新載入 ${reportName}">
+                            <i class="fa fa-refresh" aria-hidden="true"></i> 重新載入
+                        </button>
                     </div>
                 </div>
             `;
@@ -306,19 +300,17 @@
       cardElement.innerHTML = errorHtml;
 
       // 綁定重試按鈕事件
-      if (!maxRetriesExceeded) {
-        const retryBtn = cardElement.querySelector(".retry-btn");
-        if (retryBtn) {
-          retryBtn.addEventListener("click", () =>
-            this._handleRetry(cardElement, url),
-          );
-          retryBtn.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              this._handleRetry(cardElement, url);
-            }
-          });
-        }
+      const retryBtn = cardElement.querySelector(".retry-btn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () =>
+          this._handleRetry(cardElement, url),
+        );
+        retryBtn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            this._handleRetry(cardElement, url);
+          }
+        });
       }
     }
 
