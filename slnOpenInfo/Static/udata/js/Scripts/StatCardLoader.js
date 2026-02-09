@@ -6,6 +6,48 @@
 (function (window) {
   "use strict";
 
+  // Polyfill for performance.now (IE11/舊瀏覽器支援)
+  if (!window.performance) {
+    window.performance = {};
+  }
+  if (typeof window.performance.now !== "function") {
+    const _perfNowOffset = Date.now();
+    window.performance.now = function () {
+      return Date.now() - _perfNowOffset;
+    };
+  }
+
+  // Polyfill for AbortController (IE11/舊瀏覽器支援)
+  if (typeof window.AbortController !== "function") {
+    function SimpleAbortSignal() {
+      this._listeners = [];
+      this.aborted = false;
+    }
+    SimpleAbortSignal.prototype.addEventListener = function (type, callback) {
+      if (type !== "abort" || typeof callback !== "function") {
+        return;
+      }
+      this._listeners.push(callback);
+    };
+    SimpleAbortSignal.prototype._dispatch = function () {
+      this.aborted = true;
+      this._listeners.forEach(function (callback) {
+        try {
+          callback();
+        } catch (e) {
+          // Swallow listener errors to avoid breaking abort flow
+        }
+      });
+    };
+    function SimpleAbortController() {
+      this.signal = new SimpleAbortSignal();
+    }
+    SimpleAbortController.prototype.abort = function () {
+      this.signal._dispatch();
+    };
+    window.AbortController = SimpleAbortController;
+  }
+
   // Polyfill for crypto.randomUUID (IE11/舊瀏覽器支援)
   const generateUUID = () => {
     if (window.crypto && window.crypto.randomUUID) {
@@ -177,6 +219,8 @@
 
       this.totalCount = tasks.length;
       this.completedCount = 0;
+      this.successCount = 0;
+      this.failureCount = 0;
       this.queue = [...tasks];
 
       // 啟動並發池
@@ -188,7 +232,18 @@
       // 等待所有 worker 完成
       await Promise.all(workers);
 
-      console.log(`[StatCardLoader] All ${this.totalCount} cards loaded`);
+      const result = {
+        total: this.totalCount,
+        success: this.successCount,
+        failure: this.failureCount,
+        successRate: this.totalCount > 0 ? (this.successCount / this.totalCount * 100).toFixed(1) : 0
+      };
+
+      console.log(
+        `[StatCardLoader] Loading completed: ${result.success}/${result.total} succeeded (${result.successRate}%), ${result.failure} failed`
+      );
+
+      return result;
     }
 
     /**
@@ -201,11 +256,15 @@
         if (!task) break;
 
         this.activeRequests++;
+        let success = false;
 
         try {
           await this.loadCard(task.card, task.url);
+          success = true;
+          this.successCount++;
         } catch (error) {
           // 錯誤已在 loadCard 中處理
+          this.failureCount++;
         } finally {
           this.activeRequests--;
           this.completedCount++;

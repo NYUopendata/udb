@@ -225,9 +225,10 @@ class TestStatCardRetryMechanism:
         error_card = page.locator('.card-error').first
         expect(error_card.locator('.card-text')).to_contain_text('已達最大重試次數')
         
-        # 驗證重試按鈕不存在
+        # 驗證重試按鈕仍然存在（UX 設計：允許用戶手動重試）
         retry_btn = error_card.locator('.retry-btn')
-        expect(retry_btn).not_to_be_visible()
+        expect(retry_btn).to_be_visible()
+        expect(retry_btn).to_be_enabled()
     
     def test_manual_retry_button_should_work(self, stat_card_list_page: Page):
         """手動重試按鈕應正常運作"""
