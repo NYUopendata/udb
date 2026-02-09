@@ -1,0 +1,7 @@
+# UDB 爬蟲依賴套件
+# Python 3.8+
+
+beautifulsoup4==4.12.2
+requests==2.31.0
+xlsxwriter==3.1.9
+lxml==4.9.3
