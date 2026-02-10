@@ -10,6 +10,7 @@
 - 🧹 清理專案：刪除 14 個臨時測試檔案和過時配置檔
 - ✅ 模組化設計：將核心模組統一管理於 `core/` 目錄
 - 🔄 更新 Import 路徑：所有模組改用 `from core.Module` 模式
+- 📊 新增執行狀態追蹤：Excel 首頁顯示所有表冊的成功/失敗狀態與統計
 
 **文檔系統建立：**
 - **ARCHITECTURE.md** (2,700+ 行) - 完整架構文件，含實戰經驗與已知問題
@@ -19,10 +20,19 @@
 - **CONFIG_EXAMPLES.md** (150+ 行) - 配置範例集
 - **QUICKSTART.md** (100+ 行) - 5 分鐘快速開始
 
+**執行狀態追蹤功能：**
+- **「匯出清單」頁籤** - Excel 首頁顯示所有表冊執行狀態
+- **成功/失敗標記** - 綠色標記成功、紅色標記失敗的表冊
+- **詳細資訊** - 包含表冊名稱、類別、狀態、明細筆數
+- **統計摘要** - 顯示成功數量、失敗數量、總計數量
+
 **配置修正範圍：**
 - .env 檔案：修正 BASE_URL 配置錯誤
 - 所有核心模組：更新 import 路徑
-- README.md：整合架構圖與專案結構
+- UdbCrawler.py：新增 table_status 追蹤字典，run() 方法返回 (results, table_status)
+- ExcelExport.py：新增「匯出清單」頁籤功能，支援 table_status 參數
+- main.py：更新以支援 table_status 傳遞
+- README.md：整合架構圖與專案結構，新增狀態追蹤功能說明
 - PROJECT_STRUCTURE.md：同步最新目錄結構
 - CONFIG_EXAMPLES.md：新增 BASE_URL 配置警告
 
@@ -32,6 +42,9 @@
 - 正確的爬蟲配置（修正 BASE_URL 錯誤）
 - 提升可維護性（模組化設計）
 - 降低學習門檻（詳細文檔與架構圖）
+- 執行結果可追蹤性（一目了然的成功/失敗狀態）
+- 快速問題定位（失敗表冊立即可見，含錯誤訊息）
+- 批次執行可靠性（完整記錄所有 118 張表冊執行狀況）
 
 ---
 
@@ -276,7 +289,48 @@ Tools/crawler_udb/
     └── After:  BASE_URL=http://140.125.243.117:5375/udata/ReportCategories
 ```
 
-#### 2. Import 路徑更新詳情
+#### 2. 執行狀態追蹤功能新增
+```python
+# core/UdbCrawler.py - run() 方法
+def run(self) -> Tuple[List[Result], Dict[str, Dict]]:
+    # ...
+    table_status = {}  # 追蹤每張表冊的執行狀態
+    
+    for future in as_completed(futures):
+        table = futures[future]
+        try:
+            result = future.result()
+            if result:
+                table_status[table.name] = {
+                    'status': 'success',
+                    'details_count': len(result.details),
+                    'category': result.category
+                }
+            else:
+                table_status[table.name] = {'status': 'failed', ...}
+        except Exception as e:
+            table_status[table.name] = {'status': 'error', ...}
+    
+    return results, table_status  # 返回結果與狀態
+
+# core/ExcelExport.py - exportCrawerResult() 函數
+def exportCrawerResult(results: List[Result], table_status: Optional[Dict] = None):
+    # 第一個頁籤：匯出清單
+    if table_status:
+        summary_sheet = workbook.add_worksheet('匯出清單')
+        # 寫入表頭：表冊名稱、類別、狀態、明細筆數
+        # 顏色標記：綠色 = 成功，紅色 = 失敗
+        # 統計行：成功數、失敗數、總計
+    
+    # 後續頁籤：各類別數據（依表冊名稱排序）
+
+# main.py - 選項 1 處理
+if option == '1':
+    results, table_status = udbCrawler.run()  # 解包結果
+    ExcelExport.exportCrawerResult(results, table_status=table_status)
+```
+
+#### 3. Import 路徑更新詳情
 ```python
 # main.py - 4 個 import 更新
 from core.UdbCrawler import UdbCrawler      # ✅ 已更新
