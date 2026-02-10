@@ -76,7 +76,7 @@ class TestStatCardNormalLoading:
                 try:
                     active = int(text.split('Active:')[1].strip().split(')')[0])
                     active_counts.append(active)
-                except:
+                except (ValueError, IndexError):
                     pass
         
         if active_counts:
