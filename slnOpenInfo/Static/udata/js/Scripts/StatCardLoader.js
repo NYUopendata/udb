@@ -204,7 +204,7 @@
      * 載入所有卡片（使用並發控制池）
      * @param {string} selector - CSS 選擇器
      * @param {Function} onProgress - 進度回調函數 (completed, total)
-     * @returns {Promise<void>}
+     * @returns {Promise<{total: number, success: number, failure: number, successRate: string|number}>} - 回傳載入統計結果
      */
     async loadAllCards(selector = ".partialContents", onProgress = null) {
       const cardElements = document.querySelectorAll(selector);
