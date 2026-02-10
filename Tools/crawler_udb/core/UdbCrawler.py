@@ -384,19 +384,28 @@ class UdbCrawler:
         
         if not table_list:
             self.logger.print('[失敗] 無法取得表冊清單')
-            return []
+            return [], []
         
         results = []
+        table_status = {}  # {table_name: {'status': 'success'|'failed', 'details_count': int}}
+        
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             futures = {executor.submit(self.fetch_category, table): table for table in table_list}
             
             for future in as_completed(futures):
-                result = future.result()
-                if result:
-                    results.append(result)
+                table = futures[future]
+                try:
+                    result = future.result()
+                    if result:
+                        results.append(result)
+                        table_status[table.name] = {'status': 'success', 'details_count': len(result.details), 'category': result.category}
+                    else:
+                        table_status[table.name] = {'status': 'failed', 'details_count': 0, 'category': '未知'}
+                except Exception as e:
+                    table_status[table.name] = {'status': 'error', 'details_count': 0, 'category': '未知', 'error': str(e)}
         
         if results:
             self.save_csv(results)
         
         self.logger.print(f'\n[完成] 共處理 {len(results)} 張表冊')
-        return results
+        return results, table_status

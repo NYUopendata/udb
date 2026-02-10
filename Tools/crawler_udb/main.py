@@ -22,10 +22,10 @@ def main():
         try:
             if option == '1':
                 udbCrawler = UdbCrawler(logger)
-                results = udbCrawler.run()
+                results, table_status = udbCrawler.run()
                 
                 print('\n[處理] 正在生成 Excel 報表...')
-                ExcelExport.exportCrawerResult(results)
+                ExcelExport.exportCrawerResult(results, table_status=table_status)
                 print('[完成] 完成!')
             
             elif option == '2':
