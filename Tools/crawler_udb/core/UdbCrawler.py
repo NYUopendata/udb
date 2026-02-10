@@ -191,6 +191,26 @@ class UdbCrawler:
                 filters_to_query = [f for f in filters if f.name == self.year_filter_name]
                 self.logger.print(f'[過濾] 年度模式：從 {len(filters)} 個篩選器過濾到 {len(filters_to_query)} 個')
             
+            # 檢查是否有學校名稱篩選器（特殊處理：僅統計數量，不逐一查詢）
+            school_filter = next((f for f in filters if f.name == 'ddluniversityList'), None)
+            if school_filter:
+                # 取得所有學校選項（排除空值）
+                all_schools = [opt for opt in school_filter.options if opt != '']
+                school_count = len(all_schools)
+                
+                # 查詢選取全部學校的筆數
+                all_schools_count = self._query_data_count_with_all_values(
+                    table.filterUrl, school_filter.name, all_schools)
+                result.addDetail(school_filter.chtName, str(school_count), all_schools_count)
+                self.logger.print(f'[篩選] {school_filter.chtName} = {school_count}，共 {all_schools_count} 筆')
+                detail_count += 1
+                
+                # 添加「不篩選」記錄（查詢不加學校篩選的總筆數）
+                unfiltered_count = self._query_data_count(table.filterUrl, school_filter.name, '')
+                result.addDetail('不篩選', '-', unfiltered_count)
+                self.logger.print(f'[篩選] 不篩選 = -，共 {unfiltered_count} 筆')
+                detail_count += 1
+            
             # 根據 ARCHITECTURE.md：逐一查詢每個篩選器選項的資料筆數
             for filter_obj in filters_to_query:
                 for i, option_value in enumerate(filter_obj.options):
@@ -218,6 +238,7 @@ class UdbCrawler:
         """
         查詢指定篩選條件的資料筆數
         根據 ARCHITECTURE.md：POST form-urlencoded 格式到 Filter API
+        支援空字串查詢（不篩選）
         """
         try:
             import json
@@ -228,9 +249,12 @@ class UdbCrawler:
             # 建構參數（參考舊版格式）
             parameters = {
                 'PageSize': '10',
-                'PageNumber': 1,
-                api_param_name: [filter_value]  # 使用映射後的參數名
+                'PageNumber': 1
             }
+            
+            # 如果 filter_value 不為空，才加入篩選條件（空字串表示不篩選）
+            if filter_value != '':
+                parameters[api_param_name] = [filter_value]  # 使用映射後的參數名
             
             # POST 請求
             data_str = f'parameters={json.dumps(parameters)}'
@@ -256,6 +280,50 @@ class UdbCrawler:
             
         except Exception as e:
             self.logger.print(f'[警告] 查詢筆數失敗: {str(e)}')
+            return 0
+    
+    def _query_data_count_with_all_values(self, filter_url: str, filter_name: str, all_values: list) -> int:
+        """
+        查詢指定篩選條件的資料筆數（傳入所有值的列表）
+        用於一次性查詢所有學校的總筆數
+        """
+        try:
+            import json
+            
+            # 映射參數名稱 (ddlYearList -> Year)
+            api_param_name = self.parametersDict.get(filter_name, filter_name)
+            
+            # 建構參數（參考舊版格式）
+            parameters = {
+                'PageSize': '10',
+                'PageNumber': 1,
+                api_param_name: all_values  # 傳入所有值的列表
+            }
+            
+            # POST 請求
+            data_str = f'parameters={json.dumps(parameters)}'
+            response = self.requester.post(filter_url, data_str)
+            
+            if not response:
+                return 0
+            
+            # 解析 HTML 取得筆數
+            soup = BeautifulSoup(response.text, 'html.parser')
+            
+            # 新版選擇器：.pagination span.page-link
+            count_element = soup.select_one('.pagination span.page-link')
+            if count_element:
+                # 解析 "共有85586項結果" 格式
+                text = count_element.text.strip()
+                import re
+                match = re.search(r'共有(\d+)項結果', text)
+                if match:
+                    return int(match.group(1))
+            
+            return 0
+            
+        except Exception as e:
+            self.logger.print(f'[警告] 查詢筆數失敗（多值）: {str(e)}')
             return 0
     
     def save_csv(self, results, filename: str = None):

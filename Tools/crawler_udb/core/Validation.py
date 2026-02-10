@@ -112,7 +112,7 @@ class Validation:
         data = {}
         
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
+            with open(filepath, 'r', encoding='utf-8-sig') as f:  # 使用 utf-8-sig 自動移除 BOM
                 reader = csv.DictReader(f)
                 
                 # 驗證必要欄位
