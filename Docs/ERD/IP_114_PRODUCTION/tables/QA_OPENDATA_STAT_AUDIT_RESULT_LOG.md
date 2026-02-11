@@ -1,7 +1,7 @@
 # QA_OPENDATA_STAT_AUDIT_RESULT_LOG
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:25:32
+> Generated: 2026-02-11T11:25:22
 
 ## Table Schema
 

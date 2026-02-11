@@ -1,7 +1,7 @@
 # ERD Cluster #0 — ISOLATED
 
 > Tables: 62
-> Generated: 2026-02-11T10:25:32
+> Generated: 2026-02-11T11:25:22
 
 ## Entity Relationship Diagram
 
