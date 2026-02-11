@@ -9,9 +9,7 @@
 erDiagram
     {{ table_name }} {
 {%- for col in columns %}
-        {{ col.mermaid_type }} {{ col.name }}
-        {%- if col.is_pk %} PK{% endif %}
-        {%- if not col.nullable and not col.is_pk %} "NOT NULL"{% endif %}
+        {{ col.mermaid_type }} {{ col.name }}{% if col.is_pk %} PK{% endif %}{% if not col.nullable and not col.is_pk %} "NOT NULL"{% endif %}
 
 {%- endfor %}
     }
