@@ -11,8 +11,7 @@ erDiagram
     {{ tname }} {
 {%- if tname in table_info %}
 {%- for col in table_info[tname] %}
-        {{ col.mermaid_type }} {{ col.name }}
-        {%- if col.is_pk %} PK{% endif %}
+    {{ col.mermaid_type }} {{ col.name }}{% if col.is_pk %} PK{% endif %}
 
 {%- endfor %}
 {%- endif %}
