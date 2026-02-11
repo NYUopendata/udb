@@ -337,8 +337,11 @@ def generate_erd_clusters(
     graph = build_relationship_graph(relationships, tables, include_log)
     template = jinja_env.get_template("erd_cluster.md.j2")
 
-    # 取得 connected components
+    # 取得 connected components（排序以確保確定性）
     components = list(nx.connected_components(graph))
+    # 對每個 component 排序，再對所有 components 排序以保證穩定輸出
+    components = [sorted(comp, key=str.upper) for comp in components]
+    components.sort(key=lambda c: (len(c), sorted(c, key=str.upper)), reverse=True)
 
     # 分離孤立表與聚類
     clusters = []
@@ -348,10 +351,9 @@ def generate_erd_clusters(
         if len(comp) == 1:
             isolated.extend(comp)
         else:
-            clusters.append(sorted(comp))
+            clusters.append(comp)  # 已排序，無需再 sorted()
 
-    # 排序聚類（大→小）
-    clusters.sort(key=len, reverse=True)
+    # 聚類已在上方排序（大→小，同大小則按字母）
 
     # 大聚類拆分（使用 community detection 簡化版：依前綴再分組）
     final_clusters = []
@@ -365,8 +367,10 @@ def generate_erd_clusters(
                 parts = name.split("_")
                 prefix = f"{parts[0]}_{parts[1]}" if len(parts) >= 2 else parts[0]
                 sub_groups[prefix].append(name)
-            for sub_tables in sub_groups.values():
-                final_clusters.append(sorted(sub_tables))
+            # 確定性排序：先按前綴排序，再按表名排序
+            for prefix in sorted(sub_groups.keys(), key=str.upper):
+                sub_tables = sorted(sub_groups[prefix], key=str.upper)
+                final_clusters.append(sub_tables)
 
     # 產出每個聚類檔案
     cluster_index = []

@@ -163,3 +163,20 @@ Docs/ERD/{db_name}/
 - 掃描對象為**實際業務專案**，不含 EDMX（EDMX 是 DB 鏡像，比對無意義）
 - 關聯推斷基於 `_KEY` 欄位命名慣例（UK 模式），非 `sys.foreign_keys`
 - `_LOG` 表預設排除以避免 ERD 膨脹，可透過 `--include-log` 開啟
+
+## 版本歷史
+
+### v1.1.0 (2026-02-11)
+
+**聚類確定性改進**：
+- 修正 `nx.connected_components()` 非確定性順序問題
+- 修正子分組拆分時 `dict.values()` 迭代順序不穩定
+- 確保相同資料庫 schema 每次生成的 cluster_id 一致
+  - `components` 按（大小, 字典序）排序
+  - `sub_groups` 按前綴字典序排序後迭代
+- **重要**：此版本修復前產生的 cluster 檔案可能包含重複（相同表集合被分配不同 cluster_id），建議清理並重新生成
+
+**影響**：
+- 解決 PR #286 發現的 cluster 重複問題（如 cluster_91_SYS_CHART.md 與 cluster_92_SYS_CHART.md）
+- 減少文件膨脹（從 204 個重複檔案 → 105 個唯一 cluster）
+- 改善索引/連結一致性
