@@ -1,0 +1,57 @@
+# STAT_ISCED
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    STAT_ISCED {
+        int RPT_SEQ "NOT NULL"
+        varchar_12 ISCED_F_KEY "NOT NULL"
+        int ISCED_F_SERIAL_KEY "NOT NULL"
+        nvarchar_50 ISCED_CURRENT_ID
+        nvarchar_50 ISCED_PARENT_ID
+        nvarchar_50 ISCED_PATH
+        nvarchar_50 ISCED_LEVEL
+        nvarchar_12 ISCED_ID "NOT NULL"
+        nvarchar_35 CHT_NAME "NOT NULL"
+        nvarchar_70 ENG_NAME "NOT NULL"
+        nvarchar_25 FILED_TYPE "NOT NULL"
+        nvarchar_400 COMMENT "NOT NULL"
+        int ISCED_VER "NOT NULL"
+        varchar_40 GENCODE "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        varbinary_892 LEVEL_BIN
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[STAT_ISCED] (
+    [RPT_SEQ] INT NOT NULL,
+    [ISCED_F_KEY] VARCHAR(12) NOT NULL,
+    [ISCED_F_SERIAL_KEY] INT NOT NULL,
+    [ISCED_CURRENT_ID] NVARCHAR(50),
+    [ISCED_PARENT_ID] NVARCHAR(50),
+    [ISCED_PATH] NVARCHAR(50),
+    [ISCED_LEVEL] NVARCHAR(50),
+    [ISCED_ID] NVARCHAR(12) NOT NULL,
+    [CHT_NAME] NVARCHAR(35) NOT NULL,
+    [ENG_NAME] NVARCHAR(70) NOT NULL,
+    [FILED_TYPE] NVARCHAR(25) NOT NULL,
+    [COMMENT] NVARCHAR(400) NOT NULL,
+    [ISCED_VER] INT NOT NULL,
+    [GENCODE] VARCHAR(40) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [LEVEL_BIN] VARBINARY(892)
+);
+```

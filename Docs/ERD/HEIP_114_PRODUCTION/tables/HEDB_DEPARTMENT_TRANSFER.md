@@ -1,0 +1,25 @@
+# HEDB_DEPARTMENT_TRANSFER
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    HEDB_DEPARTMENT_TRANSFER {
+        nvarchar_50 DEPARTMENT_ID "NOT NULL"
+        nvarchar_250 DEPARTMENT_NAME "NOT NULL"
+        nvarchar_50 STATIC_DEPARTMENT_ID
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[HEDB_DEPARTMENT_TRANSFER] (
+    [DEPARTMENT_ID] NVARCHAR(50) NOT NULL,
+    [DEPARTMENT_NAME] NVARCHAR(250) NOT NULL,
+    [STATIC_DEPARTMENT_ID] NVARCHAR(50)
+);
+```

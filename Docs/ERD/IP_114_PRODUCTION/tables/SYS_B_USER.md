@@ -1,0 +1,64 @@
+# SYS_B_USER
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_USER {
+        int RPT_SEQ PK
+        varchar_12 USER_KEY "NOT NULL"
+        int USER_SERIAL_KEY "NOT NULL"
+        varchar_40 USER_ID "NOT NULL"
+        nvarchar_80 USER_NAME "NOT NULL"
+        varchar_40 JOB_TITLE "NOT NULL"
+        varchar_255 ACCOUT_SECRETKEY
+        varchar_100 PASSWORD "NOT NULL"
+        varchar_100 E_MAIL "NOT NULL"
+        varchar_40 TELEPHONE
+        varchar_40 EXTENSION
+        varchar_40 IP_ADR "NOT NULL"
+        varchar_40 MOBILE_PHONE
+        varchar_1 FIRST_TIME "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        varchar_8 ORGAN_ID
+        varchar_100 ORGAN_NAME
+        varchar_100 PWD
+        int ERROR_TIMES
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_USER] (
+    [RPT_SEQ] INT NOT NULL,
+    [USER_KEY] VARCHAR(12) NOT NULL,
+    [USER_SERIAL_KEY] INT NOT NULL,
+    [USER_ID] VARCHAR(40) NOT NULL,
+    [USER_NAME] NVARCHAR(80) NOT NULL,
+    [JOB_TITLE] VARCHAR(40) NOT NULL,
+    [ACCOUT_SECRETKEY] VARCHAR(255),
+    [PASSWORD] VARCHAR(100) NOT NULL,
+    [E_MAIL] VARCHAR(100) NOT NULL,
+    [TELEPHONE] VARCHAR(40),
+    [EXTENSION] VARCHAR(40),
+    [IP_ADR] VARCHAR(40) NOT NULL,
+    [MOBILE_PHONE] VARCHAR(40),
+    [FIRST_TIME] VARCHAR(1) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [ORGAN_ID] VARCHAR(8),
+    [ORGAN_NAME] VARCHAR(100),
+    [PWD] VARCHAR(100),
+    [ERROR_TIMES] INT DEFAULT ((0)),
+    CONSTRAINT [PK_SYS_B_USER] PRIMARY KEY ([RPT_SEQ])
+);
+```

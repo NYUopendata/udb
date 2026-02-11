@@ -1,0 +1,68 @@
+# SYS_DEP_TEACHER_WRONG
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_DEP_TEACHER_WRONG {
+        nvarchar_12 DEP_T_WRONG_KEY PK
+        int DEP_T_WRONG_SERIAL_KEY PK
+        nvarchar_12 UNIVERSITY_ID "NOT NULL"
+        nvarchar_12 P_COLLEGE_KEY "NOT NULL"
+        nvarchar_12 P_DEPARTMENT_KEY "NOT NULL"
+        nvarchar_80 TEACHER_NAME "NOT NULL"
+        nvarchar_40 JOB_TITLE
+        nvarchar_40 RANK
+        nvarchar_100 ORGAN
+        nvarchar_100 EXPERTISE
+        nvarchar_100 EDUCATION
+        nvarchar_100 EDUCATION_RANK
+        nvarchar_100 OFFICE
+        nvarchar_6 AREA_PHONE_NUMBER
+        nvarchar_100 PHONE
+        nvarchar_100 EXTENSION
+        nvarchar_6 AREA_FAX_NUMBER
+        nvarchar_100 FAX
+        nvarchar_100 EMAIL
+        nvarchar_100 TRANSFER
+        nvarchar_100 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_DEP_TEACHER_WRONG] (
+    [DEP_T_WRONG_KEY] NVARCHAR(12) NOT NULL,
+    [DEP_T_WRONG_SERIAL_KEY] INT NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [P_COLLEGE_KEY] NVARCHAR(12) NOT NULL,
+    [P_DEPARTMENT_KEY] NVARCHAR(12) NOT NULL,
+    [TEACHER_NAME] NVARCHAR(80) NOT NULL,
+    [JOB_TITLE] NVARCHAR(40),
+    [RANK] NVARCHAR(40),
+    [ORGAN] NVARCHAR(100),
+    [EXPERTISE] NVARCHAR(100),
+    [EDUCATION] NVARCHAR(100),
+    [EDUCATION_RANK] NVARCHAR(100),
+    [OFFICE] NVARCHAR(100),
+    [AREA_PHONE_NUMBER] NVARCHAR(6),
+    [PHONE] NVARCHAR(100),
+    [EXTENSION] NVARCHAR(100),
+    [AREA_FAX_NUMBER] NVARCHAR(6),
+    [FAX] NVARCHAR(100),
+    [EMAIL] NVARCHAR(100),
+    [TRANSFER] NVARCHAR(100),
+    [ACTIVE] NVARCHAR(100) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_DEP_TEACHER_WRONG] PRIMARY KEY ([DEP_T_WRONG_KEY], [DEP_T_WRONG_SERIAL_KEY])
+);
+```

@@ -1,0 +1,60 @@
+# SYS_RPT_SCHOOL1
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_SCHOOL1 {
+        varchar_12 RPT_KEY PK
+        int RPT_SERIAL_KEY PK
+        varchar_12 RPT_MST_KEY PK
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+        varchar_100 ARCHITECTRUE_SITE
+        varchar_200 UNIVERSITY_AREA
+        varchar_100 ARCHITECTRUE_KIND
+        nvarchar_250 ARCHITECTRUE_NAME
+        decimal_10_2 AREA_TYPE_A
+        decimal_10_2 AREA_TYPE_B
+        decimal_10_2 AREA_TYPE_C
+        decimal_10_2 AREA_TYPE_D
+        decimal_10_2 AREA_TYPE_E
+        nvarchar_250 COMMENT
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        nvarchar_20 RENT_STATUS
+        nvarchar_20 ARCHITECTRUE_TYPE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_SCHOOL1] (
+    [RPT_KEY] VARCHAR(12) NOT NULL,
+    [RPT_SERIAL_KEY] INT NOT NULL,
+    [RPT_MST_KEY] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [ARCHITECTRUE_SITE] VARCHAR(100),
+    [UNIVERSITY_AREA] VARCHAR(200),
+    [ARCHITECTRUE_KIND] VARCHAR(100),
+    [ARCHITECTRUE_NAME] NVARCHAR(250),
+    [AREA_TYPE_A] DECIMAL(10, 2),
+    [AREA_TYPE_B] DECIMAL(10, 2),
+    [AREA_TYPE_C] DECIMAL(10, 2),
+    [AREA_TYPE_D] DECIMAL(10, 2),
+    [AREA_TYPE_E] DECIMAL(10, 2),
+    [COMMENT] NVARCHAR(250),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [RENT_STATUS] NVARCHAR(20),
+    [ARCHITECTRUE_TYPE] NVARCHAR(20),
+    CONSTRAINT [PK_SYS_RPT_SCHOOL1] PRIMARY KEY ([RPT_KEY], [RPT_SERIAL_KEY], [RPT_MST_KEY])
+);
+```

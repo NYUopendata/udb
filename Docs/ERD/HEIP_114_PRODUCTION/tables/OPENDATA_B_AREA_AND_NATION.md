@@ -1,0 +1,33 @@
+# OPENDATA_B_AREA_AND_NATION
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    OPENDATA_B_AREA_AND_NATION {
+        varchar_3 AREA_ID "NOT NULL"
+        varchar_12 AREA_CHT_NAME "NOT NULL"
+        varchar_1 AREA_ENG_NAME "NOT NULL"
+        varchar_12 NATION_ID_ORIGINAL "NOT NULL"
+        varchar_6 NATION_ID
+        varchar_100 NATION_CHT_NAME "NOT NULL"
+        varchar_100 NATION_ENG_NAME "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[OPENDATA_B_AREA_AND_NATION] (
+    [AREA_ID] VARCHAR(3) NOT NULL,
+    [AREA_CHT_NAME] VARCHAR(12) NOT NULL,
+    [AREA_ENG_NAME] VARCHAR(1) NOT NULL,
+    [NATION_ID_ORIGINAL] VARCHAR(12) NOT NULL,
+    [NATION_ID] VARCHAR(6),
+    [NATION_CHT_NAME] VARCHAR(100) NOT NULL,
+    [NATION_ENG_NAME] VARCHAR(100) NOT NULL
+);
+```

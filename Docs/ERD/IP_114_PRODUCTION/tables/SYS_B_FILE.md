@@ -1,0 +1,44 @@
+# SYS_B_FILE
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_FILE {
+        int RPT_SEQ PK
+        varchar_12 FILE_KEY "NOT NULL"
+        int FILE_SERIAL_KEY "NOT NULL"
+        varchar_12 DATA_KEY "NOT NULL"
+        varchar_100 FILE_ID "NOT NULL"
+        varchar_150 FILE_NAME "NOT NULL"
+        varchar_250 FILE_PATH "NOT NULL"
+        int FILE_SIZE "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_FILE] (
+    [RPT_SEQ] INT NOT NULL,
+    [FILE_KEY] VARCHAR(12) NOT NULL,
+    [FILE_SERIAL_KEY] INT NOT NULL,
+    [DATA_KEY] VARCHAR(12) NOT NULL,
+    [FILE_ID] VARCHAR(100) NOT NULL,
+    [FILE_NAME] VARCHAR(150) NOT NULL,
+    [FILE_PATH] VARCHAR(250) NOT NULL,
+    [FILE_SIZE] INT NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_B_FILE] PRIMARY KEY ([RPT_SEQ])
+);
+```

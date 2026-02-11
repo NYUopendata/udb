@@ -1,0 +1,40 @@
+# SBR_REPORT_DISPLAY_FORM
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SBR_REPORT_DISPLAY_FORM {
+        int REPORT_DISPLAY_FORM_KEY PK
+        int YEAR
+        varchar_100 REPORT_ID "NOT NULL"
+        varchar_20 VERSION "NOT NULL"
+        varchar_255 SHEET_COLUMN
+        nvarchar_255 SHEET_HEADER
+        int SHEET_SEQ
+        varchar_1 ACTIVE
+        datetime TRX_DATE
+        varchar_20 STATUS
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SBR_REPORT_DISPLAY_FORM] (
+    [REPORT_DISPLAY_FORM_KEY] INT NOT NULL,
+    [YEAR] INT,
+    [REPORT_ID] VARCHAR(100) NOT NULL,
+    [VERSION] VARCHAR(20) NOT NULL,
+    [SHEET_COLUMN] VARCHAR(255),
+    [SHEET_HEADER] NVARCHAR(255),
+    [SHEET_SEQ] INT,
+    [ACTIVE] VARCHAR(1),
+    [TRX_DATE] DATETIME DEFAULT (getdate()),
+    [STATUS] VARCHAR(20),
+    CONSTRAINT [PK_SBR_REPORT_DISPLAY_FORM] PRIMARY KEY ([REPORT_DISPLAY_FORM_KEY])
+);
+```

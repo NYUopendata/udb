@@ -1,0 +1,40 @@
+# SYS_LINK_ERROR_LIST
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_LINK_ERROR_LIST {
+        nvarchar_12 ERROR_KEY PK
+        int ERROR_SERIAL_KEY PK
+        nvarchar_50 LINK_QUERY_KEY
+        nvarchar_25 ERROR_COLUMN
+        nvarchar_25 ERROR_ID
+        nvarchar_450 COMMENT
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_LINK_ERROR_LIST] (
+    [ERROR_KEY] NVARCHAR(12) NOT NULL,
+    [ERROR_SERIAL_KEY] INT NOT NULL,
+    [LINK_QUERY_KEY] NVARCHAR(50),
+    [ERROR_COLUMN] NVARCHAR(25),
+    [ERROR_ID] NVARCHAR(25),
+    [COMMENT] NVARCHAR(450),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_LINK_ERROR_LIST] PRIMARY KEY ([ERROR_KEY], [ERROR_SERIAL_KEY])
+);
+```

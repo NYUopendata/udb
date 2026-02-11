@@ -274,6 +274,9 @@ venv/
 
 # Local dev secrets (never commit)
 docker/dbpatch/.env
+.agents/skills/erd-maintain/scripts/config.json
+.agents/skills/erd-maintain/scripts/_scan_result.json
+.agents/skills/erd-maintain/scripts/_schema_result.json
 
 # architecture map
 Docs\Architecture\map\recipes

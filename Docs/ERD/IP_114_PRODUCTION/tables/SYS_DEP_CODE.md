@@ -1,0 +1,48 @@
+# SYS_DEP_CODE
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_DEP_CODE {
+        varchar_12 DEP_CODE_KEY PK
+        int DEP_CODE_SERIAL_KEY PK
+        varchar_3 SORT "NOT NULL"
+        varchar_1 AREA_ID "NOT NULL"
+        varchar_40 AREA_NAME "NOT NULL"
+        varchar_2 DISCIPLINE_ID "NOT NULL"
+        varchar_40 DISCIPLINE_NAME "NOT NULL"
+        varchar_4 CLASS_ID "NOT NULL"
+        varchar_40 CLASS_NAME "NOT NULL"
+        varchar_800 COMMENT
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_DEP_CODE] (
+    [DEP_CODE_KEY] VARCHAR(12) NOT NULL,
+    [DEP_CODE_SERIAL_KEY] INT NOT NULL,
+    [SORT] VARCHAR(3) NOT NULL,
+    [AREA_ID] VARCHAR(1) NOT NULL,
+    [AREA_NAME] VARCHAR(40) NOT NULL,
+    [DISCIPLINE_ID] VARCHAR(2) NOT NULL,
+    [DISCIPLINE_NAME] VARCHAR(40) NOT NULL,
+    [CLASS_ID] VARCHAR(4) NOT NULL,
+    [CLASS_NAME] VARCHAR(40) NOT NULL,
+    [COMMENT] VARCHAR(800),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_DEP_CODE] PRIMARY KEY ([DEP_CODE_KEY], [DEP_CODE_SERIAL_KEY])
+);
+```

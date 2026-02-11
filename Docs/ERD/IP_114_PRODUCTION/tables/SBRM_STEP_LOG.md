@@ -1,0 +1,54 @@
+# SBRM_STEP_LOG
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SBRM_STEP_LOG {
+        int RPT_SEQ PK
+        nvarchar_12 STEP_KEY "NOT NULL"
+        int STEP_SERIAL_KEY "NOT NULL"
+        nvarchar_50 STEP_ID "NOT NULL"
+        nvarchar_50 STEP_NAME "NOT NULL"
+        nvarchar_20 STEP_TYPE "NOT NULL"
+        nvarchar_80 STEP_DESC "NOT NULL"
+        nvarchar_50 CONTROLLER "NOT NULL"
+        nvarchar_50 ACTION "NOT NULL"
+        nvarchar_200 COMMENT
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_10 TRX_MODE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        varchar_15 LOCAL_HOST_IP "NOT NULL"
+        varchar_100 LOCAL_HOST_NAME "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SBRM_STEP_LOG] (
+    [RPT_SEQ] INT NOT NULL,
+    [STEP_KEY] NVARCHAR(12) NOT NULL,
+    [STEP_SERIAL_KEY] INT NOT NULL,
+    [STEP_ID] NVARCHAR(50) NOT NULL,
+    [STEP_NAME] NVARCHAR(50) NOT NULL,
+    [STEP_TYPE] NVARCHAR(20) NOT NULL,
+    [STEP_DESC] NVARCHAR(80) NOT NULL,
+    [CONTROLLER] NVARCHAR(50) NOT NULL,
+    [ACTION] NVARCHAR(50) NOT NULL,
+    [COMMENT] NVARCHAR(200),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_MODE] VARCHAR(10) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [LOCAL_HOST_IP] VARCHAR(15) NOT NULL,
+    [LOCAL_HOST_NAME] VARCHAR(100) NOT NULL,
+    CONSTRAINT [PK_SBRM_STEP_LOG] PRIMARY KEY ([RPT_SEQ])
+);
+```

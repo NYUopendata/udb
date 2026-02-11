@@ -1,0 +1,54 @@
+# SYS_B_FUNCTION
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_FUNCTION {
+        int RPT_SEQ PK
+        varchar_12 FUNCTION_KEY "NOT NULL"
+        int FUNCTION_SERIAL_KEY "NOT NULL"
+        varchar_40 FUNCTION_ID "NOT NULL"
+        varchar_80 FUNCTION_NAME
+        varchar_100 FUNCTION_DESC
+        varchar_12 FUNCTION_TYPE
+        varchar_12 ROOT_TYPE
+        varchar_12 FATHER_FUNCTION_KEY
+        int SEQUENCE
+        varchar_1 SUB_ITEM
+        varchar_200 ACTION
+        varchar_200 CONTROLLER
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_FUNCTION] (
+    [RPT_SEQ] INT NOT NULL,
+    [FUNCTION_KEY] VARCHAR(12) NOT NULL,
+    [FUNCTION_SERIAL_KEY] INT NOT NULL,
+    [FUNCTION_ID] VARCHAR(40) NOT NULL,
+    [FUNCTION_NAME] VARCHAR(80),
+    [FUNCTION_DESC] VARCHAR(100),
+    [FUNCTION_TYPE] VARCHAR(12),
+    [ROOT_TYPE] VARCHAR(12),
+    [FATHER_FUNCTION_KEY] VARCHAR(12),
+    [SEQUENCE] INT,
+    [SUB_ITEM] VARCHAR(1),
+    [ACTION] VARCHAR(200),
+    [CONTROLLER] VARCHAR(200),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_B_FUNCTION] PRIMARY KEY ([RPT_SEQ])
+);
+```

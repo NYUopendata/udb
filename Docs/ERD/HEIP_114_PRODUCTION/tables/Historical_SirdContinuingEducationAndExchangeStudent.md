@@ -1,0 +1,49 @@
+# HISTORICAL_SIRDCONTINUINGEDUCATIONANDEXCHANGESTUDENT
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    HISTORICAL_SIRDCONTINUINGEDUCATIONANDEXCHANGESTUDENT {
+        int YEAR
+        nvarchar_2 SEMESTER
+        varchar_4 UNIVERSITY_KIND
+        varchar_8 UNIVERSITY_TYPE
+        nvarchar_4 UNIVERSITY_ID
+        nvarchar_200 UNIVERSITY_NAME
+        nvarchar_12 ISCED_ID
+        nvarchar_200 ISCED_NAME
+        nvarchar_12 SYSTEM_NAME
+        nvarchar_200 AREA
+        nvarchar_200 CNAME
+        nvarchar_200 ENAME
+        nvarchar_6 GENDER_COUNT
+        int MALE
+        int FEMALE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[HISTORICAL_SIRDCONTINUINGEDUCATIONANDEXCHANGESTUDENT] (
+    [YEAR] INT,
+    [SEMESTER] NVARCHAR(2),
+    [UNIVERSITY_KIND] VARCHAR(4),
+    [UNIVERSITY_TYPE] VARCHAR(8),
+    [UNIVERSITY_ID] NVARCHAR(4),
+    [UNIVERSITY_NAME] NVARCHAR(200),
+    [ISCED_ID] NVARCHAR(12),
+    [ISCED_NAME] NVARCHAR(200),
+    [SYSTEM_NAME] NVARCHAR(12),
+    [AREA] NVARCHAR(200),
+    [CNAME] NVARCHAR(200),
+    [ENAME] NVARCHAR(200),
+    [GENDER_COUNT] NVARCHAR(6),
+    [MALE] INT,
+    [FEMALE] INT
+);
+```

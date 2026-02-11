@@ -1,0 +1,72 @@
+# SYS_RPT_RESEARCH20
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_RESEARCH20 {
+        varchar_12 RPT_KEY PK
+        int RPT_SERIAL_KEY PK
+        varchar_12 RPT_MST_KEY PK
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+        nvarchar_150 NAME
+        nvarchar_20 UNICODE "NOT NULL"
+        nvarchar_19 B_DATE "NOT NULL"
+        int T1_COUNT "NOT NULL"
+        int T2_COUNT "NOT NULL"
+        int T3_COUNT "NOT NULL"
+        int S1_COUNT "NOT NULL"
+        int S3_COUNT "NOT NULL"
+        int S3 "NOT NULL"
+        int OTHER_COUNT "NOT NULL"
+        int A1 "NOT NULL"
+        int A2 "NOT NULL"
+        int A3 "NOT NULL"
+        int A4 "NOT NULL"
+        int A5 "NOT NULL"
+        varchar_1 YN_UNIT "NOT NULL"
+        varchar_19 UNIT_B_DATE "NOT NULL"
+        varchar_19 UNIT_E_DATE "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_RESEARCH20] (
+    [RPT_KEY] VARCHAR(12) NOT NULL,
+    [RPT_SERIAL_KEY] INT NOT NULL,
+    [RPT_MST_KEY] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [NAME] NVARCHAR(150),
+    [UNICODE] NVARCHAR(20) NOT NULL,
+    [B_DATE] NVARCHAR(19) NOT NULL,
+    [T1_COUNT] INT NOT NULL,
+    [T2_COUNT] INT NOT NULL,
+    [T3_COUNT] INT NOT NULL,
+    [S1_COUNT] INT NOT NULL,
+    [S3_COUNT] INT NOT NULL,
+    [S3] INT NOT NULL,
+    [OTHER_COUNT] INT NOT NULL,
+    [A1] INT NOT NULL,
+    [A2] INT NOT NULL,
+    [A3] INT NOT NULL,
+    [A4] INT NOT NULL,
+    [A5] INT NOT NULL,
+    [YN_UNIT] VARCHAR(1) NOT NULL,
+    [UNIT_B_DATE] VARCHAR(19) NOT NULL,
+    [UNIT_E_DATE] VARCHAR(19) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_RESEARCH20] PRIMARY KEY ([RPT_KEY], [RPT_SERIAL_KEY], [RPT_MST_KEY])
+);
+```

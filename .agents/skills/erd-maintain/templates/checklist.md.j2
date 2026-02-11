@@ -1,0 +1,46 @@
+# Table Usage Checklist
+
+> Generated: {{ generated_at }}
+
+## Summary
+
+| Status | Count | Description |
+|--------|-------|-------------|
+| ✅ IN_USE | {{ in_use_count }} | DB 存在且程式碼有引用 |
+| ⚠️ UNUSED | {{ unused_count }} | DB 存在但程式碼無引用（候選移除） |
+| ❓ CODE_ONLY | {{ code_only_count }} | 程式碼引用但 DB 無此表 |
+| **Total** | **{{ total }}** | |
+
+## Detail
+
+| Status | Table | DB Type | Ref Count | Referenced By Projects | Patterns |
+|--------|-------|---------|-----------|------------------------|----------|
+{%- for row in rows %}
+| {% if row.status == 'IN_USE' %}✅{% elif row.status == 'UNUSED' %}⚠️{% else %}❓{% endif %} {{ row.status }} | {{ row.name }} | {{ row.db_type if row.db_exists else '-' }} | {{ row.ref_count }} | {{ row.projects }} | {{ row.patterns }} |
+{%- endfor %}
+
+---
+
+## DBA Action Guide
+
+### UNUSED Tables (⚠️)
+
+以下表在資料庫中存在，但程式碼中未發現任何引用。
+請 DBA 確認是否可安全移除，或標記為保留（可能被外部系統使用）。
+
+{%- for row in rows %}
+{%- if row.status == 'UNUSED' %}
+- [ ] `{{ row.name }}` ({{ row.db_type }})
+{%- endif %}
+{%- endfor %}
+
+### CODE_ONLY Tables (❓)
+
+以下表在程式碼中被引用，但資料庫中不存在。
+可能原因：跨資料庫引用、拼字錯誤、已移除但程式碼未清理。
+
+{%- for row in rows %}
+{%- if row.status == 'CODE_ONLY' %}
+- [ ] `{{ row.name }}` — Referenced by: {{ row.projects }}
+{%- endif %}
+{%- endfor %}

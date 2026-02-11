@@ -1,0 +1,58 @@
+# SYS_RPT_RESEARCH15
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_RESEARCH15 {
+        varchar_12 RPT_KEY PK
+        int RPT_SERIAL_KEY PK
+        varchar_12 RPT_MST_KEY PK
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+        varchar_12 DEPARTMENT_ID
+        varchar_200 DEPARTMENT_NAME
+        nvarchar_200 TEACHER_NAME
+        nvarchar_800 BOOK_NAME
+        varchar_12 BOOK_KIND
+        varchar_12 LANGUAGE
+        varchar_19 PUBLISH_DATE
+        varchar_200 PRESS_NAME
+        nvarchar_1 HAVE_ISBN
+        varchar_1 IS_AUTHOR
+        varchar_1 IS_EXAMINE
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_RESEARCH15] (
+    [RPT_KEY] VARCHAR(12) NOT NULL,
+    [RPT_SERIAL_KEY] INT NOT NULL,
+    [RPT_MST_KEY] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [DEPARTMENT_ID] VARCHAR(12),
+    [DEPARTMENT_NAME] VARCHAR(200),
+    [TEACHER_NAME] NVARCHAR(200),
+    [BOOK_NAME] NVARCHAR(800),
+    [BOOK_KIND] VARCHAR(12),
+    [LANGUAGE] VARCHAR(12),
+    [PUBLISH_DATE] VARCHAR(19),
+    [PRESS_NAME] VARCHAR(200),
+    [HAVE_ISBN] NVARCHAR(1),
+    [IS_AUTHOR] VARCHAR(1),
+    [IS_EXAMINE] VARCHAR(1),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_RESEARCH15] PRIMARY KEY ([RPT_KEY], [RPT_SERIAL_KEY], [RPT_MST_KEY])
+);
+```

@@ -1,0 +1,51 @@
+# SYS_SYSTEM_DETNAME
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_SYSTEM_DETNAME {
+        varchar_12 SYSTEM_DET_KEY "NOT NULL"
+        int SYSTEM_DET_SERIAL_KEY "NOT NULL"
+        varchar_12 SCHOOL_SYSTEM "NOT NULL"
+        varchar_40 SYSTEM_NAME "NOT NULL"
+        varchar_40 HEIP_EDU_SYSTEM
+        varchar_40 HEIP_EDU_SYSTEM_NAME
+        varchar_12 SYSTEM_TYPE "NOT NULL"
+        varchar_12 DATA_ID "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        varchar_50 UNIVERSITY_TYPE
+        char_1 DNS
+        char_1 LV
+        char_4 BASE_DATA_CODE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_SYSTEM_DETNAME] (
+    [SYSTEM_DET_KEY] VARCHAR(12) NOT NULL,
+    [SYSTEM_DET_SERIAL_KEY] INT NOT NULL,
+    [SCHOOL_SYSTEM] VARCHAR(12) NOT NULL,
+    [SYSTEM_NAME] VARCHAR(40) NOT NULL,
+    [HEIP_EDU_SYSTEM] VARCHAR(40),
+    [HEIP_EDU_SYSTEM_NAME] VARCHAR(40),
+    [SYSTEM_TYPE] VARCHAR(12) NOT NULL,
+    [DATA_ID] VARCHAR(12) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [UNIVERSITY_TYPE] VARCHAR(50),
+    [DNS] CHAR(1),
+    [LV] CHAR(1),
+    [BASE_DATA_CODE] CHAR(4)
+);
+```

@@ -1,0 +1,47 @@
+# 「TOOL」 更改VIEW ACTIVE
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    「TOOL」 更改VIEW ACTIVE {
+        int YEAR "NOT NULL"
+        nvarchar_12 UNIVERSITY_ID "NOT NULL"
+        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
+        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
+        varchar_800 BUILD_TYPE_NAME "NOT NULL"
+        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
+        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
+        varchar_20 AUDIT_RANGE "NOT NULL"
+        int STAT1_COUNT
+        varchar_400 FACTOR
+        varchar_400 RESULT
+        varchar_1 ACTIVE "NOT NULL"
+        int SORTING_CODE "NOT NULL"
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[「TOOL」 更改VIEW ACTIVE] (
+    [YEAR] INT NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
+    [AUDIT_RANGE] VARCHAR(20) NOT NULL,
+    [STAT1_COUNT] INT,
+    [FACTOR] VARCHAR(400),
+    [RESULT] VARCHAR(400),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [SORTING_CODE] INT NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
+);
+```

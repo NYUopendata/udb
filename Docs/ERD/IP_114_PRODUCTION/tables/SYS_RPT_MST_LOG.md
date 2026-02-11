@@ -1,0 +1,42 @@
+# SYS_RPT_MST_LOG
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_MST_LOG {
+        varchar_12 RPT_MST_KEY PK
+        int RPT_MST_SERIAL_KEY PK
+        int YEAR "NOT NULL"
+        int SEMESTER "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_10 TRX_MODE
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        varchar_15 LOCAL_HOST_IP "NOT NULL"
+        varchar_100 LOCAL_HOST_NAME "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_MST_LOG] (
+    [RPT_MST_KEY] VARCHAR(12) NOT NULL,
+    [RPT_MST_SERIAL_KEY] INT NOT NULL,
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_MODE] VARCHAR(10),
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [LOCAL_HOST_IP] VARCHAR(15) NOT NULL,
+    [LOCAL_HOST_NAME] VARCHAR(100) NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_MST_LOG] PRIMARY KEY ([RPT_MST_KEY], [RPT_MST_SERIAL_KEY])
+);
+```

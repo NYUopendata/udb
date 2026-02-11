@@ -1,0 +1,40 @@
+# SYS_PAPER_ERROR_LIST
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_PAPER_ERROR_LIST {
+        nvarchar_12 ERROR_KEY PK
+        int ERROR_SERIAL_KEY PK
+        nvarchar_50 UNIVERSITY_KEY
+        nvarchar_12 ERROR_KIND
+        nvarchar_12 ERROR_ID
+        nvarchar_200 COMMENT
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_PAPER_ERROR_LIST] (
+    [ERROR_KEY] NVARCHAR(12) NOT NULL,
+    [ERROR_SERIAL_KEY] INT NOT NULL,
+    [UNIVERSITY_KEY] NVARCHAR(50),
+    [ERROR_KIND] NVARCHAR(12),
+    [ERROR_ID] NVARCHAR(12),
+    [COMMENT] NVARCHAR(200),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_PAPER_ERROR_LIST] PRIMARY KEY ([ERROR_KEY], [ERROR_SERIAL_KEY])
+);
+```

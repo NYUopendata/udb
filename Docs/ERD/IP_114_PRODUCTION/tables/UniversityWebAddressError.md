@@ -1,0 +1,35 @@
+# UNIVERSITYWEBADDRESSERROR
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    UNIVERSITYWEBADDRESSERROR {
+        int Id "NOT NULL"
+        nvarchar_50 UniversityId "NOT NULL"
+        nvarchar_150 UniversityName "NOT NULL"
+        nvarchar_250 WebAddress "NOT NULL"
+        nvarchar_50 IsAccess "NOT NULL"
+        int year
+        nvarchar_10 datasource
+        nvarchar_50 reason
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[UNIVERSITYWEBADDRESSERROR] (
+    [Id] INT NOT NULL,
+    [UniversityId] NVARCHAR(50) NOT NULL,
+    [UniversityName] NVARCHAR(150) NOT NULL,
+    [WebAddress] NVARCHAR(250) NOT NULL,
+    [IsAccess] NVARCHAR(50) NOT NULL,
+    [year] INT,
+    [datasource] NVARCHAR(10),
+    [reason] NVARCHAR(50)
+);
+```

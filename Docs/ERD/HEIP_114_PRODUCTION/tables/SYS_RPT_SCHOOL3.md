@@ -1,0 +1,52 @@
+# SYS_RPT_SCHOOL3
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_SCHOOL3 {
+        varchar_12 RPT_KEY PK
+        int RPT_SERIAL_KEY PK
+        varchar_12 RPT_MST_KEY PK
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+        varchar_12 COUNTY
+        varchar_12 DORMITORY_KIND
+        varchar_200 DORMITORY_NAME
+        decimal_10_2 DORMITORY_AREA
+        varchar_100 GENDER
+        int COUNT
+        decimal_13_2 MAX_OUTLAYS
+        decimal_13_2 MIN_OUTLAYS
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_SCHOOL3] (
+    [RPT_KEY] VARCHAR(12) NOT NULL,
+    [RPT_SERIAL_KEY] INT NOT NULL,
+    [RPT_MST_KEY] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [COUNTY] VARCHAR(12),
+    [DORMITORY_KIND] VARCHAR(12),
+    [DORMITORY_NAME] VARCHAR(200),
+    [DORMITORY_AREA] DECIMAL(10, 2),
+    [GENDER] VARCHAR(100),
+    [COUNT] INT,
+    [MAX_OUTLAYS] DECIMAL(13, 2),
+    [MIN_OUTLAYS] DECIMAL(13, 2),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_SCHOOL3] PRIMARY KEY ([RPT_KEY], [RPT_SERIAL_KEY], [RPT_MST_KEY])
+);
+```

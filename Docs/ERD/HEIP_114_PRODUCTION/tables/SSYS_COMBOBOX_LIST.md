@@ -1,0 +1,44 @@
+# SSYS_COMBOBOX_LIST
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SSYS_COMBOBOX_LIST {
+        varchar_12 COMBOBOX_KEY PK
+        int COMBOBOX_SERIAL_KEY "NOT NULL"
+        varchar_40 DATA_TYPE "NOT NULL"
+        varchar_80 DATA_ID "NOT NULL"
+        varchar_800 DATA_NAME "NOT NULL"
+        int SORTING_CODE
+        varchar_1 DEFAULT_VALUE
+        varchar_80 RESERVE
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SSYS_COMBOBOX_LIST] (
+    [COMBOBOX_KEY] VARCHAR(12) NOT NULL,
+    [COMBOBOX_SERIAL_KEY] INT NOT NULL,
+    [DATA_TYPE] VARCHAR(40) NOT NULL,
+    [DATA_ID] VARCHAR(80) NOT NULL,
+    [DATA_NAME] VARCHAR(800) NOT NULL,
+    [SORTING_CODE] INT,
+    [DEFAULT_VALUE] VARCHAR(1),
+    [RESERVE] VARCHAR(80),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SSYS_COMBOBOX_LIST] PRIMARY KEY ([COMBOBOX_KEY])
+);
+```

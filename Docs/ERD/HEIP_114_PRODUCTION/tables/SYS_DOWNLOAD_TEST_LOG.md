@@ -1,0 +1,46 @@
+# SYS_DOWNLOAD_TEST_LOG
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_DOWNLOAD_TEST_LOG {
+        varchar_12 DOWNLOAD_LOG_KEY PK
+        int DOWNLOAD_LOG_SERIAL_KEY PK
+        varchar_40 USER_ID
+        varchar_40 IP_ADR
+        varchar_12 ACTION
+        varchar_1 ACTIVE
+        varchar_19 TRX_DATE "NOT NULL"
+        varchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        nvarchar_12 SYSTEM_NAME
+        varchar_400 EVENT_NAME
+        varchar_50 EVENT_ID
+        varchar_150 HOST_IP
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_DOWNLOAD_TEST_LOG] (
+    [DOWNLOAD_LOG_KEY] VARCHAR(12) NOT NULL,
+    [DOWNLOAD_LOG_SERIAL_KEY] INT NOT NULL,
+    [USER_ID] VARCHAR(40),
+    [IP_ADR] VARCHAR(40),
+    [ACTION] VARCHAR(12),
+    [ACTIVE] VARCHAR(1),
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [SYSTEM_NAME] NVARCHAR(12),
+    [EVENT_NAME] VARCHAR(400),
+    [EVENT_ID] VARCHAR(50),
+    [HOST_IP] VARCHAR(150),
+    CONSTRAINT [PK_SYS_DOWNLOAD_TEST_LOG] PRIMARY KEY ([DOWNLOAD_LOG_KEY], [DOWNLOAD_LOG_SERIAL_KEY])
+);
+```

@@ -1,0 +1,78 @@
+# SYS_RPT_S2_SUM_VIEW
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_S2_SUM_VIEW {
+        varchar_12 S2_SUM_VIEW_KEY PK
+        int YEAR
+        int SEMESTER
+        varchar_12 UNIVERSITY_ID "NOT NULL"
+        varchar_12 UKIND "NOT NULL"
+        varchar_12 UTYPE "NOT NULL"
+        varchar_12 DISCIPLINE_ID "NOT NULL"
+        varchar_12 CLASS_ID "NOT NULL"
+        varchar_12 DEPARTMENT_ID "NOT NULL"
+        int GRADE "NOT NULL"
+        varchar_12 DEP_DET_TYPE "NOT NULL"
+        varchar_12 HEIP_EDU_SYSTEM "NOT NULL"
+        varchar_100 HEIP_EDU_SYSTEM_NAME "NOT NULL"
+        varchar_12 D_1_COUNT "NOT NULL"
+        varchar_100 D_2_COUNT "NOT NULL"
+        varchar_300 D_3_COUNT "NOT NULL"
+        varchar_300 D_4_COUNT "NOT NULL"
+        varchar_300 D_5_COUNT "NOT NULL"
+        varchar_100 D_6_COUNT "NOT NULL"
+        int D_7_COUNT "NOT NULL"
+        int D_8_COUNT "NOT NULL"
+        int D_9_COUNT "NOT NULL"
+        int D_10_COUNT "NOT NULL"
+        int D_11_COUNT "NOT NULL"
+        int D_12_COUNT "NOT NULL"
+        int D_13_COUNT "NOT NULL"
+        int D_14_COUNT "NOT NULL"
+        int D_15_COUNT "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_S2_SUM_VIEW] (
+    [S2_SUM_VIEW_KEY] VARCHAR(12) NOT NULL,
+    [YEAR] INT,
+    [SEMESTER] INT,
+    [UNIVERSITY_ID] VARCHAR(12) NOT NULL,
+    [UKIND] VARCHAR(12) NOT NULL,
+    [UTYPE] VARCHAR(12) NOT NULL,
+    [DISCIPLINE_ID] VARCHAR(12) NOT NULL,
+    [CLASS_ID] VARCHAR(12) NOT NULL,
+    [DEPARTMENT_ID] VARCHAR(12) NOT NULL,
+    [GRADE] INT NOT NULL,
+    [DEP_DET_TYPE] VARCHAR(12) NOT NULL,
+    [HEIP_EDU_SYSTEM] VARCHAR(12) NOT NULL,
+    [HEIP_EDU_SYSTEM_NAME] VARCHAR(100) NOT NULL,
+    [D_1_COUNT] VARCHAR(12) NOT NULL,
+    [D_2_COUNT] VARCHAR(100) NOT NULL,
+    [D_3_COUNT] VARCHAR(300) NOT NULL,
+    [D_4_COUNT] VARCHAR(300) NOT NULL,
+    [D_5_COUNT] VARCHAR(300) NOT NULL,
+    [D_6_COUNT] VARCHAR(100) NOT NULL,
+    [D_7_COUNT] INT NOT NULL,
+    [D_8_COUNT] INT NOT NULL,
+    [D_9_COUNT] INT NOT NULL,
+    [D_10_COUNT] INT NOT NULL,
+    [D_11_COUNT] INT NOT NULL,
+    [D_12_COUNT] INT NOT NULL,
+    [D_13_COUNT] INT NOT NULL,
+    [D_14_COUNT] INT NOT NULL,
+    [D_15_COUNT] INT NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_S2_SUM_VIEW] PRIMARY KEY ([S2_SUM_VIEW_KEY])
+);
+```

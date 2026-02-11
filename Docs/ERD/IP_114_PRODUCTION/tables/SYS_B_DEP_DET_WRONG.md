@@ -1,0 +1,70 @@
+# SYS_B_DEP_DET_WRONG
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_DEP_DET_WRONG {
+        nvarchar_12 DET_WRONG_KEY PK
+        int DET_WRONG_SERIAL_KEY PK
+        nvarchar_12 DATA_SOURCE "NOT NULL"
+        nvarchar_12 CUSTOMIEZ_UNIVERSITY_ID "NOT NULL"
+        nvarchar_12 CUSTOMIEZ_COLLEGE_ID "NOT NULL"
+        nvarchar_12 CUSTOMIEZ_DEPARTMENT_ID "NOT NULL"
+        nvarchar_12 DEP_DET_ID "NOT NULL"
+        nvarchar_100 DEP_CLASS_NAME
+        nvarchar_100 DEP_DET_NAME
+        nvarchar_12 STATUS
+        nvarchar_12 DEGREE
+        int TOTAL_CLASS
+        numeric_18_0 MAX_REQUIRED_CREDIT
+        numeric_18_0 REQUIRED_CREDIT
+        numeric_18_0 MAX_REQUIRED_YEAR
+        numeric_18_0 REQUIRED_YEAR
+        nvarchar_100 COMMENT
+        nvarchar_100 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        int RPT_SEQ PK
+        nvarchar_150 UniversityName
+        nvarchar_150 CollegeName
+        nvarchar_150 DepartmentName
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_DEP_DET_WRONG] (
+    [DET_WRONG_KEY] NVARCHAR(12) NOT NULL,
+    [DET_WRONG_SERIAL_KEY] INT NOT NULL,
+    [DATA_SOURCE] NVARCHAR(12) NOT NULL,
+    [CUSTOMIEZ_UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [CUSTOMIEZ_COLLEGE_ID] NVARCHAR(12) NOT NULL,
+    [CUSTOMIEZ_DEPARTMENT_ID] NVARCHAR(12) NOT NULL,
+    [DEP_DET_ID] NVARCHAR(12) NOT NULL,
+    [DEP_CLASS_NAME] NVARCHAR(100),
+    [DEP_DET_NAME] NVARCHAR(100),
+    [STATUS] NVARCHAR(12),
+    [DEGREE] NVARCHAR(12),
+    [TOTAL_CLASS] INT,
+    [MAX_REQUIRED_CREDIT] NUMERIC(18, 0),
+    [REQUIRED_CREDIT] NUMERIC(18, 0),
+    [MAX_REQUIRED_YEAR] NUMERIC(18, 0),
+    [REQUIRED_YEAR] NUMERIC(18, 0),
+    [COMMENT] NVARCHAR(100),
+    [ACTIVE] NVARCHAR(100) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [RPT_SEQ] INT NOT NULL,
+    [UniversityName] NVARCHAR(150),
+    [CollegeName] NVARCHAR(150),
+    [DepartmentName] NVARCHAR(150),
+    CONSTRAINT [PK_SYS_B_DEP_DET_WRONG] PRIMARY KEY ([RPT_SEQ], [DET_WRONG_KEY], [DET_WRONG_SERIAL_KEY])
+);
+```

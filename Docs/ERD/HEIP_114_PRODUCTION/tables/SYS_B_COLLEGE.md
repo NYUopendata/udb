@@ -1,0 +1,42 @@
+# SYS_B_COLLEGE
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_COLLEGE {
+        nvarchar_12 COLLEGE_KEY PK
+        int COLLEGE_SERIAL_KEY PK
+        nvarchar_12 UNIVERSITY_ID "NOT NULL"
+        nvarchar_80 COLLEGE_ID "NOT NULL"
+        nvarchar_40 COLLEGE_NAME
+        nvarchar_100 PHONE
+        nvarchar_100 WEB_ADDRESS
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_COLLEGE] (
+    [COLLEGE_KEY] NVARCHAR(12) NOT NULL,
+    [COLLEGE_SERIAL_KEY] INT NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [COLLEGE_ID] NVARCHAR(80) NOT NULL,
+    [COLLEGE_NAME] NVARCHAR(40),
+    [PHONE] NVARCHAR(100),
+    [WEB_ADDRESS] NVARCHAR(100),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_B_COLLEGE] PRIMARY KEY ([COLLEGE_KEY], [COLLEGE_SERIAL_KEY])
+);
+```

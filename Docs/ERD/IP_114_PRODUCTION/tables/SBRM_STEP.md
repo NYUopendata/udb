@@ -1,0 +1,48 @@
+# SBRM_STEP
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SBRM_STEP {
+        int RPT_SEQ PK
+        nvarchar_12 STEP_KEY "NOT NULL"
+        int STEP_SERIAL_KEY "NOT NULL"
+        nvarchar_50 STEP_ID "NOT NULL"
+        nvarchar_50 STEP_NAME "NOT NULL"
+        nvarchar_20 STEP_TYPE "NOT NULL"
+        nvarchar_80 STEP_DESC "NOT NULL"
+        nvarchar_50 CONTROLLER "NOT NULL"
+        nvarchar_50 ACTION "NOT NULL"
+        nvarchar_200 COMMENT
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SBRM_STEP] (
+    [RPT_SEQ] INT NOT NULL,
+    [STEP_KEY] NVARCHAR(12) NOT NULL,
+    [STEP_SERIAL_KEY] INT NOT NULL,
+    [STEP_ID] NVARCHAR(50) NOT NULL,
+    [STEP_NAME] NVARCHAR(50) NOT NULL,
+    [STEP_TYPE] NVARCHAR(20) NOT NULL,
+    [STEP_DESC] NVARCHAR(80) NOT NULL,
+    [CONTROLLER] NVARCHAR(50) NOT NULL,
+    [ACTION] NVARCHAR(50) NOT NULL,
+    [COMMENT] NVARCHAR(200),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SBRM_STEP] PRIMARY KEY ([RPT_SEQ])
+);
+```

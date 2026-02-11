@@ -1,0 +1,47 @@
+# OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW {
+        int YEAR "NOT NULL"
+        int SEMESTER "NOT NULL"
+        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
+        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
+        varchar_800 BUILD_TYPE_NAME "NOT NULL"
+        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
+        nvarchar_12 UNIVERSITY_ID "NOT NULL"
+        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
+        decimal_38_2 Prof
+        decimal_38_2 Associate_Prof
+        decimal_38_2 Assistant_Prof
+        decimal_38_2 Lecturer
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+        varchar_1 ACTIVE "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[OPENDATA_T_SIRD_UNIVERSITY_BASIC_TEACH_HOURS_REPORT_VIEW] (
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
+    [Prof] DECIMAL(38, 2),
+    [Associate_Prof] DECIMAL(38, 2),
+    [Assistant_Prof] DECIMAL(38, 2),
+    [Lecturer] DECIMAL(38, 2),
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL
+);
+```

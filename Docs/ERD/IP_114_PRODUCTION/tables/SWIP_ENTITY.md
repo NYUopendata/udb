@@ -1,0 +1,52 @@
+# SWIP_ENTITY
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SWIP_ENTITY {
+        int RPT_SEQ PK
+        nvarchar_12 ENTITY_KEY "NOT NULL"
+        int ENTITY_SERIAL_KEY "NOT NULL"
+        nvarchar_40 ENTITY_ID
+        nvarchar_50 ENTITY_NAME
+        nvarchar_20 ENTITY_STATUS "NOT NULL"
+        nvarchar_20 ENTITY_TYPE "NOT NULL"
+        nvarchar_12 FLOW_KEY
+        int FLOW_SERIAL_KEY
+        nvarchar_12 WORK_KEY
+        nvarchar_12 STEP_KEY
+        nvarchar_200 COMMENT
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SWIP_ENTITY] (
+    [RPT_SEQ] INT NOT NULL,
+    [ENTITY_KEY] NVARCHAR(12) NOT NULL,
+    [ENTITY_SERIAL_KEY] INT NOT NULL,
+    [ENTITY_ID] NVARCHAR(40),
+    [ENTITY_NAME] NVARCHAR(50),
+    [ENTITY_STATUS] NVARCHAR(20) NOT NULL,
+    [ENTITY_TYPE] NVARCHAR(20) NOT NULL,
+    [FLOW_KEY] NVARCHAR(12),
+    [FLOW_SERIAL_KEY] INT,
+    [WORK_KEY] NVARCHAR(12),
+    [STEP_KEY] NVARCHAR(12),
+    [COMMENT] NVARCHAR(200),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SWIP_ENTITY] PRIMARY KEY ([RPT_SEQ])
+);
+```

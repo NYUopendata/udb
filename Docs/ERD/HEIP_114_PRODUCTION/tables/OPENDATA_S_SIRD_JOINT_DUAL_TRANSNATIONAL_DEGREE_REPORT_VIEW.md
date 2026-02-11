@@ -1,0 +1,51 @@
+# OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW {
+        int YEAR "NOT NULL"
+        nvarchar_12 UNIVERSITY_ID "NOT NULL"
+        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
+        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
+        varchar_800 BUILD_TYPE_NAME "NOT NULL"
+        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
+        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
+        varchar_3 AREA_ID "NOT NULL"
+        varchar_12 AREA "NOT NULL"
+        varchar_12 NATION_ID "NOT NULL"
+        varchar_100 NATION_CHT_NAME "NOT NULL"
+        varchar_30 PartnerUiveristyCount
+        int JointDualDegreeCount
+        varchar_30 AcademicExchangeCount
+        varchar_1 ACTIVE "NOT NULL"
+        varchar_12 UNIVERSITY_KEY "NOT NULL"
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[OPENDATA_S_SIRD_JOINT_DUAL_TRANSNATIONAL_DEGREE_REPORT_VIEW] (
+    [YEAR] INT NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
+    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
+    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
+    [AREA_ID] VARCHAR(3) NOT NULL,
+    [AREA] VARCHAR(12) NOT NULL,
+    [NATION_ID] VARCHAR(12) NOT NULL,
+    [NATION_CHT_NAME] VARCHAR(100) NOT NULL,
+    [PartnerUiveristyCount] VARCHAR(30),
+    [JointDualDegreeCount] INT,
+    [AcademicExchangeCount] VARCHAR(30),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
+);
+```

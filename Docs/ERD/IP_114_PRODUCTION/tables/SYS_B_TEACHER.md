@@ -1,0 +1,82 @@
+# SYS_B_TEACHER
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:25:32
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_TEACHER {
+        nvarchar_12 TEACHER_KEY "NOT NULL"
+        int TEACHER_SERIAL_KEY "NOT NULL"
+        nvarchar_12 RPT_MST_KEY "NOT NULL"
+        nvarchar_200 CUSTOMIEZ_TEACHER_ID
+        nvarchar_12 TEACHER_TYPE "NOT NULL"
+        nvarchar_80 TEACHER_NAME "NOT NULL"
+        nvarchar_40 JOB_TITLE
+        nvarchar_40 RANK
+        nvarchar_100 ORGAN
+        nvarchar_450 EXPERTISE
+        nvarchar_200 EDUCATION_SCHOOL
+        nvarchar_200 EDUCATION_DEPARTMENT
+        nvarchar_250 EDUCATION_RANK
+        nvarchar_100 OFFICE
+        nvarchar_6 AREA_PHONE_NUMBER
+        nvarchar_100 PHONE
+        nvarchar_100 EXTENSION
+        nvarchar_6 AREA_FAX_NUMBER
+        nvarchar_100 FAX
+        nvarchar_100 EMAIL
+        nvarchar_100 TRANSFER
+        nvarchar_10 IMPORT_TYPE
+        nvarchar_1 ACTIVE "NOT NULL"
+        nvarchar_19 TRX_DATE "NOT NULL"
+        nvarchar_12 TRX_USER_KEY "NOT NULL"
+        int TRX_USER_SERIAL_KEY "NOT NULL"
+        int RPT_SEQ PK
+        nvarchar_12 GENDER
+        nvarchar_20 EMPLOYED_STATE
+        nvarchar_1 IS_AGENT
+        nvarchar_80 AGENT_NAME
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_TEACHER] (
+    [TEACHER_KEY] NVARCHAR(12) NOT NULL,
+    [TEACHER_SERIAL_KEY] INT NOT NULL,
+    [RPT_MST_KEY] NVARCHAR(12) NOT NULL,
+    [CUSTOMIEZ_TEACHER_ID] NVARCHAR(200),
+    [TEACHER_TYPE] NVARCHAR(12) NOT NULL,
+    [TEACHER_NAME] NVARCHAR(80) NOT NULL,
+    [JOB_TITLE] NVARCHAR(40),
+    [RANK] NVARCHAR(40),
+    [ORGAN] NVARCHAR(100),
+    [EXPERTISE] NVARCHAR(450),
+    [EDUCATION_SCHOOL] NVARCHAR(200),
+    [EDUCATION_DEPARTMENT] NVARCHAR(200),
+    [EDUCATION_RANK] NVARCHAR(250),
+    [OFFICE] NVARCHAR(100),
+    [AREA_PHONE_NUMBER] NVARCHAR(6),
+    [PHONE] NVARCHAR(100),
+    [EXTENSION] NVARCHAR(100),
+    [AREA_FAX_NUMBER] NVARCHAR(6),
+    [FAX] NVARCHAR(100),
+    [EMAIL] NVARCHAR(100),
+    [TRANSFER] NVARCHAR(100),
+    [IMPORT_TYPE] NVARCHAR(10),
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [RPT_SEQ] INT NOT NULL,
+    [GENDER] NVARCHAR(12),
+    [EMPLOYED_STATE] NVARCHAR(20),
+    [IS_AGENT] NVARCHAR(1),
+    [AGENT_NAME] NVARCHAR(80),
+    CONSTRAINT [PK_SYS_B_TEACHER] PRIMARY KEY ([RPT_SEQ])
+);
+```

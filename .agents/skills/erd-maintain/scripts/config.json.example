@@ -1,0 +1,46 @@
+{
+  "_comment": "erd-maintain 連線與掃描設定。複製此檔為 config.json 並填入實際值。config.json 已列入 .gitignore，禁止提交至版控。",
+
+  "databases": [
+    {
+      "name": "database1",
+      "host": "localhost",
+      "port": 1433,
+      "user": "sa",
+      "password": "your_password_here"
+    },
+    {
+      "name": "database2",
+      "host": "localhost",
+      "port": 1433,
+      "user": "sa",
+      "password": "your_password_here"
+    }
+  ],
+
+  "scan": {
+    "projects": [
+      "ImportExcel",
+      "OpenInfo",
+      "IP_Web.Domain.Common",
+      "IP_Web.Domain.Evaluation",
+      "IP_Web.Domain.Finance",
+      "IP_Web.Domain.ReportBase",
+      "IP_Web.Domain.ReportVerification",
+      "IP_Web.Domain.Research",
+      "IP_Web.Domain.School",
+      "IP_Web.Domain.Student",
+      "IP_Web.Domain.Teacher",
+      "IP_Web.Domain.System"
+    ]
+  },
+
+  "filter": {
+    "exclude_log_tables": true,
+    "exclude_view_tables": true
+  },
+
+  "output": {
+    "dir": "Docs/ERD"
+  }
+}

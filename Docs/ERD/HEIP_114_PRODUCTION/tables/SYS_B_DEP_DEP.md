@@ -1,0 +1,30 @@
+# SYS_B_DEP_DEP
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-11T10:28:51
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_DEP_DEP {
+        nvarchar_12 DEP_DET_KEY PK
+        int DEP_DET_SERIAL_KEY PK
+        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
+        nvarchar_12 DEPARTMENT_KEY "NOT NULL"
+        nvarchar_100 DEP_NAME
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_DEP_DEP] (
+    [DEP_DET_KEY] NVARCHAR(12) NOT NULL,
+    [DEP_DET_SERIAL_KEY] INT NOT NULL,
+    [UNIVERSITY_KEY] NVARCHAR(12) NOT NULL,
+    [DEPARTMENT_KEY] NVARCHAR(12) NOT NULL,
+    [DEP_NAME] NVARCHAR(100),
+    CONSTRAINT [PK_SYS_B_DEP_DEP] PRIMARY KEY ([DEP_DET_KEY], [DEP_DET_SERIAL_KEY])
+);
+```
