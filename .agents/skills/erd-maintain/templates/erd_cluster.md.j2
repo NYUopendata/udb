@@ -19,7 +19,13 @@ erDiagram
     }
 {% endfor %}
 {%- for rel in relationships %}
-    {{ rel.parent_table }} {{ mermaid_rel_symbol(rel.type) }} {{ rel.child_table }} : "{{ rel.child_column }}"
+{%- set left_table = rel.parent_table -%}
+{%- set right_table = rel.child_table -%}
+{%- if rel.type == 'inferred_uk' -%}
+{%- set left_table = rel.child_table -%}
+{%- set right_table = rel.parent_table -%}
+{%- endif -%}
+    {{ left_table }} {{ mermaid_rel_symbol(rel.type) }} {{ right_table }} : "{{ rel.child_column }}"
 {%- endfor %}
 ```
 
