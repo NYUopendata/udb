@@ -1,7 +1,7 @@
 # ULIST_UNIVERSITY_STAT
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T17:57:37
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 

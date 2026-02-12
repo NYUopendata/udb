@@ -1,7 +1,7 @@
 # SSYS_COMBOBOX_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T17:57:37
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
