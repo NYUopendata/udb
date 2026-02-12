@@ -155,6 +155,7 @@ def _render_schema_file(
         )
 
     schema_name = info.get("schema", "dbo")
+    view_definition = info.get("view_definition")  # 可能為 None（TABLE 或無定義的 VIEW）
     rendered = template.render(
         table_name=table_name,
         schema_name=schema_name,
@@ -162,6 +163,7 @@ def _render_schema_file(
         columns=col_entries,
         sql_col_defs=sql_col_defs,
         pk_constraint=pk_constraint,
+        view_definition=view_definition,
         generated_at=generated_at,
     )
 

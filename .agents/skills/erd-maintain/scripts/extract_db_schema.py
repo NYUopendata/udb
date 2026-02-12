@@ -103,6 +103,17 @@ JOIN sys.columns rc ON fkc.referenced_object_id = rc.object_id
 ORDER BY pt.name, fk.name
 """
 
+_SQL_VIEW_DEFINITIONS = """
+SELECT
+    s.name AS TABLE_SCHEMA,
+    v.name AS VIEW_NAME,
+    m.definition AS VIEW_DEFINITION
+FROM sys.views v
+JOIN sys.schemas s ON v.schema_id = s.schema_id
+LEFT JOIN sys.sql_modules m ON v.object_id = m.object_id
+ORDER BY v.name
+"""
+
 # ---------------------------------------------------------------------------
 # 連線
 # ---------------------------------------------------------------------------
@@ -209,6 +220,18 @@ def fetch_foreign_keys(conn: pyodbc.Connection) -> list[dict]:
     ]
 
 
+def fetch_view_definitions(conn: pyodbc.Connection) -> dict[str, str]:
+    """提取所有 VIEW 的 SQL 定義。"""
+    cursor = conn.cursor()
+    cursor.execute(_SQL_VIEW_DEFINITIONS)
+    view_defs = {}
+    for r in cursor.fetchall():
+        view_name = r.VIEW_NAME.upper()
+        # definition 可能為 None（系統視圖或加密視圖）
+        view_defs[view_name] = r.VIEW_DEFINITION if r.VIEW_DEFINITION else None
+    return view_defs
+
+
 # ---------------------------------------------------------------------------
 # UK 關聯推斷
 # ---------------------------------------------------------------------------
@@ -311,6 +334,9 @@ def extract(conn: pyodbc.Connection, db_name: str) -> dict:
     print("[INFO] 萃取正式 FK 約束...")
     formal_fks = fetch_foreign_keys(conn)
 
+    print("[INFO] 萃取 VIEW 定義...")
+    view_definitions = fetch_view_definitions(conn)
+
     # 組裝 tables 字典
     tables_info = {}
     for tbl in raw_tables:
@@ -322,6 +348,9 @@ def extract(conn: pyodbc.Connection, db_name: str) -> dict:
             "pk": pks.get(name, []),
             "unique_indexes": uniques.get(name, []),
         }
+        # 如果是 VIEW，加入 definition
+        if tbl["type"] == "VIEW" and name in view_definitions:
+            tables_info[name]["view_definition"] = view_definitions[name]
 
     print("[INFO] 推斷 UK 關聯...")
     inferred = infer_relationships(tables_info, pks, formal_fks)
