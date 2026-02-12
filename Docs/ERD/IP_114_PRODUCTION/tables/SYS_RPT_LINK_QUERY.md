@@ -1,7 +1,7 @@
 # SYS_RPT_LINK_QUERY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[SYS_RPT_LINK_QUERY] (
     CONSTRAINT [PK_SYS_RPT_LINK_QUERY] PRIMARY KEY ([LINK_QUERY_KEY], [LINK_QUERY_SERIAL_KEY])
 );
 ```
+

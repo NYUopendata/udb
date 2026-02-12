@@ -1,7 +1,7 @@
 # ULIST_UNIVERSITY_STAT
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -15,13 +15,22 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[ULIST_UNIVERSITY_STAT] (
-    [UNIVERSITY_KIND] NVARCHAR(12) NOT NULL,
-    [UNIVERSITY_TYPE] NVARCHAR(12) NOT NULL,
-    [UNIVERSITY_SORT] NVARCHAR(12) NOT NULL,
-    [number] INT
-);
+create view ULIST_UNIVERSITY_STAT as
+
+select UNIVERSITY_KIND,UNIVERSITY_TYPE,UNIVERSITY_SORT,count(*) as number
+from (
+select  UNIVERSITY_KIND
+,UNIVERSITY_TYPE
+,case when UNIVERSITY_SORT='Col' then 'uni' else UNIVERSITY_SORT end as university_sort
+,UNIVERSITY_ID
+from ULIST_UNIVERSITY) a
+group by UNIVERSITY_KIND,UNIVERSITY_TYPE,UNIVERSITY_SORT
 ```
+
+
+

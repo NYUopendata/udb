@@ -1,7 +1,7 @@
 # SYS_B_UNIT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -31,6 +31,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -58,3 +59,4 @@ CREATE TABLE [dbo].[SYS_B_UNIT] (
     CONSTRAINT [PK_SYS_B_UNIT] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

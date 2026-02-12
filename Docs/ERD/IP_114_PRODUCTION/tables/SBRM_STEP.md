@@ -1,7 +1,7 @@
 # SBRM_STEP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -25,6 +25,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -46,3 +47,4 @@ CREATE TABLE [dbo].[SBRM_STEP] (
     CONSTRAINT [PK_SBRM_STEP] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

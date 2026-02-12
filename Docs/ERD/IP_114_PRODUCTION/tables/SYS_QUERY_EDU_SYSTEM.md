@@ -1,7 +1,7 @@
 # SYS_QUERY_EDU_SYSTEM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -22,6 +22,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -40,3 +41,4 @@ CREATE TABLE [dbo].[SYS_QUERY_EDU_SYSTEM] (
     CONSTRAINT [PK_SYS_QUERY_EDU_SYSTEM] PRIMARY KEY ([EDU_SYSTEM_KEY], [EDU_SYSTEM_SERIAL_KEY])
 );
 ```
+

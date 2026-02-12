@@ -1,7 +1,7 @@
 # SSYS_COMBOBOX_LIST_TYPE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -23,6 +23,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -42,3 +43,4 @@ CREATE TABLE [dbo].[SSYS_COMBOBOX_LIST_TYPE] (
     CONSTRAINT [PK_SSYS_COMBOBOX_LIST_TYPE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

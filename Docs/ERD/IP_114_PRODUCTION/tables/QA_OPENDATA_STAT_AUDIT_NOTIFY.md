@@ -1,7 +1,7 @@
 # QA_OPENDATA_STAT_AUDIT_NOTIFY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -24,6 +24,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -44,3 +45,4 @@ CREATE TABLE [dbo].[QA_OPENDATA_STAT_AUDIT_NOTIFY] (
     CONSTRAINT [PK_QA_OPENDATA_STAT_AUDIT_NOTIFY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

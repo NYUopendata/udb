@@ -1,7 +1,7 @@
 # SYS_RPT_TEACHER_QUERY_TEMP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T15:25:28
 
 ## Table Schema
 
@@ -37,6 +37,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -70,3 +71,4 @@ CREATE TABLE [dbo].[SYS_RPT_TEACHER_QUERY_TEMP] (
     CONSTRAINT [PK_SYS_RPT_TEACHER_QUERY_TEMP] PRIMARY KEY ([TEACHER_QUERY_KEY], [TEACHER_QUERY_SERIAL_KEY])
 );
 ```
+
