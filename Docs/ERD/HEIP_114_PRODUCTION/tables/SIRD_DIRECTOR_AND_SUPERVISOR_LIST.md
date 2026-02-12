@@ -1,7 +1,7 @@
 # SIRD_DIRECTOR_AND_SUPERVISOR_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -29,6 +29,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -54,3 +55,4 @@ CREATE TABLE [dbo].[SIRD_DIRECTOR_AND_SUPERVISOR_LIST] (
     CONSTRAINT [PK_SIRD_DIRECTOR_AND_SUPERVISOR_LIST] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

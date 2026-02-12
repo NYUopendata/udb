@@ -1,7 +1,7 @@
 # SYS_RPT_EMPLOYMENT_COUNSELOR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -23,6 +23,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -42,3 +43,4 @@ CREATE TABLE [dbo].[SYS_RPT_EMPLOYMENT_COUNSELOR] (
     CONSTRAINT [PK_SYS_RPT_EMPLOYMENT_COUNSELOR] PRIMARY KEY ([RPT_KEY], [RPT_SERIAL_KEY], [RPT_MST_KEY])
 );
 ```
+

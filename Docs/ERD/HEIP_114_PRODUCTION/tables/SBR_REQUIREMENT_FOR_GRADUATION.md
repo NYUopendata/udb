@@ -1,7 +1,7 @@
 # SBR_REQUIREMENT_FOR_GRADUATION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -21,6 +21,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -38,3 +39,4 @@ CREATE TABLE [dbo].[SBR_REQUIREMENT_FOR_GRADUATION] (
     CONSTRAINT [PK_SBR_REQUIREMENT_FOR_GRADUATION] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

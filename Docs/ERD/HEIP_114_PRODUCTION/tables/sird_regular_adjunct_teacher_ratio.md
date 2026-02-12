@@ -1,7 +1,7 @@
 # SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -23,6 +23,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -42,3 +43,4 @@ CREATE TABLE [dbo].[SIRD_REGULAR_ADJUNCT_TEACHER_RATIO] (
     CONSTRAINT [PK_SIRD_REGULAR_ADJUNCT_TEACHER_RATIO] PRIMARY KEY ([rpt_seq])
 );
 ```
+

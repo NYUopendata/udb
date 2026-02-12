@@ -1,7 +1,7 @@
 # RPT_STUDY_FOREIGN_LANGUAGE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -23,6 +23,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -42,3 +43,4 @@ CREATE TABLE [dbo].[RPT_STUDY_FOREIGN_LANGUAGE] (
     CONSTRAINT [PK_RPT_STUDY_FOREIGN_LANGUAGE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

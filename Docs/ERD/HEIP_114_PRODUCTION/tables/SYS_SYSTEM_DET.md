@@ -1,7 +1,7 @@
 # SYS_SYSTEM_DET
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -25,6 +25,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -46,3 +47,4 @@ CREATE TABLE [dbo].[SYS_SYSTEM_DET] (
     CONSTRAINT [PK_SYS_SYSTEM_DET] PRIMARY KEY ([SYSTEM_DET_KEY], [SYSTEM_DET_SERIAL_KEY])
 );
 ```
+

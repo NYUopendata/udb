@@ -1,7 +1,7 @@
 # SIRD_PAYMENT_OF_ACADEMIC_RESEARCH_AND_BACK_PAY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -24,6 +24,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -44,3 +45,4 @@ CREATE TABLE [dbo].[SIRD_PAYMENT_OF_ACADEMIC_RESEARCH_AND_BACK_PAY] (
     CONSTRAINT [PK_SIRD_PAYMENT_OF_ACADEMIC_RESEARCH_AND_BACK_PAY] PRIMARY KEY ([rpt_seq])
 );
 ```
+

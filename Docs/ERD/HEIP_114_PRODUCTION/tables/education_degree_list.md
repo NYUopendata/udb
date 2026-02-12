@@ -1,7 +1,7 @@
 # EDUCATION_DEGREE_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -16,6 +16,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -28,3 +29,4 @@ CREATE TABLE [dbo].[EDUCATION_DEGREE_LIST] (
     CONSTRAINT [PK_EDUCATION_DEGREE_LIST] PRIMARY KEY ([id])
 );
 ```
+

@@ -1,7 +1,7 @@
 # OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -39,6 +39,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -73,3 +74,4 @@ CREATE TABLE [dbo].[OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_TABLE] (
     [ACTIVE] VARCHAR(1) NOT NULL
 );
 ```
+

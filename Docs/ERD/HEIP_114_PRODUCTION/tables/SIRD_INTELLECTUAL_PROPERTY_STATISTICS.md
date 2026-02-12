@@ -1,7 +1,7 @@
 # SIRD_INTELLECTUAL_PROPERTY_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[SIRD_INTELLECTUAL_PROPERTY_STATISTICS] (
     CONSTRAINT [PK_SIRD_INTELLECTUAL_PROPERTY_STATISTICS] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

@@ -1,7 +1,7 @@
 # OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -17,15 +17,22 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4] (
-    [SYSTEM_DET_KEY] VARCHAR(12) NOT NULL,
-    [SCHOOL_SYSTEM] VARCHAR(12) NOT NULL,
-    [LV] CHAR(1),
-    [DNS] CHAR(1),
-    [SYSTEM_NAME] VARCHAR(40) NOT NULL,
-    [SEQ] BIGINT
-);
+
+	
+	create view  [dbo].[OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4] as
+	SELECT
+				SYSTEM_DET_KEY,SCHOOL_SYSTEM,LV,DNS,SYSTEM_NAME
+				, ROW_NUMBER() OVER(PARTITION BY LV,DNS ORDER BY SCHOOL_SYSTEM) AS SEQ
+				FROM SYS_SYSTEM_DET --where system_type = 'day' 
+				WHERE SCHOOL_SYSTEM NOT IN ('TNB1','TNB4')
+
+
 ```
+
+
+

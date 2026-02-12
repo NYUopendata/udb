@@ -1,7 +1,7 @@
 # ACCOUNTING_FINANCIAL_SITUATION_BAK_20200212
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -28,6 +28,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -51,3 +52,4 @@ CREATE TABLE [dbo].[ACCOUNTING_FINANCIAL_SITUATION_BAK_20200212] (
     [TRX_USER_SERIAL_KEY] INT NOT NULL
 );
 ```
+

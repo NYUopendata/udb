@@ -1,7 +1,7 @@
 # STAT_UNIVERSITY_LIBEARY_AVG_FEE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -32,6 +32,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -60,3 +61,4 @@ CREATE TABLE [dbo].[STAT_UNIVERSITY_LIBEARY_AVG_FEE] (
     CONSTRAINT [PK_STAT_UNIVERSITY_LIBEARY_AVG_FEE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

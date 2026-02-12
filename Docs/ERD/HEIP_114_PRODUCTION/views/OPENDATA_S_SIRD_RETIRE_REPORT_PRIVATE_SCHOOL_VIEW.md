@@ -1,7 +1,7 @@
 # OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -40,38 +40,116 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW] (
-    [YEAR] INT NOT NULL,
-    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
-    [ISCED_ID] VARCHAR(12) NOT NULL,
-    [DEPARTMENT_NAME] NVARCHAR(150) NOT NULL,
-    [HEIP_SYSTEM_ID] NVARCHAR(12) NOT NULL,
-    [HEIP_SYSTEM_NAME] NVARCHAR(12),
-    [winder_internship_male] INT,
-    [winder_internship_female] INT,
-    [winder_internship_hours] DECIMAL(38, 2),
-    [summer_internship_male] INT,
-    [summer_internship_female] INT,
-    [summer_internship_hours] DECIMAL(38, 2),
-    [semester_internship_male] INT,
-    [semester_internship_female] INT,
-    [semester_internship_hours] DECIMAL(38, 2),
-    [in_semester_internship_male] INT,
-    [in_semester_internship_female] INT,
-    [in_semester_internship_hours] DECIMAL(38, 2),
-    [year_internship_male] INT,
-    [year_internship_female] INT,
-    [year_internship_hours] DECIMAL(38, 2),
-    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
-    [ACTIVE] VARCHAR(1) NOT NULL,
-    [SORTING_CODE] INT
-);
+
+Create VIEW [dbo].[OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_VIEW]
+AS
+
+/*=========表==========================================================
+學 20.學生實習情形-以「系(所)」統計(每年 10 月)(111.12 首次公布) 
+
+=========來源===========================================================
+select * from sird_student_internship_situation
+select * from sird_student_internship_period_stats
+select * from sird_student_internship_period_hours
+
+=========欄位數：-======================================================
+
+
+
+=========View===========================================================*/
+
+SELECT top 100 percent
+	source.YEAR,U.UNIVERSITY_ID, U.UNIVERSITY_KIND AS BUILD_TYPE_ID		
+	, U.UNIVERSITY_TYPE AS UNIVERSITY_TYPE_ID
+	, SL.DATA_NAME AS BUILD_TYPE_NAME		
+	, SL1.DATA_NAME AS UNIVERSITY_TYPE_NAME
+	, U.UNIVERSITY_NAME
+	,ISCED_ID
+	,DEPARTMENT_NAME 
+	,hes.HEIP_EDU_SYSTEM as HEIP_SYSTEM_ID
+	,hes.HEIP_EDU_SYSTEM_NAME as HEIP_SYSTEM_NAME
+	,winder_internship_male
+	,winder_internship_female
+	,winder_internship_hours
+	,summer_internship_male
+	,summer_internship_female
+	,summer_internship_hours
+	,semester_internship_male
+	,semester_internship_female
+	,semester_internship_hours
+	,in_semester_internship_male
+	,in_semester_internship_female
+	,in_semester_internship_hours
+	,year_internship_male
+	,year_internship_female
+	,year_internship_hours
+	, CASE WHEN UNIVERSITY_MTL.UNIVERSITY_STATE!='Current' THEN UNIVERSITY_MTL.UNIVERSITY_GROUP_KEY ELSE UNIVERSITY_MTL.UNIVERSITY_KEY END AS UNIVERSITY_KEY
+	,source.ACTIVE
+	,HES.SORTING_CODE
+	--select *
+	FROM sird_student_internship_situation source
+	INNER JOIN  dbo.SYS_B_UNIVERSITY AS U ON source.UNIVERSITY_KEY = U.UNIVERSITY_KEY
+	INNER JOIN  dbo.SSYS_COMBOBOX_LIST AS SL ON UPPER(U.UNIVERSITY_KIND) = SL.DATA_ID AND SL.DATA_TYPE = 'BUILD_TYPE' 
+	INNER JOIN  dbo.SSYS_COMBOBOX_LIST AS SL1 ON U.UNIVERSITY_TYPE = SL1.DATA_ID AND SL1.DATA_TYPE = 'UNIVERSITY_TYPE'
+	INNER JOIN  dbo.OPENDATA_B_EDU_SYSTEM_NOT_TNB1_TNB4 AS SD ON source.school_system_id = SD.SYSTEM_DET_KEY
+	INNER JOIN  dbo.SYS_HEIP_EDU_SYSTEM AS HES ON SD.SCHOOL_SYSTEM = HES.BASIC_EDU_SYSTEM
+	inner join ( 
+			select situation_id
+			,sum(winder_internship_male) as winder_internship_male
+			,sum(winder_internship_female) as winder_internship_female
+			,sum(summer_internship_male) as summer_internship_male
+			,sum(summer_internship_female) as summer_internship_female
+			,sum(semester_internship_male) as semester_internship_male
+			,sum(semester_internship_female) as semester_internship_female
+			,sum(in_semester_internship_male) as in_semester_internship_male
+			,sum(in_semester_internship_female) as in_semester_internship_female
+			,sum(year_internship_male) as year_internship_male
+			,sum(year_internship_female) as year_internship_female
+			from (
+			select situation_id
+			,case when source_stats.internship='winter' and gender='Male' then sum(count) else 0 end as winder_internship_male
+				,case when source_stats.internship='winter' and gender='Female' then sum(count) else 0 end as winder_internship_female
+				,case when source_stats.internship='summer' and gender='Male' then sum(count) else 0 end as summer_internship_male
+				,case when source_stats.internship='summer' and gender='Female' then sum(count) else 0 end as summer_internship_female
+				,case when source_stats.internship='semester' and gender='Male' then sum(count) else 0 end as semester_internship_male
+				,case when source_stats.internship='semester' and gender='Female' then sum(count) else 0 end as semester_internship_female
+				,case when source_stats.internship='in_semester' and gender='Male' then sum(count) else 0 end as in_semester_internship_male
+				,case when source_stats.internship='in_semester' and gender='Female' then sum(count) else 0 end as in_semester_internship_female
+				,case when source_stats.internship='year' and gender='Male' then sum(count) else 0 end as year_internship_male
+				,case when source_stats.internship='year' and gender='Female' then sum(count) else 0 end as year_internship_female
+			from sird_student_internship_period_stats source_stats
+			group by situation_id,internship,gender )a
+			group by situation_id
+	) s on source.id=s.situation_id
+	inner join (
+			select situation_id
+			,sum(winder_internship_hours) as winder_internship_hours
+			,sum(summer_internship_hours) as summer_internship_hours
+			,sum(semester_internship_hours) as semester_internship_hours
+			,sum(in_semester_internship_hours) as in_semester_internship_hours
+			,sum(year_internship_hours) as year_internship_hours
+			from (
+			select situation_id
+			,case when h.internship='winter' then sum(total_hour) else 0 end as winder_internship_hours
+			,case when h.internship='summer' then sum(total_hour) else 0 end as summer_internship_hours
+			,case when h.internship='semester' then sum(total_hour) else 0 end as semester_internship_hours
+			,case when h.internship='in_semester' then sum(total_hour) else 0 end as in_semester_internship_hours
+			,case when h.internship='year' then sum(total_hour) else 0 end as year_internship_hours
+			from sird_student_internship_period_hours h
+			group by situation_id,internship)a
+			group by situation_id
+	) h on source.id=h.situation_id
+JOIN OPENDATA_B_SBRD_UNIVERSITY_MTL UNIVERSITY_MTL ON UNIVERSITY_MTL.STAT_UNIVERSITY_ID=U.UNIVERSITY_ID	
+where U.UNIVERSITY_TYPE NOT IN ('AIR')
+
+ORDER BY YEAR,UNIVERSITY_ID,ISCED_ID,DEPARTMENT_NAME
+
 ```
+
+
+

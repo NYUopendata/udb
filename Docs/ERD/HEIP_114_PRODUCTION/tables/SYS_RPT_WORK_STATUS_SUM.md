@@ -1,7 +1,7 @@
 # SYS_RPT_WORK_STATUS_SUM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -33,6 +33,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -62,3 +63,4 @@ CREATE TABLE [dbo].[SYS_RPT_WORK_STATUS_SUM] (
     CONSTRAINT [PK_SYS_RPT_WORK_STATUS_SUM] PRIMARY KEY ([RPT_KEY])
 );
 ```
+

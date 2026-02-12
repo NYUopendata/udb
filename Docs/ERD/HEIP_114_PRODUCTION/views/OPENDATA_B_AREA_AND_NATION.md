@@ -1,7 +1,7 @@
 # OPENDATA_B_AREA_AND_NATION
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -18,16 +18,42 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_B_AREA_AND_NATION] (
-    [AREA_ID] VARCHAR(3) NOT NULL,
-    [AREA_CHT_NAME] VARCHAR(12) NOT NULL,
-    [AREA_ENG_NAME] VARCHAR(1) NOT NULL,
-    [NATION_ID_ORIGINAL] VARCHAR(12) NOT NULL,
-    [NATION_ID] VARCHAR(6),
-    [NATION_CHT_NAME] VARCHAR(100) NOT NULL,
-    [NATION_ENG_NAME] VARCHAR(100) NOT NULL
-);
+
+
+CREATE view [dbo].[OPENDATA_B_AREA_AND_NATION] as
+
+
+/*=========表=========================================================
+基本表 地區&國家 
+
+=========來源=========================================================
+select * from OPENDATA_AREA_NATION__REPORT_VIEW
+
+=========欄位數：-===================================================
+
+
+=========修改記錄：==================================================
+2019/11/07 宇傑
+建立地區&國家表
+
+=========View=======================================================*/
+select 
+AREA_ID,
+AREA_CHT_NAME,
+AREA_ENG_NAME,
+NATION_ID as NATION_ID_ORIGINAL,
+right('00000000' +NATION_ID,3) as NATION_ID,
+NATION_CHT_NAME,
+NATION_ENG_NAME
+from OPENDATA_AREA_NATION__REPORT_VIEW
+
+
 ```
+
+
+

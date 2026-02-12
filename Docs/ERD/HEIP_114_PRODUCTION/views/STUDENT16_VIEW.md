@@ -1,7 +1,7 @@
 # STUDENT16_VIEW
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -31,29 +31,127 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[STUDENT16_VIEW] (
-    [YEAR] INT NOT NULL,
-    [SEMESTER] INT NOT NULL,
-    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
-    [UKIND] NVARCHAR(12) NOT NULL,
-    [UTYPE] NVARCHAR(12) NOT NULL,
-    [DID] VARCHAR(4),
-    [DID1] VARCHAR(8),
-    [DEPARTMENT_ID] VARCHAR(10),
-    [DEP_DET_TYPE] VARCHAR(12) NOT NULL,
-    [HEIP_EDU_SYSTEM] NVARCHAR(12) NOT NULL,
-    [HEIP_EDU_SYSTEM_NAME] NVARCHAR(12),
-    [STUDYTYPE] VARCHAR(12),
-    [D_1_COUNT] VARCHAR(800) NOT NULL,
-    [D_2_COUNT] VARCHAR(800) NOT NULL,
-    [D_3_COUNT] NVARCHAR(80) NOT NULL,
-    [D_4_COUNT] VARCHAR(100) NOT NULL,
-    [D_5_COUNT] VARCHAR(40) NOT NULL,
-    [D_6_COUNT] VARCHAR(800) NOT NULL,
-    [D_7_COUNT] INT,
-    [ACTIVE] VARCHAR(1) NOT NULL
-);
+
+
+
+
+
+
+CREATE VIEW [dbo].[STUDENT16_VIEW]
+AS
+SELECT TOP (100) PERCENT YEAR,
+                         SEMESTER,
+                         UNIVERSITY_ID,
+                         UKIND,
+                         UTYPE,
+                         Substring(DEPARTMENT_ID, 1, 2)                     AS DID,
+                         Substring(DEPARTMENT_ID, 1, 4)                     AS DID1,
+                         Substring(DEPARTMENT_ID, 1, 5)                     AS DEPARTMENT_ID,
+                         DEP_DET_TYPE,
+                         HEIP_EDU_SYSTEM,
+                         HEIP_EDU_SYSTEM_NAME,
+                         STUDYTYPE,
+                         UNIVERSITY_KIND                                    AS D_1_COUNT,
+                         UNIVERSITY_TYPE                                    AS D_2_COUNT,
+                         UNIVERSITY_NAME                                    AS D_3_COUNT,
+                         DEPARTMENT_NAME                                    AS D_4_COUNT,
+                         DEP_DET_NAME                                       AS D_5_COUNT,
+                         STUDY_SITUATION                                    AS D_6_COUNT,
+                         Sum(Isnull(TOTAL_COUNT, 0)) AS D_7_COUNT,
+                         ACTIVE
+FROM   (SELECT RM.YEAR,
+               RM.SEMESTER,
+               U.UNIVERSITY_ID,
+               U.UNIVERSITY_KIND   AS UKIND,
+               CASE U.UNIVERSITY_TYPE WHEN 'Rel' THEN 'Reg' ELSE U.UNIVERSITY_TYPE END AS UTYPE,
+               S13.ISCED_ID AS DEPARTMENT_ID,
+               SD.SCHOOL_SYSTEM    AS DEP_DET_TYPE,
+               S13.STUDY_SITUATION AS STUDYTYPE,
+               SL2.DATA_NAME       AS UNIVERSITY_KIND,               
+               CASE SL3.DATA_NAME WHEN '宗教研修學院' THEN '一般大學' ELSE SL3.DATA_NAME END AS UNIVERSITY_TYPE,
+               U.UNIVERSITY_NAME,
+               S13.DEPARTMENT_NAME,
+               SD.SYSTEM_NAME      AS DEP_DET_NAME,
+               HES.HEIP_EDU_SYSTEM,
+               HES.HEIP_EDU_SYSTEM_NAME,
+               SL1.DATA_NAME       AS STUDY_SITUATION,
+               Sum(S13.COUNT)      AS TOTAL_COUNT,
+               S13.ACTIVE
+        FROM   dbo.SYS_RPT_STUDENT13 AS S13
+               INNER JOIN dbo.SYS_RPT_MST AS RM
+                       ON RM.RPT_MST_KEY = S13.RPT_MST_KEY
+               INNER JOIN dbo.SYS_B_UNIVERSITY AS U
+                       ON S13.UNIVERSITY_KEY = U.UNIVERSITY_KEY
+               INNER JOIN dbo.SSYS_COMBOBOX_LIST AS SL1
+                       ON S13.STUDY_SITUATION = SL1.DATA_ID
+                          AND SL1.DATA_TYPE = 'STUDY_SITUATION'
+               INNER JOIN dbo.SSYS_COMBOBOX_LIST AS SL2
+                       ON Upper(U.UNIVERSITY_KIND) = SL2.DATA_ID
+                          AND SL2.DATA_TYPE = 'BUILD_TYPE'
+               INNER JOIN dbo.SSYS_COMBOBOX_LIST AS SL3
+                       ON U.UNIVERSITY_TYPE = SL3.DATA_ID
+                          AND SL3.DATA_TYPE = 'UNIVERSITY_TYPE'
+               INNER JOIN dbo.SYS_SYSTEM_DET AS SD
+                       ON S13.DEP_DET_ID = SD.SYSTEM_DET_KEY
+               INNER JOIN dbo.SYS_HEIP_EDU_SYSTEM AS HES
+                       ON SD.SCHOOL_SYSTEM = HES.BASIC_EDU_SYSTEM
+        WHERE  ( S13.EXAM_TYPE = 'Public' )
+               AND ( U.ACTIVE = 'Y' )
+               AND ( SL1.ACTIVE = 'Y' )
+               AND ( SL2.ACTIVE = 'Y' )
+               AND ( SL3.ACTIVE = 'Y' )
+               AND ( SD.ACTIVE = 'Y' )
+               AND ( U.UNIVERSITY_TYPE NOT IN ( 'Air' ) )
+        GROUP  BY S13.ISCED_ID,
+                  SD.SCHOOL_SYSTEM,
+                  U.UNIVERSITY_ID,
+                  U.UNIVERSITY_KIND,
+                  U.UNIVERSITY_TYPE,
+                  SL2.DATA_NAME,
+                  SL3.DATA_NAME,
+                  U.UNIVERSITY_NAME,
+                  S13.DEPARTMENT_NAME,
+                  SD.SYSTEM_NAME,
+                  HES.HEIP_EDU_SYSTEM,
+                  HES.HEIP_EDU_SYSTEM_NAME,
+                  SL1.DATA_NAME,
+                  S13.EXAM_TYPE,
+                  S13.STUDY_SITUATION,
+                  RM.YEAR,
+                  RM.SEMESTER,
+                  S13.ACTIVE) AS A
+GROUP  BY DEPARTMENT_ID,
+          DEP_DET_TYPE,
+          UNIVERSITY_ID,
+          UKIND,
+          UTYPE,
+          UNIVERSITY_KIND,
+          UNIVERSITY_TYPE,
+          UNIVERSITY_NAME,
+          DEPARTMENT_NAME,
+          DEP_DET_NAME,
+          HEIP_EDU_SYSTEM,
+          HEIP_EDU_SYSTEM_NAME,
+          STUDY_SITUATION,
+          STUDYTYPE,
+          YEAR,
+          SEMESTER,
+          ACTIVE
+ORDER  BY UNIVERSITY_ID 
+
+
+
+
+
+
+
+
 ```
+
+
+
