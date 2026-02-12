@@ -24,7 +24,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -44,4 +43,3 @@ CREATE TABLE [dbo].[QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE] (
     [REPORT_SEQ] INT NOT NULL
 );
 ```
-

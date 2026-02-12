@@ -39,7 +39,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -74,4 +73,3 @@ CREATE TABLE [dbo].[SYS_RPT_TEACHER_QUERY_HISTORY] (
     [university_key] NVARCHAR(12)
 );
 ```
-

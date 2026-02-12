@@ -22,7 +22,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -41,4 +40,3 @@ CREATE TABLE [dbo].[SYS_B_COLLEGE_WRONG] (
     CONSTRAINT [PK_SYS_B_COLLEGE_WRONG] PRIMARY KEY ([RPT_SEQ], [COLLEGE_KEY], [COLLEGE_SERIAL_KEY])
 );
 ```
-

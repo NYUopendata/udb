@@ -33,7 +33,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -63,4 +62,3 @@ CREATE TABLE [dbo].[SYS_B_DEP_DET] (
     CONSTRAINT [PK_SYS_B_DEP_DET] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

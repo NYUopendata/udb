@@ -27,7 +27,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -51,4 +50,3 @@ CREATE TABLE [dbo].[SYS_RPT_LINK_QUERY] (
     CONSTRAINT [PK_SYS_RPT_LINK_QUERY] PRIMARY KEY ([LINK_QUERY_KEY], [LINK_QUERY_SERIAL_KEY])
 );
 ```
-

@@ -42,7 +42,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -81,4 +80,3 @@ CREATE TABLE [dbo].[SYS_B_TEACHER] (
     CONSTRAINT [PK_SYS_B_TEACHER] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

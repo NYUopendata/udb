@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SYS_B_DOWLOAD_DET] (
     CONSTRAINT [PK_SYS_B_DOWLOAD_DET] PRIMARY KEY ([DOWLOAD_DET_KEY], [DOWLOAD_DET_SERIAL_KEY])
 );
 ```
-

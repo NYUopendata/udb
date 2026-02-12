@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SBRM_STEP_USER] (
     CONSTRAINT [PK_SBRM_STEP_USER] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

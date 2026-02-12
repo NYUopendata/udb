@@ -27,7 +27,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -51,4 +50,3 @@ CREATE TABLE [dbo].[ULIST_ORGANIZE] (
     CONSTRAINT [PK_ULIST_ORGANIZE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

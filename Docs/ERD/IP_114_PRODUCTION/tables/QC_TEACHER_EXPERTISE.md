@@ -25,7 +25,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -47,4 +46,3 @@ CREATE TABLE [dbo].[QC_TEACHER_EXPERTISE] (
     CONSTRAINT [PK_QC_TEACHER_EXPERTISE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

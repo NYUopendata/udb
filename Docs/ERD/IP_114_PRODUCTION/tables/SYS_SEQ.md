@@ -17,7 +17,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -31,4 +30,3 @@ CREATE TABLE [dbo].[SYS_SEQ] (
     CONSTRAINT [PK_SYS_SEQ] PRIMARY KEY ([ID])
 );
 ```
-

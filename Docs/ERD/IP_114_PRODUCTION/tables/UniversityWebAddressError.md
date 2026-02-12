@@ -19,7 +19,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -34,4 +33,3 @@ CREATE TABLE [dbo].[UNIVERSITYWEBADDRESSERROR] (
     [reason] NVARCHAR(50)
 );
 ```
-

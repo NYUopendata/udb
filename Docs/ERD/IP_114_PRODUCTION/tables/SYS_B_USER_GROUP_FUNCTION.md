@@ -20,7 +20,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -37,4 +36,3 @@ CREATE TABLE [dbo].[SYS_B_USER_GROUP_FUNCTION] (
     CONSTRAINT [PK_SYS_B_USER_GROUP_FUNCTION] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

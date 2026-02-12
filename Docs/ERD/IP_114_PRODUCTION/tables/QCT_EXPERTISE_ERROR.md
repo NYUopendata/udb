@@ -22,7 +22,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -41,4 +40,3 @@ CREATE TABLE [dbo].[QCT_EXPERTISE_ERROR] (
     CONSTRAINT [PK_QCT_EXPERTISE_ERROR] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

@@ -22,7 +22,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -41,4 +40,3 @@ CREATE TABLE [dbo].[SYS_B_UNIVERSITY_DETAIL] (
     CONSTRAINT [PK_SYS_B_UNIVERSITY_DETAIL] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

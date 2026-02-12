@@ -20,15 +20,24 @@ erDiagram
 
 
 ```sql
-create view ULIST_UNIVERSITY_STAT as
-
-select UNIVERSITY_KIND,UNIVERSITY_TYPE,UNIVERSITY_SORT,count(*) as number
-from (
-select  UNIVERSITY_KIND
-,UNIVERSITY_TYPE
-,case when UNIVERSITY_SORT='Col' then 'uni' else UNIVERSITY_SORT end as university_sort
-,UNIVERSITY_ID
-from ULIST_UNIVERSITY) a
+create view ULIST_UNIVERSITY_STAT as
+
+
+
+select UNIVERSITY_KIND,UNIVERSITY_TYPE,UNIVERSITY_SORT,count(*) as number
+
+from (
+
+select  UNIVERSITY_KIND
+
+,UNIVERSITY_TYPE
+
+,case when UNIVERSITY_SORT='Col' then 'uni' else UNIVERSITY_SORT end as university_sort
+
+,UNIVERSITY_ID
+
+from ULIST_UNIVERSITY) a
+
 group by UNIVERSITY_KIND,UNIVERSITY_TYPE,UNIVERSITY_SORT
 ```
 

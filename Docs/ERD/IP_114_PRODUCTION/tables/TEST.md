@@ -13,7 +13,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -22,4 +21,3 @@ CREATE TABLE [dbo].[TEST] (
     [EXPERTISE] NVARCHAR(150) NOT NULL
 );
 ```
-

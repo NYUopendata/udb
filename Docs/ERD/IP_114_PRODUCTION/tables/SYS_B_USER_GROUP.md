@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SYS_B_USER_GROUP] (
     CONSTRAINT [PK_SYS_B_USER_GROUP] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

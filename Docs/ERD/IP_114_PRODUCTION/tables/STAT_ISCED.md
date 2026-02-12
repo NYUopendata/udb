@@ -30,7 +30,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -56,4 +55,3 @@ CREATE TABLE [dbo].[STAT_ISCED] (
     [LEVEL_BIN] VARBINARY(892)
 );
 ```
-

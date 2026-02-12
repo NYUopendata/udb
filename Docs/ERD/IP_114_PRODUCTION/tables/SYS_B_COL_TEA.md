@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SYS_B_COL_TEA] (
     CONSTRAINT [PK_SYS_B_COL_TEA] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

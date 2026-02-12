@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SYS_B_DEP_DEP] (
     CONSTRAINT [PK_SYS_B_DEP_DEP] PRIMARY KEY ([DEP_DEP_KEY], [DEP_DEP_SERIAL_KEY])
 );
 ```
-

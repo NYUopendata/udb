@@ -27,7 +27,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -51,4 +50,3 @@ CREATE TABLE [dbo].[SWIP_ENTITY] (
     CONSTRAINT [PK_SWIP_ENTITY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

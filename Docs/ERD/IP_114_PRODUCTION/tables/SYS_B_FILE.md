@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SYS_B_FILE] (
     CONSTRAINT [PK_SYS_B_FILE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SSYS_COMBOBOX_LIST_TYPE] (
     CONSTRAINT [PK_SSYS_COMBOBOX_LIST_TYPE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

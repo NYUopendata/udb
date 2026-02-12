@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SYS_B_POSTAL_CODE] (
     CONSTRAINT [PK_SYS_B_POSTAL_CODE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

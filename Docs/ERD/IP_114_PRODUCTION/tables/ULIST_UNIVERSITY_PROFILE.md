@@ -24,7 +24,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -45,4 +44,3 @@ CREATE TABLE [dbo].[ULIST_UNIVERSITY_PROFILE] (
     CONSTRAINT [PK_ULIST_UNIVERSITY_PROFILE] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

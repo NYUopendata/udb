@@ -19,7 +19,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -35,4 +34,3 @@ CREATE TABLE [dbo].[SYS_RPT_MST] (
     CONSTRAINT [PK_SYS_RPT_MST] PRIMARY KEY ([RPT_MST_KEY], [RPT_MST_SERIAL_KEY])
 );
 ```
-

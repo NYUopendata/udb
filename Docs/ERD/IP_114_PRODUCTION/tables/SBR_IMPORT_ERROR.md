@@ -24,7 +24,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -45,4 +44,3 @@ CREATE TABLE [dbo].[SBR_IMPORT_ERROR] (
     CONSTRAINT [PK_SBR_IMPORT_ERROR] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

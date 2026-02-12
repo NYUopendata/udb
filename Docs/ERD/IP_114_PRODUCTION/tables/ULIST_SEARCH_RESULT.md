@@ -39,7 +39,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -74,4 +73,3 @@ CREATE TABLE [dbo].[ULIST_SEARCH_RESULT] (
     [Sorting] INT NOT NULL
 );
 ```
-

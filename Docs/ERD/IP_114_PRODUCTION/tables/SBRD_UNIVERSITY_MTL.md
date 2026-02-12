@@ -27,7 +27,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -51,4 +50,3 @@ CREATE TABLE [dbo].[SBRD_UNIVERSITY_MTL] (
     CONSTRAINT [PK_SBRD_UNIVERSITY_MTL] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

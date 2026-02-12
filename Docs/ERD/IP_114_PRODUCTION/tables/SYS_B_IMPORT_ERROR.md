@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SYS_B_IMPORT_ERROR] (
     CONSTRAINT [PK_SYS_B_IMPORT_ERROR] PRIMARY KEY ([IMPORT_ERROR_KEY], [IMPORT_ERROR_SERIAL_KEY])
 );
 ```
-

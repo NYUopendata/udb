@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SYS_B_UNI_UNIT] (
     CONSTRAINT [PK_SYS_B_UNI_UNIT] PRIMARY KEY ([UNI_UNIT_KEY], [UNI_UNIT_SERIAL_KEY])
 );
 ```
-

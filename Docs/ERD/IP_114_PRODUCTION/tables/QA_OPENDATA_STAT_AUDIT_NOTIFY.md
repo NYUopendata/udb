@@ -24,7 +24,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -45,4 +44,3 @@ CREATE TABLE [dbo].[QA_OPENDATA_STAT_AUDIT_NOTIFY] (
     CONSTRAINT [PK_QA_OPENDATA_STAT_AUDIT_NOTIFY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

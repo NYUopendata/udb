@@ -35,43 +35,80 @@ erDiagram
 
 
 ```sql
-
-
-
-
-
-
-
-
-
-
-
-/****** SSMS 中 SelectTopNRows 命令的指令碼  ******/
-
-
-CREATE view  [dbo].[ULIST_UNIVERSITY] as
-SELECT  [UNIVERSITY_KEY]
-      ,[UNIVERSITY_SERIAL_KEY]
-      ,[RPT_MST_KEY]
-      ,[CUSTOMIEZ_UNIVERSITY_ID]
-      ,[UNIVERSITY_ID]
-      ,[UNIVERSITY_TYPE]
-      ,[UNIVERSITY_KIND]
-      ,[UNIVERSITY_SORT]
-      ,[IMPORT_TYPE]
-      ,[UNIVERSITY_NAME]
-      ,[SHORT_NAME]
-      ,[ENGLISH_NAME]
-      ,[WEB_ADDRESS]
-      ,[COMMENT]
-      ,u.[ACTIVE]
-      ,u.[TRX_DATE]
-      ,u.[TRX_USER_KEY]
-      ,u.[TRX_USER_SERIAL_KEY]
-      ,u.[RPT_SEQ]
-  FROM [dbo].[SYS_B_UNIVERSITY] u
-  JOIN SYS_B_PERIOD P ON U.RPT_MST_KEY=P.PERIOD_KEY
-  WHERE P.YEAR=114 AND U.IMPORT_TYPE='SECOND'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/****** SSMS 中 SelectTopNRows 命令的指令碼  ******/
+
+
+
+
+
+CREATE view  [dbo].[ULIST_UNIVERSITY] as
+
+SELECT  [UNIVERSITY_KEY]
+
+      ,[UNIVERSITY_SERIAL_KEY]
+
+      ,[RPT_MST_KEY]
+
+      ,[CUSTOMIEZ_UNIVERSITY_ID]
+
+      ,[UNIVERSITY_ID]
+
+      ,[UNIVERSITY_TYPE]
+
+      ,[UNIVERSITY_KIND]
+
+      ,[UNIVERSITY_SORT]
+
+      ,[IMPORT_TYPE]
+
+      ,[UNIVERSITY_NAME]
+
+      ,[SHORT_NAME]
+
+      ,[ENGLISH_NAME]
+
+      ,[WEB_ADDRESS]
+
+      ,[COMMENT]
+
+      ,u.[ACTIVE]
+
+      ,u.[TRX_DATE]
+
+      ,u.[TRX_USER_KEY]
+
+      ,u.[TRX_USER_SERIAL_KEY]
+
+      ,u.[RPT_SEQ]
+
+  FROM [dbo].[SYS_B_UNIVERSITY] u
+
+  JOIN SYS_B_PERIOD P ON U.RPT_MST_KEY=P.PERIOD_KEY
+
+  WHERE P.YEAR=114 AND U.IMPORT_TYPE='SECOND'
+
 
 ```
 

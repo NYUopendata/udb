@@ -35,7 +35,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -67,4 +66,3 @@ CREATE TABLE [dbo].[SYS_DEP_TEACHER_WRONG] (
     CONSTRAINT [PK_SYS_DEP_TEACHER_WRONG] PRIMARY KEY ([DEP_T_WRONG_KEY], [DEP_T_WRONG_SERIAL_KEY])
 );
 ```
-

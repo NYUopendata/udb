@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[ORAGAN_RELATION] (
     CONSTRAINT [PK_ORAGAN_RELATION] PRIMARY KEY ([RELATION_KEY], [RELATION_SERIAL_KEY])
 );
 ```
-

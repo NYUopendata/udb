@@ -22,7 +22,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -41,4 +40,3 @@ CREATE TABLE [dbo].[SYS_QUERY_EDU_SYSTEM] (
     CONSTRAINT [PK_SYS_QUERY_EDU_SYSTEM] PRIMARY KEY ([EDU_SYSTEM_KEY], [EDU_SYSTEM_SERIAL_KEY])
 );
 ```
-

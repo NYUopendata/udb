@@ -29,7 +29,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -55,4 +54,3 @@ CREATE TABLE [dbo].[SQCM_UNIVERSITY] (
     CONSTRAINT [PK_SQCM_UNIVERSITY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

@@ -31,7 +31,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -59,4 +58,3 @@ CREATE TABLE [dbo].[ULIST_STAFF_POSTION] (
     CONSTRAINT [PK_ULIST_STAFF_POSTION] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

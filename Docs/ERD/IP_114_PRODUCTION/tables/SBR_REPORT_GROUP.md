@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -43,4 +42,3 @@ CREATE TABLE [dbo].[SBR_REPORT_GROUP] (
     CONSTRAINT [PK_SBR_REPORT_GROUP] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-

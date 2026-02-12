@@ -23,7 +23,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -42,4 +41,3 @@ CREATE TABLE [dbo].[ULIST_SEARCH_SIMPLE_RESULT] (
     [WebSite] NVARCHAR(100)
 );
 ```
-

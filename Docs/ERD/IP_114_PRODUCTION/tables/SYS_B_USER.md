@@ -33,7 +33,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql

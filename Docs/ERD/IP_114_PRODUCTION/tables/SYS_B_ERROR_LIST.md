@@ -21,7 +21,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -39,4 +38,3 @@ CREATE TABLE [dbo].[SYS_B_ERROR_LIST] (
     CONSTRAINT [PK_SYS_B_ERROR_LIST] PRIMARY KEY ([ERROR_KEY], [ERROR_SERIAL_KEY])
 );
 ```
-

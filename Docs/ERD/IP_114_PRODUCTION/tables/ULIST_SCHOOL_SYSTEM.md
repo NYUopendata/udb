@@ -28,7 +28,6 @@ erDiagram
     }
 ```
 
-
 ## CREATE TABLE
 
 ```sql
@@ -53,4 +52,3 @@ CREATE TABLE [dbo].[ULIST_SCHOOL_SYSTEM] (
     CONSTRAINT [PK_ULIST_SCHOOL_SYSTEM] PRIMARY KEY ([RPT_SEQ])
 );
 ```
-
