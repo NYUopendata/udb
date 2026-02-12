@@ -1,0 +1,63 @@
+# STUDENT18_VIEW
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-12T11:10:55
+
+## Table Schema
+
+```mermaid
+erDiagram
+    STUDENT18_VIEW {
+    int YEAR
+    int SEMESTER
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_12 UKIND
+    nvarchar_12 UTYPE
+    varchar_4 DID
+    varchar_8 DID1
+    varchar_10 DEPARTMENT_ID
+    varchar_12 DEP_DET_TYPE
+    nvarchar_12 HEIP_EDU_SYSTEM
+    nvarchar_12 HEIP_EDU_SYSTEM_NAME
+    varchar_12 STUDYTYPE
+    varchar_800 D_1_COUNT
+    varchar_800 D_2_COUNT
+    nvarchar_80 D_3_COUNT
+    varchar_100 D_4_COUNT
+    varchar_40 D_5_COUNT
+    varchar_800 D_6_COUNT
+    varchar_200 D_7_COUNT
+    varchar_400 D_8_COUNT
+    int D_9_COUNT
+    varchar_1 ACTIVE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[STUDENT18_VIEW] (
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
+    [UKIND] NVARCHAR(12) NOT NULL,
+    [UTYPE] NVARCHAR(12) NOT NULL,
+    [DID] VARCHAR(4),
+    [DID1] VARCHAR(8),
+    [DEPARTMENT_ID] VARCHAR(10),
+    [DEP_DET_TYPE] VARCHAR(12) NOT NULL,
+    [HEIP_EDU_SYSTEM] NVARCHAR(12) NOT NULL,
+    [HEIP_EDU_SYSTEM_NAME] NVARCHAR(12),
+    [STUDYTYPE] VARCHAR(12),
+    [D_1_COUNT] VARCHAR(800) NOT NULL,
+    [D_2_COUNT] VARCHAR(800) NOT NULL,
+    [D_3_COUNT] NVARCHAR(80) NOT NULL,
+    [D_4_COUNT] VARCHAR(100) NOT NULL,
+    [D_5_COUNT] VARCHAR(40) NOT NULL,
+    [D_6_COUNT] VARCHAR(800) NOT NULL,
+    [D_7_COUNT] VARCHAR(200),
+    [D_8_COUNT] VARCHAR(400),
+    [D_9_COUNT] INT,
+    [ACTIVE] VARCHAR(1) NOT NULL
+);
+```

@@ -1,0 +1,38 @@
+# SYS_B_PERIOD
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-12T10:30:42
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_PERIOD {
+    varchar_12 PERIOD_KEY
+    int PERIOD_SERIAL_KEY
+    int YEAR
+    int SEMESTER
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    int RPT_SEQ PK
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_PERIOD] (
+    [PERIOD_KEY] VARCHAR(12) NOT NULL,
+    [PERIOD_SERIAL_KEY] INT NOT NULL,
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [RPT_SEQ] INT NOT NULL,
+    CONSTRAINT [PK_SYS_B_PERIOD] PRIMARY KEY ([RPT_SEQ])
+);
+```

@@ -1,0 +1,38 @@
+# SYS_B_DOWNLOAD
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-12T10:30:42
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_DOWNLOAD {
+    varchar_12 DOWNLOAD_KEY PK
+    int DOWNLOAD_SERIAL_KEY PK
+    varchar_12 USER_ID
+    varchar_40 IP_ADR
+    varchar_400 RPT_NAME
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_DOWNLOAD] (
+    [DOWNLOAD_KEY] VARCHAR(12) NOT NULL,
+    [DOWNLOAD_SERIAL_KEY] INT NOT NULL,
+    [USER_ID] VARCHAR(12) NOT NULL,
+    [IP_ADR] VARCHAR(40),
+    [RPT_NAME] VARCHAR(400) NOT NULL,
+    [ACTIVE] VARCHAR(1),
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_B_DOWNLOAD] PRIMARY KEY ([DOWNLOAD_KEY], [DOWNLOAD_SERIAL_KEY])
+);
+```

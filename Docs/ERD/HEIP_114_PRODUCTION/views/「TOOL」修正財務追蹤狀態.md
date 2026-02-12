@@ -1,0 +1,53 @@
+# 「TOOL」修正財務追蹤狀態
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-12T10:33:04
+
+## Table Schema
+
+```mermaid
+erDiagram
+    「TOOL」修正財務追蹤狀態 {
+    int RPT_SEQ
+    varchar_12 FINANCIAL_SITUATION_KEY
+    int FINANCIAL_SITUATION_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    varchar_20 AUDIT_RANGE
+    varchar_40 SITUATION
+    varchar_400 FACTOR
+    int COUNT
+    varchar_400 RESULT
+    varchar_400 COMMENT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[「TOOL」修正財務追蹤狀態] (
+    [RPT_SEQ] INT NOT NULL,
+    [FINANCIAL_SITUATION_KEY] VARCHAR(12) NOT NULL,
+    [FINANCIAL_SITUATION_SERIAL_KEY] INT NOT NULL,
+    [YEAR] INT NOT NULL,
+    [DATA_SOURCE] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [AUDIT_RANGE] VARCHAR(20) NOT NULL,
+    [SITUATION] VARCHAR(40) NOT NULL,
+    [FACTOR] VARCHAR(400),
+    [COUNT] INT NOT NULL,
+    [RESULT] VARCHAR(400),
+    [COMMENT] VARCHAR(400),
+    [HAVE_DATA] VARCHAR(1) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL
+);
+```

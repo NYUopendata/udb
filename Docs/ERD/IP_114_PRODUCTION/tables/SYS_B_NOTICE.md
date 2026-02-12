@@ -1,0 +1,50 @@
+# SYS_B_NOTICE
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-12T10:30:42
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_B_NOTICE {
+    varchar_12 NOTICE_KEY
+    int NOTICE_SERIAL_KEY
+    varchar_8 WEB_SITE
+    varchar_150 NOTICE_TITLE
+    varchar_50 CONTENT_TITLE
+    nvarchar_2400 NOTICE_CONTENT
+    varchar_100 REGARDS
+    varchar_50 UNIT
+    varchar_12 NOTICE_GROUP
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    int RPT_SEQ PK
+    varchar_50 FILE_NAME
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_B_NOTICE] (
+    [NOTICE_KEY] VARCHAR(12) NOT NULL,
+    [NOTICE_SERIAL_KEY] INT NOT NULL,
+    [WEB_SITE] VARCHAR(8) NOT NULL,
+    [NOTICE_TITLE] VARCHAR(150) NOT NULL,
+    [CONTENT_TITLE] VARCHAR(50),
+    [NOTICE_CONTENT] NVARCHAR(2400) NOT NULL,
+    [REGARDS] VARCHAR(100),
+    [UNIT] VARCHAR(50),
+    [NOTICE_GROUP] VARCHAR(12),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [RPT_SEQ] INT NOT NULL,
+    [FILE_NAME] VARCHAR(50),
+    CONSTRAINT [PK_SYS_B_NOTICE] PRIMARY KEY ([RPT_SEQ])
+);
+```

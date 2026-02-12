@@ -1,0 +1,54 @@
+# SYS_RPT_FILE
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-12T10:33:04
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_FILE {
+    varchar_12 FUNCTION_KEY PK
+    int FUNCTION_SERIAL_KEY PK
+    varchar_40 RPT_FILE_ID
+    varchar_80 RPT_FILE_NAME
+    varchar_100 FILE_DESC
+    varchar_12 FILE_TYPE
+    int SEQUENCE
+    varchar_200 ACTION
+    varchar_200 CONTROLLER
+    varchar_200 DATA_NAME
+    varchar_200 FILE_NAME
+    varchar_1 SHOW_DETAIL
+    varchar_1 IS_INDEX
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_FILE] (
+    [FUNCTION_KEY] VARCHAR(12) NOT NULL,
+    [FUNCTION_SERIAL_KEY] INT NOT NULL,
+    [RPT_FILE_ID] VARCHAR(40) NOT NULL,
+    [RPT_FILE_NAME] VARCHAR(80),
+    [FILE_DESC] VARCHAR(100),
+    [FILE_TYPE] VARCHAR(12),
+    [SEQUENCE] INT,
+    [ACTION] VARCHAR(200),
+    [CONTROLLER] VARCHAR(200),
+    [DATA_NAME] VARCHAR(200),
+    [FILE_NAME] VARCHAR(200),
+    [SHOW_DETAIL] VARCHAR(1),
+    [IS_INDEX] VARCHAR(1),
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SYS_RPT_FILE] PRIMARY KEY ([FUNCTION_KEY], [FUNCTION_SERIAL_KEY])
+);
+```

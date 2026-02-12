@@ -1,0 +1,29 @@
+# {{ table_name }}
+
+> Schema: `{{ schema_name }}` | Type: `{{ table_type }}`
+> Generated: {{ generated_at }}
+
+## Table Schema
+
+```mermaid
+erDiagram
+    {{ table_name }} {
+{%- for col in columns %}
+    {{ col.mermaid_type }} {{ col.name }}{% if col.is_pk %} PK{% endif %}
+
+{%- endfor %}
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [{{ schema_name }}].[{{ table_name }}] (
+{%- for col_def in sql_col_defs %}
+{{ col_def }}{% if not loop.last or pk_constraint %},{% endif %}
+{%- endfor %}
+{%- if pk_constraint %}
+{{ pk_constraint }}
+{%- endif %}
+);
+```

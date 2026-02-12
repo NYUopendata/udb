@@ -1,0 +1,40 @@
+# SBRM_STEP_USER
+
+> Schema: `dbo` | Type: `BASE TABLE`
+> Generated: 2026-02-12T10:30:42
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SBRM_STEP_USER {
+    int RPT_SEQ PK
+    nvarchar_12 STEP_USER_KEY
+    int STEP_USER_SERIAL_KEY
+    nvarchar_12 STEP_KEY
+    nvarchar_12 USER_TYPE
+    nvarchar_12 USER_KEY
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SBRM_STEP_USER] (
+    [RPT_SEQ] INT NOT NULL,
+    [STEP_USER_KEY] NVARCHAR(12) NOT NULL,
+    [STEP_USER_SERIAL_KEY] INT NOT NULL,
+    [STEP_KEY] NVARCHAR(12) NOT NULL,
+    [USER_TYPE] NVARCHAR(12) NOT NULL,
+    [USER_KEY] NVARCHAR(12) NOT NULL,
+    [ACTIVE] NVARCHAR(1) NOT NULL,
+    [TRX_DATE] NVARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] NVARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    CONSTRAINT [PK_SBRM_STEP_USER] PRIMARY KEY ([RPT_SEQ])
+);
+```
