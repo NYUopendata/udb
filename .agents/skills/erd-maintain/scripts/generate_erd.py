@@ -127,14 +127,11 @@ def _render_schema_file(
             "sql_type": s_type,
             "is_pk": is_pk,
             "nullable": nullable,
-            "default": col.get("default"),
         })
 
         parts = [f"    [{col['name']}]", s_type]
         if not nullable:
             parts.append("NOT NULL")
-        if col.get("default"):
-            parts.append(f"DEFAULT {col['default']}")
         sql_col_defs.append(" ".join(parts))
 
     pk_constraint = ""
