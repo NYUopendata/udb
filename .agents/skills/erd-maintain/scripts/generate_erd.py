@@ -94,7 +94,15 @@ def sql_col_type(col: dict) -> str:
     return base
 
 
-
+def sanitize_mermaid_identifier(name: str) -> str:
+    """將欄位名稱中不合法的 Mermaid identifier 字元替換為合法字元。
+    
+    Mermaid erDiagram 的 attribute identifier 不支援 - 等特殊字元，
+    將其替換為 _ 以確保圖表正確渲染。
+    """
+    # 替換常見的不合法字元
+    sanitized = name.replace("-", "_").replace(" ", "_").replace(".", "_")
+    return sanitized
 
 
 # ---------------------------------------------------------------------------
@@ -120,9 +128,13 @@ def _render_schema_file(
         s_type = sql_col_type(col)
         is_pk = col["name"] in pk_set
         nullable = col["nullable"]
+        original_name = col["name"]
+        sanitized_name = sanitize_mermaid_identifier(original_name)
 
         col_entries.append({
-            "name": col["name"],
+            "name": original_name,
+            "mermaid_name": sanitized_name,
+            "needs_alias": sanitized_name != original_name,
             "mermaid_type": m_type,
             "sql_type": s_type,
             "is_pk": is_pk,

@@ -9,8 +9,7 @@
 erDiagram
     {{ table_name }} {
 {%- for col in columns %}
-    {{ col.mermaid_type }} {{ col.name }}{% if col.is_pk %} PK{% endif %}
-
+    {{ col.mermaid_type }} {{ col.mermaid_name }}{% if col.needs_alias %} "{{ col.name }}"{% endif %}{% if col.is_pk %} PK{% endif %}
 {%- endfor %}
     }
 ```
