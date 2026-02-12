@@ -1,52 +1,52 @@
 # REG_RESET_OUTPUT_1128
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     REG_RESET_OUTPUT_1128 {
-        nvarchar_150 A
-        nvarchar_150 B
-        nvarchar_150 C
-        nvarchar_150 D
-        nvarchar_150 E
-        nvarchar_150 F
-        nvarchar_150 G
-        nvarchar_150 H
-        nvarchar_150 I
-        nvarchar_150 J
-        nvarchar_150 K
-        nvarchar_150 L
-        nvarchar_150 M
-        nvarchar_150 N
-        nvarchar_150 O
-        nvarchar_150 P
-        nvarchar_150 Q
-        nvarchar_150 R
-        nvarchar_150 S
-        nvarchar_150 AK
-        nvarchar_150 AL
-        nvarchar_150 AM
-        nvarchar_150 AN
-        nvarchar_150 AO
-        nvarchar_150 AP
-        nvarchar_150 AQ
-        nvarchar_150 AR
-        nvarchar_150 AS
-        nvarchar_150 AT
-        nvarchar_150 AU
-        nvarchar_150 AV
-        nvarchar_150 AW
-        nvarchar_150 AX
-        nvarchar_150 AY
-        nvarchar_150 AZ
-        nvarchar_150 BA
-        nvarchar_150 BB
-        nvarchar_150 BC
-        nvarchar_150 BD
+    nvarchar_150 A
+    nvarchar_150 B
+    nvarchar_150 C
+    nvarchar_150 D
+    nvarchar_150 E
+    nvarchar_150 F
+    nvarchar_150 G
+    nvarchar_150 H
+    nvarchar_150 I
+    nvarchar_150 J
+    nvarchar_150 K
+    nvarchar_150 L
+    nvarchar_150 M
+    nvarchar_150 N
+    nvarchar_150 O
+    nvarchar_150 P
+    nvarchar_150 Q
+    nvarchar_150 R
+    nvarchar_150 S
+    nvarchar_150 AK
+    nvarchar_150 AL
+    nvarchar_150 AM
+    nvarchar_150 AN
+    nvarchar_150 AO
+    nvarchar_150 AP
+    nvarchar_150 AQ
+    nvarchar_150 AR
+    nvarchar_150 AS
+    nvarchar_150 AT
+    nvarchar_150 AU
+    nvarchar_150 AV
+    nvarchar_150 AW
+    nvarchar_150 AX
+    nvarchar_150 AY
+    nvarchar_150 AZ
+    nvarchar_150 BA
+    nvarchar_150 BB
+    nvarchar_150 BC
+    nvarchar_150 BD
     }
 ```
 

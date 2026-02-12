@@ -1,18 +1,18 @@
 # SYS_B_DEP_DEP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_DEP_DEP {
-        nvarchar_12 DEP_DET_KEY PK
-        int DEP_DET_SERIAL_KEY PK
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_12 DEPARTMENT_KEY "NOT NULL"
-        nvarchar_100 DEP_NAME
+    nvarchar_12 DEP_DET_KEY PK
+    int DEP_DET_SERIAL_KEY PK
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_12 DEPARTMENT_KEY
+    nvarchar_100 DEP_NAME
     }
 ```
 

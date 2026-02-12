@@ -1,48 +1,48 @@
 # OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_TABLE_NEW {
-        int YEAR "NOT NULL"
-        int SEMESTER "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        varchar_4 BUILD_TYPE_NAME "NOT NULL"
-        varchar_12 UNIVERSITY_TYPE_NAME
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_ID "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_NAME
-        varchar_40 GENDER_ID "NOT NULL"
-        varchar_2 GENDER_NAME "NOT NULL"
-        int COUNT
-        int SUBTOTAL "NOT NULL"
-        int STUDIES
-        int CONDUCT
-        int INCLINATION "NOT NULL"
-        int OVERDUE
-        int RESUMED
-        int PREGNANT
-        int PARENTAL
-        int INJURIES
-        int WORK
-        int OTHER "NOT NULL"
-        int ECONOMY
-        int CAREER "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        int SORTING_CODE
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        int S_TOTAL
-        int STU_SUBTOTAL
-        int EXPECT
-        int STU_OTHER
-        int SCH_SUBTOTAL
-        int SCH_OTHER
+    int YEAR
+    int SEMESTER
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    varchar_4 BUILD_TYPE_NAME
+    varchar_12 UNIVERSITY_TYPE_NAME
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_80 UNIVERSITY_NAME
+    nvarchar_12 HEIP_SYSTEM_ID
+    nvarchar_12 HEIP_SYSTEM_NAME
+    varchar_40 GENDER_ID
+    varchar_2 GENDER_NAME
+    int COUNT
+    int SUBTOTAL
+    int STUDIES
+    int CONDUCT
+    int INCLINATION
+    int OVERDUE
+    int RESUMED
+    int PREGNANT
+    int PARENTAL
+    int INJURIES
+    int WORK
+    int OTHER
+    int ECONOMY
+    int CAREER
+    varchar_1 ACTIVE
+    int SORTING_CODE
+    varchar_12 UNIVERSITY_KEY
+    int S_TOTAL
+    int STU_SUBTOTAL
+    int EXPECT
+    int STU_OTHER
+    int SCH_SUBTOTAL
+    int SCH_OTHER
     }
 ```
 

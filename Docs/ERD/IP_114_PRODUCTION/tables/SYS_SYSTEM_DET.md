@@ -1,28 +1,28 @@
 # SYS_SYSTEM_DET
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_SYSTEM_DET {
-        varchar_12 SYSTEM_DET_KEY PK
-        int SYSTEM_DET_SERIAL_KEY "NOT NULL"
-        varchar_12 UNIVERSITY_TYPE "NOT NULL"
-        varchar_12 SCHOOL_SYSTEM "NOT NULL"
-        varchar_40 SYSTEM_NAME "NOT NULL"
-        varchar_12 SYSTEM_TYPE "NOT NULL"
-        varchar_12 DATA_ID "NOT NULL"
-        varchar_12 STATIC_DNS
-        varchar_12 STATIC_LEVEL
-        varchar_12 DATABASE_DATA_CODE
-        int SORTING "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    varchar_12 SYSTEM_DET_KEY PK
+    int SYSTEM_DET_SERIAL_KEY
+    varchar_12 UNIVERSITY_TYPE
+    varchar_12 SCHOOL_SYSTEM
+    varchar_40 SYSTEM_NAME
+    varchar_12 SYSTEM_TYPE
+    varchar_12 DATA_ID
+    varchar_12 STATIC_DNS
+    varchar_12 STATIC_LEVEL
+    varchar_12 DATABASE_DATA_CODE
+    int SORTING
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

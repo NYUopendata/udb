@@ -1,32 +1,32 @@
 # OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_STAT_FOREIGN_STUDENT_STATISTICS_TABLE {
-        int YEAR "NOT NULL"
-        int SEMESTER "NOT NULL"
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        nvarchar_12 ISCED_ID "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_ID "NOT NULL"
-        varchar_800 BUILD_TYPE_NAME "NOT NULL"
-        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
-        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
-        nvarchar_100 ISCED_NAME "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_NAME
-        int D_5_COUNT
-        int D_6_COUNT
-        int D_7_COUNT
-        decimal_6_2 D_8_COUNT
-        varchar_1 ACTIVE "NOT NULL"
-        int SORTING_CODE
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
+    int YEAR
+    int SEMESTER
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    nvarchar_12 ISCED_ID
+    nvarchar_12 HEIP_SYSTEM_ID
+    varchar_800 BUILD_TYPE_NAME
+    varchar_800 UNIVERSITY_TYPE_NAME
+    nvarchar_80 UNIVERSITY_NAME
+    nvarchar_100 ISCED_NAME
+    nvarchar_12 HEIP_SYSTEM_NAME
+    int D_5_COUNT
+    int D_6_COUNT
+    int D_7_COUNT
+    decimal_6_2 D_8_COUNT
+    varchar_1 ACTIVE
+    int SORTING_CODE
+    varchar_12 UNIVERSITY_KEY
     }
 ```
 

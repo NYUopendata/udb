@@ -1,0 +1,39 @@
+# RESEARCHTYPE_FORCHARTRESEARCH6
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-12T10:33:04
+
+## Table Schema
+
+```mermaid
+erDiagram
+    RESEARCHTYPE_FORCHARTRESEARCH6 {
+    int YEAR
+    int SEMESTER
+    nvarchar_12 UKIND
+    nvarchar_12 UTYPE
+    varchar_800 D_8_COUNT
+    varchar_22 D_9_COUNT
+    int D_10_COUNT
+    varchar_1 WRITING_KIND
+    int SORTING_CODE
+    varchar_1 ACTIVE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[RESEARCHTYPE_FORCHARTRESEARCH6] (
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [UKIND] NVARCHAR(12) NOT NULL,
+    [UTYPE] NVARCHAR(12) NOT NULL,
+    [D_8_COUNT] VARCHAR(800) NOT NULL,
+    [D_9_COUNT] VARCHAR(22) NOT NULL,
+    [D_10_COUNT] INT,
+    [WRITING_KIND] VARCHAR(1) NOT NULL,
+    [SORTING_CODE] INT,
+    [ACTIVE] VARCHAR(1) NOT NULL
+);
+```

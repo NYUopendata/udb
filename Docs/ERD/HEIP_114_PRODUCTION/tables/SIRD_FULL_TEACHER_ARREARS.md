@@ -1,30 +1,30 @@
 # SIRD_FULL_TEACHER_ARREARS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_FULL_TEACHER_ARREARS {
-        int RptSeq PK
-        varchar_12 FullTeacherArrearsKey "NOT NULL"
-        int FullTeacherArrearsSerialKey "NOT NULL"
-        varchar_12 PeriodKey PK
-        varchar_12 DataSource PK
-        varchar_12 UniversityKey PK
-        varchar_8 DepartmentId PK
-        varchar_150 DepartmentName "NOT NULL"
-        varchar_150 Name PK
-        varchar_1 HasBackPay "NOT NULL"
-        varchar_12 Date PK
-        varchar_150 Reason "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RptSeq PK
+    varchar_12 FullTeacherArrearsKey
+    int FullTeacherArrearsSerialKey
+    varchar_12 PeriodKey PK
+    varchar_12 DataSource PK
+    varchar_12 UniversityKey PK
+    varchar_8 DepartmentId PK
+    varchar_150 DepartmentName
+    varchar_150 Name PK
+    varchar_1 HasBackPay
+    varchar_12 Date PK
+    varchar_150 Reason
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

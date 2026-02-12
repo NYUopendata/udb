@@ -1,15 +1,15 @@
 # CITY_TRANSFER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     CITY_TRANSFER {
-        nchar_10 HEDB_CITY "NOT NULL"
-        nchar_10 HEIP_CITY "NOT NULL"
+    nchar_10 HEDB_CITY
+    nchar_10 HEIP_CITY
     }
 ```
 

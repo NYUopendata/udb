@@ -1,28 +1,28 @@
 # OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_SIRD_INDUSTRY_COOPERATIVE_RESEARCH_PROJECT_TABLE {
-        int YEAR "NOT NULL"
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        varchar_800 BUILD_TYPE_NAME "NOT NULL"
-        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
-        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
-        int D_5_COUNT
-        decimal_38_0 D_6_COUNT
-        decimal_38_0 D_7_COUNT
-        decimal_38_0 D_8_COUNT
-        decimal_38_0 D_9_COUNT
-        decimal_20_2 D_10_COUNT
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY
+    int YEAR
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    varchar_800 BUILD_TYPE_NAME
+    varchar_800 UNIVERSITY_TYPE_NAME
+    nvarchar_80 UNIVERSITY_NAME
+    int D_5_COUNT
+    decimal_38_0 D_6_COUNT
+    decimal_38_0 D_7_COUNT
+    decimal_38_0 D_8_COUNT
+    decimal_38_0 D_9_COUNT
+    decimal_20_2 D_10_COUNT
+    varchar_1 ACTIVE
+    varchar_12 UNIVERSITY_KEY
     }
 ```
 

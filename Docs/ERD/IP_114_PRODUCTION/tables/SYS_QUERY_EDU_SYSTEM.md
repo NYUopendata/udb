@@ -1,24 +1,24 @@
 # SYS_QUERY_EDU_SYSTEM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_QUERY_EDU_SYSTEM {
-        nvarchar_12 EDU_SYSTEM_KEY PK
-        int EDU_SYSTEM_SERIAL_KEY PK
-        nvarchar_100 QUERY_EDU_SYSTEM "NOT NULL"
-        nvarchar_100 QUERY_EDU_SYSTEM_NAME "NOT NULL"
-        nvarchar_12 BASIC_EDU_SYSTEM "NOT NULL"
-        int SORING_CODE "NOT NULL"
-        nvarchar_12 LEVEL "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    nvarchar_12 EDU_SYSTEM_KEY PK
+    int EDU_SYSTEM_SERIAL_KEY PK
+    nvarchar_100 QUERY_EDU_SYSTEM
+    nvarchar_100 QUERY_EDU_SYSTEM_NAME
+    nvarchar_12 BASIC_EDU_SYSTEM
+    int SORING_CODE
+    nvarchar_12 LEVEL
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

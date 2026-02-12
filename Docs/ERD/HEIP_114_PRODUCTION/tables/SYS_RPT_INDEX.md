@@ -1,21 +1,21 @@
 # SYS_RPT_INDEX
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_RPT_INDEX {
-        varchar_100 INDEX_TYPE "NOT NULL"
-        varchar_100 UNIVERSITY_KIND "NOT NULL"
-        int KIND "NOT NULL"
-        int SORT "NOT NULL"
-        varchar_200 S_NAME "NOT NULL"
-        varchar_200 UNIVERSITY_SORT
-        int COUNT "NOT NULL"
-        int SEQ
+    varchar_100 INDEX_TYPE
+    varchar_100 UNIVERSITY_KIND
+    int KIND
+    int SORT
+    varchar_200 S_NAME
+    varchar_200 UNIVERSITY_SORT
+    int COUNT
+    int SEQ
     }
 ```
 

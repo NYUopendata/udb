@@ -1,19 +1,19 @@
 # CHARTFORPLAN
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     CHARTFORPLAN {
-        int YEAR
-        int SEMESTER
-        nvarchar_50 UTYPE
-        nvarchar_50 UKIND
-        nvarchar_50 SCHOOL
-        int COUNT
+    int YEAR
+    int SEMESTER
+    nvarchar_50 UTYPE
+    nvarchar_50 UKIND
+    nvarchar_50 SCHOOL
+    int COUNT
     }
 ```
 

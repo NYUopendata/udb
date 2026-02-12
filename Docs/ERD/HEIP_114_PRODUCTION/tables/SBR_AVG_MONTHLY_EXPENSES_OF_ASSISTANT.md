@@ -1,27 +1,27 @@
 # SBR_AVG_MONTHLY_EXPENSES_OF_ASSISTANT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SBR_AVG_MONTHLY_EXPENSES_OF_ASSISTANT {
-        int RPT_SEQ PK
-        nvarchar_12 AVG_MONTHLY_KEY "NOT NULL"
-        int AVG_MONTHLY_SERIAL_KEY "NOT NULL"
-        nvarchar_12 RPT_MST_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        int MONTH "NOT NULL"
-        nvarchar_20 CONTRACT "NOT NULL"
-        nvarchar_20 SALARY_LEVEL "NOT NULL"
-        int COUNT "NOT NULL"
-        nvarchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 AVG_MONTHLY_KEY
+    int AVG_MONTHLY_SERIAL_KEY
+    nvarchar_12 RPT_MST_KEY
+    nvarchar_12 UNIVERSITY_KEY
+    int MONTH
+    nvarchar_20 CONTRACT
+    nvarchar_20 SALARY_LEVEL
+    int COUNT
+    nvarchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

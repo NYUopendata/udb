@@ -1,39 +1,39 @@
 # SYS_RPT_TEACHER_QUERY_TEMP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_RPT_TEACHER_QUERY_TEMP {
-        nvarchar_12 TEACHER_QUERY_KEY PK
-        int TEACHER_QUERY_SERIAL_KEY PK
-        int YEAR
-        nvarchar_12 UKIND
-        nvarchar_12 UTYPE
-        nvarchar_12 UNIVERSITY_ID
-        nvarchar_20 UNIVERSITY_KIND
-        nvarchar_20 UNIVERSITY_TYPE
-        nvarchar_100 UNIVERSITY_NAME
-        nvarchar_6 DEPARTMENT_ID
-        nvarchar_200 DEPARTMENT_NAME
-        nvarchar_12 TEACHER_KEY
-        nvarchar_100 TEACHER_NAME
-        nvarchar_8 REGULAR
-        nvarchar_8 POSITION
-        nvarchar_20 TRANSFER
-        nvarchar_8 RANKNO
-        nvarchar_20 RANK
-        nvarchar_250 EXPERTISE
-        nvarchar_200 WEB_ADDRESS
-        nvarchar_20 IMPORT_TYPE
-        nvarchar_1 CHECK_STATUS
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    nvarchar_12 TEACHER_QUERY_KEY PK
+    int TEACHER_QUERY_SERIAL_KEY PK
+    int YEAR
+    nvarchar_12 UKIND
+    nvarchar_12 UTYPE
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_20 UNIVERSITY_KIND
+    nvarchar_20 UNIVERSITY_TYPE
+    nvarchar_100 UNIVERSITY_NAME
+    nvarchar_6 DEPARTMENT_ID
+    nvarchar_200 DEPARTMENT_NAME
+    nvarchar_12 TEACHER_KEY
+    nvarchar_100 TEACHER_NAME
+    nvarchar_8 REGULAR
+    nvarchar_8 POSITION
+    nvarchar_20 TRANSFER
+    nvarchar_8 RANKNO
+    nvarchar_20 RANK
+    nvarchar_250 EXPERTISE
+    nvarchar_200 WEB_ADDRESS
+    nvarchar_20 IMPORT_TYPE
+    nvarchar_1 CHECK_STATUS
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

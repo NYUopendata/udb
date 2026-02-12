@@ -1,41 +1,41 @@
 # OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_S_SIRD_RETIRE_REPORT_PRIVATE_SCHOOL_TABLE {
-        int YEAR "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        varchar_800 BUILD_TYPE_NAME "NOT NULL"
-        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
-        varchar_12 ISCED_ID "NOT NULL"
-        nvarchar_150 ISCED_NAME "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_ID "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_NAME
-        int winder_internship_male
-        int winder_internship_female
-        decimal_38_2 winder_internship_hours
-        int summber_internship_male
-        int summber_internship_female
-        decimal_38_2 summber_internship_hours
-        int semester_internship_male
-        int semester_internship_female
-        decimal_38_2 semester_internship_hours
-        int in_semester_internship_male
-        int in_semester_internship_female
-        decimal_38_2 in_semester_internship_hours
-        int year_internship_male
-        int year_internship_female
-        decimal_38_2 year_internship_hours
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
+    int YEAR
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    varchar_800 BUILD_TYPE_NAME
+    varchar_800 UNIVERSITY_TYPE_NAME
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_80 UNIVERSITY_NAME
+    varchar_12 ISCED_ID
+    nvarchar_150 ISCED_NAME
+    nvarchar_12 HEIP_SYSTEM_ID
+    nvarchar_12 HEIP_SYSTEM_NAME
+    int winder_internship_male
+    int winder_internship_female
+    decimal_38_2 winder_internship_hours
+    int summber_internship_male
+    int summber_internship_female
+    decimal_38_2 summber_internship_hours
+    int semester_internship_male
+    int semester_internship_female
+    decimal_38_2 semester_internship_hours
+    int in_semester_internship_male
+    int in_semester_internship_female
+    decimal_38_2 in_semester_internship_hours
+    int year_internship_male
+    int year_internship_female
+    decimal_38_2 year_internship_hours
+    varchar_12 UNIVERSITY_KEY
+    varchar_1 ACTIVE
     }
 ```
 

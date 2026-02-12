@@ -1,25 +1,25 @@
 # SIRD_PAYMENT_OF_ACADEMIC_RESEARCH
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_PAYMENT_OF_ACADEMIC_RESEARCH {
-        int rpt_seq PK
-        int serial_number "NOT NULL"
-        varchar_12 period_key "NOT NULL"
-        varchar_12 data_source "NOT NULL"
-        varchar_12 university_key "NOT NULL"
-        varchar_1 adjustment "NOT NULL"
-        varchar_1 payment "NOT NULL"
-        varchar_25 agreement "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
+    int rpt_seq PK
+    int serial_number
+    varchar_12 period_key
+    varchar_12 data_source
+    varchar_12 university_key
+    varchar_1 adjustment
+    varchar_1 payment
+    varchar_25 agreement
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user
+    int trx_user_serial_key
     }
 ```
 

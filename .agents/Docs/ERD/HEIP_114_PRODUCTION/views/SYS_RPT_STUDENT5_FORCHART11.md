@@ -1,0 +1,43 @@
+# SYS_RPT_STUDENT5_FORCHART11
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-12T11:10:55
+
+## Table Schema
+
+```mermaid
+erDiagram
+    SYS_RPT_STUDENT5_FORCHART11 {
+    int YEAR
+    int SEMESTER
+    nvarchar_12 UTYPE
+    nvarchar_12 UKIND
+    int SORTING_CODE
+    varchar_1 TYPE_SORTING
+    varchar_800 D_6_COUNT
+    varchar_800 D_7_COUNT
+    varchar_14 D_8_COUNT
+    varchar_14 D_9_COUNT
+    int D_10_COUNT
+    varchar_1 ACTIVE
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[SYS_RPT_STUDENT5_FORCHART11] (
+    [YEAR] INT NOT NULL,
+    [SEMESTER] INT NOT NULL,
+    [UTYPE] NVARCHAR(12) NOT NULL,
+    [UKIND] NVARCHAR(12) NOT NULL,
+    [SORTING_CODE] INT,
+    [TYPE_SORTING] VARCHAR(1) NOT NULL,
+    [D_6_COUNT] VARCHAR(800) NOT NULL,
+    [D_7_COUNT] VARCHAR(800) NOT NULL,
+    [D_8_COUNT] VARCHAR(14) NOT NULL,
+    [D_9_COUNT] VARCHAR(14) NOT NULL,
+    [D_10_COUNT] INT,
+    [ACTIVE] VARCHAR(1) NOT NULL
+);
+```

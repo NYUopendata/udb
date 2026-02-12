@@ -1,21 +1,21 @@
 # REST_CHECK_LOST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     REST_CHECK_LOST {
-        nvarchar_50 YEAR
-        nvarchar_50 SEMESTER
-        nvarchar_50 UNIVERSITY_ID
-        nvarchar_150 UNIVERSITY_NAME
-        nvarchar_50 DEPARTMENT_ID
-        nvarchar_150 DEPARTMENT_NAME
-        nvarchar_150 S1_DEPARTMENT_NAME
-        nvarchar_50 SYSTEM_NAME
+    nvarchar_50 YEAR
+    nvarchar_50 SEMESTER
+    nvarchar_50 UNIVERSITY_ID
+    nvarchar_150 UNIVERSITY_NAME
+    nvarchar_50 DEPARTMENT_ID
+    nvarchar_150 DEPARTMENT_NAME
+    nvarchar_150 S1_DEPARTMENT_NAME
+    nvarchar_50 SYSTEM_NAME
     }
 ```
 

@@ -1,29 +1,29 @@
 # MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION {
-        int RPT_SEQ PK
-        varchar_12 ASSISTANT_IMPLEMENTATION_KEY "NOT NULL"
-        int ASSISTANT_IMPLEMENTATION_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_20 CATEGORY "NOT NULL"
-        nvarchar_20 TYPE "NOT NULL"
-        int COUNT "NOT NULL"
-        decimal_10_0 NT "NOT NULL"
-        decimal_10_2 HOUR "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    varchar_12 ASSISTANT_IMPLEMENTATION_KEY
+    int ASSISTANT_IMPLEMENTATION_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    nvarchar_20 CATEGORY
+    nvarchar_20 TYPE
+    int COUNT
+    decimal_10_0 NT
+    decimal_10_2 HOUR
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

@@ -1,27 +1,27 @@
 # SBR_PART_TIME_ASSISTANT_AND_EXPENDITURE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SBR_PART_TIME_ASSISTANT_AND_EXPENDITURE {
-        int RPT_SEQ PK
-        varchar_12 ASSISTANT_EXPENDITURE_KEY "NOT NULL"
-        int ASSISTANT_EXPENDITURE_SERIAL_KEY "NOT NULL"
-        varchar_12 RPT_MST_KEY "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_12 POSITION "NOT NULL"
-        varchar_12 CONTRACT "NOT NULL"
-        varchar_12 IDENTITY_STATUS "NOT NULL"
-        int COUNT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    varchar_12 ASSISTANT_EXPENDITURE_KEY
+    int ASSISTANT_EXPENDITURE_SERIAL_KEY
+    varchar_12 RPT_MST_KEY
+    varchar_12 UNIVERSITY_KEY
+    varchar_12 POSITION
+    varchar_12 CONTRACT
+    varchar_12 IDENTITY_STATUS
+    int COUNT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

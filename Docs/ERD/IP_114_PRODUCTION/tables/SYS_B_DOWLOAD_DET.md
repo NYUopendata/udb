@@ -1,25 +1,25 @@
 # SYS_B_DOWLOAD_DET
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_DOWLOAD_DET {
-        varchar_12 DOWLOAD_DET_KEY PK
-        int DOWLOAD_DET_SERIAL_KEY PK
-        varchar_50 IP_ADR "NOT NULL"
-        varchar_100 COUNTRY_CODE
-        varchar_140 COUNTRY_NAME
-        varchar_100 REGION_CODE
-        varchar_140 REGION_NAME
-        varchar_140 CITY
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    varchar_12 DOWLOAD_DET_KEY PK
+    int DOWLOAD_DET_SERIAL_KEY PK
+    varchar_50 IP_ADR
+    varchar_100 COUNTRY_CODE
+    varchar_140 COUNTRY_NAME
+    varchar_100 REGION_CODE
+    varchar_140 REGION_NAME
+    varchar_140 CITY
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

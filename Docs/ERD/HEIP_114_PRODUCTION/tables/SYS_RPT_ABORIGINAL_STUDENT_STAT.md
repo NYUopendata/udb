@@ -1,41 +1,41 @@
 # SYS_RPT_ABORIGINAL_STUDENT_STAT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_RPT_ABORIGINAL_STUDENT_STAT {
-        varchar_12 RPT_KEY PK
-        int RPT_SERIAL_KEY PK
-        int YEAR "NOT NULL"
-        int SEMESTER "NOT NULL"
-        varchar_12 UKIND "NOT NULL"
-        nvarchar_12 UNIVERSITY_KIND "NOT NULL"
-        varchar_12 UTYPE "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE "NOT NULL"
-        varchar_4 UNIVERSITY_ID "NOT NULL"
-        nvarchar_150 UNIVERSITY_NAME "NOT NULL"
-        varchar_2 DISCIPLINE_ID "NOT NULL"
-        varchar_4 CLASS_ID "NOT NULL"
-        nvarchar_6 DEPARTMENT_ID
-        nvarchar_100 DEPARTMENT_NAME "NOT NULL"
-        varchar_10 SYSTEM_ID "NOT NULL"
-        nvarchar_30 SYSTEM_NAME "NOT NULL"
-        int SYSTEM_SORTING_CODE "NOT NULL"
-        int GRADE_ID "NOT NULL"
-        nvarchar_10 GRADE_NAME "NOT NULL"
-        varchar_2 RACE_ID "NOT NULL"
-        nvarchar_30 RACE_NAME "NOT NULL"
-        int MALE_COUNT "NOT NULL"
-        int FEMALE_COUNT "NOT NULL"
-        int TOTAL_COUNT "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    varchar_12 RPT_KEY PK
+    int RPT_SERIAL_KEY PK
+    int YEAR
+    int SEMESTER
+    varchar_12 UKIND
+    nvarchar_12 UNIVERSITY_KIND
+    varchar_12 UTYPE
+    nvarchar_12 UNIVERSITY_TYPE
+    varchar_4 UNIVERSITY_ID
+    nvarchar_150 UNIVERSITY_NAME
+    varchar_2 DISCIPLINE_ID
+    varchar_4 CLASS_ID
+    nvarchar_6 DEPARTMENT_ID
+    nvarchar_100 DEPARTMENT_NAME
+    varchar_10 SYSTEM_ID
+    nvarchar_30 SYSTEM_NAME
+    int SYSTEM_SORTING_CODE
+    int GRADE_ID
+    nvarchar_10 GRADE_NAME
+    varchar_2 RACE_ID
+    nvarchar_30 RACE_NAME
+    int MALE_COUNT
+    int FEMALE_COUNT
+    int TOTAL_COUNT
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

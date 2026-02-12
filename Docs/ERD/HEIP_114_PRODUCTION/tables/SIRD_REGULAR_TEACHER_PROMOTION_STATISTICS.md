@@ -1,29 +1,29 @@
 # SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_REGULAR_TEACHER_PROMOTION_STATISTICS {
-        int RPT_SEQ PK
-        nvarchar_12 TEACHER_PROMOTION_KEY "NOT NULL"
-        int TEACHER_PROMOTION_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        nvarchar_12 DATA_SOURCE "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_1 MOE_AUTHORIZE "NOT NULL"
-        nvarchar_50 PROMOTION_TYPE
-        nvarchar_1 PROMOTION_STATUS "NOT NULL"
-        nvarchar_20 RANK "NOT NULL"
-        int COUNT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 TEACHER_PROMOTION_KEY
+    int TEACHER_PROMOTION_SERIAL_KEY
+    int YEAR
+    nvarchar_12 DATA_SOURCE
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_1 MOE_AUTHORIZE
+    nvarchar_50 PROMOTION_TYPE
+    nvarchar_1 PROMOTION_STATUS
+    nvarchar_20 RANK
+    int COUNT
+    varchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

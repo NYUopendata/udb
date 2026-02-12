@@ -1,15 +1,15 @@
 # EXTERNAL_TECH_TEACHER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     EXTERNAL_TECH_TEACHER {
-        nvarchar_50 EXTERNAL_TEACHER_ID
-        int YEAR
+    nvarchar_50 EXTERNAL_TEACHER_ID
+    int YEAR
     }
 ```
 

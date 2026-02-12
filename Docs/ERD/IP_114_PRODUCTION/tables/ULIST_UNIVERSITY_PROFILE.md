@@ -1,26 +1,26 @@
 # ULIST_UNIVERSITY_PROFILE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ULIST_UNIVERSITY_PROFILE {
-        int RPT_SEQ PK
-        nvarchar_12 PROFILE_KEY "NOT NULL"
-        int PROFILE_SERIAL_KEY "NOT NULL"
-        nvarchar_12 PERIOD_KEY "NOT NULL"
-        nvarchar_12 SECTION "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_120 WEB_ADDRESS "NOT NULL"
-        nvarchar_1800 INTRODUCTION "NOT NULL"
-        nvarchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 PROFILE_KEY
+    int PROFILE_SERIAL_KEY
+    nvarchar_12 PERIOD_KEY
+    nvarchar_12 SECTION
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_120 WEB_ADDRESS
+    nvarchar_1800 INTRODUCTION
+    nvarchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

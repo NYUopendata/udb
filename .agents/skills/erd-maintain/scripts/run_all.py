@@ -47,10 +47,6 @@ def parse_args():
         "--include-views", action="store_true",
         help="包含 VIEW",
     )
-    parser.add_argument(
-        "--max-cluster-size", type=int, default=15,
-        help="聚類表數上限",
-    )
     return parser.parse_args()
 
 
@@ -186,7 +182,6 @@ def main():
             output_base=output_dir,
             include_log=include_log,
             include_views=include_views,
-            max_cluster_size=args.max_cluster_size,
         )
         print(f"  [DONE] {os.path.join(output_dir, db_name)}")
         

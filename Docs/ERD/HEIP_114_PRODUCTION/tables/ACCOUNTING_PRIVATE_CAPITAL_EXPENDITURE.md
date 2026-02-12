@@ -1,27 +1,27 @@
 # ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE {
-        int RPT_SEQ PK
-        varchar_12 CAPITAL_EXPENDITURE_KEY "NOT NULL"
-        int CAPITAL_EXPENDITURE_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        varchar_12 YEAR_TYPE "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_40 CAPITAL_EXPENDITURE_TYPE "NOT NULL"
-        decimal_15_5 NT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    varchar_12 CAPITAL_EXPENDITURE_KEY
+    int CAPITAL_EXPENDITURE_SERIAL_KEY
+    int YEAR
+    varchar_12 YEAR_TYPE
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    varchar_40 CAPITAL_EXPENDITURE_TYPE
+    decimal_15_5 NT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

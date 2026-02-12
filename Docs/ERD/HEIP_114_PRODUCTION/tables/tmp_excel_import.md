@@ -1,25 +1,25 @@
 # TMP_EXCEL_IMPORT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     TMP_EXCEL_IMPORT {
-        nvarchar_5 AcademicYear
-        nvarchar_10 UnivCode
-        nvarchar_200 UnivName
-        nvarchar_4 a_id
-        nvarchar_20 a_name
-        nvarchar_4 di_id
-        nvarchar_20 di_name
-        nvarchar_12 isced_id
-        nvarchar_200 DeptName
-        nvarchar_50 Degree
-        int Cnt1
-        int Cnt2
+    nvarchar_5 AcademicYear
+    nvarchar_10 UnivCode
+    nvarchar_200 UnivName
+    nvarchar_4 a_id
+    nvarchar_20 a_name
+    nvarchar_4 di_id
+    nvarchar_20 di_name
+    nvarchar_12 isced_id
+    nvarchar_200 DeptName
+    nvarchar_50 Degree
+    int Cnt1
+    int Cnt2
     }
 ```
 

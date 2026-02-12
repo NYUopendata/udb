@@ -1,16 +1,16 @@
 # HEDB_DEPARTMENT_TRANSFER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     HEDB_DEPARTMENT_TRANSFER {
-        nvarchar_50 DEPARTMENT_ID "NOT NULL"
-        nvarchar_250 DEPARTMENT_NAME "NOT NULL"
-        nvarchar_50 STATIC_DEPARTMENT_ID
+    nvarchar_50 DEPARTMENT_ID
+    nvarchar_250 DEPARTMENT_NAME
+    nvarchar_50 STATIC_DEPARTMENT_ID
     }
 ```
 

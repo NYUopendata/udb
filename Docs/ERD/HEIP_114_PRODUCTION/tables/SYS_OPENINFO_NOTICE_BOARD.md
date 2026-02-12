@@ -1,27 +1,27 @@
 # SYS_OPENINFO_NOTICE_BOARD
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_OPENINFO_NOTICE_BOARD {
-        int Code "NOT NULL"
-        varchar_12 NOTICE_KEY PK
-        int NOTICE_SERIAL_KEY PK
-        nvarchar_200 NOTICE_TITLE "NOT NULL"
-        nvarchar_200 CONTENT_TITLE
-        nvarchar_600 NOTICE_CONTENT
-        nvarchar_600 REGARDS
-        nvarchar_600 UNIT
-        nvarchar_12 NOTICE_GROUP
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        varchar_200 FILE_NAME
+    int Code
+    varchar_12 NOTICE_KEY PK
+    int NOTICE_SERIAL_KEY PK
+    nvarchar_200 NOTICE_TITLE
+    nvarchar_200 CONTENT_TITLE
+    nvarchar_600 NOTICE_CONTENT
+    nvarchar_600 REGARDS
+    nvarchar_600 UNIT
+    nvarchar_12 NOTICE_GROUP
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    varchar_200 FILE_NAME
     }
 ```
 

@@ -1,24 +1,24 @@
 # QCT_EXPERTISE_ERROR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     QCT_EXPERTISE_ERROR {
-        int RPT_SEQ PK
-        nvarchar_12 EXPERTISE_ERROR_KEY "NOT NULL"
-        int EXPERTISE_ERROR_SERIAL_KEY "NOT NULL"
-        nvarchar_50 TEACHER_KEY "NOT NULL"
-        nvarchar_15 ERROR_COLUMN
-        nvarchar_12 ERROR_ID "NOT NULL"
-        nvarchar_200 COMMENT
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 EXPERTISE_ERROR_KEY
+    int EXPERTISE_ERROR_SERIAL_KEY
+    nvarchar_50 TEACHER_KEY
+    nvarchar_15 ERROR_COLUMN
+    nvarchar_12 ERROR_ID
+    nvarchar_200 COMMENT
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

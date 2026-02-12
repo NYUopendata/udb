@@ -1,26 +1,26 @@
 # QA_OPENDATA_STAT_AUDIT_NOTIFY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     QA_OPENDATA_STAT_AUDIT_NOTIFY {
-        int RPT_SEQ PK
-        nvarchar_12 AUDIT_NOTIFY_KEY "NOT NULL"
-        int AUDIT_NOTIFY_SERIAL_KEY "NOT NULL"
-        nvarchar_12 PERIOD_KEY "NOT NULL"
-        nvarchar_12 SECTION "NOT NULL"
-        varchar_12 UNIVERSTIY_KEY "NOT NULL"
-        nvarchar_30 ITEM_TYPE "NOT NULL"
-        int NOTIFY_COUNT "NOT NULL"
-        nvarchar_200 COMMENT
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 AUDIT_NOTIFY_KEY
+    int AUDIT_NOTIFY_SERIAL_KEY
+    nvarchar_12 PERIOD_KEY
+    nvarchar_12 SECTION
+    varchar_12 UNIVERSTIY_KEY
+    nvarchar_30 ITEM_TYPE
+    int NOTIFY_COUNT
+    nvarchar_200 COMMENT
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

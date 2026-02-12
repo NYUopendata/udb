@@ -1,17 +1,17 @@
 # WORK
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     WORK {
-        int YEAR
-        nvarchar_50 UNIVERSITY_ID
-        nvarchar_150 UNIVERSITY_NAME
-        int COUNT
+    int YEAR
+    nvarchar_50 UNIVERSITY_ID
+    nvarchar_150 UNIVERSITY_NAME
+    int COUNT
     }
 ```
 

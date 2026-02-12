@@ -1,38 +1,38 @@
 # OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_SIRD_S_PROLONGED_STUDY_STUDENTS_STATISTICS_TABLE {
-        int Year "NOT NULL"
-        nvarchar_12 University_ID "NOT NULL"
-        varchar_800 University_Kind "NOT NULL"
-        varchar_800 University_Type "NOT NULL"
-        nvarchar_80 University_Name "NOT NULL"
-        varchar_12 Department_ID "NOT NULL"
-        varchar_100 Department_Name "NOT NULL"
-        nvarchar_12 System_Name
-        varchar_800 Gender "NOT NULL"
-        varchar_80 Gender_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_ID "NOT NULL"
-        int Factor1
-        int Factor2
-        int Factor3
-        int Factor4
-        int Factor5
-        int Factor6
-        int Factor7
-        varchar_30 Factor8
-        int Factor_count
-        varchar_1 ACTIVE "NOT NULL"
-        int SORTING_CODE
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
+    int Year
+    nvarchar_12 University_ID
+    varchar_800 University_Kind
+    varchar_800 University_Type
+    nvarchar_80 University_Name
+    varchar_12 Department_ID
+    varchar_100 Department_Name
+    nvarchar_12 System_Name
+    varchar_800 Gender
+    varchar_80 Gender_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 HEIP_SYSTEM_ID
+    int Factor1
+    int Factor2
+    int Factor3
+    int Factor4
+    int Factor5
+    int Factor6
+    int Factor7
+    varchar_30 Factor8
+    int Factor_count
+    varchar_1 ACTIVE
+    int SORTING_CODE
+    varchar_12 UNIVERSITY_KEY
     }
 ```
 

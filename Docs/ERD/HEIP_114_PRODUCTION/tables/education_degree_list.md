@@ -1,18 +1,18 @@
 # EDUCATION_DEGREE_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     EDUCATION_DEGREE_LIST {
-        int id PK
-        int year "NOT NULL"
-        nvarchar_150 degree_chinese_name "NOT NULL"
-        nvarchar_150 degree_english_name "NOT NULL"
-        nvarchar_50 degree_english_short_name "NOT NULL"
+    int id PK
+    int year
+    nvarchar_150 degree_chinese_name
+    nvarchar_150 degree_english_name
+    nvarchar_50 degree_english_short_name
     }
 ```
 

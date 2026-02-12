@@ -1,6 +1,6 @@
 # Table Usage Checklist
 
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Summary
 
@@ -36,19 +36,19 @@
 | ✅ IN_USE | SBR_REPORT_IMPORT | BASE TABLE | 7 | IP_Web.Domain.ReportBase, slnOpenInfo | - |
 | ✅ IN_USE | SBR_REPORT_OPERATOR | BASE TABLE | 8 | IP_Web.Domain.ReportBase, slnOpenInfo | - |
 | ✅ IN_USE | SQCM_UNIVERSITY | BASE TABLE | 9 | IP_Web.Domain.System, slnOpenInfo | - |
-| ✅ IN_USE | SSYS_COMBOBOX_LIST | BASE TABLE | 66 | IP_Web.Domain.System, ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SSYS_COMBOBOX_LIST | BASE TABLE | 65 | IP_Web.Domain.System, ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SSYS_COMBOBOX_LIST_TYPE | BASE TABLE | 7 | IP_Web.Domain.System, slnOpenInfo | - |
 | ✅ IN_USE | STAT_FOREIGN_STUDENT_STATISTICS | BASE TABLE | 15 | ImportExcel | - |
 | ✅ IN_USE | STAT_ISCED | BASE TABLE | 9 | IP_Web.Domain.System, ImportExcel | - |
 | ✅ IN_USE | SWIP_ENTITY | BASE TABLE | 9 | IP_Web.Domain.System, slnOpenInfo | - |
-| ✅ IN_USE | SYS_B_COLLEGE | BASE TABLE | 37 | ImportExcel, slnOpenInfo | - |
-| ✅ IN_USE | SYS_B_COLLEGE_GROUP | BASE TABLE | 22 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_B_COLLEGE | BASE TABLE | 34 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_B_COLLEGE_GROUP | BASE TABLE | 19 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_COLLEGE_WRONG | BASE TABLE | 1 | ImportExcel | - |
 | ✅ IN_USE | SYS_B_COL_TEA | BASE TABLE | 20 | ImportExcel, slnOpenInfo | - |
-| ✅ IN_USE | SYS_B_DEPARTMENT | BASE TABLE | 43 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_B_DEPARTMENT | BASE TABLE | 40 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_DEPARTMENT_WRONG | BASE TABLE | 1 | ImportExcel | - |
 | ✅ IN_USE | SYS_B_DEP_DEP | BASE TABLE | 1 | ImportExcel | - |
-| ✅ IN_USE | SYS_B_DEP_DET | BASE TABLE | 31 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_B_DEP_DET | BASE TABLE | 30 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_DEP_DET_WRONG | BASE TABLE | 2 | ImportExcel | - |
 | ✅ IN_USE | SYS_B_DEP_TEA | BASE TABLE | 23 | ImportExcel, slnOpenInfo | - |
 | ⚠️ UNUSED | SYS_B_DOWLOAD_DET | BASE TABLE | 0 | - | - |
@@ -65,7 +65,7 @@
 | ✅ IN_USE | SYS_B_TEACHER | BASE TABLE | 87 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_TEACHER_WRONG | BASE TABLE | 5 | ImportExcel | - |
 | ✅ IN_USE | SYS_B_UNIT | BASE TABLE | 15 | ImportExcel, slnOpenInfo | - |
-| ✅ IN_USE | SYS_B_UNIVERSITY | BASE TABLE | 102 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_B_UNIVERSITY | BASE TABLE | 97 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_UNIVERSITY_AREA | BASE TABLE | 13 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_UNIVERSITY_DETAIL | BASE TABLE | 8 | ImportExcel, slnOpenInfo | - |
 | ✅ IN_USE | SYS_B_UNI_TEA | BASE TABLE | 44 | ImportExcel, slnOpenInfo | - |
@@ -81,14 +81,14 @@
 | ✅ IN_USE | SYS_PAPER_ERROR_LIST | BASE TABLE | 18 | slnOpenInfo | - |
 | ✅ IN_USE | SYS_QUERY_EDU_SYSTEM | BASE TABLE | 5 | ImportExcel, slnOpenInfo | - |
 | ⚠️ UNUSED | SYS_RPT_LINK_QUERY | BASE TABLE | 0 | - | - |
-| ✅ IN_USE | SYS_RPT_MST | BASE TABLE | 4 | ImportExcel | - |
+| ✅ IN_USE | SYS_RPT_MST | BASE TABLE | 3 | ImportExcel | - |
 | ✅ IN_USE | SYS_RPT_TEACHER_QUERY | BASE TABLE | 5 | ImportExcel, slnOpenInfo | - |
 | ⚠️ UNUSED | SYS_RPT_TEACHER_QUERY_HISTORY | BASE TABLE | 0 | - | - |
 | ✅ IN_USE | SYS_RPT_TEACHER_QUERY_TEMP | BASE TABLE | 5 | slnOpenInfo | - |
 | ⚠️ UNUSED | SYS_RPT_UNIVERSITY | BASE TABLE | 0 | - | - |
 | ✅ IN_USE | SYS_SEQ | BASE TABLE | 12 | IP_Web.Domain.Common, IP_Web.Domain.System, ImportExcel | - |
-| ✅ IN_USE | SYS_SYSTEM_DET | BASE TABLE | 38 | IP_Web.Domain.System, ImportExcel, slnOpenInfo | - |
-| ✅ IN_USE | TEST | BASE TABLE | 7 | ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | SYS_SYSTEM_DET | BASE TABLE | 34 | IP_Web.Domain.System, ImportExcel, slnOpenInfo | - |
+| ✅ IN_USE | TEST | BASE TABLE | 6 | ImportExcel, slnOpenInfo | - |
 | ⚠️ UNUSED | ULIST_ORGANIZE | BASE TABLE | 0 | - | - |
 | ⚠️ UNUSED | ULIST_ORGANIZE_CONTACT | BASE TABLE | 0 | - | - |
 | ⚠️ UNUSED | ULIST_ORGANIZE_INFO | BASE TABLE | 0 | - | - |

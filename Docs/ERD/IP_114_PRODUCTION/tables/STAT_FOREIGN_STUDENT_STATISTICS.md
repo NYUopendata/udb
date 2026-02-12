@@ -1,37 +1,37 @@
 # STAT_FOREIGN_STUDENT_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     STAT_FOREIGN_STUDENT_STATISTICS {
-        int RPT_SEQ PK
-        nvarchar_12 FOREIGN_STUDENT_KEY "NOT NULL"
-        int FOREIGN_STUDENT_SERIAL_KEY "NOT NULL"
-        nvarchar_12 RPT_MST_KEY "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_12 DEPARTMENT_ID "NOT NULL"
-        nvarchar_100 DEPARTMENT_NAME "NOT NULL"
-        nvarchar_12 LEVEL "NOT NULL"
-        nvarchar_12 DNS "NOT NULL"
-        nvarchar_12 NATION "NOT NULL"
-        nvarchar_50 AREA_NAME "NOT NULL"
-        nvarchar_12 IDENTITY_STATUS "NOT NULL"
-        nvarchar_12 ADMISSION "NOT NULL"
-        nvarchar_100 CLASS
-        decimal_10_2 FOREIGN_PERCENT "NOT NULL"
-        varchar_2 GRADE "NOT NULL"
-        varchar_10 GENDER "NOT NULL"
-        int COUNT
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 FOREIGN_STUDENT_KEY
+    int FOREIGN_STUDENT_SERIAL_KEY
+    nvarchar_12 RPT_MST_KEY
+    varchar_12 DATA_SOURCE
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_12 DEPARTMENT_ID
+    nvarchar_100 DEPARTMENT_NAME
+    nvarchar_12 LEVEL
+    nvarchar_12 DNS
+    nvarchar_12 NATION
+    nvarchar_50 AREA_NAME
+    nvarchar_12 IDENTITY_STATUS
+    nvarchar_12 ADMISSION
+    nvarchar_100 CLASS
+    decimal_10_2 FOREIGN_PERCENT
+    varchar_2 GRADE
+    varchar_10 GENDER
+    int COUNT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

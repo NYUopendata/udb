@@ -1,26 +1,26 @@
 # QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     QA_OPENDATA_STAT_FORM_AUDITA_AND_UNAUDITA_RESULT_TABLE {
-        int YEAR "NOT NULL"
-        varchar_800 BUILD_TYPE_NAME "NOT NULL"
-        varchar_800 UNIVERSITY_TYPE_NAME "NOT NULL"
-        varchar_12 STAT_UNIVERSITY_ID "NOT NULL"
-        varchar_120 UNIVERSITY_CHT_NAME "NOT NULL"
-        varchar_120 GROUP_NAME "NOT NULL"
-        varchar_100 REPORT_ID
-        varchar_120 REPORT_NAME "NOT NULL"
-        nvarchar_12 ERROR_ID
-        nvarchar_200 COMMENT
-        nvarchar_19 TRX_DATE
-        int GROUP_SEQ "NOT NULL"
-        int REPORT_SEQ "NOT NULL"
+    int YEAR
+    varchar_800 BUILD_TYPE_NAME
+    varchar_800 UNIVERSITY_TYPE_NAME
+    varchar_12 STAT_UNIVERSITY_ID
+    varchar_120 UNIVERSITY_CHT_NAME
+    varchar_120 GROUP_NAME
+    varchar_100 REPORT_ID
+    varchar_120 REPORT_NAME
+    nvarchar_12 ERROR_ID
+    nvarchar_200 COMMENT
+    nvarchar_19 TRX_DATE
+    int GROUP_SEQ
+    int REPORT_SEQ
     }
 ```
 

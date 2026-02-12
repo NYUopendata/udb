@@ -1,46 +1,46 @@
 # OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_TABLE_AFTER_111
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_STAT_DROP_OUT_STUDENT_STATISTICS_TABLE_AFTER_111 {
-        int YEAR "NOT NULL"
-        int SEMESTER "NOT NULL"
-        varchar_4 BUILD_TYPE_NAME "NOT NULL"
-        nvarchar_12 BUILD_TYPE_ID "NOT NULL"
-        nvarchar_12 UNIVERSITY_TYPE_ID "NOT NULL"
-        varchar_12 UNIVERSITY_TYPE_NAME "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_80 UNIVERSITY_NAME "NOT NULL"
-        varchar_12 ISCED_ID
-        varchar_100 ISCED_NAME "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_ID "NOT NULL"
-        nvarchar_12 HEIP_SYSTEM_NAME
-        varchar_40 GENDER_ID "NOT NULL"
-        varchar_2 GENDER_NAME "NOT NULL"
-        int STU_SUBTOTAL
-        int SCH_SUBTOTAL
-        int STUDIES
-        int CONDUCT
-        int OVERDUE
-        int RESUMED
-        int PREGNANT
-        int PARENTAL
-        int INJURIES
-        int WORK
-        int ECONOMY
-        int EXPECT
-        int STU_OTHER
-        int SCH_OTHER
-        varchar_1 ACTIVE "NOT NULL"
-        int SORTING_CODE
-        int COUNT
-        int S_TOTAL
+    int YEAR
+    int SEMESTER
+    varchar_4 BUILD_TYPE_NAME
+    nvarchar_12 BUILD_TYPE_ID
+    nvarchar_12 UNIVERSITY_TYPE_ID
+    varchar_12 UNIVERSITY_TYPE_NAME
+    varchar_12 UNIVERSITY_KEY
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_80 UNIVERSITY_NAME
+    varchar_12 ISCED_ID
+    varchar_100 ISCED_NAME
+    nvarchar_12 HEIP_SYSTEM_ID
+    nvarchar_12 HEIP_SYSTEM_NAME
+    varchar_40 GENDER_ID
+    varchar_2 GENDER_NAME
+    int STU_SUBTOTAL
+    int SCH_SUBTOTAL
+    int STUDIES
+    int CONDUCT
+    int OVERDUE
+    int RESUMED
+    int PREGNANT
+    int PARENTAL
+    int INJURIES
+    int WORK
+    int ECONOMY
+    int EXPECT
+    int STU_OTHER
+    int SCH_OTHER
+    varchar_1 ACTIVE
+    int SORTING_CODE
+    int COUNT
+    int S_TOTAL
     }
 ```
 

@@ -1,26 +1,26 @@
 # STUDB_STUDENT_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     STUDB_STUDENT_STATISTICS {
-        int RPT_SEQ PK
-        varchar_12 STUDB_STUDENT_KEY "NOT NULL"
-        int STUDB_STUDENT_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_12 EDU_SYSTEM_ID "NOT NULL"
-        int COUNT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    varchar_12 STUDB_STUDENT_KEY
+    int STUDB_STUDENT_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    varchar_12 EDU_SYSTEM_ID
+    int COUNT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 
