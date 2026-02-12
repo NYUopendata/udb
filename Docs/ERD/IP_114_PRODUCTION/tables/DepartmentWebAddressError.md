@@ -1,7 +1,7 @@
 # DEPARTMENTWEBADDRESSERROR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -24,6 +24,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -43,3 +44,4 @@ CREATE TABLE [dbo].[DEPARTMENTWEBADDRESSERROR] (
     [reason] NVARCHAR(50)
 );
 ```
+

@@ -1,7 +1,7 @@
 # SYS_B_USER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -32,6 +32,7 @@ erDiagram
     int ERROR_TIMES
     }
 ```
+
 
 ## CREATE TABLE
 

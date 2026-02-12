@@ -1,7 +1,7 @@
 # SYS_B_FUNCTION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -28,6 +28,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -52,3 +53,4 @@ CREATE TABLE [dbo].[SYS_B_FUNCTION] (
     CONSTRAINT [PK_SYS_B_FUNCTION] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

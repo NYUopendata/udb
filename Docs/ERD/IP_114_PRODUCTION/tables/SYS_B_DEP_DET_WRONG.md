@@ -1,7 +1,7 @@
 # SYS_B_DEP_DET_WRONG
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -36,6 +36,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -68,3 +69,4 @@ CREATE TABLE [dbo].[SYS_B_DEP_DET_WRONG] (
     CONSTRAINT [PK_SYS_B_DEP_DET_WRONG] PRIMARY KEY ([RPT_SEQ], [DET_WRONG_KEY], [DET_WRONG_SERIAL_KEY])
 );
 ```
+

@@ -1,7 +1,7 @@
 # SYS_DEP_CODE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -25,6 +25,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -46,3 +47,4 @@ CREATE TABLE [dbo].[SYS_DEP_CODE] (
     CONSTRAINT [PK_SYS_DEP_CODE] PRIMARY KEY ([DEP_CODE_KEY], [DEP_CODE_SERIAL_KEY])
 );
 ```
+

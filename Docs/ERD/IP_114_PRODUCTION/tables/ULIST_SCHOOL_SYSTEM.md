@@ -1,7 +1,7 @@
 # ULIST_SCHOOL_SYSTEM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -28,6 +28,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -52,3 +53,4 @@ CREATE TABLE [dbo].[ULIST_SCHOOL_SYSTEM] (
     CONSTRAINT [PK_ULIST_SCHOOL_SYSTEM] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

@@ -1,7 +1,7 @@
 # SBR_REPORT_GROUP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -23,6 +23,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -42,3 +43,4 @@ CREATE TABLE [dbo].[SBR_REPORT_GROUP] (
     CONSTRAINT [PK_SBR_REPORT_GROUP] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

@@ -1,7 +1,7 @@
 # SYS_B_LEVENSHTEIN_DET
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -22,6 +22,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -40,3 +41,4 @@ CREATE TABLE [dbo].[SYS_B_LEVENSHTEIN_DET] (
     CONSTRAINT [PK_SYS_B_LEVENSHTEIN_DET] PRIMARY KEY ([LEVENSHTEIN_DET_KEY], [LEVENSHTEIN_DET_SERIAL_KEY])
 );
 ```
+

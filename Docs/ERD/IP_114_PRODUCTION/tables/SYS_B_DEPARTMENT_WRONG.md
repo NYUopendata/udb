@@ -1,7 +1,7 @@
 # SYS_B_DEPARTMENT_WRONG
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T15:25:28
+> Generated: 2026-02-12T17:57:37
 
 ## Table Schema
 
@@ -31,6 +31,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -58,3 +59,4 @@ CREATE TABLE [dbo].[SYS_B_DEPARTMENT_WRONG] (
     CONSTRAINT [PK_SYS_B_DEPARTMENT_WRONG] PRIMARY KEY ([RPT_SEQ], [DEPARTMENT_KEY], [DEPARTMENT_SERIAL_KEY])
 );
 ```
+
