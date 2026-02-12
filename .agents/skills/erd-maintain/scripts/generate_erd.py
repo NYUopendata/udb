@@ -2,17 +2,15 @@
 
 讀取 scan_result.json 與 schema_result.json，產出：
 1. 單表 Mermaid schema + CREATE TABLE DDL（tables/）
-2. DBA checklist（checklist.md）
-3. ERD 聚類圖（erd/）
+2. VIEW 欄位定義（views/）
+3. DBA checklist（checklist.md）
 """
 
 import argparse
 import json
 import os
-from collections import defaultdict
 from datetime import datetime
 
-import networkx as nx
 from jinja2 import Environment, FileSystemLoader
 
 # ---------------------------------------------------------------------------
@@ -96,13 +94,7 @@ def sql_col_type(col: dict) -> str:
     return base
 
 
-def mermaid_rel_symbol(rel_type: str) -> str:
-    """關聯類型轉 Mermaid 關聯符號。"""
-    if rel_type == "formal_fk":
-        return "||--o{"
-    if rel_type == "audit_log":
-        return "||..o{"
-    return "}o--||"
+
 
 
 # ---------------------------------------------------------------------------
@@ -110,74 +102,102 @@ def mermaid_rel_symbol(rel_type: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def generate_table_schemas(
-    tables: dict, output_dir: str, jinja_env: Environment,
-) -> int:
-    """為每張表產出 Mermaid schema + CREATE TABLE 的 .md 檔。"""
-    tables_dir = os.path.join(output_dir, "tables")
-    os.makedirs(tables_dir, exist_ok=True)
+def _render_schema_file(
+    table_name: str, info: dict, dest_dir: str,
+    template, generated_at: str,
+) -> None:
+    """渲染單一表/檢視的 Mermaid schema + DDL 並寫入檔案。"""
+    columns = info.get("columns", [])
+    if not columns:
+        return False
 
-    template = jinja_env.get_template("table_schema.md.j2")
-    count = 0
+    pk_set = set(info.get("pk", []))
+    col_entries = []
+    sql_col_defs = []
 
-    for table_name, info in sorted(tables.items()):
-        columns = info.get("columns", [])
-        if not columns:
-            continue
+    for col in columns:
+        m_type = mermaid_col_type(col)
+        s_type = sql_col_type(col)
+        is_pk = col["name"] in pk_set
+        nullable = col["nullable"]
 
-        pk_set = set(info.get("pk", []))
-        col_entries = []
-        sql_col_defs = []
+        col_entries.append({
+            "name": col["name"],
+            "mermaid_type": m_type,
+            "sql_type": s_type,
+            "is_pk": is_pk,
+            "nullable": nullable,
+            "default": col.get("default"),
+        })
 
-        for col in columns:
-            m_type = mermaid_col_type(col)
-            s_type = sql_col_type(col)
-            is_pk = col["name"] in pk_set
-            nullable = col["nullable"]
+        parts = [f"    [{col['name']}]", s_type]
+        if not nullable:
+            parts.append("NOT NULL")
+        if col.get("default"):
+            parts.append(f"DEFAULT {col['default']}")
+        sql_col_defs.append(" ".join(parts))
 
-            col_entries.append({
-                "name": col["name"],
-                "mermaid_type": m_type,
-                "sql_type": s_type,
-                "is_pk": is_pk,
-                "nullable": nullable,
-                "default": col.get("default"),
-            })
-
-            # SQL 欄位定義
-            parts = [f"    [{col['name']}]", s_type]
-            if not nullable:
-                parts.append("NOT NULL")
-            if col.get("default"):
-                parts.append(f"DEFAULT {col['default']}")
-            sql_col_defs.append(" ".join(parts))
-
-        # PK constraint
-        pk_constraint = ""
-        if pk_set:
-            pk_cols = ", ".join(f"[{c}]" for c in info["pk"])
-            pk_constraint = (
-                f"    CONSTRAINT [PK_{table_name}] "
-                f"PRIMARY KEY ({pk_cols})"
-            )
-
-        schema_name = info.get("schema", "dbo")
-        rendered = template.render(
-            table_name=table_name,
-            schema_name=schema_name,
-            table_type=info.get("type", "BASE TABLE"),
-            columns=col_entries,
-            sql_col_defs=sql_col_defs,
-            pk_constraint=pk_constraint,
-            generated_at=datetime.now().isoformat(timespec="seconds"),
+    pk_constraint = ""
+    if pk_set:
+        pk_cols = ", ".join(f"[{c}]" for c in info["pk"])
+        pk_constraint = (
+            f"    CONSTRAINT [PK_{table_name}] "
+            f"PRIMARY KEY ({pk_cols})"
         )
 
-        filepath = os.path.join(tables_dir, f"{table_name}.md")
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(rendered)
-        count += 1
+    schema_name = info.get("schema", "dbo")
+    rendered = template.render(
+        table_name=table_name,
+        schema_name=schema_name,
+        table_type=info.get("type", "BASE TABLE"),
+        columns=col_entries,
+        sql_col_defs=sql_col_defs,
+        pk_constraint=pk_constraint,
+        generated_at=generated_at,
+    )
 
-    return count
+    filepath = os.path.join(dest_dir, f"{table_name}.md")
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(rendered)
+    return True
+
+
+def generate_table_schemas(
+    tables: dict, output_dir: str, jinja_env: Environment,
+    include_log: bool = False,
+) -> tuple:
+    """為每張表/檢視產出 Mermaid schema + CREATE TABLE 的 .md 檔。
+
+    BASE TABLE → tables/ 目錄，VIEW → views/ 目錄。
+    回傳 (table_count, view_count) 元組。
+    """
+    tables_dir = os.path.join(output_dir, "tables")
+    views_dir = os.path.join(output_dir, "views")
+    os.makedirs(tables_dir, exist_ok=True)
+    os.makedirs(views_dir, exist_ok=True)
+
+    template = jinja_env.get_template("table_schema.md.j2")
+    generated_at = datetime.now().isoformat(timespec="seconds")
+    table_count = 0
+    view_count = 0
+
+    for table_name, info in sorted(tables.items()):
+        tbl_type = info.get("type", "")
+        if not include_log and table_name.endswith("_LOG"):
+            continue
+
+        if tbl_type == "VIEW":
+            if _render_schema_file(
+                table_name, info, views_dir, template, generated_at,
+            ):
+                view_count += 1
+        else:
+            if _render_schema_file(
+                table_name, info, tables_dir, template, generated_at,
+            ):
+                table_count += 1
+
+    return table_count, view_count
 
 
 # ---------------------------------------------------------------------------
@@ -266,221 +286,6 @@ def generate_checklist(
         f.write(rendered)
 
 
-# ---------------------------------------------------------------------------
-# 產生器：ERD 聚類圖
-# ---------------------------------------------------------------------------
-
-
-def build_relationship_graph(
-    relationships: list[dict],
-    tables: dict,
-    include_log: bool = False,
-) -> nx.Graph:
-    """建立無向圖：node=表名，edge=UK 關聯。"""
-    graph = nx.Graph()
-
-    # 加入所有 BASE TABLE 作為節點
-    for name, info in tables.items():
-        if info.get("type") != "BASE TABLE":
-            continue
-        if not include_log and name.endswith("_LOG"):
-            continue
-        graph.add_node(name)
-
-    # 加入邊
-    for rel in relationships:
-        child = rel["child_table"]
-        parent = rel["parent_table"]
-        rel_type = rel.get("type", "inferred_uk")
-
-        if not include_log and rel_type == "audit_log":
-            continue
-        if child not in graph or parent not in graph:
-            continue
-
-        graph.add_edge(
-            child, parent,
-            column=rel["child_column"],
-            rel_type=rel_type,
-        )
-
-    return graph
-
-
-def find_dominant_prefix(table_names: list[str]) -> str:
-    """找出表名群組中最常見的前綴。"""
-    prefixes = defaultdict(int)
-    for name in table_names:
-        parts = name.split("_")
-        if len(parts) >= 2:
-            prefix = f"{parts[0]}_{parts[1]}"
-            prefixes[prefix] += 1
-        elif parts:
-            prefixes[parts[0]] += 1
-    if prefixes:
-        return max(prefixes, key=prefixes.get)
-    return "MISC"
-
-
-def generate_erd_clusters(
-    tables: dict,
-    relationships: list[dict],
-    output_dir: str,
-    jinja_env: Environment,
-    include_log: bool = False,
-    max_cluster_size: int = 15,
-) -> int:
-    """產出 ERD 聚類圖。"""
-    erd_dir = os.path.join(output_dir, "erd")
-    os.makedirs(erd_dir, exist_ok=True)
-
-    graph = build_relationship_graph(relationships, tables, include_log)
-    template = jinja_env.get_template("erd_cluster.md.j2")
-
-    # 取得 connected components（排序以確保確定性）
-    components = list(nx.connected_components(graph))
-    # 對每個 component 排序，再對所有 components 排序以保證穩定輸出
-    components = [sorted(comp, key=str.upper) for comp in components]
-    components.sort(key=lambda c: (len(c), sorted(c, key=str.upper)), reverse=True)
-
-    # 分離孤立表與聚類
-    clusters = []
-    isolated = []
-
-    for comp in components:
-        if len(comp) == 1:
-            isolated.extend(comp)
-        else:
-            clusters.append(comp)  # 已排序，無需再 sorted()
-
-    # 聚類已在上方排序（大→小，同大小則按字母）
-
-    # 大聚類拆分（使用 community detection 簡化版：依前綴再分組）
-    final_clusters = []
-    for cluster_tables in clusters:
-        if len(cluster_tables) <= max_cluster_size:
-            final_clusters.append(cluster_tables)
-        else:
-            # 依前綴子分組
-            sub_groups = defaultdict(list)
-            for name in cluster_tables:
-                parts = name.split("_")
-                prefix = f"{parts[0]}_{parts[1]}" if len(parts) >= 2 else parts[0]
-                sub_groups[prefix].append(name)
-            # 確定性排序：先按前綴排序，再按表名排序
-            for prefix in sorted(sub_groups.keys(), key=str.upper):
-                sub_tables = sorted(sub_groups[prefix], key=str.upper)
-                final_clusters.append(sub_tables)
-
-    # 產出每個聚類檔案
-    cluster_index = []
-    for idx, cluster_tables in enumerate(final_clusters, start=1):
-        prefix = find_dominant_prefix(cluster_tables)
-        filename = f"cluster_{idx}_{prefix}.md"
-
-        # 收集此聚類內的關聯
-        table_set = set(cluster_tables)
-        cluster_rels = []
-        for rel in relationships:
-            child = rel["child_table"]
-            parent = rel["parent_table"]
-            if child in table_set and parent in table_set:
-                if not include_log and rel.get("type") == "audit_log":
-                    continue
-                cluster_rels.append(rel)
-
-        # 收集欄位（供 erDiagram entity block）
-        cluster_table_info = {}
-        for tname in cluster_tables:
-            if tname in tables:
-                info = tables[tname]
-                pk_set = set(info.get("pk", []))
-                cols = []
-                for col in info.get("columns", []):
-                    cols.append({
-                        "name": col["name"],
-                        "mermaid_type": mermaid_col_type(col),
-                        "is_pk": col["name"] in pk_set,
-                    })
-                cluster_table_info[tname] = cols
-
-        rendered = template.render(
-            cluster_id=idx,
-            prefix=prefix,
-            tables=cluster_tables,
-            table_info=cluster_table_info,
-            relationships=cluster_rels,
-            mermaid_rel_symbol=mermaid_rel_symbol,
-            generated_at=datetime.now().isoformat(timespec="seconds"),
-        )
-
-        filepath = os.path.join(erd_dir, filename)
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(rendered)
-
-        cluster_index.append({
-            "id": idx,
-            "prefix": prefix,
-            "filename": filename,
-            "table_count": len(cluster_tables),
-            "tables": cluster_tables,
-        })
-
-    # 產出孤立表檔案
-    if isolated:
-        isolated_info = {}
-        for tname in sorted(isolated):
-            if tname in tables:
-                info = tables[tname]
-                pk_set = set(info.get("pk", []))
-                cols = []
-                for col in info.get("columns", []):
-                    cols.append({
-                        "name": col["name"],
-                        "mermaid_type": mermaid_col_type(col),
-                        "is_pk": col["name"] in pk_set,
-                    })
-                isolated_info[tname] = cols
-
-        rendered = template.render(
-            cluster_id=0,
-            prefix="ISOLATED",
-            tables=sorted(isolated),
-            table_info=isolated_info,
-            relationships=[],
-            mermaid_rel_symbol=mermaid_rel_symbol,
-            generated_at=datetime.now().isoformat(timespec="seconds"),
-        )
-        filepath = os.path.join(erd_dir, "isolated_tables.md")
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(rendered)
-
-    # 產出聚類索引
-    index_content = f"# ERD 聚類索引\n\n"
-    index_content += f"> 自動產生於 {datetime.now().isoformat(timespec='seconds')}\n\n"
-    index_content += f"| # | 前綴 | 表數 | 檔案 | 包含表 |\n"
-    index_content += f"|---|------|------|------|--------|\n"
-    for ci in cluster_index:
-        tables_preview = ", ".join(ci["tables"][:5])
-        if len(ci["tables"]) > 5:
-            tables_preview += f" ...等 {len(ci['tables'])} 張"
-        index_content += (
-            f"| {ci['id']} | {ci['prefix']} | {ci['table_count']} "
-            f"| [{ci['filename']}]({ci['filename']}) "
-            f"| {tables_preview} |\n"
-        )
-    if isolated:
-        index_content += (
-            f"| - | ISOLATED | {len(isolated)} "
-            f"| [isolated_tables.md](isolated_tables.md) "
-            f"| 無關聯孤立表 |\n"
-        )
-
-    index_path = os.path.join(erd_dir, "README.md")
-    with open(index_path, "w", encoding="utf-8") as f:
-        f.write(index_content)
-
-    return len(final_clusters)
 
 
 # ---------------------------------------------------------------------------
@@ -492,8 +297,8 @@ def generate_readme(
     output_dir: str,
     db_name: str,
     table_count: int,
-    cluster_count: int,
     checklist_stats: dict,
+    view_count: int = 0,
 ) -> None:
     """產出總索引 README.md。"""
     content = f"""# ERD 文件：{db_name}
@@ -504,8 +309,8 @@ def generate_readme(
 
 | 項目 | 數量 |
 |------|------|
-| DB 表數 | {table_count} |
-| ERD 聚類 | {cluster_count} |
+| BASE TABLE | {table_count} |
+| VIEW | {view_count} |
 | IN_USE | {checklist_stats.get('in_use', 0)} |
 | UNUSED | {checklist_stats.get('unused', 0)} |
 | CODE_ONLY | {checklist_stats.get('code_only', 0)} |
@@ -513,23 +318,8 @@ def generate_readme(
 ## 文件索引
 
 - [checklist.md](checklist.md) — DBA 審視用清單（IN_USE / UNUSED / CODE_ONLY）
-- [tables/](tables/) — 單表 Mermaid Schema + CREATE TABLE DDL
-- [erd/](erd/) — ERD 聚類圖（依 UK 關聯自動分組）
-  - [erd/README.md](erd/README.md) — 聚類索引
-
-## 關聯推斷說明
-
-本 ERD 的關聯**並非來自正式 FK 約束**，而是透過欄位命名慣例（`_KEY` 後綴）推斷：
-
-1. 掃描所有表的 PK 欄位，建立 `{{PK_COLUMN}} → TABLE` 登記簿
-2. 若子表的非 PK 欄位名稱匹配登記簿中的 PK 欄位名 → 推斷為隱式關聯
-3. 排除共用審計欄位（`TRX_USER_KEY`、`TRX_USER_SERIAL_KEY`）
-4. `_LOG` 表預設排除（可透過 `--include-log` 開啟）
-
-關聯類型標記：
-- `||--o{{` 正式 FK
-- `}}o--||` 推斷 UK（欄位命名慣例）
-- `||..o{{` 審計 LOG 關聯
+- [tables/](tables/) — BASE TABLE Mermaid Schema + CREATE TABLE DDL
+- [views/](views/) — VIEW Mermaid Schema + 欄位定義
 """
     filepath = os.path.join(output_dir, "README.md")
     with open(filepath, "w", encoding="utf-8") as f:
@@ -548,7 +338,6 @@ def run(
     output_base: str,
     include_log: bool,
     include_views: bool,
-    max_cluster_size: int,
 ) -> None:
     # 載入資料
     with open(scan_path, "r", encoding="utf-8") as f:
@@ -558,12 +347,6 @@ def run(
 
     tables = schema_data["tables"]
     tables_in_code = scan_data.get("tables_in_code", {})
-
-    # 合併正式 FK + 推斷 UK
-    all_rels = (
-        schema_data.get("formal_fk_relationships", [])
-        + schema_data.get("inferred_relationships", [])
-    )
 
     # 輸出目錄
     output_dir = os.path.join(output_base, db_name)
@@ -575,10 +358,12 @@ def run(
         keep_trailing_newline=True,
     )
 
-    # 1. 單表 Schema
+    # 1. 單表 Schema（BASE TABLE → tables/，VIEW → views/）
     print("[INFO] 產出單表 Schema...")
-    table_count = generate_table_schemas(tables, output_dir, jinja_env)
-    print(f"       產出 {table_count} 個表 schema 文件")
+    table_count, view_count = generate_table_schemas(
+        tables, output_dir, jinja_env, include_log=include_log,
+    )
+    print(f"       產出 {table_count} 個表 + {view_count} 個檢視 schema 文件")
 
     # 2. Checklist
     print("[INFO] 產出 Checklist...")
@@ -597,20 +382,12 @@ def run(
         1 for n in all_names if n not in tables and n in tables_in_code
     )
 
-    # 3. ERD 聚類圖
-    print("[INFO] 產出 ERD 聚類圖...")
-    cluster_count = generate_erd_clusters(
-        tables, all_rels, output_dir, jinja_env,
-        include_log=include_log,
-        max_cluster_size=max_cluster_size,
-    )
-    print(f"       產出 {cluster_count} 個聚類")
-
-    # 4. 總索引
+    # 3. 總索引
     print("[INFO] 產出總索引...")
     generate_readme(
-        output_dir, db_name, len(tables), cluster_count,
+        output_dir, db_name, table_count,
         {"in_use": in_use, "unused": unused, "code_only": code_only},
+        view_count=view_count,
     )
 
     print(f"[DONE] 所有文件已產出至：{output_dir}")
@@ -645,10 +422,6 @@ def parse_args():
         "--include-views", action="store_true",
         help="包含 VIEW（預設排除）",
     )
-    parser.add_argument(
-        "--max-cluster-size", type=int, default=15,
-        help="聚類表數上限（超過則依前綴拆分，預設 15）",
-    )
     return parser.parse_args()
 
 
@@ -661,7 +434,6 @@ def main():
         output_base=args.output,
         include_log=args.include_log,
         include_views=args.include_views,
-        max_cluster_size=args.max_cluster_size,
     )
 
 

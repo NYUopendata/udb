@@ -1,34 +1,34 @@
 # STAT_ACCOMMODATION_STATUS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     STAT_ACCOMMODATION_STATUS {
-        int RPT_SEQ PK
-        varchar_12 ACCOMMODATION_KEY "NOT NULL"
-        int ACCOMMODATION_SERIAL_KEY "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 RPT_MST_KEY "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_12 COUNTY_ID
-        int NUMBER_OF_APPLICANTS "NOT NULL"
-        int OWNERS_RESIDENCE_MALE "NOT NULL"
-        int OWNERS_RESIDENCE_FEMALE "NOT NULL"
-        int RENT_RESIDENCE_MALE "NOT NULL"
-        int RENT_RESIDENCE_FEMALE "NOT NULL"
-        decimal_10_4 RESIDENCE_PERCENT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        varchar_12 GRADE
-        int OUTSIDE_RESIDENCE_MALE
-        int OUTSIDE_RESIDENCE_FEMALE
+    int RPT_SEQ PK
+    varchar_12 ACCOMMODATION_KEY
+    int ACCOMMODATION_SERIAL_KEY
+    varchar_12 DATA_SOURCE
+    varchar_12 RPT_MST_KEY
+    varchar_12 UNIVERSITY_KEY
+    varchar_12 COUNTY_ID
+    int NUMBER_OF_APPLICANTS
+    int OWNERS_RESIDENCE_MALE
+    int OWNERS_RESIDENCE_FEMALE
+    int RENT_RESIDENCE_MALE
+    int RENT_RESIDENCE_FEMALE
+    decimal_10_4 RESIDENCE_PERCENT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    varchar_12 GRADE
+    int OUTSIDE_RESIDENCE_MALE
+    int OUTSIDE_RESIDENCE_FEMALE
     }
 ```
 

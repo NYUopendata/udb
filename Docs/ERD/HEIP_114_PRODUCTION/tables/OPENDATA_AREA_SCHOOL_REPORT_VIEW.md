@@ -1,22 +1,22 @@
 # OPENDATA_AREA_SCHOOL_REPORT_VIEW
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_AREA_SCHOOL_REPORT_VIEW {
-        nvarchar_12 UNIVERSITY_ID "NOT NULL"
-        nvarchar_80 UNIVERSITY_CHT_NAME
-        nvarchar_80 UNIVERSITY_ENG_NAME
-        nvarchar_12 BUILD_TYPE
-        nvarchar_12 UNIVERSITY_TYPE
-        nvarchar_12 CITY_NAME
-        nvarchar_12 CITY_ID
-        int SORTING_CODE
-        nvarchar_80 UNIVERSITY_KEY
+    nvarchar_12 UNIVERSITY_ID
+    nvarchar_80 UNIVERSITY_CHT_NAME
+    nvarchar_80 UNIVERSITY_ENG_NAME
+    nvarchar_12 BUILD_TYPE
+    nvarchar_12 UNIVERSITY_TYPE
+    nvarchar_12 CITY_NAME
+    nvarchar_12 CITY_ID
+    int SORTING_CODE
+    nvarchar_80 UNIVERSITY_KEY
     }
 ```
 

@@ -1,41 +1,41 @@
 # ULIST_SEARCH_RESULT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ULIST_SEARCH_RESULT {
-        int Year "NOT NULL"
-        nvarchar_12 BuildTypeId "NOT NULL"
-        varchar_800 BuildTypeName "NOT NULL"
-        nvarchar_12 InstitutionTypeId "NOT NULL"
-        varchar_800 institutionTypeName "NOT NULL"
-        nvarchar_12 id "NOT NULL"
-        nvarchar_12 StatId "NOT NULL"
-        nvarchar_80 ChtName "NOT NULL"
-        nvarchar_12 CountyId "NOT NULL"
-        varchar_800 CountyName "NOT NULL"
-        nvarchar_200 Address
-        nvarchar_100 WebSite
-        nvarchar_40 CollegeName
-        nvarchar_12 DepartmentKey "NOT NULL"
-        nvarchar_2 board
-        nvarchar_35 boardName "NOT NULL"
-        nvarchar_3 narrow
-        nvarchar_35 narrowName "NOT NULL"
-        nvarchar_4 detailed
-        nvarchar_35 detailedName "NOT NULL"
-        nvarchar_5 moredetailed
-        nvarchar_35 moredetailedName "NOT NULL"
-        nvarchar_12 IscedId "NOT NULL"
-        nvarchar_50 DepartmentName
-        nvarchar_250 DepartmentWebSite
-        nvarchar_100 EducationSystem
-        varchar_12 Degree "NOT NULL"
-        int Sorting "NOT NULL"
+    int Year
+    nvarchar_12 BuildTypeId
+    varchar_800 BuildTypeName
+    nvarchar_12 InstitutionTypeId
+    varchar_800 institutionTypeName
+    nvarchar_12 id
+    nvarchar_12 StatId
+    nvarchar_80 ChtName
+    nvarchar_12 CountyId
+    varchar_800 CountyName
+    nvarchar_200 Address
+    nvarchar_100 WebSite
+    nvarchar_40 CollegeName
+    nvarchar_12 DepartmentKey
+    nvarchar_2 board
+    nvarchar_35 boardName
+    nvarchar_3 narrow
+    nvarchar_35 narrowName
+    nvarchar_4 detailed
+    nvarchar_35 detailedName
+    nvarchar_5 moredetailed
+    nvarchar_35 moredetailedName
+    nvarchar_12 IscedId
+    nvarchar_50 DepartmentName
+    nvarchar_250 DepartmentWebSite
+    nvarchar_100 EducationSystem
+    varchar_12 Degree
+    int Sorting
     }
 ```
 

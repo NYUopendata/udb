@@ -1,27 +1,27 @@
 # SYS_DEP_CODE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_DEP_CODE {
-        varchar_12 DEP_CODE_KEY PK
-        int DEP_CODE_SERIAL_KEY PK
-        varchar_12 AREA_ID "NOT NULL"
-        varchar_40 AREA_NAME "NOT NULL"
-        varchar_12 DISCIPLINE_ID "NOT NULL"
-        varchar_40 DISCIPLINE_NAME "NOT NULL"
-        varchar_12 CLASS_ID "NOT NULL"
-        varchar_40 CLASS_NAME "NOT NULL"
-        varchar_800 COMMENT
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        nvarchar_20 KIND
+    varchar_12 DEP_CODE_KEY PK
+    int DEP_CODE_SERIAL_KEY PK
+    varchar_12 AREA_ID
+    varchar_40 AREA_NAME
+    varchar_12 DISCIPLINE_ID
+    varchar_40 DISCIPLINE_NAME
+    varchar_12 CLASS_ID
+    varchar_40 CLASS_NAME
+    varchar_800 COMMENT
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    nvarchar_20 KIND
     }
 ```
 

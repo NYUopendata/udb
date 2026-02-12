@@ -1,29 +1,29 @@
 # SIRD_INSTITUTIONAL_EVALUATION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_INSTITUTIONAL_EVALUATION {
-        int rpt_seq PK
-        varchar_12 institutional_evaluation_key "NOT NULL"
-        int version "NOT NULL"
-        int cycle_start "NOT NULL"
-        int cycle_end "NOT NULL"
-        int cycle_seq "NOT NULL"
-        varchar_12 data_source "NOT NULL"
-        varchar_12 university_key "NOT NULL"
-        nvarchar_64 category "NOT NULL"
-        nvarchar_250 value "NOT NULL"
-        varchar_1 have_data "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user_key "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
-        varchar_100 name
+    int rpt_seq PK
+    varchar_12 institutional_evaluation_key
+    int version
+    int cycle_start
+    int cycle_end
+    int cycle_seq
+    varchar_12 data_source
+    varchar_12 university_key
+    nvarchar_64 category
+    nvarchar_250 value
+    varchar_1 have_data
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user_key
+    int trx_user_serial_key
+    varchar_100 name
     }
 ```
 

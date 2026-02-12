@@ -1,16 +1,16 @@
 # REPORT_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     REPORT_LIST {
-        varchar_50 REPORT_ID
-        varchar_10 STATUS
-        int YEAR
+    varchar_50 REPORT_ID
+    varchar_10 STATUS
+    int YEAR
     }
 ```
 

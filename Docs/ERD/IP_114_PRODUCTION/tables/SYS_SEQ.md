@@ -1,19 +1,19 @@
 # SYS_SEQ
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_SEQ {
-        varchar_20 ID PK
-        varchar_50 DESCRIPTION
-        bigint NOW_VALUE
-        int START_VAL
-        bigint MAX_VAL
-        int ID_LEN
+    varchar_20 ID PK
+    varchar_50 DESCRIPTION
+    bigint NOW_VALUE
+    int START_VAL
+    bigint MAX_VAL
+    int ID_LEN
     }
 ```
 

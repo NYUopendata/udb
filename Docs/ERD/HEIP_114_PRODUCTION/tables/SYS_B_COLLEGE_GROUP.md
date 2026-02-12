@@ -1,21 +1,21 @@
 # SYS_B_COLLEGE_GROUP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_COLLEGE_GROUP {
-        nvarchar_12 COLLEGE_GROUP_KEY PK
-        int COLLEGE_GROUP_SERIAL_KEY PK
-        nvarchar_12 COLLEGE_KEY "NOT NULL"
-        nvarchar_12 DEPARTMENT_KEY "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    nvarchar_12 COLLEGE_GROUP_KEY PK
+    int COLLEGE_GROUP_SERIAL_KEY PK
+    nvarchar_12 COLLEGE_KEY
+    nvarchar_12 DEPARTMENT_KEY
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

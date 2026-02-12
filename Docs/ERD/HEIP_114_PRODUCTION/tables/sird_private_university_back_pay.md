@@ -1,27 +1,27 @@
 # SIRD_PRIVATE_UNIVERSITY_BACK_PAY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_PRIVATE_UNIVERSITY_BACK_PAY {
-        int rpt_seq PK
-        int serial_number "NOT NULL"
-        int year "NOT NULL"
-        varchar_12 data_source "NOT NULL"
-        varchar_12 university_key "NOT NULL"
-        varchar_1 back_pay "NOT NULL"
-        varchar_19 start_date "NOT NULL"
-        varchar_19 last_date "NOT NULL"
-        varchar_19 improvement_date "NOT NULL"
-        varchar_400 reason "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
+    int rpt_seq PK
+    int serial_number
+    int year
+    varchar_12 data_source
+    varchar_12 university_key
+    varchar_1 back_pay
+    varchar_19 start_date
+    varchar_19 last_date
+    varchar_19 improvement_date
+    varchar_400 reason
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user
+    int trx_user_serial_key
     }
 ```
 

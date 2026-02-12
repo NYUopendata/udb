@@ -1,25 +1,25 @@
 # SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_REGULAR_ADJUNCT_TEACHER_RATIO {
-        int rpt_seq PK
-        int serial_number "NOT NULL"
-        varchar_50 id "NOT NULL"
-        varchar_25 data_source "NOT NULL"
-        varchar_12 period_key "NOT NULL"
-        varchar_25 university_key "NOT NULL"
-        decimal_10_2 full_time_teacher_teaching_ratio "NOT NULL"
-        decimal_10_2 part_time_teacher_teaching_ratio "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
+    int rpt_seq PK
+    int serial_number
+    varchar_50 id
+    varchar_25 data_source
+    varchar_12 period_key
+    varchar_25 university_key
+    decimal_10_2 full_time_teacher_teaching_ratio
+    decimal_10_2 part_time_teacher_teaching_ratio
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user
+    int trx_user_serial_key
     }
 ```
 

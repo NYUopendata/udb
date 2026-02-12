@@ -1,15 +1,15 @@
 # R4_MODIFY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     R4_MODIFY {
-        nvarchar_350 OLD_PROJECT_NAME
-        nvarchar_350 NEW_PROJECT_NAME
+    nvarchar_350 OLD_PROJECT_NAME
+    nvarchar_350 NEW_PROJECT_NAME
     }
 ```
 

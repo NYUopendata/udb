@@ -1,20 +1,20 @@
 # LEAVE_LOST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     LEAVE_LOST {
-        nvarchar_150 A
-        nvarchar_150 B
-        nvarchar_150 C
-        nvarchar_150 D
-        nvarchar_150 E
-        nvarchar_150 F
-        nvarchar_150 G
+    nvarchar_150 A
+    nvarchar_150 B
+    nvarchar_150 C
+    nvarchar_150 D
+    nvarchar_150 E
+    nvarchar_150 F
+    nvarchar_150 G
     }
 ```
 

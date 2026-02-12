@@ -1,33 +1,33 @@
 # SYS_B_UNIT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_UNIT {
-        int RPT_SEQ PK
-        nvarchar_12 UNIT_KEY "NOT NULL"
-        int UNIT_SERIAL_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_12 CUSTOMIEZ_UNIT_ID "NOT NULL"
-        nvarchar_80 UNIT_NAME "NOT NULL"
-        nvarchar_10 UNIT_TYPE "NOT NULL"
-        nvarchar_100 E_MAIL "NOT NULL"
-        nvarchar_6 AREA_FAX_NUMBER "NOT NULL"
-        nvarchar_20 FAX "NOT NULL"
-        nvarchar_6 AREA_PHONE_NUMBER "NOT NULL"
-        nvarchar_20 PHONE "NOT NULL"
-        nvarchar_10 EXTENSION "NOT NULL"
-        nvarchar_250 WEB_ADDRESS
-        nvarchar_1 INDEPENDENT_ENGAGE "NOT NULL"
-        nvarchar_1 INDEPENDENT_RESEARCH "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 UNIT_KEY
+    int UNIT_SERIAL_KEY
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_12 CUSTOMIEZ_UNIT_ID
+    nvarchar_80 UNIT_NAME
+    nvarchar_10 UNIT_TYPE
+    nvarchar_100 E_MAIL
+    nvarchar_6 AREA_FAX_NUMBER
+    nvarchar_20 FAX
+    nvarchar_6 AREA_PHONE_NUMBER
+    nvarchar_20 PHONE
+    nvarchar_10 EXTENSION
+    nvarchar_250 WEB_ADDRESS
+    nvarchar_1 INDEPENDENT_ENGAGE
+    nvarchar_1 INDEPENDENT_RESEARCH
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

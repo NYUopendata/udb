@@ -1,58 +1,58 @@
 # SIRD_TEACHER_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_TEACHER_STATISTICS {
-        int RPT_SEQ "NOT NULL"
-        nvarchar_12 TEACHER_KEY "NOT NULL"
-        int TEACHER_SERIAL_KEY "NOT NULL"
-        nvarchar_12 RPT_MST_KEY "NOT NULL"
-        nvarchar_12 DATA_SOURCE "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_25 EXTERNAL_TEACHER_ID "NOT NULL"
-        nvarchar_50 NAME "NOT NULL"
-        nvarchar_12 GENDER "NOT NULL"
-        nvarchar_19 BIRTH_DATE "NOT NULL"
-        nvarchar_12 NATION "NOT NULL"
-        nvarchar_10 POSITION "NOT NULL"
-        varchar_12 ISCED_ID "NOT NULL"
-        varchar_12 EXTERNAL_DEPARTMENT_ID "NOT NULL"
-        nvarchar_12 HOST_HIRES_ID
-        nvarchar_100 HOST_HIRES
-        nvarchar_100 GATHERS_HIRES_ID
-        nvarchar_150 GATHERS_HIRES
-        nvarchar_25 TEACHER_KIND "NOT NULL"
-        nvarchar_12 SUBJECT_CLASSIFICATION "NOT NULL"
-        nvarchar_25 CONTRACT_RANK "NOT NULL"
-        nvarchar_125 CONTRACT_ID "NOT NULL"
-        nvarchar_25 EDU_RANK "NOT NULL"
-        nvarchar_5 IN_OUT "NOT NULL"
-        nvarchar_20 TEMPORARILY "NOT NULL"
-        nvarchar_250 HIGHEST_BACKGROUND
-        nvarchar_250 HIGHEST_DEPARTMENT
-        nvarchar_170 HIGHEST_DEGREE "NOT NULL"
-        decimal_10_2 CLASS_HOUR "NOT NULL"
-        nvarchar_1 ELASTICITY_PAY "NOT NULL"
-        nvarchar_12 STATUS "NOT NULL"
-        nvarchar_12 ADJUNT_TEACHER_APPOINTMENT_STATUS "NOT NULL"
-        nvarchar_12 LANGUAGE_OF_TEACHING "NOT NULL"
-        nvarchar_1 QUALIFY "NOT NULL"
-        nvarchar_1 IS_BOOK "NOT NULL"
-        nvarchar_1 IS_MANAGER "NOT NULL"
-        nvarchar_1 ONLY_TEACHING_DCE "NOT NULL"
-        nvarchar_1 FIRST_FULL_A "NOT NULL"
-        nvarchar_1 HAVE_PERMANENT_JOB "NOT NULL"
-        nvarchar_1 IS_NATIVE "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ
+    nvarchar_12 TEACHER_KEY
+    int TEACHER_SERIAL_KEY
+    nvarchar_12 RPT_MST_KEY
+    nvarchar_12 DATA_SOURCE
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_25 EXTERNAL_TEACHER_ID
+    nvarchar_50 NAME
+    nvarchar_12 GENDER
+    nvarchar_19 BIRTH_DATE
+    nvarchar_12 NATION
+    nvarchar_10 POSITION
+    varchar_12 ISCED_ID
+    varchar_12 EXTERNAL_DEPARTMENT_ID
+    nvarchar_12 HOST_HIRES_ID
+    nvarchar_100 HOST_HIRES
+    nvarchar_100 GATHERS_HIRES_ID
+    nvarchar_150 GATHERS_HIRES
+    nvarchar_25 TEACHER_KIND
+    nvarchar_12 SUBJECT_CLASSIFICATION
+    nvarchar_25 CONTRACT_RANK
+    nvarchar_125 CONTRACT_ID
+    nvarchar_25 EDU_RANK
+    nvarchar_5 IN_OUT
+    nvarchar_20 TEMPORARILY
+    nvarchar_250 HIGHEST_BACKGROUND
+    nvarchar_250 HIGHEST_DEPARTMENT
+    nvarchar_170 HIGHEST_DEGREE
+    decimal_10_2 CLASS_HOUR
+    nvarchar_1 ELASTICITY_PAY
+    nvarchar_12 STATUS
+    nvarchar_12 ADJUNT_TEACHER_APPOINTMENT_STATUS
+    nvarchar_12 LANGUAGE_OF_TEACHING
+    nvarchar_1 QUALIFY
+    nvarchar_1 IS_BOOK
+    nvarchar_1 IS_MANAGER
+    nvarchar_1 ONLY_TEACHING_DCE
+    nvarchar_1 FIRST_FULL_A
+    nvarchar_1 HAVE_PERMANENT_JOB
+    nvarchar_1 IS_NATIVE
+    varchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

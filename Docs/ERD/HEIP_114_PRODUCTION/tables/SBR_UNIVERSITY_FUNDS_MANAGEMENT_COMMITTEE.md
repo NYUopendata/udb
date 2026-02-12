@@ -1,27 +1,27 @@
 # SBR_UNIVERSITY_FUNDS_MANAGEMENT_COMMITTEE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SBR_UNIVERSITY_FUNDS_MANAGEMENT_COMMITTEE {
-        int RPT_SEQ PK
-        nvarchar_12 FUNDS_MANAGEMENT_KEY "NOT NULL"
-        int FUNDS_MANAGEMENT_SERIAL_KEY "NOT NULL"
-        nvarchar_12 RPT_MST_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_50 DEPUTY "NOT NULL"
-        int PERIOD "NOT NULL"
-        nvarchar_12 GENDER "NOT NULL"
-        int COUNT "NOT NULL"
-        nvarchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 FUNDS_MANAGEMENT_KEY
+    int FUNDS_MANAGEMENT_SERIAL_KEY
+    nvarchar_12 RPT_MST_KEY
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_50 DEPUTY
+    int PERIOD
+    nvarchar_12 GENDER
+    int COUNT
+    nvarchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

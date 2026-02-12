@@ -1,0 +1,45 @@
+# 「TOOL」修正財務4學校網址
+
+> Schema: `dbo` | Type: `VIEW`
+> Generated: 2026-02-12T10:33:04
+
+## Table Schema
+
+```mermaid
+erDiagram
+    「TOOL」修正財務4學校網址 {
+    int RPT_SEQ
+    varchar_12 WEB_ADDRESS_KEY
+    int WEB_ADDRESS_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    varchar_500 WEB_ADDRESS
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    varchar_9 UPDATE_TIME
+    }
+```
+
+## CREATE TABLE
+
+```sql
+CREATE TABLE [dbo].[「TOOL」修正財務4學校網址] (
+    [RPT_SEQ] INT NOT NULL,
+    [WEB_ADDRESS_KEY] VARCHAR(12) NOT NULL,
+    [WEB_ADDRESS_SERIAL_KEY] INT NOT NULL,
+    [YEAR] INT NOT NULL,
+    [DATA_SOURCE] VARCHAR(12) NOT NULL,
+    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL,
+    [WEB_ADDRESS] VARCHAR(500) NOT NULL,
+    [HAVE_DATA] VARCHAR(1) NOT NULL,
+    [ACTIVE] VARCHAR(1) NOT NULL,
+    [TRX_DATE] VARCHAR(19) NOT NULL,
+    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
+    [TRX_USER_SERIAL_KEY] INT NOT NULL,
+    [UPDATE_TIME] VARCHAR(9) NOT NULL
+);
+```

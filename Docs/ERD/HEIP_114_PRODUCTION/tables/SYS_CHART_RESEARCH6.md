@@ -1,24 +1,24 @@
 # SYS_CHART_RESEARCH6
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_CHART_RESEARCH6 {
-        varchar_12 CHART_RESEARCH6_KEY PK
-        varchar_12 YEAR "NOT NULL"
-        varchar_12 SEMESTER "NOT NULL"
-        varchar_12 UKIND "NOT NULL"
-        varchar_12 UTYPE "NOT NULL"
-        varchar_12 D_1_COUNT
-        varchar_12 D_8_COUNT
-        varchar_300 D_9_COUNT
-        decimal_13_2 D_10_COUNT
-        int MONEY_SOURCE
-        int SORTING_CODE
+    varchar_12 CHART_RESEARCH6_KEY PK
+    varchar_12 YEAR
+    varchar_12 SEMESTER
+    varchar_12 UKIND
+    varchar_12 UTYPE
+    varchar_12 D_1_COUNT
+    varchar_12 D_8_COUNT
+    varchar_300 D_9_COUNT
+    decimal_13_2 D_10_COUNT
+    int MONEY_SOURCE
+    int SORTING_CODE
     }
 ```
 

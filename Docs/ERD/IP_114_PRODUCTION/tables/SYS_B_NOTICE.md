@@ -1,28 +1,28 @@
 # SYS_B_NOTICE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_NOTICE {
-        varchar_12 NOTICE_KEY "NOT NULL"
-        int NOTICE_SERIAL_KEY "NOT NULL"
-        varchar_8 WEB_SITE "NOT NULL"
-        varchar_150 NOTICE_TITLE "NOT NULL"
-        varchar_50 CONTENT_TITLE
-        nvarchar_2400 NOTICE_CONTENT "NOT NULL"
-        varchar_100 REGARDS
-        varchar_50 UNIT
-        varchar_12 NOTICE_GROUP
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        int RPT_SEQ PK
-        varchar_50 FILE_NAME
+    varchar_12 NOTICE_KEY
+    int NOTICE_SERIAL_KEY
+    varchar_8 WEB_SITE
+    varchar_150 NOTICE_TITLE
+    varchar_50 CONTENT_TITLE
+    nvarchar_2400 NOTICE_CONTENT
+    varchar_100 REGARDS
+    varchar_50 UNIT
+    varchar_12 NOTICE_GROUP
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    int RPT_SEQ PK
+    varchar_50 FILE_NAME
     }
 ```
 

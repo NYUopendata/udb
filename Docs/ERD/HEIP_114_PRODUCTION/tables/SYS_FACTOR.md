@@ -1,22 +1,22 @@
 # SYS_FACTOR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_FACTOR {
-        varchar_12 FACTOR_KEY PK
-        int FACTOR_SERIAL_KEY PK
-        varchar_12 FACTOR_TYPE "NOT NULL"
-        varchar_40 FACTOR_ID "NOT NULL"
-        varchar_40 FACTOR_NAME "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    varchar_12 FACTOR_KEY PK
+    int FACTOR_SERIAL_KEY PK
+    varchar_12 FACTOR_TYPE
+    varchar_40 FACTOR_ID
+    varchar_40 FACTOR_NAME
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

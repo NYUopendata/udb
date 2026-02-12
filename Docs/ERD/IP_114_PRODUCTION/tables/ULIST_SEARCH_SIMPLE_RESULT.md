@@ -1,25 +1,25 @@
 # ULIST_SEARCH_SIMPLE_RESULT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ULIST_SEARCH_SIMPLE_RESULT {
-        nvarchar_12 Id "NOT NULL"
-        nvarchar_12 StatId "NOT NULL"
-        nvarchar_12 BuildTypeId "NOT NULL"
-        varchar_800 BuildTypeName "NOT NULL"
-        nvarchar_12 InstitutionTypeId "NOT NULL"
-        varchar_800 InstitutionTypeName "NOT NULL"
-        nvarchar_80 ChtName "NOT NULL"
-        nvarchar_100 EngName
-        nvarchar_12 CountyId "NOT NULL"
-        varchar_800 CountyName "NOT NULL"
-        nvarchar_200 ADDRESS
-        nvarchar_100 WebSite
+    nvarchar_12 Id
+    nvarchar_12 StatId
+    nvarchar_12 BuildTypeId
+    varchar_800 BuildTypeName
+    nvarchar_12 InstitutionTypeId
+    varchar_800 InstitutionTypeName
+    nvarchar_80 ChtName
+    nvarchar_100 EngName
+    nvarchar_12 CountyId
+    varchar_800 CountyName
+    nvarchar_200 ADDRESS
+    nvarchar_100 WebSite
     }
 ```
 

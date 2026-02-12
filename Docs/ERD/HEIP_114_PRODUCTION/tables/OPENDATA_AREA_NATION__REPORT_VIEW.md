@@ -1,19 +1,19 @@
 # OPENDATA_AREA_NATION__REPORT_VIEW
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     OPENDATA_AREA_NATION__REPORT_VIEW {
-        varchar_3 AREA_ID "NOT NULL"
-        varchar_12 AREA_CHT_NAME "NOT NULL"
-        varchar_1 AREA_ENG_NAME "NOT NULL"
-        varchar_12 NATION_ID "NOT NULL"
-        varchar_100 NATION_CHT_NAME "NOT NULL"
-        varchar_100 NATION_ENG_NAME "NOT NULL"
+    varchar_3 AREA_ID
+    varchar_12 AREA_CHT_NAME
+    varchar_1 AREA_ENG_NAME
+    varchar_12 NATION_ID
+    varchar_100 NATION_CHT_NAME
+    varchar_100 NATION_ENG_NAME
     }
 ```
 

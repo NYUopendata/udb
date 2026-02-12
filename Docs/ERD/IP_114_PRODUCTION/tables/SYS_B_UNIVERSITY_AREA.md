@@ -1,34 +1,34 @@
 # SYS_B_UNIVERSITY_AREA
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_B_UNIVERSITY_AREA {
-        nvarchar_12 UNIVERSITY_AREA_KEY "NOT NULL"
-        int UNIVERSITY_AREA_SERIAL_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_80 AREA_NAME
-        nvarchar_1 UNIVERSITY_TYPE "NOT NULL"
-        nvarchar_12 ADDRESS_NUMBER "NOT NULL"
-        nvarchar_200 ADDRESS
-        nvarchar_6 AREA_PHONE_NUMBER
-        nvarchar_100 PHONE
-        nvarchar_100 WEB_ADDRESS
-        nvarchar_6 AREA_FAX_NUMBER
-        nvarchar_100 FAX
-        nvarchar_100 EXTENSION
-        nvarchar_12 COUNTY_ID "NOT NULL"
-        nvarchar_1 COL_OF_LEETER
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        int RPT_SEQ PK
-        nvarchar_12 THIRD_DISTRICT
+    nvarchar_12 UNIVERSITY_AREA_KEY
+    int UNIVERSITY_AREA_SERIAL_KEY
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_80 AREA_NAME
+    nvarchar_1 UNIVERSITY_TYPE
+    nvarchar_12 ADDRESS_NUMBER
+    nvarchar_200 ADDRESS
+    nvarchar_6 AREA_PHONE_NUMBER
+    nvarchar_100 PHONE
+    nvarchar_100 WEB_ADDRESS
+    nvarchar_6 AREA_FAX_NUMBER
+    nvarchar_100 FAX
+    nvarchar_100 EXTENSION
+    nvarchar_12 COUNTY_ID
+    nvarchar_1 COL_OF_LEETER
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    int RPT_SEQ PK
+    nvarchar_12 THIRD_DISTRICT
     }
 ```
 

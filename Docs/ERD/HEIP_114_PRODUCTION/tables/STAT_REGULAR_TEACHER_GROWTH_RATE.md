@@ -1,32 +1,32 @@
 # STAT_REGULAR_TEACHER_GROWTH_RATE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     STAT_REGULAR_TEACHER_GROWTH_RATE {
-        int RPT_SEQ PK
-        varchar_12 TEACHER_GROWTH_RATE_KEY "NOT NULL"
-        int TEACHER_GROWTH_RATE_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        varchar_12 REGULAR "NOT NULL"
-        int CURRENT_TEACHER_COUNT "NOT NULL"
-        int NEARLY_1_TEACHER_COUNT "NOT NULL"
-        int NEARLY_2_TEACHER_COUNT "NOT NULL"
-        int NEARLY_3_TEACHER_COUNT "NOT NULL"
-        decimal_10_4 CURRENT_GROWTH_RATE "NOT NULL"
-        decimal_10_4 NEARLY_1_GROWTH_RATE "NOT NULL"
-        decimal_10_4 NEARLY_2_GROWTH_RATE "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    varchar_12 TEACHER_GROWTH_RATE_KEY
+    int TEACHER_GROWTH_RATE_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    varchar_12 REGULAR
+    int CURRENT_TEACHER_COUNT
+    int NEARLY_1_TEACHER_COUNT
+    int NEARLY_2_TEACHER_COUNT
+    int NEARLY_3_TEACHER_COUNT
+    decimal_10_4 CURRENT_GROWTH_RATE
+    decimal_10_4 NEARLY_1_GROWTH_RATE
+    decimal_10_4 NEARLY_2_GROWTH_RATE
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

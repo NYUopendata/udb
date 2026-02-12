@@ -1,24 +1,24 @@
 # SYS_HEIP_EDU_SYSTEM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_HEIP_EDU_SYSTEM {
-        nvarchar_12 EDU_SYSTEM_KEY PK
-        int EDU_SYSTEM_SERIAL_KEY PK
-        nvarchar_12 HEIP_EDU_SYSTEM "NOT NULL"
-        nvarchar_12 HEIP_EDU_SYSTEM_NAME
-        nvarchar_12 BASIC_EDU_SYSTEM "NOT NULL"
-        nvarchar_12 LEVEL "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        int SORTING_CODE
+    nvarchar_12 EDU_SYSTEM_KEY PK
+    int EDU_SYSTEM_SERIAL_KEY PK
+    nvarchar_12 HEIP_EDU_SYSTEM
+    nvarchar_12 HEIP_EDU_SYSTEM_NAME
+    nvarchar_12 BASIC_EDU_SYSTEM
+    nvarchar_12 LEVEL
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    int SORTING_CODE
     }
 ```
 

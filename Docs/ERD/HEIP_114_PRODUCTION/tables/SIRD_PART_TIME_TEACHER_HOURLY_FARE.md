@@ -1,29 +1,29 @@
 # SIRD_PART_TIME_TEACHER_HOURLY_FARE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_PART_TIME_TEACHER_HOURLY_FARE {
-        int RptSeq PK
-        varchar_12 PartTimeTeacherHourlyFareKey "NOT NULL"
-        int PartTimeTeacherHourlyFareSerialKey "NOT NULL"
-        varchar_12 PeriodKey "NOT NULL"
-        varchar_12 DataSource "NOT NULL"
-        varchar_12 UniversityKey "NOT NULL"
-        varchar_80 Timings "NOT NULL"
-        varchar_1 SameAsPublicUniversity "NOT NULL"
-        varchar_10 Date "NOT NULL"
-        varchar_20 Rank "NOT NULL"
-        int Salary "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RptSeq PK
+    varchar_12 PartTimeTeacherHourlyFareKey
+    int PartTimeTeacherHourlyFareSerialKey
+    varchar_12 PeriodKey
+    varchar_12 DataSource
+    varchar_12 UniversityKey
+    varchar_80 Timings
+    varchar_1 SameAsPublicUniversity
+    varchar_10 Date
+    varchar_20 Rank
+    int Salary
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

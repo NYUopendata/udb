@@ -1,33 +1,33 @@
 # ULIST_STAFF
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ULIST_STAFF {
-        int RPT_SEQ PK
-        nvarchar_12 STAFF_KEY "NOT NULL"
-        int STAFF_SERIAL_KEY "NOT NULL"
-        nvarchar_12 STAFF_ID "NOT NULL"
-        nvarchar_12 EXTERNAL_STAFF_ID "NOT NULL"
-        nvarchar_120 STAFF_TYPE "NOT NULL"
-        nvarchar_100 NAME "NOT NULL"
-        nvarchar_12 GENDER "NOT NULL"
-        nvarchar_12 CONTRACK_RANK "NOT NULL"
-        nvarchar_50 EXPERTISIE "NOT NULL"
-        nvarchar_50 EDUCATION_SCHOOL "NOT NULL"
-        nvarchar_50 EDUCATION_DEPARTMENT "NOT NULL"
-        nvarchar_50 EDUCATION_DEGREE "NOT NULL"
-        nvarchar_50 EMPLOYED_STATE "NOT NULL"
-        nvarchar_50 TRANSFER_STATE "NOT NULL"
-        nvarchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 STAFF_KEY
+    int STAFF_SERIAL_KEY
+    nvarchar_12 STAFF_ID
+    nvarchar_12 EXTERNAL_STAFF_ID
+    nvarchar_120 STAFF_TYPE
+    nvarchar_100 NAME
+    nvarchar_12 GENDER
+    nvarchar_12 CONTRACK_RANK
+    nvarchar_50 EXPERTISIE
+    nvarchar_50 EDUCATION_SCHOOL
+    nvarchar_50 EDUCATION_DEPARTMENT
+    nvarchar_50 EDUCATION_DEGREE
+    nvarchar_50 EMPLOYED_STATE
+    nvarchar_50 TRANSFER_STATE
+    nvarchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

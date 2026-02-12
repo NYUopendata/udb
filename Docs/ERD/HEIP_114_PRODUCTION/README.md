@@ -1,21 +1,23 @@
 # ERD 文件：HEIP_114_PRODUCTION
 
-> 自動產生於 2026-02-11T10:28:51
+> 自動產生於 2026-02-12T10:33:05
 
 ## 概覽
 
 | 項目 | 數量 |
 |------|------|
-| DB 表數 | 602 |
-| ERD 聚類 | 105 |
-| IN_USE | 308 |
-| UNUSED | 294 |
+| BASE TABLE | 252 |
+| VIEW | 232 |
+| ERD 聚類 | 99 |
+| IN_USE | 292 |
+| UNUSED | 199 |
 | CODE_ONLY | 0 |
 
 ## 文件索引
 
 - [checklist.md](checklist.md) — DBA 審視用清單（IN_USE / UNUSED / CODE_ONLY）
-- [tables/](tables/) — 單表 Mermaid Schema + CREATE TABLE DDL
+- [tables/](tables/) — BASE TABLE Mermaid Schema + CREATE TABLE DDL
+- [views/](views/) — VIEW Mermaid Schema + 欄位定義
 - [erd/](erd/) — ERD 聚類圖（依 UK 關聯自動分組）
   - [erd/README.md](erd/README.md) — 聚類索引
 

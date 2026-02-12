@@ -1,28 +1,28 @@
 # ACCOUNTING_BALANCE_OF_PAYMENTS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     ACCOUNTING_BALANCE_OF_PAYMENTS {
-        int RPT_SEQ PK
-        varchar_12 BALANCE_PAYMENTS_KEY "NOT NULL"
-        int BALANCE_PAYMENTS_SERIAL_KEY "NOT NULL"
-        int YEAR "NOT NULL"
-        varchar_12 DATA_SOURCE "NOT NULL"
-        varchar_12 UNIVERSITY_KEY "NOT NULL"
-        decimal_15_5 INCOME "NOT NULL"
-        decimal_15_5 EXPENDITURE "NOT NULL"
-        decimal_15_5 SURPLUS_OR_DEFICIT "NOT NULL"
-        varchar_1 HAVE_DATA "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        decimal_15_5 ACCUMULATED_PROFIT_AND_LOSS
+    int RPT_SEQ PK
+    varchar_12 BALANCE_PAYMENTS_KEY
+    int BALANCE_PAYMENTS_SERIAL_KEY
+    int YEAR
+    varchar_12 DATA_SOURCE
+    varchar_12 UNIVERSITY_KEY
+    decimal_15_5 INCOME
+    decimal_15_5 EXPENDITURE
+    decimal_15_5 SURPLUS_OR_DEFICIT
+    varchar_1 HAVE_DATA
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    decimal_15_5 ACCUMULATED_PROFIT_AND_LOSS
     }
 ```
 

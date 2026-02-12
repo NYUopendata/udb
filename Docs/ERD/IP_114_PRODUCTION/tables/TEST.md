@@ -1,15 +1,15 @@
 # TEST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     TEST {
-        nvarchar_150 TEACHER_NAME "NOT NULL"
-        nvarchar_150 EXPERTISE "NOT NULL"
+    nvarchar_150 TEACHER_NAME
+    nvarchar_150 EXPERTISE
     }
 ```
 

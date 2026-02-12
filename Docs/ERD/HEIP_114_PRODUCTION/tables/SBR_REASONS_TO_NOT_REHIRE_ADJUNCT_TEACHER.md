@@ -1,26 +1,26 @@
 # SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SBR_REASONS_TO_NOT_REHIRE_ADJUNCT_TEACHER {
-        int RPT_SEQ PK
-        nvarchar_12 REASONS_TO_NOT_REHIRE_KEY "NOT NULL"
-        int REASONS_TO_NOT_REHIRE_SERIAL_KEY "NOT NULL"
-        nvarchar_12 RPT_MST_KEY "NOT NULL"
-        nvarchar_12 UNIVERSITY_KEY "NOT NULL"
-        nvarchar_1 QUALIFICATION "NOT NULL"
-        nvarchar_50 REASON "NOT NULL"
-        int COUNT "NOT NULL"
-        nvarchar_1 HAVE_DATA "NOT NULL"
-        nvarchar_1 ACTIVE "NOT NULL"
-        nvarchar_19 TRX_DATE "NOT NULL"
-        nvarchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
+    int RPT_SEQ PK
+    nvarchar_12 REASONS_TO_NOT_REHIRE_KEY
+    int REASONS_TO_NOT_REHIRE_SERIAL_KEY
+    nvarchar_12 RPT_MST_KEY
+    nvarchar_12 UNIVERSITY_KEY
+    nvarchar_1 QUALIFICATION
+    nvarchar_50 REASON
+    int COUNT
+    nvarchar_1 HAVE_DATA
+    nvarchar_1 ACTIVE
+    nvarchar_19 TRX_DATE
+    nvarchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
     }
 ```
 

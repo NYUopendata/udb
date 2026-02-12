@@ -1,20 +1,20 @@
 # GRAUDATEDMASTERANDDOCTORATETHESISDETAIL
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     GRAUDATEDMASTERANDDOCTORATETHESISDETAIL {
-        int RptSeq PK
-        varchar_12 GraudatedThesisDetailKey "NOT NULL"
-        int GraudatedThesisDetailSerialKey "NOT NULL"
-        varchar_12 GraudatedThesisMasterKey "NOT NULL"
-        varchar_80 DataType "NOT NULL"
-        varchar_50 DataItem "NOT NULL"
-        decimal_10_3 Value "NOT NULL"
+    int RptSeq PK
+    varchar_12 GraudatedThesisDetailKey
+    int GraudatedThesisDetailSerialKey
+    varchar_12 GraudatedThesisMasterKey
+    varchar_80 DataType
+    varchar_50 DataItem
+    decimal_10_3 Value
     }
 ```
 

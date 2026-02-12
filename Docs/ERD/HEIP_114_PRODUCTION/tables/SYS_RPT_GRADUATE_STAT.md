@@ -1,49 +1,49 @@
 # SYS_RPT_GRADUATE_STAT
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SYS_RPT_GRADUATE_STAT {
-        varchar_12 RPT_KEY PK
-        int RPT_SERIAL_KEY PK
-        int YEAR "NOT NULL"
-        int SEMESTER "NOT NULL"
-        varchar_12 UKIND "NOT NULL"
-        varchar_12 UNIVERSITY_KIND "NOT NULL"
-        varchar_12 UTYPE "NOT NULL"
-        varchar_12 UNIVERSITY_TYPE "NOT NULL"
-        varchar_4 UNIVERSITY_ID "NOT NULL"
-        varchar_100 UNIVERSITY_NAME "NOT NULL"
-        char_20 DISCIPLINE_ID
-        char_20 CLASS_ID
-        char_20 DEPARTMENT_ID
-        varchar_100 DEPARTMENT_NAME "NOT NULL"
-        varchar_10 SYSTEM_ID "NOT NULL"
-        varchar_30 SYSTEM_NAME "NOT NULL"
-        int SYSTEM_SORTING_CODE "NOT NULL"
-        int TOTAL_MALE "NOT NULL"
-        int TOTAL_FEMALE "NOT NULL"
-        int TOTAL "NOT NULL"
-        int ABORIGINAL_MALE "NOT NULL"
-        int ABORIGINAL_FEMALE "NOT NULL"
-        int ABORIGINAL_TOTAL "NOT NULL"
-        int OVERSEAS_MALE "NOT NULL"
-        int OVERSEAS_FEMALE "NOT NULL"
-        int OVERSEAS_TOTAL "NOT NULL"
-        int FOREIGN_MALE "NOT NULL"
-        int FOREIGN_FEMALE "NOT NULL"
-        int FOREIGN_TOTAL "NOT NULL"
-        varchar_1 ACTIVE "NOT NULL"
-        varchar_19 TRX_DATE "NOT NULL"
-        varchar_12 TRX_USER_KEY "NOT NULL"
-        int TRX_USER_SERIAL_KEY "NOT NULL"
-        varchar_12 CHINA_MALE
-        varchar_12 CHINA_FEMALE
-        varchar_12 CHINA_TOTAL
+    varchar_12 RPT_KEY PK
+    int RPT_SERIAL_KEY PK
+    int YEAR
+    int SEMESTER
+    varchar_12 UKIND
+    varchar_12 UNIVERSITY_KIND
+    varchar_12 UTYPE
+    varchar_12 UNIVERSITY_TYPE
+    varchar_4 UNIVERSITY_ID
+    varchar_100 UNIVERSITY_NAME
+    char_20 DISCIPLINE_ID
+    char_20 CLASS_ID
+    char_20 DEPARTMENT_ID
+    varchar_100 DEPARTMENT_NAME
+    varchar_10 SYSTEM_ID
+    varchar_30 SYSTEM_NAME
+    int SYSTEM_SORTING_CODE
+    int TOTAL_MALE
+    int TOTAL_FEMALE
+    int TOTAL
+    int ABORIGINAL_MALE
+    int ABORIGINAL_FEMALE
+    int ABORIGINAL_TOTAL
+    int OVERSEAS_MALE
+    int OVERSEAS_FEMALE
+    int OVERSEAS_TOTAL
+    int FOREIGN_MALE
+    int FOREIGN_FEMALE
+    int FOREIGN_TOTAL
+    varchar_1 ACTIVE
+    varchar_19 TRX_DATE
+    varchar_12 TRX_USER_KEY
+    int TRX_USER_SERIAL_KEY
+    varchar_12 CHINA_MALE
+    varchar_12 CHINA_FEMALE
+    varchar_12 CHINA_TOTAL
     }
 ```
 

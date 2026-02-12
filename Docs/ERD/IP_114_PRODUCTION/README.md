@@ -1,12 +1,13 @@
 # ERD 文件：IP_114_PRODUCTION
 
-> 自動產生於 2026-02-11T11:25:22
+> 自動產生於 2026-02-12T10:30:42
 
 ## 概覽
 
 | 項目 | 數量 |
 |------|------|
-| DB 表數 | 140 |
+| BASE TABLE | 87 |
+| VIEW | 11 |
 | ERD 聚類 | 8 |
 | IN_USE | 92 |
 | UNUSED | 48 |
@@ -15,7 +16,8 @@
 ## 文件索引
 
 - [checklist.md](checklist.md) — DBA 審視用清單（IN_USE / UNUSED / CODE_ONLY）
-- [tables/](tables/) — 單表 Mermaid Schema + CREATE TABLE DDL
+- [tables/](tables/) — BASE TABLE Mermaid Schema + CREATE TABLE DDL
+- [views/](views/) — VIEW Mermaid Schema + 欄位定義
 - [erd/](erd/) — ERD 聚類圖（依 UK 關聯自動分組）
   - [erd/README.md](erd/README.md) — 聚類索引
 

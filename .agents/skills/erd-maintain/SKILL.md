@@ -15,7 +15,6 @@ description: |
 
 1. **單表 Schema 文件**（Mermaid `erDiagram` + `CREATE TABLE` DDL）
 2. **Checklist**（標記 `IN_USE` / `UNUSED` / `CODE_ONLY`，供 DBA 審視是否移除）
-3. **ERD 聚類圖**（依 UK 欄位命名慣例推斷關聯，自動聚類產出分組 ERD）
 
 ## 前置條件
 
@@ -90,7 +89,6 @@ python scripts/generate_erd.py \
 可選參數：
 - `--include-log`：包含 `_LOG` 表（預設排除）
 - `--include-views`：包含檢視（預設排除）
-- `--max-cluster-size 15`：聚類上限，超過則細分
 
 ### 整合模式
 
@@ -143,11 +141,9 @@ Docs/ERD/{db_name}/
 │   ├── SYS_B_UNIVERSITY.md         # 單表 Mermaid + CREATE TABLE
 │   ├── SYS_B_DEPARTMENT.md
 │   └── ...
-└── erd/
-    ├── README.md                   # 聚類索引
-    ├── cluster_1_SYS.md            # 系統管理表群 ERD
-    ├── cluster_2_SBR.md            # 報表基礎表群 ERD
-    └── isolated_tables.md          # 無關聯孤立表
+└── views/
+    ├── V_SOME_VIEW.md              # VIEW Mermaid Schema + 欄位定義
+    └── ...
 ```
 
 ## 觸發時機
@@ -161,22 +157,19 @@ Docs/ERD/{db_name}/
 
 - `config.json` 含資料庫密碼，**禁止提交至版控**（已列入 `.gitignore`）
 - 掃描對象為**實際業務專案**，不含 EDMX（EDMX 是 DB 鏡像，比對無意義）
-- 關聯推斷基於 `_KEY` 欄位命名慣例（UK 模式），非 `sys.foreign_keys`
-- `_LOG` 表預設排除以避免 ERD 膨脹，可透過 `--include-log` 開啟
+- `_LOG` 表預設排除以避免文件膨脹，可透過 `--include-log` 開啟
 
 ## 版本歷史
 
-### v1.1.0 (2026-02-11)
+### v1.2.0 (2026-02-12)
 
-**聚類確定性改進**：
-- 修正 `nx.connected_components()` 非確定性順序問題
-- 修正子分組拆分時 `dict.values()` 迭代順序不穩定
-- 確保相同資料庫 schema 每次生成的 cluster_id 一致
-  - `components` 按（大小, 字典序）排序
-  - `sub_groups` 按前綴字典序排序後迭代
-- **重要**：此版本修復前產生的 cluster 檔案可能包含重複（相同表集合被分配不同 cluster_id），建議清理並重新生成
+**移除 ERD 聚類功能**：
+- 移除 `generate_erd_clusters()`、`build_relationship_graph()`、`find_dominant_prefix()` 等函式
+- 移除 `erd_cluster.md.j2` 模板
+- 移除 `--max-cluster-size` CLI 參數
+- 移除 `networkx` 相依
+- 簡化輸出結構：僅產出 `tables/`、`views/`、`checklist.md`、`README.md`
 
-**影響**：
-- 解決 PR #286 發現的 cluster 重複問題（如 cluster_91_SYS_CHART.md 與 cluster_92_SYS_CHART.md）
-- 減少文件膨脹（從 204 個重複檔案 → 105 個唯一 cluster）
-- 改善索引/連結一致性
+**VIEW 分離**（v1.1.1）：
+- BASE TABLE 輸出至 `tables/`，VIEW 輸出至 `views/`
+- README 顯示分開的 BASE TABLE / VIEW 計數

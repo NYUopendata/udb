@@ -1,28 +1,28 @@
 # SIRD_STUDENT_INTERNSHIP_INSTITUTION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_STUDENT_INTERNSHIP_INSTITUTION {
-        int rpt_seq PK
-        int serial_number "NOT NULL"
-        varchar_70 id "NOT NULL"
-        int year "NOT NULL"
-        varchar_12 data_source "NOT NULL"
-        varchar_12 university_key "NOT NULL"
-        varchar_12 isced_id "NOT NULL"
-        varchar_100 department_name "NOT NULL"
-        varchar_12 school_system_id "NOT NULL"
-        nvarchar_100 industry "NOT NULL"
-        int count "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
+    int rpt_seq PK
+    int serial_number
+    varchar_70 id
+    int year
+    varchar_12 data_source
+    varchar_12 university_key
+    varchar_12 isced_id
+    varchar_100 department_name
+    varchar_12 school_system_id
+    nvarchar_100 industry
+    int count
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user
+    int trx_user_serial_key
     }
 ```
 

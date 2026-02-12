@@ -1,23 +1,23 @@
 # UNITWEBADDRESSERROR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     UNITWEBADDRESSERROR {
-        int Id "NOT NULL"
-        nvarchar_50 UniversityId "NOT NULL"
-        nvarchar_150 UniversityName "NOT NULL"
-        nvarchar_50 UnitId "NOT NULL"
-        nvarchar_150 UnitName "NOT NULL"
-        nvarchar_250 WebAddress "NOT NULL"
-        nvarchar_50 IsAccess "NOT NULL"
-        int year
-        nvarchar_10 datasource
-        nvarchar_50 reason
+    int Id
+    nvarchar_50 UniversityId
+    nvarchar_150 UniversityName
+    nvarchar_50 UnitId
+    nvarchar_150 UnitName
+    nvarchar_250 WebAddress
+    nvarchar_50 IsAccess
+    int year
+    nvarchar_10 datasource
+    nvarchar_50 reason
     }
 ```
 

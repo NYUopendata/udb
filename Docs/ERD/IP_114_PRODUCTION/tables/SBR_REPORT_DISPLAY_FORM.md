@@ -1,23 +1,23 @@
 # SBR_REPORT_DISPLAY_FORM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T11:25:22
+> Generated: 2026-02-12T10:30:42
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SBR_REPORT_DISPLAY_FORM {
-        int REPORT_DISPLAY_FORM_KEY PK
-        int YEAR
-        varchar_100 REPORT_ID "NOT NULL"
-        varchar_20 VERSION "NOT NULL"
-        varchar_255 SHEET_COLUMN
-        nvarchar_255 SHEET_HEADER
-        int SHEET_SEQ
-        varchar_1 ACTIVE
-        datetime TRX_DATE
-        varchar_20 STATUS
+    int REPORT_DISPLAY_FORM_KEY PK
+    int YEAR
+    varchar_100 REPORT_ID
+    varchar_20 VERSION
+    varchar_255 SHEET_COLUMN
+    nvarchar_255 SHEET_HEADER
+    int SHEET_SEQ
+    varchar_1 ACTIVE
+    datetime TRX_DATE
+    varchar_20 STATUS
     }
 ```
 

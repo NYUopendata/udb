@@ -1,18 +1,18 @@
 # 0225GRADETECHDEP_DET
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     0225GRADETECHDEP_DET {
-        int year
-        nvarchar_50 code
-        nvarchar_50 uname
-        nvarchar_50 dep_det
-        int count
+    int year
+    nvarchar_50 code
+    nvarchar_50 uname
+    nvarchar_50 dep_det
+    int count
     }
 ```
 

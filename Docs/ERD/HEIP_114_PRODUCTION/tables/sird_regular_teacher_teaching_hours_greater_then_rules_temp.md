@@ -1,28 +1,28 @@
 # SIRD_REGULAR_TEACHER_TEACHING_HOURS_GREATER_THEN_RULES_TEMP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_REGULAR_TEACHER_TEACHING_HOURS_GREATER_THEN_RULES_TEMP {
-        int year
-        tinyint semester
-        nvarchar_4 university_id
-        nvarchar_100 university_name
-        nchar_10 department_type
-        nchar_10 department_id
-        nvarchar_150 department_name
-        nvarchar_100 teacher_name
-        nchar_20 contract_rank
-        decimal_18_2 basic_hour
-        decimal_18_2 actual_hour
-        nchar_10 student
-        nchar_10 internship
-        nchar_10 advisor
-        nvarchar_100 other
+    int year
+    tinyint semester
+    nvarchar_4 university_id
+    nvarchar_100 university_name
+    nchar_10 department_type
+    nchar_10 department_id
+    nvarchar_150 department_name
+    nvarchar_100 teacher_name
+    nchar_20 contract_rank
+    decimal_18_2 basic_hour
+    decimal_18_2 actual_hour
+    nchar_10 student
+    nchar_10 internship
+    nchar_10 advisor
+    nvarchar_100 other
     }
 ```
 

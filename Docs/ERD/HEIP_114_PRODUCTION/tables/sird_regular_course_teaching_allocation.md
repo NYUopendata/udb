@@ -1,23 +1,23 @@
 # SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     SIRD_REGULAR_COURSE_TEACHING_ALLOCATION {
-        int rpt_seq PK
-        int serial_number "NOT NULL"
-        varchar_50 teacher_course_id "NOT NULL"
-        varchar_20 teacher_type "NOT NULL"
-        varchar_20 course_type "NOT NULL"
-        int allocation "NOT NULL"
-        varchar_1 active "NOT NULL"
-        varchar_19 trx_date "NOT NULL"
-        varchar_12 trx_user "NOT NULL"
-        int trx_user_serial_key "NOT NULL"
+    int rpt_seq PK
+    int serial_number
+    varchar_50 teacher_course_id
+    varchar_20 teacher_type
+    varchar_20 course_type
+    int allocation
+    varchar_1 active
+    varchar_19 trx_date
+    varchar_12 trx_user
+    int trx_user_serial_key
     }
 ```
 

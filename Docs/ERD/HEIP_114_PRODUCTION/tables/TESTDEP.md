@@ -1,17 +1,17 @@
 # TESTDEP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-11T10:28:51
+> Generated: 2026-02-12T10:33:04
 
 ## Table Schema
 
 ```mermaid
 erDiagram
     TESTDEP {
-        nvarchar_150 A
-        nvarchar_150 B
-        nvarchar_50 C
-        nvarchar_150 D
+    nvarchar_150 A
+    nvarchar_150 B
+    nvarchar_50 C
+    nvarchar_150 D
     }
 ```
 
