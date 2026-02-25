@@ -1,7 +1,7 @@
 # SYS_RPT_USER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[SYS_RPT_USER] (
     CONSTRAINT [PK_SYS_RPT_USER] PRIMARY KEY ([USER_KEY], [USER_SERIAL_KEY])
 );
 ```
+

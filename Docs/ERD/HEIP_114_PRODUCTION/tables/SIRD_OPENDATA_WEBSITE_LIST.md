@@ -1,7 +1,7 @@
 # SIRD_OPENDATA_WEBSITE_LIST
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -24,6 +24,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -44,3 +45,4 @@ CREATE TABLE [dbo].[SIRD_OPENDATA_WEBSITE_LIST] (
     CONSTRAINT [PK_SIRD_OPENDATA_WEBSITE_LIST] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

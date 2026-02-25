@@ -1,7 +1,7 @@
 # SYS_B_USER
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -33,6 +33,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -58,7 +59,8 @@ CREATE TABLE [dbo].[SYS_B_USER] (
     [ORGAN_ID] VARCHAR(8),
     [ORGAN_NAME] VARCHAR(100),
     [PWD] VARCHAR(100),
-    [ERROR_TIMES] INT DEFAULT ((0)),
+    [ERROR_TIMES] INT,
     CONSTRAINT [PK_SYS_B_USER] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

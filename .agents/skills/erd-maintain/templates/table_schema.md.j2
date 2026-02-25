@@ -9,12 +9,28 @@
 erDiagram
     {{ table_name }} {
 {%- for col in columns %}
-    {{ col.mermaid_type }} {{ col.name }}{% if col.is_pk %} PK{% endif %}
-
+    {{ col.mermaid_type }} {{ col.mermaid_name }}{% if col.needs_alias %} "{{ col.name }}"{% endif %}{% if col.is_pk %} PK{% endif %}
 {%- endfor %}
     }
 ```
 
+{% if table_type == "VIEW" %}
+## CREATE VIEW
+
+{% if view_definition %}
+```sql
+{{ view_definition }}
+```
+{% else %}
+```sql
+CREATE VIEW [{{ schema_name }}].[{{ table_name }}] AS
+-- 定義無法萃取（系統視圖或加密視圖），僅列出 columns：
+-- {% for col in columns %}{{ col.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+SELECT ...;
+```
+{% endif %}
+
+{% else %}
 ## CREATE TABLE
 
 ```sql
@@ -27,3 +43,4 @@ CREATE TABLE [{{ schema_name }}].[{{ table_name }}] (
 {%- endif %}
 );
 ```
+{% endif %}

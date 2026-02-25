@@ -1,7 +1,7 @@
 # 「TOOL」 公告資料插入
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -25,23 +25,57 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[「TOOL」 公告資料插入] (
-    [Code] INT NOT NULL,
-    [NOTICE_KEY] VARCHAR(12) NOT NULL,
-    [NOTICE_SERIAL_KEY] INT NOT NULL,
-    [NOTICE_TITLE] NVARCHAR(200) NOT NULL,
-    [CONTENT_TITLE] NVARCHAR(200),
-    [NOTICE_CONTENT] NVARCHAR(600),
-    [REGARDS] NVARCHAR(600),
-    [UNIT] NVARCHAR(600),
-    [NOTICE_GROUP] NVARCHAR(12),
-    [ACTIVE] VARCHAR(1) NOT NULL,
-    [TRX_DATE] VARCHAR(19) NOT NULL,
-    [TRX_USER_KEY] VARCHAR(12) NOT NULL,
-    [TRX_USER_SERIAL_KEY] INT NOT NULL,
-    [FILE_NAME] VARCHAR(200)
-);
+
+
+
+CREATE view [dbo].[「Tool」 公告資料插入]
+as
+select * from HEIP_TEST.[dbo].[SYS_OPENINFO_NOTICE_BOARD]
+
+------公告資料插入
+--Insert into HEIP.[dbo].[SYS_OPENINFO_NOTICE_BOARD]
+-- (Notice_Key, Notice_Serial_key, Notice_Title
+--, Content_Title, Notice_Content, Regards
+--, Unit, Notice_Group, Active
+--, TRX_Date, TRX_User_Key, TRX_User_Serial_Key
+--, File_Name)
+--values
+-- ( 
+-- 取得最新一筆序號
+-- REPLICATE('0',3-len((select top(1) NOTICE_KEY+1 from SYS_OPENINFO_NOTICE_BOARD
+--  order by NOTICE_KEY desc)))
+--  +CONVERT(varchar,(select top(1) NOTICE_KEY+1 from SYS_OPENINFO_NOTICE_BOARD
+--  order by NOTICE_KEY desc))
+-- '024'
+-- , '1', '106年度國立各校財務狀況結果及追蹤辦理情形更新'
+-- , '敬啟者，您好：'
+ 
+-- , '
+--已更新106年度之財務類1-6.查核國立各校財務狀況結果及追蹤辦理情形-以「校」統計。
+--</br>
+--可由資訊查詢之財務類國立頁籤進行點選，供使用者參考。
+--</br>
+--'
+
+-- , '敬祝    順心安康'
+-- , '大專校院校務資訊公開平台 敬上', NULL, 'Y'
+--   ,Replace(Convert(varchar(30),Getdate(),120),'-','/')
+-- , '000000000001', '1'
+-- , ''
+--  )
+
+  --select *,(
+  --select top(1) NOTICE_KEY+1 from SYS_OPENINFO_NOTICE_BOARD
+  --order by NOTICE_KEY desc)
+  --from SYS_OPENINFO_NOTICE_BOARD
+  --select * from SYS_OPENINFO_NOTICE_BOARD
+
 ```
+
+
+

@@ -1,7 +1,7 @@
 # SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -21,6 +21,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -38,3 +39,4 @@ CREATE TABLE [dbo].[SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD] (
     CONSTRAINT [PK_SIRD_MEMBER_OF_THE_BOARD_RELATIVES_BY_BLOOD] PRIMARY KEY ([rpt_seq])
 );
 ```
+

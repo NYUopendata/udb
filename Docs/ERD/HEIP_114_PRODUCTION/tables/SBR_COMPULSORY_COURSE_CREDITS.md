@@ -1,7 +1,7 @@
 # SBR_COMPULSORY_COURSE_CREDITS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -28,6 +28,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -52,3 +53,4 @@ CREATE TABLE [dbo].[SBR_COMPULSORY_COURSE_CREDITS] (
     CONSTRAINT [PK_SBR_COMPULSORY_COURSE_CREDITS] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

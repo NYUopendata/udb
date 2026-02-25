@@ -1,7 +1,7 @@
 # MOE_TEACHER_AVG_SALARY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[MOE_TEACHER_AVG_SALARY] (
     CONSTRAINT [PK_MOE_TEACHER_AVG_SALARY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

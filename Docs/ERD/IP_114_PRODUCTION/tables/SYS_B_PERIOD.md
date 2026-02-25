@@ -1,7 +1,7 @@
 # SYS_B_PERIOD
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -20,6 +20,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -36,3 +37,4 @@ CREATE TABLE [dbo].[SYS_B_PERIOD] (
     CONSTRAINT [PK_SYS_B_PERIOD] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

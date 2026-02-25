@@ -94,7 +94,15 @@ def sql_col_type(col: dict) -> str:
     return base
 
 
-
+def sanitize_mermaid_identifier(name: str) -> str:
+    """將欄位名稱中不合法的 Mermaid identifier 字元替換為合法字元。
+    
+    Mermaid erDiagram 的 attribute identifier 不支援 - 等特殊字元，
+    將其替換為 _ 以確保圖表正確渲染。
+    """
+    # 替換常見的不合法字元
+    sanitized = name.replace("-", "_").replace(" ", "_").replace(".", "_")
+    return sanitized
 
 
 # ---------------------------------------------------------------------------
@@ -120,21 +128,22 @@ def _render_schema_file(
         s_type = sql_col_type(col)
         is_pk = col["name"] in pk_set
         nullable = col["nullable"]
+        original_name = col["name"]
+        sanitized_name = sanitize_mermaid_identifier(original_name)
 
         col_entries.append({
-            "name": col["name"],
+            "name": original_name,
+            "mermaid_name": sanitized_name,
+            "needs_alias": sanitized_name != original_name,
             "mermaid_type": m_type,
             "sql_type": s_type,
             "is_pk": is_pk,
             "nullable": nullable,
-            "default": col.get("default"),
         })
 
         parts = [f"    [{col['name']}]", s_type]
         if not nullable:
             parts.append("NOT NULL")
-        if col.get("default"):
-            parts.append(f"DEFAULT {col['default']}")
         sql_col_defs.append(" ".join(parts))
 
     pk_constraint = ""
@@ -146,6 +155,7 @@ def _render_schema_file(
         )
 
     schema_name = info.get("schema", "dbo")
+    view_definition = info.get("view_definition")  # 可能為 None（TABLE 或無定義的 VIEW）
     rendered = template.render(
         table_name=table_name,
         schema_name=schema_name,
@@ -153,6 +163,7 @@ def _render_schema_file(
         columns=col_entries,
         sql_col_defs=sql_col_defs,
         pk_constraint=pk_constraint,
+        view_definition=view_definition,
         generated_at=generated_at,
     )
 
@@ -315,6 +326,16 @@ def generate_readme(
 | UNUSED | {checklist_stats.get('unused', 0)} |
 | CODE_ONLY | {checklist_stats.get('code_only', 0)} |
 
+### 統計口徑說明
+
+- **`BASE TABLE` / `VIEW`**：實際存在於資料庫中的資料表與檢視數量。
+- **`IN_USE` / `UNUSED` / `CODE_ONLY`**：依據程式碼掃描結果標記的物件狀態，**統計範圍預設僅包含 `BASE TABLE`**（排除 `VIEW` 與 `_LOG` 表）。
+  - `IN_USE`：資料庫存在且程式碼有引用
+  - `UNUSED`：資料庫存在但程式碼無引用（候選移除）
+  - `CODE_ONLY`：程式碼引用但資料庫中無此表
+- 若使用 `--include-views` 或 `--include-log` 參數，統計範圍會擴展至對應物件類型。
+- 詳細的物件清單與引用情況請參閱 [checklist.md](checklist.md)。
+
 ## 文件索引
 
 - [checklist.md](checklist.md) — DBA 審視用清單（IN_USE / UNUSED / CODE_ONLY）
@@ -372,15 +393,27 @@ def run(
         include_log=include_log, include_views=include_views,
     )
 
-    # 計算 checklist 統計（for README）
+    # 計算 checklist 統計（for README）— 套用與 checklist 相同的過濾條件
     all_names = set(tables.keys()) | set(tables_in_code.keys())
-    in_use = sum(1 for n in all_names if n in tables and n in tables_in_code)
-    unused = sum(
-        1 for n in all_names if n in tables and n not in tables_in_code
-    )
-    code_only = sum(
-        1 for n in all_names if n not in tables and n in tables_in_code
-    )
+    
+    def should_include(name: str) -> bool:
+        """判斷表是否應納入統計（與 generate_checklist 邏輯一致）"""
+        if name not in tables:
+            return True  # CODE_ONLY 表（不在 DB 中）總是納入
+        # 過濾 _LOG 表
+        if not include_log and name.endswith("_LOG"):
+            return False
+        # 過濾 VIEW
+        if not include_views:
+            tbl_type = tables[name].get("type", "")
+            if tbl_type == "VIEW":
+                return False
+        return True
+    
+    filtered_names = [n for n in all_names if should_include(n)]
+    in_use = sum(1 for n in filtered_names if n in tables and n in tables_in_code)
+    unused = sum(1 for n in filtered_names if n in tables and n not in tables_in_code)
+    code_only = sum(1 for n in filtered_names if n not in tables and n in tables_in_code)
 
     # 3. 總索引
     print("[INFO] 產出總索引...")

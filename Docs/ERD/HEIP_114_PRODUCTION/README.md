@@ -1,6 +1,6 @@
 # ERD 文件：HEIP_114_PRODUCTION
 
-> 自動產生於 2026-02-12T10:33:05
+> 自動產生於 2026-02-12T18:08:28
 
 ## 概覽
 
@@ -8,29 +8,22 @@
 |------|------|
 | BASE TABLE | 252 |
 | VIEW | 232 |
-| ERD 聚類 | 99 |
-| IN_USE | 292 |
-| UNUSED | 199 |
+| IN_USE | 146 |
+| UNUSED | 106 |
 | CODE_ONLY | 0 |
+
+### 統計口徑說明
+
+- **`BASE TABLE` / `VIEW`**：實際存在於資料庫中的資料表與檢視數量。
+- **`IN_USE` / `UNUSED` / `CODE_ONLY`**：依據程式碼掃描結果標記的物件狀態，**統計範圍預設僅包含 `BASE TABLE`**（排除 `VIEW` 與 `_LOG` 表）。
+  - `IN_USE`：資料庫存在且程式碼有引用
+  - `UNUSED`：資料庫存在但程式碼無引用（候選移除）
+  - `CODE_ONLY`：程式碼引用但資料庫中無此表
+- 若使用 `--include-views` 或 `--include-log` 參數，統計範圍會擴展至對應物件類型。
+- 詳細的物件清單與引用情況請參閱 [checklist.md](checklist.md)。
 
 ## 文件索引
 
 - [checklist.md](checklist.md) — DBA 審視用清單（IN_USE / UNUSED / CODE_ONLY）
 - [tables/](tables/) — BASE TABLE Mermaid Schema + CREATE TABLE DDL
 - [views/](views/) — VIEW Mermaid Schema + 欄位定義
-- [erd/](erd/) — ERD 聚類圖（依 UK 關聯自動分組）
-  - [erd/README.md](erd/README.md) — 聚類索引
-
-## 關聯推斷說明
-
-本 ERD 的關聯**並非來自正式 FK 約束**，而是透過欄位命名慣例（`_KEY` 後綴）推斷：
-
-1. 掃描所有表的 PK 欄位，建立 `{PK_COLUMN} → TABLE` 登記簿
-2. 若子表的非 PK 欄位名稱匹配登記簿中的 PK 欄位名 → 推斷為隱式關聯
-3. 排除共用審計欄位（`TRX_USER_KEY`、`TRX_USER_SERIAL_KEY`）
-4. `_LOG` 表預設排除（可透過 `--include-log` 開啟）
-
-關聯類型標記：
-- `||--o{` 正式 FK
-- `}o--||` 推斷 UK（欄位命名慣例）
-- `||..o{` 審計 LOG 關聯

@@ -1,7 +1,7 @@
 # HEIP_SIRD_EXPEL_OF_FACTOR_REPORT_VIEW
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -53,6 +53,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -102,3 +103,4 @@ CREATE TABLE [dbo].[HEIP_SIRD_EXPEL_OF_FACTOR_REPORT_VIEW] (
     CONSTRAINT [PK_HEIP_SIRD_EXPEL_OF_FACTOR_REPORT_VIEW] PRIMARY KEY ([EXPEL_KEY])
 );
 ```
+

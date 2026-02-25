@@ -1,7 +1,7 @@
 # SYS_RPT_GROUP_FILE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -19,6 +19,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -34,3 +35,4 @@ CREATE TABLE [dbo].[SYS_RPT_GROUP_FILE] (
     CONSTRAINT [PK_SYS_RPT_GROUP_FILE] PRIMARY KEY ([USER_GROUP_FILE_KEY], [USER_GROUP_FILE_SERIAL_KEY])
 );
 ```
+

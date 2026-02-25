@@ -1,7 +1,7 @@
 # OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -36,34 +36,16 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW] (
-    [Year] INT NOT NULL,
-    [University_ID] NVARCHAR(12) NOT NULL,
-    [University_Kind] VARCHAR(800) NOT NULL,
-    [University_Type] VARCHAR(800) NOT NULL,
-    [University_Name] NVARCHAR(80) NOT NULL,
-    [Department_ID] VARCHAR(12) NOT NULL,
-    [Department_Name] VARCHAR(100) NOT NULL,
-    [System_Name] NVARCHAR(12),
-    [Gender] VARCHAR(800) NOT NULL,
-    [Gender_ID] VARCHAR(80) NOT NULL,
-    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [HEIP_SYSTEM_ID] NVARCHAR(12) NOT NULL,
-    [Factor1] INT,
-    [Factor2] INT,
-    [Factor3] INT,
-    [Factor4] INT,
-    [Factor5] INT,
-    [Factor6] INT,
-    [Factor7] INT,
-    [Factor8] VARCHAR(30),
-    [Factor_count] INT,
-    [ACTIVE] VARCHAR(1) NOT NULL,
-    [SORTING_CODE] INT,
-    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
-);
+
+create view OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_REPORT_VIEW as 
+select * from OPENDATA_S_SIRD_PROLONGED_STUDY_STUDENTS_STATISTICS_TABLE
+
 ```
+
+
+

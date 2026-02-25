@@ -1,7 +1,7 @@
 # SIRD_REGULAR_TEACHER_TEACHING_HOURS_GREATER_THEN_RULES_TEMP
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -26,6 +26,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -47,3 +48,4 @@ CREATE TABLE [dbo].[SIRD_REGULAR_TEACHER_TEACHING_HOURS_GREATER_THEN_RULES_TEMP]
     [other] NVARCHAR(100)
 );
 ```
+

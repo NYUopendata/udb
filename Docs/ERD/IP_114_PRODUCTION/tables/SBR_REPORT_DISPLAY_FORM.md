@@ -1,7 +1,7 @@
 # SBR_REPORT_DISPLAY_FORM
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -21,6 +21,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -33,8 +34,9 @@ CREATE TABLE [dbo].[SBR_REPORT_DISPLAY_FORM] (
     [SHEET_HEADER] NVARCHAR(255),
     [SHEET_SEQ] INT,
     [ACTIVE] VARCHAR(1),
-    [TRX_DATE] DATETIME DEFAULT (getdate()),
+    [TRX_DATE] DATETIME,
     [STATUS] VARCHAR(20),
     CONSTRAINT [PK_SBR_REPORT_DISPLAY_FORM] PRIMARY KEY ([REPORT_DISPLAY_FORM_KEY])
 );
 ```
+

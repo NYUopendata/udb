@@ -1,7 +1,7 @@
 # ULIST_ORGANIZE_INFO
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -22,6 +22,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -40,3 +41,4 @@ CREATE TABLE [dbo].[ULIST_ORGANIZE_INFO] (
     CONSTRAINT [PK_ULIST_ORGANIZE_INFO] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

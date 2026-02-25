@@ -1,7 +1,7 @@
 # OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_TABLE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -28,6 +28,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -51,3 +52,4 @@ CREATE TABLE [dbo].[OPENDATA_R_SIRD_REGULAR_TEACHER_SURVEY_PROJECT_FUNDS_TABLE] 
     [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
 );
 ```
+

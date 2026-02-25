@@ -1,7 +1,7 @@
 # SCHOOLACTIVE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -31,6 +31,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -57,3 +58,4 @@ CREATE TABLE [dbo].[SCHOOLACTIVE] (
     [展演活動結束日期] VARCHAR(19)
 );
 ```
+

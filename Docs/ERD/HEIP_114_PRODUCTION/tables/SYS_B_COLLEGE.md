@@ -1,7 +1,7 @@
 # SYS_B_COLLEGE
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -22,6 +22,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -40,3 +41,4 @@ CREATE TABLE [dbo].[SYS_B_COLLEGE] (
     CONSTRAINT [PK_SYS_B_COLLEGE] PRIMARY KEY ([COLLEGE_KEY], [COLLEGE_SERIAL_KEY])
 );
 ```
+

@@ -1,7 +1,7 @@
 # SBR_MONTHLY_OF_QUOTAS_FOR_SPECIAL_PERSONNEL
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[SBR_MONTHLY_OF_QUOTAS_FOR_SPECIAL_PERSONNEL] (
     CONSTRAINT [PK_SBR_MONTHLY_OF_QUOTAS_FOR_SPECIAL_PERSONNEL] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

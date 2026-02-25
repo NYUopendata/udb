@@ -1,7 +1,7 @@
 # SYS_DEP_TEACHER_WRONG
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -35,6 +35,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -66,3 +67,4 @@ CREATE TABLE [dbo].[SYS_DEP_TEACHER_WRONG] (
     CONSTRAINT [PK_SYS_DEP_TEACHER_WRONG] PRIMARY KEY ([DEP_T_WRONG_KEY], [DEP_T_WRONG_SERIAL_KEY])
 );
 ```
+

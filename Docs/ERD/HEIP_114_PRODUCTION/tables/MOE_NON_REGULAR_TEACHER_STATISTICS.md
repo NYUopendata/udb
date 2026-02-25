@@ -1,7 +1,7 @@
 # MOE_NON_REGULAR_TEACHER_STATISTICS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -30,6 +30,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -52,7 +53,8 @@ CREATE TABLE [dbo].[MOE_NON_REGULAR_TEACHER_STATISTICS] (
     [TRX_DATE] VARCHAR(19) NOT NULL,
     [TRX_USER_KEY] VARCHAR(12) NOT NULL,
     [TRX_USER_SERIAL_KEY] INT NOT NULL,
-    [TeacherType] VARCHAR(25) DEFAULT ('-'),
+    [TeacherType] VARCHAR(25),
     CONSTRAINT [PK_MOE_NON_REGULAR_TEACHER_STATISTICS] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

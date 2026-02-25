@@ -1,7 +1,7 @@
 # SBR_COURSES_TAUGHT_IN_ENGLISH
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -26,6 +26,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -48,3 +49,4 @@ CREATE TABLE [dbo].[SBR_COURSES_TAUGHT_IN_ENGLISH] (
     CONSTRAINT [PK_SBR_COURSES_TAUGHT_IN_ENGLISH] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

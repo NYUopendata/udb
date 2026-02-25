@@ -1,7 +1,7 @@
 # 「TOOL」統計訊息公告點閱次數
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -15,13 +15,20 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[「TOOL」統計訊息公告點閱次數] (
-    [EVENT_NAME] VARCHAR(400),
-    [NOTICE_TITLE] VARCHAR(150) NOT NULL,
-    [CLICK_COUNT] INT,
-    [TRX_DATE] VARCHAR(19) NOT NULL
-);
+
+  CREATE view [dbo].[「Tool」統計訊息公告點閱次數] as
+  select l.EVENT_NAME,s.NOTICE_TITLE,count(s.NOTICE_KEY) as CLICK_COUNT,s.TRX_DATE
+   FROM [HEIP_109_PRODUCTION].[dbo].[SYS_DOWNLOAD_LOG] l
+   inner join[IP_109_PRODUCTION].[dbo].SYS_B_NOTICE s  on l.EVENT_NAME =s.NOTICE_KEY
+     where EVENT_ID='/Home/Notice_Content' and HOST_IP='udb.moe.edu.tw'
+	group by l.EVENT_NAME,s.NOTICE_TITLE,s.TRX_DATE
+
 ```
+
+
+

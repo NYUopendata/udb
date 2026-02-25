@@ -1,7 +1,7 @@
 # SWIP_ENTITY
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:30:42
+> Generated: 2026-02-12T18:05:59
 
 ## Table Schema
 
@@ -27,6 +27,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -50,3 +51,4 @@ CREATE TABLE [dbo].[SWIP_ENTITY] (
     CONSTRAINT [PK_SWIP_ENTITY] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

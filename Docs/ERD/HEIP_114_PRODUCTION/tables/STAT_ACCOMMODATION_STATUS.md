@@ -1,7 +1,7 @@
 # STAT_ACCOMMODATION_STATUS
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -32,6 +32,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -60,3 +61,4 @@ CREATE TABLE [dbo].[STAT_ACCOMMODATION_STATUS] (
     CONSTRAINT [PK_STAT_ACCOMMODATION_STATUS] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

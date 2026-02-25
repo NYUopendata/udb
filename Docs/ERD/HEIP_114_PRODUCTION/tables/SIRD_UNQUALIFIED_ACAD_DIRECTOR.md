@@ -1,7 +1,7 @@
 # SIRD_UNQUALIFIED_ACAD_DIRECTOR
 
 > Schema: `dbo` | Type: `BASE TABLE`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -25,6 +25,7 @@ erDiagram
     }
 ```
 
+
 ## CREATE TABLE
 
 ```sql
@@ -46,3 +47,4 @@ CREATE TABLE [dbo].[SIRD_UNQUALIFIED_ACAD_DIRECTOR] (
     CONSTRAINT [PK_SIRD_UNQUALIFIED_ACAD_DIRECTOR] PRIMARY KEY ([RPT_SEQ])
 );
 ```
+

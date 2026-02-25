@@ -1,7 +1,7 @@
 # OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -44,42 +44,127 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW] (
-    [YEAR] INT NOT NULL,
-    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [ISCED_ID] NVARCHAR(12) NOT NULL,
-    [HEIP_SYSTEM_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
-    [ISCED_NAME] NVARCHAR(100) NOT NULL,
-    [HEIP_SYSTEM_NAME] NVARCHAR(12),
-    [D_5_COUNT] INT,
-    [D_6_COUNT] INT,
-    [D_7_COUNT] INT,
-    [D_8_COUNT] INT,
-    [D_9_COUNT] INT,
-    [D_10_COUNT] INT,
-    [D_11_COUNT] INT,
-    [D_12_COUNT] INT,
-    [D_13_COUNT] INT,
-    [D_14_COUNT] INT,
-    [D_15_COUNT] INT,
-    [D_16_COUNT] INT,
-    [D_17_COUNT] INT,
-    [D_18_COUNT] INT,
-    [D_19_COUNT] INT,
-    [NATION_ID] VARCHAR(1) NOT NULL,
-    [NATION_CHT_NAME] VARCHAR(1) NOT NULL,
-    [AREA_ID] VARCHAR(1) NOT NULL,
-    [AREA_CHT_NAME] VARCHAR(1) NOT NULL,
-    [ACTIVE] VARCHAR(1) NOT NULL,
-    [SORTING_CODE] INT,
-    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
-);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE VIEW [dbo].[OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW]
+AS
+
+
+/*=========表==========================================================
+--學3-5.境外學生畢業生數-以「系(所)」統計(每年10月) 
+StatForeignGraduate
+=========來源===========================================================
+--select * from STAT_FOREIGN_STUDENT_STATISTICS
+
+=========欄位數：21======================================================
+學年度	設立別	學校類別	學校名稱	系所名稱	學制班別
+畢業生數	畢業僑生	畢業大陸地區學生	畢業港澳地區學生	畢業外國學生
+					小計	男	女	小計	男	女	小計	男	女	小計	男	女	小計	男	女
+
+=========修改記錄：=====================================================
+2018/11/21 宇傑
+修改SBRD_UNIVERSITY_MTL來源取本地端sqlview OPENDATA_B_SBRD_UNIVERSITY_MTL
+OPENDATA_B_SBRD_UNIVERSITY_MTL=>[IP].dbo.SBRD_UNIVERSITY_MTL 
+
+2018/12/08 淙
+修改資料表來源：從STAT_STUDENT_STATISTICS換成STAT_FOREIGN_STUDENT_STATISTICS
+
+2018/12/10 淙
+移除進修學制
+
+--2018/12/10 嘉揚
+--學校類別新增宗教研修學院
+
+2019/11/08 宇傑
+加入地區 國別 
+
+2019/11/11 宇傑
+排除空大
+
+2019/11/12 宇傑
+建立107&108表 因應轉換
+OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW
+OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW
+
+=========View===========================================================*/
+select 
+YEAR
+--,SEMESTER
+,UNIVERSITY_ID, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID
+, ISCED_ID
+, HEIP_SYSTEM_ID
+, BUILD_TYPE_NAME
+, UNIVERSITY_TYPE_NAME
+, UNIVERSITY_NAME
+, ISCED_NAME
+, HEIP_SYSTEM_NAME
+
+, D_5_COUNT
+, D_6_COUNT
+, D_7_COUNT
+
+, D_8_COUNT
+, D_9_COUNT
+, D_10_COUNT
+
+, D_11_COUNT
+, D_12_COUNT
+, D_13_COUNT
+
+, D_14_COUNT
+, D_15_COUNT
+, D_16_COUNT
+
+, D_17_COUNT
+, D_18_COUNT
+, D_19_COUNT
+, NATION_ID
+ , NATION_CHT_NAME
+ ,  AREA_ID
+ , AREA_CHT_NAME
+
+, ACTIVE
+, SORTING_CODE
+, UNIVERSITY_KEY
+
+
+ from (
+select YEAR--,SEMESTER
+,UNIVERSITY_ID, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID, ISCED_ID, HEIP_SYSTEM_ID, BUILD_TYPE_NAME, UNIVERSITY_TYPE_NAME
+, UNIVERSITY_NAME, ISCED_NAME, HEIP_SYSTEM_NAME, D_5_COUNT, D_6_COUNT, D_7_COUNT, D_8_COUNT, D_9_COUNT, D_10_COUNT
+, D_11_COUNT, D_12_COUNT, D_13_COUNT, D_14_COUNT, D_15_COUNT, D_16_COUNT, D_17_COUNT, D_18_COUNT, D_19_COUNT
+,'' as NATION_ID ,'' as NATION_CHT_NAME ,'' as AREA_ID ,'' as AREA_CHT_NAME
+, ACTIVE, SORTING_CODE, UNIVERSITY_KEY
+ from OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_107_STATISTICS_REPORT_VIEW
+
+--select * from OPENDATA_S_STAT_FOREIGN_GRADUATE_STUDENT_108_STATISTICS_REPORT_VIEW
+
+)A
+
+
+
 ```
+
+
+

@@ -1,7 +1,7 @@
 # OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -27,25 +27,125 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW] (
-    [YEAR] INT NOT NULL,
-    [UNIVERSITY_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [UNIVERSITY_TYPE_ID] NVARCHAR(12) NOT NULL,
-    [BUILD_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_TYPE_NAME] VARCHAR(800) NOT NULL,
-    [UNIVERSITY_NAME] NVARCHAR(80) NOT NULL,
-    [TEACHER_TYPE_ID] VARCHAR(12) NOT NULL,
-    [TEACHER_TYPE] VARCHAR(16) NOT NULL,
-    [ADJUNCT_TEACHER] INT,
-    [RENEW] INT,
-    [NEW] INT,
-    [TOTAL] INT,
-    [NOT_RENEW] INT,
-    [ACTIVE] VARCHAR(1) NOT NULL,
-    [UNIVERSITY_KEY] VARCHAR(12) NOT NULL
-);
+
+
+
+
+
+
+
+
+
+
+
+
+CREATE view 
+[dbo].[OPENDATA_T_SIRD_UNIVERSITY_ADJUNCT_TEACHER_APPOINTED_REASONS_REPORT_VIEW]
+as
+/*=========表名=============================================
+SirdUniversityAdjunctTeacherAppointedReasons
+教14.兼任教師聘任情形-以「校」統計(每年10月)
+
+=========來源===============================================
+select * from MOE_PART_TIME_TEACHER_EMPLOYMENT_SITUATION 
+
+=========欄位數：-==========================================
+
+=========修改記錄：=========================================
+2021/11/08 宇傑
+建表
+
+兼任教師類別	前一學期兼任教師聘任人數(A)	當學期兼任教師聘任人數
+		再聘(B)	新聘(C)	小計
+(D=B+C)	不再續聘
+(E=A-B)
+
+2021/11/22 宇傑
+串表
+
+=========View===============================================*/
+SELECT
+YEAR, UNIVERSITY_ID, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID
+,BUILD_TYPE_NAME
+,UNIVERSITY_TYPE_NAME
+, UNIVERSITY_NAME
+
+,HAS_MAIN_JOB as TEACHER_TYPE_ID
+,case when HAS_MAIN_JOB  ='Y' then '具本職兼任教師' else '未具本職兼任教師' end as TEACHER_TYPE   
+,sum(ADJUNCT_TEACHER) as ADJUNCT_TEACHER 
+,sum(RENEW) as RENEW
+,sum(NEW) as NEW
+,sum(RENEW)+sum(NEW)as TOTAL  
+,sum(NOT_RENEW) as NOT_RENEW  
+
+
+
+, ACTIVE
+,UNIVERSITY_KEY
+FROM
+(
+	
+	
+		SELECT
+		year
+		
+		,U.UNIVERSITY_ID
+		, U.UNIVERSITY_KIND AS BUILD_TYPE_ID	
+		, U.UNIVERSITY_TYPE AS UNIVERSITY_TYPE_ID
+		,SL.DATA_NAME AS BUILD_TYPE_NAME	
+		, SL1.DATA_NAME AS UNIVERSITY_TYPE_NAME
+		, U.UNIVERSITY_NAME
+		,HAS_MAIN_JOB 
+		,case when EMPLOYMENT_TYPE ='ex' then count else 0 end as ADJUNCT_TEACHER
+		,case when EMPLOYMENT_TYPE ='repeat' then count else 0 end as RENEW
+		,case when EMPLOYMENT_TYPE ='new' then count else 0 end as NEW
+		,case when EMPLOYMENT_TYPE ='no' then count else 0 end as NOT_RENEW
+	
+		,ac.ACTIVE	
+		, CASE WHEN UM.UNIVERSITY_STATE!='Current' THEN UM.UNIVERSITY_GROUP_KEY ELSE UM.UNIVERSITY_KEY END AS UNIVERSITY_KEY
+
+		--select *
+		FROM MOE_PART_TIME_TEACHER_EMPLOYMENT_SITUATION	 AC	
+		JOIN SYS_RPT_MST AS RM ON RM.RPT_MST_KEY = AC.PERIOD_KEY 
+		JOIN SYS_B_UNIVERSITY AS U ON AC.UNIVERSITY_KEY = U.UNIVERSITY_KEY
+		JOIN SSYS_COMBOBOX_LIST AS SL ON UPPER(U.UNIVERSITY_KIND) = SL.DATA_ID AND SL.DATA_TYPE = 'BUILD_TYPE'
+		JOIN SSYS_COMBOBOX_LIST AS SL1 ON U.UNIVERSITY_TYPE = SL1.DATA_ID AND SL1.DATA_TYPE = 'UNIVERSITY_TYPE'	
+		JOIN OPENDATA_B_SBRD_UNIVERSITY_MTL UM ON um.STAT_UNIVERSITY_ID=U.UNIVERSITY_ID
+			
+		WHERE  U.UNIVERSITY_TYPE not in ('Air') 
+		and AC.PERIOD_KEY in (select RPT_MST_KEY  from SYS_RPT_MST  where YEAR='109' and SEMESTER ='2')
+
+	
+	
+		
+		--GROUP BY
+		--YEAR,U.UNIVERSITY_ID, U.UNIVERSITY_KIND, U.UNIVERSITY_TYPE
+		
+		--,SL.DATA_NAME, SL1.DATA_NAME, U.UNIVERSITY_NAME
+		--, um.UNIVERSITY_STATE, um.UNIVERSITY_GROUP_KEY, um.UNIVERSITY_KEY
+		--,HAS_MAIN_JOB
+				
+		--,ac.ACTIVE
+		
+		
+		)top1		
+		group by 
+		YEAR, UNIVERSITY_ID, UNIVERSITY_NAME
+		, UNIVERSITY_ID, BUILD_TYPE_ID, UNIVERSITY_TYPE_ID
+		,BUILD_TYPE_NAME
+		,UNIVERSITY_TYPE_NAME
+		, UNIVERSITY_NAME
+	    ,HAS_MAIN_JOB
+		,ACTIVE
+		,UNIVERSITY_KEY
+
+
 ```
+
+
+

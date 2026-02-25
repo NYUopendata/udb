@@ -1,7 +1,7 @@
 # HISTORICAL_SIRDSTUDYSITUATIONINTERSCHOLASTICANDMINOR
 
 > Schema: `dbo` | Type: `VIEW`
-> Generated: 2026-02-12T10:33:04
+> Generated: 2026-02-12T18:08:28
 
 ## Table Schema
 
@@ -23,21 +23,31 @@ erDiagram
     }
 ```
 
-## CREATE TABLE
+
+## CREATE VIEW
+
 
 ```sql
-CREATE TABLE [dbo].[HISTORICAL_SIRDSTUDYSITUATIONINTERSCHOLASTICANDMINOR] (
-    [YEAR] INT,
-    [SEMESTER] NVARCHAR(2),
-    [UNIVERSITY_ID] NVARCHAR(12),
-    [UNIVERSITY_NAME] NVARCHAR(200),
-    [ISCED_ID] NVARCHAR(12),
-    [ISCED_NAME] NVARCHAR(200),
-    [SYSTEM_ID] NVARCHAR(200),
-    [GENDER] NVARCHAR(6),
-    [INTERSCHOLASTIC] INT,
-    [MINOR] INT,
-    [DOUBLE_MAJOR] INT,
-    [INTERPRETATION_PROGRAM] INT
-);
+
+CREATE view [dbo].[Historical_SirdStudySituationInterscholasticAndMinor] as
+select
+ [YEAR]
+      ,[SEMESTER]
+      ,[UNIVERSITY_ID]
+      ,[UNIVERSITY_NAME]
+      ,[ISCED_ID]
+      ,[ISCED_NAME]
+      ,[SYSTEM_ID]
+      ,[GENDER]
+      ,[INTERSCHOLASTIC]
+      ,[MINOR]
+      ,[DOUBLE_MAJOR]
+      ,[INTERPRETATION_PROGRAM]
+ from 
+--[140.125.243.88].OpenInfo_Prod.dbo.SirdStudySituationInterscholasticAndMinor
+OpenInfo_Prod.dbo.SirdStudySituationInterscholasticAndMinor
+
 ```
+
+
+
