@@ -182,7 +182,7 @@ class UdbCrawler:
                 # 全部篩選器都查詢
                 filters_to_query = filters
             elif self.filter_mode == 'limited':
-                # 只查詢指定的篩選器
+                # 只查詢指定的篩選器（保持原始順序）
                 filter_name_list = [name.strip() for name in self.filter_names.split(',')]
                 filters_to_query = [f for f in filters if f.name in filter_name_list]
                 self.logger.print(f'[過濾] 限定模式：從 {len(filters)} 個篩選器過濾到 {len(filters_to_query)} 個')
@@ -191,28 +191,40 @@ class UdbCrawler:
                 filters_to_query = [f for f in filters if f.name == self.year_filter_name]
                 self.logger.print(f'[過濾] 年度模式：從 {len(filters)} 個篩選器過濾到 {len(filters_to_query)} 個')
             
-            # 檢查是否有學校名稱篩選器（特殊處理：僅統計數量，不逐一查詢）
-            school_filter = next((f for f in filters if f.name == 'ddluniversityList'), None)
-            if school_filter:
-                # 取得所有學校選項（排除空值）
-                all_schools = [opt for opt in school_filter.options if opt != '']
-                school_count = len(all_schools)
-                
-                # 查詢選取全部學校的筆數
-                all_schools_count = self._query_data_count_with_all_values(
-                    table.filterUrl, school_filter.name, all_schools)
-                result.addDetail(school_filter.chtName, str(school_count), all_schools_count)
-                self.logger.print(f'[篩選] {school_filter.chtName} = {school_count}，共 {all_schools_count} 筆')
-                detail_count += 1
-                
-                # 添加「不篩選」記錄（查詢不加學校篩選的總筆數）
-                unfiltered_count = self._query_data_count(table.filterUrl, school_filter.name, '')
-                result.addDetail('不篩選', '-', unfiltered_count)
-                self.logger.print(f'[篩選] 不篩選 = -，共 {unfiltered_count} 筆')
-                detail_count += 1
-            
-            # 根據 ARCHITECTURE.md：逐一查詢每個篩選器選項的資料筆數
+            # 根據 ARCHITECTURE.md：按照網頁順序逐一查詢每個篩選器
             for filter_obj in filters_to_query:
+                # 判斷是否為學校篩選器（特殊處理：僅統計數量，不逐一查詢）
+                if filter_obj.name == 'ddluniversityList':
+                    # 取得所有學校選項（排除空值）
+                    all_schools = [opt for opt in filter_obj.options if opt != '']
+                    school_count = len(all_schools)
+                    
+                    # 查詢選取全部學校的筆數
+                    all_schools_count = self._query_data_count_with_all_values(
+                        table.filterUrl, filter_obj.name, all_schools)
+                    result.addDetail(filter_obj.chtName, str(school_count), all_schools_count)
+                    self.logger.print(f'[篩選] {filter_obj.chtName} = {school_count}，共 {all_schools_count} 筆')
+                    detail_count += 1
+                    
+                    # 添加「不篩選」記錄（查詢不加學校篩選的總筆數）
+                    unfiltered_count = self._query_data_count(table.filterUrl, filter_obj.name, '')
+                    result.addDetail('不篩選', '-', unfiltered_count)
+                    self.logger.print(f'[篩選] 不篩選 = -，共 {unfiltered_count} 筆')
+                    detail_count += 1
+                    continue  # 學校篩選器不逐一查詢每個學校
+                
+                # 一般篩選器處理
+                # 首先計算該篩選器所有選項的總筆數
+                all_options = [opt for opt in filter_obj.options if opt != '']
+                if all_options:
+                    # 查詢該篩選器所有值的總筆數
+                    total_count = self._query_data_count_with_all_values(
+                        table.filterUrl, filter_obj.name, all_options)
+                    result.addDetail(filter_obj.chtName, '總計', total_count)
+                    self.logger.print(f'[篩選] {filter_obj.chtName} = 總計，共 {total_count} 筆')
+                    detail_count += 1
+                
+                # 逐一查詢每個選項的資料筆數
                 for i, option_value in enumerate(filter_obj.options):
                     if option_value == '':
                         continue
