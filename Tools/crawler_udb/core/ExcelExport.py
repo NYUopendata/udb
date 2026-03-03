@@ -3,6 +3,7 @@ Excel 報表生成模組
 """
 
 import xlsxwriter
+import re
 from datetime import datetime
 from entities import Result, ValidateResult
 import core.FileReader as FR
@@ -14,6 +15,22 @@ setting_path = os.path.join(script_dir, '.env')
 setting = FR.GetSetting(setting_path) or {}
 OUTPUT_EXCEL_PATH = setting.get('OUTPUT_EXCEL_PATH', '.\\crawler_result_excel')
 OUTPUT_VALIDATION_PATH = setting.get('OUTPUT_VALIDATION_PATH', '.\\validation_result')
+
+
+def natural_sort_key(text):
+    """自然排序鍵函數，讓數字部分以數值方式排序
+    
+    範例：
+        學1-1 → (學, 1, -, 1)
+        學2-1 → (學, 2, -, 1)
+        學10 → (學, 10)
+    
+    這樣可以避免字串排序的問題（'10' < '2'）
+    """
+    def atoi(text):
+        return int(text) if text.isdigit() else text
+    
+    return [atoi(c) for c in re.split(r'(\d+)', text)]
 
 
 def exportCrawerResult(resultList, fileName: str = None, table_status: dict = None):
@@ -45,8 +62,8 @@ def exportCrawerResult(resultList, fileName: str = None, table_status: dict = No
         summary_sheet.write(0, 2, '狀態', titleFormat)
         summary_sheet.write(0, 3, '明細筆數', titleFormat)
         
-        # 按表冊名稱排序
-        sorted_tables = sorted(table_status.items(), key=lambda x: x[0])
+        # 按表冊名稱排序（使用自然排序）
+        sorted_tables = sorted(table_status.items(), key=lambda x: natural_sort_key(x[0]))
         
         row = 1
         success_count = 0
@@ -87,8 +104,8 @@ def exportCrawerResult(resultList, fileName: str = None, table_status: dict = No
         if not category_results:
             continue
         
-        # 按表冊名稱排序
-        category_results.sort(key=lambda x: x.tableName)
+        # 按表冊名稱排序（使用自然排序）
+        category_results.sort(key=lambda x: natural_sort_key(x.tableName))
         
         # 建立工作表（限制31字元）
         worksheet = workbook.add_worksheet(category[:31])
