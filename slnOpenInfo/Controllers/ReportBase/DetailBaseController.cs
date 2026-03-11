@@ -18,6 +18,7 @@ using Infrastructure.WebExtension.Form.FormInfo.Interface;
 using Infrastructure.WebExtension.Form.FormModel;
 using Infrastructure.Helper.Result;
 using Infrastructure.WebExtension.Form;
+using OpenData.Validators;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.WebExtension.ActionFilter;
 using Infrastructure.WebExtension.Form.FormModel.Interface;
@@ -255,6 +256,9 @@ namespace OpenData.Controllers.ReportBase
         //[HttpPost]
         public virtual ActionResult Read(FormDataRequest Parameter)
         {
+            var formValidation = new FormDataRequestPagingValidator().Valid(Parameter);
+            if (!formValidation.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             Initial(Parameter);
             try
             {

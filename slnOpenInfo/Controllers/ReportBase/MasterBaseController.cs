@@ -19,6 +19,7 @@ using Infrastructure.WebExtension.ActionFilter;
 using Infrastructure.WebExtension.Form;
 using Infrastructure.Helper.Result.Interface;
 using Infrastructure.WebExtension.Form.FormModel.Interface;
+using OpenData.Validators;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -223,6 +224,9 @@ namespace OpenData.Controllers.ReportBase
         [PagingAttribute]
         public ActionResult Read(FormDataRequest Parameter)
         {
+            var formValidation = new FormDataRequestPagingValidator().Valid(Parameter);
+            if (!formValidation.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             try
             {
                 this.PageIndex = Parameter.PageNumber;
