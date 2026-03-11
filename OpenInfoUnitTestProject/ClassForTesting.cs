@@ -1,5 +1,4 @@
-﻿using IP_Web.Domain.Helper.PageParameter;
-using IP_Web.ReportBase.DataRequest;
+﻿using Infrastructure.Helper.PageParameter;
 using System;
 using System.Collections.Generic;
 using System.Linq;

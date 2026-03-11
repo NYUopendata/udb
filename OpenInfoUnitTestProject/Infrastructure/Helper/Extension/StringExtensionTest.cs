@@ -1,5 +1,5 @@
 ﻿using System;
-using IP_Web.Domain.Helper.Extension;
+using Infrastructure.Helper.Extension;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace OpenInfoUnitTestProject.Infrastructure.Helper.Extension
@@ -15,7 +15,7 @@ namespace OpenInfoUnitTestProject.Infrastructure.Helper.Extension
             string ExceptValue = "日本語学力テスト(日本語能力試驗)";
             string ActualValue = string.Empty;
             //Act
-            ActualValue = StringExtension.HtmlDecodeGenerateCorrectWord(Param);
+            ActualValue = new HtmlDecoder().HtmlDecodeCorrectString(Param);
             //Assert
             Assert.AreEqual(ExceptValue, ActualValue);
         }

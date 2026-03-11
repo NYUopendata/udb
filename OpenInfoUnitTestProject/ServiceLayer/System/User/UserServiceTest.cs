@@ -1,8 +1,8 @@
 ﻿using System.Linq;
-using IP_Web.Domain.Helper.Result;
 using IP_Web.Domain.System;
-using IP_Web.Extension;
-using IP_Web.Extension.Password.Interface;
+using Infrastructure.Helper.Password;
+using Infrastructure.Helper.Password.Interface;
+using Infrastructure.Helper.Result;
 using IP_Web.Service.System;
 using IP_Web.Service.System.Interface;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -24,7 +24,7 @@ namespace OpenInfoUnitTestProject.ServiceLayer.System.User
             bool ActualUserIsExist;
 
             //Act
-            string Sha256Password = PasswordGenerate.EncryptPassWordSha256(Password);
+            string Sha256Password = PasswordGenerate.EncryptPasswordSha256(Password);
             ExceptUserIsExist = UserService.GetAll().Any(x => x.USER_ID.Equals(UserId) && x.PASSWORD.Equals(Sha256Password));
             ActualUserIsExist = UserService.IsExistUser(UserId, Password);
 

@@ -1,4 +1,4 @@
-﻿using IP_Web.Domain.Helper.Result;
+﻿using Infrastructure.Helper.Result;
 using IP_Web.Domain.Common.Email;
 using IP_Web.Domain.Common.Email.Template;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

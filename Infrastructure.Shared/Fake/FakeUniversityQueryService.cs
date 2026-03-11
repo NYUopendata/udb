@@ -15,14 +15,14 @@ namespace Infrastructure.Shared.Fake
         {
             _universityList = new List<UniversityViewModel>()
             {
-                new UniversityViewModel("公立","一般大學","1","0001","國立政治大學","N"),
-                new UniversityViewModel("公立","新竹教育大學","2","0038","國立新竹教育大學","Y")
+                new UniversityViewModel("公立","一般大學","1","0001","國立政治大學","N", "CURRENT"),
+                new UniversityViewModel("公立","新竹教育大學","2","0038","國立新竹教育大學","Y", "HISTORY")
             };
         }
 
-        public IEnumerable<UniversityViewModel> UniversityList => throw new NotImplementedException();
+        public IEnumerable<UniversityViewModel> UniversityList => _universityList;
 
-        public UniversityViewModel Find(string id)
+        public UniversityViewModel Find(string id, bool IsCurrent = true)
             => _universityList.Where(x => x.UniversityId == id).FirstOrDefault();
     }
 }
