@@ -115,11 +115,11 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             ParameterRequest Param = DeserializeParam(Parameter);
             var pagingResult = new ReportPagingParameterValidator().Valid(Param);
             if (!pagingResult.IsValid)
                 throw new InvalidOperationException("分頁參數無效");
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
