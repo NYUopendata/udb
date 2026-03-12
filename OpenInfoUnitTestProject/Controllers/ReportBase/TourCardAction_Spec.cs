@@ -77,6 +77,22 @@ namespace OpenInfoUnitTestProject.Controllers.ReportBase
         }
 
         /// <summary>
+        /// 測試目標：確認當唯讀報表收到 JSON 物件但分頁欄位型別不符時，會回傳既有的參數格式錯誤，且不觸發底層查詢。
+        /// </summary>
+        [Fact]
+        public void FilterExecuted_should_throw_parameter_format_error_when_parameter_has_invalid_json_types()
+        {
+            var readOnlyAppService = new FakeReadOnlyAppService();
+            var controller = CreateController(new FakeStatCardAppService(), readOnlyAppService: readOnlyAppService);
+            const string parameter = "{\"PageNumber\":\"A\",\"PageSize\":10}";
+
+            var exception = Assert.Throws<InvalidOperationException>(() => controller.FilterExecuted(parameter));
+
+            Assert.Equal("參數格式錯誤", exception.Message);
+            Assert.Equal(0, readOnlyAppService.GetAllCallCount);
+        }
+
+        /// <summary>
         /// 測試目標：確認當唯讀報表收到無效分頁參數時，會先失敗且不觸發底層查詢。
         /// </summary>
         [Fact]

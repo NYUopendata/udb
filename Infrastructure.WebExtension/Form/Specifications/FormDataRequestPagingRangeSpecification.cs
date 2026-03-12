@@ -10,7 +10,7 @@ namespace Infrastructure.WebExtension.Form.Specifications
 
         public bool IsSatisfiedBy(FormDataRequest entity)
         {
-            if (entity.PageNumber < 0 || entity.PageNumber > ParameterRequest.MaxPageNumber)
+            if (entity.PageNumber < 1 || entity.PageNumber > ParameterRequest.MaxPageNumber)
                 return false;
             if (entity.PageSize == 0)
                 return true;

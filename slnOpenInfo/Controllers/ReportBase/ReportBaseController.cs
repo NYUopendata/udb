@@ -115,17 +115,26 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
+            if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
+                throw new InvalidOperationException("參數格式錯誤");
             ParameterRequest Param = DeserializeParam(Parameter);
             var pagingResult = new ReportPagingParameterValidator().Valid(Param);
             if (!pagingResult.IsValid)
                 throw new InvalidOperationException("分頁參數無效");
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
         private ParameterRequest DeserializeParam(string Parameter)
         {
-            return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+            try
+            {
+                return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+            }
+            catch (JsonException)
+            {
+                throw new InvalidOperationException("參數格式錯誤");
+            }
         }
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
