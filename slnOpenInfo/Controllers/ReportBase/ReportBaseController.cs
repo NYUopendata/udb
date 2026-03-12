@@ -23,7 +23,6 @@ using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.Helper.Result.Interface;
 using System.Text;
 using System.Diagnostics;
-using System.Text.RegularExpressions;
 using IP_Web.Domain.ViewModel;
 using IP_Web.Domain.Report;
 using System.Net;
@@ -115,11 +114,11 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
+            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             ParameterRequest Param = DeserializeParam(Parameter);
             var pagingResult = new ReportPagingParameterValidator().Valid(Param);
             if (!pagingResult.IsValid)
                 throw new InvalidOperationException("分頁參數無效");
-            IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
@@ -183,7 +182,10 @@ namespace OpenData.Controllers.ReportBase
                 card.ControllerName = ControllerContext.RouteData.Values["controller"].ToString(); ;
                 card.ActionName = "TourFilter";
             }
-            return PartialView("_PartialStatCard", card);
+            if (Param.AuditStatus != null && Param.AuditStatus.Equals("Y"))
+                return PartialView("_PartialAuditStatCard", card);
+            else
+                return PartialView("_PartialStatCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)

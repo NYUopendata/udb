@@ -26,6 +26,7 @@ namespace OpenInfoUnitTestProject.Validators
         /// 測試目標：確認一般分頁 validator 允許邊界頁碼與 allowlist 每頁筆數。
         /// </summary>
         [Theory]
+        [InlineData(1, 0)]
         [InlineData(1, 10)]
         [InlineData(1, 50)]
         [InlineData(1, 100)]
@@ -44,11 +45,13 @@ namespace OpenInfoUnitTestProject.Validators
             Assert.True(result.IsValid);
         }
 
+        /// <summary>
+        /// 測試目標：確認一般分頁 validator 會以目前完整錯誤訊息拒絕非法頁碼與非法每頁筆數。
+        /// </summary>
         [Theory]
-        [InlineData(0, 10, "頁碼無效")]
-        [InlineData(-1, 10, "頁碼無效")]
-        [InlineData(1, 0, "每頁筆數無效")]
-        [InlineData(1, -1, "每頁筆數無效")]
+        [InlineData(0, 10, "頁碼無效（必須為 1 到 100000 之間）")]
+        [InlineData(-1, 10, "頁碼無效（必須為 1 到 100000 之間）")]
+        [InlineData(1, -1, "每頁筆數無效（僅允許 0、10、50、100）")]
         public void ReportPagingParameterValidator_should_reject_invalid_paging_values(int pageNumber, int pageSize, string expectedMessage)
         {
             var validator = new ReportPagingParameterValidator();

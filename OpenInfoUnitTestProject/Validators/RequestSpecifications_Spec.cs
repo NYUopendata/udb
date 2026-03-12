@@ -1,6 +1,6 @@
 using Infrastructure.Helper.Validation.Specifications;
 using Infrastructure.WebExtension.Form;
-using OpenData.Validators;
+using Infrastructure.WebExtension.Form.Specifications;
 using Xunit;
 
 namespace OpenInfoUnitTestProject.Validators
