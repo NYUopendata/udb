@@ -191,7 +191,11 @@
         var PageSize = $("#PageSize").val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
-            data: {FilterParameters: GetFilterValue(page[1], PageSize)},
+            data: {
+                PageNumber: page[1],
+                PageSize: PageSize,
+                FilterParameters: GetFilterValue(page[1], PageSize)
+            },
             type: "POST",
             cache: true,
             traditional: true,
@@ -209,7 +213,11 @@
         var PageSize = $("#PageSize").val();
         $.ajax({
             url: '@Url.Action("Read", Model.ControllerName)',
-            data: {FilterParameters: GetFilterValue(1, PageSize)},
+            data: {
+                PageNumber: 1,
+                PageSize: PageSize,
+                FilterParameters: GetFilterValue(1, PageSize)
+            },
             type: "POST",
             traditional: true,
             async: true,
