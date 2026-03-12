@@ -200,10 +200,7 @@ namespace OpenData.Controllers.ReportBase
                 card.ControllerName = ControllerContext.RouteData.Values["controller"].ToString(); ;
                 card.ActionName = "TourFilter";
             }
-            if (Param.AuditStatus != null && Param.AuditStatus.Equals("Y"))
-                return PartialView("_PartialAuditStatCard", card);
-            else
-                return PartialView("_PartialStatCard", card);
+            return PartialView("_PartialStatCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)

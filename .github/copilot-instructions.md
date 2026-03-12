@@ -33,6 +33,7 @@
 - 單元測試請針對 Specification 與 Validator。
 - 功能測試請針對 TourCard action。
 - 測試案例中需新增 XML 註解與測試目標說明。
+- `TourCard` 不應使用獨立的審核卡片部分，當 `AuditStatus = "Y"` 時，應避免使用不同的審核卡片視圖。
 
 ## 參考文件
 

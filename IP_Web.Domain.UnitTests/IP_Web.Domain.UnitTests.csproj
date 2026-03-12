@@ -9,9 +9,6 @@
   <ItemGroup>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Routing" />
-    <Reference Include="Infrastructure.WebExtension">
-      <HintPath>..\slnOpenInfo\bin\Infrastructure.WebExtension.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>
@@ -29,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+    <ProjectReference Include="..\Infrastructure.WebExtension\Infrastructure.WebExtension.csproj" />
     <ProjectReference Include="..\IP_Web.Domain\IP_Web.Domain.csproj" />
     <ProjectReference Include="..\IP_Web.Domain.Student\IP_Web.Domain.Student.csproj" />
     <ProjectReference Include="..\IP_Web.Service.ReportBase\IP_Web.Service.ReportBase.csproj" />

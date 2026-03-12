@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Infrastructure.Helper.PageParameter
 {
@@ -6,6 +7,12 @@ namespace Infrastructure.Helper.PageParameter
     {
         public const int MaxPageSize = 10000;
         public const int MaxPageNumber = 100000;
+        public static readonly int[] AllowedPagingPageSizes = { 10, 50, 100 };
+
+        public static bool IsAllowedPagingPageSize(int pageSize)
+        {
+            return pageSize == 0 || Array.IndexOf(AllowedPagingPageSizes, pageSize) >= 0;
+        }
 
         /// <summary>
         /// 每頁筆數（0 代表未指定）
