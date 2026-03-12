@@ -117,7 +117,7 @@ namespace OpenData.Controllers.ReportBase
         {
             if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
                 throw new InvalidOperationException("參數格式錯誤");
-            ParameterRequest Param = DeserializeParam(Parameter);
+            ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter);
             var pagingResult = new ReportPagingParameterValidator().Valid(Param);
             if (!pagingResult.IsValid)
                 throw new InvalidOperationException("分頁參數無效");
@@ -125,11 +125,11 @@ namespace OpenData.Controllers.ReportBase
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
-        private ParameterRequest DeserializeParam(string Parameter)
+        private TParameter DeserializeParam<TParameter>(string Parameter)
         {
             try
             {
-                return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+                return ParameterTranslate.Deserialize<TParameter>(Parameter);
             }
             catch (JsonException)
             {
@@ -181,7 +181,15 @@ namespace OpenData.Controllers.ReportBase
         {
             if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            TourParameterRequest Param;
+            try
+            {
+                Param = DeserializeParam<TourParameterRequest>(Parameter);
+            }
+            catch (InvalidOperationException)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             var cardValidation = new TourCardParameterValidator().Valid(Param);
             if (!cardValidation.IsValid)
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -202,7 +210,15 @@ namespace OpenData.Controllers.ReportBase
         {
             if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            TourParameterRequest Param;
+            try
+            {
+                Param = DeserializeParam<TourParameterRequest>(Parameter);
+            }
+            catch (InvalidOperationException)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
             var pagingResult = new ReportPagingParameterValidator().Valid(Param);
             if (!pagingResult.IsValid)
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -223,7 +239,7 @@ namespace OpenData.Controllers.ReportBase
             try
             {
                 FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                ParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter.FilterParameters);
                 if (Param.PageSize == 0)
                     Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
@@ -247,7 +263,7 @@ namespace OpenData.Controllers.ReportBase
             try
             {
                 FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                ParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter.FilterParameters);
                 if (Param.PageSize == 0)
                     Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
@@ -273,7 +289,7 @@ namespace OpenData.Controllers.ReportBase
                 if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
                     return Json(new { success = false, message = "參數格式錯誤" });
 
-                var exportParam = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+                var exportParam = DeserializeParam<ParameterRequest>(Parameter);
                 var exportValidation = new ExportParameterValidator().Valid(exportParam);
                 if (!exportValidation.IsValid)
                     return Json(new { success = false, message = "請求參數無效" });
@@ -358,7 +374,7 @@ namespace OpenData.Controllers.ReportBase
             {
                 // 安全驗證失敗：返回 400 Bad Request 並使用通用訊息
                 Response.StatusCode = (int)HttpStatusCode.BadRequest;
-                return Json(new { success = false, message = "請求參數無效" });
+                return Json(new { success = false, message = ex.Message == "參數格式錯誤" ? "參數格式錯誤" : "請求參數無效" });
             }
             catch (Exception ex)
             {

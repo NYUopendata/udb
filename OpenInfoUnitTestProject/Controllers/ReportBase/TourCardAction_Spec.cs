@@ -8,6 +8,7 @@ using IP_Web.Domain.Service.Interface;
 using IP_Web.Domain.Student.ServiceLayer.ViewModel;
 using IP_Web.Service.Report.Interface;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NSubstitute;
 using OpenData.Controllers.ReportBase;
 using System;
@@ -33,6 +34,23 @@ namespace OpenInfoUnitTestProject.Controllers.ReportBase
             var controller = CreateController(statCardAppService);
 
             var result = controller.TourCard("ignored", "not-json");
+
+            var statusCodeResult = Assert.IsType<HttpStatusCodeResult>(result);
+            Assert.Equal((int)HttpStatusCode.BadRequest, statusCodeResult.StatusCode);
+            Assert.Equal(0, statCardAppService.GetTourCardCallCount);
+        }
+
+        /// <summary>
+        /// 測試目標：確認當 TourCard 收到 JSON 欄位型別不符的參數時，會回傳 BadRequest，且不呼叫統計卡服務。
+        /// </summary>
+        [Fact]
+        public void TourCard_should_return_bad_request_when_parameter_has_invalid_json_types()
+        {
+            var statCardAppService = new FakeStatCardAppService();
+            var controller = CreateController(statCardAppService);
+            const string parameter = "{\"PageNumber\":\"A\",\"PageSize\":10}";
+
+            var result = controller.TourCard("ignored", parameter);
 
             var statusCodeResult = Assert.IsType<HttpStatusCodeResult>(result);
             Assert.Equal((int)HttpStatusCode.BadRequest, statusCodeResult.StatusCode);
@@ -136,6 +154,44 @@ namespace OpenInfoUnitTestProject.Controllers.ReportBase
         }
 
         /// <summary>
+        /// 測試目標：確認當 TourFilter 收到 JSON 欄位型別不符的參數時，會回傳 BadRequest，且不觸發底層查詢。
+        /// </summary>
+        [Fact]
+        public void TourFilter_should_return_bad_request_when_parameter_has_invalid_json_types()
+        {
+            var readOnlyAppService = new FakeReadOnlyAppService();
+            var controller = CreateController(new FakeStatCardAppService(), readOnlyAppService: readOnlyAppService);
+            const string parameter = "{\"PageNumber\":\"A\",\"PageSize\":10}";
+
+            var result = controller.TourFilter(parameter);
+
+            var statusCodeResult = Assert.IsType<HttpStatusCodeResult>(result);
+            Assert.Equal((int)HttpStatusCode.BadRequest, statusCodeResult.StatusCode);
+            Assert.Equal(0, readOnlyAppService.GetAllCallCount);
+        }
+
+        /// <summary>
+        /// 測試目標：確認當 Export 收到 JSON 欄位型別不符的參數時，會回傳 BadRequest 與參數格式錯誤訊息，且不觸發底層查詢。
+        /// </summary>
+        [Fact]
+        public void Export_should_return_bad_request_json_when_parameter_has_invalid_json_types()
+        {
+            var readOnlyAppService = new FakeReadOnlyAppService();
+            var response = Substitute.For<HttpResponseBase>();
+            var controller = CreateController(new FakeStatCardAppService(), readOnlyAppService: readOnlyAppService, response: response);
+            const string parameter = "{\"PageNumber\":\"A\",\"PageSize\":10}";
+
+            var result = controller.Export("xlsx", parameter);
+
+            var jsonResult = Assert.IsType<JsonResult>(result);
+            var payload = JObject.FromObject(jsonResult.Data);
+            response.Received().StatusCode = (int)HttpStatusCode.BadRequest;
+            Assert.False(payload.Value<bool>("success"));
+            Assert.Equal("參數格式錯誤", payload.Value<string>("message"));
+            Assert.Equal(0, readOnlyAppService.GetAllCallCount);
+        }
+
+        /// <summary>
         /// 測試目標：確認當 TourCard 收到有效的一般查詢參數時，會回傳預設統計卡 PartialView，並補上控制器與動作資訊。
         /// </summary>
         [Fact]
@@ -191,13 +247,15 @@ namespace OpenInfoUnitTestProject.Controllers.ReportBase
             Assert.Equal(parameter, statCardAppService.LastParameter);
         }
 
-        private static TestReportController CreateController(FakeStatCardAppService statCardAppService, string controllerName = "TourCardTest", FakeReadOnlyAppService readOnlyAppService = null)
+        private static TestReportController CreateController(FakeStatCardAppService statCardAppService, string controllerName = "TourCardTest", FakeReadOnlyAppService readOnlyAppService = null, HttpResponseBase response = null)
         {
             var formModel = new ReadOnlyReportModel<StatStudentViewModel>();
             var controller = new TestReportController(readOnlyAppService ?? new FakeReadOnlyAppService(), statCardAppService, formModel);
             var routeData = new RouteData();
             routeData.Values["controller"] = controllerName;
-            controller.ControllerContext = new ControllerContext(Substitute.For<HttpContextBase>(), routeData, controller);
+            var httpContext = Substitute.For<HttpContextBase>();
+            httpContext.Response.Returns(response ?? Substitute.For<HttpResponseBase>());
+            controller.ControllerContext = new ControllerContext(httpContext, routeData, controller);
             return controller;
         }
 
