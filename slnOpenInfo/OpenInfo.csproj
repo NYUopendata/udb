@@ -601,6 +601,10 @@
     <Compile Include="Models\ViewModel\HeipEduSystemViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
+    <Compile Include="Validators\ExportParameterValidator.cs" />
+    <Compile Include="Validators\FormDataRequestPagingValidator.cs" />
+    <Compile Include="Validators\ReportPagingParameterValidator.cs" />
+    <Compile Include="Validators\TourCardParameterValidator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\jquery.validate-vsdoc.js" />

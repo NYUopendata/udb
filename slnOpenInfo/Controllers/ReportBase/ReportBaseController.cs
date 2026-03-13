@@ -23,12 +23,14 @@ using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.Helper.Result.Interface;
 using System.Text;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using IP_Web.Domain.ViewModel;
 using IP_Web.Domain.Report;
 using System.Net;
 using System.Configuration;
 using Infrastructure.Helper.Log;
-using System.Text.RegularExpressions;
+using Infrastructure.Helper.Validation.Specifications;
+using OpenData.Validators;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -113,66 +115,32 @@ namespace OpenData.Controllers.ReportBase
 
         public virtual IPagination<TViewModel> FilterExecuted(string Parameter)
         {
+            if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
+                throw new InvalidOperationException("參數格式錯誤");
+            ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter);
+            var pagingResult = new ReportPagingParameterValidator().Valid(Param);
+            if (!pagingResult.IsValid)
+                throw new InvalidOperationException("分頁參數無效");
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
-            IParameterRequest Param = DeserializeParam(Parameter);
             return FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
         }
 
-        private IParameterRequest DeserializeParam(string Parameter)
+        private TParameter DeserializeParam<TParameter>(string Parameter)
         {
-            return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+            try
+            {
+                return ParameterTranslate.Deserialize<TParameter>(Parameter);
+            }
+            catch (JsonException)
+            {
+                throw new InvalidOperationException("參數格式錯誤");
+            }
         }
 
         public virtual IEnumerable<TViewModel> FilterExecuting(string Parameter)
         {
-            // 驗證參數字串不包含 SQL 關鍵字（包含時間型注入攻擊關鍵字）
-            string pattern = @"\b(?:select|from|or|where|join|insert|update|delete|drop|exec|union|script|pg_sleep|waitfor|delay|sleep|benchmark|;--|xp_|sp_)\b";
-            MatchCollection matches = Regex.Matches(Parameter, pattern, RegexOptions.IgnoreCase);
-
-            if (matches.Count > 0)
-            {
-                // 如果匹配到關鍵字，拋出異常讓 Export 方法返回明確錯誤
-                throw new InvalidOperationException("參數包含不允許的字元");
-            }
-
-            // 驗證 PageSize 和 PageNumber 參數
-            try
-            {
-                var paramObj = JsonConvert.DeserializeObject<Dictionary<string, object>>(Parameter);
-                if (paramObj != null)
-                {
-                    if (paramObj.ContainsKey("PageSize"))
-                    {
-                        string pageSizeStr = paramObj["PageSize"]?.ToString();
-                        if (!string.IsNullOrEmpty(pageSizeStr) && !int.TryParse(pageSizeStr, out int pageSize))
-                        {
-                            throw new InvalidOperationException("PageSize 參數格式錯誤");
-                        }
-                        if (int.TryParse(pageSizeStr, out int validPageSize) && (validPageSize <= 0 || validPageSize > 10000))
-                        {
-                            throw new InvalidOperationException("PageSize 超出允許範圍（1-10000）");
-                        }
-                    }
-
-                    if (paramObj.ContainsKey("PageNumber"))
-                    {
-                        string pageNumberStr = paramObj["PageNumber"]?.ToString();
-                        if (!string.IsNullOrEmpty(pageNumberStr) && !int.TryParse(pageNumberStr, out int pageNumber))
-                        {
-                            throw new InvalidOperationException("PageNumber 參數格式錯誤");
-                        }
-                        if (int.TryParse(pageNumberStr, out int validPageNumber) && (validPageNumber <= 0 || validPageNumber > 100000))
-                        {
-                            throw new InvalidOperationException("PageNumber 超出允許範圍（1-100000）");
-                        }
-                    }
-                }
-            }
-            catch (JsonException ex)
-            {
-                throw new InvalidOperationException("參數格式錯誤", ex);
-            }
-
+            if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
+                throw new InvalidOperationException("參數格式錯誤");
             return ReadOnlyAppReportService.GetAll(Parameter);
         }
 
@@ -211,23 +179,46 @@ namespace OpenData.Controllers.ReportBase
 
         public ActionResult TourCard(string Card, string Parameter)
         {
+            if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            TourParameterRequest Param;
+            try
+            {
+                Param = DeserializeParam<TourParameterRequest>(Parameter);
+            }
+            catch (InvalidOperationException)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            var cardValidation = new TourCardParameterValidator().Valid(Param);
+            if (!cardValidation.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             Card = "Parameter";
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
             StatCardModel card = _statCardAppService.GetTourCard(Card, Parameter);
             if (card != null)
             {
                 card.ControllerName = ControllerContext.RouteData.Values["controller"].ToString(); ;
                 card.ActionName = "TourFilter";
             }
-            if (Param.AuditStatus != null && Param.AuditStatus.Equals("Y"))
-                return PartialView("_PartialAuditStatCard", card);
-            else
-                return PartialView("_PartialStatCard", card);
+            return PartialView("_PartialStatCard", card);
         }
 
         public ActionResult TourFilter(string Parameter)
         {
-            TourParameterRequest Param = JsonConvert.DeserializeObject<TourParameterRequest>(Parameter);
+            if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            TourParameterRequest Param;
+            try
+            {
+                Param = DeserializeParam<TourParameterRequest>(Parameter);
+            }
+            catch (InvalidOperationException)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            var pagingResult = new ReportPagingParameterValidator().Valid(Param);
+            if (!pagingResult.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             IEnumerable<TViewModel> FilterDate = FilterExecuting(Parameter);
             FormModel.DataList = FilterDate.AsPagination(Param.PageNumber, Param.PageSize);
             FormModel.PageNumber = Param.PageNumber;
@@ -239,10 +230,13 @@ namespace OpenData.Controllers.ReportBase
         [PagingAttribute]
         public virtual ActionResult Read(FormDataRequest Parameter)
         {
+            var formValidation = new FormDataRequestPagingValidator().Valid(Parameter);
+            if (!formValidation.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             try
             {
                 FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter.FilterParameters);
                 if (Param.PageSize == 0)
                     Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
@@ -260,10 +254,13 @@ namespace OpenData.Controllers.ReportBase
         [ActionName("PartialRead")]
         public virtual ActionResult PartialRead(FormDataRequest Parameter)
         {
+            var formValidation = new FormDataRequestPagingValidator().Valid(Parameter);
+            if (!formValidation.IsValid)
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             try
             {
                 FormModel.DataList = FilterExecuted(Parameter.FilterParameters);
-                IParameterRequest Param = DeserializeParam(Parameter.FilterParameters);
+                ParameterRequest Param = DeserializeParam<ParameterRequest>(Parameter.FilterParameters);
                 if (Param.PageSize == 0)
                     Param.PageSize = DefaultPageSize;
                 FormModel.PageNumber = Parameter.PageNumber;
@@ -283,54 +280,16 @@ namespace OpenData.Controllers.ReportBase
         {
             try
             {
-                // 驗證 FileType 參數（白名單驗證）
-                string[] allowedFileTypes = { "xlsx", "ods", "csv" };
-                if (!allowedFileTypes.Contains(FileType?.ToLower()))
-                {
+                if (!new ExportFileTypeAllowedSpecification().IsSatisfiedBy(FileType))
                     return Json(new { success = false, message = "不支援的檔案格式" });
-                }
 
-                // 驗證 Parameter 不為空且格式正確
-                if (string.IsNullOrWhiteSpace(Parameter))
-                {
-                    return Json(new { success = false, message = "參數不可為空" });
-                }
-
-                // 驗證 PageSize 和 PageNumber（在 FilterExecuting 中也會驗證，這裡是雙重保護）
-                try
-                {
-                    var paramObj = JsonConvert.DeserializeObject<Dictionary<string, object>>(Parameter);
-                    if (paramObj != null)
-                    {
-                        if (paramObj.ContainsKey("PageSize"))
-                        {
-                            string pageSizeStr = paramObj["PageSize"]?.ToString();
-                            if (!string.IsNullOrEmpty(pageSizeStr))
-                            {
-                                if (!int.TryParse(pageSizeStr, out int pageSize) || pageSize <= 0 || pageSize > 10000)
-                                {
-                                    return Json(new { success = false, message = "PageSize 參數無效或超出範圍（1-10000）" });
-                                }
-                            }
-                        }
-
-                        if (paramObj.ContainsKey("PageNumber"))
-                        {
-                            string pageNumberStr = paramObj["PageNumber"]?.ToString();
-                            if (!string.IsNullOrEmpty(pageNumberStr))
-                            {
-                                if (!int.TryParse(pageNumberStr, out int pageNumber) || pageNumber <= 0 || pageNumber > 100000)
-                                {
-                                    return Json(new { success = false, message = "PageNumber 參數無效或超出範圍（1-100000）" });
-                                }
-                            }
-                        }
-                    }
-                }
-                catch (JsonException ex)
-                {
+                if (!new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter))
                     return Json(new { success = false, message = "參數格式錯誤" });
-                }
+
+                var exportParam = DeserializeParam<ParameterRequest>(Parameter);
+                var exportValidation = new ExportParameterValidator().Valid(exportParam);
+                if (!exportValidation.IsValid)
+                    return Json(new { success = false, message = "請求參數無效" });
 
                 ViewData["fileName"] = this.FormName + "." + FileType;
 
@@ -412,7 +371,7 @@ namespace OpenData.Controllers.ReportBase
             {
                 // 安全驗證失敗：返回 400 Bad Request 並使用通用訊息
                 Response.StatusCode = (int)HttpStatusCode.BadRequest;
-                return Json(new { success = false, message = "請求參數無效" });
+                return Json(new { success = false, message = ex.Message == "參數格式錯誤" ? "參數格式錯誤" : "請求參數無效" });
             }
             catch (Exception ex)
             {

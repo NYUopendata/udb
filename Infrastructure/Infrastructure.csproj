@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -94,6 +94,13 @@
     <Compile Include="Helper\Validation\Interface\IValidation.cs" />
     <Compile Include="Helper\Validation\Interface\IValidationRule.cs" />
     <Compile Include="Helper\Validation\RegularExpressPattern.cs" />
+    <Compile Include="Helper\Validation\Specifications\AuditStatusAllowedSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\ExportFileTypeAllowedSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\ExportPageNumberRangeSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\ExportPageSizeRangeSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\JsonParameterFormatSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\PageNumberRangeForPagingSpecification.cs" />
+    <Compile Include="Helper\Validation\Specifications\PageSizeRangeForPagingSpecification.cs" />
     <Compile Include="Helper\Validation\Validation.cs" />
     <Compile Include="Helper\Validation\ValidationError.cs" />
     <Compile Include="Helper\Validation\ValidationResult.cs" />

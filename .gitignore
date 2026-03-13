@@ -258,6 +258,9 @@ paket-files/
 .cr/
 
 # Python Tools for Visual Studio (PTVS)
+
+# Local environment settings
+NuGet.Config
 __pycache__/
 *.pyc
 .venv/

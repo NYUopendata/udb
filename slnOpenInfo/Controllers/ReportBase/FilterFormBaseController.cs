@@ -8,11 +8,15 @@ using Infrastructure.WebExtension.Form.Controller.Interface;
 using Infrastructure.WebExtension.Form.FormAction.Interface;
 using Infrastructure.WebExtension.Form.FormModel;
 using IP_Web.Domain.Service.Interface;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Net;
+using Infrastructure.Helper.Validation.Specifications;
+using OpenData.Validators;
 
 namespace OpenData.Controllers.ReportBase
 {
@@ -60,6 +64,8 @@ namespace OpenData.Controllers.ReportBase
         [PagingAttribute]
         public ActionResult Read(FormDataRequest Parameter)
         {
+            if (!string.IsNullOrEmpty(Parameter.FilterParameters) && !new JsonParameterFormatSpecification().IsSatisfiedBy(Parameter.FilterParameters))
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             try
             {
                 if (Parameter.PageSize == 0)
@@ -89,15 +95,30 @@ namespace OpenData.Controllers.ReportBase
         {
             int pageNumber = DefaultPageNumber;
             int pageSize = DefaultPageSize;
-            IEnumerable<TViewModel> FilterData = FilterExecuting(Parameter);
             if (string.IsNullOrEmpty(Parameter) is false)
             {
-                IParameterRequest Param = ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+                ParameterRequest Param = DeserializeParam(Parameter);
+                var pagingResult = new ReportPagingParameterValidator().Valid(Param);
+                if (!pagingResult.IsValid)
+                    throw new InvalidOperationException("分頁參數無效");
                 pageNumber = Param.PageNumber;
                 pageSize = Param.PageSize;
             }
 
+            IEnumerable<TViewModel> FilterData = FilterExecuting(Parameter);
             return FilterData.AsPagination(pageNumber, pageSize);
+        }
+
+        private ParameterRequest DeserializeParam(string Parameter)
+        {
+            try
+            {
+                return ParameterTranslate.Deserialize<ParameterRequest>(Parameter);
+            }
+            catch (JsonException)
+            {
+                throw new InvalidOperationException("參數格式錯誤");
+            }
         }
 
         public abstract IResult Initial(FormDataRequest Parameter);

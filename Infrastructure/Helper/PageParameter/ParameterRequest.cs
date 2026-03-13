@@ -1,46 +1,28 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastructure.Helper.PageParameter
 {
     public class ParameterRequest : IParameterRequest
     {
-        private int _pageSize;
-        private int _pageNumber;
+        public const int MaxPageSize = 10000;
+        public const int MaxPageNumber = 100000;
+        public static readonly int[] AllowedPagingPageSizes = { 10, 50, 100 };
 
-        /// <summary>
-        /// 頁數 (1-10000)
-        /// </summary>
-        [Range(1, 10000, ErrorMessage = "PageSize 必須在 1 到 10000 之間")]
-        public int PageSize
+        public static bool IsAllowedPagingPageSize(int pageSize)
         {
-            get => _pageSize;
-            set
-            {
-                if (value < 1 || value > 10000)
-                    throw new ArgumentOutOfRangeException(nameof(PageSize), "PageSize 必須在 1 到 10000 之間");
-                _pageSize = value;
-            }
+            return pageSize == 0 || Array.IndexOf(AllowedPagingPageSizes, pageSize) >= 0;
         }
 
         /// <summary>
-        /// 頁碼 (1-100000)
+        /// 每頁筆數（0 代表未指定）
         /// </summary>
-        [Range(1, 100000, ErrorMessage = "PageNumber 必須在 1 到 100000 之間")]
-        public int PageNumber
-        {
-            get => _pageNumber;
-            set
-            {
-                if (value < 1 || value > 100000)
-                    throw new ArgumentOutOfRangeException(nameof(PageNumber), "PageNumber 必須在 1 到 100000 之間");
-                _pageNumber = value;
-            }
-        }
+        public int PageSize { get; set; }
+
+        /// <summary>
+        /// 頁碼（0 代表未指定）
+        /// </summary>
+        public int PageNumber { get; set; }
 
         /// <summary>
         /// 匯出格式

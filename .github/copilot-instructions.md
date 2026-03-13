@@ -27,6 +27,14 @@
 - 一般開發、重構、測試、文件撰寫與對非受保護分支的推送均可由代理執行。
 - 若需例外於上述敏感事項，必須取得明確的人為同意並在 PR／紀錄中註明。
 
+## 測試專案框架
+
+- 測試專案框架使用 xUnit 搭配 NSubstitute。
+- 單元測試請針對 Specification 與 Validator。
+- 功能測試請針對 TourCard action。
+- 測試案例中需新增 XML 註解與測試目標說明。
+- `TourCard` 不應使用獨立的審核卡片部分，當 `AuditStatus = "Y"` 時，應避免使用不同的審核卡片視圖。
+
 ## 參考文件
 
 - CHARTER.md、PRINCIPLES.md、Implementation-principle.md、AGENTS.md（層級治理需依序遵循）。
