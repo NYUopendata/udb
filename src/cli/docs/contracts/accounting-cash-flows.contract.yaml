@@ -1,0 +1,86 @@
+schema: ipweb.contract.v1
+id: accounting.cash_flows_statement.import
+name: ACCOUNTING_CASH_FLOWS_STATEMENT import
+context:
+  source: 財2-1
+  legacy_form: ImportExcel/OpenData/Financial/FrmAccountingCashFlowsStatement.cs
+  target_table: ACCOUNTING_CASH_FLOWS_STATEMENT
+outcome:
+  kind: dry_run_write_plan
+  table: ACCOUNTING_CASH_FLOWS_STATEMENT
+  commit_mode: dry_run_only
+preprocess:
+  tool: src/cli/tools/normalize_accounting_excel.py
+  input: source xlsx
+  output:
+    - normalized single-sheet xlsx
+    - manifest json
+    - validation report json
+  invariants:
+    - source file hash unchanged
+    - source data rows checksum equals normalized data rows checksum
+    - normalized workbook has exactly one header row
+    - normalized workbook excludes definition/source-note sections
+pipeline:
+  stages:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+headers:
+  required:
+    year:
+      aliases: [年度, 學年度]
+    university_id:
+      aliases: [學校代碼, 學校統計處代碼]
+    available_funds:
+      aliases: [學校可用資金, 私立學校可用資金, 私立學校可用資金(單位:千元)]
+    business:
+      aliases: [業務活動之淨現金流入(出), 業務活動淨現金流入(出), 營運活動淨現金流入(出)]
+    investment:
+      aliases: [投資活動之淨現金流入(出), 投資活動淨現金流入(出)]
+    financing:
+      aliases: [融資活動之淨現金流入(出), 融資活動淨現金流入(出), 籌資活動淨現金流入(出)]
+    remittance_spread:
+      aliases: [匯率變動影響數]
+    total:
+      aliases: [合計, 小計]
+  optional:
+    establishment_type:
+      aliases: [設立別]
+    school_category:
+      aliases: [學校類別]
+    university_name:
+      aliases: [學校名稱]
+business_rules:
+  year_type:
+    priority:
+      - derive from establishment type
+      - derive from file name
+      - derive from private/public header wording
+  data_source:
+    derive_from: file name
+    accounting_default: ACCOUNTING
+  university_key:
+    v1_mode: passthrough
+  amount_parsing:
+    supports:
+      - thousands separator
+      - decimal point
+      - leading sign
+      - parentheses negative numbers
+write_plan:
+  fixed_values:
+    cash_flows_serial_key: 1
+    have_data: Y
+    active: N
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+quality_gates:
+  - PO review passed
+  - system architecture review passed
+  - QA planner review passed
+  - implementation review x3

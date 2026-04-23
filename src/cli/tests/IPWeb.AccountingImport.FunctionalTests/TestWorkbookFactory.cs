@@ -1,0 +1,61 @@
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+
+namespace IPWeb.AccountingImport.FunctionalTests;
+
+internal static class TestWorkbookFactory
+{
+    public static string CreateWorkbook(string fileName, string sheetName, IReadOnlyList<IReadOnlyList<string>> rows)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "ipweb-accounting-import-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var path = Path.Combine(directory, fileName);
+
+        using var document = SpreadsheetDocument.Create(path, SpreadsheetDocumentType.Workbook);
+        var workbookPart = document.AddWorkbookPart();
+        workbookPart.Workbook = new Workbook();
+        var worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
+        worksheetPart.Worksheet = new Worksheet(new SheetData());
+        var sheets = workbookPart.Workbook.AppendChild(new Sheets());
+        sheets.Append(new Sheet
+        {
+            Id = workbookPart.GetIdOfPart(worksheetPart),
+            SheetId = 1,
+            Name = sheetName,
+        });
+
+        var sheetData = worksheetPart.Worksheet.GetFirstChild<SheetData>()!;
+        for (var rowIndex = 0; rowIndex < rows.Count; rowIndex++)
+        {
+            var row = new Row { RowIndex = (uint)rowIndex + 1 };
+            for (var columnIndex = 0; columnIndex < rows[rowIndex].Count; columnIndex++)
+            {
+                row.Append(new Cell
+                {
+                    CellReference = $"{ColumnName(columnIndex + 1)}{rowIndex + 1}",
+                    DataType = CellValues.InlineString,
+                    InlineString = new InlineString(new Text(rows[rowIndex][columnIndex])),
+                });
+            }
+
+            sheetData.Append(row);
+        }
+
+        workbookPart.Workbook.Save();
+        return path;
+    }
+
+    private static string ColumnName(int index)
+    {
+        var name = string.Empty;
+        while (index > 0)
+        {
+            index--;
+            name = (char)('A' + index % 26) + name;
+            index /= 26;
+        }
+
+        return name;
+    }
+}
