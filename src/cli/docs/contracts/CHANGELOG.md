@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.12.0
+- Version: 1.13.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.13.0 / 2026-04-23: Added W2 財1-5 related-ratio import and persistence contracts for the next migration step.
   - 1.12.0 / 2026-04-23: Marked shared W2 財1-4 and W3 財2-4 web-address migration implemented with real MSSQL acceptance evidence.
   - 1.11.0 / 2026-04-23: Added shared W2 財1-4 and W3 財2-4 web-address import and persistence contracts for the next migration step.
   - 1.10.0 / 2026-04-23: Marked W1 財2-3 balance-sheet migration implemented with real MSSQL acceptance evidence.
@@ -24,6 +25,26 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## accounting.related_ratio.import
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added W2 `財1-5` CLI import contract for `ACCOUNTING_RELATED_RATIO`.
+- Bound source sheet, normalization config, legacy form, required ratio headers, row expansion, percent parsing modes, provider-selected persistence, and legacy university lookup.
+- Bound semantic details to `narratives/accounting-related-ratio.md`.
+
+## accounting.related_ratio.persistence
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_RELATED_RATIO`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation for expanded rows, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Bound semantic details to `narratives/accounting-related-ratio-persistence.md`.
 
 ## accounting.web_address.import
 
@@ -275,6 +296,8 @@ Change type: initial contract baseline.
 - `../accounting-web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-related-ratio/migration-contract-review.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `../accounting-related-ratio/test-plan.md` - 1.0.0, approved_for_implementation, 2026-04-23.
 - `narratives/accounting-cash-flows.md` - 3.2.0, implemented, 2026-04-23.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
@@ -284,6 +307,8 @@ Change type: initial contract baseline.
 - `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-web-address.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-web-address-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-related-ratio.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `narratives/accounting-related-ratio-persistence.md` - 1.0.0, approved_for_implementation, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.

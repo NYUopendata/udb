@@ -1,0 +1,90 @@
+schema: ipweb.contract.v1
+id: accounting.related_ratio.persistence
+kind: report_persistence_contract
+display_key: accounting_related_ratio_persistence
+metadata:
+  created_date: "2026-04-23"
+  version: "1.0.0"
+  status: approved_for_implementation
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingrelated_ratiopersistence
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_related_ratio_persistence_contract
+      binding_ref: narratives/accounting-related-ratio-persistence.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-related-ratio-persistence.md
+target:
+  table: ACCOUNTING_RELATED_RATIO
+  data_model: RelatedRatioDataModel
+  data_table_builder: RelatedRatioDataTable
+name_binding:
+  data_model_members:
+    target: constructor_parameters
+    source: columns.ordered
+    match: exact
+    case_sensitive: true
+    ordered: true
+columns:
+  ordered:
+    - RPT_SEQ
+    - RELATED_RATIO_KEY
+    - RELATED_RATIO_SERIAL_KEY
+    - YEAR
+    - DATA_SOURCE
+    - UNIVERSITY_KEY
+    - RATIO_TYPE
+    - ACCOUNTING_PERCENT
+    - HAVE_DATA
+    - ACTIVE
+    - TRX_DATE
+    - TRX_USER_KEY
+    - TRX_USER_SERIAL_KEY
+mapping:
+  source_ref: accounting.related_ratio.write_plan_row
+  key:
+    source: sys_sequence_service
+    allocator_id: SEQ_RPT
+    service_interface: ISysSequenceService
+    service_method: GetsysKey
+    target_column: RELATED_RATIO_KEY
+  generated_values:
+    RPT_SEQ:
+      source: expanded_row_index
+      start: 0
+      step: 1
+  fixed_values:
+    RELATED_RATIO_SERIAL_KEY: 1
+    HAVE_DATA: "Y"
+    ACTIVE: "N"
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+providers:
+  json:
+    implementation: JsonRelatedRatioPersistence
+    artifact_schema: ipweb.accounting.related-ratio.persistence-artifact.v1
+  mssql:
+    implementation: SqlRelatedRatioPersistence
+    bulk_insert: true
+    transaction: true
+acceptance:
+  verifier:
+    runtime: python3
+    path: src/cli/tools/verify_related_ratio_mssql_acceptance.py
+    output_schema: ipweb.accounting.related-ratio.mssql-acceptance.v1
+  source:
+    type: xlsx
+    sheet: 財1-5
+  database:
+    table: ACCOUNTING_RELATED_RATIO
+    order_by: [RELATED_RATIO_KEY, RELATED_RATIO_SERIAL_KEY]
+  value_compare:
+    columns: [RPT_SEQ, RELATED_RATIO_KEY, RELATED_RATIO_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, RATIO_TYPE, ACCOUNTING_PERCENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  numeric_sum_compare:
+    columns: [RPT_SEQ, ACCOUNTING_PERCENT]
+  sequence_compare:
+    allocator_id: SEQ_RPT
+    start_now_value: 0
+    expected_now_value: expanded_row_count_plus_start
