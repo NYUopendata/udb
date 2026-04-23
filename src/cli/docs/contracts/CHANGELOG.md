@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.9.0
+- Version: 1.10.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.10.0 / 2026-04-23: Marked W1 財2-3 balance-sheet migration implemented with real MSSQL acceptance evidence.
   - 1.9.0 / 2026-04-23: Added W1 財2-3 balance-sheet import and persistence contracts for the next migration step.
   - 1.8.0 / 2026-04-23: Added W1 財2-2 tuitions-fees-income import and persistence contracts for the next migration step.
   - 1.7.0 / 2026-04-23: Added quality assurance review evidence, dry-run conflict guard, and mutation testing baseline for cash-flow CLI.
@@ -24,6 +25,14 @@ narrative binding documents.
 
 ## accounting.balance_sheet.import
 
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Marked W1 `財2-3` CLI import contract implemented after green tests and MSSQL acceptance.
+- Accepted normalized spreadsheet numeric percent tokens represented with exponent notation while preserving the business percent value.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
@@ -40,6 +49,7 @@ Change type: initial contract baseline.
 
 - Added report-specific persistence contract for `ACCOUNTING_BALANCE_SHEET`.
 - Captured exact table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Marked W1 `財2-3` persistence contract implemented after source-to-MSSQL acceptance.
 - Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
 
 ## accounting.tuitions_fees_income.import
@@ -235,15 +245,16 @@ Change type: initial contract baseline.
 - `../accounting-tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-tuitions-fees-income/test-plan.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-tuitions-fees-income/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-balance-sheet/migration-contract-review.md` - 1.0.0, approved_for_implementation, 2026-04-23.
-- `../accounting-balance-sheet/test-plan.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-balance-sheet/test-plan.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-balance-sheet/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows.md` - 3.2.0, implemented, 2026-04-23.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
 - `narratives/accounting-tuitions-fees-income.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-tuitions-fees-income-persistence.md` - 1.0.0, implemented, 2026-04-23.
-- `narratives/accounting-balance-sheet.md` - 1.0.0, approved_for_implementation, 2026-04-23.
-- `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `narratives/accounting-balance-sheet.md` - 1.1.0, implemented, 2026-04-23.
+- `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.

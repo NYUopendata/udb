@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_balance_sheet_import
 metadata:
   created_date: "2026-04-23"
-  version: "1.0.0"
-  status: approved_for_implementation
+  version: "1.1.0"
+  status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingbalance_sheetimport
   changelog:
+    - version: "1.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: accepted_normalized_percent_exponent_token
+      binding_ref: narratives/accounting-balance-sheet.md#version-110
     - version: "1.0.0"
       date: "2026-04-23"
       category: initial
@@ -16,6 +21,12 @@ metadata:
       binding_ref: narratives/accounting-balance-sheet.md#version-100
 bindings:
   narrative_ref: narratives/accounting-balance-sheet.md
+  sections:
+    context: narratives/accounting-balance-sheet.md#context-bindings
+    preprocessing: narratives/accounting-balance-sheet.md#preprocessing-bindings
+    persistence: narratives/accounting-balance-sheet.md#persistence-bindings
+    rules: narratives/accounting-balance-sheet.md#rule-bindings
+    quality: narratives/accounting-balance-sheet.md#quality-bindings
 context:
   source:
     code: finance_statement_2_3
@@ -26,19 +37,32 @@ context:
     entity_path: ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_BALANCE_SHEET.cs
   target:
     table: ACCOUNTING_BALANCE_SHEET
+outcome:
+  kind: persistence_summary
+  target_ref: context.target.table
+  commit_mode: provider_selected
 command:
   executable: ipweb-import
-  verbs: [balance-sheet, import]
+  verbs:
+    - balance-sheet
+    - import
   options:
     file:
       token: --file
       required: true
       value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
     sheet:
       token: --sheet
       required: true
       value_type: worksheet_name
       value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
     target:
       token: --target
       required: false
@@ -50,6 +74,15 @@ command:
       required_when:
         target: json
       value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
 preprocess:
   contract_ref: accounting.excel_normalization.preprocessor
   config_id: accounting-balance-sheet
@@ -99,7 +132,9 @@ rules:
   amount_parsing:
     supported_tokens: [thousands_separator, decimal_point, leading_sign, parentheses_negative]
   percent_parsing:
+    supported_tokens: [decimal_point, leading_sign, exponent]
     normalized_percent_header_mode: do_not_times_100
+    legacy_percent_header_mode: times_100
     invalid_failure: InvalidPercent
 write_plan:
   fixed_values:
@@ -108,4 +143,3 @@ write_plan:
     active: "N"
     trx_user_key: Robot
     trx_user_serial_key: 1
-

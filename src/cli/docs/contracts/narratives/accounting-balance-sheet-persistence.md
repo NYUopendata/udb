@@ -2,7 +2,7 @@
 
 Document metadata:
 - Version: 1.0.0
-- Status: approved_for_implementation
+- Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-balance-sheet-persistence.contract.yaml`
 - Changelog:
@@ -21,4 +21,3 @@ This persistence contract maps W1 `財2-3` write-plan rows into `ACCOUNTING_BALA
 ## Acceptance Bindings
 
 Final MSSQL acceptance must read the source XLSX directly, derive expected `財2-3` values, query `ACCOUNTING_BALANCE_SHEET`, compare ordered row values, compare numeric sums for `LIABILITIES`, `ASSETS`, `BALANCE_PERCENT`, and verify `SYS_SEQ.SEQ_RPT.NOW_VALUE`.
-

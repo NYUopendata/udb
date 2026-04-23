@@ -77,7 +77,7 @@ sheets:
     config_id: accounting-balance-sheet
     legacy_form: FrmAccountingBalanceSheet.cs
     target_table: ACCOUNTING_BALANCE_SHEET
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
   - source: W2
     sheet: 學校清單
     physical_rows: 163

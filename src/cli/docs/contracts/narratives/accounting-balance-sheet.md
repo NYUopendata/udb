@@ -1,12 +1,17 @@
 # Contract Narrative: ACCOUNTING_BALANCE_SHEET
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-balance-sheet.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-04-23: Accepted spreadsheet numeric percent tokens that normalize to exponent notation while preserving the business percent value.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-3` CLI import narrative.
+
+## Version 1.1.0
+
+Implementation alignment found that the normalized workbook can preserve spreadsheet numeric values using exponent notation. The import accepts that numeric token shape for the percent field and stores the same business value under the normalized `%` header rule.
 
 ## Version 1.0.0
 
@@ -19,7 +24,18 @@ This contract covers W1 `財2-3`, the private-school liabilities-to-assets ratio
 - `ImportExcel/OpenData/Financial/FrmAccountingBalanceSheet.cs` is the legacy behavior source.
 - `ACCOUNTING_BALANCE_SHEET` is the target table.
 
+## Preprocessing Bindings
+
+The upstream normalization contract produces a single-header workbook with `學年度`, `學校代碼`, `負債金額`, `資產金額`, and `負債占資產比率%`. Source workbook immutability and data checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
+
+## Persistence Bindings
+
+The import uses the same provider model as cash flow: JSON is the default artifact provider and MSSQL is explicit. The report-specific persistence contract is `accounting.balance_sheet.persistence`.
+
 ## Rule Bindings
 
 `YEAR_TYPE`, `DATA_SOURCE`, school-code normalization, and university-key lookup follow the established legacy-equivalence rules. The normalized percent header contains `%`, so percent values are stored without multiplying by 100; the legacy non-`%` header multiplies fractional values by 100.
 
+## Quality Bindings
+
+The implementation pass includes functional import tests, exact persistence data model shape tests, command guard tests, MSSQL adapter coverage through acceptance, and final source-to-MSSQL acceptance comparing ordered values and numeric sums.

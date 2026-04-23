@@ -5,7 +5,7 @@ display_key: accounting_balance_sheet_persistence
 metadata:
   created_date: "2026-04-23"
   version: "1.0.0"
-  status: approved_for_implementation
+  status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingbalance_sheetpersistence
   changelog:
@@ -82,4 +82,3 @@ acceptance:
     allocator_id: SEQ_RPT
     start_now_value: 0
     expected_now_value: source_row_count_plus_start
-

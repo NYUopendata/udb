@@ -1,10 +1,11 @@
 # ACCOUNTING_BALANCE_SHEET Migration Contract Review
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.1.0 / 2026-04-23: Marked W1 `財2-3` contract gate implemented after green tests and MSSQL acceptance; recorded the normalized numeric percent token amendment.
   - 1.0.0 / 2026-04-23: Recorded failure baseline, root cause matrix, contract amendments, versioning, and test design gate for W1 `財2-3`.
 
 ## 1. Failure Baseline
@@ -38,6 +39,7 @@ Observed migration gap:
 | No DB write model exists | Existing persistence models are report-specific | Add report-specific persistence contract | Add exact data model member and DataTable column tests |
 | Legacy field names could drift | Balance sheet table has distinct key and amount columns | Bind public data model names to exact table columns | Assert constructor parameter names and ordered DataTable columns |
 | Percent handling could drift | Legacy has different handling for headers with `%` | Bind percent parsing to legacy `Percent.Parse(value, false)` behavior for normalized `%` header | Add percent value tests |
+| Spreadsheet numeric percent token could drift | Normalized workbook can preserve numeric cells as exponent notation | Add `exponent` to the percent token contract without changing the stored business value | Add percent parser test and source-to-MSSQL verifier coverage |
 | Key allocation could drift | `BALANCE_SHEET_KEY` uses the same `SEQ_RPT` legacy source | Bind key to `ISysSequenceService.GetsysKey("SEQ_RPT", count)` | Add key allocation/persistence tests |
 | Acceptance could be too weak | Row count alone cannot catch numeric shifts | Require source row, ordered value, numeric sum, and sequence checks | Add Python source-to-MSSQL verifier evidence |
 
@@ -61,9 +63,9 @@ QA review:
 
 ## 4. Contract Versioning
 
-- `accounting.balance_sheet.import`: `1.0.0`, initial CLI import contract.
+- `accounting.balance_sheet.import`: `1.1.0`, implemented CLI import contract with normalized numeric percent token support.
 - `accounting.balance_sheet.persistence`: `1.0.0`, initial JSON/MSSQL persistence contract.
-- CLI contract changelog: `1.9.0`, adds W1 `財2-3` migration contracts.
+- CLI contract changelog: `1.10.0`, marks W1 `財2-3` migration implemented with acceptance evidence.
 
 ## 5. Test Design Packet
 
@@ -84,4 +86,3 @@ Required before implementation:
 - Contract YAML, narratives, changelog, and this review must exist before red tests.
 - Red-first tests must map to the test design packet.
 - Final acceptance must compare numeric sums for `LIABILITIES`, `ASSETS`, and `BALANCE_PERCENT`.
-
