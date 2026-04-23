@@ -6,29 +6,59 @@ namespace IPWeb.AccountingImport.UnitTests;
 public sealed class UniversityLookupTests
 {
     [Fact]
-    public void DapperUniversityKeyResolver_resolves_current_non_old_university_key()
+    public void Legacy_university_key_resolver_uses_queryservice_result()
     {
-        var resolver = new DapperUniversityKeyResolver(
-        [
-            new UniversityDto("私立", "一般大學", "UNI-KEY-1", "0001", "測試大學", IsOld: false, State: "CURRENT"),
-        ]);
+        var query = new RecordingUniversityQueryService(new UniversityKeyDto("UNI-KEY-1", "測試大學"));
+        var resolver = new LegacyUniversityKeyResolver(query);
 
         var key = resolver.Resolve("0001", sourceRowNumber: 2);
 
         Assert.Equal("UNI-KEY-1", key);
-        Assert.Equal("Dapper", resolver.Mode);
+        Assert.Equal("Legacy", resolver.Mode);
+        Assert.Equal("0001", query.LastUniversityId);
     }
 
     [Fact]
-    public void DapperUniversityKeyResolver_ignores_old_university_records()
+    public void Legacy_university_key_resolver_returns_empty_key_when_legacy_query_has_no_row()
     {
-        var resolver = new DapperUniversityKeyResolver(
-        [
-            new UniversityDto("私立", "一般大學", "OLD-KEY", "0001", "舊大學", IsOld: true, State: "CURRENT"),
-        ]);
+        var query = new RecordingUniversityQueryService(null);
+        var resolver = new LegacyUniversityKeyResolver(query);
 
-        var exception = Assert.Throws<CashFlowsImportException>(() => resolver.Resolve("0001", sourceRowNumber: 2));
+        var key = resolver.Resolve("0001", sourceRowNumber: 2);
 
-        Assert.Contains(exception.Issues, issue => issue.Code == "UniversityLookupNotFound");
+        Assert.Equal(string.Empty, key);
+    }
+
+    [Fact]
+    public void Dapper_university_query_sql_matches_legacy_public_get_university_key_predicate()
+    {
+        var sql = DapperUniversityQueryService.LegacyGetUniversityKeySql;
+
+        Assert.Contains("SELECT UNIVERSITY_KEY,UNIVERSITY_NAME", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("FROM SYS_B_UNIVERSITY", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(
+            NormalizeSql("RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)=@UniversityId"),
+            NormalizeSql(sql),
+            StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("ACTIVE", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("IS_OLD", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("UNIVERSITY_STATE", sql, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string NormalizeSql(string sql)
+        => sql.Replace(" ", string.Empty, StringComparison.Ordinal)
+            .Replace("\r", string.Empty, StringComparison.Ordinal)
+            .Replace("\n", string.Empty, StringComparison.Ordinal)
+            .Replace("\t", string.Empty, StringComparison.Ordinal);
+
+    private sealed class RecordingUniversityQueryService(UniversityKeyDto? result) : IUniversityQueryService
+    {
+        public string? LastUniversityId { get; private set; }
+
+        public UniversityKeyDto? GetUniversityKey(string universityId)
+        {
+            LastUniversityId = universityId;
+            return result;
+        }
     }
 }

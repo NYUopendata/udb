@@ -10,6 +10,7 @@ public sealed class ReportDomainTests
     [InlineData("高教深耕", "HEDB")]
     [InlineData("技專校院", "TVEDB")]
     [InlineData("統計處", "STAT")]
+    [InlineData("unknown-source", "N/A")]
     public void ReportDataSource_infers_source_id(string sourceText, string expected)
     {
         var dataSource = ReportDataSource.FromText(sourceText);
@@ -18,11 +19,19 @@ public sealed class ReportDomainTests
     }
 
     [Fact]
-    public void ReportYearType_prefers_establishment_type()
+    public void ReportYearType_matches_legacy_file_name_only_rules()
     {
-        var yearType = ReportYearType.Infer("私立", "國立來源.xlsx", ["學年度"]);
+        var yearType = ReportYearType.Infer("私立", "公立學校來源.xlsx", ["私立學校可用資金"]);
 
-        Assert.Equal("SY", yearType.Name);
+        Assert.Equal("FY", yearType.Name);
+    }
+
+    [Fact]
+    public void ReportYearType_unknown_file_name_returns_not_available()
+    {
+        var yearType = ReportYearType.Infer("私立", "unknown.xlsx", ["私立學校可用資金"]);
+
+        Assert.Equal("N/A", yearType.Name);
     }
 
     [Fact]

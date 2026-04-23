@@ -38,7 +38,12 @@ public sealed class ReportDataSource : ValueObject
             return new ReportDataSource("STAT", value);
         }
 
-        return new ReportDataSource("ACCOUNTING", value);
+        if (Regex.IsMatch(value, "會.*計.*處"))
+        {
+            return new ReportDataSource("ACCOUNTING", value);
+        }
+
+        return new ReportDataSource("N/A", value);
     }
 
     public static implicit operator string(ReportDataSource dataSource) => dataSource.Id;

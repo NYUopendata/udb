@@ -33,6 +33,16 @@ BEGIN
     THROW 51000, @missingTables, 1;
 END;
 
+IF OBJECT_ID(N'dbo.SYS_SEQ', N'U') IS NULL
+BEGIN
+    THROW 51003, 'SYS_SEQ table is missing.', 1;
+END;
+
+IF NOT EXISTS (SELECT 1 FROM dbo.SYS_SEQ WHERE ID = N'SEQ_RPT')
+BEGIN
+    THROW 51004, 'SYS_SEQ SEQ_RPT row is missing.', 1;
+END;
+
 DECLARE @activeUniversityCount int;
 SELECT @activeUniversityCount = COUNT(*)
 FROM dbo.SYS_B_UNIVERSITY
@@ -45,22 +55,12 @@ END;
 
 DECLARE @queryServiceRows int;
 SELECT @queryServiceRows = COUNT(*)
-FROM dbo.SYS_B_UNIVERSITY u
-LEFT JOIN dbo.SSYS_COMBOBOX_LIST sl
-    ON u.UNIVERSITY_KIND = sl.DATA_ID
-    AND sl.DATA_TYPE = 'build_type'
-LEFT JOIN dbo.SSYS_COMBOBOX_LIST sl1
-    ON u.UNIVERSITY_TYPE = sl1.DATA_ID
-    AND sl1.DATA_TYPE = 'university_type'
-LEFT JOIN dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL m
-    ON u.UNIVERSITY_ID = m.STAT_UNIVERSITY_ID
-WHERE u.ACTIVE = 'Y'
-  AND u.IS_OLD = 'N'
-  AND m.UNIVERSITY_STATE = 'CURRENT';
+FROM dbo.SYS_B_UNIVERSITY
+WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4) = UNIVERSITY_ID;
 
 IF @queryServiceRows = 0
 BEGIN
-    THROW 51002, 'DapperUniversityQueryService support query returns no current rows.', 1;
+    THROW 51002, 'DapperUniversityQueryService support query returns no legacy lookup rows.', 1;
 END;
 
 IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_CASH_FLOWS_STATEMENT) THROW 51100, 'ACCOUNTING_CASH_FLOWS_STATEMENT is not empty.', 1;
@@ -78,5 +78,6 @@ IF EXISTS (SELECT 1 FROM dbo.ACCOUNTING_FINANCIAL_MONITORING_INDICATOR) THROW 51
 SELECT
     N'accounting-test-db' AS check_set,
     @activeUniversityCount AS active_university_count,
-    @queryServiceRows AS query_service_row_count;
+    @queryServiceRows AS query_service_row_count,
+    (SELECT NOW_VALUE FROM dbo.SYS_SEQ WHERE ID = N'SEQ_RPT') AS seq_rpt_now_value;
 GO

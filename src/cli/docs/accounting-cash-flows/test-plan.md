@@ -1,10 +1,12 @@
 # ACCOUNTING_CASH_FLOWS_STATEMENT Test Plan
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.3.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.3.0 / 2026-04-23: Added MSSQL acceptance verifier scenario for source XLSX row values and numeric sums.
+  - 1.2.0 / 2026-04-23: Updated lookup, sequence, YEAR_TYPE, and DATA_SOURCE cases to legacy equivalence behavior.
   - 1.1.0 / 2026-04-23: Added config-driven preprocessor scenarios, Dapper lookup scenarios, shared domain value-object checks, and DTO resolver coverage.
   - 1.0.0 / 2026-04-23: Established the initial cash-flow import test plan.
 
@@ -15,8 +17,10 @@ Document metadata:
 - Given legacy single-row headers, when CLI imports, then alias mapping still produces equivalent write plan fields.
 - Given a missing required header, when CLI imports, then validation fails before PrepareWrite and Commit.
 - Given an invalid amount or year, when CLI imports, then business-rule stage fails and no write plan is produced.
-- Given `--university-lookup dapper` without `ConnectionStrings:Opendata`, when CLI imports, then it returns `UniversityLookupUnavailable` and no write plan is produced.
-- Given Dapper university lookup data with current non-old university, when resolver runs, then write plan uses `UniversityKey` instead of passthrough university id.
+- Given legacy university lookup without `ConnectionStrings:Opendata`, when CLI imports, then it returns `UniversityLookupUnavailable` and no write plan is produced.
+- Given Dapper QueryService lookup data, when resolver runs, then write plan uses legacy `Public.GetUniversityKey` semantics without active/current/old filters.
+- Given `SEQ_RPT` current value, when SysSequenceService allocates keys, then the write plan commit uses 12-character uppercase hex keys.
+- Given source XLSX and committed MSSQL rows, when Python acceptance verifier runs, then every compared database value and every numeric column sum matches the source-derived expected values.
 
 ## AAA Test Cases
 - Arrange workbook with 115-style normalized headers; Act import; Assert row count, year type, data source, amount parsing and dry-run keys.
@@ -26,7 +30,9 @@ Document metadata:
 - Arrange workbook missing `小計/合計`; Act import; Assert `MissingRequiredHeader`.
 - Arrange workbook with `(1,234.50)`; Act parse amount; Assert decimal is negative.
 - Arrange domain data source/year type/university code value objects; Act infer/normalize; Assert legacy-equivalent values.
-- Arrange Dapper lookup DTOs; Act resolver; Assert current non-old records resolve and old records fail.
+- Arrange Dapper legacy lookup DTOs; Act resolver; Assert found records resolve and missing records return empty key.
+- Arrange SysSequenceService current values; Act allocate; Assert `000000000001` and uppercase hex key shape.
+- Arrange source XLSX, Docker MSSQL seed data, and committed cash-flow rows; Act Python acceptance verifier; Assert row count, ordered cell values, numeric sums, and `SYS_SEQ.NOW_VALUE`.
 - Arrange analyzer sample with mutable DataContract; Act run analyzer; Assert `IPAC002`.
 - Arrange analyzer sample with direct stage Execute call; Act run analyzer; Assert `IPAC013`.
 

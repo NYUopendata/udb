@@ -63,4 +63,47 @@ public sealed class DependencyDirectionTests
             .WithoutRequiringPositiveResults()
             .Check(Architecture);
     }
+
+    [Fact]
+    public void Accounting_pipeline_does_not_depend_on_infrastructure_adapters()
+    {
+        var dependencies = typeof(CashFlowsCommand).Assembly.GetTypes()
+            .Where(static type => type.Namespace?.StartsWith("IPWeb.AccountingImport.Cli.Accounting", StringComparison.Ordinal) == true)
+            .SelectMany(static type => ReferencedTypes(type).Select(referenced => (Source: type, Referenced: referenced)))
+            .Where(static dependency => dependency.Referenced.Namespace?.StartsWith("IPWeb.AccountingImport.Cli.Infrastructure", StringComparison.Ordinal) == true)
+            .Select(static dependency => $"{dependency.Source.FullName} -> {dependency.Referenced.FullName}")
+            .ToArray();
+
+        Assert.Empty(dependencies);
+    }
+
+    private static IEnumerable<System.Type> ReferencedTypes(System.Type type)
+    {
+        foreach (var field in type.GetFields())
+        {
+            yield return field.FieldType;
+        }
+
+        foreach (var property in type.GetProperties())
+        {
+            yield return property.PropertyType;
+        }
+
+        foreach (var constructor in type.GetConstructors())
+        {
+            foreach (var parameter in constructor.GetParameters())
+            {
+                yield return parameter.ParameterType;
+            }
+        }
+
+        foreach (var method in type.GetMethods())
+        {
+            yield return method.ReturnType;
+            foreach (var parameter in method.GetParameters())
+            {
+                yield return parameter.ParameterType;
+            }
+        }
+    }
 }

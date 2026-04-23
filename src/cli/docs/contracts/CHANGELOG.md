@@ -1,10 +1,14 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.6.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.6.0 / 2026-04-23: Added source-to-MSSQL value and numeric-sum acceptance verification for cash-flow persistence.
+  - 1.5.0 / 2026-04-23: Added legacy equivalence corrections for cash-flow persistence and lookup behavior.
+  - 1.4.1 / 2026-04-23: Tightened cash-flow persistence data model naming to exact ImportExcel/table column names.
+  - 1.4.0 / 2026-04-23: Added cash-flow persistence port and report persistence contracts.
   - 1.3.0 / 2026-04-23: Added local accounting import MSSQL test database bootstrap contract.
   - 1.2.0 / 2026-04-23: Converted contract YAML to machine-only structure and moved human-readable semantics into narrative bindings.
   - 1.1.0 / 2026-04-23: Added related contract governance documents to the tracked version set.
@@ -17,6 +21,22 @@ narrative binding documents.
 
 ## accounting.test_db.bootstrap
 
+### 1.2.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Replaced the local SQL Server sequence source with the legacy `SYS_SEQ` table shape.
+- Seeded `SYS_SEQ.ID = SEQ_RPT` with deterministic `NOW_VALUE = 0` for acceptance tests.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Added `SEQ_RPT` local key allocation support for MSSQL persistence integration tests.
+- Added persistence smoke verification bindings for cash-flow insert and rollback behavior.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
@@ -26,6 +46,24 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
 
 ## accounting.cash_flows_statement.import
+
+### 3.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Bound dry-run and MSSQL university lookup to legacy `Public.GetUniversityKey` semantics.
+- Changed `YEAR_TYPE` and `DATA_SOURCE` fallback contracts to `N/A`.
+- Required Dapper QueryService SQL to preserve the legacy predicate and avoid additional active/current/old filters.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
+
+### 3.0.0 - 2026-04-23
+
+Change type: major, breaking behavior.
+
+- Replaced the dry-run-only outcome with provider-selected persistence summary.
+- Added `--target json|mssql`; JSON remains the default target and requires `--output`.
+- Bound JSON artifact output and MSSQL commit behavior to dedicated persistence contracts.
+- Kept natural-language interpretation in `narratives/accounting-cash-flows.md`.
 
 ### 2.0.0 - 2026-04-23
 
@@ -49,6 +87,58 @@ Change type: initial contract baseline.
 
 - Established the initial dry-run write-plan contract for `ACCOUNTING_CASH_FLOWS_STATEMENT` import.
 - Captured required and optional headers, core business rules, write-plan fixed values, and quality gates.
+
+## accounting.report_persistence.port
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Bound `SEQ_RPT` key allocation to the legacy SysSequenceService behavior.
+- Required 12-character uppercase hexadecimal key formatting.
+- Bound the semantic details to `narratives/accounting-report-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added the persistence port contract for provider selection, JSON artifact output, MSSQL transaction, bulk insert, key allocation, and expected persistence failure classes.
+- Bound the machine-readable YAML to `narratives/accounting-report-persistence.md`.
+
+## accounting.cash_flows_statement.persistence
+
+### 1.2.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Added a Python MSSQL acceptance verifier that reads the source XLSX and compares database row values.
+- Required numeric-sum comparison for `AVAILABLE_FUNDS`, `BUSINESS`, `INVESTMENT`, `FINANCING`, `REMITTANCE_SPREAD`, and `TOTAL`.
+- Added row count, ordered value, numeric sum, and `SEQ_RPT` final value acceptance gates.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Required `CASH_FLOWS_KEY` to come from the SysSequenceService interface using legacy `GetsysKey("SEQ_RPT", count)` behavior.
+- Added a key-value quality gate for uppercase 12-character hexadecimal keys.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.0.1 - 2026-04-23
+
+Change type: patch, backward compatible.
+
+- Required `CashFlowsStatementDataModel` public constructor parameter names to match `ACCOUNTING_CASH_FLOWS_STATEMENT` column names exactly.
+- Added ordered column binding and a data model member-name quality gate to the machine-readable contract.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added the cash-flow report-specific persistence contract for `ACCOUNTING_CASH_FLOWS_STATEMENT`.
+- Captured DB column shape, fixed value mapping, `SEQ_RPT` key allocation, JSON artifact provider, and MSSQL bulk insert provider.
+- Bound the machine-readable YAML to `narratives/accounting-cash-flows-persistence.md`.
 
 ## accounting.excel_normalization.preprocessor
 
@@ -85,12 +175,16 @@ Change type: initial contract baseline.
 ## Related Contract Governance Documents
 
 - `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/test-plan.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/test-plan.md` - 1.3.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/implementation-review.md` - 1.1.0, implemented, 2026-04-23.
-- `narratives/accounting-cash-flows.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.2.0, implemented, 2026-04-23.
+- `narratives/accounting-cash-flows.md` - 3.1.0, implemented, 2026-04-23.
+- `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
+- `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
-- `narratives/accounting-test-db.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.

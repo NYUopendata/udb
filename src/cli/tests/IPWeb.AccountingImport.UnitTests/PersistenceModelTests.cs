@@ -1,0 +1,222 @@
+using IPWeb.AccountingImport.Cli.Accounting;
+using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+using IPWeb.AccountingImport.Contracts.Accounting;
+
+namespace IPWeb.AccountingImport.UnitTests;
+
+public sealed class PersistenceModelTests
+{
+    [Fact]
+    public void Cash_flows_data_model_member_names_match_database_columns()
+    {
+        var parameters = typeof(CashFlowsStatementDataModel)
+            .GetConstructors()
+            .Single()
+            .GetParameters()
+            .Select(static parameter => parameter.Name!)
+            .ToArray();
+
+        Assert.Equal(
+        [
+            "CASH_FLOWS_KEY",
+            "CASH_FLOWS_SERIAL_KEY",
+            "YEAR",
+            "YEAR_TYPE",
+            "DATA_SOURCE",
+            "UNIVERSITY_KEY",
+            "AVAILABLE_FUNDS",
+            "BUSINESS",
+            "INVESTMENT",
+            "FINANCING",
+            "REMITTANCE_SPREAD",
+            "TOTAL",
+            "HAVE_DATA",
+            "ACTIVE",
+            "TRX_DATE",
+            "TRX_USER_KEY",
+            "TRX_USER_SERIAL_KEY",
+        ], parameters);
+    }
+
+    [Fact]
+    public void Cash_flows_data_table_uses_database_column_shape()
+    {
+        var row = new CashFlowsStatementDataModel(
+            CASH_FLOWS_KEY: "1",
+            CASH_FLOWS_SERIAL_KEY: 1,
+            YEAR: 113,
+            YEAR_TYPE: "SY",
+            DATA_SOURCE: "ACCOUNTING",
+            UNIVERSITY_KEY: "UT-0001",
+            AVAILABLE_FUNDS: 10,
+            BUSINESS: 20,
+            INVESTMENT: 30,
+            FINANCING: 40,
+            REMITTANCE_SPREAD: 50,
+            TOTAL: 150,
+            HAVE_DATA: "Y",
+            ACTIVE: "N",
+            TRX_DATE: new DateTime(2026, 4, 23, 12, 0, 0),
+            TRX_USER_KEY: "Robot",
+            TRX_USER_SERIAL_KEY: 1);
+
+        var table = CashFlowsStatementDataTable.Create([row]);
+
+        Assert.Equal("dbo.ACCOUNTING_CASH_FLOWS_STATEMENT", table.TableName);
+        Assert.Equal(
+        [
+            "CASH_FLOWS_KEY",
+            "CASH_FLOWS_SERIAL_KEY",
+            "YEAR",
+            "YEAR_TYPE",
+            "DATA_SOURCE",
+            "UNIVERSITY_KEY",
+            "AVAILABLE_FUNDS",
+            "BUSINESS",
+            "INVESTMENT",
+            "FINANCING",
+            "REMITTANCE_SPREAD",
+            "TOTAL",
+            "HAVE_DATA",
+            "ACTIVE",
+            "TRX_DATE",
+            "TRX_USER_KEY",
+            "TRX_USER_SERIAL_KEY",
+        ], table.Columns.Cast<System.Data.DataColumn>().Select(static column => column.ColumnName));
+        Assert.Single(table.Rows);
+        Assert.Equal("UT-0001", table.Rows[0]["UNIVERSITY_KEY"]);
+    }
+
+    [Fact]
+    public void Commit_stage_delegates_to_persistence_port()
+    {
+        var persistence = new RecordingPersistence();
+        var stage = new CommitStage(persistence);
+        var plan = new CashFlowsWritePlan(
+            "ACCOUNTING_CASH_FLOWS_STATEMENT",
+            DryRun: true,
+            "Passthrough",
+            []);
+        var request = new ImportRequest(
+            "input.xlsx",
+            "財2-1",
+            DryRun: true,
+            OutputFormat: "json",
+            SourceManifestPath: null,
+            Target: ReportPersistenceTarget.Json,
+            OutputPath: "out.json");
+
+        var result = stage.Execute(new CashFlowsCommitInput(plan, request));
+
+        Assert.Same(plan, persistence.LastWritePlan);
+        Assert.Same(request, persistence.LastRequest);
+        Assert.Equal("test", result.Persistence.Provider);
+    }
+
+    [Fact]
+    public void Sql_persistence_allocates_keys_bulk_inserts_and_commits()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlCashFlowsPersistence(
+            new RecordingDbContextFactory(context),
+            new StaticSysSequenceService(["000000000001"]),
+            () => new DateTime(2026, 4, 23, 12, 0, 0));
+        var plan = new CashFlowsWritePlan(
+            "ACCOUNTING_CASH_FLOWS_STATEMENT",
+            DryRun: true,
+            "Passthrough",
+            [
+                new CashFlowsWritePlanRow(
+                    TemporaryCashFlowsKey: "DRYRUN-CASH-FLOWS-000001",
+                    CashFlowsSerialKey: 1,
+                    Year: 113,
+                    YearType: "SY",
+                    DataSource: "ACCOUNTING",
+                    UniversityKey: "UT-0001",
+                    AvailableFunds: 10,
+                    Business: 20,
+                    Investment: 30,
+                    Financing: 40,
+                    RemittanceSpread: 50,
+                    Total: 150,
+                    HaveData: "Y",
+                    Active: "N",
+                    TransactionUserKey: "Robot",
+                    TransactionUserSerialKey: 1),
+            ]);
+        var request = new ImportRequest(
+            "input.xlsx",
+            "財2-1",
+            DryRun: false,
+            OutputFormat: "json",
+            SourceManifestPath: null,
+            Target: ReportPersistenceTarget.Mssql,
+            OutputPath: null);
+
+        var result = persistence.Commit(plan, request);
+
+        Assert.Equal("mssql", result.Provider);
+        Assert.True(result.HasDatabaseSideEffects);
+        Assert.True(context.Committed);
+        Assert.NotNull(context.LastBulkTable);
+        Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["CASH_FLOWS_KEY"]);
+        Assert.Equal(new DateTime(2026, 4, 23, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+    }
+
+    [Fact]
+    public void Legacy_sys_sequence_key_formatter_matches_import_excel_hex_key_shape()
+    {
+        Assert.Equal("000000000001", LegacySysSequenceKey.Format(1));
+        Assert.Equal("00000000000A", LegacySysSequenceKey.Format(10));
+    }
+
+    private sealed class RecordingPersistence : ICashFlowsPersistence
+    {
+        public CashFlowsWritePlan? LastWritePlan { get; private set; }
+
+        public ImportRequest? LastRequest { get; private set; }
+
+        public CashFlowsPersistenceResult Commit(CashFlowsWritePlan writePlan, ImportRequest request)
+        {
+            LastWritePlan = writePlan;
+            LastRequest = request;
+            return new CashFlowsPersistenceResult("test", writePlan.TableName, 0, 0, null, false);
+        }
+    }
+
+    private sealed class RecordingDbContextFactory(RecordingDbContext context) : IAccountingDbContextFactory
+    {
+        public IAccountingDbContext Create() => context;
+    }
+
+    private sealed class RecordingDbContext : IAccountingDbContext
+    {
+        public System.Data.IDbConnection Connection => throw new NotSupportedException();
+
+        public System.Data.IDbTransaction Transaction => throw new NotSupportedException();
+
+        public System.Data.DataTable? LastBulkTable { get; private set; }
+
+        public bool Committed { get; private set; }
+
+        public void BulkInsert(System.Data.DataTable table)
+        {
+            LastBulkTable = table;
+        }
+
+        public void Commit()
+        {
+            Committed = true;
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+
+    private sealed class StaticSysSequenceService(IReadOnlyList<string> keys) : ISysSequenceService
+    {
+        public string[] GetsysKey(IAccountingDbContext context, string seqId, int count) => keys.ToArray();
+    }
+}

@@ -2,6 +2,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Cli.Configuration;
+using IPWeb.AccountingImport.Cli.Infrastructure.Database;
+using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
@@ -19,7 +21,7 @@ public static class CashFlowsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import cash-flows import --file <xlsx> [--sheet 財2-1] [--dry-run] [--format json] [--manifest <manifest.json>] [--university-lookup passthrough|dapper]");
+            output.WriteLine("Usage: ipweb-import cash-flows import --file <xlsx> [--sheet 財2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--manifest <manifest.json>] [--university-lookup legacy|dapper]");
             return 0;
         }
 
@@ -39,43 +41,120 @@ public static class CashFlowsCommand
         var format = values.GetValueOrDefault("--format", "json");
         if (!string.Equals(format, "json", StringComparison.OrdinalIgnoreCase))
         {
-            error.WriteLine("Only --format json is supported by the prototype.");
+            error.WriteLine("Only --format json is supported.");
             return 64;
+        }
+
+        if (!TryParseTarget(values, out var target, out var targetIssue))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(targetIssue), JsonOptions));
+            return 2;
+        }
+
+        if (target == ReportPersistenceTarget.Json && string.IsNullOrWhiteSpace(values.GetValueOrDefault("--output")))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new(
+                "MissingOutputPath",
+                "--output is required when --target json is used.",
+                null,
+                null)), JsonOptions));
+            return 2;
         }
 
         var request = new ImportRequest(
             FilePath: filePath,
             SheetName: values.GetValueOrDefault("--sheet"),
-            DryRun: true,
+            DryRun: target == ReportPersistenceTarget.Json,
             OutputFormat: "json",
-            SourceManifestPath: values.GetValueOrDefault("--manifest"));
+            SourceManifestPath: values.GetValueOrDefault("--manifest"),
+            Target: target,
+            OutputPath: values.GetValueOrDefault("--output"));
 
-        if (!TryCreateUniversityResolver(values.GetValueOrDefault("--university-lookup", "passthrough"), out var resolver, out var lookupIssue))
+        if (!TryCreateUniversityResolver(values.GetValueOrDefault("--university-lookup", "legacy"), out var resolver, out var lookupIssue))
         {
             var failedOutcome = FailedOutcome(lookupIssue);
             output.WriteLine(JsonSerializer.Serialize(failedOutcome, JsonOptions));
             return 2;
         }
 
-        var importer = CashFlowsImporter.CreateDefault(resolver);
+        if (!TryCreatePersistence(target, out var persistence, out var persistenceIssue))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(persistenceIssue), JsonOptions));
+            return 2;
+        }
+
+        var importer = CashFlowsImporter.CreateDefault(persistence, resolver);
         var outcome = importer.Import(request);
         output.WriteLine(JsonSerializer.Serialize(outcome, JsonOptions));
         return outcome.Success ? 0 : 2;
     }
 
-    private static bool TryCreateUniversityResolver(string? lookupMode, out IUniversityKeyResolver resolver, out ValidationIssue issue)
+    private static bool TryParseTarget(
+        IReadOnlyDictionary<string, string?> values,
+        out ReportPersistenceTarget target,
+        out ValidationIssue issue)
     {
-        var mode = lookupMode ?? "passthrough";
-        if (string.Equals(mode, "passthrough", StringComparison.OrdinalIgnoreCase))
+        var rawTarget = values.GetValueOrDefault("--target");
+        if (string.IsNullOrWhiteSpace(rawTarget))
         {
-            resolver = new PassthroughUniversityKeyResolver();
+            target = ReportPersistenceTarget.Json;
             issue = default!;
             return true;
         }
 
-        if (!string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(rawTarget, "json", StringComparison.OrdinalIgnoreCase))
         {
-            resolver = new PassthroughUniversityKeyResolver();
+            target = ReportPersistenceTarget.Json;
+            issue = default!;
+            return true;
+        }
+
+        if (string.Equals(rawTarget, "mssql", StringComparison.OrdinalIgnoreCase))
+        {
+            target = ReportPersistenceTarget.Mssql;
+            issue = default!;
+            return true;
+        }
+
+        target = ReportPersistenceTarget.Json;
+        issue = new("InvalidPersistenceTarget", $"Unsupported persistence target '{rawTarget}'.", null, null);
+        return false;
+    }
+
+    private static bool TryCreatePersistence(
+        ReportPersistenceTarget target,
+        out ICashFlowsPersistence persistence,
+        out ValidationIssue issue)
+    {
+        if (target == ReportPersistenceTarget.Json)
+        {
+            persistence = new JsonCashFlowsPersistence();
+            issue = default!;
+            return true;
+        }
+
+        var connectionString = CliSettings.LoadDefault().GetConnectionString("Opendata");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            persistence = new JsonCashFlowsPersistence();
+            issue = new("PersistenceUnavailable", "ConnectionStrings:Opendata is required when --target mssql is used.", null, null);
+            return false;
+        }
+
+        persistence = new SqlCashFlowsPersistence(
+            new SqlAccountingDbContextFactory(connectionString),
+            new DapperSysSequenceService());
+        issue = default!;
+        return true;
+    }
+
+    private static bool TryCreateUniversityResolver(string? lookupMode, out IUniversityKeyResolver resolver, out ValidationIssue issue)
+    {
+        var mode = lookupMode ?? "legacy";
+        if (!string.Equals(mode, "legacy", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase))
+        {
+            resolver = default!;
             issue = new("InvalidUniversityLookupMode", $"Unsupported university lookup mode '{mode}'.", null, null);
             return false;
         }
@@ -83,21 +162,23 @@ public static class CashFlowsCommand
         var connectionString = CliSettings.LoadDefault().GetConnectionString("Opendata");
         if (string.IsNullOrWhiteSpace(connectionString))
         {
-            resolver = new PassthroughUniversityKeyResolver();
-            issue = new("UniversityLookupUnavailable", "ConnectionStrings:Opendata is required when --university-lookup dapper is used.", null, null);
+            resolver = default!;
+            issue = new("UniversityLookupUnavailable", "ConnectionStrings:Opendata is required for legacy university lookup.", null, null);
             return false;
         }
 
         try
         {
             var query = new DapperUniversityQueryService(new SqlConnectionFactory(connectionString));
-            resolver = new DapperUniversityKeyResolver(query.ListUniversities());
+            resolver = new LegacyUniversityKeyResolver(
+                query,
+                string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
             issue = default!;
             return true;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            resolver = new PassthroughUniversityKeyResolver();
+            resolver = default!;
             issue = new("UniversityLookupUnavailable", ex.Message, null, null);
             return false;
         }
@@ -111,7 +192,7 @@ public static class CashFlowsCommand
             PreparedRowCount: 0,
             StageTraces: [],
             Issues: [issue],
-            WritePlan: null);
+            Persistence: null);
 
     private static Dictionary<string, string?> ParseOptions(string[] args)
     {

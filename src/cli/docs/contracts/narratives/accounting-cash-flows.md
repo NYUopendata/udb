@@ -1,13 +1,21 @@
 # Contract Narrative: ACCOUNTING_CASH_FLOWS_STATEMENT
 
 Document metadata:
-- Version: 2.0.0
+- Version: 3.1.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 3.1.0 / 2026-04-23: Corrected legacy equivalence for SysSequence key generation, university lookup, QueryService SQL, YEAR_TYPE fallback, and DATA_SOURCE fallback.
+  - 3.0.0 / 2026-04-23: Added provider-selected persistence target, JSON artifact output, and MSSQL commit contract bindings.
   - 2.0.0 / 2026-04-23: Added semantic bindings for the structured YAML contract and moved human-readable contract meaning out of YAML.
   - 1.1.0 / 2026-04-23: Added optional read-only university lookup and preprocessing clarifications.
   - 1.0.0 / 2026-04-23: Established the initial narrative for the cash-flow dry-run import contract.
+
+## Version 3.1.0
+The import flow now treats legacy equivalence as the acceptance source for persisted values. Dry-run can still read the database and must use the legacy university-key lookup semantics. `YEAR_TYPE` and `DATA_SOURCE` are file-name based and fall back to `N/A` when legacy tokens are absent. Dapper is allowed as the query tool, but it must preserve the legacy SQL predicate.
+
+## Version 3.0.0
+The import flow now commits through a persistence provider. The default provider remains JSON, but JSON output is an artifact path rather than the full write plan on stdout. MSSQL is an explicit provider and is the only path with database side effects.
 
 ## Version 2.0.0
 `accounting-cash-flows.contract.yaml` is now a machine contract. It stores identifiers, operators, references, artifact types, command tokens, and allowed values only. Human-readable rationale and interpretation live in this narrative.
@@ -24,6 +32,8 @@ The initial scope was a deterministic dry-run write plan for `ACCOUNTING_CASH_FL
 - `ACCOUNTING_CASH_FLOWS_STATEMENT` is the target table represented by the dry-run write plan.
 - `dry_run_write_plan` means the CLI projects rows that would be written but does not persist them.
 - `dry_run_only` excludes sequence allocation and formal database side effects from this contract version.
+- `persistence_summary` means stdout reports the result of the selected persistence provider, not the full write plan payload.
+- `provider_selected` means commit behavior is selected by `--target` and implemented by a persistence adapter.
 
 ## Preprocessing Bindings
 - `accounting.excel_normalization.preprocessor` is the upstream contract that converts source workbooks into normalized acceptance workbooks.
@@ -33,13 +43,20 @@ The initial scope was a deterministic dry-run write plan for `ACCOUNTING_CASH_FL
 - `metadata_sections_excluded` removes definition, note, and source sections from normalized data.
 - `column_count_mismatch_blocks_artifacts` means a failed mapping must not leave partial workbook, manifest, or validation artifacts.
 
+## Persistence Bindings
+- `accounting.report_persistence.port` is the provider abstraction used by the Commit stage.
+- `accounting.cash_flows_statement.persistence` is the report-specific adapter contract for `ACCOUNTING_CASH_FLOWS_STATEMENT`.
+- `--target json` is the default and requires `--output`; it writes a JSON artifact and has no database side effects.
+- `--target mssql` uses `ConnectionStrings:Opendata`, legacy SysSequence key allocation, transaction, and bulk insert.
+- `--dry-run` is retained as an alias for the JSON target.
+
 ## Rule Bindings
-- `establishment_type`, `file_name`, and `header_wording` are the ordered sources for resolving `YEAR_TYPE`.
-- `data_source.resolver = file_name` maps file naming to the import data source, with `ACCOUNTING` as the default.
-- `university_key.default_mode = passthrough` keeps prototype behavior independent from database lookup.
-- `university_key.optional_mode = dapper` enables read-only lookup through the CLI query adapter.
+- `file_name` is the only source for resolving `YEAR_TYPE`; unmatched file names produce `N/A`.
+- `data_source.resolver = file_name` maps file naming to the import data source; unmatched file names produce `N/A`.
+- `university_key.default_mode = legacy` uses the `Public.GetUniversityKey` SQL semantics through a read-only Dapper QueryService.
+- `university_key.optional_mode = dapper` is an implementation tool choice, not permission to change SQL predicates.
 - `UniversityLookupUnavailable` is emitted when Dapper lookup is requested but its required connection source is not available.
-- `UniversityLookupNotFound` is emitted when no current non-old university record maps the input university id.
+- A missing university record maps to an empty key, matching legacy `Public.GetUniversityKey`.
 - `thousands_separator`, `decimal_point`, `leading_sign`, and `parentheses_negative` are the accepted amount-token classes.
 
 ## Quality Bindings

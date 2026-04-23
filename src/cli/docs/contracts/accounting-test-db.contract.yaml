@@ -4,11 +4,21 @@ kind: docker_database_bootstrap_contract
 display_key: accounting_test_db_bootstrap
 metadata:
   created_date: "2026-04-23"
-  version: "1.0.0"
+  version: "1.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtest_dbbootstrap
   changelog:
+    - version: "1.2.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: legacy_sys_seq_table
+      binding_ref: narratives/accounting-test-db.md#version-120
+    - version: "1.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: persistence_sequence_verification
+      binding_ref: narratives/accounting-test-db.md#version-110
     - version: "1.0.0"
       date: "2026-04-23"
       category: initial
@@ -86,11 +96,16 @@ queryservice_schema:
   source_ref: src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
   tables:
     - SYS_B_UNIVERSITY
-    - SSYS_COMBOBOX_LIST
-    - OPENDATA_B_SBRD_UNIVERSITY_MTL
-  output_dto: src/cli/src/IPWeb.AccountingImport.Cli/Queries/UniversityDto.cs
+  output_dto: src/cli/src/IPWeb.AccountingImport.Cli/Queries/UniversityKeyDto.cs
 accounting_schema:
   empty_after_init: true
+  sequence_tables:
+    SYS_SEQ:
+      id_column: ID
+      value_column: NOW_VALUE
+      rows:
+        - id: SEQ_RPT
+          now_value: 0
   source_refs:
     - ImportExcel/OpenData/Financial
     - ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Commands/ImportAccountingBalanceOfPaymentsHandler.cs
@@ -123,6 +138,18 @@ verification:
       operator: greater_than
       right_value: 0
     accounting_tables:
+      operator: row_count_equals
+      right_value: 0
+    sequence_tables:
+      operator: exists_all
+      left_ref:
+        - accounting_schema.sequence_tables
+  persistence_smoke:
+    provider: mssql
+    table: ACCOUNTING_CASH_FLOWS_STATEMENT
+    key_service: SYS_SEQ.SEQ_RPT
+    transaction: required
+    rollback:
       operator: row_count_equals
       right_value: 0
   cli_smoke:

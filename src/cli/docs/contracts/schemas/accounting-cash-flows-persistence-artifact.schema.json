@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.accounting.cash-flows.persistence-artifact.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "persistence", "writePlan"],
+  "properties": {
+    "schema": { "const": "ipweb.accounting.cash-flows.persistence-artifact.v1" },
+    "persistence": { "$ref": "#/$defs/persistenceResult" },
+    "writePlan": { "$ref": "#/$defs/writePlan" }
+  },
+  "$defs": {
+    "persistenceResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "tableName",
+        "preparedRowCount",
+        "committedRowCount",
+        "artifactPath",
+        "hasDatabaseSideEffects"
+      ],
+      "properties": {
+        "provider": { "const": "json" },
+        "tableName": { "const": "ACCOUNTING_CASH_FLOWS_STATEMENT" },
+        "preparedRowCount": { "type": "integer", "minimum": 0 },
+        "committedRowCount": { "type": "integer", "minimum": 0 },
+        "artifactPath": { "type": "string" },
+        "hasDatabaseSideEffects": { "const": false }
+      }
+    },
+    "writePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tableName", "dryRun", "universityResolutionMode", "rows"],
+      "properties": {
+        "tableName": { "const": "ACCOUNTING_CASH_FLOWS_STATEMENT" },
+        "dryRun": { "type": "boolean" },
+        "universityResolutionMode": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/writePlanRow" }
+        }
+      }
+    },
+    "writePlanRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temporaryCashFlowsKey",
+        "cashFlowsSerialKey",
+        "year",
+        "yearType",
+        "dataSource",
+        "universityKey",
+        "availableFunds",
+        "business",
+        "investment",
+        "financing",
+        "remittanceSpread",
+        "total",
+        "haveData",
+        "active",
+        "transactionUserKey",
+        "transactionUserSerialKey"
+      ],
+      "properties": {
+        "temporaryCashFlowsKey": { "type": "string" },
+        "cashFlowsSerialKey": { "type": "integer" },
+        "year": { "type": "integer" },
+        "yearType": { "type": "string" },
+        "dataSource": { "type": "string" },
+        "universityKey": { "type": "string" },
+        "availableFunds": { "type": "number" },
+        "business": { "type": "number" },
+        "investment": { "type": "number" },
+        "financing": { "type": "number" },
+        "remittanceSpread": { "type": "number" },
+        "total": { "type": "number" },
+        "haveData": { "const": "Y" },
+        "active": { "const": "N" },
+        "transactionUserKey": { "const": "Robot" },
+        "transactionUserSerialKey": { "const": 1 }
+      }
+    }
+  }
+}

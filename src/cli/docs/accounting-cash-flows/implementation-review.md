@@ -1,10 +1,11 @@
 # Implementation Review
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.2.0 / 2026-04-23: Added legacy equivalence correction review for SysSequence, lookup, YEAR_TYPE, and DATA_SOURCE.
   - 1.1.0 / 2026-04-23: Added reviews for the generic preprocessor contract, sourceHeaders contract, shared domain extraction, and optional lookup flow.
   - 1.0.0 / 2026-04-23: Established the initial cash-flow implementation review record.
 
@@ -42,8 +43,13 @@ Document metadata:
 
 ## Review 6: Shared Domain And Optional Lookup
 - 通過：新增 `IP.Report.Domain` 承接 cash-flow 基礎共用 value object，domain 不依賴 QueryService、Dapper 或 DB。
-- 通過：CLI `Queries` 以 Dapper read-only DTO 載入 university lookup，`--university-lookup dapper` 為 opt-in，預設 passthrough 行為不變。
-- 通過：缺 `ConnectionStrings:Opendata` 或查無 current non-old university 時回 deterministic issue，且不產 write plan。
+- superseded：CLI `Queries` 仍以 Dapper read-only DTO 讀取 university lookup，但 SQL predicate 必須等價於 legacy `Public.GetUniversityKey`。
+- superseded：缺 `ConnectionStrings:Opendata` 時回 deterministic issue；查無學校時回 empty key，等價於 legacy。
+
+## Review 7: Legacy Equivalence Correction
+- 通過：`CASH_FLOWS_KEY` 經 `ISysSequenceService` 取得，格式為 12 碼 uppercase hex。
+- 通過：`YEAR_TYPE` 僅依 legacy file name 判斷，未命中回 `N/A`。
+- 通過：`DATA_SOURCE` 僅依 legacy source tokens 判斷，未命中回 `N/A`。
 
 ## Verification
 - `dotnet build src/cli/IPWeb.AccountingImport.slnx`

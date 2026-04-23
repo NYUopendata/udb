@@ -8,7 +8,16 @@ public sealed record ImportRequest(
     string? SheetName,
     bool DryRun,
     string OutputFormat,
-    string? SourceManifestPath);
+    string? SourceManifestPath,
+    ReportPersistenceTarget Target = ReportPersistenceTarget.Json,
+    string? OutputPath = null);
+
+[DataContract("accounting.report_persistence.target")]
+public enum ReportPersistenceTarget
+{
+    Json,
+    Mssql,
+}
 
 [DataContract("accounting.cash_flows.source_workbook")]
 public sealed record SourceWorkbook(
@@ -89,9 +98,29 @@ public sealed record CashFlowsWritePlanRow(
     string TransactionUserKey,
     int TransactionUserSerialKey);
 
+[DataContract("accounting.cash_flows.commit_input")]
+public sealed record CashFlowsCommitInput(
+    CashFlowsWritePlan WritePlan,
+    ImportRequest Request);
+
 [DataContract("accounting.cash_flows.commit_result")]
 public sealed record CommitResult(
-    bool DryRun,
+    CashFlowsPersistenceResult Persistence,
+    CashFlowsWritePlan WritePlan);
+
+[DataContract("accounting.cash_flows.persistence_result")]
+public sealed record CashFlowsPersistenceResult(
+    string Provider,
+    string TableName,
+    int PreparedRowCount,
+    int CommittedRowCount,
+    string? ArtifactPath,
+    bool HasDatabaseSideEffects);
+
+[DataContract("accounting.cash_flows.json_artifact")]
+public sealed record CashFlowsJsonArtifact(
+    string Schema,
+    CashFlowsPersistenceResult Persistence,
     CashFlowsWritePlan WritePlan);
 
 [DataContract("accounting.cash_flows.import_outcome")]
@@ -102,7 +131,12 @@ public sealed record ImportOutcome(
     int PreparedRowCount,
     IReadOnlyList<StageTrace> StageTraces,
     IReadOnlyList<ValidationIssue> Issues,
-    CashFlowsWritePlan? WritePlan);
+    CashFlowsPersistenceResult? Persistence);
+
+public interface ICashFlowsPersistence
+{
+    CashFlowsPersistenceResult Commit(CashFlowsWritePlan writePlan, ImportRequest request);
+}
 
 [DataContract("accounting.cash_flows.stage_trace")]
 public sealed record StageTrace(

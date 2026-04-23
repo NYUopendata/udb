@@ -14,12 +14,15 @@ public sealed class CashFlowsPipelineIntegrationTests
             ["113", "私立", "一般大學", "1", "測試大學", "1,000", "200", "50", "30", "5", "285"],
         ]);
 
-        var outcome = CashFlowsImporter.CreateDefault().Import(new ImportRequest(path, "財2-1", true, "json", null));
+        var persistence = new RecordingCashFlowsPersistence();
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+            .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.True(outcome.Success);
         Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"], outcome.StageTraces.Select(trace => trace.Stage));
-        Assert.True(outcome.WritePlan!.DryRun);
-        Assert.Single(outcome.WritePlan.Rows);
+        Assert.True(persistence.LastWritePlan!.DryRun);
+        Assert.Single(persistence.LastWritePlan.Rows);
+        Assert.Equal("json", outcome.Persistence!.Provider);
     }
 
     [Fact]
@@ -31,14 +34,16 @@ public sealed class CashFlowsPipelineIntegrationTests
             ["113", "私立", "一般大學", "1", "測試大學", "not-a-number", "200", "50", "30", "5", "285"],
         ]);
 
-        var outcome = CashFlowsImporter.CreateDefault().Import(new ImportRequest(path, "財2-1", true, "json", null));
+        var persistence = new RecordingCashFlowsPersistence();
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+            .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.False(outcome.Success);
         Assert.Equal(1, outcome.SourceRowCount);
         Assert.Contains(outcome.Issues, issue => issue.Code == "InvalidAmount");
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "Commit");
-        Assert.Null(outcome.WritePlan);
+        Assert.Null(outcome.Persistence);
     }
 
     [Fact]
@@ -47,10 +52,36 @@ public sealed class CashFlowsPipelineIntegrationTests
         var path = Path.Combine(Path.GetTempPath(), $"not-xlsx-{Guid.NewGuid():N}.xlsx");
         File.WriteAllText(path, "not an xlsx");
 
-        var outcome = CashFlowsImporter.CreateDefault().Import(new ImportRequest(path, "財2-1", true, "json", null));
+        var persistence = new RecordingCashFlowsPersistence();
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+            .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "UnexpectedImportError");
-        Assert.Null(outcome.WritePlan);
+        Assert.Null(outcome.Persistence);
+    }
+
+    private sealed class RecordingCashFlowsPersistence : ICashFlowsPersistence
+    {
+        public CashFlowsWritePlan? LastWritePlan { get; private set; }
+
+        public CashFlowsPersistenceResult Commit(CashFlowsWritePlan writePlan, ImportRequest request)
+        {
+            LastWritePlan = writePlan;
+            return new CashFlowsPersistenceResult(
+                "json",
+                writePlan.TableName,
+                writePlan.Rows.Count,
+                writePlan.Rows.Count,
+                request.OutputPath,
+                false);
+        }
+    }
+
+    private sealed class EchoUniversityKeyResolver : IUniversityKeyResolver
+    {
+        public string Mode => "Test";
+
+        public string Resolve(string universityId, int sourceRowNumber) => universityId;
     }
 }

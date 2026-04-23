@@ -1,14 +1,26 @@
 # Accounting Test DB Narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.2.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-test-db.contract.yaml`
+- Changelog:
+  - 1.2.0 / 2026-04-23: Replaced local SQL Server sequence binding with legacy `SYS_SEQ` table semantics.
+  - 1.1.0 / 2026-04-23: Added local key source for persistence integration.
+  - 1.0.0 / 2026-04-23: Added Docker MSSQL accounting import bootstrap.
 
 ## Version 1.0.0
 
 建立 CLI accounting import 的本機 SQL Server 測試資料庫契約。這份 Markdown 承擔說明責任；YAML 只保留工具可解析的 runtime、seed、schema 與 verification 資料。
+
+## Version 1.1.0
+
+新增 persistence integration 所需的 `SEQ_RPT` local sequence/stub 與 verification binding。這只服務 CLI 本機整合測試；正式環境仍可用同一 key allocator interface 替換成 legacy SysSeq。
+
+## Version 1.2.0
+
+本機測試資料庫的 key source 改為 `SYS_SEQ` table，並 seed `ID = SEQ_RPT`、`NOW_VALUE = 0`。這讓 Docker acceptance 使用與 ImportExcel `SysSequenceService` 相同的資料來源與 12 碼 hex key 行為。
 
 ## Runtime Bindings
 
@@ -24,8 +36,12 @@ Document metadata:
 
 QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要的三張表。報表 schema 以 ImportExcel 財務匯入的 direct INSERT、DataTable bulk insert、BalanceOfPayments handler，以及 CLI normalization config 所列 target tables 為來源。
 
-報表資料表初始化後必須為空，避免假資料污染後續整合測試的寫入行為；目前只 seed QueryService 會讀取的學校基本資料、combo list 與 current state。
+報表資料表初始化後必須為空，避免假資料污染後續整合測試的寫入行為；目前 seed QueryService legacy lookup 會讀取的學校基本資料，combo list 與 current state 則保留給其他查詢測試使用。
+
+`SYS_SEQ` / `SEQ_RPT` 是 cash-flow MSSQL persistence smoke test 的本機 key source。初始化清空報表資料時也要重置 `NOW_VALUE`，讓測試資料可重跑且 deterministic。
 
 ## Verification Bindings
 
-初始化最後執行 SQL verification：檢查必要資料表存在、QueryService join 可取得 current non-old university rows、所有 accounting report tables row count 為 0。CLI smoke test 使用 `--university-lookup dapper` 驗證 CLI 能透過 `ConnectionStrings:Opendata` 走 Dapper resolver。
+初始化最後執行 SQL verification：檢查必要資料表存在、QueryService legacy lookup 可取得 university rows、所有 accounting report tables row count 為 0。CLI smoke test 使用預設 legacy lookup 驗證 CLI 能透過 `ConnectionStrings:Opendata` 走 Dapper resolver。
+
+Persistence smoke test 會另外驗證 cash-flow table insert 與 rollback 行為：成功路徑應寫入指定 row count，失敗路徑不得留下 partial rows。

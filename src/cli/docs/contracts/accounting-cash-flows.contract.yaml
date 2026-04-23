@@ -4,11 +4,21 @@ kind: cli_import_contract
 display_key: accounting_cash_flows_statement_import
 metadata:
   created_date: "2026-04-23"
-  version: "2.0.0"
+  version: "3.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
   changelog:
+    - version: "3.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: legacy_equivalence_corrections
+      binding_ref: narratives/accounting-cash-flows.md#version-310
+    - version: "3.0.0"
+      date: "2026-04-23"
+      category: breaking_behavior
+      change_set: persistence_target_adapter
+      binding_ref: narratives/accounting-cash-flows.md#version-300
     - version: "2.0.0"
       date: "2026-04-23"
       category: breaking_format
@@ -29,6 +39,7 @@ bindings:
   sections:
     context: narratives/accounting-cash-flows.md#context-bindings
     preprocessing: narratives/accounting-cash-flows.md#preprocessing-bindings
+    persistence: narratives/accounting-cash-flows.md#persistence-bindings
     rules: narratives/accounting-cash-flows.md#rule-bindings
     quality: narratives/accounting-cash-flows.md#quality-bindings
 context:
@@ -40,9 +51,10 @@ context:
   target:
     table: ACCOUNTING_CASH_FLOWS_STATEMENT
 outcome:
-  kind: dry_run_write_plan
+  kind: persistence_summary
   target_ref: context.target.table
-  commit_mode: dry_run_only
+  commit_mode: provider_selected
+  stdout_schema_ref: schemas/accounting-cash-flows-import-summary.schema.json
 command:
   executable: ipweb-import
   verbs:
@@ -66,14 +78,34 @@ command:
       allowed_values:
         - json
       default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values:
+        - json
+        - mssql
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+      schema_ref: schemas/accounting-cash-flows-persistence-artifact.schema.json
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
     university_lookup:
       token: --university-lookup
       required: false
       value_type: enum
       allowed_values:
-        - passthrough
+        - legacy
         - dapper
-      default: passthrough
+      default: legacy
 preprocess:
   contract_ref: accounting.excel_normalization.preprocessor
   tool_id: accounting_normalization_preprocessor
@@ -134,6 +166,22 @@ pipeline:
       implementation_stage: Commit
     - id: project_result
       implementation_stage: ProjectResult
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.cash_flows_statement.persistence
+  default_target: json
+  providers:
+    json:
+      output_required: true
+      artifact_schema_ref: schemas/accounting-cash-flows-persistence-artifact.schema.json
+      database_side_effects: false
+    mssql:
+      connection_string_key: Opendata
+      transaction_required: true
+      bulk_insert: true
+      key_allocator: SEQ_RPT
+      key_service_interface: ISysSequenceService
+      database_side_effects: true
 headers:
   required:
     - field: year
@@ -162,18 +210,33 @@ headers:
 rules:
   year_type:
     resolver_order:
-      - establishment_type
       - file_name
-      - header_wording
+    fallback: N/A
   data_source:
     resolver: file_name
-    default: ACCOUNTING
+    default: N/A
   university_key:
-    default_mode: passthrough
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
     optional_mode: dapper
     connection_string_key: Opendata
     unavailable_failure: UniversityLookupUnavailable
-    not_found_failure: UniversityLookupNotFound
+    not_found_value: ""
+    query_contract:
+      source: SYS_B_UNIVERSITY
+      projection:
+        - UNIVERSITY_KEY
+        - UNIVERSITY_NAME
+      predicate:
+        function: right_pad
+        column: UNIVERSITY_ID
+        left_pad: "00"
+        width: 4
+      excluded_predicates:
+        - ACTIVE
+        - IS_OLD
+        - UNIVERSITY_STATE
   amount_parsing:
     supported_tokens:
       - thousands_separator

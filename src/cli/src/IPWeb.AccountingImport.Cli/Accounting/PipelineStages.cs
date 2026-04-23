@@ -157,10 +157,10 @@ public sealed class PrepareWriteStage : IStage<ShapedCashFlowsBatch, CashFlowsWr
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class CommitStage : IStage<CashFlowsWritePlan, CommitResult>
+public sealed class CommitStage(ICashFlowsPersistence persistence) : IStage<CashFlowsCommitInput, CommitResult>
 {
-    public CommitResult Execute(CashFlowsWritePlan input)
-        => new(DryRun: true, input);
+    public CommitResult Execute(CashFlowsCommitInput input)
+        => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
@@ -171,10 +171,10 @@ public sealed class ProjectResultStage : IStage<ProjectResultInput, ImportOutcom
             Success: true,
             TableName: input.CommitResult.WritePlan.TableName,
             SourceRowCount: input.SourceRowCount,
-            PreparedRowCount: input.CommitResult.WritePlan.Rows.Count,
+            PreparedRowCount: input.CommitResult.Persistence.PreparedRowCount,
             StageTraces: input.StageTraces,
             Issues: [],
-            WritePlan: input.CommitResult.WritePlan);
+            Persistence: input.CommitResult.Persistence);
 }
 
 public sealed record BusinessRulesResult(IReadOnlyList<CashFlowsRow> Rows, string UniversityResolutionMode);

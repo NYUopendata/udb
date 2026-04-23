@@ -23,18 +23,18 @@ public sealed class CashFlowsValueParserTests
     }
 
     [Fact]
-    public void InferYearType_prefers_establishment_type()
+    public void InferYearType_uses_legacy_file_name_only_rules()
     {
         var yearType = CashFlowsValueParser.InferYearType("私立", "會計處公校.xlsx", ["學年度"]);
 
-        Assert.Equal("SY", yearType);
+        Assert.Equal("FY", yearType);
     }
 
     [Fact]
-    public void InferDataSource_defaults_to_accounting_for_this_prototype()
+    public void InferDataSource_unknown_file_name_returns_not_available()
     {
         var dataSource = CashFlowsValueParser.InferDataSource("財2-1.normalized.xlsx");
 
-        Assert.Equal("ACCOUNTING", dataSource);
+        Assert.Equal("N/A", dataSource);
     }
 }

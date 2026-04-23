@@ -12,14 +12,16 @@ public sealed class CashFlowsImporter(
     ProjectResultStage projectResult,
     TrackedPipelineExecutor executor)
 {
-    public static CashFlowsImporter CreateDefault(IUniversityKeyResolver? universityKeyResolver = null)
+    public static CashFlowsImporter CreateDefault(
+        ICashFlowsPersistence persistence,
+        IUniversityKeyResolver universityKeyResolver)
         => new(
             new ReadSourceStage(new OpenXmlWorksheetReader()),
             new ValidateStage(),
-            new ApplyBusinessRulesStage(universityKeyResolver ?? new PassthroughUniversityKeyResolver()),
+            new ApplyBusinessRulesStage(universityKeyResolver),
             new ShapeTargetStage(),
             new PrepareWriteStage(),
-            new CommitStage(),
+            new CommitStage(persistence),
             new ProjectResultStage(),
             new TrackedPipelineExecutor());
 
@@ -74,8 +76,8 @@ public sealed class CashFlowsImporter(
             var commitResult = executor.Run(
                 "Commit",
                 commit,
-                writePlan,
-                static input => input.Rows.Count,
+                new CashFlowsCommitInput(writePlan, request),
+                static input => input.WritePlan.Rows.Count,
                 static output => output.WritePlan.Rows.Count,
                 traces);
 
@@ -98,7 +100,7 @@ public sealed class CashFlowsImporter(
                 PreparedRowCount: 0,
                 StageTraces: traces,
                 Issues: ex.Issues,
-                WritePlan: null);
+                Persistence: null);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
@@ -112,7 +114,7 @@ public sealed class CashFlowsImporter(
                 [
                     new("UnexpectedImportError", ex.Message, null, null),
                 ],
-                WritePlan: null);
+                Persistence: null);
         }
     }
 }
