@@ -43,7 +43,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
 | W1 | `學校清單` | 164 x 6 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
 | W1 | `財2-1` | 139 x 11 | 102 | `accounting-cash-flows-statement` | `FrmAccountingCashFlowsStatement.cs` -> `ACCOUNTING_CASH_FLOWS_STATEMENT` | `NORMALIZATION_READY`, `CLI_DONE` | Keep as baseline for importer/persistence pattern and source-vs-db numeric acceptance. |
-| W1 | `財2-2` | 118 x 8 | 102 | `accounting-tuitions-fees-income` | `FrmAccountingTuitionsFeesIncome.cs` -> `ACCOUNTING_TUITIONS_FEES_INCOME` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and JSON/database writers. |
+| W1 | `財2-2` | 118 x 8 | 102 | `accounting-tuitions-fees-income` | `FrmAccountingTuitionsFeesIncome.cs` -> `ACCOUNTING_TUITIONS_FEES_INCOME` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with report-specific CLI importer, JSON/MSSQL providers, and source-to-MSSQL numeric acceptance. |
 | W1 | `財2-3` | 122 x 8 | 102 | `accounting-balance-sheet` | `FrmAccountingBalanceSheet.cs` -> `ACCOUNTING_BALANCE_SHEET` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and JSON/database writers. |
 | W2 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
 | W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with `財2-4(0130已提供)` because they share the same table/form. |

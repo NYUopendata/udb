@@ -1,3 +1,5 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return CashFlowsCommand.Run(args, Console.Out, Console.Error);
+return args.Length > 0 && args[0] == "tuitions-fees-income"
+    ? TuitionsFeesIncomeCommand.Run(args, Console.Out, Console.Error)
+    : CashFlowsCommand.Run(args, Console.Out, Console.Error);

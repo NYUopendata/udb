@@ -67,7 +67,7 @@ sheets:
     config_id: accounting-tuitions-fees-income
     legacy_form: FrmAccountingTuitionsFeesIncome.cs
     target_table: ACCOUNTING_TUITIONS_FEES_INCOME
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
   - source: W1
     sheet: 財2-3
     physical_rows: 122

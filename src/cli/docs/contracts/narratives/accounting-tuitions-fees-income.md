@@ -2,7 +2,7 @@
 
 Document metadata:
 - Version: 1.0.0
-- Status: approved_for_implementation
+- Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-tuitions-fees-income.contract.yaml`
 - Changelog:
@@ -34,4 +34,3 @@ The import uses the same provider model as cash flow: JSON is the default artifa
 ## Quality Bindings
 
 The first implementation pass must include functional import tests, exact persistence data model shape tests, JSON artifact tests, MSSQL adapter tests, and final source-to-MSSQL acceptance comparing ordered values and numeric sums.
-

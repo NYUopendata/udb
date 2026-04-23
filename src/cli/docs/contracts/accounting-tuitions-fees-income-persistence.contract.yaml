@@ -5,7 +5,7 @@ display_key: accounting_tuitions_fees_income_persistence
 metadata:
   created_date: "2026-04-23"
   version: "1.0.0"
-  status: approved_for_implementation
+  status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtuitions_fees_incomepersistence
   changelog:
@@ -143,4 +143,3 @@ quality_gates:
   - id: mssql_acceptance_numeric_sums_match_source
     assertion: source_numeric_sums_equal_database_numeric_sums
     subject: acceptance.numeric_sum_compare.columns
-

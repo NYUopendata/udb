@@ -2,7 +2,7 @@
 
 Document metadata:
 - Version: 1.0.0
-- Status: approved_for_implementation
+- Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-tuitions-fees-income-persistence.contract.yaml`
 - Changelog:
@@ -25,4 +25,3 @@ The JSON adapter writes a report-specific artifact and has no database side effe
 ## Acceptance Bindings
 
 Final MSSQL acceptance must read the source XLSX directly, derive expected `財2-2` values, query `ACCOUNTING_TUITIONS_FEES_INCOME`, compare ordered row values, compare numeric sums for `TUITION_INCOME`, `TOTAL_INCOME`, `INCOME_PERCENT`, and verify `SYS_SEQ.SEQ_RPT.NOW_VALUE`.
-

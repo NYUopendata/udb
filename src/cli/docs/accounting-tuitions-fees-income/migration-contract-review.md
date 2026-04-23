@@ -1,10 +1,11 @@
 # ACCOUNTING_TUITIONS_FEES_INCOME Migration Contract Review
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.1.0 / 2026-04-23: Marked W1 `財2-2` contract gate implemented after green tests and MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Recorded failure baseline, root cause matrix, contract amendments, versioning, and test design gate for W1 `財2-2`.
 
 ## 1. Failure Baseline
@@ -87,4 +88,3 @@ Required before implementation:
 - No test may assert only file existence without validating schema or business result.
 - No test may combine header validation, value mapping, and DB side effect in one case.
 - Final acceptance must compare numeric sums for `TUITION_INCOME`, `TOTAL_INCOME`, and `INCOME_PERCENT`.
-

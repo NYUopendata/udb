@@ -1,10 +1,11 @@
 # ACCOUNTING_TUITIONS_FEES_INCOME Test Plan
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.1.0 / 2026-04-23: Marked test plan implemented after red-first, green, and real workbook MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Established GWT and AAA cases for W1 `財2-2` migration.
 
 ## GWT Scenarios
@@ -38,4 +39,3 @@ Document metadata:
 - JSON artifact schema id must be stable.
 - MSSQL persistence must allocate keys and bulk insert inside one context transaction.
 - Architecture tests must keep accounting pipeline code independent from infrastructure adapters.
-
