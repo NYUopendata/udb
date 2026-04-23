@@ -1,40 +1,50 @@
 # ACCOUNTING_CASH_FLOWS_STATEMENT Test Plan
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.4.0 / 2026-04-23: Rewrote GWT and AAA entries into business-behavior semantics and moved implementation checks into technical guards.
   - 1.3.0 / 2026-04-23: Added MSSQL acceptance verifier scenario for source XLSX row values and numeric sums.
   - 1.2.0 / 2026-04-23: Updated lookup, sequence, YEAR_TYPE, and DATA_SOURCE cases to legacy equivalence behavior.
   - 1.1.0 / 2026-04-23: Added config-driven preprocessor scenarios, Dapper lookup scenarios, shared domain value-object checks, and DTO resolver coverage.
   - 1.0.0 / 2026-04-23: Established the initial cash-flow import test plan.
 
 ## GWT Scenarios
-- Given 財2-1 source workbook and a matching normalization config, when Python preprocessor runs, then source hash remains unchanged and normalized workbook contains the configured header row plus data rows only.
-- Given a matched sheet data row whose column count differs from the configured header count, when Python preprocessor runs, then that mapping fails and no acceptance artifacts are created for it.
-- Given normalized 財2-1 workbook, when CLI imports with dry-run, then output contains write plan rows for `ACCOUNTING_CASH_FLOWS_STATEMENT`.
-- Given legacy single-row headers, when CLI imports, then alias mapping still produces equivalent write plan fields.
-- Given a missing required header, when CLI imports, then validation fails before PrepareWrite and Commit.
-- Given an invalid amount or year, when CLI imports, then business-rule stage fails and no write plan is produced.
-- Given legacy university lookup without `ConnectionStrings:Opendata`, when CLI imports, then it returns `UniversityLookupUnavailable` and no write plan is produced.
-- Given Dapper QueryService lookup data, when resolver runs, then write plan uses legacy `Public.GetUniversityKey` semantics without active/current/old filters.
-- Given `SEQ_RPT` current value, when SysSequenceService allocates keys, then the write plan commit uses 12-character uppercase hex keys.
-- Given source XLSX and committed MSSQL rows, when Python acceptance verifier runs, then every compared database value and every numeric column sum matches the source-derived expected values.
+- Given a 財2-1 source workbook that matches the approved financial-report format, when the source is normalized, then the original workbook remains unchanged and the normalized result contains only the report header and report data rows.
+- Given a 財2-1 data row that does not match the approved report column shape, when the source is normalized, then that report is rejected and no accepted report artifact is produced.
+- Given an accepted 財2-1 workbook, when the user requests a non-writing import, then the system produces reviewable cash-flow rows without database side effects.
+- Given legacy 財2-1 headers, when the report is imported, then the same business fields are recognized as in the legacy ImportExcel flow.
+- Given a report missing required cash-flow columns, when the report is imported, then the report is rejected before any writeable cash-flow rows are produced.
+- Given a report containing an invalid year or amount, when the report is imported, then the report is rejected before any writeable cash-flow rows are produced.
+- Given school master data cannot be read, when a report is imported, then no school key is silently guessed and no writeable cash-flow rows are produced.
+- Given school master data contains a matching school id, when a report is imported, then the stored school key follows the legacy lookup result.
+- Given accepted rows are committed to the report table, when keys are assigned, then each report row receives the legacy report key shape.
+- Given a source workbook has been committed to the report table, when final acceptance runs, then every compared table value and every numeric column total matches the source-derived business data.
+- Given a user explicitly asks for a dry run, when the same command also asks for database write, then the system rejects the request instead of writing data.
+- Given database persistence fails before commit, when the report import ends, then no successful commit is recorded.
 
 ## AAA Test Cases
-- Arrange workbook with 115-style normalized headers; Act import; Assert row count, year type, data source, amount parsing and dry-run keys.
-- Arrange source workbook plus normalization config; Act preprocess; Assert batch result, manifest `configId`, source hash, data checksum and one output header row.
-- Arrange source workbook with a short data row; Act preprocess; Assert `ColumnCountMismatch` and no artifacts.
-- Arrange workbook with legacy headers; Act import; Assert legacy aliases map to the same target fields.
-- Arrange workbook missing `小計/合計`; Act import; Assert `MissingRequiredHeader`.
-- Arrange workbook with `(1,234.50)`; Act parse amount; Assert decimal is negative.
-- Arrange domain data source/year type/university code value objects; Act infer/normalize; Assert legacy-equivalent values.
-- Arrange Dapper legacy lookup DTOs; Act resolver; Assert found records resolve and missing records return empty key.
-- Arrange SysSequenceService current values; Act allocate; Assert `000000000001` and uppercase hex key shape.
-- Arrange source XLSX, Docker MSSQL seed data, and committed cash-flow rows; Act Python acceptance verifier; Assert row count, ordered cell values, numeric sums, and `SYS_SEQ.NOW_VALUE`.
-- Arrange analyzer sample with mutable DataContract; Act run analyzer; Assert `IPAC002`.
-- Arrange analyzer sample with direct stage Execute call; Act run analyzer; Assert `IPAC013`.
+- Arrange a workbook using the current official 財2-1 header vocabulary; Act import without writing; Assert the accepted row count, year type, source type, school key, and cash-flow amounts match business expectations.
+- Arrange a source workbook and its approved normalization rules; Act normalize; Assert the source remains unchanged, the accepted data checksum is preserved, and only one business header row remains.
+- Arrange a source workbook with a data row that is shorter than the approved report shape; Act normalize; Assert the report is rejected and no accepted artifact is produced.
+- Arrange a workbook using legacy 財2-1 headers; Act import; Assert each legacy header still maps to the equivalent cash-flow business field.
+- Arrange a workbook missing the final cash-flow total column; Act import; Assert the report is rejected as missing required business data.
+- Arrange a workbook amount expressed with legacy accounting parentheses; Act import; Assert the value is treated as a negative cash-flow amount.
+- Arrange report source names, year-type names, and school ids used by legacy imports; Act normalize those values; Assert they match the legacy business codes.
+- Arrange school master data with one matching school and one missing school; Act resolve report rows; Assert the matching row receives the stored school key and the missing row does not invent one.
+- Arrange a report-key sequence with a known starting point; Act assign report keys; Assert the first assigned key matches the legacy key format.
+- Arrange source data and committed table rows for the same 財2-1 report; Act final acceptance; Assert row count, row values, numeric totals, and sequence position match.
+- Arrange a non-writing request that also asks for database write; Act validate command options; Assert the request is rejected before source data is read.
+- Arrange a database persistence failure before commit; Act commit; Assert the database commit boundary is not marked successful.
+- Arrange a mutable contract shape; Act contract governance checks; Assert mutable contract data is rejected.
+- Arrange a direct bypass of the approved pipeline boundary; Act contract governance checks; Assert boundary bypass is rejected.
+
+## Technical Guards
+- `MissingRequiredHeader`, `InvalidAmount`, `InvalidYear`, `UniversityLookupUnavailable`, `DryRunTargetConflict`, and related issue codes are stable machine-readable failure identifiers.
+- `IPAC002` and `IPAC013` are analyzer-level governance diagnostics, not business behavior names.
+- `DataTable`, Dapper SQL shape, and stage names are implementation guards; they must trace back to a GWT or AAA business behavior above.
 
 ## QA Review Notes
 - Known Contract Guardian：header drift 與 mutable contract 是主要風險，已納入 analyzer/unit tests。

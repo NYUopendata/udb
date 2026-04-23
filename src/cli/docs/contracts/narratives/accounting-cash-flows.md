@@ -1,15 +1,19 @@
 # Contract Narrative: ACCOUNTING_CASH_FLOWS_STATEMENT
 
 Document metadata:
-- Version: 3.1.0
+- Version: 3.2.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 3.2.0 / 2026-04-23: Added a dry-run/database-write conflict guard and aligned write-plan dry-run state with selected persistence target.
   - 3.1.0 / 2026-04-23: Corrected legacy equivalence for SysSequence key generation, university lookup, QueryService SQL, YEAR_TYPE fallback, and DATA_SOURCE fallback.
   - 3.0.0 / 2026-04-23: Added provider-selected persistence target, JSON artifact output, and MSSQL commit contract bindings.
   - 2.0.0 / 2026-04-23: Added semantic bindings for the structured YAML contract and moved human-readable contract meaning out of YAML.
   - 1.1.0 / 2026-04-23: Added optional read-only university lookup and preprocessing clarifications.
   - 1.0.0 / 2026-04-23: Established the initial narrative for the cash-flow dry-run import contract.
+
+## Version 3.2.0
+`--dry-run` is a non-writing request. If a user combines it with `--target mssql`, the import must stop with `DryRunTargetConflict` before reading source data or creating a persistence adapter. A write plan's dry-run flag must reflect the selected persistence target instead of being hard-coded.
 
 ## Version 3.1.0
 The import flow now treats legacy equivalence as the acceptance source for persisted values. Dry-run can still read the database and must use the legacy university-key lookup semantics. `YEAR_TYPE` and `DATA_SOURCE` are file-name based and fall back to `N/A` when legacy tokens are absent. Dapper is allowed as the query tool, but it must preserve the legacy SQL predicate.
@@ -49,6 +53,7 @@ The initial scope was a deterministic dry-run write plan for `ACCOUNTING_CASH_FL
 - `--target json` is the default and requires `--output`; it writes a JSON artifact and has no database side effects.
 - `--target mssql` uses `ConnectionStrings:Opendata`, legacy SysSequence key allocation, transaction, and bulk insert.
 - `--dry-run` is retained as an alias for the JSON target.
+- `DryRunTargetConflict` prevents a non-writing request from being combined with an explicit database-writing target.
 
 ## Rule Bindings
 - `file_name` is the only source for resolving `YEAR_TYPE`; unmatched file names produce `N/A`.

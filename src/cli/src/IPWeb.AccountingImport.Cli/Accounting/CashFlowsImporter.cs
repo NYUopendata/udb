@@ -68,8 +68,8 @@ public sealed class CashFlowsImporter(
             var writePlan = executor.Run(
                 "PrepareWrite",
                 prepareWrite,
-                shaped,
-                static input => input.Batch.Rows.Count,
+                new PrepareWriteInput(shaped, request.Target == ReportPersistenceTarget.Json),
+                static input => input.ShapedBatch.Batch.Rows.Count,
                 static output => output.Rows.Count,
                 traces);
 

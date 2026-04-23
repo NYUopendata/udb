@@ -126,11 +126,11 @@ public sealed class ShapeTargetStage : IStage<BusinessRulesResult, ShapedCashFlo
 }
 
 [Stage("PrepareWrite")]
-public sealed class PrepareWriteStage : IStage<ShapedCashFlowsBatch, CashFlowsWritePlan>
+public sealed class PrepareWriteStage : IStage<PrepareWriteInput, CashFlowsWritePlan>
 {
-    public CashFlowsWritePlan Execute(ShapedCashFlowsBatch input)
+    public CashFlowsWritePlan Execute(PrepareWriteInput input)
     {
-        var rows = input.Batch.Rows.Select((row, index) => new CashFlowsWritePlanRow(
+        var rows = input.ShapedBatch.Batch.Rows.Select((row, index) => new CashFlowsWritePlanRow(
             TemporaryCashFlowsKey: $"DRYRUN-CASH-FLOWS-{index + 1:000000}",
             CashFlowsSerialKey: 1,
             Year: row.Year,
@@ -150,8 +150,8 @@ public sealed class PrepareWriteStage : IStage<ShapedCashFlowsBatch, CashFlowsWr
 
         return new CashFlowsWritePlan(
             "ACCOUNTING_CASH_FLOWS_STATEMENT",
-            DryRun: true,
-            input.UniversityResolutionMode,
+            input.DryRun,
+            input.ShapedBatch.UniversityResolutionMode,
             rows);
     }
 }
@@ -180,5 +180,7 @@ public sealed class ProjectResultStage : IStage<ProjectResultInput, ImportOutcom
 public sealed record BusinessRulesResult(IReadOnlyList<CashFlowsRow> Rows, string UniversityResolutionMode);
 
 public sealed record ShapedCashFlowsBatch(CashFlowsBatch Batch, string UniversityResolutionMode);
+
+public sealed record PrepareWriteInput(ShapedCashFlowsBatch ShapedBatch, bool DryRun);
 
 public sealed record ProjectResultInput(int SourceRowCount, IReadOnlyList<StageTrace> StageTraces, CommitResult CommitResult);

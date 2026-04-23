@@ -18,14 +18,18 @@ public sealed class CashFlowsImporterFunctionalTests
             ]);
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+            {
+                ["0001"] = "UT-0001",
+                ["0012"] = "UT-0012",
+            }))
             .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.True(outcome.Success);
         Assert.Equal(2, outcome.PreparedRowCount);
         Assert.Equal("SY", persistence.LastWritePlan!.Rows[0].YearType);
         Assert.Equal("ACCOUNTING", persistence.LastWritePlan.Rows[0].DataSource);
-        Assert.Equal("0001", persistence.LastWritePlan.Rows[0].UniversityKey);
+        Assert.Equal("UT-0001", persistence.LastWritePlan.Rows[0].UniversityKey);
         Assert.Equal(-50, persistence.LastWritePlan.Rows[0].Investment);
         Assert.Equal("ProjectResult", outcome.StageTraces.Last().Stage);
     }
@@ -42,11 +46,14 @@ public sealed class CashFlowsImporterFunctionalTests
             ]);
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+            {
+                ["0009"] = "UT-0009",
+            }))
             .Import(new ImportRequest(path, null, true, "json", null));
 
         Assert.True(outcome.Success);
-        Assert.Equal("0009", persistence.LastWritePlan!.Rows[0].UniversityKey);
+        Assert.Equal("UT-0009", persistence.LastWritePlan!.Rows[0].UniversityKey);
         Assert.Equal(2, persistence.LastWritePlan.Rows[0].Business);
         Assert.Equal(4, persistence.LastWritePlan.Rows[0].Financing);
         Assert.Equal(14, persistence.LastWritePlan.Rows[0].Total);
@@ -64,7 +71,7 @@ public sealed class CashFlowsImporterFunctionalTests
             ]);
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>()))
             .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.False(outcome.Success);
@@ -73,11 +80,11 @@ public sealed class CashFlowsImporterFunctionalTests
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
-    private sealed class EchoUniversityKeyResolver : IUniversityKeyResolver
+    private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver
     {
-        public string Mode => "Test";
+        public string Mode => "Legacy";
 
-        public string Resolve(string universityId, int sourceRowNumber) => universityId;
+        public string Resolve(string universityId, int sourceRowNumber) => keys.GetValueOrDefault(universityId, string.Empty);
     }
 
     private sealed class RecordingCashFlowsPersistence : ICashFlowsPersistence

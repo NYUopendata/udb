@@ -6,7 +6,7 @@ namespace IPWeb.AccountingImport.UnitTests;
 public sealed class PrepareWriteStageTests
 {
     [Fact]
-    public void Execute_creates_deterministic_dry_run_write_plan()
+    public void Execute_creates_deterministic_write_plan_for_selected_commit_mode()
     {
         var stage = new PrepareWriteStage();
         var row = new CashFlowsRow(
@@ -24,10 +24,13 @@ public sealed class PrepareWriteStageTests
             RemittanceSpread: 50,
             Total: 140);
 
-        var plan = stage.Execute(new ShapedCashFlowsBatch(new CashFlowsBatch([row]), "Passthrough"));
+        var plan = stage.Execute(new PrepareWriteInput(
+            new ShapedCashFlowsBatch(new CashFlowsBatch([row]), "Legacy"),
+            DryRun: false));
 
-        Assert.True(plan.DryRun);
+        Assert.False(plan.DryRun);
         Assert.Equal("ACCOUNTING_CASH_FLOWS_STATEMENT", plan.TableName);
+        Assert.Equal("Legacy", plan.UniversityResolutionMode);
         Assert.Equal("DRYRUN-CASH-FLOWS-000001", plan.Rows[0].TemporaryCashFlowsKey);
         Assert.Equal("Y", plan.Rows[0].HaveData);
         Assert.Equal("N", plan.Rows[0].Active);

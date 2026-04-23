@@ -43,6 +43,14 @@ public sealed class ReportDomainTests
     }
 
     [Fact]
+    public void UniversityCode_preserves_non_numeric_legacy_code()
+    {
+        var code = UniversityCode.FromText(" A001 ");
+
+        Assert.Equal("A001", code.Value);
+    }
+
+    [Fact]
     public void UniversityInfo_reports_missing_key_and_old_school()
     {
         var university = UniversityInfo.Create(

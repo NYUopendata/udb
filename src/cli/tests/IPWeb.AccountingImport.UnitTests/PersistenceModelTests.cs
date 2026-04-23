@@ -2,6 +2,7 @@ using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 using IPWeb.AccountingImport.Contracts.Accounting;
+using System.Text.Json;
 
 namespace IPWeb.AccountingImport.UnitTests;
 
@@ -165,11 +166,98 @@ public sealed class PersistenceModelTests
     }
 
     [Fact]
+    public void Sql_persistence_does_not_commit_when_bulk_insert_fails()
+    {
+        var context = new RecordingDbContext { ThrowOnBulkInsert = true };
+        var persistence = new SqlCashFlowsPersistence(
+            new RecordingDbContextFactory(context),
+            new StaticSysSequenceService(["000000000001"]),
+            () => new DateTime(2026, 4, 23, 12, 0, 0));
+        var plan = CreateSingleRowWritePlan();
+        var request = new ImportRequest(
+            "input.xlsx",
+            "財2-1",
+            DryRun: false,
+            OutputFormat: "json",
+            SourceManifestPath: null,
+            Target: ReportPersistenceTarget.Mssql,
+            OutputPath: null);
+
+        Assert.Throws<InvalidOperationException>(() => persistence.Commit(plan, request));
+        Assert.False(context.Committed);
+        Assert.True(context.Disposed);
+    }
+
+    [Fact]
+    public void Json_persistence_writes_artifact_without_database_side_effects()
+    {
+        var outputPath = Path.Combine(Path.GetTempPath(), $"cash-flows-artifact-{Guid.NewGuid():N}.json");
+        var persistence = new JsonCashFlowsPersistence();
+        var plan = CreateSingleRowWritePlan();
+        var request = new ImportRequest(
+            "input.xlsx",
+            "財2-1",
+            DryRun: true,
+            OutputFormat: "json",
+            SourceManifestPath: null,
+            Target: ReportPersistenceTarget.Json,
+            OutputPath: outputPath);
+
+        try
+        {
+            var result = persistence.Commit(plan, request);
+
+            Assert.Equal("json", result.Provider);
+            Assert.False(result.HasDatabaseSideEffects);
+            Assert.Equal(1, result.PreparedRowCount);
+            Assert.True(File.Exists(outputPath));
+
+            using var document = JsonDocument.Parse(File.ReadAllText(outputPath));
+            var root = document.RootElement;
+            Assert.Equal("ipweb.accounting.cash-flows.persistence-artifact.v1", root.GetProperty("schema").GetString());
+            Assert.Equal("ACCOUNTING_CASH_FLOWS_STATEMENT", root.GetProperty("writePlan").GetProperty("tableName").GetString());
+            Assert.Equal("UT-0001", root.GetProperty("writePlan").GetProperty("rows")[0].GetProperty("universityKey").GetString());
+        }
+        finally
+        {
+            if (File.Exists(outputPath))
+            {
+                File.Delete(outputPath);
+            }
+        }
+    }
+
+    [Fact]
     public void Legacy_sys_sequence_key_formatter_matches_import_excel_hex_key_shape()
     {
         Assert.Equal("000000000001", LegacySysSequenceKey.Format(1));
         Assert.Equal("00000000000A", LegacySysSequenceKey.Format(10));
     }
+
+    private static CashFlowsWritePlan CreateSingleRowWritePlan()
+        => new(
+            "ACCOUNTING_CASH_FLOWS_STATEMENT",
+            DryRun: false,
+            "Legacy",
+            [
+                new CashFlowsWritePlanRow(
+                    TemporaryCashFlowsKey: "DRYRUN-CASH-FLOWS-000001",
+                    CashFlowsSerialKey: 1,
+                    Year: 113,
+                    YearType: "SY",
+                    DataSource: "ACCOUNTING",
+                    UniversityKey: "UT-0001",
+                    AvailableFunds: 10,
+                    Business: 20,
+                    Investment: 30,
+                    Financing: 40,
+                    RemittanceSpread: 50,
+                    Total: 150,
+                    HaveData: "Y",
+                    Active: "N",
+                    TransactionUserKey: "Robot",
+                    TransactionUserSerialKey: 1),
+            ]);
 
     private sealed class RecordingPersistence : ICashFlowsPersistence
     {
@@ -200,9 +288,17 @@ public sealed class PersistenceModelTests
 
         public bool Committed { get; private set; }
 
+        public bool Disposed { get; private set; }
+
+        public bool ThrowOnBulkInsert { get; init; }
+
         public void BulkInsert(System.Data.DataTable table)
         {
             LastBulkTable = table;
+            if (ThrowOnBulkInsert)
+            {
+                throw new InvalidOperationException("bulk insert failed");
+            }
         }
 
         public void Commit()
@@ -212,6 +308,7 @@ public sealed class PersistenceModelTests
 
         public void Dispose()
         {
+            Disposed = true;
         }
     }
 

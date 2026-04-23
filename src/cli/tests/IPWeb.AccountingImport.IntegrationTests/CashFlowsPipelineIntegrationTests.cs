@@ -15,13 +15,17 @@ public sealed class CashFlowsPipelineIntegrationTests
         ]);
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+            {
+                ["0001"] = "UT-0001",
+            }))
             .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.True(outcome.Success);
         Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"], outcome.StageTraces.Select(trace => trace.Stage));
         Assert.True(persistence.LastWritePlan!.DryRun);
         Assert.Single(persistence.LastWritePlan.Rows);
+        Assert.Equal("UT-0001", persistence.LastWritePlan.Rows[0].UniversityKey);
         Assert.Equal("json", outcome.Persistence!.Provider);
     }
 
@@ -35,7 +39,10 @@ public sealed class CashFlowsPipelineIntegrationTests
         ]);
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+            {
+                ["0001"] = "UT-0001",
+            }))
             .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.False(outcome.Success);
@@ -53,7 +60,7 @@ public sealed class CashFlowsPipelineIntegrationTests
         File.WriteAllText(path, "not an xlsx");
 
         var persistence = new RecordingCashFlowsPersistence();
-        var outcome = CashFlowsImporter.CreateDefault(persistence, new EchoUniversityKeyResolver())
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>()))
             .Import(new ImportRequest(path, "財2-1", true, "json", null));
 
         Assert.False(outcome.Success);
@@ -78,10 +85,10 @@ public sealed class CashFlowsPipelineIntegrationTests
         }
     }
 
-    private sealed class EchoUniversityKeyResolver : IUniversityKeyResolver
+    private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver
     {
-        public string Mode => "Test";
+        public string Mode => "Legacy";
 
-        public string Resolve(string universityId, int sourceRowNumber) => universityId;
+        public string Resolve(string universityId, int sourceRowNumber) => keys.GetValueOrDefault(universityId, string.Empty);
     }
 }

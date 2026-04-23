@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.7.0 / 2026-04-23: Added quality assurance review evidence, dry-run conflict guard, and mutation testing baseline for cash-flow CLI.
   - 1.6.0 / 2026-04-23: Added source-to-MSSQL value and numeric-sum acceptance verification for cash-flow persistence.
   - 1.5.0 / 2026-04-23: Added legacy equivalence corrections for cash-flow persistence and lookup behavior.
   - 1.4.1 / 2026-04-23: Tightened cash-flow persistence data model naming to exact ImportExcel/table column names.
@@ -46,6 +47,14 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
 
 ## accounting.cash_flows_statement.import
+
+### 3.2.0 - 2026-04-23
+
+Change type: patch, backward compatible.
+
+- Added `DryRunTargetConflict` when `--dry-run` is combined with `--target mssql`.
+- Required the write plan dry-run flag to follow the selected persistence target.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
 
 ### 3.1.0 - 2026-04-23
 
@@ -175,12 +184,13 @@ Change type: initial contract baseline.
 ## Related Contract Governance Documents
 
 - `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/test-plan.md` - 1.3.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/test-plan.md` - 1.4.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/persistence-acceptance-report.md` - 1.2.0, implemented, 2026-04-23.
-- `narratives/accounting-cash-flows.md` - 3.1.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-cash-flows.md` - 3.2.0, implemented, 2026-04-23.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.

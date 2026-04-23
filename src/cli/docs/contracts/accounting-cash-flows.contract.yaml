@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_cash_flows_statement_import
 metadata:
   created_date: "2026-04-23"
-  version: "3.1.0"
+  version: "3.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
   changelog:
+    - version: "3.2.0"
+      date: "2026-04-23"
+      category: patch
+      change_set: dry_run_target_conflict_guard
+      binding_ref: narratives/accounting-cash-flows.md#version-320
     - version: "3.1.0"
       date: "2026-04-23"
       category: minor
@@ -98,6 +103,9 @@ command:
       value_type: flag
       alias_for:
         target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
     university_lookup:
       token: --university-lookup
       required: false

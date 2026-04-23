@@ -63,6 +63,27 @@ public sealed class CashFlowsCommandTests
     }
 
     [Fact]
+    public void Dry_run_rejects_mssql_target_to_prevent_database_side_effects()
+    {
+        using var output = new StringWriter();
+        using var error = new StringWriter();
+
+        var exitCode = CashFlowsCommand.Run(
+            ["cash-flows", "import", "--file", "not-read.xlsx", "--target", "mssql", "--dry-run"],
+            output,
+            error);
+
+        Assert.Equal(2, exitCode);
+        Assert.Equal(string.Empty, error.ToString());
+
+        using var document = JsonDocument.Parse(output.ToString());
+        var root = document.RootElement;
+        Assert.False(root.GetProperty("success").GetBoolean());
+        Assert.Equal("DryRunTargetConflict", root.GetProperty("issues")[0].GetProperty("code").GetString());
+        Assert.False(root.TryGetProperty("writePlan", out _));
+    }
+
+    [Fact]
     public void Json_target_requires_legacy_lookup_connection_before_artifact()
     {
         var path = TestWorkbookFactory.CreateWorkbook(

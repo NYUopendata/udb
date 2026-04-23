@@ -95,6 +95,20 @@ public static class CashFlowsCommand
         out ValidationIssue issue)
     {
         var rawTarget = values.GetValueOrDefault("--target");
+        if (values.ContainsKey("--dry-run"))
+        {
+            if (string.Equals(rawTarget, "mssql", StringComparison.OrdinalIgnoreCase))
+            {
+                target = ReportPersistenceTarget.Json;
+                issue = new("DryRunTargetConflict", "--dry-run cannot be combined with --target mssql.", null, null);
+                return false;
+            }
+
+            target = ReportPersistenceTarget.Json;
+            issue = default!;
+            return true;
+        }
+
         if (string.IsNullOrWhiteSpace(rawTarget))
         {
             target = ReportPersistenceTarget.Json;
