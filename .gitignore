@@ -274,6 +274,7 @@ venv/
 .specify
 .claude/settings.local.json
 .claude/commands/
+src/cli/src/IPWeb.AccountingImport.Cli/appsettings.local.json
 
 # Local dev secrets (never commit)
 docker/dbpatch/.env

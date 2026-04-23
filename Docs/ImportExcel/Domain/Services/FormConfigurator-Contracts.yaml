@@ -1,85 +1,104 @@
-version: 1.0.0
+schema: ipweb.contract.v1
+id: importexcel.report_processing.form_configurator
+kind: interface_contract
 domain: ImportExcel.ReportProcessing
-scope: Formal interface contracts for UI configuration
-
-IFormConfigurator:
-  type: interface
-  namespace: ImportExcel.Interface
-
-  properties:
-    ReportType:
-      type: string
-      access: readonly
-      semantic: identifies_form_configuration_strategy
-      constraint: should_match_corresponding_processor_report_type
-
-    FormTitle:
-      type: string
-      access: readonly
-      semantic: localized_title_displayed_in_form_title_bar
-
-  operations:
-    ConfigureControls_Simple:
-      signature: (GroupBox) -> void
-      semantic: configure_ui_controls_without_external_dependencies
-      use_case: simple_configurators_that_only_set_title
-
-    ConfigureControls_Complex:
-      signature: (GroupBox, FormConfigurationContext) -> void
-      semantic: configure_ui_controls_with_external_dependencies
-      use_case: configurators_that_add_dynamic_controls_like_comboboxes
-
-  invariants:
-    - operations_must_be_side_effect_free_except_container_modification
-    - must_not_throw_exceptions
-    - multiple_invocations_should_be_idempotent
-
-FormConfiguratorBase:
-  type: abstract_class
-  namespace: ImportExcel.ReportProcessing
-  implements: [IFormConfigurator]
-  pattern: template_method
-
-  abstract_contract:
+scope: ui_configuration
+metadata:
+  created_date: "2026-04-23"
+  version: "2.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: FormConfigurator-Contracts.md#changelog
+  changelog:
+    - version: "2.0.0"
+      date: "2026-04-23"
+      category: breaking_format
+      change_set: structured_yaml_contract
+      binding_ref: FormConfigurator-Contracts.md#version-200
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_interface_contract
+      binding_ref: FormConfigurator-Contracts.md#version-100
+bindings:
+  narrative_ref: FormConfigurator-Contracts.md
+  sections:
+    interfaces: FormConfigurator-Contracts.md#interface-bindings
+    properties: FormConfigurator-Contracts.md#property-bindings
+    operations: FormConfigurator-Contracts.md#operation-bindings
+    invariants: FormConfigurator-Contracts.md#invariant-bindings
+contracts:
+  IFormConfigurator:
+    kind: interface
+    namespace: ImportExcel.Interface
+    properties:
+      ReportType:
+        type: string
+        access: readonly
+        binding_id: report_type
+        constraints:
+          - id: matches_processor_report_type
+      FormTitle:
+        type: string
+        access: readonly
+        binding_id: form_title
+    operations:
+      ConfigureControls_Simple:
+        parameters:
+          - name: container
+            type: GroupBox
+            nullable: false
+        returns: void
+        binding_id: configure_controls_simple
+      ConfigureControls_Complex:
+        parameters:
+          - name: container
+            type: GroupBox
+            nullable: false
+          - name: context
+            type: FormConfigurationContext
+            nullable: false
+        returns: void
+        binding_id: configure_controls_complex
+    invariants:
+      - id: side_effect_boundary_container_only
+      - id: no_throw
+      - id: idempotent_invocation
+  FormConfiguratorBase:
+    kind: abstract_class
+    namespace: ImportExcel.ReportProcessing
+    implements:
+      - IFormConfigurator
+    pattern: template_method
     required_overrides:
-      - ReportType: string
-      - FormTitle: string
-
-  template_behavior:
-    ConfigureControls_Simple:
-      default: no_operation
-      semantic: simple_configurators_only_provide_title
-      override_semantic: add_static_controls_to_container
-
-    ConfigureControls_Complex:
-      default: delegates_to_simple_overload
-      semantic: maintain_backward_compatibility
-      override_semantic: use_context_to_add_dynamic_controls
-
-FormConfigurationContext:
-  type: class
-  namespace: ImportExcel.ReportProcessing
-  pattern: context_object
-  semantic: encapsulates_dependencies_for_complex_configurators
-
-  properties:
-    AgentConnection:
-      type: Agent_Conn
-      semantic: database_connection_for_querying_combobox_data_sources
-
-    SelectionChangedHandler:
-      type: EventHandler
-      semantic: event_handler_for_combobox_selection_change_events
-
-    DynamicArgList:
-      type: Dictionary<string,string>
-      semantic: mutable_storage_for_user_selected_values
-
-  design_rationale:
-    problem: simple_configurators_do_not_need_dependencies
-    solution: pass_dependencies_via_context_only_to_complex_configurators
-    benefit: avoids_forcing_all_configurators_to_accept_constructor_parameters
-
-  invariants:
-    - all_properties_nullable_to_allow_simple_configurators_to_ignore_context
-    - complex_configurators_must_validate_required_properties_non_null
+      - member: ReportType
+        type: string
+      - member: FormTitle
+        type: string
+    template_behavior:
+      ConfigureControls_Simple:
+        default: no_operation
+        override_binding_id: add_static_controls
+      ConfigureControls_Complex:
+        default: delegates_to_simple_overload
+        override_binding_id: add_context_dependent_controls
+  FormConfigurationContext:
+    kind: class
+    namespace: ImportExcel.ReportProcessing
+    pattern: context_object
+    properties:
+      AgentConnection:
+        type: Agent_Conn
+        nullable: true
+        binding_id: agent_connection
+      SelectionChangedHandler:
+        type: EventHandler
+        nullable: true
+        binding_id: selection_changed_handler
+      DynamicArgList:
+        type: Dictionary<string,string>
+        nullable: true
+        binding_id: dynamic_arg_list
+    invariants:
+      - id: properties_nullable_for_simple_configurators
+      - id: complex_configurators_validate_required_context

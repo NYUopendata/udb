@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Normalize accounting source Excel sheets into single-sheet acceptance workbooks.
+"""Normalize accounting source Excel sheets into acceptance workbooks.
 
-The tool is intentionally read-only for the source workbook. It extracts one
-source sheet, flattens the 財2-1 header into a single header row, removes
-definition/source-note sections, and writes a deterministic workbook plus
-manifest and validation report to an external artifact directory.
+The tool is intentionally read-only for the source workbook. It reads a JSON
+mapping of source file name patterns, sheet names, and flattened headers. Each
+matching sheet produces one normalized single-sheet workbook or one classified
+failure item.
 """
 
 from __future__ import annotations
@@ -41,6 +41,7 @@ class SheetInfo:
 
 @dataclass(frozen=True)
 class NormalizedSheet:
+    config_id: str
     headers: list[str]
     data_rows: list[list[str]]
     source_header_rows: list[int]
@@ -48,47 +49,203 @@ class NormalizedSheet:
     source_data_end_row: int
 
 
+@dataclass(frozen=True)
+class NormalizationRule:
+    id: str
+    file_name_pattern: str
+    sheet_name: str
+    source_headers: list[list[str]]
+    headers: list[str]
+    stop_before: list[str]
+
+
+class NormalizationError(ValueError):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Normalize accounting 財2-1 Excel sheet.")
+    parser = argparse.ArgumentParser(description="Normalize accounting Excel sheets from JSON header mappings.")
     parser.add_argument("--source", required=True, help="Source .xlsx path.")
-    parser.add_argument("--sheet", default="財2-1", help="Source sheet name.")
+    parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
     args = parser.parse_args(argv)
 
     source = Path(args.source).expanduser().resolve()
+    config_path = Path(args.config).expanduser().resolve()
     out_dir = Path(args.out).expanduser().resolve()
     if not source.exists():
         print(f"source file not found: {source}", file=sys.stderr)
+        return 2
+    if not config_path.exists():
+        print(f"config file not found: {config_path}", file=sys.stderr)
         return 2
 
     out_dir.mkdir(parents=True, exist_ok=True)
     source_hash_before = sha256_file(source)
     try:
         sheets = read_workbook(source)
+        config = load_config(config_path)
     except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
 
-    if args.sheet not in sheets:
-        print(f"sheet not found: {args.sheet}", file=sys.stderr)
+    matching_rules = find_matching_rules(config, source.name)
+    if not matching_rules:
+        batch = create_batch_result(
+            source,
+            source_hash_before,
+            [],
+            [
+                failure_item(
+                    config_id=None,
+                    sheet_name=None,
+                    code="NoMatchingConfig",
+                    message=f"No config mapping matched source file '{source.name}'.",
+                )
+            ],
+        )
+        print(json.dumps(batch, ensure_ascii=False))
         return 2
 
-    try:
-        matrix = read_sheet_matrix(source, sheets[args.sheet])
-        normalized = normalize_financial_2_1(matrix)
-    except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
-        print(f"normalization failed: {exc}", file=sys.stderr)
-        return 2
+    succeeded: list[dict] = []
+    failed: list[dict] = []
+    for rule in matching_rules:
+        if rule.sheet_name not in sheets:
+            failed.append(failure_item(rule.id, rule.sheet_name, "SheetNotFound", f"Sheet '{rule.sheet_name}' was not found."))
+            continue
+
+        try:
+            matrix = read_sheet_matrix(source, sheets[rule.sheet_name])
+            normalized = normalize_with_rule(matrix, rule)
+            succeeded.append(write_normalized_artifacts(source, out_dir, rule, normalized, source_hash_before))
+        except NormalizationError as exc:
+            failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
+        except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
+            failed.append(failure_item(rule.id, rule.sheet_name, "NormalizationFailed", str(exc)))
+
+    batch = create_batch_result(source, sha256_file(source), succeeded, failed)
+    print(json.dumps(batch, ensure_ascii=False))
+    if failed:
+        return 3
+    return 0
+
+
+def load_config(path: Path) -> list[NormalizationRule]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("schema") != "ipweb.accounting.normalization-config.v1":
+        raise ValueError("unsupported normalization config schema")
+
+    mappings = payload.get("mappings")
+    if not isinstance(mappings, list) or not mappings:
+        raise ValueError("normalization config requires non-empty mappings")
+
+    rules: list[NormalizationRule] = []
+    for index, mapping in enumerate(mappings):
+        config_id = str(mapping.get("id") or "").strip()
+        file_name_pattern = str(mapping.get("fileNamePattern") or "").strip()
+        sheet_name = str(mapping.get("sheetName") or "")
+        source_headers = mapping.get("sourceHeaders")
+        headers = mapping.get("headers")
+        stop_before = mapping.get("stopBefore", ["統計說明", "備註", "資料來源"])
+
+        if not config_id:
+            raise ValueError(f"mapping[{index}] requires id")
+        if not file_name_pattern:
+            raise ValueError(f"mapping[{index}] requires fileNamePattern")
+        if not sheet_name.strip():
+            raise ValueError(f"mapping[{index}] requires sheetName")
+        if not isinstance(source_headers, list) or not source_headers:
+            raise ValueError(f"mapping[{index}] requires non-empty sourceHeaders")
+        if not all(isinstance(row, list) and row and all(isinstance(header, str) and header.strip() for header in row) for row in source_headers):
+            raise ValueError(f"mapping[{index}] sourceHeaders must be non-empty string arrays")
+        if not isinstance(headers, list) or not headers or not all(isinstance(header, str) and header.strip() for header in headers):
+            raise ValueError(f"mapping[{index}] requires non-empty string headers")
+        if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
+            raise ValueError(f"mapping[{index}] stopBefore must be string array")
+
+        re.compile(file_name_pattern)
+        rules.append(
+            NormalizationRule(
+                config_id,
+                file_name_pattern,
+                sheet_name,
+                [[normalize_header(header) for header in row] for row in source_headers],
+                [normalize_header(header) for header in headers],
+                [value.strip() for value in stop_before],
+            )
+        )
+
+    return rules
+
+
+def find_matching_rules(config: list[NormalizationRule], source_file_name: str) -> list[NormalizationRule]:
+    return [rule for rule in config if re.search(rule.file_name_pattern, source_file_name)]
+
+
+def normalize_with_rule(matrix: list[list[str]], rule: NormalizationRule) -> NormalizedSheet:
+    header_index = find_header_block(matrix, rule.source_headers)
+    header_row_count = len(rule.source_headers)
+    data_start_index = header_index + header_row_count
+    data_rows: list[list[str]] = []
+    source_start = data_start_index + 1
+    source_end = source_start - 1
+
+    for row_index in range(data_start_index, len(matrix)):
+        row = trim_empty_tail(list(matrix[row_index]))
+        if is_blank(row) or is_metadata_row(row, rule.stop_before):
+            break
+        if len(row) > len(rule.headers):
+            raise NormalizationError(
+                "ColumnCountMismatch",
+                f"Sheet '{rule.sheet_name}' row {row_index + 1} column count mismatch: expected {len(rule.headers)}, actual {len(row)}.",
+            )
+        data_rows.append(pad_row(row, len(rule.headers)))
+        source_end = row_index + 1
+
+    if not data_rows:
+        raise NormalizationError("NoDataRows", f"Sheet '{rule.sheet_name}' has no data rows after the mapped header.")
+
+    source_header_rows = list(range(header_index + 1, header_index + header_row_count + 1))
+    return NormalizedSheet(rule.id, rule.headers, data_rows, source_header_rows, source_start, source_end)
+
+
+def find_header_block(matrix: list[list[str]], source_headers: list[list[str]]) -> int:
+    for start_index in range(0, len(matrix) - len(source_headers) + 1):
+        matched = True
+        for offset, expected in enumerate(source_headers):
+            row = normalize_header_row(matrix[start_index + offset])
+            if row != expected:
+                matched = False
+                break
+        if matched:
+            return start_index
+    raise NormalizationError("HeaderRowNotFound", "No row block matched the configured sourceHeaders array.")
+
+
+def normalize_header_row(row: list[str]) -> list[str]:
+    return [normalize_header(value) for value in trim_empty_tail(list(row))]
+
+
+def write_normalized_artifacts(
+    source: Path,
+    out_dir: Path,
+    rule: NormalizationRule,
+    normalized: NormalizedSheet,
+    source_hash_before: str,
+) -> dict:
     data_checksum = checksum_rows(normalized.data_rows)
 
-    base_name = safe_name(f"{source.stem}-{args.sheet}-{data_checksum[:12]}")
+    base_name = safe_name(f"{source.stem}-{rule.sheet_name}-{rule.id}-{data_checksum[:12]}")
     output_xlsx = out_dir / f"{base_name}.normalized.xlsx"
     manifest_path = out_dir / f"{base_name}.manifest.json"
     report_path = out_dir / f"{base_name}.validation-report.json"
 
-    write_single_sheet_xlsx(output_xlsx, args.sheet, [normalized.headers, *normalized.data_rows])
-    output_rows = read_sheet_matrix(output_xlsx, read_workbook(output_xlsx)[args.sheet])
-    output_data_rows = output_rows[1 : 1 + len(normalized.data_rows)]
+    write_single_sheet_xlsx(output_xlsx, rule.sheet_name, [normalized.headers, *normalized.data_rows])
+    output_rows = read_sheet_matrix(output_xlsx, read_workbook(output_xlsx)[rule.sheet_name])
+    output_data_rows = [pad_row(trim_empty_tail(row), len(normalized.headers)) for row in output_rows[1 : 1 + len(normalized.data_rows)]]
     output_data_checksum = checksum_rows(output_data_rows)
     source_hash_after = sha256_file(source)
     output_hash = sha256_file(output_xlsx)
@@ -128,11 +285,12 @@ def main(argv: list[str]) -> int:
     success = all(check["passed"] for check in checks)
 
     manifest = {
-        "schema": "ipweb.accounting.normalized-sheet.v1",
+        "schema": "ipweb.accounting.normalized-sheet.v2",
+        "configId": normalized.config_id,
         "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
         "sourcePath": str(source),
         "sourceSha256": source_hash_after,
-        "sourceSheet": args.sheet,
+        "sourceSheet": rule.sheet_name,
         "sourceHeaderRows": normalized.source_header_rows,
         "sourceDataStartRow": normalized.source_data_start_row,
         "sourceDataEndRow": normalized.source_data_end_row,
@@ -153,8 +311,38 @@ def main(argv: list[str]) -> int:
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(json.dumps({"success": success, "manifest": str(manifest_path), "report": str(report_path)}, ensure_ascii=False))
-    return 0 if success else 3
+    if not success:
+        raise NormalizationError("ValidationFailed", f"Validation checks failed for sheet '{rule.sheet_name}'.")
+
+    return {
+        "id": rule.id,
+        "sheetName": rule.sheet_name,
+        "outputPath": str(output_xlsx),
+        "manifestPath": str(manifest_path),
+        "validationReportPath": str(report_path),
+        "dataRowCount": len(normalized.data_rows),
+        "dataChecksum": data_checksum,
+    }
+
+
+def create_batch_result(source: Path, source_sha256: str, succeeded: list[dict], failed: list[dict]) -> dict:
+    return {
+        "schema": "ipweb.accounting.normalization-batch-result.v1",
+        "success": bool(succeeded) and not failed,
+        "sourcePath": str(source),
+        "sourceSha256": source_sha256,
+        "succeeded": succeeded,
+        "failed": failed,
+    }
+
+
+def failure_item(config_id: str | None, sheet_name: str | None, code: str, message: str) -> dict:
+    return {
+        "id": config_id,
+        "sheetName": sheet_name,
+        "code": code,
+        "message": message,
+    }
 
 
 def read_workbook(path: Path) -> dict[str, SheetInfo]:
@@ -242,83 +430,25 @@ def fill_merged_cells(root: ET.Element, matrix: list[list[str]]) -> None:
                     matrix[row_index][col_index] = value
 
 
-def normalize_financial_2_1(matrix: list[list[str]]) -> NormalizedSheet:
-    header_start = find_header_start(matrix)
-    header_end = header_start
-    if header_start + 1 < len(matrix) and has_detail_header(matrix[header_start + 1]):
-        header_end = header_start + 1
-
-    column_count = max(len(row) for row in matrix[header_start : header_end + 1])
-    headers = flatten_headers(matrix[header_start : header_end + 1], column_count)
-    data_rows: list[list[str]] = []
-    source_start = header_end + 2
-    source_end = source_start - 1
-
-    for row_index in range(header_end + 1, len(matrix)):
-        row = pad_row(matrix[row_index], column_count)
-        if is_blank(row) or is_metadata_row(row):
-            break
-        data_rows.append(row)
-        source_end = row_index + 1
-
-    if not data_rows:
-        raise ValueError("no data rows found after header")
-
-    return NormalizedSheet(headers, data_rows, list(range(header_start + 1, header_end + 2)), source_start, source_end)
-
-
-def find_header_start(matrix: list[list[str]]) -> int:
-    for index, row in enumerate(matrix):
-        normalized = [normalize_header(value) for value in row]
-        if "學年度" in normalized and "學校統計處代碼" in normalized:
-            return index
-        if "年度" in normalized and "學校代碼" in normalized:
-            return index
-    raise ValueError("財2-1 header row not found")
-
-
-def has_detail_header(row: list[str]) -> bool:
-    details = {"營運活動淨現金流入(出)", "投資活動淨現金流入(出)", "籌資活動淨現金流入(出)", "小計"}
-    return any(normalize_header(value) in details for value in row)
-
-
-def flatten_headers(header_rows: list[list[str]], column_count: int) -> list[str]:
-    headers: list[str] = []
-    for col in range(column_count):
-        values = [normalize_header(row[col] if col < len(row) else "") for row in header_rows]
-        values = [value for value in values if value]
-        if not values:
-            headers.append("")
-            continue
-        if len(values) >= 2 and values[-1] != values[0] and is_detail_header(values[-1]):
-            headers.append(values[-1])
-            continue
-        headers.append(values[-1])
-    return headers
-
-
 def normalize_header(value: str) -> str:
     return re.sub(r"\s+", "", value.strip().replace("（", "(").replace("）", ")").replace("：", ":"))
 
 
-def is_detail_header(value: str) -> bool:
-    return value in {
-        "營運活動淨現金流入(出)",
-        "投資活動淨現金流入(出)",
-        "籌資活動淨現金流入(出)",
-        "匯率變動影響數",
-        "小計",
-    }
-
-
 def write_single_sheet_xlsx(path: Path, sheet_name: str, rows: list[list[str]]) -> None:
-    sheet_xml = build_sheet_xml(rows)
+    write_workbook(path, {sheet_name: rows})
+
+
+def write_workbook(path: Path, sheets: dict[str, list[list[str]]]) -> None:
+    if not sheets:
+        raise ValueError("workbook requires at least one sheet")
+
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("[Content_Types].xml", content_types_xml())
+        archive.writestr("[Content_Types].xml", content_types_xml(len(sheets)))
         archive.writestr("_rels/.rels", package_rels_xml())
-        archive.writestr("xl/workbook.xml", workbook_xml(sheet_name))
-        archive.writestr("xl/_rels/workbook.xml.rels", workbook_rels_xml())
-        archive.writestr("xl/worksheets/sheet1.xml", sheet_xml)
+        archive.writestr("xl/workbook.xml", workbook_xml(list(sheets)))
+        archive.writestr("xl/_rels/workbook.xml.rels", workbook_rels_xml(len(sheets)))
+        for index, rows in enumerate(sheets.values(), start=1):
+            archive.writestr(f"xl/worksheets/sheet{index}.xml", build_sheet_xml(rows))
 
 
 def build_sheet_xml(rows: list[list[str]]) -> bytes:
@@ -334,13 +464,17 @@ def build_sheet_xml(rows: list[list[str]]) -> bytes:
     return ET.tostring(worksheet, encoding="utf-8", xml_declaration=True)
 
 
-def content_types_xml() -> bytes:
+def content_types_xml(sheet_count: int) -> bytes:
+    sheet_overrides = "\n".join(
+        f'  <Override PartName="/xl/worksheets/sheet{index}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        for index in range(1, sheet_count + 1)
+    )
     return f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="{CONTENT_NS}">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+{sheet_overrides}
 </Types>
 """.encode("utf-8")
 
@@ -353,17 +487,22 @@ def package_rels_xml() -> bytes:
 """.encode("utf-8")
 
 
-def workbook_xml(sheet_name: str) -> bytes:
+def workbook_xml(sheet_names: list[str]) -> bytes:
     workbook = ET.Element(f"{{{MAIN_NS}}}workbook")
     sheets = ET.SubElement(workbook, f"{{{MAIN_NS}}}sheets")
-    ET.SubElement(sheets, f"{{{MAIN_NS}}}sheet", {"name": sheet_name, "sheetId": "1", f"{{{REL_NS}}}id": "rId1"})
+    for index, sheet_name in enumerate(sheet_names, start=1):
+        ET.SubElement(sheets, f"{{{MAIN_NS}}}sheet", {"name": sheet_name, "sheetId": str(index), f"{{{REL_NS}}}id": f"rId{index}"})
     return ET.tostring(workbook, encoding="utf-8", xml_declaration=True)
 
 
-def workbook_rels_xml() -> bytes:
+def workbook_rels_xml(sheet_count: int) -> bytes:
+    relationships = "\n".join(
+        f'  <Relationship Id="rId{index}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{index}.xml"/>'
+        for index in range(1, sheet_count + 1)
+    )
     return f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="{PKG_REL_NS}">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+{relationships}
 </Relationships>
 """.encode("utf-8")
 
@@ -417,9 +556,10 @@ def is_blank(row: Iterable[str]) -> bool:
     return all(not value.strip() for value in row)
 
 
-def is_metadata_row(row: Iterable[str]) -> bool:
+def is_metadata_row(row: Iterable[str], stop_before: Iterable[str] | None = None) -> bool:
+    stop_markers = tuple(stop_before or ("統計說明", "備註", "資料來源"))
     first = next((value.strip() for value in row if value.strip()), "")
-    return first.startswith(("統計說明", "備註", "資料來源"))
+    return first.startswith(stop_markers)
 
 
 def checksum_rows(rows: list[list[str]]) -> str:

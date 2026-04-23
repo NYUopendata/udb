@@ -1,86 +1,194 @@
 schema: ipweb.contract.v1
 id: accounting.cash_flows_statement.import
-name: ACCOUNTING_CASH_FLOWS_STATEMENT import
+kind: cli_import_contract
+display_key: accounting_cash_flows_statement_import
+metadata:
+  created_date: "2026-04-23"
+  version: "2.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
+  changelog:
+    - version: "2.0.0"
+      date: "2026-04-23"
+      category: breaking_format
+      change_set: structured_yaml_contract
+      binding_ref: narratives/accounting-cash-flows.md#version-200
+    - version: "1.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: optional_university_lookup
+      binding_ref: narratives/accounting-cash-flows.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_dry_run_import
+      binding_ref: narratives/accounting-cash-flows.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-cash-flows.md
+  sections:
+    context: narratives/accounting-cash-flows.md#context-bindings
+    preprocessing: narratives/accounting-cash-flows.md#preprocessing-bindings
+    rules: narratives/accounting-cash-flows.md#rule-bindings
+    quality: narratives/accounting-cash-flows.md#quality-bindings
 context:
-  source: 財2-1
-  legacy_form: ImportExcel/OpenData/Financial/FrmAccountingCashFlowsStatement.cs
-  target_table: ACCOUNTING_CASH_FLOWS_STATEMENT
+  source:
+    code: finance_statement_2_1
+    sheet_label: 財2-1
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingCashFlowsStatement.cs
+  target:
+    table: ACCOUNTING_CASH_FLOWS_STATEMENT
 outcome:
   kind: dry_run_write_plan
-  table: ACCOUNTING_CASH_FLOWS_STATEMENT
+  target_ref: context.target.table
   commit_mode: dry_run_only
+command:
+  executable: ipweb-import
+  verbs:
+    - cash-flows
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
+    sheet:
+      token: --sheet
+      required: true
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values:
+        - json
+      default: json
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values:
+        - passthrough
+        - dapper
+      default: passthrough
 preprocess:
-  tool: src/cli/tools/normalize_accounting_excel.py
-  input: source xlsx
-  output:
-    - normalized single-sheet xlsx
-    - manifest json
-    - validation report json
+  contract_ref: accounting.excel_normalization.preprocessor
+  tool_id: accounting_normalization_preprocessor
+  script_path: src/cli/tools/normalize_accounting_excel.py
+  config_path: src/cli/config/accounting-normalization.headers.json
+  inputs:
+    source_workbook:
+      type: xlsx
+      mutation: forbidden
+  outputs:
+    batch_result:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalization-batch-result.schema.json
+      channel: stdout
+    normalized_workbook:
+      artifact_type: xlsx
+      cardinality: one_per_successful_mapping
+    manifest:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalized-sheet-manifest.schema.json
+    validation_report:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalization-validation-report.schema.json
   invariants:
-    - source file hash unchanged
-    - source data rows checksum equals normalized data rows checksum
-    - normalized workbook has exactly one header row
-    - normalized workbook excludes definition/source-note sections
+    - id: source_hash_unchanged
+      operator: equals
+      left_ref: source.sha256.before
+      right_ref: source.sha256.after
+    - id: data_rows_checksum_preserved
+      operator: equals
+      left_ref: source.data_rows.checksum
+      right_ref: normalized.data_rows.checksum
+    - id: configured_header_row_count
+      operator: equals
+      left_ref: normalized.header.row_count
+      right_value: 1
+    - id: metadata_sections_excluded
+      operator: not_contains
+      left_ref: normalized.rows
+      right_ref: preprocess.stop_markers
+    - id: column_count_mismatch_blocks_artifacts
+      operator: implies
+      left_ref: failures.ColumnCountMismatch
+      right_ref: artifacts.none_for_failed_mapping
 pipeline:
   stages:
-    - ReadSource
-    - Validate
-    - ApplyBusinessRules
-    - ShapeTarget
-    - PrepareWrite
-    - Commit
-    - ProjectResult
+    - id: read_source
+      implementation_stage: ReadSource
+    - id: validate
+      implementation_stage: Validate
+    - id: apply_business_rules
+      implementation_stage: ApplyBusinessRules
+    - id: shape_target
+      implementation_stage: ShapeTarget
+    - id: prepare_write
+      implementation_stage: PrepareWrite
+    - id: commit
+      implementation_stage: Commit
+    - id: project_result
+      implementation_stage: ProjectResult
 headers:
   required:
-    year:
+    - field: year
       aliases: [年度, 學年度]
-    university_id:
+    - field: university_id
       aliases: [學校代碼, 學校統計處代碼]
-    available_funds:
+    - field: available_funds
       aliases: [學校可用資金, 私立學校可用資金, 私立學校可用資金(單位:千元)]
-    business:
+    - field: business
       aliases: [業務活動之淨現金流入(出), 業務活動淨現金流入(出), 營運活動淨現金流入(出)]
-    investment:
+    - field: investment
       aliases: [投資活動之淨現金流入(出), 投資活動淨現金流入(出)]
-    financing:
+    - field: financing
       aliases: [融資活動之淨現金流入(出), 融資活動淨現金流入(出), 籌資活動淨現金流入(出)]
-    remittance_spread:
+    - field: remittance_spread
       aliases: [匯率變動影響數]
-    total:
+    - field: total
       aliases: [合計, 小計]
   optional:
-    establishment_type:
+    - field: establishment_type
       aliases: [設立別]
-    school_category:
+    - field: school_category
       aliases: [學校類別]
-    university_name:
+    - field: university_name
       aliases: [學校名稱]
-business_rules:
+rules:
   year_type:
-    priority:
-      - derive from establishment type
-      - derive from file name
-      - derive from private/public header wording
+    resolver_order:
+      - establishment_type
+      - file_name
+      - header_wording
   data_source:
-    derive_from: file name
-    accounting_default: ACCOUNTING
+    resolver: file_name
+    default: ACCOUNTING
   university_key:
-    v1_mode: passthrough
+    default_mode: passthrough
+    optional_mode: dapper
+    connection_string_key: Opendata
+    unavailable_failure: UniversityLookupUnavailable
+    not_found_failure: UniversityLookupNotFound
   amount_parsing:
-    supports:
-      - thousands separator
-      - decimal point
-      - leading sign
-      - parentheses negative numbers
+    supported_tokens:
+      - thousands_separator
+      - decimal_point
+      - leading_sign
+      - parentheses_negative
 write_plan:
   fixed_values:
     cash_flows_serial_key: 1
-    have_data: Y
-    active: N
+    have_data: "Y"
+    active: "N"
     trx_user_key: Robot
     trx_user_serial_key: 1
 quality_gates:
-  - PO review passed
-  - system architecture review passed
-  - QA planner review passed
-  - implementation review x3
+  po_review: passed
+  system_architecture_review: passed
+  qa_planner_review: passed
+  implementation_review_rounds: 3

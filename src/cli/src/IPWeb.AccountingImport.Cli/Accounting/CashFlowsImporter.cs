@@ -12,11 +12,11 @@ public sealed class CashFlowsImporter(
     ProjectResultStage projectResult,
     TrackedPipelineExecutor executor)
 {
-    public static CashFlowsImporter CreateDefault()
+    public static CashFlowsImporter CreateDefault(IUniversityKeyResolver? universityKeyResolver = null)
         => new(
             new ReadSourceStage(new OpenXmlWorksheetReader()),
             new ValidateStage(),
-            new ApplyBusinessRulesStage(new PassthroughUniversityKeyResolver()),
+            new ApplyBusinessRulesStage(universityKeyResolver ?? new PassthroughUniversityKeyResolver()),
             new ShapeTargetStage(),
             new PrepareWriteStage(),
             new CommitStage(),

@@ -1,5 +1,5 @@
 using System.Globalization;
-using System.Text.RegularExpressions;
+using IP.Report.Domain.Shared;
 using IPWeb.AccountingImport.Contracts.Accounting;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
@@ -57,64 +57,12 @@ public static class CashFlowsValueParser
             ]);
         }
 
-        return Regex.IsMatch(normalized, @"^\d+$")
-            ? normalized.PadLeft(4, '0')
-            : normalized;
+        return UniversityCode.FromText(normalized);
     }
 
     public static string InferYearType(string? establishmentType, string filePath, IReadOnlyList<string> headers)
-    {
-        if (!string.IsNullOrWhiteSpace(establishmentType))
-        {
-            if (establishmentType.Contains("私", StringComparison.Ordinal))
-            {
-                return "SY";
-            }
-
-            if (establishmentType.Contains("公", StringComparison.Ordinal) ||
-                establishmentType.Contains("國", StringComparison.Ordinal))
-            {
-                return "FY";
-            }
-        }
-
-        var fileName = Path.GetFileName(filePath);
-        if (Regex.IsMatch(fileName, "私.*校|私立"))
-        {
-            return "SY";
-        }
-
-        if (Regex.IsMatch(fileName, "公.*校|國立"))
-        {
-            return "FY";
-        }
-
-        return headers.Any(header => header.Contains("私立", StringComparison.Ordinal)) ? "SY" : "FY";
-    }
+        => ReportYearType.Infer(establishmentType, filePath, headers).Name;
 
     public static string InferDataSource(string filePath)
-    {
-        var fileName = Path.GetFileName(filePath);
-        if (Regex.IsMatch(fileName, "教.*育.*部"))
-        {
-            return "MOE";
-        }
-
-        if (Regex.IsMatch(fileName, "高.*教"))
-        {
-            return "HEDB";
-        }
-
-        if (Regex.IsMatch(fileName, "技.*專"))
-        {
-            return "TVEDB";
-        }
-
-        if (Regex.IsMatch(fileName, "統.*計.*處"))
-        {
-            return "STAT";
-        }
-
-        return "ACCOUNTING";
-    }
+        => ReportDataSource.FromText(Path.GetFileName(filePath)).Id;
 }

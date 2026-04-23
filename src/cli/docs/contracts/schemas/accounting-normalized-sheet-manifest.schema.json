@@ -1,10 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ipweb.accounting.normalized-sheet-manifest.schema.json",
-  "title": "Accounting normalized sheet manifest",
+  "title": "accounting_normalized_sheet_manifest",
+  "x-documentation": {
+    "version": "2.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-04-23",
+    "changelog": [
+      {
+        "version": "2.0.0",
+        "date": "2026-04-23",
+        "changeId": "required_config_id",
+        "changeType": "breaking_schema"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-04-23",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
   "type": "object",
   "required": [
     "schema",
+    "configId",
     "generatedUtc",
     "sourcePath",
     "sourceSha256",
@@ -19,7 +39,8 @@
     "dataChecksum"
   ],
   "properties": {
-    "schema": { "const": "ipweb.accounting.normalized-sheet.v1" },
+    "schema": { "const": "ipweb.accounting.normalized-sheet.v2" },
+    "configId": { "type": "string", "minLength": 1 },
     "generatedUtc": { "type": "string" },
     "sourcePath": { "type": "string", "minLength": 1 },
     "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },

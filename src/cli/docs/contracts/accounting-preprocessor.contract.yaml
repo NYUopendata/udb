@@ -1,65 +1,192 @@
 schema: ipweb.contract.v1
-id: accounting.cash_flows_statement.preprocessor
-name: 財2-1 source Excel normalization preprocessor
+id: accounting.excel_normalization.preprocessor
+kind: preprocessing_contract
+display_key: accounting_excel_normalization_preprocessor
+metadata:
+  created_date: "2026-04-23"
+  version: "3.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingexcel_normalizationpreprocessor
+  changelog:
+    - version: "3.0.0"
+      date: "2026-04-23"
+      category: breaking_format
+      change_set: structured_yaml_contract
+      binding_ref: narratives/accounting-preprocessor.md#version-300
+    - version: "2.0.0"
+      date: "2026-04-23"
+      category: breaking_behavior
+      change_set: generic_source_headers_contract
+      binding_ref: narratives/accounting-preprocessor.md#version-200
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: finance_statement_2_1_preprocessor
+      binding_ref: narratives/accounting-preprocessor.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-preprocessor.md
+  sections:
+    context: narratives/accounting-preprocessor.md#context-bindings
+    command: narratives/accounting-preprocessor.md#command-bindings
+    config: narratives/accounting-preprocessor.md#config-bindings
+    invariants: narratives/accounting-preprocessor.md#invariant-bindings
+    failures: narratives/accounting-preprocessor.md#failure-bindings
 context:
-  source: 會計處 source workbook
-  target_sheet: 財2-1
-  downstream: ACCOUNTING_CASH_FLOWS_STATEMENT CLI dry-run import
+  source:
+    code: accounting_source_workbook
+    type: xlsx
+    mutation: forbidden
+  config:
+    path: src/cli/config/accounting-normalization.headers.json
+    schema_ref: schemas/accounting-normalization-config.schema.json
+  downstream:
+    contract_ref: accounting.cash_flows_statement.import
 outcome:
-  kind: normalized_acceptance_workbook
-  workbook_shape: single_sheet_xlsx
+  kind: normalized_acceptance_batch
+  workbook_shape: single_sheet_xlsx_per_successful_mapping
   row_shape: one_header_row_plus_data_rows
-contract:
-  command:
-    executable: python
-    script: src/cli/tools/normalize_accounting_excel.py
-    arguments:
-      - --source <source.xlsx>
-      - --sheet 財2-1
-      - --out <external-artifact-dir>
-  inputs:
+command:
+  executable: python
+  script_path: src/cli/tools/normalize_accounting_excel.py
+  options:
     source:
-      type: xlsx
-      mutation: forbidden
-    sheet:
-      default: 財2-1
+      token: --source
+      required: true
+      value_type: path
+      value_ref: context.source
+    config:
+      token: --config
+      required: true
+      value_type: path
+      value_ref: context.config.path
     out:
-      location: external artifact directory
-      repo_policy: do not commit generated source-derived workbooks
-  outputs:
-    normalized_workbook:
-      suffix: .normalized.xlsx
-      constraints:
-        - exactly one worksheet
-        - first row is the flattened header row
-        - remaining rows are source data rows only
-        - definition, note, and source sections are excluded
-    manifest:
-      schema_ref: schemas/accounting-normalized-sheet-manifest.schema.json
-    validation_report:
-      schema_ref: schemas/accounting-normalization-validation-report.schema.json
-  invariants:
-    - source SHA-256 before processing equals source SHA-256 after processing
-    - normalized data-row count equals detected source data-row count
-    - normalized data-cell checksum equals source data-cell checksum
-    - output workbook is readable by OpenXML-based import pipeline
-    - failure exits non-zero and must not emit Python traceback for expected validation errors
+      token: --out
+      required: true
+      value_type: directory_path
+      repository_policy: external_artifact_only
+inputs:
+  source:
+    type: xlsx
+    mutation: forbidden
+  config:
+    schema_ref: schemas/accounting-normalization-config.schema.json
+    required_mapping_fields:
+      - id
+      - fileNamePattern
+      - sheetName
+      - sourceHeaders
+      - headers
+    selectors:
+      source_filename:
+        operator: regex_match
+        left_ref: source.file_name
+        right_ref: mapping.fileNamePattern
+      worksheet:
+        operator: equals
+        left_ref: worksheet.name
+        right_ref: mapping.sheetName
+      source_header_block:
+        operator: ordered_block_match
+        left_ref: worksheet.rows
+        right_ref: mapping.sourceHeaders
+      output_header_row:
+        operator: assign
+        left_ref: normalized.headers
+        right_ref: mapping.headers
+    traceability_fields:
+      - target.titleZh
+      - target.legacyForm
+      - target.table
+  out:
+    location: external_artifact_directory
+    repository_policy: do_not_commit_source_derived_workbooks
+outputs:
+  batch_result:
+    artifact_type: json
+    schema_ref: schemas/accounting-normalization-batch-result.schema.json
+    channel: stdout
+  normalized_workbook:
+    artifact_type: xlsx
+    suffix: .normalized.xlsx
+    constraints:
+      - one_worksheet_per_successful_mapping
+      - first_row_equals_mapping_headers
+      - data_rows_after_source_headers
+      - trailing_blank_materialization
+      - stop_sections_excluded
+  manifest:
+    artifact_type: json
+    schema_ref: schemas/accounting-normalized-sheet-manifest.schema.json
+  validation_report:
+    artifact_type: json
+    schema_ref: schemas/accounting-normalization-validation-report.schema.json
+invariants:
+  - id: source_hash_unchanged
+    operator: equals
+    left_ref: source.sha256.before
+    right_ref: source.sha256.after
+  - id: data_row_count_preserved
+    operator: equals
+    left_ref: source.data_rows.count
+    right_ref: normalized.data_rows.count
+  - id: data_cell_checksum_preserved
+    operator: equals
+    left_ref: source.data_rows.checksum_after_trailing_blank_materialization
+    right_ref: normalized.data_rows.checksum
+  - id: output_openxml_readable
+    operator: validates
+    left_ref: normalized_workbook
+    validator: openxml_reader
+  - id: expected_failure_without_traceback
+    operator: excludes
+    left_ref: expected_failure.stderr
+    right_value: traceback
+  - id: overflow_blocks_artifacts
+    operator: implies
+    left_ref: failures.ColumnCountMismatch
+    right_ref: artifacts.none_for_failed_mapping
+selection_rules:
+  matching:
+    - id: evaluate_filename_matched_mappings
+      operator: regex_match
+      left_ref: source.file_name
+      right_ref: mapping.fileNamePattern
+    - id: ignore_unmatched_support_sheets
+      operator: ignore
+      left_ref: worksheet.name
+      condition_ref: mapping.absent
+    - id: no_matching_config_failure
+      operator: emits_failure
+      condition_ref: matching_rules.empty
+      failure: NoMatchingConfig
 header_rules:
   detection:
-    - row containing 學年度 and 學校統計處代碼
-    - legacy fallback row containing 年度 and 學校代碼
-  flattening:
-    - preserve base columns from source header row
-    - replace merged/grouped cash-flow child headers with detail labels
-    - normalize Chinese parentheses and whitespace
+    algorithm: ordered_block_match
+    source_ref: mapping.sourceHeaders
+    required: true
+  normalization:
+    transforms:
+      - trim_whitespace
+      - normalize_fullwidth_parentheses
+      - normalize_fullwidth_colon
+      - remove_inner_whitespace
 stop_rules:
   stop_before:
-    - blank row
-    - 統計說明
-    - 備註
-    - 資料來源
-review_gates:
-  qa_plan: passed
-  qa_anti_pattern_review: passed
-  exploratory_script_review: passed
-  tests_green: required
+    - blank_row
+    - mapping.stopBefore
+failure_classes:
+  expected:
+    - NoMatchingConfig
+    - SheetNotFound
+    - HeaderRowNotFound
+    - ColumnCountMismatch
+    - NoDataRows
+    - ValidationFailed
+quality_gates:
+  reverse_analysis: passed
+  po_review: passed
+  system_architecture_review: passed
+  qa_review: passed
+  red_first: passed
+  max_review_rounds: 3

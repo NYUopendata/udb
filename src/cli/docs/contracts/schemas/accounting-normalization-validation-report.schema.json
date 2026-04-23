@@ -1,7 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ipweb.accounting.normalization-validation-report.schema.json",
-  "title": "Accounting normalization validation report",
+  "title": "accounting_normalization_validation_report",
+  "x-documentation": {
+    "version": "1.0.0",
+    "status": "implemented",
+    "lastUpdated": "2026-04-23",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-04-23",
+        "changeId": "initial_schema",
+        "changeType": "initial"
+      }
+    ]
+  },
   "type": "object",
   "required": ["schema", "success", "checks", "manifestPath"],
   "properties": {
