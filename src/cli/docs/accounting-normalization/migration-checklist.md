@@ -46,12 +46,12 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W1 | `財2-2` | 118 x 8 | 102 | `accounting-tuitions-fees-income` | `FrmAccountingTuitionsFeesIncome.cs` -> `ACCOUNTING_TUITIONS_FEES_INCOME` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with report-specific CLI importer, JSON/MSSQL providers, and source-to-MSSQL numeric acceptance. |
 | W1 | `財2-3` | 122 x 8 | 102 | `accounting-balance-sheet` | `FrmAccountingBalanceSheet.cs` -> `ACCOUNTING_BALANCE_SHEET` | `NORMALIZATION_READY`, `CLI_DONE` | CLI migration implemented with JSON/MSSQL providers and source-to-MSSQL numeric-sum acceptance. |
 | W2 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
-| W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with `財2-4(0130已提供)` because they share the same table/form. |
+| W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W3 `財2-4(0130已提供)`. |
 | W2 | `財1-5` | 74 x 9 | 46 | `accounting-public-related-ratio` | `FrmAccountingRelatedRatio.cs` -> `ACCOUNTING_RELATED_RATIO` | `NORMALIZATION_READY`, `CLI_PENDING` | Build report-specific repository and numeric sum acceptance. |
 | W2 | `財1-6-113年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-113` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
 | W2 | `財1-6-114年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
 | W3 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
-| W3 | `財2-4(0130已提供)` | 113 x 5 | 104 | `accounting-private-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with `財1-4` because they share the same table/form. |
+| W3 | `財2-4(0130已提供)` | 113 x 5 | 104 | `accounting-private-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W2 `財1-4`. |
 | W3 | `財2-6` | 117 x 21 | 102 | `accounting-private-all-incomes` | `FrmAccountingPrivateAllIncomes.cs` -> `ACCOUNTING_PRIVATE_ALL_INCOMES` | `NORMALIZATION_READY`, `CLI_PENDING` | Build grouped-header DTO and numeric sum acceptance for amount/% columns. |
 | W3 | `財2-7` | 118 x 25 | 102 | `accounting-private-current-expenditure` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_PENDING` | Build grouped-header DTO and numeric sum acceptance for amount/% columns. |
 | W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and numeric sum acceptance. |
@@ -67,7 +67,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | `ACCOUNTING_CASH_FLOWS_STATEMENT` | W1 `財2-1` | Current CLI implementation baseline. |
 | `ACCOUNTING_TUITIONS_FEES_INCOME` | W1 `財2-2` | Independent importer. |
 | `ACCOUNTING_BALANCE_SHEET` | W1 `財2-3` | Independent importer. |
-| `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared repository/interface candidate. |
+| `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared CLI importer implemented. |
 | `ACCOUNTING_RELATED_RATIO` | W2 `財1-5` | Independent importer. |
 | `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target with multiple source shapes; requires explicit variant handling and domain decision for W4 preserved fields. |
 | `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Grouped amount/% columns. |

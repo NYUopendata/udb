@@ -1,7 +1,9 @@
 using IPWeb.AccountingImport.Cli.CommandLine;
 
-return args.Length > 0 && args[0] == "balance-sheet"
-    ? BalanceSheetCommand.Run(args, Console.Out, Console.Error)
-    : args.Length > 0 && args[0] == "tuitions-fees-income"
-        ? TuitionsFeesIncomeCommand.Run(args, Console.Out, Console.Error)
-        : CashFlowsCommand.Run(args, Console.Out, Console.Error);
+return args.Length > 0 && args[0] == "web-address"
+    ? WebAddressCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "balance-sheet"
+        ? BalanceSheetCommand.Run(args, Console.Out, Console.Error)
+        : args.Length > 0 && args[0] == "tuitions-fees-income"
+            ? TuitionsFeesIncomeCommand.Run(args, Console.Out, Console.Error)
+            : CashFlowsCommand.Run(args, Console.Out, Console.Error);

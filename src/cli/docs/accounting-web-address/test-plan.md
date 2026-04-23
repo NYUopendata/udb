@@ -1,10 +1,11 @@
 # ACCOUNTING_WEB_ADDRESS Test Plan
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.1.0 / 2026-04-23: Marked test plan implemented after red-first, green, and real workbook MSSQL acceptance for both source variants.
   - 1.0.0 / 2026-04-23: Established GWT and AAA cases for shared W2 `財1-4` plus W3 `財2-4(0130已提供)` migration.
 
 ## GWT Scenarios

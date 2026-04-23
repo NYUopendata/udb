@@ -1,10 +1,11 @@
 # ACCOUNTING_WEB_ADDRESS Migration Contract Review
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
+- Version: 1.1.0
+- Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.1.0 / 2026-04-23: Marked shared W2/W3 `ACCOUNTING_WEB_ADDRESS` contract gate implemented after green tests and MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Recorded failure baseline, root cause matrix, contract amendments, versioning, and test design gate for shared W2 `財1-4` plus W3 `財2-4(0130已提供)` migration.
 
 ## 1. Failure Baseline
@@ -61,9 +62,9 @@ QA review:
 
 ## 4. Contract Versioning
 
-- `accounting.web_address.import`: `1.0.0`, initial shared CLI import contract.
-- `accounting.web_address.persistence`: `1.0.0`, initial JSON/MSSQL persistence contract.
-- CLI contract changelog: `1.11.0`, adds shared W2/W3 `ACCOUNTING_WEB_ADDRESS` migration contracts.
+- `accounting.web_address.import`: `1.0.0`, implemented shared CLI import contract.
+- `accounting.web_address.persistence`: `1.0.0`, implemented JSON/MSSQL persistence contract.
+- CLI contract changelog: `1.12.0`, marks shared W2/W3 `ACCOUNTING_WEB_ADDRESS` migration implemented with acceptance evidence.
 
 ## 5. Test Design Packet
 

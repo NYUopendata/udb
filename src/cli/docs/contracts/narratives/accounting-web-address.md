@@ -2,7 +2,7 @@
 
 Document metadata:
 - Version: 1.0.0
-- Status: approved_for_implementation
+- Status: implemented
 - Last updated: 2026-04-23
 - Contract binding: `../accounting-web-address.contract.yaml`
 - Changelog:

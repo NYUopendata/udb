@@ -95,7 +95,7 @@ sheets:
     config_id: accounting-public-web-address
     legacy_form: FrmAccountingWebAddress.cs
     target_table: ACCOUNTING_WEB_ADDRESS
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
   - source: W2
     sheet: 財1-5
     physical_rows: 74
@@ -143,7 +143,7 @@ sheets:
     config_id: accounting-private-web-address
     legacy_form: FrmAccountingWebAddress.cs
     target_table: ACCOUNTING_WEB_ADDRESS
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
   - source: W3
     sheet: 財2-6
     physical_rows: 117
