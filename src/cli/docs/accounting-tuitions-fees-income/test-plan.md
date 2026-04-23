@@ -1,0 +1,41 @@
+# ACCOUNTING_TUITIONS_FEES_INCOME Test Plan
+
+Document metadata:
+- Version: 1.0.0
+- Status: approved_for_implementation
+- Last updated: 2026-04-23
+- Changelog:
+  - 1.0.0 / 2026-04-23: Established GWT and AAA cases for W1 `財2-2` migration.
+
+## GWT Scenarios
+
+- Given a `財2-2` source workbook that matches the approved tuition-fees-income report format, when the source is normalized, then the original workbook remains unchanged and the normalized result contains only the report header and report data rows.
+- Given an accepted `財2-2` workbook, when the user requests a non-writing import, then the system produces reviewable tuition-fees-income rows without database side effects.
+- Given legacy `財2-2` headers, when the report is imported, then the same business fields are recognized as in the legacy ImportExcel flow.
+- Given a report missing required tuition-fees-income columns, when the report is imported, then it is rejected before writeable rows are produced.
+- Given a report containing an invalid year, amount, or percent, when the report is imported, then it is rejected before writeable rows are produced.
+- Given school master data contains a matching school id, when a report is imported, then the stored school key follows the legacy lookup result.
+- Given accepted rows are committed to the report table, when keys are assigned, then each report row receives the legacy report key shape.
+- Given a source workbook has been committed to the report table, when final acceptance runs, then every compared table value and every numeric column total matches the source-derived business data.
+
+## AAA Test Cases
+
+- Arrange a workbook using the current official `財2-2` normalized header vocabulary; Act import without writing; Assert accepted row count, year type, source type, school key, tuition income, total income, and percent.
+- Arrange a workbook using legacy `財2-2` headers; Act import; Assert each legacy header maps to the equivalent tuition-fees-income business field.
+- Arrange a workbook missing `總收入`; Act import; Assert `MissingRequiredHeader` and no persistence result.
+- Arrange a workbook with accounting parentheses in numeric columns; Act import; Assert the amount value is negative.
+- Arrange normalized percent header `學雜費收入占總收入比率%`; Act import `25`; Assert stored percent is `25`.
+- Arrange normalized percent header `學雜費收入占總收入比率%`; Act import `0.25`; Assert stored percent is `0.25`.
+- Arrange an invalid percent token; Act import; Assert `InvalidPercent`.
+- Arrange school master data with a matching school id; Act resolve report rows; Assert the padded school code receives the stored school key.
+- Arrange a report-key sequence with a known starting point; Act assign report keys; Assert the first assigned key matches the legacy key format.
+- Arrange source data and committed table rows for the same `財2-2` report; Act final acceptance; Assert row count, row values, numeric totals, and sequence position match.
+
+## Technical Guards
+
+- Data model constructor parameters must equal `ACCOUNTING_TUITIONS_FEES_INCOME` table columns in order.
+- DataTable column names must equal the target table columns in order.
+- JSON artifact schema id must be stable.
+- MSSQL persistence must allocate keys and bulk insert inside one context transaction.
+- Architecture tests must keep accounting pipeline code independent from infrastructure adapters.
+
