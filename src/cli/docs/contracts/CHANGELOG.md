@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.10.0
+- Version: 1.11.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.11.0 / 2026-04-23: Added shared W2 財1-4 and W3 財2-4 web-address import and persistence contracts for the next migration step.
   - 1.10.0 / 2026-04-23: Marked W1 財2-3 balance-sheet migration implemented with real MSSQL acceptance evidence.
   - 1.9.0 / 2026-04-23: Added W1 財2-3 balance-sheet import and persistence contracts for the next migration step.
   - 1.8.0 / 2026-04-23: Added W1 財2-2 tuitions-fees-income import and persistence contracts for the next migration step.
@@ -22,6 +23,26 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## accounting.web_address.import
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added shared W2 `財1-4` and W3 `財2-4(0130已提供)` CLI import contract for `ACCOUNTING_WEB_ADDRESS`.
+- Bound both source variants, normalization configs, legacy form, headers, nullable year, provider-selected persistence, legacy university lookup, and web-address value rules.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
+## accounting.web_address.persistence
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_WEB_ADDRESS`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL acceptance gates.
+- Bound semantic details to `narratives/accounting-web-address-persistence.md`.
 
 ## accounting.balance_sheet.import
 
@@ -248,6 +269,8 @@ Change type: initial contract baseline.
 - `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-balance-sheet/test-plan.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-balance-sheet/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-web-address/migration-contract-review.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `../accounting-web-address/test-plan.md` - 1.0.0, approved_for_implementation, 2026-04-23.
 - `narratives/accounting-cash-flows.md` - 3.2.0, implemented, 2026-04-23.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
@@ -255,6 +278,8 @@ Change type: initial contract baseline.
 - `narratives/accounting-tuitions-fees-income-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-balance-sheet.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-web-address.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `narratives/accounting-web-address-persistence.md` - 1.0.0, approved_for_implementation, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.

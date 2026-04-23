@@ -1,0 +1,93 @@
+schema: ipweb.contract.v1
+id: accounting.web_address.persistence
+kind: report_persistence_contract
+display_key: accounting_web_address_persistence
+metadata:
+  created_date: "2026-04-23"
+  version: "1.0.0"
+  status: approved_for_implementation
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingweb_addresspersistence
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_web_address_persistence_contract
+      binding_ref: narratives/accounting-web-address-persistence.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-web-address-persistence.md
+target:
+  table: ACCOUNTING_WEB_ADDRESS
+  data_model: WebAddressDataModel
+  data_table_builder: WebAddressDataTable
+name_binding:
+  data_model_members:
+    target: constructor_parameters
+    source: columns.ordered
+    match: exact
+    case_sensitive: true
+    ordered: true
+columns:
+  ordered:
+    - RPT_SEQ
+    - WEB_ADDRESS_KEY
+    - WEB_ADDRESS_SERIAL_KEY
+    - YEAR
+    - DATA_SOURCE
+    - UNIVERSITY_KEY
+    - WEB_ADDRESS
+    - HAVE_DATA
+    - ACTIVE
+    - TRX_DATE
+    - TRX_USER_KEY
+    - TRX_USER_SERIAL_KEY
+mapping:
+  source_ref: accounting.web_address.write_plan_row
+  key:
+    source: sys_sequence_service
+    allocator_id: SEQ_RPT
+    service_interface: ISysSequenceService
+    service_method: GetsysKey
+    target_column: WEB_ADDRESS_KEY
+  generated_values:
+    RPT_SEQ:
+      source: row_index
+      start: 0
+      step: 1
+  fixed_values:
+    WEB_ADDRESS_SERIAL_KEY: 1
+    HAVE_DATA: "Y"
+    ACTIVE: "N"
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+providers:
+  json:
+    implementation: JsonWebAddressPersistence
+    artifact_schema: ipweb.accounting.web-address.persistence-artifact.v1
+  mssql:
+    implementation: SqlWebAddressPersistence
+    bulk_insert: true
+    transaction: true
+acceptance:
+  verifier:
+    runtime: python3
+    path: src/cli/tools/verify_web_address_mssql_acceptance.py
+    output_schema: ipweb.accounting.web-address.mssql-acceptance.v1
+  sources:
+    - type: xlsx
+      sheet: 財1-4
+      normalization_config_id: accounting-public-web-address
+    - type: xlsx
+      sheet: 財2-4(0130已提供)
+      normalization_config_id: accounting-private-web-address
+  database:
+    table: ACCOUNTING_WEB_ADDRESS
+    order_by: [WEB_ADDRESS_KEY, WEB_ADDRESS_SERIAL_KEY]
+  value_compare:
+    columns: [RPT_SEQ, WEB_ADDRESS_KEY, WEB_ADDRESS_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, WEB_ADDRESS, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  numeric_sum_compare:
+    columns: [RPT_SEQ]
+  sequence_compare:
+    allocator_id: SEQ_RPT
+    start_now_value: 0
+    expected_now_value: source_row_count_plus_start
