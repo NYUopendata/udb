@@ -1,0 +1,239 @@
+schema: ipweb.accounting.migration-checklist.v1
+version: 1.0.0
+status: active
+last_updated: 2026-04-23
+source_scope:
+  folder: /home/cys/計畫工作/115/會計處
+  workbooks:
+    - alias: W1
+      file_name: (1階)(會計私立-嘉芸)財2-1至財2-3.xlsx
+    - alias: W2
+      file_name: (2階)(會計國立-昱宏)財1-4至財1-6-給二科(115.04.20).xlsx
+    - alias: W3
+      file_name: (2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx
+    - alias: W4
+      file_name: 財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx
+scan_summary:
+  workbook_count: 4
+  sheet_count: 18
+  configured_report_sheet_count: 14
+  normalization_passed_count: 14
+  normalization_failed_count: 0
+  support_only_sheet_count: 4
+  absent_source_sheets:
+    - 財2-5
+status_codes:
+  - SUPPORT_ONLY
+  - NORMALIZATION_READY
+  - CLI_DONE
+  - CLI_PENDING
+  - DOMAIN_DECISION
+gate_codes:
+  - CONTRACT_ENTRY
+  - LEGACY_EQUIVALENCE
+  - HEADERS_LOCKED
+  - XLSX_DTO
+  - DOMAIN_MODEL
+  - DATA_MODEL
+  - WRITER_IMPLEMENTATION
+  - TRANSACTION_BULK_INSERT
+  - DRY_RUN_UNIVERSITY_READ
+  - ROW_AND_NUMERIC_ACCEPTANCE
+sheets:
+  - source: W1
+    sheet: 學校清單
+    physical_rows: 164
+    max_columns: 6
+    data_rows: null
+    configured: false
+    status: [SUPPORT_ONLY]
+    target: null
+  - source: W1
+    sheet: 財2-1
+    physical_rows: 139
+    max_columns: 11
+    data_rows: 102
+    configured: true
+    config_id: accounting-cash-flows-statement
+    legacy_form: FrmAccountingCashFlowsStatement.cs
+    target_table: ACCOUNTING_CASH_FLOWS_STATEMENT
+    status: [NORMALIZATION_READY, CLI_DONE]
+  - source: W1
+    sheet: 財2-2
+    physical_rows: 118
+    max_columns: 8
+    data_rows: 102
+    configured: true
+    config_id: accounting-tuitions-fees-income
+    legacy_form: FrmAccountingTuitionsFeesIncome.cs
+    target_table: ACCOUNTING_TUITIONS_FEES_INCOME
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W1
+    sheet: 財2-3
+    physical_rows: 122
+    max_columns: 8
+    data_rows: 102
+    configured: true
+    config_id: accounting-balance-sheet
+    legacy_form: FrmAccountingBalanceSheet.cs
+    target_table: ACCOUNTING_BALANCE_SHEET
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W2
+    sheet: 學校清單
+    physical_rows: 163
+    max_columns: 5
+    data_rows: null
+    configured: false
+    status: [SUPPORT_ONLY]
+    target: null
+  - source: W2
+    sheet: 財1-4
+    physical_rows: 59
+    max_columns: 5
+    data_rows: 46
+    configured: true
+    config_id: accounting-public-web-address
+    legacy_form: FrmAccountingWebAddress.cs
+    target_table: ACCOUNTING_WEB_ADDRESS
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W2
+    sheet: 財1-5
+    physical_rows: 74
+    max_columns: 9
+    data_rows: 46
+    configured: true
+    config_id: accounting-public-related-ratio
+    legacy_form: FrmAccountingRelatedRatio.cs
+    target_table: ACCOUNTING_RELATED_RATIO
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W2
+    sheet: "財1-6-113年度查核(已更新至115年3月) "
+    physical_rows: 29
+    max_columns: 14
+    data_rows: 8
+    configured: true
+    config_id: accounting-public-financial-situation-113
+    legacy_form: FrmAccountingFinancialSituation.cs
+    target_table: ACCOUNTING_FINANCIAL_SITUATION
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W2
+    sheet: "財1-6-114年度查核(已更新至115年3月) "
+    physical_rows: 29
+    max_columns: 14
+    data_rows: 8
+    configured: true
+    config_id: accounting-public-financial-situation-114
+    legacy_form: FrmAccountingFinancialSituation.cs
+    target_table: ACCOUNTING_FINANCIAL_SITUATION
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W3
+    sheet: 學校清單
+    physical_rows: 163
+    max_columns: 5
+    data_rows: null
+    configured: false
+    status: [SUPPORT_ONLY]
+    target: null
+  - source: W3
+    sheet: 財2-4(0130已提供)
+    physical_rows: 113
+    max_columns: 5
+    data_rows: 104
+    configured: true
+    config_id: accounting-private-web-address
+    legacy_form: FrmAccountingWebAddress.cs
+    target_table: ACCOUNTING_WEB_ADDRESS
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W3
+    sheet: 財2-6
+    physical_rows: 117
+    max_columns: 21
+    data_rows: 102
+    configured: true
+    config_id: accounting-private-all-incomes
+    legacy_form: FrmAccountingPrivateAllIncomes.cs
+    target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W3
+    sheet: 財2-7
+    physical_rows: 118
+    max_columns: 25
+    data_rows: 102
+    configured: true
+    config_id: accounting-private-current-expenditure
+    legacy_form: FrmAccountingPrivateCurrentExpenditure.cs
+    target_table: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W3
+    sheet: 財2-8
+    physical_rows: 114
+    max_columns: 12
+    data_rows: 102
+    configured: true
+    config_id: accounting-private-capital-expenditure
+    legacy_form: FrmAccountingPrivateCapitalExpenditure.cs
+    target_table: ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W3
+    sheet: 財2-10
+    physical_rows: 117
+    max_columns: 9
+    data_rows: 102
+    configured: true
+    config_id: accounting-balance-of-payments
+    legacy_form: FrmAccountingBalanceOfPayments.cs
+    target_table: ACCOUNTING_BALANCE_OF_PAYMENTS
+    status: [NORMALIZATION_READY, CLI_PENDING]
+  - source: W4
+    sheet: 114年全部畫面
+    physical_rows: 96
+    max_columns: 13
+    data_rows: 92
+    configured: true
+    config_id: accounting-private-cpa-audit-114
+    legacy_form: FrmAccountingFinancialSituation.cs
+    target_table: ACCOUNTING_FINANCIAL_SITUATION
+    status: [NORMALIZATION_READY, CLI_PENDING, DOMAIN_DECISION]
+  - source: W4
+    sheet: 尚需追蹤名單1
+    physical_rows: 68
+    max_columns: 13
+    data_rows: 44
+    configured: true
+    config_id: accounting-private-cpa-follow-up-list
+    legacy_form: FrmAccountingFinancialSituation.cs
+    target_table: ACCOUNTING_FINANCIAL_SITUATION
+    status: [NORMALIZATION_READY, CLI_PENDING, DOMAIN_DECISION]
+  - source: W4
+    sheet: 尚需追蹤名單
+    physical_rows: 19
+    max_columns: 6
+    data_rows: null
+    configured: false
+    status: [SUPPORT_ONLY]
+    target: null
+target_table_groups:
+  - target_table: ACCOUNTING_CASH_FLOWS_STATEMENT
+    sheet_refs: [W1:財2-1]
+  - target_table: ACCOUNTING_TUITIONS_FEES_INCOME
+    sheet_refs: [W1:財2-2]
+  - target_table: ACCOUNTING_BALANCE_SHEET
+    sheet_refs: [W1:財2-3]
+  - target_table: ACCOUNTING_WEB_ADDRESS
+    sheet_refs: [W2:財1-4, W3:財2-4(0130已提供)]
+  - target_table: ACCOUNTING_RELATED_RATIO
+    sheet_refs: [W2:財1-5]
+  - target_table: ACCOUNTING_FINANCIAL_SITUATION
+    sheet_refs:
+      - "W2:財1-6-113年度查核(已更新至115年3月) "
+      - "W2:財1-6-114年度查核(已更新至115年3月) "
+      - W4:114年全部畫面
+      - W4:尚需追蹤名單1
+  - target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
+    sheet_refs: [W3:財2-6]
+  - target_table: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
+    sheet_refs: [W3:財2-7]
+  - target_table: ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
+    sheet_refs: [W3:財2-8]
+  - target_table: ACCOUNTING_BALANCE_OF_PAYMENTS
+    sheet_refs: [W3:財2-10]

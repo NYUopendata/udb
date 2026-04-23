@@ -1,0 +1,91 @@
+# Accounting Excel Migration Checklist
+
+Document metadata:
+- Version: 1.0.0
+- Status: active
+- Last updated: 2026-04-23
+- Changelog:
+  - 1.0.0 / 2026-04-23: Scanned all sheets from the four accounting source workbooks and established the migration checklist.
+
+## Source Scope
+
+Source folder: `/home/cys/計畫工作/115/會計處`
+
+Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-checklist.yaml`
+
+| Alias | Source Excel |
+| --- | --- |
+| W1 | `(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx` |
+| W2 | `(2階)(會計國立-昱宏)財1-4至財1-6-給二科(115.04.20).xlsx` |
+| W3 | `(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx` |
+| W4 | `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx` |
+
+## Scan Summary
+
+- Workbooks scanned: 4.
+- Sheets scanned: 18.
+- Report sheets with normalization config: 14.
+- Normalization scan result: 14 passed, 0 failed.
+- Support-only sheets: 4.
+- Source scope does not contain a `財2-5` sheet.
+
+## Status Legend
+
+- `SUPPORT_ONLY`: Reference, lookup, or summary sheet. Do not migrate as a report table importer.
+- `NORMALIZATION_READY`: Source sheet can be normalized by `accounting-normalization.headers.json`.
+- `CLI_DONE`: CLI parser/persistence path exists for this report.
+- `CLI_PENDING`: CLI importer, persistence data model, repository, and acceptance checks still need implementation.
+- `DOMAIN_DECISION`: Business/domain meaning must be confirmed before persistence behavior is finalized.
+
+## Sheet Checklist
+
+| Source | Sheet | Physical rows x cols | Data rows | Config id | Legacy target | Migration state | Next action |
+| --- | --- | ---: | ---: | --- | --- | --- | --- |
+| W1 | `學校清單` | 164 x 6 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
+| W1 | `財2-1` | 139 x 11 | 102 | `accounting-cash-flows-statement` | `FrmAccountingCashFlowsStatement.cs` -> `ACCOUNTING_CASH_FLOWS_STATEMENT` | `NORMALIZATION_READY`, `CLI_DONE` | Keep as baseline for importer/persistence pattern and source-vs-db numeric acceptance. |
+| W1 | `財2-2` | 118 x 8 | 102 | `accounting-tuitions-fees-income` | `FrmAccountingTuitionsFeesIncome.cs` -> `ACCOUNTING_TUITIONS_FEES_INCOME` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and JSON/database writers. |
+| W1 | `財2-3` | 122 x 8 | 102 | `accounting-balance-sheet` | `FrmAccountingBalanceSheet.cs` -> `ACCOUNTING_BALANCE_SHEET` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and JSON/database writers. |
+| W2 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
+| W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with `財2-4(0130已提供)` because they share the same table/form. |
+| W2 | `財1-5` | 74 x 9 | 46 | `accounting-public-related-ratio` | `FrmAccountingRelatedRatio.cs` -> `ACCOUNTING_RELATED_RATIO` | `NORMALIZATION_READY`, `CLI_PENDING` | Build report-specific repository and numeric sum acceptance. |
+| W2 | `財1-6-113年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-113` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
+| W2 | `財1-6-114年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
+| W3 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
+| W3 | `財2-4(0130已提供)` | 113 x 5 | 104 | `accounting-private-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with `財1-4` because they share the same table/form. |
+| W3 | `財2-6` | 117 x 21 | 102 | `accounting-private-all-incomes` | `FrmAccountingPrivateAllIncomes.cs` -> `ACCOUNTING_PRIVATE_ALL_INCOMES` | `NORMALIZATION_READY`, `CLI_PENDING` | Build grouped-header DTO and numeric sum acceptance for amount/% columns. |
+| W3 | `財2-7` | 118 x 25 | 102 | `accounting-private-current-expenditure` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_PENDING` | Build grouped-header DTO and numeric sum acceptance for amount/% columns. |
+| W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and numeric sum acceptance. |
+| W3 | `財2-10` | 117 x 9 | 102 | `accounting-balance-of-payments` | `FrmAccountingBalanceOfPayments.cs` -> `ACCOUNTING_BALANCE_OF_PAYMENTS` | `NORMALIZATION_READY`, `CLI_PENDING` | Preserve the existing legacy BalanceOfPayments handler semantics while moving to CLI persistence. |
+| W4 | `114年全部畫面` | 96 x 13 | 92 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm preserved unlabeled columns before final persistence mapping. |
+| W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm follow-up-list semantics before merging into financial-situation persistence. |
+| W4 | `尚需追蹤名單` | 19 x 6 | - | - | - | `SUPPORT_ONLY` | Keep as summary/reference evidence; do not migrate as a report importer unless PO creates a separate report requirement. |
+
+## Target Table Groups
+
+| Target table | Source sheets | Migration note |
+| --- | --- | --- |
+| `ACCOUNTING_CASH_FLOWS_STATEMENT` | W1 `財2-1` | Current CLI implementation baseline. |
+| `ACCOUNTING_TUITIONS_FEES_INCOME` | W1 `財2-2` | Independent importer. |
+| `ACCOUNTING_BALANCE_SHEET` | W1 `財2-3` | Independent importer. |
+| `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared repository/interface candidate. |
+| `ACCOUNTING_RELATED_RATIO` | W2 `財1-5` | Independent importer. |
+| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target with multiple source shapes; requires explicit variant handling and domain decision for W4 preserved fields. |
+| `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Grouped amount/% columns. |
+| `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | W3 `財2-7` | Grouped amount/% columns. |
+| `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Independent importer. |
+| `ACCOUNTING_BALANCE_OF_PAYMENTS` | W3 `財2-10` | Legacy already uses a dedicated BalanceOfPayments handler. |
+
+## Migration Gates Per Report Sheet
+
+For every `CLI_PENDING` report sheet:
+
+- [ ] Contract entry exists and remains machine-readable.
+- [ ] Legacy form/table equivalence is reviewed.
+- [ ] Source headers and normalized headers are locked.
+- [ ] Read-from-xlsx DTO is created as a readonly data structure.
+- [ ] Business/domain model is created or reused without mixing DTO/data model concerns.
+- [ ] Persistence data model mirrors database columns.
+- [ ] Dapper repository or JSON writer implements the shared writer interface.
+- [ ] Context transaction and bulk insert behavior is covered.
+- [ ] Dry-run path reads `UNIVERSITY_KEY` but does not write.
+- [ ] Acceptance compares row counts and numeric column sums against source Excel through Python evidence.
