@@ -63,13 +63,22 @@ def main(argv: list[str]) -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     source_hash_before = sha256_file(source)
-    sheets = read_workbook(source)
+    try:
+        sheets = read_workbook(source)
+    except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
+        print(f"normalization failed: {exc}", file=sys.stderr)
+        return 2
+
     if args.sheet not in sheets:
         print(f"sheet not found: {args.sheet}", file=sys.stderr)
         return 2
 
-    matrix = read_sheet_matrix(source, sheets[args.sheet])
-    normalized = normalize_financial_2_1(matrix)
+    try:
+        matrix = read_sheet_matrix(source, sheets[args.sheet])
+        normalized = normalize_financial_2_1(matrix)
+    except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
+        print(f"normalization failed: {exc}", file=sys.stderr)
+        return 2
     data_checksum = checksum_rows(normalized.data_rows)
 
     base_name = safe_name(f"{source.stem}-{args.sheet}-{data_checksum[:12]}")

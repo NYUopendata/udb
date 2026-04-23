@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.accounting.normalized-sheet-manifest.schema.json",
+  "title": "Accounting normalized sheet manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "generatedUtc",
+    "sourcePath",
+    "sourceSha256",
+    "sourceSheet",
+    "sourceHeaderRows",
+    "sourceDataStartRow",
+    "sourceDataEndRow",
+    "outputPath",
+    "outputSha256",
+    "headers",
+    "dataRowCount",
+    "dataChecksum"
+  ],
+  "properties": {
+    "schema": { "const": "ipweb.accounting.normalized-sheet.v1" },
+    "generatedUtc": { "type": "string" },
+    "sourcePath": { "type": "string", "minLength": 1 },
+    "sourceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "sourceSheet": { "type": "string", "minLength": 1 },
+    "sourceHeaderRows": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 },
+      "minItems": 1
+    },
+    "sourceDataStartRow": { "type": "integer", "minimum": 1 },
+    "sourceDataEndRow": { "type": "integer", "minimum": 1 },
+    "outputPath": { "type": "string", "minLength": 1 },
+    "outputSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "headers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "dataRowCount": { "type": "integer", "minimum": 1 },
+    "dataChecksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

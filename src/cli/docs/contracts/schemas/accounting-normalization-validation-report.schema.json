@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.accounting.normalization-validation-report.schema.json",
+  "title": "Accounting normalization validation report",
+  "type": "object",
+  "required": ["schema", "success", "checks", "manifestPath"],
+  "properties": {
+    "schema": { "const": "ipweb.accounting.normalization-validation.v1" },
+    "success": { "type": "boolean" },
+    "manifestPath": { "type": "string", "minLength": 1 },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "passed", "expected", "actual"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "expected": {},
+          "actual": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
