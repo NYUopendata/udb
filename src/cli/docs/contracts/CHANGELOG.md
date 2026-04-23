@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
 - Last updated: 2026-04-23
 - Changelog:
+  - 1.3.0 / 2026-04-23: Added local accounting import MSSQL test database bootstrap contract.
   - 1.2.0 / 2026-04-23: Converted contract YAML to machine-only structure and moved human-readable semantics into narrative bindings.
   - 1.1.0 / 2026-04-23: Added related contract governance documents to the tracked version set.
   - 1.0.0 / 2026-04-23: Established the CLI contracts changelog.
@@ -13,6 +14,16 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## accounting.test_db.bootstrap
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added a Docker Compose based SQL Server 2022 local test database contract for CLI accounting import integration.
+- Captured QueryService support tables, generated UniversityInfo seed policy, accounting report table empty-state rule, init order, and verification checks.
+- Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
 
 ## accounting.cash_flows_statement.import
 
@@ -79,6 +90,7 @@ Change type: initial contract baseline.
 - `../accounting-cash-flows/implementation-review.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows.md` - 2.0.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-test-db.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.

@@ -1,0 +1,36 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: accounting-import-mssql
+    ports:
+      - "${MSSQL_PORT:-14334}:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      MSSQL_MEMORY_LIMIT_MB: ${MSSQL_MEMORY_LIMIT_MB:-2048}
+    mem_limit: 3g
+    mem_reservation: 2g
+    shm_size: 1g
+    volumes:
+      - accounting-mssql-data:/var/opt/mssql
+
+  accounting-db-init:
+    build:
+      context: .
+    container_name: accounting-import-db-init
+    depends_on:
+      - mssql
+    environment:
+      MSSQL_HOST: mssql
+      MSSQL_PORT: 1433
+      MSSQL_USER: sa
+      MSSQL_PASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_NAME: ${DB_NAME:-IPWEB_ACCOUNTING_IT}
+      SCHEMA_ROOT: docker/accounting-import-mssql/sql
+      UNIVERSITY_SEED_PATH: docker/accounting-import-mssql/.local/generated/03-seed-universities.sql
+    volumes:
+      - ../../:/workspace
+
+volumes:
+  accounting-mssql-data:

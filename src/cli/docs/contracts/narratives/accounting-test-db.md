@@ -1,0 +1,31 @@
+# Accounting Test DB Narrative
+
+Document metadata:
+- Version: 1.0.0
+- Status: implemented
+- Last updated: 2026-04-23
+- Contract binding: `../accounting-test-db.contract.yaml`
+
+## Version 1.0.0
+
+建立 CLI accounting import 的本機 SQL Server 測試資料庫契約。這份 Markdown 承擔說明責任；YAML 只保留工具可解析的 runtime、seed、schema 與 verification 資料。
+
+## Runtime Bindings
+
+測試環境採兩個容器：SQL Server 長駐，初始化 runner 短生命週期執行後退出。SQL Server image 使用 Microsoft 官方 2022 Linux container，並透過 compose memory limit、memory reservation、shared memory、`MSSQL_MEMORY_LIMIT_MB` 限制本機資源使用。
+
+## Seed Bindings
+
+`UniversityInfo` seed 來自會計處 Excel 的 `學校清單` sheet。來源欄位固定為 `設立別 / 學校類別 / 學校代碼 / 學校名稱`。學校代碼正規化規則與 CLI domain `UniversityCode` 保持一致：純數字補左側 0 到 4 碼，非純數字維持原樣。
+
+多本 Excel 若出現同一學校代碼但名稱或分類不同，採用使用者指定的「最新覆蓋」策略。generator 依檔案修改時間與檔名排序，後處理來源會覆蓋先前來源，衝突紀錄輸出到本機 `.local/generated/university-seed-report.json`。
+
+## Schema Bindings
+
+QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要的三張表。報表 schema 以 ImportExcel 財務匯入的 direct INSERT、DataTable bulk insert、BalanceOfPayments handler，以及 CLI normalization config 所列 target tables 為來源。
+
+報表資料表初始化後必須為空，避免假資料污染後續整合測試的寫入行為；目前只 seed QueryService 會讀取的學校基本資料、combo list 與 current state。
+
+## Verification Bindings
+
+初始化最後執行 SQL verification：檢查必要資料表存在、QueryService join 可取得 current non-old university rows、所有 accounting report tables row count 為 0。CLI smoke test 使用 `--university-lookup dapper` 驗證 CLI 能透過 `ConnectionStrings:Opendata` 走 Dapper resolver。

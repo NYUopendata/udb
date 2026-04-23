@@ -1,0 +1,134 @@
+schema: ipweb.contract.v1
+id: accounting.test_db.bootstrap
+kind: docker_database_bootstrap_contract
+display_key: accounting_test_db_bootstrap
+metadata:
+  created_date: "2026-04-23"
+  version: "1.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingtest_dbbootstrap
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: docker_mssql_queryservice_seed_accounting_empty_tables
+      binding_ref: narratives/accounting-test-db.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-test-db.md
+  sections:
+    runtime: narratives/accounting-test-db.md#runtime-bindings
+    seed: narratives/accounting-test-db.md#seed-bindings
+    schema: narratives/accounting-test-db.md#schema-bindings
+    verification: narratives/accounting-test-db.md#verification-bindings
+runtime:
+  compose_file: docker/accounting-import-mssql/docker-compose.yml
+  services:
+    mssql:
+      image: mcr.microsoft.com/mssql/server:2022-latest
+      container_name: accounting-import-mssql
+      port_env: MSSQL_PORT
+      internal_port: 1433
+      environment:
+        ACCEPT_EULA: "Y"
+        MSSQL_PID: Developer
+        MSSQL_SA_PASSWORD: env:MSSQL_SA_PASSWORD
+        MSSQL_MEMORY_LIMIT_MB: env:MSSQL_MEMORY_LIMIT_MB
+      resource_limits:
+        mem_limit: 3g
+        mem_reservation: 2g
+        shm_size: 1g
+      volumes:
+        - accounting-mssql-data:/var/opt/mssql
+    accounting_db_init:
+      build_context: docker/accounting-import-mssql
+      image_base: mcr.microsoft.com/mssql-tools:latest
+      entrypoint: /scripts/init.sh
+      lifecycle: one_shot
+database:
+  name_env: DB_NAME
+  default_name: IPWEB_ACCOUNTING_IT
+  recovery_model: SIMPLE
+init_order:
+  - docker/accounting-import-mssql/sql/00-create-database.sql
+  - docker/accounting-import-mssql/sql/01-queryservice-schema.sql
+  - docker/accounting-import-mssql/sql/02-accounting-schema.sql
+  - docker/accounting-import-mssql/sql/03-reference-seed.sql
+  - docker/accounting-import-mssql/.local/generated/03-seed-universities.sql
+  - docker/accounting-import-mssql/sql/04-clear-report-tables.sql
+  - docker/accounting-import-mssql/sql/90-verify.sql
+seed:
+  university:
+    generator: docker/accounting-import-mssql/scripts/generate-university-seed.py
+    source_dir_env: SOURCE_EXCEL_DIR
+    workbook_glob: "*.xlsx"
+    sheet_name: 學校清單
+    source_columns:
+      build_type:
+        index: 2
+        header: 設立別
+      university_type:
+        index: 3
+        header: 學校類別
+      university_id:
+        index: 4
+        header: 學校代碼
+      university_name:
+        index: 5
+        header: 學校名稱
+    normalization:
+      university_id: numeric_pad_left_4
+      university_key: prefix_UT_university_id
+    source_order: mtime_ns_asc_name_asc
+    conflict_policy: latest_overwrite
+    report_schema: ipweb.accounting.test-db.university-seed-report.v1
+queryservice_schema:
+  source_ref: src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+  tables:
+    - SYS_B_UNIVERSITY
+    - SSYS_COMBOBOX_LIST
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+  output_dto: src/cli/src/IPWeb.AccountingImport.Cli/Queries/UniversityDto.cs
+accounting_schema:
+  empty_after_init: true
+  source_refs:
+    - ImportExcel/OpenData/Financial
+    - ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Commands/ImportAccountingBalanceOfPaymentsHandler.cs
+    - src/cli/config/accounting-normalization.headers.json
+  tables:
+    - ACCOUNTING_CASH_FLOWS_STATEMENT
+    - ACCOUNTING_TUITIONS_FEES_INCOME
+    - ACCOUNTING_BALANCE_SHEET
+    - ACCOUNTING_WEB_ADDRESS
+    - ACCOUNTING_RELATED_RATIO
+    - ACCOUNTING_FINANCIAL_SITUATION
+    - ACCOUNTING_PRIVATE_ALL_INCOMES
+    - ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
+    - ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
+    - ACCOUNTING_BALANCE_OF_PAYMENTS
+    - ACCOUNTING_FINANCIAL_MONITORING_INDICATOR
+verification:
+  compose_config: required
+  seed_generation:
+    selected_row_count:
+      operator: greater_than
+      right_value: 0
+  database:
+    expected_tables:
+      operator: exists_all
+      left_ref:
+        - queryservice_schema.tables
+        - accounting_schema.tables
+    queryservice_rows:
+      operator: greater_than
+      right_value: 0
+    accounting_tables:
+      operator: row_count_equals
+      right_value: 0
+  cli_smoke:
+    command:
+      - cash-flows
+      - import
+    options:
+      university_lookup: dapper
+      format: json
