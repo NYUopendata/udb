@@ -1,0 +1,111 @@
+schema: ipweb.contract.v1
+id: accounting.balance_sheet.import
+kind: cli_import_contract
+display_key: accounting_balance_sheet_import
+metadata:
+  created_date: "2026-04-23"
+  version: "1.0.0"
+  status: approved_for_implementation
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingbalance_sheetimport
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_balance_sheet_import_contract
+      binding_ref: narratives/accounting-balance-sheet.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-balance-sheet.md
+context:
+  source:
+    code: finance_statement_2_3
+    sheet_label: 財2-3
+    normalization_config_id: accounting-balance-sheet
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingBalanceSheet.cs
+    entity_path: ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_BALANCE_SHEET.cs
+  target:
+    table: ACCOUNTING_BALANCE_SHEET
+command:
+  executable: ipweb-import
+  verbs: [balance-sheet, import]
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: true
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+preprocess:
+  contract_ref: accounting.excel_normalization.preprocessor
+  config_id: accounting-balance-sheet
+  source_sheet: 財2-3
+  output_headers:
+    - 學年度
+    - 設立別
+    - 學校類別
+    - 學校代碼
+    - 學校名稱
+    - 負債金額
+    - 資產金額
+    - 負債占資產比率%
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.balance_sheet.persistence
+headers:
+  required:
+    - field: year
+      aliases: [年度, 學年度]
+    - field: university_id
+      aliases: [學校代碼, 學校統計處代碼]
+    - field: liabilities
+      aliases: [負債金額]
+    - field: assets
+      aliases: [資產金額, 總資產金額]
+    - field: balance_percent
+      aliases: [負債占資產比率, 負債占資產比率%, 負債占總資產比率(%)]
+  optional:
+    - field: establishment_type
+      aliases: [設立別]
+    - field: school_category
+      aliases: [學校類別]
+    - field: university_name
+      aliases: [學校名稱]
+rules:
+  year_type:
+    resolver_order: [file_name]
+    fallback: N/A
+  data_source:
+    resolver: file_name
+    default: N/A
+  university_key:
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
+  amount_parsing:
+    supported_tokens: [thousands_separator, decimal_point, leading_sign, parentheses_negative]
+  percent_parsing:
+    normalized_percent_header_mode: do_not_times_100
+    invalid_failure: InvalidPercent
+write_plan:
+  fixed_values:
+    balance_sheet_serial_key: 1
+    have_data: "Y"
+    active: "N"
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+
