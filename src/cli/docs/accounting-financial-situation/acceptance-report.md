@@ -1,10 +1,11 @@
 # ACCOUNTING_FINANCIAL_SITUATION Acceptance Report
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.1.0 / 2026-04-24: Captured financial-situation upsert red-first, green tests, docker schema update, 113 update acceptance, 114 insert acceptance, and cleanup evidence.
   - 1.0.0 / 2026-04-24: Captured red-first, green tests, dual-sheet MSSQL acceptance, source-to-database verification, and cleanup evidence for W2 `財1-6-113` plus `財1-6-114`.
 
 ## Process Evidence
@@ -24,13 +25,13 @@ Command:
 dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore
 ```
 
-Baseline result before W2 `財1-6-113/114` implementation:
+Baseline result before the upsert amendment:
 - Analyzer tests: 5 passed.
 - Architecture tests: 4 passed.
-- Functional tests: 24 passed.
+- Functional tests: 43 passed.
 - Integration tests: 4 passed.
-- Unit tests: 70 passed.
-- Total: 107 passed.
+- Unit tests: 103 passed.
+- Total: 159 passed.
 
 ## Red Evidence
 
@@ -41,7 +42,12 @@ dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore
 ```
 
 Expected red result before implementation:
-- Compile failed because `IFinancialSituationPersistence`, `FinancialSituationWritePlan`, `FinancialSituationPersistenceResult`, `FinancialSituationValueParser`, `FinancialSituationDataModel`, `FinancialSituationDataTable`, and `SqlFinancialSituationPersistence` did not exist.
+- Compile failed because the upsert amendment surface was missing:
+  - `IFinancialSituationQueryService`
+  - `FinancialSituationExistingRecord`
+  - `FinancialSituationLogDataModel`
+  - `FinancialSituationLogDataTable`
+  - updated `SqlFinancialSituationPersistence` constructor and result counts
 
 ## Green Evidence
 
@@ -54,10 +60,10 @@ dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore
 Result after implementation:
 - Analyzer tests: 5 passed.
 - Architecture tests: 4 passed.
-- Functional tests: 29 passed.
+- Functional tests: 43 passed.
 - Integration tests: 4 passed.
-- Unit tests: 75 passed.
-- Total: 117 passed.
+- Unit tests: 107 passed.
+- Total: 163 passed.
 
 Python verifier compile:
 
@@ -83,22 +89,41 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImpo
   --target mssql
 ```
 
-`財1-6-113` CLI result:
+Pre-acceptance schema refresh:
+- `docker/accounting-import-mssql/run.sh` reran successfully.
+- `ACCOUNTING_FINANCIAL_SITUATION_LOG` was created in the docker test database.
+- `SYS_SEQ.SEQ_RPT.NOW_VALUE` reset to `0`.
+
+`財1-6-113` bootstrap insert result:
 - success: true.
 - tableName: `ACCOUNTING_FINANCIAL_SITUATION`.
 - sourceRowCount: 8.
 - preparedRowCount: 22.
 - provider: `mssql`.
 - committedRowCount: 22.
+- insertedRowCount: 22.
+- updatedRowCount: 0.
+
+`財1-6-113` update result:
+- success: true.
+- tableName: `ACCOUNTING_FINANCIAL_SITUATION`.
+- sourceRowCount: 8.
+- preparedRowCount: 22.
+- provider: `mssql`.
+- committedRowCount: 22.
+- insertedRowCount: 0.
+- updatedRowCount: 22.
 - database side effects: true.
 
 `財1-6-113` verifier result:
-- schema: `ipweb.accounting.financial-situation.mssql-acceptance.v1`.
+- schema: `ipweb.accounting.financial-situation.mssql-acceptance.v2`.
 - success: true.
 - sourceRowCount: 8.
 - databaseRowCount: 22.
 - expandedRowCount: 22.
+- logRowCount: 22.
 - actualSeqRptNowValue: 22.
+- mode: `update`.
 - mismatches: none.
 - numeric sums matched:
   - `RPT_SEQ`: source `231`, database `231`.
@@ -115,12 +140,14 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImpo
 - database side effects: true.
 
 `財1-6-114` verifier result:
-- schema: `ipweb.accounting.financial-situation.mssql-acceptance.v1`.
+- schema: `ipweb.accounting.financial-situation.mssql-acceptance.v2`.
 - success: true.
 - sourceRowCount: 8.
 - databaseRowCount: 21.
 - expandedRowCount: 21.
+- logRowCount: 0.
 - actualSeqRptNowValue: 21.
+- mode: `insert`.
 - mismatches: none.
 - numeric sums matched:
   - `RPT_SEQ`: source `210`, database `210`.
@@ -129,6 +156,7 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImpo
 
 Cleanup:
 - `ACCOUNTING_FINANCIAL_SITUATION` row count returned to 0.
+- `ACCOUNTING_FINANCIAL_SITUATION_LOG` row count returned to 0.
 - `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.
 
 ## Implemented Surface
@@ -139,4 +167,5 @@ Cleanup:
 - Trimmed sheet-name fallback for normalized workbook selection.
 - Report-specific JSON and MSSQL persistence providers.
 - Exact `ACCOUNTING_FINANCIAL_SITUATION` persistence data model and DataTable builder including `RPT_SEQ`.
-- Python normalized-workbook-to-MSSQL acceptance verifier with row, numeric-sum, and sequence checks.
+- Exact `ACCOUNTING_FINANCIAL_SITUATION_LOG` persistence data model and DataTable builder.
+- Python normalized-workbook-to-MSSQL acceptance verifier with dual-mode insert/update, row, numeric-sum, LOG-row, and sequence checks.

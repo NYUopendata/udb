@@ -144,7 +144,10 @@ public static class FinancialSituationCommand
             return false;
         }
 
-        persistence = new SqlFinancialSituationPersistence(new SqlAccountingDbContextFactory(connectionString), new DapperSysSequenceService());
+        persistence = new SqlFinancialSituationPersistence(
+            new SqlAccountingDbContextFactory(connectionString),
+            new DapperSysSequenceService(),
+            new SqlFinancialSituationQueryService());
         issue = default!;
         return true;
     }

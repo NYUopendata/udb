@@ -80,6 +80,26 @@ public sealed record FinancialSituationCommitResult(
     FinancialSituationPersistenceResult Persistence,
     FinancialSituationWritePlan WritePlan);
 
+[DataContract("accounting.financial_situation.existing_record")]
+public sealed record FinancialSituationExistingRecord(
+    string FinancialSituationKey,
+    int SerialKey,
+    int RptSeq,
+    int Year,
+    string DataSource,
+    string UniversityKey,
+    string AuditRange,
+    string Situation,
+    string? Factor,
+    int Count,
+    string? Result,
+    string? Comment,
+    string HaveData,
+    string Active,
+    string TrxDate,
+    string TrxUserKey,
+    int TrxUserSerialKey);
+
 [DataContract("accounting.financial_situation.persistence_result")]
 public sealed record FinancialSituationPersistenceResult(
     string Provider,
@@ -87,7 +107,9 @@ public sealed record FinancialSituationPersistenceResult(
     int PreparedRowCount,
     int CommittedRowCount,
     string? ArtifactPath,
-    bool HasDatabaseSideEffects);
+    bool HasDatabaseSideEffects,
+    int InsertedRowCount = 0,
+    int UpdatedRowCount = 0);
 
 [DataContract("accounting.financial_situation.json_artifact")]
 public sealed record FinancialSituationJsonArtifact(

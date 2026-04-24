@@ -1,10 +1,12 @@
 # ACCOUNTING_FINANCIAL_SITUATION Test Plan
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.3.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.3.0 / 2026-04-24: Marked upsert test plan implemented after red-first persistence tests, green suite, and dual-mode MSSQL acceptance.
+  - 1.2.0 / 2026-04-24: Added upsert AAA/GWT coverage for existing-year update, LOG snapshot, and mixed insert/update behavior.
   - 1.1.0 / 2026-04-24: Marked test plan implemented after red-first, green tests, dual-sheet MSSQL acceptance, and cleanup evidence.
   - 1.0.0 / 2026-04-24: Established GWT and AAA cases for W2 `財1-6-113` plus `財1-6-114` migration.
 
@@ -16,7 +18,10 @@ Document metadata:
 - Given a source row with business result or comment notes, when the row expands, then every produced situation row carries the same business note values.
 - Given a report missing school code, year, audit range, or a required situation column, when the report is imported, then it is rejected before writeable rows are produced.
 - Given accepted expanded rows are committed to the report table, when keys are assigned, then each expanded row receives the legacy report key shape, ordered `RPT_SEQ`, and `ACTIVE = T`.
-- Given a normalized workbook has been committed to the report table, when final acceptance runs, then every compared table value and every numeric column total matches the source-derived business data.
+- Given existing 113 findings already exist in the report table, when the normalized workbook is committed, then each matched row is snapshotted to LOG and updated in place without allocating a new key.
+- Given new 114 findings do not exist in the report table, when the normalized workbook is committed, then each row is inserted with first-version serial key and no LOG row is written.
+- Given a mixed batch contains both matched and unmatched findings, when the batch is committed, then inserted and updated counts are reported separately and the transaction commits as one unit.
+- Given a normalized workbook has been committed to the report table, when final acceptance runs, then every compared table value, every numeric column total, and the expected LOG/sequence behavior matches the source-derived business data.
 
 ## AAA Test Cases
 
@@ -26,13 +31,19 @@ Document metadata:
 - Arrange a workbook missing `學校代碼`; Act import; Assert `MissingRequiredHeader` and no persistence result.
 - Arrange a workbook missing `本部持續追蹤改善結果說明`; Act import; Assert `MissingRequiredHeader` and no persistence result.
 - Arrange a report-key sequence with a known starting point; Act assign report keys; Assert the first assigned key matches the legacy key format.
-- Arrange source data and committed table rows for `財1-6-113` or `財1-6-114`; Act final acceptance; Assert source row count, expanded row count, row values, numeric totals, and sequence position match.
+- Arrange a matched 113 finding with old `RESULT` and `COMMENT`; Act commit; Assert the old row is inserted into LOG and the main row updates `RESULT`, `COMMENT`, and serial key only.
+- Arrange an unmatched 114 finding; Act commit; Assert a new key is allocated and `InsertedRowCount = 1`.
+- Arrange one matched and one unmatched finding; Act commit; Assert `InsertedRowCount = 1`, `UpdatedRowCount = 1`, and sequence allocation count equals one.
+- Arrange source data and committed table rows for `財1-6-113`; Act final acceptance; Assert source row count, expanded row count, row values, numeric totals, unchanged sequence position, and LOG snapshot count match.
+- Arrange source data and committed table rows for `財1-6-114`; Act final acceptance; Assert source row count, expanded row count, row values, numeric totals, advanced sequence position, and zero LOG rows match.
 
 ## Technical Guards
 
 - Data model constructor parameters must equal `ACCOUNTING_FINANCIAL_SITUATION` table columns in order.
+- LOG data model constructor parameters must equal `ACCOUNTING_FINANCIAL_SITUATION_LOG` table columns in order.
 - DataTable column names must equal the target table columns in order, including `RPT_SEQ`.
+- LOG DataTable column names must equal the LOG table columns in order, including `LOG_DATE`.
 - Nullable text columns must materialize as database nulls, not implicit empty strings.
 - JSON artifact schema id must be stable.
-- MSSQL persistence must allocate keys and bulk insert inside one context transaction.
+- MSSQL persistence must allocate keys only for insert rows and must keep insert, LOG snapshot, and update inside one context transaction.
 - Architecture tests must keep accounting pipeline code independent from infrastructure adapters.

@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.25.0
+- Version: 1.27.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.27.0 / 2026-04-24: Marked `ACCOUNTING_FINANCIAL_SITUATION` upsert persistence implemented with 113 update and 114 insert MSSQL acceptance evidence.
+  - 1.26.0 / 2026-04-24: Added `ACCOUNTING_FINANCIAL_SITUATION` upsert contract amendment covering existing-row update, LOG snapshot persistence, and inserted-versus-updated result reporting.
   - 1.25.0 / 2026-04-24: Added shared CLI runtime environment contract covering profile selection, named connection resolution, and production readiness gating.
   - 1.24.0 / 2026-04-24: Marked W3 財2-10 balance-of-payments migration implemented with normalized-workbook MSSQL acceptance evidence.
   - 1.23.0 / 2026-04-24: Added W3 財2-10 balance-of-payments import and persistence contracts for the next migration step.
@@ -149,6 +151,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ## accounting.financial_situation.persistence
+
+### 1.1.0 - 2026-04-24
+
+Change type: minor, backward compatible.
+
+- Amended the persistence contract for existing-row upsert behavior using `(YEAR, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION)` as the match key.
+- Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` snapshot persistence, insert-only `SEQ_RPT` allocation, and explicit inserted-versus-updated result counts.
+- Marked shared public financial-situation persistence implemented after 113 update acceptance, 114 insert acceptance, and cleanup verification.
+- Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
 
 ### 1.0.0 - 2026-04-24
 
