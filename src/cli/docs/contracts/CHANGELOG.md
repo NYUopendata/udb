@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.14.0
+- Version: 1.16.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.16.0 / 2026-04-24: Marked shared W2 財1-6-113 and W2 財1-6-114 financial-situation migration implemented with dual MSSQL acceptance evidence.
+  - 1.15.0 / 2026-04-24: Added shared W2 財1-6-113 and W2 財1-6-114 financial-situation import and persistence contracts for the next migration step.
   - 1.14.0 / 2026-04-24: Marked W2 財1-5 related-ratio migration implemented with real MSSQL acceptance evidence.
   - 1.13.0 / 2026-04-23: Added W2 財1-5 related-ratio import and persistence contracts for the next migration step.
   - 1.12.0 / 2026-04-23: Marked shared W2 財1-4 and W3 財2-4 web-address migration implemented with real MSSQL acceptance evidence.
@@ -26,6 +28,28 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## accounting.financial_situation.import
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added shared W2 `財1-6-113` and W2 `財1-6-114` CLI import contract for `ACCOUNTING_FINANCIAL_SITUATION`.
+- Bound normalized public financial-situation headers, legacy form, provider-selected persistence, legacy university lookup, variable-row expansion, and `TRACE` row semantics.
+- Marked shared public financial-situation import contract implemented after green tests and MSSQL acceptance for both sheets.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
+
+## accounting.financial_situation.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_FINANCIAL_SITUATION`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values including `ACTIVE = T`, JSON/MSSQL providers, and normalized-workbook-to-MSSQL acceptance gates.
+- Marked shared public financial-situation persistence contract implemented after dual-sheet MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
 
 ## accounting.related_ratio.import
 

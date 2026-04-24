@@ -1,10 +1,12 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.3.0
 - Status: active
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.3.0 / 2026-04-24: Marked W2 `財1-6-113` and W2 `財1-6-114` as `CLI_DONE` after shared financial-situation implementation and dual-sheet MSSQL acceptance.
+  - 1.2.0 / 2026-04-24: Recorded W1 `財2-1` full normalized-corpus MSSQL acceptance evidence and clarified that checklist-governed CLI imports consume normalized workbooks without changing any sheet status.
   - 1.1.0 / 2026-04-24: Marked W2 `財1-5` as `CLI_DONE` after related-ratio implementation and MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Scanned all sheets from the four accounting source workbooks and established the migration checklist.
 
@@ -43,14 +45,14 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | Source | Sheet | Physical rows x cols | Data rows | Config id | Legacy target | Migration state | Next action |
 | --- | --- | ---: | ---: | --- | --- | --- | --- |
 | W1 | `學校清單` | 164 x 6 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
-| W1 | `財2-1` | 139 x 11 | 102 | `accounting-cash-flows-statement` | `FrmAccountingCashFlowsStatement.cs` -> `ACCOUNTING_CASH_FLOWS_STATEMENT` | `NORMALIZATION_READY`, `CLI_DONE` | Keep as baseline for importer/persistence pattern and source-vs-db numeric acceptance. |
+| W1 | `財2-1` | 139 x 11 | 102 | `accounting-cash-flows-statement` | `FrmAccountingCashFlowsStatement.cs` -> `ACCOUNTING_CASH_FLOWS_STATEMENT` | `NORMALIZATION_READY`, `CLI_DONE` | Baseline importer completed; full normalized-corpus MSSQL acceptance now recorded with numeric-sum evidence. |
 | W1 | `財2-2` | 118 x 8 | 102 | `accounting-tuitions-fees-income` | `FrmAccountingTuitionsFeesIncome.cs` -> `ACCOUNTING_TUITIONS_FEES_INCOME` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with report-specific CLI importer, JSON/MSSQL providers, and source-to-MSSQL numeric acceptance. |
 | W1 | `財2-3` | 122 x 8 | 102 | `accounting-balance-sheet` | `FrmAccountingBalanceSheet.cs` -> `ACCOUNTING_BALANCE_SHEET` | `NORMALIZATION_READY`, `CLI_DONE` | CLI migration implemented with JSON/MSSQL providers and source-to-MSSQL numeric-sum acceptance. |
 | W2 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
 | W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W3 `財2-4(0130已提供)`. |
 | W2 | `財1-5` | 74 x 9 | 46 | `accounting-public-related-ratio` | `FrmAccountingRelatedRatio.cs` -> `ACCOUNTING_RELATED_RATIO` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered four-row expansion, report-specific persistence, and MSSQL numeric-sum acceptance. |
-| W2 | `財1-6-113年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-113` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
-| W2 | `財1-6-114年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
+| W2 | `財1-6-113年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-113` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared public `financial-situation import` with 22 expanded MSSQL-verified rows. |
+| W2 | `財1-6-114年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared public `financial-situation import` with 21 expanded MSSQL-verified rows. |
 | W3 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
 | W3 | `財2-4(0130已提供)` | 113 x 5 | 104 | `accounting-private-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W2 `財1-4`. |
 | W3 | `財2-6` | 117 x 21 | 102 | `accounting-private-all-incomes` | `FrmAccountingPrivateAllIncomes.cs` -> `ACCOUNTING_PRIVATE_ALL_INCOMES` | `NORMALIZATION_READY`, `CLI_PENDING` | Build grouped-header DTO and numeric sum acceptance for amount/% columns. |
@@ -65,12 +67,12 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 
 | Target table | Source sheets | Migration note |
 | --- | --- | --- |
-| `ACCOUNTING_CASH_FLOWS_STATEMENT` | W1 `財2-1` | Current CLI implementation baseline. |
+| `ACCOUNTING_CASH_FLOWS_STATEMENT` | W1 `財2-1` | Current CLI implementation baseline with full normalized-corpus MSSQL acceptance evidence. |
 | `ACCOUNTING_TUITIONS_FEES_INCOME` | W1 `財2-2` | Independent importer. |
 | `ACCOUNTING_BALANCE_SHEET` | W1 `財2-3` | Independent importer. |
 | `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared CLI importer implemented. |
 | `ACCOUNTING_RELATED_RATIO` | W2 `財1-5` | Independent importer. |
-| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target with multiple source shapes; requires explicit variant handling and domain decision for W4 preserved fields. |
+| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, while W4 still requires domain decision. |
 | `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Grouped amount/% columns. |
 | `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | W3 `財2-7` | Grouped amount/% columns. |
 | `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Independent importer. |
@@ -89,4 +91,4 @@ For every `CLI_PENDING` report sheet:
 - [ ] Dapper repository or JSON writer implements the shared writer interface.
 - [ ] Context transaction and bulk insert behavior is covered.
 - [ ] Dry-run path reads `UNIVERSITY_KEY` but does not write.
-- [ ] Acceptance compares row counts and numeric column sums against source Excel through Python evidence.
+- [ ] Acceptance compares row counts and numeric column sums against the normalized workbook consumed by the CLI through Python evidence.

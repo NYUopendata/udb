@@ -77,6 +77,7 @@ public sealed class OpenXmlWorksheetReader
         }
 
         return sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value, sheetName, StringComparison.Ordinal))
+            ?? sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value?.Trim(), sheetName.Trim(), StringComparison.Ordinal))
             ?? throw new CashFlowsImportException(
             [
                 new("SheetNotFound", $"Worksheet '{sheetName}' was not found.", null, null),
