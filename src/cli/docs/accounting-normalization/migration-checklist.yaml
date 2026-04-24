@@ -1,8 +1,14 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.4.0
+version: 1.5.0
 status: active
 last_updated: 2026-04-24
 revision_log:
+  - version: 1.5.0
+    date: 2026-04-24
+    change_set:
+      - private_current_expenditure_marked_cli_done
+      - private_current_expenditure_mssql_acceptance_recorded
+    status_delta: W3:財2-7
   - version: 1.4.0
     date: 2026-04-24
     change_set:
@@ -196,7 +202,8 @@ sheets:
     config_id: accounting-private-current-expenditure
     legacy_form: FrmAccountingPrivateCurrentExpenditure.cs
     target_table: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: mssql_acceptance_recorded
   - source: W3
     sheet: 財2-8
     physical_rows: 114
@@ -269,6 +276,7 @@ target_table_groups:
     evidence_state: mssql_acceptance_recorded
   - target_table: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
     sheet_refs: [W3:財2-7]
+    evidence_state: mssql_acceptance_recorded
   - target_table: ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
     sheet_refs: [W3:財2-8]
   - target_table: ACCOUNTING_BALANCE_OF_PAYMENTS

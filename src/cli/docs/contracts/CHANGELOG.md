@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.18.0
+- Version: 1.20.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.20.0 / 2026-04-24: Marked W3 財2-7 private-current-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.19.0 / 2026-04-24: Added W3 財2-7 private-current-expenditure import and persistence contracts for the next migration step.
   - 1.18.0 / 2026-04-24: Marked W3 財2-6 private-all-incomes migration implemented with normalized-workbook MSSQL acceptance evidence.
   - 1.17.0 / 2026-04-24: Added W3 財2-6 private-all-incomes import and persistence contracts for the next migration step.
   - 1.16.0 / 2026-04-24: Marked shared W2 財1-6-113 and W2 財1-6-114 financial-situation migration implemented with dual MSSQL acceptance evidence.
@@ -52,6 +54,28 @@ Change type: initial contract baseline.
 - Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
 - Marked W3 `財2-6` private-all-incomes persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
 - Bound semantic details to `narratives/accounting-private-all-incomes-persistence.md`.
+
+## accounting.private_current_expenditure.import
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-7` CLI import contract for `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`.
+- Bound source sheet, normalization config, legacy form, grouped amount/percent headers, ten-row expansion, provider-selected persistence, file-name-based `YEAR_TYPE`, and legacy university lookup.
+- Marked W3 `財2-7` private-current-expenditure import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
+
+## accounting.private_current_expenditure.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-7` private-current-expenditure persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-private-current-expenditure-persistence.md`.
 
 ## accounting.financial_situation.import
 
