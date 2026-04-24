@@ -1,7 +1,7 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.0.0
+version: 1.1.0
 status: active
-last_updated: 2026-04-23
+last_updated: 2026-04-24
 source_scope:
   folder: /home/cys/計畫工作/115/會計處
   workbooks:
@@ -105,7 +105,7 @@ sheets:
     config_id: accounting-public-related-ratio
     legacy_form: FrmAccountingRelatedRatio.cs
     target_table: ACCOUNTING_RELATED_RATIO
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
   - source: W2
     sheet: "財1-6-113年度查核(已更新至115年3月) "
     physical_rows: 29

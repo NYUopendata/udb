@@ -1,10 +1,11 @@
 # ACCOUNTING_RELATED_RATIO Test Plan
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
-- Last updated: 2026-04-23
+- Version: 1.1.0
+- Status: implemented
+- Last updated: 2026-04-24
 - Changelog:
+- 1.1.0 / 2026-04-24: Marked test plan implemented after red-first, green tests, real workbook MSSQL acceptance, and cleanup evidence.
   - 1.0.0 / 2026-04-23: Established GWT and AAA cases for W2 `財1-5` migration.
 
 ## GWT Scenarios

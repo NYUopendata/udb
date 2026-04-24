@@ -1,10 +1,11 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: active
-- Last updated: 2026-04-23
+- Last updated: 2026-04-24
 - Changelog:
+  - 1.1.0 / 2026-04-24: Marked W2 `財1-5` as `CLI_DONE` after related-ratio implementation and MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Scanned all sheets from the four accounting source workbooks and established the migration checklist.
 
 ## Source Scope
@@ -47,7 +48,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W1 | `財2-3` | 122 x 8 | 102 | `accounting-balance-sheet` | `FrmAccountingBalanceSheet.cs` -> `ACCOUNTING_BALANCE_SHEET` | `NORMALIZATION_READY`, `CLI_DONE` | CLI migration implemented with JSON/MSSQL providers and source-to-MSSQL numeric-sum acceptance. |
 | W2 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |
 | W2 | `財1-4` | 59 x 5 | 46 | `accounting-public-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W3 `財2-4(0130已提供)`. |
-| W2 | `財1-5` | 74 x 9 | 46 | `accounting-public-related-ratio` | `FrmAccountingRelatedRatio.cs` -> `ACCOUNTING_RELATED_RATIO` | `NORMALIZATION_READY`, `CLI_PENDING` | Build report-specific repository and numeric sum acceptance. |
+| W2 | `財1-5` | 74 x 9 | 46 | `accounting-public-related-ratio` | `FrmAccountingRelatedRatio.cs` -> `ACCOUNTING_RELATED_RATIO` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered four-row expansion, report-specific persistence, and MSSQL numeric-sum acceptance. |
 | W2 | `財1-6-113年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-113` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
 | W2 | `財1-6-114年度查核(已更新至115年3月) ` | 29 x 14 | 8 | `accounting-public-financial-situation-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Migrate with the other financial-situation variants and preserve year/source defaults. |
 | W3 | `學校清單` | 163 x 5 | - | - | - | `SUPPORT_ONLY` | Use only as university reference/seed evidence. |

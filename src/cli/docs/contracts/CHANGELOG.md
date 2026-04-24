@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-24
 - Changelog:
+  - 1.14.0 / 2026-04-24: Marked W2 財1-5 related-ratio migration implemented with real MSSQL acceptance evidence.
   - 1.13.0 / 2026-04-23: Added W2 財1-5 related-ratio import and persistence contracts for the next migration step.
   - 1.12.0 / 2026-04-23: Marked shared W2 財1-4 and W3 財2-4 web-address migration implemented with real MSSQL acceptance evidence.
   - 1.11.0 / 2026-04-23: Added shared W2 財1-4 and W3 財2-4 web-address import and persistence contracts for the next migration step.
@@ -34,6 +35,7 @@ Change type: initial contract baseline.
 
 - Added W2 `財1-5` CLI import contract for `ACCOUNTING_RELATED_RATIO`.
 - Bound source sheet, normalization config, legacy form, required ratio headers, row expansion, percent parsing modes, provider-selected persistence, and legacy university lookup.
+- Marked W2 `財1-5` related-ratio import contract implemented after green tests and MSSQL acceptance.
 - Bound semantic details to `narratives/accounting-related-ratio.md`.
 
 ## accounting.related_ratio.persistence
@@ -44,6 +46,7 @@ Change type: initial contract baseline.
 
 - Added report-specific persistence contract for `ACCOUNTING_RELATED_RATIO`.
 - Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation for expanded rows, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Marked W2 `財1-5` related-ratio persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
 - Bound semantic details to `narratives/accounting-related-ratio-persistence.md`.
 
 ## accounting.web_address.import

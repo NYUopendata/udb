@@ -2,8 +2,8 @@
 
 Document metadata:
 - Version: 1.0.0
-- Status: approved_for_implementation
-- Last updated: 2026-04-23
+- Status: implemented
+- Last updated: 2026-04-24
 - Contract binding: `../accounting-related-ratio-persistence.contract.yaml`
 - Changelog:
   - 1.0.0 / 2026-04-23: Established report-specific persistence behavior for `ACCOUNTING_RELATED_RATIO`.

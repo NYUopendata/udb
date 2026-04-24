@@ -1,10 +1,11 @@
 # ACCOUNTING_RELATED_RATIO Migration Contract Review
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved_for_implementation
-- Last updated: 2026-04-23
+- Version: 1.1.0
+- Status: implemented
+- Last updated: 2026-04-24
 - Changelog:
+- 1.1.0 / 2026-04-24: Marked W2 `財1-5` contract gate implemented after red-first, green tests, real workbook MSSQL acceptance, and cleanup evidence.
   - 1.0.0 / 2026-04-23: Recorded failure baseline, root cause matrix, contract amendments, versioning, and test design gate for W2 `財1-5`.
 
 ## 1. Failure Baseline
@@ -63,7 +64,7 @@ QA review:
 
 - `accounting.related_ratio.import`: `1.0.0`, initial CLI import contract.
 - `accounting.related_ratio.persistence`: `1.0.0`, initial JSON/MSSQL persistence contract.
-- CLI contract changelog: `1.13.0`, adds W2 `財1-5` migration contracts.
+- CLI contract changelog: `1.14.0`, marks W2 `財1-5` migration implemented with acceptance evidence.
 
 ## 5. Test Design Packet
 

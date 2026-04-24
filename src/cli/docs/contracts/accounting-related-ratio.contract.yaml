@@ -5,7 +5,7 @@ display_key: accounting_related_ratio_import
 metadata:
   created_date: "2026-04-23"
   version: "1.0.0"
-  status: approved_for_implementation
+  status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingrelated_ratioimport
   changelog:
