@@ -446,18 +446,14 @@ public sealed class FinancialSituationPersistenceTests
 
     private sealed class StubFinancialSituationQueryService(params FinancialSituationExistingRecord[] existingRows) : IFinancialSituationQueryService
     {
-        private readonly Dictionary<(int Year, string UniversityKey, string AuditRange, string Situation), FinancialSituationExistingRecord> _rows =
-            existingRows.ToDictionary(
-                static row => (row.Year, row.UniversityKey, row.AuditRange, row.Situation),
-                static row => row);
+        private readonly ILookup<(int Year, string UniversityKey), FinancialSituationExistingRecord> _rows =
+            existingRows.ToLookup(static row => (row.Year, row.UniversityKey));
 
-        public FinancialSituationExistingRecord? Find(
+        public IReadOnlyList<FinancialSituationExistingRecord> FindByYearAndUniversity(
             IAccountingDbContext context,
             int year,
-            string universityKey,
-            string auditRange,
-            string situation)
-            => _rows.GetValueOrDefault((year, universityKey, auditRange, situation));
+            string universityKey)
+            => _rows[(year, universityKey)].ToList();
     }
 
     private sealed record ExecutedCommand(string CommandText, IReadOnlyDictionary<string, object?> Parameters);

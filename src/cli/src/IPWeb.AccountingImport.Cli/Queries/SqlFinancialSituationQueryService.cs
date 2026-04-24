@@ -28,25 +28,15 @@ public sealed class SqlFinancialSituationQueryService : IFinancialSituationQuery
         FROM dbo.ACCOUNTING_FINANCIAL_SITUATION
         WHERE [YEAR] = @Year
           AND UNIVERSITY_KEY = @UniversityKey
-          AND AUDIT_RANGE = @AuditRange
-          AND SITUATION = @Situation
           AND ACTIVE = 'Y';
         """;
 
-    public FinancialSituationExistingRecord? Find(
+    public IReadOnlyList<FinancialSituationExistingRecord> FindByYearAndUniversity(
         IAccountingDbContext context,
         int year,
-        string universityKey,
-        string auditRange,
-        string situation)
-        => context.Connection.QueryFirstOrDefault<FinancialSituationExistingRecord>(
+        string universityKey)
+        => context.Connection.Query<FinancialSituationExistingRecord>(
             FindSql,
-            new
-            {
-                Year = year,
-                UniversityKey = universityKey,
-                AuditRange = auditRange,
-                Situation = situation,
-            },
-            transaction: context.Transaction);
+            new { Year = year, UniversityKey = universityKey },
+            transaction: context.Transaction).AsList();
 }

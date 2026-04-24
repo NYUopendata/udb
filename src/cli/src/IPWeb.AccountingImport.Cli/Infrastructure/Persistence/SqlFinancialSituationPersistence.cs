@@ -20,16 +20,21 @@ public sealed class SqlFinancialSituationPersistence(
         var insertRows = new List<FinancialSituationWritePlanRow>();
         var updateRows = new List<(FinancialSituationWritePlanRow Row, FinancialSituationExistingRecord Existing)>();
 
+        // 以 (YEAR, UNIVERSITY_KEY) 為存在性判斷鍵，每個學校只查一次 DB
+        var existingBySchool = writePlan.Rows
+            .GroupBy(r => (r.Year, r.UniversityKey))
+            .ToDictionary(
+                g => g.Key,
+                g => queryService.FindByYearAndUniversity(context, g.Key.Year, g.Key.UniversityKey)
+                    .ToDictionary(e => (e.AuditRange, e.Situation)));
+
         foreach (var row in writePlan.Rows)
         {
-            var existing = queryService.Find(context, row.Year, row.UniversityKey, row.AuditRange, row.Situation);
-            if (existing is null)
-            {
+            var schoolMap = existingBySchool[(row.Year, row.UniversityKey)];
+            if (schoolMap.TryGetValue((row.AuditRange, row.Situation), out var existing))
+                updateRows.Add((row, existing));
+            else
                 insertRows.Add(row);
-                continue;
-            }
-
-            updateRows.Add((row, existing));
         }
 
         if (insertRows.Count > 0)
