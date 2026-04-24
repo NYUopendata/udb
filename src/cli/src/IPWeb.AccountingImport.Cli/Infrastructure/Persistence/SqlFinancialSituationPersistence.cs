@@ -31,10 +31,17 @@ public sealed class SqlFinancialSituationPersistence(
         foreach (var row in writePlan.Rows)
         {
             var schoolMap = existingBySchool[(row.Year, row.UniversityKey)];
-            if (schoolMap.TryGetValue((row.AuditRange, row.Situation), out var existing))
-                updateRows.Add((row, existing));
+            if (schoolMap.Count > 0)
+            {
+                // 學校有既有資料 → UPDATE 模式：找到對應 row 才 UPDATE，找不到則跳過
+                if (schoolMap.TryGetValue((row.AuditRange, row.Situation), out var existing))
+                    updateRows.Add((row, existing));
+            }
             else
+            {
+                // 學校無既有資料 → INSERT 模式
                 insertRows.Add(row);
+            }
         }
 
         if (insertRows.Count > 0)
