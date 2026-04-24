@@ -21,20 +21,21 @@ public static class CashFlowsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import cash-flows import --file <xlsx> [--sheet 財2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--manifest <manifest.json>] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import cash-flows import --file <normalized.xlsx> [--sheet 財2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--manifest <manifest.json>] [--university-lookup legacy|dapper]");
+            output.WriteLine("       --file must be a normalized workbook produced by the accounting Excel preprocessor.");
             return 0;
         }
 
         if (args.Length < 2 || args[0] != "cash-flows" || args[1] != "import")
         {
-            error.WriteLine("Unsupported command. Use: cash-flows import --file <xlsx>");
+            error.WriteLine("Unsupported command. Use: cash-flows import --file <normalized.xlsx>");
             return 64;
         }
 
         var values = ParseOptions(args.Skip(2).ToArray());
         if (!values.TryGetValue("--file", out var filePath) || string.IsNullOrWhiteSpace(filePath))
         {
-            error.WriteLine("Missing required option: --file <xlsx>");
+            error.WriteLine("Missing required option: --file <normalized.xlsx>");
             return 64;
         }
 

@@ -1,10 +1,11 @@
 # Cash-Flow Persistence Acceptance Report
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-24
 - Changelog:
+  - 1.3.0 / 2026-04-24: Added full normalized-corpus MSSQL acceptance evidence for W1 `財2-1` and aligned verifier wording to the normalized workbook input contract.
   - 1.2.0 / 2026-04-23: Added Python source-to-MSSQL acceptance verifier evidence with numeric sum comparison.
   - 1.1.0 / 2026-04-23: Re-ran red-first, green, contract parse, and MSSQL acceptance after legacy equivalence corrections.
   - 1.0.1 / 2026-04-23: Re-ran green tests and MSSQL acceptance after enforcing exact ImportExcel/table field names on the persistence data model.
@@ -65,7 +66,7 @@ Post legacy-equivalence correction:
 
 Post source-to-database acceptance correction:
 - Final MSSQL acceptance uses `verify_cash_flows_mssql_acceptance.py`.
-- The verifier reads the source XLSX directly, derives expected values, queries MSSQL, and compares ordered row values plus numeric sums.
+- The verifier reads the normalized workbook consumed by the CLI, derives expected values, queries MSSQL, and compares ordered row values plus numeric sums.
 - Row count alone is no longer sufficient acceptance evidence.
 
 ## Contract Artifact Evidence
@@ -102,7 +103,7 @@ Bootstrap evidence:
 - QueryService legacy lookup rows: 163.
 - `SYS_SEQ` row `SEQ_RPT` verified by SQL init verification with `NOW_VALUE = 0`.
 
-CLI command:
+Initial MSSQL smoke command:
 
 ```bash
 dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj -- \
@@ -119,12 +120,12 @@ CLI result:
 - committed row count: 1.
 - database side effects: true.
 
-Database query before cleanup:
+Smoke database query before cleanup:
 - `cash_flow_rows = 1`.
 - Fallback-file run: `min_key = 000000000001`, `university_key = UT-0001`, `year_type = N/A`, `data_source = N/A`, `trx_user_key = Robot`, `seq_rpt_now_value = 1`.
 - Legacy-name run: `min_key = 000000000001`, `university_key = UT-0001`, `year_type = SY`, `data_source = ACCOUNTING`, `trx_user_key = Robot`, `seq_rpt_now_value = 1`.
 
-Python source-to-MSSQL verifier:
+Initial Python smoke verifier:
 
 ```bash
 MSSQL_SA_PASSWORD=<local-test-db-credential> \
@@ -147,13 +148,77 @@ Verifier result:
   - `BUSINESS`: source 200, database 200.
   - `INVESTMENT`: source 50, database 50.
   - `FINANCING`: source 30, database 30.
-  - `REMITTANCE_SPREAD`: source 5, database 5.
-  - `TOTAL`: source 285, database 285.
+- `REMITTANCE_SPREAD`: source 5, database 5.
+- `TOTAL`: source 285, database 285.
 
-Cleanup:
+Smoke cleanup:
 - Executed `docker/accounting-import-mssql/sql/04-clear-report-tables.sql`.
 - Verified `ACCOUNTING_CASH_FLOWS_STATEMENT` row count returned to 0.
 - Verified `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.
+
+## Supplemental Full-Corpus MSSQL Acceptance
+
+Normalization command:
+
+```bash
+python3 src/cli/tools/normalize_accounting_excel.py \
+  --source "/home/cys/計畫工作/115/會計處/(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx" \
+  --config src/cli/config/accounting-normalization.headers.json \
+  --out /tmp/ipweb-cash-flows-full-acceptance-1776992823
+```
+
+Normalization result:
+- batch success: true.
+- `財2-1`: 102 rows, checksum `c8deac2bfed266969b8bec6597caad1c9c0849f4c65c20708022602ffef9959e`.
+
+CLI command:
+
+```bash
+dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj -- \
+  cash-flows import \
+  --file /tmp/ipweb-cash-flows-full-acceptance-1776992823/1階_會計私立-嘉芸_財2-1至財2-3-財2-1-accounting-cash-flows-statement-c8deac2bfed2.normalized.xlsx \
+  --sheet 財2-1 \
+  --target mssql
+```
+
+CLI result:
+- success: true.
+- provider: `mssql`.
+- sourceRowCount: 102.
+- preparedRowCount: 102.
+- committedRowCount: 102.
+- database side effects: true.
+
+Python source-to-MSSQL verifier:
+
+```bash
+MSSQL_SA_PASSWORD=<local-test-db-credential> \
+  python3 src/cli/tools/verify_cash_flows_mssql_acceptance.py \
+  --xlsx /tmp/ipweb-cash-flows-full-acceptance-1776992823/1階_會計私立-嘉芸_財2-1至財2-3-財2-1-accounting-cash-flows-statement-c8deac2bfed2.normalized.xlsx \
+  --sheet 財2-1 \
+  --container accounting-import-mssql \
+  --database IPWEB_ACCOUNTING_IT \
+  --expected-start-now-value 0
+```
+
+Verifier result:
+- schema: `ipweb.accounting.cash-flows.mssql-acceptance.v1`.
+- success: true.
+- sourceRowCount: 102.
+- databaseRowCount: 102.
+- actualSeqRptNowValue: 102.
+- mismatches: none.
+- numeric sums matched:
+  - `AVAILABLE_FUNDS`: source `125279753`, database `125279753`.
+  - `BUSINESS`: source `3630613`, database `3630613`.
+  - `INVESTMENT`: source `-9268768`, database `-9268768`.
+  - `FINANCING`: source `-1376470`, database `-1376470`.
+  - `REMITTANCE_SPREAD`: source `-10013`, database `-10013`.
+  - `TOTAL`: source `-7024638`, database `-7024638`.
+
+Cleanup:
+- `ACCOUNTING_CASH_FLOWS_STATEMENT` row count returned to 0.
+- `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.
 
 ## Handoff
 
@@ -169,6 +234,6 @@ Implemented surface:
 - Architecture guard preventing Accounting pipeline from depending on Infrastructure adapters.
 
 Known limits:
-- Real MSSQL acceptance uses a generated temporary workbook under `/tmp`.
+- Real MSSQL acceptance uses generated normalized workbooks under `/tmp`.
 - Docker DB remains running after acceptance; report tables were cleaned back to empty state.
 - Production key allocation is represented by `ISysSequenceService`; Docker acceptance uses `SYS_SEQ` with `SEQ_RPT`.

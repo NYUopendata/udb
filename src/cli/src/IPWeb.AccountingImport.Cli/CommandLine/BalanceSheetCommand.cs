@@ -21,20 +21,21 @@ public static class BalanceSheetCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import balance-sheet import --file <xlsx> [--sheet 財2-3] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import balance-sheet import --file <normalized.xlsx> [--sheet 財2-3] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("       --file must be a normalized workbook produced by the accounting Excel preprocessor.");
             return 0;
         }
 
         if (args.Length < 2 || args[0] != "balance-sheet" || args[1] != "import")
         {
-            error.WriteLine("Unsupported command. Use: balance-sheet import --file <xlsx>");
+            error.WriteLine("Unsupported command. Use: balance-sheet import --file <normalized.xlsx>");
             return 64;
         }
 
         var values = ParseOptions(args.Skip(2).ToArray());
         if (!values.TryGetValue("--file", out var filePath) || string.IsNullOrWhiteSpace(filePath))
         {
-            error.WriteLine("Missing required option: --file <xlsx>");
+            error.WriteLine("Missing required option: --file <normalized.xlsx>");
             return 64;
         }
 

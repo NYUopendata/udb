@@ -146,7 +146,7 @@ public sealed class OpenXmlWorksheetReader
     {
         for (var index = 0; index < rows.Count; index++)
         {
-            if (HeaderMapBuilder.CountKnownHeaders(rows[index].Cells) >= 3)
+            if (CountNonBlankCells(rows[index].Cells) >= 2)
             {
                 return index;
             }
@@ -154,6 +154,9 @@ public sealed class OpenXmlWorksheetReader
 
         return Array.FindIndex(rows.ToArray(), row => !IsBlank(row.Cells)) is var found && found >= 0 ? found : 0;
     }
+
+    private static int CountNonBlankCells(IReadOnlyList<string> values)
+        => values.Count(value => !string.IsNullOrWhiteSpace(value));
 
     private static WorksheetRow PadOrTrim(WorksheetRow row, int columnCount)
     {
