@@ -28,7 +28,7 @@ public sealed class SqlPrivateAllIncomesPersistence(
             INCOMES_PERCENT: row.IncomesPercent,
             HAVE_DATA: row.HaveData,
             ACTIVE: row.Active,
-            TRX_DATE: trxDate,
+            TRX_DATE: trxDate.ToString("yyyy/MM/dd HH:mm:ss"),
             TRX_USER_KEY: row.TransactionUserKey,
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey));
 

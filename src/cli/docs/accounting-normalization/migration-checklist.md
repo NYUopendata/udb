@@ -1,10 +1,11 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.7.0
+- Version: 1.8.0
 - Status: active
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.8.0 / 2026-04-24: Production MSSQL acceptance verified for W1 `財2-1`, `財2-2`, `財2-3` (102 rows each). Fixed systemic TRX_DATE type mismatch across all persistence classes (production DB uses varchar(19), not datetime). Fixed Python 3.10 dt.UTC compatibility in normalize_accounting_excel.py.
   - 1.7.0 / 2026-04-24: Marked W3 `財2-10` as `CLI_DONE` after balance-of-payments implementation and normalized-workbook MSSQL acceptance.
   - 1.6.0 / 2026-04-24: Marked W3 `財2-8` as `CLI_DONE` after private-capital-expenditure implementation and normalized-workbook MSSQL acceptance.
   - 1.5.0 / 2026-04-24: Marked W3 `財2-7` as `CLI_DONE` after private-current-expenditure implementation and normalized-workbook MSSQL acceptance.

@@ -12,7 +12,7 @@ public sealed record BalanceOfPaymentsDataModel(
     decimal SURPLUS_OR_DEFICIT,
     string HAVE_DATA,
     string ACTIVE,
-    DateTime TRX_DATE,
+    string TRX_DATE,
     string TRX_USER_KEY,
     int TRX_USER_SERIAL_KEY,
     decimal ACCUMULATED_PROFIT_AND_LOSS);

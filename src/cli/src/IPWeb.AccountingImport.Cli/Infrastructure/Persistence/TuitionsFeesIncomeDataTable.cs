@@ -45,7 +45,7 @@ public static class TuitionsFeesIncomeDataTable
         table.Columns.Add("INCOME_PERCENT", typeof(decimal));
         table.Columns.Add("HAVE_DATA", typeof(string));
         table.Columns.Add("ACTIVE", typeof(string));
-        table.Columns.Add("TRX_DATE", typeof(DateTime));
+        table.Columns.Add("TRX_DATE", typeof(string));
         table.Columns.Add("TRX_USER_KEY", typeof(string));
         table.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
         return table;

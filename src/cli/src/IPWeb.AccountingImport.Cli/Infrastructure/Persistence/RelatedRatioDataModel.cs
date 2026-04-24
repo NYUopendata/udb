@@ -11,6 +11,6 @@ public sealed record RelatedRatioDataModel(
     decimal ACCOUNTING_PERCENT,
     string HAVE_DATA,
     string ACTIVE,
-    DateTime TRX_DATE,
+    string TRX_DATE,
     string TRX_USER_KEY,
     int TRX_USER_SERIAL_KEY);

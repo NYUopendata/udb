@@ -46,7 +46,7 @@ public static class BalanceOfPaymentsDataTable
         table.Columns.Add("SURPLUS_OR_DEFICIT", typeof(decimal));
         table.Columns.Add("HAVE_DATA", typeof(string));
         table.Columns.Add("ACTIVE", typeof(string));
-        table.Columns.Add("TRX_DATE", typeof(DateTime));
+        table.Columns.Add("TRX_DATE", typeof(string));
         table.Columns.Add("TRX_USER_KEY", typeof(string));
         table.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
         table.Columns.Add("ACCUMULATED_PROFIT_AND_LOSS", typeof(decimal));
