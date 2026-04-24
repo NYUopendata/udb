@@ -62,7 +62,7 @@ public sealed class FinancialSituationPersistenceTests
             RESULT: null,
             COMMENT: null,
             HAVE_DATA: "Y",
-            ACTIVE: "T",
+            ACTIVE: "N",
             TRX_DATE: "2026/04/24 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
@@ -92,7 +92,7 @@ public sealed class FinancialSituationPersistenceTests
         ], table.Columns.Cast<DataColumn>().Select(static column => column.ColumnName));
         Assert.Equal(DBNull.Value, table.Rows[0]["RESULT"]);
         Assert.Equal(DBNull.Value, table.Rows[0]["COMMENT"]);
-        Assert.Equal("T", table.Rows[0]["ACTIVE"]);
+        Assert.Equal("N", table.Rows[0]["ACTIVE"]);
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public sealed class FinancialSituationPersistenceTests
             RESULT: "舊結果",
             COMMENT: "舊備註",
             HAVE_DATA: "Y",
-            ACTIVE: "T",
+            ACTIVE: "N",
             TRX_DATE: "2026/04/24 08:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1,
@@ -203,7 +203,7 @@ public sealed class FinancialSituationPersistenceTests
                 Result: "新增結果",
                 Comment: "新增備註",
                 HaveData: "Y",
-                Active: "T",
+                Active: "N",
                 TransactionUserKey: "Robot",
                 TransactionUserSerialKey: 1),
         ]);
@@ -244,7 +244,7 @@ public sealed class FinancialSituationPersistenceTests
             Result: "舊結果",
             Comment: "舊備註",
             HaveData: "Y",
-            Active: "T",
+            Active: "N",
             TrxDate: "2026/04/24 08:00:00",
             TrxUserKey: "Robot",
             TrxUserSerialKey: 1);
@@ -269,7 +269,7 @@ public sealed class FinancialSituationPersistenceTests
                 Result: "新結果",
                 Comment: "新備註",
                 HaveData: "Y",
-                Active: "T",
+                Active: "N",
                 TransactionUserKey: "Robot",
                 TransactionUserSerialKey: 1),
         ]);
@@ -314,7 +314,7 @@ public sealed class FinancialSituationPersistenceTests
             Result: "舊改善",
             Comment: "舊註記",
             HaveData: "Y",
-            Active: "T",
+            Active: "N",
             TrxDate: "2026/04/24 08:00:00",
             TrxUserKey: "Robot",
             TrxUserSerialKey: 1);
@@ -339,7 +339,7 @@ public sealed class FinancialSituationPersistenceTests
                 Result: "新增結果",
                 Comment: "新增備註",
                 HaveData: "Y",
-                Active: "T",
+                Active: "N",
                 TransactionUserKey: "Robot",
                 TransactionUserSerialKey: 1),
             new FinancialSituationWritePlanRow(
@@ -356,7 +356,7 @@ public sealed class FinancialSituationPersistenceTests
                 Result: "新改善",
                 Comment: "新註記",
                 HaveData: "Y",
-                Active: "T",
+                Active: "N",
                 TransactionUserKey: "Robot",
                 TransactionUserSerialKey: 1),
         ]);

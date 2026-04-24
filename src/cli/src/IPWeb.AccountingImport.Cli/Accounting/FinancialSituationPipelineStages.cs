@@ -206,7 +206,7 @@ public sealed class FinancialSituationPrepareWriteStage : IStage<FinancialSituat
             Result: row.Result,
             Comment: row.Comment,
             HaveData: "Y",
-            Active: "T",
+            Active: "N",
             TransactionUserKey: "Robot",
             TransactionUserSerialKey: 1)).ToArray();
 

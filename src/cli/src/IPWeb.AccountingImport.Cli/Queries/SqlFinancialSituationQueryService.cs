@@ -30,7 +30,7 @@ public sealed class SqlFinancialSituationQueryService : IFinancialSituationQuery
           AND UNIVERSITY_KEY = @UniversityKey
           AND AUDIT_RANGE = @AuditRange
           AND SITUATION = @Situation
-          AND ACTIVE = 'T';
+          AND ACTIVE = 'Y';
         """;
 
     public FinancialSituationExistingRecord? Find(
