@@ -272,6 +272,8 @@ venv/
 
 #AI
 .specify
+.codex
+*.lscache
 .claude/settings.local.json
 .claude/commands/
 src/cli/src/IPWeb.AccountingImport.Cli/appsettings.local.json
