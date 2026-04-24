@@ -64,15 +64,16 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
                 var universityId = FinancialSituationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 var year = FinancialSituationValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var result = FinancialSituationValueParser.NormalizeOptionalText(raw.Result);
+                // "本部持續追蹤改善結果說明" IS the RESULT (school-level); "結果" column takes priority if present
+                var traceResult = FinancialSituationValueParser.NormalizeOptionalText(raw.TraceFactor);
+                var result = FinancialSituationValueParser.NormalizeOptionalText(raw.Result) ?? traceResult;
                 var comment = FinancialSituationValueParser.NormalizeOptionalText(raw.Comment);
 
                 foreach (var spec in ExpansionOrder)
                 {
                     if (spec.IsTrace)
                     {
-                        var factor = FinancialSituationValueParser.NormalizeOptionalText(GetOptional(raw, spec.Field));
-                        if (factor is null)
+                        if (traceResult is null)
                         {
                             continue;
                         }
@@ -85,9 +86,9 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
                             universityKey,
                             raw.AuditRange,
                             spec.Situation,
-                            factor,
+                            null,   // FACTOR = audit item (not in new Excel format)
                             0,
-                            result,
+                            result, // RESULT = 本部持續追蹤改善結果說明 (school-level)
                             comment));
                         continue;
                     }

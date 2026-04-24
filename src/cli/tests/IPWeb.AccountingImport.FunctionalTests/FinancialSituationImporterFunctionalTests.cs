@@ -28,9 +28,10 @@ public sealed class FinancialSituationImporterFunctionalTests
         Assert.Equal([0, 1, 2, 3], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["IMPROVE", "RECOVER", "INQUIRY", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
         Assert.Equal([6, 2, 5, 0], persistence.LastWritePlan.Rows.Select(static row => row.Count));
-        Assert.Equal(["", "", "", "本部持續追蹤改善結果說明：已改善完畢。"], persistence.LastWritePlan.Rows.Select(static row => row.Factor ?? string.Empty));
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Null(row.Factor));
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("本部持續追蹤改善結果說明：已改善完畢。", row.Result));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("備註A", row.Comment));
-        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("T", row.Active));
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("N", row.Active));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("ACCOUNTING", row.DataSource));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("UT-0001", row.UniversityKey));
     }
