@@ -6,6 +6,8 @@ return args.Length > 0 && args[0] == "related-ratio"
         ? PrivateAllIncomesCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "private-current-expenditure"
         ? PrivateCurrentExpenditureCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "private-capital-expenditure"
+        ? PrivateCapitalExpenditureCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "financial-situation"
         ? FinancialSituationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "web-address"

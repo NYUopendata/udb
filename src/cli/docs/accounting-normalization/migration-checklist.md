@@ -1,10 +1,11 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: active
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.6.0 / 2026-04-24: Marked W3 `財2-8` as `CLI_DONE` after private-capital-expenditure implementation and normalized-workbook MSSQL acceptance.
   - 1.5.0 / 2026-04-24: Marked W3 `財2-7` as `CLI_DONE` after private-current-expenditure implementation and normalized-workbook MSSQL acceptance.
   - 1.4.0 / 2026-04-24: Marked W3 `財2-6` as `CLI_DONE` after private-all-incomes implementation and normalized-workbook MSSQL acceptance.
   - 1.3.0 / 2026-04-24: Marked W2 `財1-6-113` and W2 `財1-6-114` as `CLI_DONE` after shared financial-situation implementation and dual-sheet MSSQL acceptance.
@@ -59,7 +60,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W3 | `財2-4(0130已提供)` | 113 x 5 | 104 | `accounting-private-web-address` | `FrmAccountingWebAddress.cs` -> `ACCOUNTING_WEB_ADDRESS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `web-address import` with W2 `財1-4`. |
 | W3 | `財2-6` | 117 x 21 | 102 | `accounting-private-all-incomes` | `FrmAccountingPrivateAllIncomes.cs` -> `ACCOUNTING_PRIVATE_ALL_INCOMES` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered eight-row expansion, report-specific persistence, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-7` | 118 x 25 | 102 | `accounting-private-current-expenditure` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered ten-row expansion, report-specific persistence, and normalized-workbook MSSQL numeric-sum acceptance. |
-| W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_PENDING` | Build DTO, domain model, data model, repository, and numeric sum acceptance. |
+| W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered seven-row expansion, preserved `LIBEARY` token, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-10` | 117 x 9 | 102 | `accounting-balance-of-payments` | `FrmAccountingBalanceOfPayments.cs` -> `ACCOUNTING_BALANCE_OF_PAYMENTS` | `NORMALIZATION_READY`, `CLI_PENDING` | Preserve the existing legacy BalanceOfPayments handler semantics while moving to CLI persistence. |
 | W4 | `114年全部畫面` | 96 x 13 | 92 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm preserved unlabeled columns before final persistence mapping. |
 | W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm follow-up-list semantics before merging into financial-situation persistence. |
@@ -77,7 +78,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, while W4 still requires domain decision. |
 | `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | W3 `財2-7` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
-| `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Independent importer. |
+| `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Implemented with ordered capital-expenditure expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_BALANCE_OF_PAYMENTS` | W3 `財2-10` | Legacy already uses a dedicated BalanceOfPayments handler. |
 
 ## Migration Gates Per Report Sheet
