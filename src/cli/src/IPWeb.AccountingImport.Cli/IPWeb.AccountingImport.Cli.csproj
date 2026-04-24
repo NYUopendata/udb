@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\IPWeb.AccountingImport.Analyzers\IPWeb.AccountingImport.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
-    <ProjectReference Include="..\IPWeb.AccountingImport.Contracts\IPWeb.AccountingImport.Contracts.csproj" />
-    <ProjectReference Include="..\IP.Report.Domain\IP.Report.Domain.csproj" />
+    <ProjectReference Include="..\IPWeb.AccountingImport.Analyzers\IPWeb.AccountingImport.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\IPWeb.AccountingImport.Contracts\IPWeb.AccountingImport.Contracts.csproj" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\IP.Report.Domain\IP.Report.Domain.csproj" SkipGetTargetFrameworkProperties="true" />
   </ItemGroup>
 
   <ItemGroup>
