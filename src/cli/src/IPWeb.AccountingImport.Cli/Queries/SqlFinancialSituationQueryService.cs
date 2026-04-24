@@ -22,14 +22,15 @@ public sealed class SqlFinancialSituationQueryService : IFinancialSituationQuery
             COMMENT AS Comment,
             HAVE_DATA AS HaveData,
             ACTIVE AS Active,
-            CONVERT(varchar(19), TRX_DATE, 111) + ' ' + CONVERT(varchar(8), TRX_DATE, 108) AS TrxDate,
+            TRX_DATE AS TrxDate,
             TRX_USER_KEY AS TrxUserKey,
             TRX_USER_SERIAL_KEY AS TrxUserSerialKey
         FROM dbo.ACCOUNTING_FINANCIAL_SITUATION
         WHERE [YEAR] = @Year
           AND UNIVERSITY_KEY = @UniversityKey
           AND AUDIT_RANGE = @AuditRange
-          AND SITUATION = @Situation;
+          AND SITUATION = @Situation
+          AND ACTIVE = 'T';
         """;
 
     public FinancialSituationExistingRecord? Find(
