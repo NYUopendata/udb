@@ -18,29 +18,22 @@ public sealed class SqlFinancialSituationPersistence(
         using var context = contextFactory.Create();
         var trxDateText = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var insertRows = new List<FinancialSituationWritePlanRow>();
-        var updateRows = new List<(FinancialSituationWritePlanRow Row, FinancialSituationExistingRecord Existing)>();
+        var updateGroups = new List<(string? Result, string? Comment, IReadOnlyList<FinancialSituationExistingRecord> Existing)>();
 
-        // 以 (YEAR, UNIVERSITY_KEY) 為存在性判斷鍵，每個學校只查一次 DB
-        var existingBySchool = writePlan.Rows
-            .GroupBy(r => (r.Year, r.UniversityKey))
-            .ToDictionary(
-                g => g.Key,
-                g => queryService.FindByYearAndUniversity(context, g.Key.Year, g.Key.UniversityKey)
-                    .ToDictionary(e => (e.AuditRange, e.Situation)));
-
-        foreach (var row in writePlan.Rows)
+        // 決策鍵：(YEAR, UNIVERSITY_KEY)，每個學校只查一次 DB
+        foreach (var schoolGroup in writePlan.Rows.GroupBy(r => (r.Year, r.UniversityKey)))
         {
-            var schoolMap = existingBySchool[(row.Year, row.UniversityKey)];
-            if (schoolMap.Count > 0)
+            var existing = queryService.FindByYearAndUniversity(context, schoolGroup.Key.Year, schoolGroup.Key.UniversityKey);
+            if (existing.Count > 0)
             {
-                // 學校有既有資料 → UPDATE 模式：找到對應 row 才 UPDATE，找不到則跳過
-                if (schoolMap.TryGetValue((row.AuditRange, row.Situation), out var existing))
-                    updateRows.Add((row, existing));
+                // UPDATE 模式：從 incoming data 取 RESULT/COMMENT，更新 DB 所有既有列
+                var first = schoolGroup.First();
+                updateGroups.Add((first.Result, first.Comment, existing));
             }
             else
             {
-                // 學校無既有資料 → INSERT 模式
-                insertRows.Add(row);
+                // INSERT 模式：學校無既有資料
+                insertRows.AddRange(schoolGroup);
             }
         }
 
@@ -69,15 +62,15 @@ public sealed class SqlFinancialSituationPersistence(
             context.BulkInsert(FinancialSituationDataTable.Create(insertModels));
         }
 
-        if (updateRows.Count > 0)
+        if (updateGroups.Count > 0)
         {
-            var logRows = updateRows.Select(update => ToLogDataModel(update.Existing, trxDateText)).ToArray();
-            context.BulkInsert(FinancialSituationLogDataTable.Create(logRows));
+            var allExisting = updateGroups.SelectMany(g => g.Existing).ToArray();
+            context.BulkInsert(FinancialSituationLogDataTable.Create(
+                allExisting.Select(e => ToLogDataModel(e, trxDateText))));
 
-            foreach (var (row, existing) in updateRows)
-            {
-                ExecuteUpdate(context, row, existing, trxDateText);
-            }
+            foreach (var (result, comment, existingList) in updateGroups)
+                foreach (var existing in existingList)
+                    ExecuteUpdate(context, result, comment, existing, trxDateText);
         }
 
         context.Commit();
@@ -90,7 +83,7 @@ public sealed class SqlFinancialSituationPersistence(
             null,
             true,
             InsertedRowCount: insertRows.Count,
-            UpdatedRowCount: updateRows.Count);
+            UpdatedRowCount: updateGroups.Sum(g => g.Existing.Count));
     }
 
     private static FinancialSituationLogDataModel ToLogDataModel(FinancialSituationExistingRecord existing, string logDate)
@@ -116,7 +109,8 @@ public sealed class SqlFinancialSituationPersistence(
 
     private static void ExecuteUpdate(
         IAccountingDbContext context,
-        FinancialSituationWritePlanRow row,
+        string? result,
+        string? comment,
         FinancialSituationExistingRecord existing,
         string trxDateText)
     {
@@ -132,8 +126,8 @@ public sealed class SqlFinancialSituationPersistence(
               AND FINANCIAL_SITUATION_SERIAL_KEY = @ExistingSerialKey;
             """;
 
-        AddParameter(command, "@Result", row.Result);
-        AddParameter(command, "@Comment", row.Comment);
+        AddParameter(command, "@Result", result);
+        AddParameter(command, "@Comment", comment);
         AddParameter(command, "@SerialKey", existing.SerialKey + 1);
         AddParameter(command, "@TrxDate", trxDateText);
         AddParameter(command, "@Key", existing.FinancialSituationKey);
@@ -141,10 +135,8 @@ public sealed class SqlFinancialSituationPersistence(
 
         var rowsAffected = command.ExecuteNonQuery();
         if (rowsAffected != 1)
-        {
             throw new InvalidOperationException(
                 $"Expected exactly one ACCOUNTING_FINANCIAL_SITUATION row to update for key '{existing.FinancialSituationKey}', actual: {rowsAffected}.");
-        }
     }
 
     private static void AddParameter(IDbCommand command, string name, object? value)
