@@ -52,6 +52,12 @@ public static class WebAddressCommand
             return 2;
         }
 
+        if (!PersistenceTargetPolicy.TryValidate(target, out var targetPolicyIssue))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(targetPolicyIssue), JsonOptions));
+            return 2;
+        }
+
         if (target == ReportPersistenceTarget.Json && string.IsNullOrWhiteSpace(values.GetValueOrDefault("--output")))
         {
             output.WriteLine(JsonSerializer.Serialize(FailedOutcome(new(

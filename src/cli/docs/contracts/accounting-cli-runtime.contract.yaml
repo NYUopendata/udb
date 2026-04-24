@@ -1,0 +1,145 @@
+schema: ipweb.contract.v1
+id: accounting.cli_runtime.environment
+kind: cli_runtime_contract
+display_key: accounting_cli_runtime_environment
+metadata:
+  created_date: "2026-04-24"
+  version: "1.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingcliruntimeenvironment
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-24"
+      category: initial
+      change_set: environment_profiles_named_connection_resolution_target_policy
+      binding_ref: narratives/accounting-cli-runtime.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-cli-runtime.md
+  sections:
+    context: narratives/accounting-cli-runtime.md#context-bindings
+    profile: narratives/accounting-cli-runtime.md#profile-bindings
+    resolution: narratives/accounting-cli-runtime.md#resolution-bindings
+    secret: narratives/accounting-cli-runtime.md#secret-bindings
+    readiness: narratives/accounting-cli-runtime.md#readiness-bindings
+context:
+  cli_project_path: src/cli/src/IPWeb.AccountingImport.Cli
+  legacy_refs:
+    app_config: ImportExcel/App.config
+    opendata_context: ImportExcel/Infrastructure/OpendataContext.cs
+  consumers:
+    commands:
+      - cash-flows
+      - tuitions-fees-income
+      - balance-sheet
+      - web-address
+      - related-ratio
+      - financial-situation
+      - private-all-incomes
+      - private-current-expenditure
+      - private-capital-expenditure
+      - balance-of-payments
+profile_selection:
+  default_environment: Debug
+  environment_name_sources:
+    precedence:
+      - env: IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT
+      - env: DOTNET_ENVIRONMENT
+      - file: appsettings.local.json
+        json_path: EnvironmentName
+      - file: appsettings.json
+        json_path: EnvironmentName
+profiles:
+  debug:
+    tracked_files:
+      - appsettings.json
+      - appsettings.debug.json
+    local_override_files:
+      - appsettings.local.json
+      - appsettings.debug.local.json
+    app_setting_alias:
+      opendata: HEIP_Conn_Debug
+    allowed_targets:
+      - json
+  test:
+    tracked_files:
+      - appsettings.json
+      - appsettings.test.json
+    local_override_files:
+      - appsettings.local.json
+      - appsettings.test.local.json
+    app_setting_alias:
+      opendata: HEIP_Conn_Test
+    allowed_targets:
+      - json
+      - mssql
+    readiness_contract_ref: accounting.test_db.bootstrap
+  production:
+    tracked_files:
+      - appsettings.json
+      - appsettings.production.json
+    local_override_files:
+      - appsettings.local.json
+      - appsettings.production.local.json
+    app_setting_alias:
+      opendata: HEIP_Conn_Production
+    allowed_targets:
+      - json
+      - mssql
+resolution:
+  candidate_directories:
+    - AppContext.BaseDirectory
+    - Directory.GetCurrentDirectory
+  file_load_order:
+    - appsettings.json
+    - appsettings.{environment}.json
+    - appsettings.local.json
+    - appsettings.{environment}.local.json
+  connection_lookup:
+    primary_key: Opendata
+    alias_key: opendata
+    alias_source: AppSettings
+    direct_fallback: ConnectionStrings.Opendata
+    precedence: later_file_wins
+    alias_supersedes_direct:
+      comparator: max(alias_binding_version, alias_connection_version) >= direct_connection_version
+guards:
+  blocked_target_issue_code: PersistenceTargetNotAllowed
+  blocked_target_matrix:
+    debug:
+      - mssql
+  evaluation_order:
+    after: command_target_parse
+    before:
+      - university_lookup_adapter_creation
+      - persistence_adapter_creation
+secrets:
+  tracked_profile_files:
+    connection_string_values: blank_only
+  local_override_files:
+    repository_policy: gitignored
+    connection_string_values: allowed
+  docker_helper:
+    script_path: docker/accounting-import-mssql/write-cli-appsettings-local.sh
+    output_file: src/cli/src/IPWeb.AccountingImport.Cli/appsettings.local.json
+readiness:
+  test_database:
+    contract_ref: accounting.test_db.bootstrap
+    required_objects:
+      - dbo.SYS_SEQ
+      - dbo.SYS_B_UNIVERSITY
+      - dbo.ACCOUNTING_CASH_FLOWS_STATEMENT
+    required_sequence_row:
+      table: dbo.SYS_SEQ
+      id: SEQ_RPT
+    lookup_query_ref: src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+  production_database:
+    gate: reachable_and_queryable
+    required_objects_ref: readiness.test_database.required_objects
+quality_gates:
+  po_review: required
+  system_architecture_review: required
+  qa_review: required
+  red_first: required
+  green: required
+  acceptance_evidence: required

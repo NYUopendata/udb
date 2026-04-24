@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.24.0
+- Version: 1.25.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.25.0 / 2026-04-24: Added shared CLI runtime environment contract covering profile selection, named connection resolution, and production readiness gating.
   - 1.24.0 / 2026-04-24: Marked W3 財2-10 balance-of-payments migration implemented with normalized-workbook MSSQL acceptance evidence.
   - 1.23.0 / 2026-04-24: Added W3 財2-10 balance-of-payments import and persistence contracts for the next migration step.
   - 1.22.0 / 2026-04-24: Marked W3 財2-8 private-capital-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
@@ -36,6 +37,17 @@ This changelog tracks contract document versions under `src/cli/docs/contracts`.
 Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
+
+## accounting.cli_runtime.environment
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added shared CLI runtime contract for `Debug`, `Test`, and `Production` profile selection.
+- Bound ImportExcel-style `AppSettings:opendata -> ConnectionStrings:*` resolution, direct `Opendata` fallback, target gating, blank tracked profiles, and local override secret placement.
+- Bound test DB readiness requirements and explicit production reachability gating before real import.
+- Bound semantic details to `narratives/accounting-cli-runtime.md`.
 
 ## accounting.private_all_incomes.import
 

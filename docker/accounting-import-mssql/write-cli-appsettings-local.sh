@@ -37,7 +37,17 @@ connection_string = (
     "TrustServerCertificate=True"
 )
 Path(target).write_text(
-    json.dumps({"ConnectionStrings": {"Opendata": connection_string}}, ensure_ascii=False, indent=2) + "\n",
+    json.dumps(
+        {
+            "EnvironmentName": "Test",
+            "ConnectionStrings": {
+                "HEIP_Conn_Debug": connection_string,
+                "HEIP_Conn_Test": connection_string,
+            },
+        },
+        ensure_ascii=False,
+        indent=2,
+    ) + "\n",
     encoding="utf-8",
 )
 print(f"[accounting-db] Wrote {target}")

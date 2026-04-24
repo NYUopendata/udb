@@ -1,0 +1,40 @@
+# Contract Narrative: Accounting CLI Runtime Environment
+
+Document metadata:
+- Version: 1.0.0
+- Status: implemented
+- Last updated: 2026-04-24
+- Changelog:
+  - 1.0.0 / 2026-04-24: Established semantic bindings for CLI environment profiles, named connection resolution, target policy, and readiness gates.
+
+## Version 1.0.0
+`accounting-cli-runtime.contract.yaml` defines the shared runtime profile used by all accounting import commands. The YAML stores profile ids, file order, alias keys, target policy, secret placement, and readiness references only. Human-readable interpretation lives in this narrative.
+
+## Context Bindings
+- `ImportExcel/App.config` and `ImportExcel/Infrastructure/OpendataContext.cs` are the legacy references for `appSettings -> connectionStrings` resolution.
+- All accounting CLI commands share one runtime configuration path instead of each command inventing its own connection loading rule.
+- `Opendata` remains the logical connection name consumed by QueryService and MSSQL persistence.
+
+## Profile Bindings
+- `Debug` is the default runtime profile when no explicit environment override is supplied.
+- `Debug` is a non-writing profile. It allows JSON output only and rejects explicit database-write targets.
+- `Test` is the docker-backed integration profile. It allows JSON and MSSQL targets.
+- `Production` is the real-import profile. It allows JSON and MSSQL targets, but its live connection string must come from a local override or process environment selection.
+
+## Resolution Bindings
+- Environment selection follows this precedence: `IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT`, then `DOTNET_ENVIRONMENT`, then `appsettings.local.json:EnvironmentName`, then `appsettings.json:EnvironmentName`.
+- Settings files are loaded in this order: base file, environment file, local file, then environment-local file.
+- `AppSettings:opendata` maps the logical `Opendata` connection to a named connection string, matching ImportExcel semantics.
+- A direct `ConnectionStrings:Opendata` entry remains a backward-compatible fallback.
+- When both direct and alias-based values exist, the newest loaded alias path wins if its binding is at least as new as the direct connection value.
+
+## Secret Bindings
+- Tracked profile files declare profile shape and alias names only; they do not carry live production credentials.
+- Local override files are the only repository-side place where live connection strings may be materialized.
+- `docker/accounting-import-mssql/write-cli-appsettings-local.sh` writes a local override that selects the `Test` profile and fills the test aliases.
+
+## Readiness Bindings
+- `Test` readiness depends on the docker bootstrap contract and requires `SYS_SEQ`, `SYS_B_UNIVERSITY`, and `ACCOUNTING_CASH_FLOWS_STATEMENT` to be queryable.
+- `SEQ_RPT` must exist in `SYS_SEQ` because all migrated accounting report writers allocate report keys through that sequence.
+- The legacy university lookup SQL remains the readiness probe for read-side equivalence.
+- `Production` readiness is not inferred from the tracked profile files. It requires an actually reachable database plus the same queryable objects as `Test`.

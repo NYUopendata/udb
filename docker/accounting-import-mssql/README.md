@@ -12,11 +12,22 @@ docker/accounting-import-mssql/write-cli-appsettings-local.sh
 
 `run.sh` 會先從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，再透過 docker compose 啟動 MSSQL 並初始化 schema。
 
-CLI 可用以下連線設定：
+`write-cli-appsettings-local.sh` 會把 CLI local override 寫成：
 
 ```text
-ConnectionStrings:Opendata = Server=localhost,14334;Database=IPWEB_ACCOUNTING_IT;User Id=sa;Password=<MSSQL_SA_PASSWORD>;Encrypt=True;TrustServerCertificate=True
+EnvironmentName = Test
+ConnectionStrings:HEIP_Conn_Debug = Server=localhost,14334;Database=IPWEB_ACCOUNTING_IT;User Id=sa;Password=<MSSQL_SA_PASSWORD>;Encrypt=True;TrustServerCertificate=True
+ConnectionStrings:HEIP_Conn_Test = Server=localhost,14334;Database=IPWEB_ACCOUNTING_IT;User Id=sa;Password=<MSSQL_SA_PASSWORD>;Encrypt=True;TrustServerCertificate=True
 ```
+
+CLI 設定解析比照 ImportExcel 的 `appSettings -> connectionStrings` 模式：
+
+- `Debug`：只允許 `json` dry-run，`opendata -> HEIP_Conn_Debug`
+- `Test`：允許 `json|mssql`，`opendata -> HEIP_Conn_Test`
+- `Production`：允許 `json|mssql`，`opendata -> HEIP_Conn_Production`，實際真實連線請放在 local override，不進 repo
+
+Tracked `appsettings.debug.json` / `appsettings.test.json` / `appsettings.production.json`
+只保留 profile shape 與 alias；live connection string 由 local override 提供。
 
 ## 重置
 
