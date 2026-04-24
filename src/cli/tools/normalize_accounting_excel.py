@@ -11,6 +11,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+
+# Python 3.10 compatibility: dt.UTC was added in 3.11
+if not hasattr(dt, "UTC"):
+    dt.UTC = dt.timezone.utc  # type: ignore[attr-defined]
 import hashlib
 import json
 import posixpath
