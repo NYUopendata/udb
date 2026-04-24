@@ -63,6 +63,7 @@ class NormalizationRule:
     stop_before: list[str]
     year_type: str = "N/A"
     data_source: str = "N/A"
+    year: int | None = None
 
 
 class NormalizationError(ValueError):
@@ -175,6 +176,8 @@ def load_config(path: Path) -> list[NormalizationRule]:
         target = mapping.get("target") or {}
         year_type = str(target.get("yearType") or "N/A").strip()
         data_source = str(target.get("dataSource") or "N/A").strip()
+        raw_year = target.get("year")
+        year = int(raw_year) if raw_year is not None else None
 
         re.compile(file_name_pattern)
         rules.append(
@@ -187,6 +190,7 @@ def load_config(path: Path) -> list[NormalizationRule]:
                 [value.strip() for value in stop_before],
                 year_type,
                 data_source,
+                year,
             )
         )
 
@@ -221,7 +225,12 @@ def normalize_with_rule(matrix: list[list[str]], rule: NormalizationRule) -> Nor
         raise NormalizationError("NoDataRows", f"Sheet '{rule.sheet_name}' has no data rows after the mapped header.")
 
     source_header_rows = list(range(header_index + 1, header_index + header_row_count + 1))
-    return NormalizedSheet(rule.id, rule.headers, data_rows, source_header_rows, source_start, source_end)
+    headers = list(rule.headers)
+    rows = data_rows
+    if rule.year is not None and "年度" not in headers:
+        headers = ["年度"] + headers
+        rows = [[str(rule.year)] + row for row in rows]
+    return NormalizedSheet(rule.id, headers, rows, source_header_rows, source_start, source_end)
 
 
 def find_header_block(matrix: list[list[str]], source_headers: list[list[str]]) -> int:
