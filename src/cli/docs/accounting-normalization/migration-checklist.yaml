@@ -1,8 +1,14 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.6.0
+version: 1.7.0
 status: active
 last_updated: 2026-04-24
 revision_log:
+  - version: 1.7.0
+    date: 2026-04-24
+    change_set:
+      - balance_of_payments_marked_cli_done
+      - balance_of_payments_mssql_acceptance_recorded
+    status_delta: W3:財2-10
   - version: 1.6.0
     date: 2026-04-24
     change_set:
@@ -230,7 +236,8 @@ sheets:
     config_id: accounting-balance-of-payments
     legacy_form: FrmAccountingBalanceOfPayments.cs
     target_table: ACCOUNTING_BALANCE_OF_PAYMENTS
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: mssql_acceptance_recorded
   - source: W4
     sheet: 114年全部畫面
     physical_rows: 96
@@ -289,3 +296,4 @@ target_table_groups:
     evidence_state: mssql_acceptance_recorded
   - target_table: ACCOUNTING_BALANCE_OF_PAYMENTS
     sheet_refs: [W3:財2-10]
+    evidence_state: mssql_acceptance_recorded

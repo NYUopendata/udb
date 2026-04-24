@@ -1,0 +1,158 @@
+schema: ipweb.contract.v1
+id: accounting.balance_of_payments.import
+kind: cli_import_contract
+display_key: accounting_balance_of_payments_import
+metadata:
+  created_date: "2026-04-24"
+  version: "1.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingbalance_of_paymentsimport
+  changelog:
+    - version: "1.0.0"
+      date: "2026-04-24"
+      category: initial
+      change_set: initial_balance_of_payments_import_contract
+      binding_ref: narratives/accounting-balance-of-payments.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-balance-of-payments.md
+  sections:
+    context: narratives/accounting-balance-of-payments.md#context-bindings
+    preprocessing: narratives/accounting-balance-of-payments.md#preprocessing-bindings
+    persistence: narratives/accounting-balance-of-payments.md#persistence-bindings
+    rules: narratives/accounting-balance-of-payments.md#rule-bindings
+    quality: narratives/accounting-balance-of-payments.md#quality-bindings
+context:
+  source:
+    code: finance_statement_2_10
+    workbook_alias: W3
+    sheet_label: 財2-10
+    normalization_config_id: accounting-balance-of-payments
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingBalanceOfPayments.cs
+    dto_path: ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Dto/AccountBalanceOfPaymentDto.cs
+    handler_path: ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Commands/ImportAccountingBalanceOfPaymentsHandler.cs
+    entity_path: ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Entity/AccountingBalanceOfPayments.cs
+  target:
+    table: ACCOUNTING_BALANCE_OF_PAYMENTS
+outcome:
+  kind: persistence_summary
+  target_ref: context.target.table
+  commit_mode: provider_selected
+command:
+  executable: ipweb-import
+  verbs:
+    - balance-of-payments
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+preprocess:
+  contract_ref: accounting.excel_normalization.preprocessor
+  config_id: accounting-balance-of-payments
+  source_sheet: 財2-10
+  output_headers:
+    - 學年度
+    - 設立別
+    - 學校類別
+    - 學校代碼
+    - 學校名稱
+    - 各項收入
+    - 各項支出
+    - 本期餘絀
+    - 累積餘絀
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.balance_of_payments.persistence
+headers:
+  required:
+    - field: year
+      aliases: [學年度, 年度]
+    - field: university_id
+      aliases: [學校代碼, 學校統計處代碼]
+    - field: income
+      aliases: [各項收入]
+    - field: expenditure
+      aliases: [各項支出]
+    - field: surplus_or_deficit
+      aliases: [本期餘絀]
+    - field: accumulated_profit_and_loss
+      aliases: [累積餘絀]
+  optional:
+    - field: establishment_type
+      aliases: [設立別]
+    - field: school_category
+      aliases: [學校類別]
+    - field: university_name
+      aliases: [學校名稱]
+    - field: year_type
+      aliases: [年度類別]
+rules:
+  year:
+    source: required_header
+  data_source:
+    resolver: file_name
+    default: N/A
+  university_key:
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
+  balance_fields:
+    income:
+      source_field: income
+    expenditure:
+      source_field: expenditure
+    surplus_or_deficit:
+      source_field: surplus_or_deficit
+    accumulated_profit_and_loss:
+      source_field: accumulated_profit_and_loss
+  amount_parsing:
+    strategy: legacy_currency_parse
+    supported_tokens: [leading_sign, decimal_point]
+    invalid_failure: InvalidAmount
+write_plan:
+  generated_values:
+    rpt_seq:
+      source: source_row_index
+      start: 0
+      step: 1
+  fixed_values:
+    balance_payments_serial_key: 1
+    have_data: "Y"
+    active: "N"
+    trx_user_key: Robot
+    trx_user_serial_key: 1

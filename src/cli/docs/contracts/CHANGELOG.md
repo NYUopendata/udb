@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.22.0
+- Version: 1.24.0
 - Status: implemented
 - Last updated: 2026-04-24
 - Changelog:
+  - 1.24.0 / 2026-04-24: Marked W3 財2-10 balance-of-payments migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.23.0 / 2026-04-24: Added W3 財2-10 balance-of-payments import and persistence contracts for the next migration step.
   - 1.22.0 / 2026-04-24: Marked W3 財2-8 private-capital-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
   - 1.21.0 / 2026-04-24: Added W3 財2-8 private-capital-expenditure import and persistence contracts for the next migration step.
   - 1.20.0 / 2026-04-24: Marked W3 財2-7 private-current-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
@@ -100,6 +102,28 @@ Change type: initial contract baseline.
 - Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
 - Marked W3 `財2-8` private-capital-expenditure persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
 - Bound semantic details to `narratives/accounting-private-capital-expenditure-persistence.md`.
+
+## accounting.balance_of_payments.import
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-10` CLI import contract for `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- Bound source sheet, normalization config, legacy form/handler, one-row mapping, provider-selected persistence, file-name-based `DATA_SOURCE`, and legacy university lookup.
+- Marked W3 `財2-10` balance-of-payments import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-balance-of-payments.md`.
+
+## accounting.balance_of_payments.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-10` balance-of-payments persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-balance-of-payments-persistence.md`.
 
 ## accounting.financial_situation.import
 
