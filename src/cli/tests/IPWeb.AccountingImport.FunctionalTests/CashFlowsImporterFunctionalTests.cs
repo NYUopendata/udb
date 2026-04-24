@@ -80,8 +80,33 @@ public sealed class CashFlowsImporterFunctionalTests
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
-    private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver
+    /// <summary>
+    /// 驗證檔名不含私立/公立學校關鍵字時，YEAR_TYPE 推斷為 N/A。
+    /// </summary>
+    [Fact]
+    public void Import_file_name_without_year_type_keyword_produces_na_year_type()
     {
+        var path = TestWorkbookFactory.CreateWorkbook(
+            "report-without-keywords.normalized.xlsx",
+            "財2-1",
+            [
+                ["學年度", "設立別", "學校類別", "學校統計處代碼", "學校名稱", "私立學校可用資金(單位：千元)", "營運活動淨現金流入(出)", "投資活動淨現金流入(出)", "籌資活動淨現金流入(出)", "匯率變動影響數", "小計"],
+                ["113", "私立", "一般大學", "1", "測試大學", "1,000", "200", "50", "30", "5", "285"],
+            ]);
+
+        var persistence = new RecordingCashFlowsPersistence();
+        var outcome = CashFlowsImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+            {
+                ["0001"] = "UT-0001",
+            }))
+            .Import(new ImportRequest(path, "財2-1", true, "json", null));
+
+        Assert.True(outcome.Success);
+        Assert.Equal("N/A", persistence.LastWritePlan!.Rows[0].YearType);
+        Assert.Equal("N/A", persistence.LastWritePlan.Rows[0].DataSource);
+    }
+
+    private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver    {
         public string Mode => "Legacy";
 
         public string Resolve(string universityId, int sourceRowNumber) => keys.GetValueOrDefault(universityId, string.Empty);

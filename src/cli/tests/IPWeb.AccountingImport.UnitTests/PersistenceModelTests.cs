@@ -50,7 +50,7 @@ public sealed class PersistenceModelTests
             ACCOUNTING_PERCENT: 25,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 24, 12, 0, 0),
+            TRX_DATE: "2026/04/24 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -119,7 +119,7 @@ public sealed class PersistenceModelTests
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["RELATED_RATIO_KEY"]);
         Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
-        Assert.Equal(new DateTime(2026, 4, 24, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/24 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public sealed class PersistenceModelTests
             WEB_ADDRESS: "https://public.example.edu",
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 23, 12, 0, 0),
+            TRX_DATE: "2026/04/23 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -230,7 +230,7 @@ public sealed class PersistenceModelTests
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["WEB_ADDRESS_KEY"]);
         Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
-        Assert.Equal(new DateTime(2026, 4, 23, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     [Fact]
@@ -277,7 +277,7 @@ public sealed class PersistenceModelTests
             BALANCE_PERCENT: 50,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 23, 12, 0, 0),
+            TRX_DATE: "2026/04/23 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -347,7 +347,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["BALANCE_SHEET_KEY"]);
-        Assert.Equal(new DateTime(2026, 4, 23, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     [Fact]
@@ -394,7 +394,7 @@ public sealed class PersistenceModelTests
             INCOME_PERCENT: 50,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 23, 12, 0, 0),
+            TRX_DATE: "2026/04/23 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -466,7 +466,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["INCOME_KEY"]);
-        Assert.Equal(new DateTime(2026, 4, 23, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     [Fact]
@@ -519,7 +519,7 @@ public sealed class PersistenceModelTests
             TOTAL: 150,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 23, 12, 0, 0),
+            TRX_DATE: "2026/04/23 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -623,7 +623,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["CASH_FLOWS_KEY"]);
-        Assert.Equal(new DateTime(2026, 4, 23, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     [Fact]

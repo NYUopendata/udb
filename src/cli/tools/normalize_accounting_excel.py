@@ -61,6 +61,8 @@ class NormalizationRule:
     source_headers: list[list[str]]
     headers: list[str]
     stop_before: list[str]
+    year_type: str = "N/A"
+    data_source: str = "N/A"
 
 
 class NormalizationError(ValueError):
@@ -170,6 +172,10 @@ def load_config(path: Path) -> list[NormalizationRule]:
         if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
             raise ValueError(f"mapping[{index}] stopBefore must be string array")
 
+        target = mapping.get("target") or {}
+        year_type = str(target.get("yearType") or "N/A").strip()
+        data_source = str(target.get("dataSource") or "N/A").strip()
+
         re.compile(file_name_pattern)
         rules.append(
             NormalizationRule(
@@ -179,6 +185,8 @@ def load_config(path: Path) -> list[NormalizationRule]:
                 [[normalize_header(header) for header in row] for row in source_headers],
                 [normalize_header(header) for header in headers],
                 [value.strip() for value in stop_before],
+                year_type,
+                data_source,
             )
         )
 
@@ -242,7 +250,11 @@ def write_normalized_artifacts(
 ) -> dict:
     data_checksum = checksum_rows(normalized.data_rows)
 
-    base_name = safe_name(f"{source.stem}-{rule.sheet_name}-{rule.id}-{data_checksum[:12]}")
+    year_type_prefix = {"SY": "私立學校", "FY": "公立學校"}.get(rule.year_type, "")
+    data_source_prefix = {"ACCOUNTING": "會計處"}.get(rule.data_source, "")
+    prefix = safe_name("-".join(p for p in [year_type_prefix, data_source_prefix] if p))
+    raw_base = f"{source.stem}-{rule.sheet_name}-{rule.id}-{data_checksum[:12]}"
+    base_name = f"{prefix}-{safe_name(raw_base)}" if prefix else safe_name(raw_base)
     output_xlsx = out_dir / f"{base_name}.normalized.xlsx"
     manifest_path = out_dir / f"{base_name}.manifest.json"
     report_path = out_dir / f"{base_name}.validation-report.json"

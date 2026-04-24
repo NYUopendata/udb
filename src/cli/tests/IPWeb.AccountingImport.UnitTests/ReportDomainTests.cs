@@ -26,12 +26,56 @@ public sealed class ReportDomainTests
         Assert.Equal("FY", yearType.Name);
     }
 
+    /// <summary>
+    /// 驗證私立學校檔名（含「私」「校」）推斷出 SY。
+    /// </summary>
+    [Fact]
+    public void ReportYearType_private_school_file_name_returns_SY()
+    {
+        var yearType = ReportYearType.Infer("私立", "私立學校-會計處-財2-1.normalized.xlsx", ["私立學校可用資金"]);
+
+        Assert.Equal("SY", yearType.Name);
+    }
+
+    /// <summary>
+    /// 驗證檔名含「私」「校」但無路徑時（normalize 新格式前綴），仍推斷出 SY。
+    /// </summary>
+    [Fact]
+    public void ReportYearType_normalize_prefixed_file_name_returns_SY()
+    {
+        var yearType = ReportYearType.Infer("私立", "私立學校-會計處-1階_會計私立-嘉芸_財2-1至財2-3-財2-1-accounting-cash-flows-statement-abc123.normalized.xlsx", ["私立學校可用資金"]);
+
+        Assert.Equal("SY", yearType.Name);
+    }
+
+    /// <summary>
+    /// 驗證公立學校檔名推斷出 FY。
+    /// </summary>
+    [Fact]
+    public void ReportYearType_public_school_file_name_returns_FY()
+    {
+        var yearType = ReportYearType.Infer("公立", "公立學校-會計處-財1-5.normalized.xlsx", []);
+
+        Assert.Equal("FY", yearType.Name);
+    }
+
     [Fact]
     public void ReportYearType_unknown_file_name_returns_not_available()
     {
         var yearType = ReportYearType.Infer("私立", "unknown.xlsx", ["私立學校可用資金"]);
 
         Assert.Equal("N/A", yearType.Name);
+    }
+
+    /// <summary>
+    /// 驗證不含「會計處」關鍵字的檔名，DATA_SOURCE 推斷為 N/A。
+    /// </summary>
+    [Fact]
+    public void ReportDataSource_file_name_without_accounting_keyword_returns_not_available()
+    {
+        var dataSource = ReportDataSource.FromText("unknown-source-without-keywords");
+
+        Assert.Equal("N/A", dataSource.Id);
     }
 
     [Fact]

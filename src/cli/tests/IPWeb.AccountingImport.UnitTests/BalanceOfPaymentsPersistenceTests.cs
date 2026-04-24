@@ -51,7 +51,7 @@ public sealed class BalanceOfPaymentsPersistenceTests
             SURPLUS_OR_DEFICIT: 100m,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 24, 12, 0, 0),
+            TRX_DATE: "2026/04/24 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1,
             ACCUMULATED_PROFIT_AND_LOSS: 500m);

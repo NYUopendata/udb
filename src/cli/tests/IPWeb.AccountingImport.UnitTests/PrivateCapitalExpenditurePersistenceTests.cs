@@ -50,7 +50,7 @@ public sealed class PrivateCapitalExpenditurePersistenceTests
             NT: 900m,
             HAVE_DATA: "Y",
             ACTIVE: "N",
-            TRX_DATE: new DateTime(2026, 4, 24, 12, 0, 0),
+            TRX_DATE: "2026/04/24 12:00:00",
             TRX_USER_KEY: "Robot",
             TRX_USER_SERIAL_KEY: 1);
 
@@ -123,7 +123,7 @@ public sealed class PrivateCapitalExpenditurePersistenceTests
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["CAPITAL_EXPENDITURE_KEY"]);
         Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
         Assert.Equal("N", context.LastBulkTable.Rows[0]["ACTIVE"]);
-        Assert.Equal(new DateTime(2026, 4, 24, 12, 0, 0), context.LastBulkTable.Rows[0]["TRX_DATE"]);
+        Assert.Equal("2026/04/24 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
     private sealed class RecordingDbContextFactory(RecordingDbContext context) : IAccountingDbContextFactory
