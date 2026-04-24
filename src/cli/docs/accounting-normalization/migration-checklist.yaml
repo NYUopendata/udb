@@ -1,8 +1,14 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.3.0
+version: 1.4.0
 status: active
 last_updated: 2026-04-24
 revision_log:
+  - version: 1.4.0
+    date: 2026-04-24
+    change_set:
+      - private_all_incomes_marked_cli_done
+      - private_all_incomes_mssql_acceptance_recorded
+    status_delta: W3:財2-6
   - version: 1.3.0
     date: 2026-04-24
     change_set:
@@ -179,7 +185,8 @@ sheets:
     config_id: accounting-private-all-incomes
     legacy_form: FrmAccountingPrivateAllIncomes.cs
     target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
-    status: [NORMALIZATION_READY, CLI_PENDING]
+    status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: mssql_acceptance_recorded
   - source: W3
     sheet: 財2-7
     physical_rows: 118
@@ -259,6 +266,7 @@ target_table_groups:
     evidence_state: public_variants_dual_acceptance_recorded
   - target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
     sheet_refs: [W3:財2-6]
+    evidence_state: mssql_acceptance_recorded
   - target_table: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
     sheet_refs: [W3:財2-7]
   - target_table: ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
