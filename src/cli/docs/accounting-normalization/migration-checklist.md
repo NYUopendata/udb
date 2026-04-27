@@ -1,10 +1,12 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.11.0
+- Version: 1.13.0
 - Status: active
 - Last updated: 2026-04-27
 - Changelog:
+  - 1.13.0 / 2026-04-27: Recorded formal production MSSQL insert acceptance for W4 `114年全部畫面`; production repeat-update was intentionally skipped to avoid extra LOG mutation.
+  - 1.12.0 / 2026-04-27: Marked W4 `114年全部畫面` as `CLI_DONE` after real normalized-workbook JSON/MSSQL insert acceptance, repeat-import update acceptance, LOG verification, and cleanup evidence.
   - 1.11.0 / 2026-04-27: Updated W4 `114年全部畫面` after paired-row normalization and private CPA audit source-profile implementation; kept it `CLI_PENDING` until DB lookup/MSSQL acceptance is recorded.
   - 1.10.0 / 2026-04-27: Added preprocessor filename policy and data-row preservation gates; recorded that W4 `114年全部畫面` uses declared merged-cell materialization while W4 `尚需追蹤名單1` remains strict row-preserve.
   - 1.9.0 / 2026-04-27: Added importer sign-off gate for schema type, length, nullability, and column-order verification across production contract, Docker schema, DataTable, and persistence data model.
@@ -67,7 +69,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W3 | `財2-7` | 118 x 25 | 102 | `accounting-private-current-expenditure` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered ten-row expansion, report-specific persistence, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered seven-row expansion, preserved `LIBEARY` token, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-10` | 117 x 9 | 102 | `accounting-balance-of-payments` | `FrmAccountingBalanceOfPayments.cs` -> `ACCOUNTING_BALANCE_OF_PAYMENTS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with direct row mapping, preserved omission of `YEAR_TYPE`, and normalized-workbook MSSQL numeric-sum acceptance. |
-| W4 | `114年全部畫面` | 96 x 13 | 36 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Private CPA audit source profile is implemented and unit/functional tested; pending DB university lookup and MSSQL acceptance before `CLI_DONE`. Normalization declares `materializeMergedCells` and `mergePairedResultExplanationRows`. |
+| W4 | `114年全部畫面` | 96 x 13 | 36 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `financial-situation import`: 36 normalized rows expand to 100 MSSQL rows; test-container insert/update verified row values, LOG rows, numeric sums, and `SEQ_RPT`; formal production insert acceptance also passed. |
 | W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm follow-up-list semantics before merging into financial-situation persistence; normalization remains strict data-row preserve with no declared transforms. |
 | W4 | `尚需追蹤名單` | 19 x 6 | - | - | - | `SUPPORT_ONLY` | Keep as summary/reference evidence; do not migrate as a report importer unless PO creates a separate report requirement. |
 
@@ -80,7 +82,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | `ACCOUNTING_BALANCE_SHEET` | W1 `財2-3` | Independent importer. |
 | `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared CLI importer implemented. |
 | `ACCOUNTING_RELATED_RATIO` | W2 `財1-5` | Independent importer. |
-| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, W4 `114年全部畫面` has a private CPA audit source profile pending MSSQL acceptance, and W4 `尚需追蹤名單1` still requires domain decision. |
+| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, W4 `114年全部畫面` is implemented with private CPA audit insert/update MSSQL acceptance plus formal production insert acceptance, and W4 `尚需追蹤名單1` still requires domain decision. |
 | `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | W3 `財2-7` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Implemented with ordered capital-expenditure expansion and normalized-workbook MSSQL acceptance evidence. |

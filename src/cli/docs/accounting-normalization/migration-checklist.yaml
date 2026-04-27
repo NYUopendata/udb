@@ -1,8 +1,22 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.11.0
+version: 1.13.0
 status: active
 last_updated: 2026-04-27
 revision_log:
+  - version: 1.13.0
+    date: 2026-04-27
+    change_set:
+      - w4_private_cpa_audit_production_mssql_insert_acceptance_recorded
+      - w4_private_cpa_audit_production_update_intentionally_skipped
+    status_delta: none
+  - version: 1.12.0
+    date: 2026-04-27
+    change_set:
+      - w4_private_cpa_audit_json_acceptance_recorded
+      - w4_private_cpa_audit_mssql_insert_acceptance_recorded
+      - w4_private_cpa_audit_mssql_update_acceptance_recorded
+      - w4_private_cpa_audit_marked_cli_done
+    status_delta: W4:114年全部畫面
   - version: 1.11.0
     date: 2026-04-27
     change_set:
@@ -278,8 +292,8 @@ sheets:
     config_id: accounting-private-cpa-audit-114
     legacy_form: FrmAccountingFinancialSituation.cs
     target_table: ACCOUNTING_FINANCIAL_SITUATION
-    status: [NORMALIZATION_READY, CLI_PENDING]
-    evidence_state: source_profile_implemented_pending_mssql_acceptance
+    status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: mssql_insert_update_acceptance_recorded_production_insert_recorded
     normalization_policy:
       file_name_prefix: 私立學校-會計處
       report_name: 委託會計師檢查私立各校財務之結果及追蹤辦理情形
@@ -326,7 +340,7 @@ target_table_groups:
       - "W2:財1-6-114年度查核(已更新至115年3月) "
       - W4:114年全部畫面
       - W4:尚需追蹤名單1
-    evidence_state: public_variants_dual_acceptance_recorded_private_cpa_profile_pending_acceptance
+    evidence_state: public_variants_dual_acceptance_recorded_private_cpa_profile_mssql_insert_update_recorded_production_insert_recorded
   - target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
     sheet_refs: [W3:財2-6]
     evidence_state: mssql_acceptance_recorded

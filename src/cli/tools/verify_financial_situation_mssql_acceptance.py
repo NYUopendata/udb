@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -65,6 +66,8 @@ LOG_OUTPUT_COLUMNS = [
     "LOG_DATE",
 ]
 
+TEXT_OUTPUT_COLUMNS = set(MAIN_OUTPUT_COLUMNS + LOG_OUTPUT_COLUMNS) - set(NUMERIC_COLUMNS)
+
 EXPANSION_SPECS = [
     ("NoneCount", "NONE", False),
     ("ImproveCount", "IMPROVE", False),
@@ -73,6 +76,14 @@ EXPANSION_SPECS = [
     ("InquiryCount", "INQUIRY", False),
     ("OtherCount", "OTHER", False),
     ("TraceFactor", "TRACE", True),
+]
+
+PRIVATE_CPA_TRACKING_SPECS = [
+    ("IMPROVE", re.compile(r"建議改進事項[：:︰]?\s*(\d+)件")),
+    ("REVISE", re.compile(r"更正事項[：:︰]?\s*(\d+)件")),
+    ("RECOVER", re.compile(r"收回事項[：:︰]?\s*(\d+)件")),
+    ("INQUIRY", re.compile(r"查明事項[：:︰]?\s*(\d+)件")),
+    ("OTHER", re.compile(r"其他事項[：:︰]?\s*(\d+)件")),
 ]
 
 
@@ -91,6 +102,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Verify ACCOUNTING_FINANCIAL_SITUATION against normalized XLSX.")
     parser.add_argument("--xlsx", required=True, help="Normalized workbook path.")
     parser.add_argument("--sheet", default="財1-6-113年度查核(已更新至115年3月)", help="Worksheet name.")
+    parser.add_argument("--server", default=None, help="MSSQL server. When omitted, the verifier uses docker exec against --container.")
     parser.add_argument("--container", default="accounting-import-mssql", help="Docker MSSQL container name.")
     parser.add_argument("--database", default="IPWEB_ACCOUNTING_IT", help="MSSQL database name.")
     parser.add_argument("--user", default="sa", help="MSSQL user.")
@@ -100,21 +112,40 @@ def main(argv: list[str]) -> int:
         help="MSSQL credential value.",
     )
     parser.add_argument("--expected-start-now-value", default="0", help="Expected SYS_SEQ.NOW_VALUE before import.")
+    parser.add_argument("--expected-start-rpt-seq", type=int, default=-1, help="Expected max RPT_SEQ before import. Defaults to -1 for empty-table tests.")
     parser.add_argument("--mode", choices=["insert", "update"], default="insert", help="Expected persistence mode.")
     parser.add_argument("--expected-updated-serial-key", type=int, default=2, help="Expected main-table serial key in update mode.")
     parser.add_argument("--expected-log-serial-key", type=int, default=1, help="Expected LOG-table serial key in update mode.")
     parser.add_argument("--expected-log-row-count", type=int, default=None, help="Expected LOG row count. Defaults to expanded row count in update mode and 0 in insert mode.")
+    parser.add_argument("--allow-seq-advance", action="store_true", help="Allow SYS_SEQ.NOW_VALUE to be greater than the expected end value in shared databases.")
+    parser.add_argument(
+        "--query-start-now-value",
+        default=None,
+        help=(
+            "Restrict main/log table verification to the generated key range that starts after this SYS_SEQ value. "
+            "Defaults to --expected-start-now-value in insert mode."
+        ),
+    )
     args = parser.parse_args(argv)
+    base.run_sqlcmd = run_sqlcmd
 
     try:
         source = Path(args.xlsx).expanduser().resolve()
         if not args.password:
             raise VerificationError("MSSQL credential value requires --password or MSSQL_SA_PASSWORD.")
         expected_start = int(args.expected_start_now_value)
-        expected_rows, source_row_count = read_expected_rows(source, args.sheet, expected_start, args.mode, args.expected_updated_serial_key)
-        main_rows = read_main_database_rows(args)
-        log_rows = read_log_database_rows(args)
-        university_map = base.read_university_map(args)
+        expected_rows, source_row_count = read_expected_rows(
+            source,
+            args.sheet,
+            expected_start,
+            args.mode,
+            args.expected_updated_serial_key,
+            args.expected_start_rpt_seq,
+        )
+        query_start = int(args.query_start_now_value) if args.query_start_now_value is not None else expected_start if args.mode == "insert" else None
+        main_rows = read_main_database_rows(args, query_start, len(expected_rows))
+        log_rows = read_log_database_rows(args, query_start, len(expected_rows))
+        university_map = read_university_map(args)
         seq_value = base.read_sequence_value(args)
         result = compare(
             expected_rows=expected_rows,
@@ -128,6 +159,7 @@ def main(argv: list[str]) -> int:
             expected_updated_serial_key=args.expected_updated_serial_key,
             expected_log_serial_key=args.expected_log_serial_key,
             expected_log_row_count=args.expected_log_row_count,
+            allow_seq_advance=args.allow_seq_advance,
         )
     except (VerificationError, ValueError, zipfile.BadZipFile, ET.ParseError, subprocess.CalledProcessError) as exc:
         message = str(exc)
@@ -159,6 +191,7 @@ def read_expected_rows(
     expected_start: int,
     mode: str,
     expected_updated_serial_key: int,
+    expected_start_rpt_seq: int,
 ) -> tuple[list[SourceRow], int]:
     if not path.exists():
         raise VerificationError(f"normalized workbook not found: {path}")
@@ -173,7 +206,7 @@ def read_expected_rows(
     matrix = base.read_sheet_matrix(path, selected_sheet)
     header_index = find_header_index(matrix)
     headers = base.trim_empty_tail(matrix[header_index])
-    header_map = build_header_map(headers)
+    source_profile, header_map = build_header_map(headers)
     data_source = base.infer_data_source(path.name)
     rows: list[SourceRow] = []
     source_row_count = 0
@@ -191,6 +224,25 @@ def read_expected_rows(
         result = get_optional(row, header_map, "Result")
         comment = get_optional(row, header_map, "Comment")
 
+        if source_profile == "private_cpa_audit":
+            append_private_cpa_expected_rows(
+                rows=rows,
+                row=row,
+                header_map=header_map,
+                source_row_number=source_row_number,
+                university_id=university_id,
+                year=year,
+                audit_range=audit_range,
+                result=result,
+                comment=comment,
+                data_source=data_source,
+                expected_start=expected_start,
+                mode=mode,
+                expected_updated_serial_key=expected_updated_serial_key,
+                expected_start_rpt_seq=expected_start_rpt_seq,
+            )
+            continue
+
         for field_name, situation, is_trace in EXPANSION_SPECS:
             raw_value = get_optional(row, header_map, field_name)
             if not raw_value:
@@ -199,7 +251,7 @@ def read_expected_rows(
             serial_key = "1" if mode == "insert" else str(expected_updated_serial_key)
             financial_situation_key = f"{expected_start + len(rows) + 1:012X}" if mode == "insert" else ""
             values: dict[str, str | Decimal] = {
-                "RPT_SEQ": Decimal(len(rows)),
+                "RPT_SEQ": Decimal(expected_start_rpt_seq + len(rows) + 1),
                 "FINANCIAL_SITUATION_KEY": financial_situation_key,
                 "FINANCIAL_SITUATION_SERIAL_KEY": serial_key,
                 "YEAR": Decimal(year),
@@ -212,7 +264,7 @@ def read_expected_rows(
                 "RESULT": result,
                 "COMMENT": comment,
                 "HAVE_DATA": "Y",
-                "ACTIVE": "T",
+                "ACTIVE": "N",
                 "TRX_USER_KEY": "Robot",
                 "TRX_USER_SERIAL_KEY": "1",
             }
@@ -222,6 +274,159 @@ def read_expected_rows(
         raise VerificationError("no expanded source rows found")
 
     return rows, source_row_count
+
+
+def append_private_cpa_expected_rows(
+    *,
+    rows: list[SourceRow],
+    row: list[str],
+    header_map: dict[str, int],
+    source_row_number: int,
+    university_id: str,
+    year: str,
+    audit_range: str,
+    result: str,
+    comment: str,
+    data_source: str,
+    expected_start: int,
+    mode: str,
+    expected_updated_serial_key: int,
+    expected_start_rpt_seq: int,
+) -> None:
+    none_marker = get_optional(row, header_map, "NoneCount")
+    tracking_detail = get_optional(row, header_map, "TrackingDetail")
+    total_count = parse_optional_count(get_optional(row, header_map, "TrackingTotalCount"), source_row_number, "TrackingTotalCount")
+
+    append_expected_row(
+        rows=rows,
+        source_row_number=source_row_number,
+        university_id=university_id,
+        year=year,
+        data_source=data_source,
+        audit_range=audit_range,
+        situation="NONE",
+        factor="",
+        count=1 if none_marker.upper() == "V" else 0,
+        result=result,
+        comment=comment,
+        expected_start=expected_start,
+        mode=mode,
+        expected_updated_serial_key=expected_updated_serial_key,
+        expected_start_rpt_seq=expected_start_rpt_seq,
+    )
+
+    if total_count > 0:
+        parsed_counts = parse_private_cpa_tracking_counts(tracking_detail)
+        parsed_total = sum(parsed_counts.values())
+        if parsed_total == total_count:
+            for situation, count in parsed_counts.items():
+                if count > 0:
+                    append_expected_row(
+                        rows=rows,
+                        source_row_number=source_row_number,
+                        university_id=university_id,
+                        year=year,
+                        data_source=data_source,
+                        audit_range=audit_range,
+                        situation=situation,
+                        factor="",
+                        count=count,
+                        result=result,
+                        comment=comment,
+                        expected_start=expected_start,
+                        mode=mode,
+                        expected_updated_serial_key=expected_updated_serial_key,
+                        expected_start_rpt_seq=expected_start_rpt_seq,
+                    )
+        elif parsed_total == 0:
+            append_expected_row(
+                rows=rows,
+                source_row_number=source_row_number,
+                university_id=university_id,
+                year=year,
+                data_source=data_source,
+                audit_range=audit_range,
+                situation="IMPROVE",
+                factor="",
+                count=total_count,
+                result=result,
+                comment=comment,
+                expected_start=expected_start,
+                mode=mode,
+                expected_updated_serial_key=expected_updated_serial_key,
+                expected_start_rpt_seq=expected_start_rpt_seq,
+            )
+        else:
+            raise VerificationError(
+                f"private CPA tracking detail count total {parsed_total} does not match source total {total_count} "
+                f"at source row {source_row_number}"
+            )
+
+    if tracking_detail:
+        append_expected_row(
+            rows=rows,
+            source_row_number=source_row_number,
+            university_id=university_id,
+            year=year,
+            data_source=data_source,
+            audit_range=audit_range,
+            situation="TRACE",
+            factor=tracking_detail,
+            count=0,
+            result=result,
+            comment=comment,
+            expected_start=expected_start,
+            mode=mode,
+            expected_updated_serial_key=expected_updated_serial_key,
+            expected_start_rpt_seq=expected_start_rpt_seq,
+        )
+
+
+def append_expected_row(
+    *,
+    rows: list[SourceRow],
+    source_row_number: int,
+    university_id: str,
+    year: str,
+    data_source: str,
+    audit_range: str,
+    situation: str,
+    factor: str,
+    count: int,
+    result: str,
+    comment: str,
+    expected_start: int,
+    mode: str,
+    expected_updated_serial_key: int,
+    expected_start_rpt_seq: int,
+) -> None:
+    serial_key = "1" if mode == "insert" else str(expected_updated_serial_key)
+    financial_situation_key = f"{expected_start + len(rows) + 1:012X}" if mode == "insert" else ""
+    rpt_seq = expected_start_rpt_seq + len(rows) + 1
+    rows.append(
+        SourceRow(
+            source_row_number,
+            university_id,
+            {
+                "RPT_SEQ": Decimal(rpt_seq),
+                "FINANCIAL_SITUATION_KEY": financial_situation_key,
+                "FINANCIAL_SITUATION_SERIAL_KEY": serial_key,
+                "YEAR": Decimal(year),
+                "DATA_SOURCE": data_source,
+                "UNIVERSITY_KEY": "",
+                "AUDIT_RANGE": audit_range,
+                "SITUATION": situation,
+                "FACTOR": factor,
+                "COUNT": Decimal(count),
+                "RESULT": result,
+                "COMMENT": comment,
+                "HAVE_DATA": "Y",
+                "ACTIVE": "N",
+                "TRX_USER_KEY": "Robot",
+                "TRX_USER_SERIAL_KEY": "1",
+            },
+        )
+    )
 
 
 def compare(
@@ -237,6 +442,7 @@ def compare(
     expected_updated_serial_key: int,
     expected_log_serial_key: int,
     expected_log_row_count: int | None,
+    allow_seq_advance: bool,
 ) -> dict:
     mismatches: list[dict] = []
     expected_main_row_count = len(expected_rows)
@@ -360,12 +566,16 @@ def compare(
                 )
 
     expected_seq_value = expected_start + expected_main_row_count if mode == "insert" else expected_start
-    if seq_value != expected_seq_value:
+    if allow_seq_advance and mode == "insert":
+        seq_matches = seq_value >= expected_seq_value
+    else:
+        seq_matches = seq_value == expected_seq_value
+    if not seq_matches:
         mismatches.append(
             {
                 "scope": "sys_sequence",
                 "column": "NOW_VALUE",
-                "expected": expected_seq_value,
+                "expected": f">={expected_seq_value}" if allow_seq_advance and mode == "insert" else expected_seq_value,
                 "actual": seq_value,
             }
         )
@@ -398,6 +608,8 @@ def compare(
         "expandedRowCount": len(expected_rows),
         "logRowCount": len(log_rows),
         "expectedStartNowValue": expected_start,
+        "expectedEndNowValue": expected_seq_value,
+        "allowSeqAdvance": allow_seq_advance,
         "actualSeqRptNowValue": seq_value,
         "numericSums": numeric_sums,
         "mismatches": mismatches,
@@ -432,21 +644,27 @@ def compare_row(
                     }
                 )
         else:
-            if str(expected_value) != actual_value:
+            expected_text = escape_sqlcmd_text(str(expected_value)) if column in TEXT_OUTPUT_COLUMNS else str(expected_value)
+            if expected_text != actual_value:
                 mismatches.append(
                     {
                         "scope": scope,
                         "rowIndex": index,
                         "sourceRowNumber": source_row_number,
                         "column": column,
-                        "expected": str(expected_value),
+                        "expected": expected_text,
                         "actual": actual_value,
                     }
                 )
 
 
-def read_main_database_rows(args: argparse.Namespace) -> list[dict[str, str]]:
-    query = """
+def escape_sqlcmd_text(value: str) -> str:
+    return value.replace("\r", r"\r").replace("\n", r"\n").replace("\t", r"\t")
+
+
+def read_main_database_rows(args: argparse.Namespace, query_start: int | None, expected_count: int) -> list[dict[str, str]]:
+    where_clause = build_key_range_where_clause(query_start, expected_count, "FINANCIAL_SITUATION_KEY")
+    query = f"""
 SET NOCOUNT ON;
 SELECT
   CAST(RPT_SEQ AS varchar(20)),
@@ -455,24 +673,26 @@ SELECT
   CAST([YEAR] AS varchar(20)),
   DATA_SOURCE,
   UNIVERSITY_KEY,
-  ISNULL(AUDIT_RANGE, ''),
+  REPLACE(REPLACE(REPLACE(ISNULL(AUDIT_RANGE, ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   SITUATION,
-  ISNULL(FACTOR, ''),
+  REPLACE(REPLACE(REPLACE(ISNULL(FACTOR, ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   CAST([COUNT] AS varchar(20)),
-  ISNULL([RESULT], ''),
-  ISNULL([COMMENT], ''),
+  REPLACE(REPLACE(REPLACE(ISNULL([RESULT], ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
+  REPLACE(REPLACE(REPLACE(ISNULL([COMMENT], ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   HAVE_DATA,
   ACTIVE,
   TRX_USER_KEY,
   CAST(TRX_USER_SERIAL_KEY AS varchar(20))
 FROM dbo.ACCOUNTING_FINANCIAL_SITUATION
+{where_clause}
 ORDER BY FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY;
 """.strip()
     return read_rows(args, query, MAIN_OUTPUT_COLUMNS)
 
 
-def read_log_database_rows(args: argparse.Namespace) -> list[dict[str, str]]:
-    query = """
+def read_log_database_rows(args: argparse.Namespace, query_start: int | None, expected_count: int) -> list[dict[str, str]]:
+    where_clause = build_key_range_where_clause(query_start, expected_count, "FINANCIAL_SITUATION_KEY")
+    query = f"""
 SET NOCOUNT ON;
 SELECT
   CAST(RPT_SEQ AS varchar(20)),
@@ -481,21 +701,50 @@ SELECT
   CAST([YEAR] AS varchar(20)),
   DATA_SOURCE,
   UNIVERSITY_KEY,
-  ISNULL(AUDIT_RANGE, ''),
+  REPLACE(REPLACE(REPLACE(ISNULL(AUDIT_RANGE, ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   SITUATION,
-  ISNULL(FACTOR, ''),
+  REPLACE(REPLACE(REPLACE(ISNULL(FACTOR, ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   CAST([COUNT] AS varchar(20)),
-  ISNULL([RESULT], ''),
-  ISNULL([COMMENT], ''),
+  REPLACE(REPLACE(REPLACE(ISNULL([RESULT], ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
+  REPLACE(REPLACE(REPLACE(ISNULL([COMMENT], ''), CHAR(13), NCHAR(92) + N'r'), CHAR(10), NCHAR(92) + N'n'), CHAR(9), NCHAR(92) + N't'),
   HAVE_DATA,
   ACTIVE,
   TRX_USER_KEY,
   CAST(TRX_USER_SERIAL_KEY AS varchar(20)),
   ISNULL(CONVERT(varchar(19), LOG_DATE, 111) + ' ' + CONVERT(varchar(8), LOG_DATE, 108), '')
 FROM dbo.ACCOUNTING_FINANCIAL_SITUATION_LOG
+{where_clause}
 ORDER BY FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY;
 """.strip()
     return read_rows(args, query, LOG_OUTPUT_COLUMNS)
+
+
+def build_key_range_where_clause(query_start: int | None, expected_count: int, key_column: str) -> str:
+    if query_start is None:
+        return ""
+    if expected_count <= 0:
+        raise VerificationError(f"invalid expected row count for key range query: {expected_count}")
+
+    first_key = f"{query_start + 1:012X}"
+    last_key = f"{query_start + expected_count:012X}"
+    return f"WHERE {key_column} BETWEEN '{first_key}' AND '{last_key}'"
+
+
+def read_university_map(args: argparse.Namespace) -> dict[str, str]:
+    query = """
+SET NOCOUNT ON;
+SELECT
+  RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4),
+  UNIVERSITY_KEY
+FROM dbo.SYS_B_UNIVERSITY;
+""".strip()
+    result: dict[str, str] = {}
+    for line in base.run_sqlcmd(args, query):
+        values = line.split("\t")
+        if len(values) != 2:
+            raise VerificationError(f"unexpected university query column count: {len(values)} in {line!r}")
+        result.setdefault(values[0], values[1].strip())
+    return result
 
 
 def read_rows(args: argparse.Namespace, query: str, columns: list[str]) -> list[dict[str, str]]:
@@ -507,6 +756,86 @@ def read_rows(args: argparse.Namespace, query: str, columns: list[str]) -> list[
             raise VerificationError(f"unexpected financial-situation query column count: {len(values)} in {line!r}")
         rows.append(dict(zip(columns, values, strict=True)))
     return rows
+
+
+def run_sqlcmd(args: argparse.Namespace, query: str) -> list[str]:
+    if args.server:
+        return run_pymssql(args, query)
+
+    command = [
+        "docker",
+        "exec",
+        args.container,
+        "/opt/mssql-tools18/bin/sqlcmd",
+        "-S",
+        "localhost",
+        "-U",
+        args.user,
+        "-P",
+        args.password,
+        "-C",
+        "-d",
+        args.database,
+        "-h",
+        "-1",
+        "-W",
+        "-s",
+        "\t",
+        "-Q",
+        query,
+    ]
+
+    completed = subprocess.run(command, check=True, capture_output=True, text=True)
+    rows: list[str] = []
+    for line in completed.stdout.splitlines():
+        cleaned = line.replace("\x00", "").strip()
+        if cleaned and not cleaned.startswith("("):
+            rows.append(cleaned)
+    return rows
+
+
+def run_pymssql(args: argparse.Namespace, query: str) -> list[str]:
+    try:
+        import pymssql
+    except ImportError as exc:
+        raise VerificationError("server mode requires pymssql when local sqlcmd is unavailable") from exc
+
+    server, port = split_mssql_server(args.server)
+    connect_kwargs = {
+        "server": server,
+        "user": args.user,
+        "password": args.password,
+        "database": args.database,
+        "login_timeout": 15,
+        "timeout": 120,
+        "charset": "UTF-8",
+        "autocommit": True,
+        "tds_version": "7.4",
+    }
+    if port is not None:
+        connect_kwargs["port"] = port
+
+    rows: list[str] = []
+    with pymssql.connect(**connect_kwargs) as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(query)
+            for row in cursor.fetchall():
+                rows.append("\t".join("" if value is None else str(value).strip() for value in row))
+    return rows
+
+
+def split_mssql_server(value: str) -> tuple[str, int | None]:
+    server = value.strip()
+    if server.lower().startswith("tcp:"):
+        server = server[4:]
+    if "," not in server:
+        return server, None
+
+    host, port_text = server.rsplit(",", 1)
+    try:
+        return host.strip(), int(port_text.strip())
+    except ValueError:
+        return server, None
 
 
 ALIASES: dict[str, list[str]] = {
@@ -524,7 +853,18 @@ ALIASES: dict[str, list[str]] = {
     "Comment": ["備註"],
 }
 
-REQUIRED_FIELDS = [
+PRIVATE_CPA_ALIASES: dict[str, list[str]] = {
+    "Year": ["檢查年度"],
+    "UniversityId": ["學校代碼", "學校統計處代碼"],
+    "AuditRange": ["受查範圍(學年度)"],
+    "NoneCount": ["未發現重大異常情形"],
+    "TrackingDetail": ["須持續追蹤改善明細"],
+    "TrackingTotalCount": ["須持續追蹤改善件數"],
+    "Result": ["持續追蹤改善結果說明"],
+    "Comment": ["備註"],
+}
+
+PUBLIC_REQUIRED_FIELDS = [
     "Year",
     "UniversityId",
     "AuditRange",
@@ -537,25 +877,52 @@ REQUIRED_FIELDS = [
     "TraceFactor",
 ]
 
+PRIVATE_CPA_REQUIRED_FIELDS = [
+    "Year",
+    "UniversityId",
+    "AuditRange",
+    "NoneCount",
+    "TrackingDetail",
+    "TrackingTotalCount",
+    "Result",
+]
 
-def build_header_map(headers: list[str]) -> dict[str, int]:
+
+def build_header_map(headers: list[str]) -> tuple[str, dict[str, int]]:
+    public_map = build_header_map_for_profile(headers, ALIASES)
+    public_missing = [field for field in PUBLIC_REQUIRED_FIELDS if field not in public_map]
+    if not public_missing:
+        return "public_financial_situation", public_map
+
+    private_map = build_header_map_for_profile(headers, PRIVATE_CPA_ALIASES)
+    private_missing = [field for field in PRIVATE_CPA_REQUIRED_FIELDS if field not in private_map]
+    if not private_missing:
+        return "private_cpa_audit", private_map
+
+    raise VerificationError(
+        "missing required headers: "
+        f"public={','.join(public_missing)}; private_cpa_audit={','.join(private_missing)}"
+    )
+
+
+def build_header_map_for_profile(headers: list[str], aliases_by_field: dict[str, list[str]]) -> dict[str, int]:
     normalized_headers = [base.normalize_header(header) for header in headers]
     result: dict[str, int] = {}
-    for field, aliases in ALIASES.items():
+    for field, aliases in aliases_by_field.items():
         normalized_aliases = {base.normalize_header(alias) for alias in aliases}
         for index, header in enumerate(normalized_headers):
             if header in normalized_aliases:
                 result[field] = index
                 break
-
-    missing = [field for field in REQUIRED_FIELDS if field not in result]
-    if missing:
-        raise VerificationError(f"missing required headers: {','.join(missing)}")
     return result
 
 
 def count_known_headers(headers: Iterable[str]) -> int:
-    known = {base.normalize_header(alias) for aliases in ALIASES.values() for alias in aliases}
+    known = {
+        base.normalize_header(alias)
+        for aliases in [*ALIASES.values(), *PRIVATE_CPA_ALIASES.values()]
+        for alias in aliases
+    }
     normalized_headers = {base.normalize_header(header) for header in headers}
     return sum(1 for header in known if header in normalized_headers)
 
@@ -601,6 +968,17 @@ def parse_count(value: str, source_row_number: int, field: str) -> int:
     if decimal_value != decimal_value.to_integral():
         raise VerificationError(f"invalid count at source row {source_row_number} field {field}: {value!r}")
     return int(decimal_value)
+
+
+def parse_optional_count(value: str, source_row_number: int, field: str) -> int:
+    return 0 if not value else parse_count(value, source_row_number, field)
+
+
+def parse_private_cpa_tracking_counts(tracking_detail: str) -> dict[str, int]:
+    return {
+        situation: sum(int(match.group(1)) for match in pattern.finditer(tracking_detail))
+        for situation, pattern in PRIVATE_CPA_TRACKING_SPECS
+    }
 
 
 if __name__ == "__main__":
