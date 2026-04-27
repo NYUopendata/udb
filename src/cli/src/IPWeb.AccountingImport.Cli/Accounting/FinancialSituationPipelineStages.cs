@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 using IPWeb.AccountingImport.Contracts.Pipeline;
@@ -31,7 +32,8 @@ public sealed class FinancialSituationValidateStage : IStage<SourceWorkbook, Fin
             throw new CashFlowsImportException(issues);
         }
 
-        return new FinancialSituationValidatedSourceWorkbook(input, FinancialSituationHeaderMapBuilder.Build(input.Headers));
+        var (headerMap, sourceProfile) = FinancialSituationHeaderMapBuilder.Build(input.Headers);
+        return new FinancialSituationValidatedSourceWorkbook(input, headerMap, sourceProfile);
     }
 }
 
@@ -50,7 +52,23 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
         new(FinancialSituationField.TraceFactor, "TRACE", true),
     ];
 
+    private static readonly PrivateCpaTrackingSpec[] PrivateCpaTrackingSpecs =
+    [
+        new("IMPROVE", new(@"建議改進事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new("REVISE", new(@"更正事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new("RECOVER", new(@"收回事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new("INQUIRY", new(@"查明事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+        new("OTHER", new(@"其他事項[：:︰]?\s*(\d+)件", RegexOptions.Compiled)),
+    ];
+
     public FinancialSituationBusinessRulesResult Execute(FinancialSituationValidatedSourceWorkbook input)
+        => input.SourceProfile switch
+        {
+            FinancialSituationSourceProfile.PrivateCpaAudit => ApplyPrivateCpaAuditRules(input),
+            _ => ApplyPublicFinancialSituationRules(input),
+        };
+
+    private FinancialSituationBusinessRulesResult ApplyPublicFinancialSituationRules(FinancialSituationValidatedSourceWorkbook input)
     {
         var rows = new List<FinancialSituationRow>();
         var issues = new List<ValidationIssue>();
@@ -127,6 +145,127 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
         return new FinancialSituationBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
 
+    private FinancialSituationBusinessRulesResult ApplyPrivateCpaAuditRules(FinancialSituationValidatedSourceWorkbook input)
+    {
+        var rows = new List<FinancialSituationRow>();
+        var issues = new List<ValidationIssue>();
+        var dataSource = FinancialSituationValueParser.InferDataSource(input.Source.FilePath);
+
+        foreach (var row in input.Source.Rows)
+        {
+            try
+            {
+                var sourceRowNumber = row.RowNumber;
+                var universityId = FinancialSituationValueParser.NormalizeUniversityId(
+                    GetRequired(row, input.HeaderMap, FinancialSituationField.UniversityId),
+                    sourceRowNumber);
+                var universityKey = universityKeyResolver.Resolve(universityId, sourceRowNumber);
+                var year = FinancialSituationValueParser.ParseYear(
+                    GetRequired(row, input.HeaderMap, FinancialSituationField.Year),
+                    sourceRowNumber);
+                var auditRange = GetRequired(row, input.HeaderMap, FinancialSituationField.AuditRange);
+                var noneMarker = FinancialSituationValueParser.NormalizeOptionalText(
+                    GetOptional(row, input.HeaderMap, FinancialSituationField.NoneCount));
+                var trackingDetail = FinancialSituationValueParser.NormalizeOptionalText(
+                    GetOptional(row, input.HeaderMap, FinancialSituationField.TrackingDetail));
+                var totalCount = ParseOptionalCount(
+                    GetOptional(row, input.HeaderMap, FinancialSituationField.TrackingTotalCount),
+                    sourceRowNumber,
+                    FinancialSituationField.TrackingTotalCount);
+                var result = FinancialSituationValueParser.NormalizeOptionalText(
+                    GetOptional(row, input.HeaderMap, FinancialSituationField.Result));
+                var comment = FinancialSituationValueParser.NormalizeOptionalText(
+                    GetOptional(row, input.HeaderMap, FinancialSituationField.Comment));
+
+                rows.Add(new FinancialSituationRow(
+                    sourceRowNumber,
+                    year,
+                    dataSource,
+                    universityId,
+                    universityKey,
+                    auditRange,
+                    "NONE",
+                    null,
+                    string.Equals(noneMarker, "V", StringComparison.OrdinalIgnoreCase) ? 1 : 0,
+                    result,
+                    comment));
+
+                if (totalCount > 0)
+                {
+                    var parsedCounts = ParsePrivateCpaTrackingCounts(trackingDetail);
+                    var parsedTotal = parsedCounts.Values.Sum();
+                    if (parsedTotal == totalCount)
+                    {
+                        rows.AddRange(parsedCounts
+                            .Where(pair => pair.Value > 0)
+                            .Select(pair => new FinancialSituationRow(
+                                sourceRowNumber,
+                                year,
+                                dataSource,
+                                universityId,
+                                universityKey,
+                                auditRange,
+                                pair.Key,
+                                null,
+                                pair.Value,
+                                result,
+                                comment)));
+                    }
+                    else if (parsedTotal == 0)
+                    {
+                        rows.Add(new FinancialSituationRow(
+                            sourceRowNumber,
+                            year,
+                            dataSource,
+                            universityId,
+                            universityKey,
+                            auditRange,
+                            "IMPROVE",
+                            null,
+                            totalCount,
+                            result,
+                            comment));
+                    }
+                    else
+                    {
+                        issues.Add(new(
+                            "PrivateCpaAuditCountMismatch",
+                            $"Private CPA tracking detail count total {parsedTotal} does not match source total {totalCount}.",
+                            sourceRowNumber,
+                            FinancialSituationField.TrackingTotalCount.ToString()));
+                    }
+                }
+
+                if (trackingDetail is not null)
+                {
+                    rows.Add(new FinancialSituationRow(
+                        sourceRowNumber,
+                        year,
+                        dataSource,
+                        universityId,
+                        universityKey,
+                        auditRange,
+                        "TRACE",
+                        trackingDetail,
+                        0,
+                        result,
+                        comment));
+                }
+            }
+            catch (CashFlowsImportException ex)
+            {
+                issues.AddRange(ex.Issues);
+            }
+        }
+
+        if (issues.Count > 0)
+        {
+            throw new CashFlowsImportException(issues);
+        }
+
+        return new FinancialSituationBusinessRulesResult(rows, universityKeyResolver.Mode);
+    }
+
     private static FinancialSituationRawRow ReadRawRow(
         WorksheetRow row,
         IReadOnlyDictionary<FinancialSituationField, int> map)
@@ -178,7 +317,28 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
             _ => null,
         };
 
+    private static int ParseOptionalCount(string? rawValue, int rowNumber, FinancialSituationField field)
+        => string.IsNullOrWhiteSpace(rawValue) ? 0 : FinancialSituationValueParser.ParseCount(rawValue, rowNumber, field);
+
+    private static Dictionary<string, int> ParsePrivateCpaTrackingCounts(string? trackingDetail)
+    {
+        var result = PrivateCpaTrackingSpecs.ToDictionary(static spec => spec.Situation, static _ => 0, StringComparer.Ordinal);
+        if (string.IsNullOrWhiteSpace(trackingDetail))
+        {
+            return result;
+        }
+
+        foreach (var spec in PrivateCpaTrackingSpecs)
+        {
+            result[spec.Situation] = spec.Pattern.Matches(trackingDetail).Sum(static match => int.Parse(match.Groups[1].Value));
+        }
+
+        return result;
+    }
+
     private sealed record SituationExpansionSpec(FinancialSituationField Field, string Situation, bool IsTrace);
+
+    private sealed record PrivateCpaTrackingSpec(string Situation, Regex Pattern);
 }
 
 [Stage("ShapeTarget")]

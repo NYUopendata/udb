@@ -1,8 +1,34 @@
 schema: ipweb.accounting.migration-checklist.v1
-version: 1.7.0
+version: 1.11.0
 status: active
-last_updated: 2026-04-24
+last_updated: 2026-04-27
 revision_log:
+  - version: 1.11.0
+    date: 2026-04-27
+    change_set:
+      - w4_private_cpa_audit_paired_row_normalization_recorded
+      - w4_private_cpa_audit_source_profile_implemented_pending_acceptance
+    status_delta: none
+  - version: 1.10.0
+    date: 2026-04-27
+    change_set:
+      - normalization_filename_policy_gate_added
+      - data_row_preservation_policy_gate_added
+      - w4_data_row_transform_policy_recorded
+    status_delta: none
+  - version: 1.9.0
+    date: 2026-04-27
+    change_set:
+      - schema_type_length_contract_gate_added
+      - checklist_markdown_and_yaml_synchronized
+    status_delta: none
+  - version: 1.8.0
+    date: 2026-04-24
+    change_set:
+      - w1_production_mssql_acceptance_verified
+      - systemic_trx_date_type_mismatch_fixed
+      - python_310_datetime_compatibility_fixed
+    status_delta: W1:財2-1,W1:財2-2,W1:財2-3
   - version: 1.7.0
     date: 2026-04-24
     change_set:
@@ -79,9 +105,12 @@ gate_codes:
   - CONTRACT_ENTRY
   - LEGACY_EQUIVALENCE
   - HEADERS_LOCKED
+  - FILENAME_POLICY
+  - DATA_ROW_POLICY
   - XLSX_DTO
   - DOMAIN_MODEL
   - DATA_MODEL
+  - SCHEMA_TYPE_LENGTH_CONTRACT
   - WRITER_IMPLEMENTATION
   - TRANSACTION_BULK_INSERT
   - DRY_RUN_UNIVERSITY_READ
@@ -116,6 +145,7 @@ sheets:
     legacy_form: FrmAccountingTuitionsFeesIncome.cs
     target_table: ACCOUNTING_TUITIONS_FEES_INCOME
     status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: production_mssql_acceptance_recorded
   - source: W1
     sheet: 財2-3
     physical_rows: 122
@@ -126,6 +156,7 @@ sheets:
     legacy_form: FrmAccountingBalanceSheet.cs
     target_table: ACCOUNTING_BALANCE_SHEET
     status: [NORMALIZATION_READY, CLI_DONE]
+    evidence_state: production_mssql_acceptance_recorded
   - source: W2
     sheet: 學校清單
     physical_rows: 163
@@ -242,12 +273,17 @@ sheets:
     sheet: 114年全部畫面
     physical_rows: 96
     max_columns: 13
-    data_rows: 92
+    data_rows: 36
     configured: true
     config_id: accounting-private-cpa-audit-114
     legacy_form: FrmAccountingFinancialSituation.cs
     target_table: ACCOUNTING_FINANCIAL_SITUATION
-    status: [NORMALIZATION_READY, CLI_PENDING, DOMAIN_DECISION]
+    status: [NORMALIZATION_READY, CLI_PENDING]
+    evidence_state: source_profile_implemented_pending_mssql_acceptance
+    normalization_policy:
+      file_name_prefix: 私立學校-會計處
+      report_name: 委託會計師檢查私立各校財務之結果及追蹤辦理情形
+      allowed_data_row_transforms: [materializeMergedCells, mergePairedResultExplanationRows]
   - source: W4
     sheet: 尚需追蹤名單1
     physical_rows: 68
@@ -258,6 +294,10 @@ sheets:
     legacy_form: FrmAccountingFinancialSituation.cs
     target_table: ACCOUNTING_FINANCIAL_SITUATION
     status: [NORMALIZATION_READY, CLI_PENDING, DOMAIN_DECISION]
+    normalization_policy:
+      file_name_prefix: 私立學校-會計處
+      report_name: 尚需追蹤改善名單
+      allowed_data_row_transforms: []
   - source: W4
     sheet: 尚需追蹤名單
     physical_rows: 19
@@ -272,8 +312,10 @@ target_table_groups:
     evidence_state: full_acceptance_corpus_recorded
   - target_table: ACCOUNTING_TUITIONS_FEES_INCOME
     sheet_refs: [W1:財2-2]
+    evidence_state: production_mssql_acceptance_recorded
   - target_table: ACCOUNTING_BALANCE_SHEET
     sheet_refs: [W1:財2-3]
+    evidence_state: production_mssql_acceptance_recorded
   - target_table: ACCOUNTING_WEB_ADDRESS
     sheet_refs: [W2:財1-4, W3:財2-4(0130已提供)]
   - target_table: ACCOUNTING_RELATED_RATIO
@@ -284,7 +326,7 @@ target_table_groups:
       - "W2:財1-6-114年度查核(已更新至115年3月) "
       - W4:114年全部畫面
       - W4:尚需追蹤名單1
-    evidence_state: public_variants_dual_acceptance_recorded
+    evidence_state: public_variants_dual_acceptance_recorded_private_cpa_profile_pending_acceptance
   - target_table: ACCOUNTING_PRIVATE_ALL_INCOMES
     sheet_refs: [W3:財2-6]
     evidence_state: mssql_acceptance_recorded

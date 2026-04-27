@@ -1,10 +1,13 @@
 # Accounting Excel Migration Checklist
 
 Document metadata:
-- Version: 1.8.0
+- Version: 1.11.0
 - Status: active
-- Last updated: 2026-04-24
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.11.0 / 2026-04-27: Updated W4 `114年全部畫面` after paired-row normalization and private CPA audit source-profile implementation; kept it `CLI_PENDING` until DB lookup/MSSQL acceptance is recorded.
+  - 1.10.0 / 2026-04-27: Added preprocessor filename policy and data-row preservation gates; recorded that W4 `114年全部畫面` uses declared merged-cell materialization while W4 `尚需追蹤名單1` remains strict row-preserve.
+  - 1.9.0 / 2026-04-27: Added importer sign-off gate for schema type, length, nullability, and column-order verification across production contract, Docker schema, DataTable, and persistence data model.
   - 1.8.0 / 2026-04-24: Production MSSQL acceptance verified for W1 `財2-1`, `財2-2`, `財2-3` (102 rows each). Fixed systemic TRX_DATE type mismatch across all persistence classes (production DB uses varchar(19), not datetime). Fixed Python 3.10 dt.UTC compatibility in normalize_accounting_excel.py.
   - 1.7.0 / 2026-04-24: Marked W3 `財2-10` as `CLI_DONE` after balance-of-payments implementation and normalized-workbook MSSQL acceptance.
   - 1.6.0 / 2026-04-24: Marked W3 `財2-8` as `CLI_DONE` after private-capital-expenditure implementation and normalized-workbook MSSQL acceptance.
@@ -64,8 +67,8 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W3 | `財2-7` | 118 x 25 | 102 | `accounting-private-current-expenditure` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered ten-row expansion, report-specific persistence, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered seven-row expansion, preserved `LIBEARY` token, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-10` | 117 x 9 | 102 | `accounting-balance-of-payments` | `FrmAccountingBalanceOfPayments.cs` -> `ACCOUNTING_BALANCE_OF_PAYMENTS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with direct row mapping, preserved omission of `YEAR_TYPE`, and normalized-workbook MSSQL numeric-sum acceptance. |
-| W4 | `114年全部畫面` | 96 x 13 | 92 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm preserved unlabeled columns before final persistence mapping. |
-| W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm follow-up-list semantics before merging into financial-situation persistence. |
+| W4 | `114年全部畫面` | 96 x 13 | 36 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING` | Private CPA audit source profile is implemented and unit/functional tested; pending DB university lookup and MSSQL acceptance before `CLI_DONE`. Normalization declares `materializeMergedCells` and `mergePairedResultExplanationRows`. |
+| W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Confirm follow-up-list semantics before merging into financial-situation persistence; normalization remains strict data-row preserve with no declared transforms. |
 | W4 | `尚需追蹤名單` | 19 x 6 | - | - | - | `SUPPORT_ONLY` | Keep as summary/reference evidence; do not migrate as a report importer unless PO creates a separate report requirement. |
 
 ## Target Table Groups
@@ -77,7 +80,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | `ACCOUNTING_BALANCE_SHEET` | W1 `財2-3` | Independent importer. |
 | `ACCOUNTING_WEB_ADDRESS` | W2 `財1-4`, W3 `財2-4(0130已提供)` | Shared CLI importer implemented. |
 | `ACCOUNTING_RELATED_RATIO` | W2 `財1-5` | Independent importer. |
-| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, while W4 still requires domain decision. |
+| `ACCOUNTING_FINANCIAL_SITUATION` | W2 `財1-6-113年度查核(已更新至115年3月) `, W2 `財1-6-114年度查核(已更新至115年3月) `, W4 `114年全部畫面`, W4 `尚需追蹤名單1` | Shared persistence target; W2 public variants are implemented with dual-sheet MSSQL acceptance, W4 `114年全部畫面` has a private CPA audit source profile pending MSSQL acceptance, and W4 `尚需追蹤名單1` still requires domain decision. |
 | `ACCOUNTING_PRIVATE_ALL_INCOMES` | W3 `財2-6` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | W3 `財2-7` | Implemented with grouped amount/% expansion and normalized-workbook MSSQL acceptance evidence. |
 | `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | W3 `財2-8` | Implemented with ordered capital-expenditure expansion and normalized-workbook MSSQL acceptance evidence. |
@@ -90,9 +93,12 @@ For every `CLI_PENDING` report sheet:
 - [ ] Contract entry exists and remains machine-readable.
 - [ ] Legacy form/table equivalence is reviewed.
 - [ ] Source headers and normalized headers are locked.
+- [ ] Normalized output filename policy is locked in mapping config as fixed prefix plus report name.
+- [ ] Data-row preservation policy is locked; any data-row transform is declared in mapping config and appears in the validation manifest.
 - [ ] Read-from-xlsx DTO is created as a readonly data structure.
 - [ ] Business/domain model is created or reused without mixing DTO/data model concerns.
 - [ ] Persistence data model mirrors database columns.
+- [ ] Schema type/length/nullability and column order are verified across production contract, Docker MSSQL schema, DataTable materialization, and persistence data model.
 - [ ] Dapper repository or JSON writer implements the shared writer interface.
 - [ ] Context transaction and bulk insert behavior is covered.
 - [ ] Dry-run path reads `UNIVERSITY_KEY` but does not write.

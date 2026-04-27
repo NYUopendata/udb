@@ -81,6 +81,65 @@ public sealed class FinancialSituationImporterFunctionalTests
     }
 
     [Fact]
+    public void Import_private_cpa_audit_profile_expands_to_shared_financial_situation_rows()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook(
+            "私立學校-會計處-財2-9.normalized.xlsx",
+            "114年全部畫面",
+            [
+                ["檢查年度", "設立別", "學校類別", "學校名稱", "學校代碼", "受查範圍(學年度)", "未發現重大異常情形", "須持續追蹤改善明細", "備註", "須持續追蹤改善件數", "持續追蹤改善結果說明"],
+                ["114", "私立", "一般大學", "東海大學", "1001", "112.113", "", "不動產循環：建議改進事項：2件。\n其他循環：其他事項：1件。", "備註A", "3", "本部尚在追蹤中。"],
+                ["114", "私立", "一般大學", "玄奘大學", "1039", "112.113", "V", "", "", "", ""],
+                ["114", "私立", "一般大學", "淡江大學", "1005", "112.113", "", "收入循環：2件。", "", "2", "本部尚在追蹤中。"],
+            ]);
+
+        var persistence = new RecordingFinancialSituationPersistence();
+        var outcome = FinancialSituationImporter.CreateDefault(
+                persistence,
+                new ResolvedUniversityKeyResolver(new Dictionary<string, string>
+                {
+                    ["1001"] = "UT-1001",
+                    ["1039"] = "UT-1039",
+                    ["1005"] = "UT-1005",
+                }))
+            .Import(new ImportRequest(path, "114年全部畫面", true, "json", null));
+
+        Assert.True(outcome.Success);
+        Assert.Equal(8, outcome.PreparedRowCount);
+        Assert.Equal([0, 1, 2, 3, 4, 5, 6, 7], persistence.LastWritePlan!.Rows.Select(static row => row.RptSeq));
+        Assert.Equal(["NONE", "IMPROVE", "OTHER", "TRACE", "NONE", "NONE", "IMPROVE", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
+        Assert.Equal([0, 2, 1, 0, 1, 0, 2, 0], persistence.LastWritePlan.Rows.Select(static row => row.Count));
+        Assert.Equal("不動產循環：建議改進事項：2件。\n其他循環：其他事項：1件。", persistence.LastWritePlan.Rows[3].Factor);
+        Assert.Equal("收入循環：2件。", persistence.LastWritePlan.Rows[7].Factor);
+        Assert.Equal("本部尚在追蹤中。", persistence.LastWritePlan.Rows[0].Result);
+        Assert.Equal("本部尚在追蹤中。", persistence.LastWritePlan.Rows[3].Result);
+        Assert.Equal("備註A", persistence.LastWritePlan.Rows[0].Comment);
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("ACCOUNTING", row.DataSource));
+    }
+
+    [Fact]
+    public void Import_private_cpa_audit_profile_rejects_partial_detail_count_mismatch()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook(
+            "私立學校-會計處-財2-9-mismatch.normalized.xlsx",
+            "114年全部畫面",
+            [
+                ["檢查年度", "學校代碼", "受查範圍(學年度)", "未發現重大異常情形", "須持續追蹤改善明細", "須持續追蹤改善件數", "持續追蹤改善結果說明"],
+                ["114", "1001", "112.113", "", "建議改進事項：1件。", "3", "本部尚在追蹤中。"],
+            ]);
+
+        var persistence = new RecordingFinancialSituationPersistence();
+        var outcome = FinancialSituationImporter.CreateDefault(
+                persistence,
+                new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["1001"] = "UT-1001" }))
+            .Import(new ImportRequest(path, "114年全部畫面", true, "json", null));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, issue => issue.Code == "PrivateCpaAuditCountMismatch");
+        Assert.Null(persistence.LastWritePlan);
+    }
+
+    [Fact]
     public void Import_missing_required_trace_header_returns_deterministic_failure()
     {
         var path = TestWorkbookFactory.CreateWorkbook(

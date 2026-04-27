@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_financial_situation_import
 metadata:
   created_date: "2026-04-24"
-  version: "1.0.0"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingfinancial_situationimport
   changelog:
+    - version: "1.1.0"
+      date: "2026-04-27"
+      category: minor
+      change_set: private_cpa_audit_source_profile_added
+      binding_ref: narratives/accounting-financial-situation.md#version-110
     - version: "1.0.0"
       date: "2026-04-24"
       category: initial
@@ -33,6 +38,12 @@ context:
         workbook_alias: W2
         sheet_label: 財1-6-114年度查核(已更新至115年3月)
         normalization_config_id: accounting-public-financial-situation-114
+        source_profile: public_financial_situation
+      - code: private_cpa_audit_114
+        workbook_alias: W4
+        sheet_label: 114年全部畫面
+        normalization_config_id: accounting-private-cpa-audit-114
+        source_profile: private_cpa_audit
   legacy:
     form_path: ImportExcel/OpenData/Financial/FrmAccountingFinancialSituation.cs
     entity_path: ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_FINANCIAL_SITUATION.cs
@@ -89,6 +100,7 @@ preprocess:
   config_ids:
     - accounting-public-financial-situation-113
     - accounting-public-financial-situation-114
+    - accounting-private-cpa-audit-114
   output_headers:
     - 查核年度
     - 設立別
@@ -104,17 +116,67 @@ preprocess:
     - 其他事項(件)
     - 本部持續追蹤改善結果說明
     - 備註
+  output_header_profiles:
+    public_financial_situation:
+      - 查核年度
+      - 設立別
+      - 學校類別
+      - 學校代碼
+      - 學校名稱
+      - 受查範圍(年度)
+      - 未發現重大異常情形
+      - 建議改進事項(件)
+      - 更正事項(件)
+      - 收回事項(件)
+      - 查明事項(件)
+      - 其他事項(件)
+      - 本部持續追蹤改善結果說明
+      - 備註
+    private_cpa_audit:
+      - 檢查年度
+      - 設立別
+      - 學校類別
+      - 學校名稱
+      - 學校代碼
+      - 受查範圍(學年度)
+      - 未發現重大異常情形
+      - 須持續追蹤改善明細
+      - 備註
+      - 須持續追蹤改善件數
+      - 持續追蹤改善結果說明
 persistence:
   port_contract_ref: accounting.report_persistence.port
   report_contract_ref: accounting.financial_situation.persistence
 headers:
+  source_profiles:
+    public_financial_situation:
+      required_fields:
+        - year
+        - university_id
+        - audit_range
+        - none_count
+        - improve_count
+        - revise_count
+        - recover_count
+        - inquiry_count
+        - other_count
+        - trace_factor
+    private_cpa_audit:
+      required_fields:
+        - year
+        - university_id
+        - audit_range
+        - none_count
+        - tracking_detail
+        - tracking_total_count
+        - result
   required:
     - field: year
-      aliases: [查核年度]
+      aliases: [查核年度, 檢查年度]
     - field: university_id
       aliases: [學校代碼, 學校統計處代碼]
     - field: audit_range
-      aliases: [受查範圍(年度)]
+      aliases: [受查範圍(年度), 受查範圍(學年度)]
     - field: none_count
       aliases: [未發現重大異常情形]
     - field: improve_count
@@ -137,9 +199,13 @@ headers:
     - field: university_name
       aliases: [學校名稱]
     - field: result
-      aliases: [結果]
+      aliases: [結果, 持續追蹤改善結果說明]
     - field: comment
       aliases: [備註]
+    - field: tracking_detail
+      aliases: [須持續追蹤改善明細]
+    - field: tracking_total_count
+      aliases: [須持續追蹤改善件數]
 rules:
   year:
     source: required_header
@@ -151,6 +217,10 @@ rules:
     dry_run_mode: legacy
     mssql_mode: legacy
   row_expansion:
+    source_profile_selection:
+      priority:
+        - public_financial_situation
+        - private_cpa_audit
     ordered_situations:
       - source_field: none_count
         target_situation: NONE
@@ -186,6 +256,30 @@ rules:
         target_situation: TRACE
         count_mode: fixed_zero
         factor_mode: source_text
+        skip_when_blank: true
+    private_cpa_audit:
+      same_target_table_as_public_profile: true
+      base_row:
+        target_situation: NONE
+        count_source: none_marker
+        count_rule: marker_v_means_one_otherwise_zero
+        result_source: result
+        comment_source: comment
+      detail_rows:
+        total_count_source: tracking_total_count
+        detail_source: tracking_detail
+        labeled_count_targets:
+          建議改進事項: IMPROVE
+          更正事項: REVISE
+          收回事項: RECOVER
+          查明事項: INQUIRY
+          其他事項: OTHER
+        unlabeled_total_fallback_target: IMPROVE
+        partial_labeled_total_mismatch_failure: PrivateCpaAuditCountMismatch
+      trace_row:
+        target_situation: TRACE
+        factor_source: tracking_detail
+        count_mode: fixed_zero
         skip_when_blank: true
   count_parsing:
     supported_tokens: [thousands_separator, decimal_point_zero_only, leading_sign]

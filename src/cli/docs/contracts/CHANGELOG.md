@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.27.0
+- Version: 1.28.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.28.0 / 2026-04-27: Added W4 `財2-9/114年全部畫面` private CPA audit source profile to the shared `ACCOUNTING_FINANCIAL_SITUATION` import contract.
   - 1.27.0 / 2026-04-24: Marked `ACCOUNTING_FINANCIAL_SITUATION` upsert persistence implemented with 113 update and 114 insert MSSQL acceptance evidence.
   - 1.26.0 / 2026-04-24: Added `ACCOUNTING_FINANCIAL_SITUATION` upsert contract amendment covering existing-row update, LOG snapshot persistence, and inserted-versus-updated result reporting.
   - 1.25.0 / 2026-04-24: Added shared CLI runtime environment contract covering profile selection, named connection resolution, and production readiness gating.
@@ -140,6 +141,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-balance-of-payments-persistence.md`.
 
 ## accounting.financial_situation.import
+
+### 1.1.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Added W4 `財2-9/114年全部畫面` as a private CPA audit source profile under the existing `financial-situation import` command.
+- Bound the profile to the same `ACCOUNTING_FINANCIAL_SITUATION` table while keeping row expansion rules separate from public W2 `財1-6`.
+- Recorded paired-row tracking-result handling, flattened W4 headers, count mismatch failure, and the decision to leave `尚需追蹤名單1` outside persistence until its semantics are confirmed.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ### 1.0.0 - 2026-04-24
 

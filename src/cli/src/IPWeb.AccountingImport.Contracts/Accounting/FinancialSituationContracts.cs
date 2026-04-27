@@ -5,7 +5,8 @@ namespace IPWeb.AccountingImport.Contracts.Accounting;
 [DataContract("accounting.financial_situation.validated_source")]
 public sealed record FinancialSituationValidatedSourceWorkbook(
     SourceWorkbook Source,
-    IReadOnlyDictionary<FinancialSituationField, int> HeaderMap);
+    IReadOnlyDictionary<FinancialSituationField, int> HeaderMap,
+    FinancialSituationSourceProfile SourceProfile);
 
 [DataContract("accounting.financial_situation.raw_row")]
 public sealed record FinancialSituationRawRow(
@@ -150,4 +151,13 @@ public enum FinancialSituationField
     TraceFactor,
     Result,
     Comment,
+    TrackingDetail,
+    TrackingTotalCount,
+}
+
+[DataContract("accounting.financial_situation.source_profile")]
+public enum FinancialSituationSourceProfile
+{
+    PublicFinancialSituation,
+    PrivateCpaAudit,
 }

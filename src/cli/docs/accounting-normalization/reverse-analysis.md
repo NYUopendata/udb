@@ -54,7 +54,7 @@ Document metadata:
 | `(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx` | `財2-7` | `FrmAccountingPrivateCurrentExpenditure.cs` -> `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` | 私立學校各項經常支出情形 | 3-row grouped | normalize |
 | `(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx` | `財2-8` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | 私立學校各項資本支出情形 | 2-row grouped | normalize |
 | `(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx` | `財2-10` | `FrmAccountingBalanceOfPayments.cs` -> balance of payments handler | 私立學校收支餘絀情形表 | 2-row grouped | normalize |
-| `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx` | `114年全部畫面` | `FrmAccountingFinancialSituation.cs` candidate | 委託會計師檢查私立各校財務之結果及追蹤辦理情形 | 3-row grouped with unlabelled trailing data cells | normalize with configured preserved columns |
+| `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx` | `114年全部畫面` | `FrmAccountingFinancialSituation.cs` candidate | 委託會計師檢查私立各校財務之結果及追蹤辦理情形 | 3-row grouped with paired result-explanation rows | normalize with declared merged-cell materialization and paired-row merge |
 | `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx` | `尚需追蹤名單1` | `FrmAccountingFinancialSituation.cs` candidate | 尚需追蹤改善名單 | 4-row grouped | normalize |
 | `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx` | `尚需追蹤名單` | none | 彙總清單 | grouped summary | support sheet, not normalized |
 

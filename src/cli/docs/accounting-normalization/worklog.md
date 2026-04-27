@@ -1,10 +1,11 @@
 # Accounting Normalization Worklog
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.1.0 / 2026-04-27: Recorded the W4 `財2-9/114年全部畫面` paired-row normalization correction and private CPA audit importer source-profile progress.
   - 1.0.0 / 2026-04-23: Logged the implemented generic normalization scope, acceptance evidence, and git-state notes.
 
 ## Session
@@ -38,6 +39,8 @@ Document metadata:
   - 保留 batch succeeded/failed classification。
 - Config/schema:
   - 新增 `src/cli/config/accounting-normalization.headers.json`，目前 14 個 configured mappings。
+  - W4 `114年全部畫面` 現在輸出 11 欄、36 筆資料列；不再保留 `保留欄1/2/3`，並移除底部合計與統計說明列。
+  - W4 `114年全部畫面` 明確宣告 `materializeMergedCells` 與 `mergePairedResultExplanationRows`，第二列結果說明併回第一列後提供 importer 使用。
   - 新增/更新 config、batch result、manifest schemas。
 - Tests:
   - Python tests 改為 `sourceHeaders + headers` contract。
@@ -47,7 +50,7 @@ Document metadata:
 - `(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx`: 3 succeeded, 0 failed.
 - `(2階)(會計國立-昱宏)財1-4至財1-6-給二科(115.04.20).xlsx`: 4 succeeded, 0 failed.
 - `(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx`: 5 succeeded, 0 failed.
-- `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx`: 2 succeeded, 0 failed.
+- `財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx`: 2 succeeded, 0 failed (`114年全部畫面` 36 rows; `尚需追蹤名單1` 44 rows).
 - Total configured mappings: 14.
 - Total succeeded: 14.
 - Total failed: 0.
@@ -59,6 +62,8 @@ Document metadata:
 - JSON config/schema checks via `python -m json.tool`: passed.
 - `dotnet build src/cli/IPWeb.AccountingImport.slnx`: passed, 0 warnings, 0 errors.
 - `dotnet test src/cli/IPWeb.AccountingImport.slnx --no-build`: 21 passed.
+- `dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore --filter FinancialSituation`: passed, 16 matched tests (9 unit, 7 functional).
+- `dotnet run --no-build --project src/cli/src/IPWeb.AccountingImport.Cli -- financial-situation import --file <W4 normalized 114年全部畫面> --sheet 114年全部畫面 --target json --output <tmp.json>`: source read/validation succeeded for 36 rows, then stopped at `UniversityLookupUnavailable` because local SQL Server was not reachable.
 
 ## Git State Notes
 - No commit created yet.

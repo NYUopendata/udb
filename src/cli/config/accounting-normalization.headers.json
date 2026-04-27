@@ -149,6 +149,11 @@
         "dataSource": "ACCOUNTING",
         "year": 113
       },
+      "dataRowPolicy": {
+        "allowedTransforms": [
+          "prependTargetYear"
+        ]
+      },
       "sourceHeaders": [
         [
           "設立別",
@@ -389,6 +394,11 @@
         "yearType": "SY",
         "dataSource": "ACCOUNTING",
         "year": 113
+      },
+      "dataRowPolicy": {
+        "allowedTransforms": [
+          "prependTargetYear"
+        ]
       },
       "sourceHeaders": [
         [
@@ -774,6 +784,16 @@
         "yearType": "SY",
         "dataSource": "ACCOUNTING"
       },
+      "output": {
+        "fileNamePrefix": "私立學校-會計處",
+        "reportName": "委託會計師檢查私立各校財務之結果及追蹤辦理情形"
+      },
+      "dataRowPolicy": {
+        "allowedTransforms": [
+          "materializeMergedCells",
+          "mergePairedResultExplanationRows"
+        ]
+      },
       "sourceHeaders": [
         [
           "114年度本部委託會計師檢查私立各校財務之結果及追蹤辦理情形(第1次)",
@@ -819,12 +839,12 @@
         "未發現重大異常情形",
         "須持續追蹤改善明細",
         "備註",
-        "保留欄1",
         "須持續追蹤改善件數",
-        "保留欄2",
-        "保留欄3"
+        "持續追蹤改善結果說明"
       ],
       "stopBefore": [
+        "合計",
+        "說明",
         "統計說明",
         "備註",
         "資料來源"
@@ -840,6 +860,10 @@
         "table": "ACCOUNTING_FINANCIAL_SITUATION",
         "yearType": "SY",
         "dataSource": "ACCOUNTING"
+      },
+      "output": {
+        "fileNamePrefix": "私立學校-會計處",
+        "reportName": "尚需追蹤改善名單"
       },
       "sourceHeaders": [
         [
