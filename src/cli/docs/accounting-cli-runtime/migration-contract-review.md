@@ -1,11 +1,41 @@
 # Accounting CLI Runtime Contract Review
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.1.0 / 2026-04-27: Added Seed adapter-mode pipeline adoption review and legacy pipeline removal gates.
   - 1.0.0 / 2026-04-24: Recorded failure baseline, root cause matrix, contract amendments, versioning, and QA gate for shared CLI runtime environment governance.
+
+## 2026-04-27 Seed Pipeline Adapter Amendment
+
+Observed gap:
+- Accounting importers shared the same seven-stage shape, but orchestration was local to each importer through a small legacy executor.
+- `kernal` already provides `Infrastructure.Seed.DataPipeline` 3.2.0 with stage roles, strict linear definitions, fail-stop execution, and step traces.
+- Replacing every importer at once would increase risk because the public CLI outcome and report-specific tests already depend on existing trace projection.
+
+Decision:
+- Adopt Seed through adapter mode first.
+- Start with `accounting.financial_situation.import` because it now covers both public `財1-6` and private `財2-9` source profiles for the same target table.
+- Keep legacy report stages as the behavior source during the pilot.
+- Move orchestration authority to Seed and keep public CLI outcome compatibility.
+
+Contract actions:
+- Bump `accounting.cli_runtime.environment` to 1.1.0.
+- Bump `accounting.financial_situation.import` to 1.2.0.
+- Add `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md` as the removal-gate authority.
+- Add `seed-adapter-contract-review-rounds.md` as the three-round PO/System Architecture/QA contract review authority.
+- Add `seed-adapter-qa-review-gate.md` as the three-round Existing/Exploratory/QA gate authority.
+
+Test actions:
+- Assert successful public stage trace order through the Seed adapter.
+- Assert validation failures halt before later write stages.
+- Assert analyzer rule `IPAC013` still blocks ordinary direct stage calls while allowing Seed DataPipeline adapters.
+
+Review authority:
+- Contract review rounds: `seed-adapter-contract-review-rounds.md`.
+- QA review gate rounds: `seed-adapter-qa-review-gate.md`.
 
 ## 1. Failure Baseline
 

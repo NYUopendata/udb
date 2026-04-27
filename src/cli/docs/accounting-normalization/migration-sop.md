@@ -1,10 +1,11 @@
 # Accounting Report Migration SOP
 
 Document metadata:
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: active
 - Last updated: 2026-04-27
 - Changelog:
+  - 1.6.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode policy and explicit legacy pipeline/test removal gates.
   - 1.5.0 / 2026-04-27: Clarified shared-table source profiles: importer commands may dispatch default versus special row expansion by contract-declared profile while keeping persistence shared.
   - 1.4.0 / 2026-04-27: Added normalization filename policy and data-row preservation/declared-transform gates for the Python preprocessor.
   - 1.3.0 / 2026-04-27: Clarified that cross-repo primitive model governance is owned by `kernal`; strengthened importer SOP gates for schema type/length verification and checklist synchronization.
@@ -34,6 +35,7 @@ The active sheet inventory is maintained in:
 - Database reads use Dapper through QueryService and must materialize readonly DTOs before business use.
 - Dapper is only a tool substitution. Query predicates must remain legacy-equivalent unless a contract explicitly changes behavior.
 - Database writes are isolated behind persistence ports/adapters. Pipeline stages before Commit must not directly depend on JSON, SQL Server, bulk copy, or sequence implementation details.
+- Pipeline orchestration should move to `Infrastructure.Seed.DataPipeline` through adapter mode first. Adapter mode may bridge legacy report stages only inside Seed stage adapters; direct legacy stage execution remains blocked outside executor/adapter boundaries.
 - JSON is a persistence provider. It writes artifacts and stdout reports only a summary.
 - MSSQL writes require explicit target selection. Dry-run and JSON paths must not accidentally write database rows.
 - Acceptance must include row counts, ordered row values, and numeric column sum comparison against source-derived values.
@@ -61,6 +63,7 @@ The active sheet inventory is maintained in:
 
 - Preprocessor: source workbook plus config produces normalized workbook, manifest, validation report, and batch result.
 - Pipeline: `ReadSource -> Validate -> ApplyBusinessRules -> ShapeTarget -> PrepareWrite -> Commit -> ProjectResult`.
+- New or migrated orchestration must prefer `Infrastructure.Seed.DataPipeline` roles for the same seven-stage shape. The old local executor remains compatibility-only until every importer has moved and the removal gates in `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md` are satisfied.
 - Source profile dispatch belongs before `ShapeTarget`; it decides how normalized rows expand into the shared domain/business rows. Persistence adapters must not know which source sheet caused a row.
 - Shared domain: reusable value objects live in `IP.Report.Domain`; they cannot depend on QueryService, Dapper, or database adapters.
 - QueryService: CLI-local read-only Dapper adapter with readonly DTOs and legacy-equivalent SQL.
@@ -110,6 +113,7 @@ The completed `ACCOUNTING_CASH_FLOWS_STATEMENT` migration is the baseline patter
 - Do not widen mutation-test scope to physical IO, command composition, or DB wiring until those surfaces have proper seams.
 - Do not accept row-count-only MSSQL evidence.
 - Do not start the next sheet migration before the current sheet has evidence and a commit.
+- Do not delete the legacy local pipeline executor or legacy pipeline tests until equivalent Seed tests cover stage shape, fail-stop behavior, error mapping, CLI trace projection, and source-to-target data equivalence for every importer.
 
 ## Known Mistakes To Prevent
 

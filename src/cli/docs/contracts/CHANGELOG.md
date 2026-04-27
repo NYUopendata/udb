@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.28.0
+- Version: 1.29.0
 - Status: implemented
 - Last updated: 2026-04-27
 - Changelog:
+  - 1.29.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `financial-situation import` and documented legacy pipeline/test removal gates.
   - 1.28.0 / 2026-04-27: Added W4 `財2-9/114年全部畫面` private CPA audit source profile to the shared `ACCOUNTING_FINANCIAL_SITUATION` import contract.
   - 1.27.0 / 2026-04-24: Marked `ACCOUNTING_FINANCIAL_SITUATION` upsert persistence implemented with 113 update and 114 insert MSSQL acceptance evidence.
   - 1.26.0 / 2026-04-24: Added `ACCOUNTING_FINANCIAL_SITUATION` upsert contract amendment covering existing-row update, LOG snapshot persistence, and inserted-versus-updated result reporting.
@@ -42,6 +43,14 @@ change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
 ## accounting.cli_runtime.environment
+
+### 1.1.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` 3.2.0 as the shared pipeline runtime foundation for accounting import orchestration.
+- Bound adapter-first adoption, narrow `IPAC013` adapter exception scope, public CLI trace compatibility, and legacy pipeline/test removal gates.
+- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ### 1.0.0 - 2026-04-24
 
@@ -141,6 +150,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-balance-of-payments-persistence.md`.
 
 ## accounting.financial_situation.import
+
+### 1.2.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Moved `financial-situation import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing stage behavior and CLI outcome shape while Seed owns stage order, failure halt, and internal execution status.
+- Added tests for successful public stage trace order, private CPA audit count-mismatch halt, missing required header halt, and analyzer adapter exception scope.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ### 1.1.0 - 2026-04-27
 

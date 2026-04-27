@@ -1,13 +1,22 @@
 # Contract Narrative: ACCOUNTING_FINANCIAL_SITUATION
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
 - Last updated: 2026-04-27
 - Contract binding: `../accounting-financial-situation.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-27: Adopted `Infrastructure.Seed.DataPipeline` through adapter mode for the shared `financial-situation import` pipeline while preserving the existing CLI outcome shape.
   - 1.1.0 / 2026-04-27: Added the W4 `財2-9/114年全部畫面` private CPA audit source profile under the same `financial-situation import` command and `ACCOUNTING_FINANCIAL_SITUATION` target.
   - 1.0.0 / 2026-04-24: Established and implemented the shared W2 `財1-6-113` plus `財1-6-114` CLI import narrative.
+
+## Version 1.2.0
+
+The `financial-situation import` pipeline is now the first accounting importer to run through the shared `Infrastructure.Seed.DataPipeline` execution model. This is an adapter-mode adoption: the existing report stages remain the behavior source for this pilot, and Seed owns orchestration, fail-stop execution, and internal step status.
+
+The CLI response remains backward compatible. Public `StageTrace` still reports the same stage names and counts that downstream command tests already consume. When a stage fails, the Seed execution records the later stages as not run internally; the CLI outcome projects only the legacy-compatible successful-stage trace list and returns the mapped validation issues.
+
+The adapter scope is intentionally limited to this import contract until all accounting importers have equivalent tests and Seed definitions. The removal gate for the old local executor and old pipeline tests is defined in `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ## Version 1.1.0
 
@@ -36,6 +45,14 @@ This contract covers the public-school financial-situation report family in W2. 
 The upstream normalization contract produces a single-header workbook with year, school code, audit range, six count columns, one trace-explanation column, and comment. Source workbook immutability and checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
 
 For W4 `114年全部畫面`, normalization produces one flattened header row with `檢查年度`, school identity, audit range, no-abnormality marker, tracking detail, tracking total count, result explanation, and comment. The preprocessor is allowed to materialize merged cells and merge paired result-explanation rows because those are presentation repairs for a human-maintained workbook. It must not preserve unlabeled placeholder columns.
+
+## Pipeline Bindings
+
+The canonical stage order is `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, then `ProjectResult`.
+
+For version 1.2.0, Seed is the runtime orchestrator and the report-specific stages are bridged through adapter classes. Validation exceptions are mapped into Seed error results, then projected back to `ValidationIssue` for the CLI outcome. This keeps existing command callers stable while moving the execution authority to the shared bottom-layer pipeline.
+
+Successful imports must expose the same seven public stage traces as before. Failures must stop before later write-related stages; for example, a private CPA audit count mismatch stops after `Validate`, and a missing required header stops after `ReadSource`.
 
 ## Persistence Bindings
 

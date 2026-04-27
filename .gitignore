@@ -163,6 +163,10 @@ PublishScripts/
 # NuGet v3's project.json files produces more ignoreable files
 *.nuget.props
 *.nuget.targets
+!src/cli/NuGet.config
+!src/cli/packages/
+!src/cli/packages/Infrastructure.Contract.3.2.0.nupkg
+!src/cli/packages/Infrastructure.Seed.3.2.0.nupkg
 
 # Microsoft Azure Build Output
 csx/
@@ -261,6 +265,7 @@ paket-files/
 
 # Local environment settings
 NuGet.Config
+!src/cli/NuGet.config
 __pycache__/
 *.pyc
 .venv/

@@ -4,11 +4,16 @@ kind: cli_runtime_contract
 display_key: accounting_cli_runtime_environment
 metadata:
   created_date: "2026-04-24"
-  version: "1.0.0"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcliruntimeenvironment
   changelog:
+    - version: "1.1.0"
+      date: "2026-04-27"
+      category: minor
+      change_set: infrastructure_seed_pipeline_adapter_adoption
+      binding_ref: narratives/accounting-cli-runtime.md#version-110
     - version: "1.0.0"
       date: "2026-04-24"
       category: initial
@@ -21,6 +26,7 @@ bindings:
     profile: narratives/accounting-cli-runtime.md#profile-bindings
     resolution: narratives/accounting-cli-runtime.md#resolution-bindings
     secret: narratives/accounting-cli-runtime.md#secret-bindings
+    pipeline: narratives/accounting-cli-runtime.md#pipeline-bindings
     readiness: narratives/accounting-cli-runtime.md#readiness-bindings
 context:
   cli_project_path: src/cli/src/IPWeb.AccountingImport.Cli
@@ -113,6 +119,36 @@ guards:
     before:
       - university_lookup_adapter_creation
       - persistence_adapter_creation
+pipeline_runtime:
+  foundation:
+    contract_ref: Infrastructure.Seed.DataPipeline
+    source_repo: kernal
+    required_version: 3.2.0
+    package_id: Infrastructure.Seed
+  dependency_resolution:
+    preferred: package_reference
+    package_source: src/cli/packages
+    package_source_config: src/cli/NuGet.config
+    local_development_fallback: none
+  adoption:
+    mode: adapter_first
+    first_consumer_contract_ref: accounting.financial_situation.import
+    canonical_stage_roles:
+      - ReadSource
+      - Validate
+      - ApplyBusinessRules
+      - ShapeTarget
+      - PrepareWrite
+      - Commit
+      - ProjectResult
+  compatibility:
+    cli_outcome_shape: unchanged
+    public_stage_trace_projection: succeeded_legacy_stages_only
+    seed_step_trace_authority: internal_execution_status
+  analyzer_policy:
+    direct_legacy_stage_execute_rule: IPAC013
+    adapter_exception_scope: Infrastructure.Seed.DataPipeline stage adapters only
+  legacy_removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
 secrets:
   tracked_profile_files:
     connection_string_values: blank_only

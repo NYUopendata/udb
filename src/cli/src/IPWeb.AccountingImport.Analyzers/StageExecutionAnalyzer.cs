@@ -22,7 +22,7 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
     {
         var invocation = (IInvocationOperation)context.Operation;
         if (invocation.TargetMethod.Name != "Execute" ||
-            !ImplementsIStage(invocation.TargetMethod.ContainingType))
+            !IsLegacyStageContract(invocation.TargetMethod.ContainingType))
         {
             return;
         }
@@ -30,7 +30,8 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
         var containingType = context.ContainingSymbol?.ContainingType;
         if (containingType is null ||
             containingType.Name.Contains("PipelineExecutor", StringComparison.Ordinal) ||
-            containingType.Name.EndsWith("Executor", StringComparison.Ordinal))
+            containingType.Name.EndsWith("Executor", StringComparison.Ordinal) ||
+            IsInfrastructureSeedStageAdapter(containingType))
         {
             return;
         }
@@ -41,8 +42,17 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
             containingType.Name));
     }
 
-    private static bool ImplementsIStage(INamedTypeSymbol? symbol)
-        => symbol is not null && symbol.AllInterfaces.Any(static item =>
-            item.Name == "IStage" &&
-            item.ContainingNamespace.ToDisplayString() == "IPWeb.AccountingImport.Contracts.Pipeline");
+    private static bool IsLegacyStageContract(INamedTypeSymbol? symbol)
+        => symbol is not null &&
+           (IsLegacyStageInterface(symbol) || symbol.AllInterfaces.Any(IsLegacyStageInterface));
+
+    private static bool IsLegacyStageInterface(INamedTypeSymbol symbol)
+        => symbol.Name == "IStage" &&
+           symbol.ContainingNamespace.ToDisplayString() == "IPWeb.AccountingImport.Contracts.Pipeline";
+
+    private static bool IsInfrastructureSeedStageAdapter(INamedTypeSymbol symbol)
+        => symbol.Name.Contains("Seed", StringComparison.Ordinal) &&
+           symbol.AllInterfaces.Any(static item =>
+               item.ContainingNamespace.ToDisplayString() == "Infrastructure.Seed.DataPipeline" &&
+               item.Name.EndsWith("Stage", StringComparison.Ordinal));
 }

@@ -88,11 +88,21 @@ public sealed class CashFlowsCommandTests
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
+        var originalEnvironment = Environment.GetEnvironmentVariable("IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT");
 
-        var exitCode = CashFlowsCommand.Run(
-            ["cash-flows", "import", "--file", "not-read.xlsx", "--target", "mssql"],
-            output,
-            error);
+        int exitCode;
+        try
+        {
+            Environment.SetEnvironmentVariable("IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT", "Debug");
+            exitCode = CashFlowsCommand.Run(
+                ["cash-flows", "import", "--file", "not-read.xlsx", "--target", "mssql"],
+                output,
+                error);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT", originalEnvironment);
+        }
 
         Assert.Equal(2, exitCode);
         Assert.Equal(string.Empty, error.ToString());

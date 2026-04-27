@@ -1,11 +1,18 @@
 # Contract Narrative: Accounting CLI Runtime Environment
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.1.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for accounting import orchestration.
   - 1.0.0 / 2026-04-24: Established semantic bindings for CLI environment profiles, named connection resolution, target policy, and readiness gates.
+
+## Version 1.1.0
+
+The accounting CLI runtime now recognizes `Infrastructure.Seed.DataPipeline` from `kernal` version 3.2.0 as the target bottom-layer pipeline foundation. Adoption starts in adapter mode: a report can keep its existing stage behavior while Seed owns stage ordering, halt-on-failure execution, and internal step status.
+
+The dependency is the `Infrastructure.Seed` package at version 3.2.0. This repository resolves it from `src/cli/packages` unless a future approved package feed replaces the repository-local package source.
 
 ## Version 1.0.0
 `accounting-cli-runtime.contract.yaml` defines the shared runtime profile used by all accounting import commands. The YAML stores profile ids, file order, alias keys, target policy, secret placement, and readiness references only. Human-readable interpretation lives in this narrative.
@@ -32,6 +39,12 @@ Document metadata:
 - Tracked profile files declare profile shape and alias names only; they do not carry live production credentials.
 - Local override files are the only repository-side place where live connection strings may be materialized.
 - `docker/accounting-import-mssql/write-cli-appsettings-local.sh` writes a local override that selects the `Test` profile and fills the test aliases.
+
+## Pipeline Bindings
+- Seed stage roles are the canonical runtime vocabulary: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult`.
+- Adapter-mode importers may bridge legacy stages only from classes that implement Seed DataPipeline stage interfaces. General direct calls to legacy stage `Execute` remain blocked by `IPAC013`.
+- The public CLI outcome remains the compatibility surface. Seed step traces are the internal execution-status authority; CLI `StageTrace` remains the existing successful-stage count projection until all commands are migrated.
+- Legacy pipeline removal is gated by `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ## Readiness Bindings
 - `Test` readiness depends on the docker bootstrap contract and requires `SYS_SEQ`, `SYS_B_UNIVERSITY`, and `ACCOUNTING_CASH_FLOWS_STATEMENT` to be queryable.

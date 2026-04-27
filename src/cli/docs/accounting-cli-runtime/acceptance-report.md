@@ -1,10 +1,12 @@
 # Accounting CLI Runtime Acceptance Report
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.2.0
 - Status: implemented_with_production_readiness_blocker
-- Last updated: 2026-04-24
+- Last updated: 2026-04-27
 - Changelog:
+  - 1.2.0 / 2026-04-27: Captured real W4 `財2-9/114年全部畫面` JSON, MSSQL insert, and source-to-database verifier acceptance evidence after Seed adapter wiring.
+  - 1.1.0 / 2026-04-27: Captured Seed adapter-mode scoped green evidence for financial-situation import and analyzer guard scope.
   - 1.0.0 / 2026-04-24: Captured red-first evidence, green validation, test DB readiness facts, and current production reachability blocker for shared CLI runtime governance.
 
 ## Process Evidence
@@ -35,7 +37,7 @@ Observed red result on `HEAD` without this batch:
 Command:
 
 ```bash
-dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore
+dotnet test src/cli/IPWeb.AccountingImport.slnx
 ```
 
 Result:
@@ -59,6 +61,119 @@ python3 -m json.tool src/cli/src/IPWeb.AccountingImport.Cli/appsettings.producti
 Result:
 - whitespace check passed
 - tracked runtime profile JSON parse passed
+
+## Seed Adapter Evidence
+
+Commands:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter FinancialSituationImporterFunctionalTests
+dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests
+dotnet test src/cli/IPWeb.AccountingImport.slnx --no-restore
+```
+
+Result:
+- Financial-situation functional tests: 6 passed.
+- Analyzer stage tests: 5 passed.
+- Full `src/cli` suite with restore: 167 passed, 0 failed.
+- Restore resolved `Infrastructure.Seed` 3.2.0 from the repository-local `src/cli/packages` source.
+- After adding the three-round review artifacts, the same full `src/cli` suite with restore passed again: 167 passed, 0 failed.
+
+Covered assertions:
+- Successful financial-situation import projects the seven public stage traces in order.
+- Private CPA audit count mismatch halts after `Validate` and does not reach write stages.
+- Missing required header halts after `ReadSource` and does not reach `PrepareWrite`.
+- Seed DataPipeline adapter bridge is allowed by analyzer policy, while ordinary concrete and interface-typed direct legacy stage execution remains rejected by `IPAC013`.
+- Review artifacts now bind the batch to three PO/System Architecture/QA contract review rounds and three Existing/Exploratory/QA gate rounds.
+
+## Real Workbook Acceptance Evidence
+
+Workbook:
+
+```text
+/tmp/accounting-normalization-2-9-current/私立學校-會計處-委託會計師檢查私立各校財務之結果及追蹤辦理情形-114年全部畫面-accounting-private-cpa-audit-114-4365c8cfd8eb.normalized.xlsx
+```
+
+JSON target command:
+
+```bash
+dotnet src/cli/src/IPWeb.AccountingImport.Cli/bin/Debug/net10.0/IPWeb.AccountingImport.Cli.dll \
+  financial-situation import \
+  --file "<財2-9 normalized workbook>" \
+  --sheet "114年全部畫面" \
+  --target json \
+  --output /tmp/ipweb-seed-adapter-w4-financial-situation.json
+```
+
+Result:
+- `success = true`
+- `sourceRowCount = 36`
+- `preparedRowCount = 100`
+- `stageTrace = ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult`
+- `persistence.provider = json`
+- no database side effects
+
+MSSQL insert command:
+
+```bash
+dotnet src/cli/src/IPWeb.AccountingImport.Cli/bin/Debug/net10.0/IPWeb.AccountingImport.Cli.dll \
+  financial-situation import \
+  --file "<財2-9 normalized workbook>" \
+  --sheet "114年全部畫面" \
+  --target mssql
+```
+
+Result:
+- `success = true`
+- `sourceRowCount = 36`
+- `preparedRowCount = 100`
+- `persistence.provider = mssql`
+- `committedRowCount = 100`
+- `insertedRowCount = 100`
+- `updatedRowCount = 0`
+- `stageTrace = ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult`
+
+Verifier command:
+
+```bash
+MSSQL_SA_PASSWORD=<local-test-db-credential> \
+python3 src/cli/tools/verify_financial_situation_mssql_acceptance.py \
+  --xlsx "<財2-9 normalized workbook>" \
+  --sheet "114年全部畫面" \
+  --container accounting-import-mssql \
+  --mode insert \
+  --expected-start-now-value 0
+```
+
+Verifier result:
+- `success = true`
+- `sourceRowCount = 36`
+- `expandedRowCount = 100`
+- `databaseRowCount = 100`
+- `logRowCount = 0`
+- `actualSeqRptNowValue = 100`
+- `numericSums.COUNT.source = 191`, `numericSums.COUNT.database = 191`
+- `numericSums.RPT_SEQ.source = 4950`, `numericSums.RPT_SEQ.database = 4950`
+- `numericSums.YEAR.source = 11400`, `numericSums.YEAR.database = 11400`
+- `mismatches = []`
+
+Verdict:
+- The Seed adapter path preserves 財2-9 source-to-target expansion and MSSQL persistence behavior on a real normalized workbook.
+- This satisfies the QA gate condition that required a real financial-situation workbook acceptance run after adapter wiring.
+
+## Final Suite Evidence
+
+Commands:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter Debug_environment_rejects_mssql_target_before_database_lookup
+dotnet test src/cli/IPWeb.AccountingImport.slnx
+```
+
+Result:
+- The targeted Debug-profile write-gating test passed after pinning `IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT=Debug` inside the test, so ignored local acceptance settings cannot change the scenario under test.
+- Final full `src/cli` suite passed: 167 passed, 0 failed.
+- Breakdown: unit 107, functional 45, integration 4, architecture 4, analyzer 7.
 
 ## Test DB Readiness Evidence
 

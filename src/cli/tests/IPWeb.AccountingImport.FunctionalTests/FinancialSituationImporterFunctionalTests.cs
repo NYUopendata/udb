@@ -24,6 +24,9 @@ public sealed class FinancialSituationImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(4, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_FINANCIAL_SITUATION", persistence.LastWritePlan!.TableName);
         Assert.Equal([0, 1, 2, 3], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["IMPROVE", "RECOVER", "INQUIRY", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
@@ -136,6 +139,7 @@ public sealed class FinancialSituationImporterFunctionalTests
 
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "PrivateCpaAuditCountMismatch");
+        Assert.Equal(["ReadSource", "Validate"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Null(persistence.LastWritePlan);
     }
 
@@ -159,6 +163,7 @@ public sealed class FinancialSituationImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == FinancialSituationField.TraceFactor.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
