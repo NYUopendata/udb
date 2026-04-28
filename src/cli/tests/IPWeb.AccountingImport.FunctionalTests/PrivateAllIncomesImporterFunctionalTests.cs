@@ -6,6 +6,17 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class PrivateAllIncomesImporterFunctionalTests
 {
     [Fact]
+    public void Importer_constructor_no_longer_exposes_legacy_pipeline_executor()
+    {
+        var constructorParameters = typeof(PrivateAllIncomesImporter)
+            .GetConstructors()
+            .SelectMany(static constructor => constructor.GetParameters())
+            .ToArray();
+
+        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
+    }
+
+    [Fact]
     public void Import_normalized_headers_expand_legacy_income_order_with_year_type_and_percent_rounding()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
@@ -24,6 +35,9 @@ public sealed class PrivateAllIncomesImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(8, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_PRIVATE_ALL_INCOMES", persistence.LastWritePlan!.TableName);
         Assert.Equal([0, 1, 2, 3, 4, 5, 6, 7], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["TUITION", "INDUSTRY", "GRANTS", "RECEIVED", "INTEREST", "INVEST", "OTHER", "TOTAL"], persistence.LastWritePlan.Rows.Select(static row => row.IncomesType));
@@ -57,6 +71,7 @@ public sealed class PrivateAllIncomesImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == PrivateAllIncomesField.TotalPercent.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 

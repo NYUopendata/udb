@@ -26,6 +26,9 @@ public sealed class AccountingSeedSupportBoundaryTests
         "BalanceSheet",
         "TuitionsFeesIncome",
         "CashFlows",
+        "PrivateCurrentExpenditure",
+        "PrivateCapitalExpenditure",
+        "PrivateAllIncomes",
     ];
 
     [Fact]

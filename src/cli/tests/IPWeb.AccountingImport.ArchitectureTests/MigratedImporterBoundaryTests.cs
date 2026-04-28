@@ -18,6 +18,9 @@ public sealed class MigratedImporterBoundaryTests
         ("BalanceSheetImporter", "BalanceSheetSeedPipeline"),
         ("TuitionsFeesIncomeImporter", "TuitionsFeesIncomeSeedPipeline"),
         ("CashFlowsImporter", "CashFlowsSeedPipeline"),
+        ("PrivateCurrentExpenditureImporter", "PrivateCurrentExpenditureSeedPipeline"),
+        ("PrivateCapitalExpenditureImporter", "PrivateCapitalExpenditureSeedPipeline"),
+        ("PrivateAllIncomesImporter", "PrivateAllIncomesSeedPipeline"),
     ];
 
     [Fact]

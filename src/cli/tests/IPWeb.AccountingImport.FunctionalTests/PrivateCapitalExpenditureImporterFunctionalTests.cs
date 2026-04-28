@@ -6,6 +6,17 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class PrivateCapitalExpenditureImporterFunctionalTests
 {
     [Fact]
+    public void Importer_constructor_no_longer_exposes_legacy_pipeline_executor()
+    {
+        var constructorParameters = typeof(PrivateCapitalExpenditureImporter)
+            .GetConstructors()
+            .SelectMany(static constructor => constructor.GetParameters())
+            .ToArray();
+
+        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
+    }
+
+    [Fact]
     public void Import_normalized_headers_expand_legacy_capital_expenditure_order_with_year_type()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
@@ -24,6 +35,9 @@ public sealed class PrivateCapitalExpenditureImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(7, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE", persistence.LastWritePlan!.TableName);
         Assert.Equal([0, 1, 2, 3, 4, 5, 6], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["EQUIPMENT", "LIBEARY", "INTANGIBLE", "LAND", "BUILDING", "OTHER", "TOTAL"], persistence.LastWritePlan.Rows.Select(static row => row.CapitalExpenditureType));
@@ -56,6 +70,7 @@ public sealed class PrivateCapitalExpenditureImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == PrivateCapitalExpenditureField.TotalAmount.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
