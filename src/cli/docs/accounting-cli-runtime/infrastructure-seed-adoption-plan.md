@@ -1,10 +1,12 @@
 # Infrastructure.Seed Pipeline Adoption Plan
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.3.0
 - Status: active
-- Last updated: 2026-04-27
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.3.0 / 2026-04-28: Added the agent-effectiveness evaluation artifact for measuring Seed and typed pipeline benefits.
+  - 1.2.0 / 2026-04-27: Added the formal SOP reference for importer-by-importer Seed pipeline migration.
   - 1.1.0 / 2026-04-27: Recorded that the financial-situation pilot completed a real W4 `財2-9/114年全部畫面` JSON, MSSQL insert, and verifier acceptance run.
   - 1.0.0 / 2026-04-27: Defined adapter-mode adoption, verification expectations, and legacy pipeline/test removal gates for accounting import pipelines.
 
@@ -13,6 +15,10 @@ Document metadata:
 This plan controls how accounting import pipelines move from the local legacy pipeline executor to `Infrastructure.Seed.DataPipeline` from the `kernal` repository.
 
 The first adoption is adapter mode. Seed becomes the orchestrator, while existing report stages remain the behavior source until every importer has a Seed definition, parity tests, and acceptance evidence.
+
+Operational steps for each importer are defined in `infrastructure-seed-pipeline-migration-sop.md`.
+
+Agent-effectiveness evaluation items are defined in `infrastructure-seed-agent-effectiveness-evaluation.md`. This evaluation measures whether `Infrastructure.Seed`, contract-driven review, typed stage boundaries, analyzer guards, and acceptance evidence reduce agent implementation mistakes.
 
 ## Current Pilot Scope
 
