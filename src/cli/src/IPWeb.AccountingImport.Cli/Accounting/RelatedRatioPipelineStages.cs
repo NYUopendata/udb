@@ -28,7 +28,7 @@ public sealed class RelatedRatioValidateStage : IStage<SourceWorkbook, RelatedRa
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new RelatedRatioValidatedSourceWorkbook(input, RelatedRatioHeaderMapBuilder.Build(input.Headers));
@@ -62,7 +62,7 @@ public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver u
                     new RelatedRatioRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, "CashFlow", RelatedRatioValueParser.ParsePercent(raw.CashFlowPercent, raw.CashFlowMultiplyBy100, raw.SourceRowNumber)),
                 ]);
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -70,7 +70,7 @@ public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver u
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new RelatedRatioBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -104,7 +104,7 @@ public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver u
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);

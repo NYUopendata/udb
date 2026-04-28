@@ -14,7 +14,7 @@ public sealed class PrivateCapitalExpenditureValueParserTests
     [Fact]
     public void Parse_amount_rejects_invalid_value()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             PrivateCapitalExpenditureValueParser.ParseAmount("not-amount", 2, PrivateCapitalExpenditureField.TotalAmount));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidAmount");

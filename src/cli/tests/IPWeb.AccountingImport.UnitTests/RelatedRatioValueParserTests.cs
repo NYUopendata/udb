@@ -20,7 +20,7 @@ public sealed class RelatedRatioValueParserTests
     [Fact]
     public void Parse_percent_rejects_invalid_value()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             RelatedRatioValueParser.ParsePercent("not-percent", multiplyBy100: false, 2));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidPercent");

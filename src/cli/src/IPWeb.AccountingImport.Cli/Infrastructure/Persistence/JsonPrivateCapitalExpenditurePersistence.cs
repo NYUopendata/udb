@@ -17,7 +17,7 @@ public sealed class JsonPrivateCapitalExpenditurePersistence : IPrivateCapitalEx
     {
         if (string.IsNullOrWhiteSpace(request.OutputPath))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingOutputPath", "--output is required when --target json is used.", null, null),
             ]);

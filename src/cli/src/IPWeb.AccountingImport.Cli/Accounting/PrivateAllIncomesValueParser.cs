@@ -27,7 +27,7 @@ public static class PrivateAllIncomesValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, PrivateAllIncomesField.Year.ToString()),
         ]);
@@ -47,7 +47,7 @@ public static class PrivateAllIncomesValueParser
             return amount;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -69,7 +69,7 @@ public static class PrivateAllIncomesValueParser
             return Math.Round(percent, 2, MidpointRounding.AwayFromZero);
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidPercent", $"Invalid percent '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -80,7 +80,7 @@ public static class PrivateAllIncomesValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, PrivateAllIncomesField.UniversityId.ToString()),
             ]);

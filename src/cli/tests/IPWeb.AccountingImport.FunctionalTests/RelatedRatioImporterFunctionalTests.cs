@@ -6,6 +6,16 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class RelatedRatioImporterFunctionalTests
 {
     [Fact]
+    public void Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption()
+    {
+        var constructorParameters = typeof(RelatedRatioImporter)
+            .GetConstructors()
+            .SelectMany(static constructor => constructor.GetParameters());
+
+        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
+    }
+
+    [Fact]
     public void Import_normalized_headers_expands_each_source_row_to_four_ratio_rows()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
@@ -25,6 +35,9 @@ public sealed class RelatedRatioImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(4, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_RELATED_RATIO", persistence.LastWritePlan!.TableName);
         Assert.Equal([0, 1, 2, 3], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["TotalIncome", "Debts", "Quick", "CashFlow"], persistence.LastWritePlan.Rows.Select(static row => row.RatioType));
@@ -73,6 +86,7 @@ public sealed class RelatedRatioImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == RelatedRatioField.CashFlowPercent.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 

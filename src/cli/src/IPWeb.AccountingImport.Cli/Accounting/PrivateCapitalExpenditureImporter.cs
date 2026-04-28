@@ -43,7 +43,7 @@ public sealed class PrivateCapitalExpenditureImporter(
 
             return outcome with { StageTraces = traces.ToArray() };
         }
-        catch (CashFlowsImportException ex)
+        catch (AccountingImportException ex)
         {
             return new PrivateCapitalExpenditureImportOutcome(false, "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE", sourceRowCount, 0, traces, ex.Issues, null);
         }

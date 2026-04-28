@@ -25,7 +25,7 @@ public sealed class LegacyUniversityKeyResolver(
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("UniversityLookupUnavailable", ex.Message, sourceRowNumber, CashFlowsField.UniversityId.ToString()),
             ]);

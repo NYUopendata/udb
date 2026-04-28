@@ -10,14 +10,14 @@ public sealed class OpenXmlWorksheetReader
     {
         if (!File.Exists(request.FilePath))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("FileNotFound", $"File not found: {request.FilePath}", null, null),
             ]);
         }
 
         using var document = SpreadsheetDocument.Open(request.FilePath, false);
-        var workbookPart = document.WorkbookPart ?? throw new CashFlowsImportException(
+        var workbookPart = document.WorkbookPart ?? throw new AccountingImportException(
         [
             new("InvalidWorkbook", "Workbook part is missing.", null, null),
         ]);
@@ -27,7 +27,7 @@ public sealed class OpenXmlWorksheetReader
         var rows = ReadRows(workbookPart, worksheetPart).ToArray();
         if (rows.Length == 0)
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("EmptyWorksheet", $"Worksheet '{sheet.Name}' has no rows.", null, null),
             ]);
@@ -58,14 +58,14 @@ public sealed class OpenXmlWorksheetReader
 
     private static Sheet SelectSheet(WorkbookPart workbookPart, string? sheetName)
     {
-        var workbook = workbookPart.Workbook ?? throw new CashFlowsImportException(
+        var workbook = workbookPart.Workbook ?? throw new AccountingImportException(
         [
             new("InvalidWorkbook", "Workbook metadata is missing.", null, null),
         ]);
         var sheets = workbook.Sheets?.Elements<Sheet>().ToArray() ?? [];
         if (sheets.Length == 0)
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingWorksheet", "Workbook has no worksheets.", null, null),
             ]);
@@ -78,7 +78,7 @@ public sealed class OpenXmlWorksheetReader
 
         return sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value, sheetName, StringComparison.Ordinal))
             ?? sheets.FirstOrDefault(sheet => string.Equals(sheet.Name?.Value?.Trim(), sheetName.Trim(), StringComparison.Ordinal))
-            ?? throw new CashFlowsImportException(
+            ?? throw new AccountingImportException(
             [
                 new("SheetNotFound", $"Worksheet '{sheetName}' was not found.", null, null),
             ]);
@@ -86,7 +86,7 @@ public sealed class OpenXmlWorksheetReader
 
     private static IEnumerable<WorksheetRow> ReadRows(WorkbookPart workbookPart, WorksheetPart worksheetPart)
     {
-        var worksheet = worksheetPart.Worksheet ?? throw new CashFlowsImportException(
+        var worksheet = worksheetPart.Worksheet ?? throw new AccountingImportException(
         [
             new("InvalidWorksheet", "Worksheet metadata is missing.", null, null),
         ]);

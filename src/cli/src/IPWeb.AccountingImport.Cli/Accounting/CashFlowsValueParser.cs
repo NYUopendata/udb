@@ -20,7 +20,7 @@ public static class CashFlowsValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, CashFlowsField.Year.ToString()),
         ]);
@@ -40,7 +40,7 @@ public static class CashFlowsValueParser
             return amount;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -51,7 +51,7 @@ public static class CashFlowsValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, CashFlowsField.UniversityId.ToString()),
             ]);

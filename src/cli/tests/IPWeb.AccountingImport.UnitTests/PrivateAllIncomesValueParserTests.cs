@@ -21,7 +21,7 @@ public sealed class PrivateAllIncomesValueParserTests
     [Fact]
     public void Parse_percent_rejects_invalid_value()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             PrivateAllIncomesValueParser.ParsePercent("not-percent", 2, PrivateAllIncomesField.TotalPercent));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidPercent");

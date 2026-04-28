@@ -14,7 +14,7 @@ public sealed class BalanceOfPaymentsValueParserTests
     [Fact]
     public void Parse_amount_rejects_thousands_separator_to_match_legacy_currency_parse()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             BalanceOfPaymentsValueParser.ParseAmount("1,234.5", 2, BalanceOfPaymentsField.Income));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidAmount");

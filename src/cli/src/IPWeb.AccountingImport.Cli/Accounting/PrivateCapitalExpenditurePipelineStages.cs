@@ -28,7 +28,7 @@ public sealed class PrivateCapitalExpenditureValidateStage : IStage<SourceWorkbo
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new PrivateCapitalExpenditureValidatedSourceWorkbook(input, PrivateCapitalExpenditureHeaderMapBuilder.Build(input.Headers));
@@ -79,7 +79,7 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversity
                         PrivateCapitalExpenditureValueParser.ParseAmount(GetRequired(raw, spec.AmountField), raw.SourceRowNumber, spec.AmountField)));
                 }
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -87,7 +87,7 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversity
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new PrivateCapitalExpenditureBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -119,7 +119,7 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversity
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);
@@ -130,7 +130,7 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversity
 
     private static string GetRequired(PrivateCapitalExpenditureRawRow row, PrivateCapitalExpenditureField field)
         => GetOptional(row, field)
-           ?? throw new CashFlowsImportException(
+           ?? throw new AccountingImportException(
            [
                new("MissingCellValue", $"Missing required value for {field}.", row.SourceRowNumber, field.ToString()),
            ]);

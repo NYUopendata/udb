@@ -19,7 +19,7 @@ public static class FinancialSituationValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, FinancialSituationField.Year.ToString()),
         ]);
@@ -40,7 +40,7 @@ public static class FinancialSituationValueParser
             return decimal.ToInt32(count);
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -51,7 +51,7 @@ public static class FinancialSituationValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, FinancialSituationField.UniversityId.ToString()),
             ]);

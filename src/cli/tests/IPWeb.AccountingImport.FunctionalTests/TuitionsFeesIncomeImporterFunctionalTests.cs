@@ -6,6 +6,16 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class TuitionsFeesIncomeImporterFunctionalTests
 {
     [Fact]
+    public void Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption()
+    {
+        var constructorParameters = typeof(TuitionsFeesIncomeImporter)
+            .GetConstructors()
+            .SelectMany(static constructor => constructor.GetParameters());
+
+        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
+    }
+
+    [Fact]
     public void Import_normalized_headers_creates_tuitions_fees_income_write_plan()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
@@ -27,6 +37,9 @@ public sealed class TuitionsFeesIncomeImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(2, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_TUITIONS_FEES_INCOME", persistence.LastWritePlan!.TableName);
         Assert.Equal("SY", persistence.LastWritePlan.Rows[0].YearType);
         Assert.Equal("ACCOUNTING", persistence.LastWritePlan.Rows[0].DataSource);
@@ -78,6 +91,7 @@ public sealed class TuitionsFeesIncomeImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == TuitionsFeesIncomeField.TotalIncome.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 

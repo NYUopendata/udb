@@ -21,7 +21,7 @@ public sealed class CashFlowsValueParserTests
     [Fact]
     public void ParseAmount_rejects_non_numeric_amounts()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             CashFlowsValueParser.ParseAmount("not-a-number", 2, CashFlowsField.Total));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidAmount" && issue.Field == CashFlowsField.Total.ToString());
@@ -40,7 +40,7 @@ public sealed class CashFlowsValueParserTests
     [Fact]
     public void ParseYear_rejects_non_year_text()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             CashFlowsValueParser.ParseYear("民國一一三年", 2));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidYear" && issue.Field == CashFlowsField.Year.ToString());
@@ -61,7 +61,7 @@ public sealed class CashFlowsValueParserTests
     [Fact]
     public void NormalizeUniversityId_rejects_blank_code()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             CashFlowsValueParser.NormalizeUniversityId(" ", 3));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "MissingUniversityId");

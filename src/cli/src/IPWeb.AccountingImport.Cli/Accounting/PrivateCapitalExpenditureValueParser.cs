@@ -20,7 +20,7 @@ public static class PrivateCapitalExpenditureValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, PrivateCapitalExpenditureField.Year.ToString()),
         ]);
@@ -40,7 +40,7 @@ public static class PrivateCapitalExpenditureValueParser
             return amount;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -51,7 +51,7 @@ public static class PrivateCapitalExpenditureValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, PrivateCapitalExpenditureField.UniversityId.ToString()),
             ]);

@@ -67,7 +67,7 @@ public static class FinancialSituationHeaderMapBuilder
             return (publicMap, FinancialSituationSourceProfile.PrivateCpaAudit);
         }
 
-        throw new CashFlowsImportException(ToMissingHeaderIssues(publicMissing));
+        throw new AccountingImportException(ToMissingHeaderIssues(publicMissing));
     }
 
     private static IReadOnlyDictionary<FinancialSituationField, int> BuildMap(IReadOnlyList<string> headers)

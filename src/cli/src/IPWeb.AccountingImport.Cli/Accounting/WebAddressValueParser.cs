@@ -19,7 +19,7 @@ public static class WebAddressValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, WebAddressField.Year.ToString()),
         ]);
@@ -30,7 +30,7 @@ public static class WebAddressValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, WebAddressField.UniversityId.ToString()),
             ]);
@@ -47,7 +47,7 @@ public static class WebAddressValueParser
             return normalized;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingWebAddress", "Web address is required.", rowNumber, WebAddressField.WebAddress.ToString()),
         ]);

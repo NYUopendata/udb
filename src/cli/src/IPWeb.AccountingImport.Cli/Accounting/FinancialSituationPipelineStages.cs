@@ -29,7 +29,7 @@ public sealed class FinancialSituationValidateStage : IStage<SourceWorkbook, Fin
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         var (headerMap, sourceProfile) = FinancialSituationHeaderMapBuilder.Build(input.Headers);
@@ -131,7 +131,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
                         comment));
                 }
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -139,7 +139,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new FinancialSituationBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -252,7 +252,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
                         comment));
                 }
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -260,7 +260,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new FinancialSituationBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -295,7 +295,7 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);

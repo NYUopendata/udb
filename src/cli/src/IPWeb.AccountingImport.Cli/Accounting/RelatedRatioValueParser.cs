@@ -21,7 +21,7 @@ public static class RelatedRatioValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, RelatedRatioField.Year.ToString()),
         ]);
@@ -43,7 +43,7 @@ public static class RelatedRatioValueParser
             return Math.Round(multiplyBy100 ? percent * 100 : percent, 2, MidpointRounding.AwayFromZero);
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidPercent", $"Invalid percent '{rawValue}'.", rowNumber, null),
         ]);
@@ -54,7 +54,7 @@ public static class RelatedRatioValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, RelatedRatioField.UniversityId.ToString()),
             ]);

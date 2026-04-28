@@ -97,7 +97,7 @@ public sealed class HeaderMapBuilderTests
     [Fact]
     public void Build_reports_missing_required_header()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             HeaderMapBuilder.Build(["年度", "學校代碼", "學校可用資金"]));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "MissingRequiredHeader");

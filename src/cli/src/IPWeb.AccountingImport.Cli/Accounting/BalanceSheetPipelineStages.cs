@@ -28,7 +28,7 @@ public sealed class BalanceSheetValidateStage : IStage<SourceWorkbook, BalanceSh
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new BalanceSheetValidatedSourceWorkbook(input, BalanceSheetHeaderMapBuilder.Build(input.Headers));
@@ -66,7 +66,7 @@ public sealed class BalanceSheetApplyBusinessRulesStage(IUniversityKeyResolver u
                     BalanceSheetValueParser.ParseAmount(raw.Assets, raw.SourceRowNumber, BalanceSheetField.Assets),
                     BalanceSheetValueParser.ParsePercent(raw.BalancePercent, raw.BalancePercentMultiplyBy100, raw.SourceRowNumber)));
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -74,7 +74,7 @@ public sealed class BalanceSheetApplyBusinessRulesStage(IUniversityKeyResolver u
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new BalanceSheetBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -104,7 +104,7 @@ public sealed class BalanceSheetApplyBusinessRulesStage(IUniversityKeyResolver u
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);

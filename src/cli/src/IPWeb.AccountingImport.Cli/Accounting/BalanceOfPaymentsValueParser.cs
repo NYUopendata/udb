@@ -15,7 +15,7 @@ public static partial class BalanceOfPaymentsValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, BalanceOfPaymentsField.Year.ToString()),
         ]);
@@ -30,7 +30,7 @@ public static partial class BalanceOfPaymentsValueParser
             return amount;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -41,7 +41,7 @@ public static partial class BalanceOfPaymentsValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, BalanceOfPaymentsField.UniversityId.ToString()),
             ]);

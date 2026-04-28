@@ -63,7 +63,7 @@ public static class PrivateCapitalExpenditureHeaderMapBuilder
 
         if (missing.Length > 0)
         {
-            throw new CashFlowsImportException(missing);
+            throw new AccountingImportException(missing);
         }
 
         return map;

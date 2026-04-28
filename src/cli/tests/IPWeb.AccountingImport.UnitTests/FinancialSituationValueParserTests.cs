@@ -15,7 +15,7 @@ public sealed class FinancialSituationValueParserTests
     [Fact]
     public void Parse_count_rejects_invalid_value()
     {
-        var exception = Assert.Throws<CashFlowsImportException>(() =>
+        var exception = Assert.Throws<AccountingImportException>(() =>
             FinancialSituationValueParser.ParseCount("not-count", 2, FinancialSituationField.ImproveCount));
 
         Assert.Contains(exception.Issues, issue => issue.Code == "InvalidCount");

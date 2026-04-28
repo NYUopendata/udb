@@ -43,7 +43,7 @@ public sealed class WebAddressImporter(
 
             return outcome with { StageTraces = traces.ToArray() };
         }
-        catch (CashFlowsImportException ex)
+        catch (AccountingImportException ex)
         {
             return new WebAddressImportOutcome(false, "ACCOUNTING_WEB_ADDRESS", sourceRowCount, 0, traces, ex.Issues, null);
         }

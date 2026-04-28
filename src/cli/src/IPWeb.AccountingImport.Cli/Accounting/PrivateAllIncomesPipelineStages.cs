@@ -28,7 +28,7 @@ public sealed class PrivateAllIncomesValidateStage : IStage<SourceWorkbook, Priv
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new PrivateAllIncomesValidatedSourceWorkbook(input, PrivateAllIncomesHeaderMapBuilder.Build(input.Headers));
@@ -81,7 +81,7 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResol
                         PrivateAllIncomesValueParser.ParsePercent(GetRequired(raw, spec.PercentField), raw.SourceRowNumber, spec.PercentField)));
                 }
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -89,7 +89,7 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResol
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new PrivateAllIncomesBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -130,7 +130,7 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResol
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);
@@ -141,7 +141,7 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResol
 
     private static string GetRequired(PrivateAllIncomesRawRow row, PrivateAllIncomesField field)
         => GetOptional(row, field)
-           ?? throw new CashFlowsImportException(
+           ?? throw new AccountingImportException(
            [
                new("MissingCellValue", $"Missing required value for {field}.", row.SourceRowNumber, field.ToString()),
            ]);

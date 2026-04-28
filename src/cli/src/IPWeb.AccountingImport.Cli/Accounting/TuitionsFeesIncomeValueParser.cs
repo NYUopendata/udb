@@ -24,7 +24,7 @@ public static class TuitionsFeesIncomeValueParser
             return year;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, TuitionsFeesIncomeField.Year.ToString()),
         ]);
@@ -44,7 +44,7 @@ public static class TuitionsFeesIncomeValueParser
             return amount;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
         ]);
@@ -64,7 +64,7 @@ public static class TuitionsFeesIncomeValueParser
             return Math.Round(multiplyBy100 ? percent * 100 : percent, 2, MidpointRounding.AwayFromZero);
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("InvalidPercent", $"Invalid percent '{rawValue}'.", rowNumber, TuitionsFeesIncomeField.IncomePercent.ToString()),
         ]);
@@ -75,7 +75,7 @@ public static class TuitionsFeesIncomeValueParser
         var normalized = rawValue.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            throw new CashFlowsImportException(
+            throw new AccountingImportException(
             [
                 new("MissingUniversityId", "University id is required.", rowNumber, TuitionsFeesIncomeField.UniversityId.ToString()),
             ]);

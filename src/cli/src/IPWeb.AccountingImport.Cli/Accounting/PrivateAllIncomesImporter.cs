@@ -43,7 +43,7 @@ public sealed class PrivateAllIncomesImporter(
 
             return outcome with { StageTraces = traces.ToArray() };
         }
-        catch (CashFlowsImportException ex)
+        catch (AccountingImportException ex)
         {
             return new PrivateAllIncomesImportOutcome(false, "ACCOUNTING_PRIVATE_ALL_INCOMES", sourceRowCount, 0, traces, ex.Issues, null);
         }

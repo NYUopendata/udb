@@ -28,7 +28,7 @@ public sealed class BalanceOfPaymentsValidateStage : IStage<SourceWorkbook, Bala
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new BalanceOfPaymentsValidatedSourceWorkbook(input, BalanceOfPaymentsHeaderMapBuilder.Build(input.Headers));
@@ -65,7 +65,7 @@ public sealed class BalanceOfPaymentsApplyBusinessRulesStage(IUniversityKeyResol
                     BalanceOfPaymentsValueParser.ParseAmount(raw.SurplusOrDeficit, raw.SourceRowNumber, BalanceOfPaymentsField.SurplusOrDeficit),
                     BalanceOfPaymentsValueParser.ParseAmount(raw.AccumulatedProfitAndLoss, raw.SourceRowNumber, BalanceOfPaymentsField.AccumulatedProfitAndLoss)));
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -73,7 +73,7 @@ public sealed class BalanceOfPaymentsApplyBusinessRulesStage(IUniversityKeyResol
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new BalanceOfPaymentsBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -102,7 +102,7 @@ public sealed class BalanceOfPaymentsApplyBusinessRulesStage(IUniversityKeyResol
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);

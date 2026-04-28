@@ -6,6 +6,16 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class BalanceSheetImporterFunctionalTests
 {
     [Fact]
+    public void Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption()
+    {
+        var constructorParameters = typeof(BalanceSheetImporter)
+            .GetConstructors()
+            .SelectMany(static constructor => constructor.GetParameters());
+
+        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
+    }
+
+    [Fact]
     public void Import_normalized_headers_creates_balance_sheet_write_plan()
     {
         var path = TestWorkbookFactory.CreateWorkbook(
@@ -27,6 +37,9 @@ public sealed class BalanceSheetImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(2, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.Equal("ACCOUNTING_BALANCE_SHEET", persistence.LastWritePlan!.TableName);
         Assert.Equal("SY", persistence.LastWritePlan.Rows[0].YearType);
         Assert.Equal("ACCOUNTING", persistence.LastWritePlan.Rows[0].DataSource);
@@ -78,6 +91,8 @@ public sealed class BalanceSheetImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == BalanceSheetField.Assets.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
     private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver

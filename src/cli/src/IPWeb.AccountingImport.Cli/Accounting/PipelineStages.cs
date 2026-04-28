@@ -28,7 +28,7 @@ public sealed class ValidateStage : IStage<SourceWorkbook, ValidatedSourceWorkbo
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new ValidatedSourceWorkbook(input, HeaderMapBuilder.Build(input.Headers));
@@ -71,7 +71,7 @@ public sealed class ApplyBusinessRulesStage(IUniversityKeyResolver universityKey
                     CashFlowsValueParser.ParseAmount(raw.RemittanceSpread, raw.SourceRowNumber, CashFlowsField.RemittanceSpread),
                     CashFlowsValueParser.ParseAmount(raw.Total, raw.SourceRowNumber, CashFlowsField.Total)));
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -79,7 +79,7 @@ public sealed class ApplyBusinessRulesStage(IUniversityKeyResolver universityKey
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new BusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -108,7 +108,7 @@ public sealed class ApplyBusinessRulesStage(IUniversityKeyResolver universityKey
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);

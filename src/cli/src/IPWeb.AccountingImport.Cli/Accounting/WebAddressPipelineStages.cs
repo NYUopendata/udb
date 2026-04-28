@@ -28,7 +28,7 @@ public sealed class WebAddressValidateStage : IStage<SourceWorkbook, WebAddressV
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new WebAddressValidatedSourceWorkbook(input, WebAddressHeaderMapBuilder.Build(input.Headers));
@@ -61,7 +61,7 @@ public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver uni
                     raw.UniversityName,
                     WebAddressValueParser.NormalizeWebAddress(raw.WebAddress, raw.SourceRowNumber)));
             }
-            catch (CashFlowsImportException ex)
+            catch (AccountingImportException ex)
             {
                 issues.AddRange(ex.Issues);
             }
@@ -69,7 +69,7 @@ public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver uni
 
         if (issues.Count > 0)
         {
-            throw new CashFlowsImportException(issues);
+            throw new AccountingImportException(issues);
         }
 
         return new WebAddressBusinessRulesResult(rows, universityKeyResolver.Mode);
@@ -95,7 +95,7 @@ public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver uni
             return value;
         }
 
-        throw new CashFlowsImportException(
+        throw new AccountingImportException(
         [
             new("MissingCellValue", $"Missing required value for {field}.", row.RowNumber, field.ToString()),
         ]);
