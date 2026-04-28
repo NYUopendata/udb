@@ -1,12 +1,19 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_ALL_INCOMES
 
 Document metadata:
-- Version: 1.0.0
-- Status: approved
-- Last updated: 2026-04-24
+- Version: 1.1.0
+- Status: implemented
+- Last updated: 2026-04-28
 - Contract binding: `../accounting-private-all-incomes.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-6`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-6` CLI import narrative.
+
+## Version 1.1.0
+
+This amendment moves W3 `財2-6` orchestration to `Infrastructure.Seed.DataPipeline` adapter mode through the shared accounting Seed support helper. Existing report stages remain the behavior source for header validation, one-source-row to eight-income-row expansion, amount and percent parsing, write-plan shaping, persistence, and public CLI outcome projection.
+
+Seed owns the canonical stage order and halt-on-failure behavior. Public `StageTrace` remains legacy-compatible and lists only successful stages until the CLI runtime contract explicitly exposes Seed internal `NotRun` state.
 
 ## Version 1.0.0
 
@@ -22,6 +29,16 @@ This contract covers W3 `財2-6`, the private-school all-incomes report. The CLI
 ## Preprocessing Bindings
 
 The upstream normalization contract produces a single-header workbook with year, school code, and eight income amount/percent pairs. Source workbook immutability and checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
+
+## Pipeline Bindings
+
+- Runtime mode: `Infrastructure.Seed.DataPipeline` adapter mode.
+- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Public CLI `StageTrace` remains the successful-stage compatibility projection.
+- Seed internal trace remains the authority for skipped/not-run stage status until the CLI contract explicitly changes.
+- Validation failures must halt before write stages.
+- `PrivateAllIncomesImporter` must not accept the local legacy `TrackedPipelineExecutor`.
 
 ## Persistence Bindings
 

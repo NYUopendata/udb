@@ -1,10 +1,13 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.34.0
+- Version: 1.37.0
 - Status: implemented
 - Last updated: 2026-04-28
 - Changelog:
+  - 1.37.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-all-incomes import`.
+  - 1.36.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-capital-expenditure import`.
+  - 1.35.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-current-expenditure import`.
   - 1.34.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `cash-flows import`.
   - 1.33.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `tuitions-fees-income import`.
   - 1.32.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `balance-sheet import`.
@@ -68,6 +71,14 @@ Change type: initial contract baseline.
 
 ## accounting.private_all_incomes.import
 
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-6`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-all-incomes.md`.
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -90,6 +101,14 @@ Change type: initial contract baseline.
 
 ## accounting.private_current_expenditure.import
 
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-7`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -111,6 +130,14 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-current-expenditure-persistence.md`.
 
 ## accounting.private_capital_expenditure.import
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-8`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
 
 ### 1.0.0 - 2026-04-24
 

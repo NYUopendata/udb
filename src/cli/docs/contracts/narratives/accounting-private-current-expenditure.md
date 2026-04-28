@@ -1,12 +1,19 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-28
 - Contract binding: `../accounting-private-current-expenditure.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-7`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-7` CLI import narrative.
+
+## Version 1.1.0
+
+This amendment moves `private-current-expenditure import` orchestration to `Infrastructure.Seed.DataPipeline` in adapter mode. The existing private-current-expenditure stages remain the behavior source for header validation, one-source-row to ten-expenditure-row expansion, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome projection.
+
+Seed owns the canonical stage order and halt-on-failure behavior. Public `StageTrace` remains legacy-compatible and lists only successful stages until the CLI runtime contract explicitly exposes Seed internal `NotRun` state.
 
 ## Version 1.0.0
 
@@ -22,6 +29,15 @@ This contract covers W3 `財2-7`, the private-school current-expenditure report.
 ## Preprocessing Bindings
 
 The upstream normalization contract produces a single-header workbook with year, school code, and ten expenditure amount/percent pairs. Source workbook immutability and checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
+
+## Pipeline Bindings
+
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
+- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing required header halt before write stages.
 
 ## Persistence Bindings
 

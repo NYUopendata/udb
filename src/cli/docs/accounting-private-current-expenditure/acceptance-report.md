@@ -1,10 +1,11 @@
 # ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE Acceptance Report
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.1.0 / 2026-04-28: Captured W3 `財2-7` Seed adapter JSON, MSSQL, verifier, and cleanup evidence.
   - 1.0.0 / 2026-04-24: Captured red-first, green tests, normalized-workbook MSSQL acceptance, source-to-database verification, and cleanup evidence for W3 `財2-7`.
 
 ## Process Evidence
@@ -137,3 +138,72 @@ Cleanup:
 - Report-specific JSON and MSSQL persistence providers.
 - Exact `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE` persistence data model and DataTable builder including `RPT_SEQ`.
 - Python normalized-workbook-to-MSSQL acceptance verifier with row, expanded-row, numeric-sum, and sequence checks.
+
+## Seed Adapter Acceptance - 2026-04-28
+
+Scope:
+- W3 `財2-7` `private-current-expenditure import`.
+- Runtime mode: `Infrastructure.Seed.DataPipeline` adapter mode.
+- Shared support: `AccountingSeedPipelineSupport`.
+
+Red-first evidence:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCurrentExpenditureImporterFunctionalTests
+dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Migrated_importers_do_not_depend_on_legacy_pipeline_executor
+```
+
+Expected failures before implementation:
+- `PrivateCurrentExpenditureImporter` still accepted `TrackedPipelineExecutor`.
+- `PrivateCurrentExpenditureSeedPipeline` did not exist.
+
+Green evidence:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCurrentExpenditureImporterFunctionalTests
+dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj
+```
+
+Result:
+- `PrivateCurrentExpenditureImporterFunctionalTests`: 3 passed.
+- Architecture tests: 6 passed.
+
+Normalized workbook:
+
+```text
+/tmp/ipweb-private-current-expenditure-seed-acceptance-1777366497/私立學校-會計處-私立學校各項經常支出情形-財2-7-accounting-private-current-expenditure-4bd9e42b736c.normalized.xlsx
+```
+
+Normalization evidence:
+- source sheet: `財2-7`.
+- data rows: 102.
+- data checksum: `4bd9e42b736c6a636096e22999415ad8a7a72c5d5a85635c213d9610b37c3f17`.
+
+JSON acceptance:
+- success: true.
+- sourceRowCount: 102.
+- preparedRowCount: 1020.
+- stage trace: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- database side effects: false.
+
+MSSQL acceptance:
+- success: true.
+- committedRowCount: 1020.
+- database side effects: true.
+
+Verifier result:
+- schema: `ipweb.accounting.private-current-expenditure.mssql-acceptance.v1`.
+- success: true.
+- sourceRowCount: 102.
+- expandedRowCount: 1020.
+- databaseRowCount: 1020.
+- actualSeqRptNowValue: 1020.
+- mismatches: none.
+- numeric sums matched:
+  - `RPT_SEQ`: source `519690`, database `519690`.
+  - `NT`: source `236421442`, database `236421442`.
+  - `EXPENDITURE_PERCENT`: source `20399.98`, database `20399.98`.
+
+Cleanup:
+- Re-ran `docker/accounting-import-mssql/run.sh`.
+- `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.

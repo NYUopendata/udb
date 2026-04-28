@@ -1,10 +1,11 @@
 # ACCOUNTING_PRIVATE_ALL_INCOMES Test Plan
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.2.0 / 2026-04-28: Added Seed adapter-mode boundary, stage trace, and fail-stop scenarios for W3 `財2-6`.
   - 1.1.0 / 2026-04-24: Marked test plan implemented after red-first, green tests, normalized-workbook MSSQL acceptance, and cleanup evidence.
   - 1.0.0 / 2026-04-24: Established GWT and AAA cases for W3 `財2-6` migration.
 
@@ -16,6 +17,9 @@ Document metadata:
 - Given a report missing school code, year, or a required amount/percent column, when the report is imported, then it is rejected before writeable rows are produced.
 - Given accepted expanded rows are committed to the report table, when keys are assigned, then each expanded row receives the legacy report key shape and ordered `RPT_SEQ`.
 - Given a normalized workbook has been committed to the report table, when final acceptance runs, then every compared expanded table value and every numeric column total matches the source-derived business data.
+- Given `private-all-incomes import` is migrated to Seed adapter mode, when the importer is inspected, then it does not accept the local legacy `TrackedPipelineExecutor`.
+- Given `private-all-incomes import` runs through Seed adapter mode, when all stages succeed, then the public CLI `StageTrace` remains the existing seven-stage order.
+- Given a `財2-6` workbook is missing a required amount or percent header, when Seed adapter validation fails, then public traces stop after `ReadSource` and no write stage runs.
 
 ## AAA Test Cases
 
@@ -26,6 +30,9 @@ Document metadata:
 - Arrange amount and percent cells with normalized numeric values; Act import; Assert stored values preserve worksheet business values.
 - Arrange a report-key sequence with a known starting point; Act assign report keys; Assert the first assigned key matches the legacy key format.
 - Arrange source data and committed table rows for `財2-6`; Act final acceptance; Assert source row count, expanded row count, row values, numeric totals, and sequence position match.
+- Arrange the private-all-incomes importer after Seed adoption; Act inspect its public constructor boundary; Assert it does not accept `TrackedPipelineExecutor`.
+- Arrange a valid normalized `財2-6` workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
+- Arrange a `財2-6` workbook missing `合計%`; Act import with the Seed adapter; Assert `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
 
 ## Technical Guards
 
@@ -34,3 +41,5 @@ Document metadata:
 - JSON artifact schema id must be stable.
 - MSSQL persistence must allocate keys and bulk insert inside one context transaction.
 - Architecture tests must keep accounting pipeline code independent from infrastructure adapters.
+- `MigratedImporterBoundaryTests` must include `PrivateAllIncomesImporter -> PrivateAllIncomesSeedPipeline` until all importers migrate.
+- `AccountingSeedSupportBoundaryTests` must keep the shared helper free of `PrivateAllIncomes` report-specific references.
