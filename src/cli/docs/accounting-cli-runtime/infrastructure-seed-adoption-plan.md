@@ -1,10 +1,13 @@
 # Infrastructure.Seed Pipeline Adoption Plan
 
 Document metadata:
-- Version: 1.6.5
+- Version: 1.6.8
 - Status: active
 - Last updated: 2026-04-28
 - Changelog:
+  - 1.6.8 / 2026-04-28: Added W3 `財2-6` private-all-incomes as the ninth completed Seed adapter-mode importer.
+  - 1.6.7 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure as the eighth completed Seed adapter-mode importer.
+  - 1.6.6 / 2026-04-28: Added W3 `財2-7` private-current-expenditure as the seventh completed Seed adapter-mode importer.
   - 1.6.5 / 2026-04-28: Added W1 `財2-1` cash-flow as the sixth completed Seed adapter-mode importer and renamed the shared import exception to avoid cash-flow-specific helper coupling.
   - 1.6.4 / 2026-04-28: Added W1 `財2-2` tuition-fees-income as the fifth completed Seed adapter-mode importer using the shared accounting Seed support helper.
   - 1.6.3 / 2026-04-28: Added W1 `財2-3` balance-sheet as the fourth completed Seed adapter-mode importer using the shared accounting Seed support helper.
@@ -42,6 +45,12 @@ Agent-effectiveness evaluation items are defined in `infrastructure-seed-agent-e
 - Covered source profile: private `財2-2`.
 - Sixth consumer: `accounting.cash_flows_statement.import`.
 - Covered source profile: private `財2-1`.
+- Seventh consumer: `accounting.private_current_expenditure.import`.
+- Covered source profile: private `財2-7`.
+- Eighth consumer: `accounting.private_capital_expenditure.import`.
+- Covered source profile: private `財2-8`.
+- Ninth consumer: `accounting.private_all_incomes.import`.
+- Covered source profile: private `財2-6`.
 - Runtime dependency: `Infrastructure.Seed` 3.2.0.
 - Package source: repository-local `src/cli/packages`, declared by `src/cli/NuGet.config`.
 - Public compatibility surface: existing CLI outcome and `StageTrace` projection.
@@ -52,6 +61,9 @@ Agent-effectiveness evaluation items are defined in `infrastructure-seed-agent-e
 - Balance-sheet acceptance status: current W1 `財2-3` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 - Tuition-fees-income acceptance status: current W1 `財2-2` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 - Cash-flow acceptance status: current W1 `財2-1` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
+- Private-current-expenditure acceptance status: current W3 `財2-7` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
+- Private-capital-expenditure acceptance status: current W3 `財2-8` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
+- Private-all-incomes acceptance status: current W3 `財2-6` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 
 ## Adapter Contract
 
@@ -109,9 +121,9 @@ Do not delete a legacy test because it is old. Delete it only when there is a re
 
 ## Next Adoption Steps
 
-1. Keep `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, and `cash-flows import` in adapter mode.
-2. Use `AccountingSeedPipelineSupport` for the seventh importer instead of creating another report-specific Seed context, stage adapter, or error mapper.
+1. Keep `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, `cash-flows import`, `private-current-expenditure import`, `private-capital-expenditure import`, and `private-all-incomes import` in adapter mode.
+2. Use `AccountingSeedPipelineSupport` for the next importer instead of creating another report-specific Seed context, stage adapter, or error mapper.
 3. Keep report-specific Seed definitions, prepare/commit/project input wrappers, and outcome construction in each importer until a stronger shared abstraction is justified.
 4. Carry forward the finding that verifier source path must match the actual imported normalized file when fields are inferred from file name.
 5. Keep `MigratedImporterBoundaryTests` updated for every importer that is migrated during adapter mode.
-6. Retire the legacy executor and delete the transition boundary test only after all importers have moved, not after these six pilots.
+6. Retire the legacy executor and delete the transition boundary test only after all importers have moved, not after these nine pilots.

@@ -1,12 +1,13 @@
 # Infrastructure.Seed Pipeline Migration SOP
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.1.1
 - Status: active
 - Last updated: 2026-04-28
 - Owner: Accounting CLI migration
 - Scope: Accounting import pipeline migration from local legacy executor to `Infrastructure.Seed.DataPipeline`.
 - Changelog:
+  - 1.1.1 / 2026-04-28: Updated current pilot status after the ninth Seed adapter importer completed.
   - 1.1.0 / 2026-04-28: Added the mandatory agent-effectiveness evaluation step after each importer acceptance.
   - 1.0.0 / 2026-04-27: Established the standard operating procedure for adapter-mode migration, acceptance, and legacy removal gates.
 
@@ -354,9 +355,9 @@ After all gates pass, remove:
 
 As of 2026-04-28:
 
-- Pilot importer: `financial-situation import`.
-- Status: Seed adapter-mode completed.
-- Real workbook acceptance: W4 `財2-9/114年全部畫面` passed JSON, MSSQL insert, and verifier.
-- Agent-effectiveness evaluation: initial W4 財2-9 evaluation recorded in `infrastructure-seed-agent-effectiveness-evaluation.md`.
+- Current migrated importers: `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, `cash-flows import`, `private-current-expenditure import`, `private-capital-expenditure import`, and `private-all-incomes import`.
+- Status: Seed adapter-mode completed for the nine listed importers.
+- Real workbook acceptance: W4 `財2-9/114年全部畫面`, W2 `財1-5`, W3 `財2-10`, W1 `財2-3`, W1 `財2-2`, W1 `財2-1`, W3 `財2-7`, W3 `財2-8`, and W3 `財2-6` passed JSON, MSSQL insert, and verifier.
+- Agent-effectiveness evaluation: recorded per migrated importer in `infrastructure-seed-agent-effectiveness-evaluation.md`.
 - Legacy runtime status: not removed.
-- Next migration: select a second low-risk importer and repeat this SOP from Step 1.
+- Next migration: select the next remaining importer and repeat this SOP from Step 1.

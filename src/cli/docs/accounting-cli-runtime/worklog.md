@@ -1,10 +1,13 @@
 # Accounting CLI Runtime Worklog
 
 Document metadata:
-- Version: 1.8.0
+- Version: 1.11.0
 - Status: implemented
 - Last updated: 2026-04-28
 - Changelog:
+  - 1.11.0 / 2026-04-28: Added W3 `財2-6` private-all-incomes Seed adapter migration and acceptance evidence.
+  - 1.10.0 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure Seed adapter migration and acceptance evidence.
+  - 1.9.0 / 2026-04-28: Added W3 `財2-7` private-current-expenditure Seed adapter migration and acceptance evidence.
   - 1.8.0 / 2026-04-28: Added W1 `財2-1` cash-flow Seed adapter migration and acceptance evidence.
   - 1.7.0 / 2026-04-28: Added W1 `財2-2` tuition-fees-income Seed adapter migration and acceptance evidence.
   - 1.6.0 / 2026-04-28: Added W1 `財2-3` balance-sheet Seed adapter migration and acceptance evidence.
@@ -239,4 +242,99 @@ The CLI resolves `Infrastructure.Seed` by `PackageReference` from `src/cli/packa
 - Real W1 `財2-1` JSON import: `success = true`, `sourceRowCount = 102`, `preparedRowCount = 102`, stage trace completed all seven public stages, database side effects false.
 - Real W1 `財2-1` MSSQL insert: `success = true`, `committedRowCount = 102`, database side effects true.
 - `verify_cash_flows_mssql_acceptance.py`: `success = true`, `databaseRowCount = 102`, `actualSeqRptNowValue = 102`, numeric sums matched for `AVAILABLE_FUNDS = 125279753`, `BUSINESS = 3630613`, `INVESTMENT = -9268768`, `FINANCING = -1376470`, `REMITTANCE_SPREAD = -10013`, and `TOTAL = -7024638`.
+- Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.
+
+## Session - 2026-04-28 Private Current Expenditure
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Migrate W3 `財2-7` `private-current-expenditure import` as the seventh Seed adapter-mode importer and the first post-cash-flow row-expansion importer.
+
+## Work Completed - 2026-04-28 Private Current Expenditure
+
+- Added `PrivateCurrentExpenditureSeedPipeline` using `Infrastructure.Seed.DataPipeline`.
+- Updated `PrivateCurrentExpenditureImporter` so it no longer accepts the local `TrackedPipelineExecutor`.
+- Reused `AccountingSeedPipelineSupport` for context, stage trace recording, legacy exception mapping, and Seed error mapping.
+- Preserved existing private-current-expenditure stages as the behavior source for header validation, ten-row expansion, amount and percent parsing, write-plan shaping, persistence, and public CLI outcome projection.
+- Added red-first constructor boundary coverage.
+- Updated `MigratedImporterBoundaryTests` with `PrivateCurrentExpenditureImporter -> PrivateCurrentExpenditureSeedPipeline`.
+- Updated `AccountingSeedSupportBoundaryTests` so the shared helper remains report-neutral after adding private-current-expenditure.
+- Added `accounting.private_current_expenditure.import` 1.1.0 contract/narrative/changelog amendments.
+- Added three-round PO/System Architecture/QA contract review and three-round Existing/Exploratory/QA gate artifacts for private-current-expenditure.
+- Updated the Seed adoption plan, runtime test plan, handoff, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-28 Private Current Expenditure
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCurrentExpenditureImporterFunctionalTests` failed before implementation because `PrivateCurrentExpenditureImporter` still accepted `TrackedPipelineExecutor`.
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Migrated_importers_do_not_depend_on_legacy_pipeline_executor` failed before implementation because `PrivateCurrentExpenditureSeedPipeline` did not exist.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCurrentExpenditureImporterFunctionalTests`: 3 passed.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 6 passed.
+- Green: `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 7 passed, functional 51 passed, architecture 6 passed, integration 4 passed, unit 107 passed.
+- Real W3 `財2-7` normalization: success true, 102 source rows, checksum `4bd9e42b736c6a636096e22999415ad8a7a72c5d5a85635c213d9610b37c3f17`.
+- Real W3 `財2-7` JSON import: `success = true`, `sourceRowCount = 102`, `preparedRowCount = 1020`, stage trace completed all seven public stages, database side effects false.
+- Real W3 `財2-7` MSSQL insert: `success = true`, `committedRowCount = 1020`, database side effects true.
+- `verify_private_current_expenditure_mssql_acceptance.py`: `success = true`, `databaseRowCount = 1020`, `expandedRowCount = 1020`, `actualSeqRptNowValue = 1020`, numeric sums matched for `RPT_SEQ = 519690`, `NT = 236421442`, and `EXPENDITURE_PERCENT = 20399.98`.
+- Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.
+
+## Session - 2026-04-28 Private Capital Expenditure
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Migrate W3 `財2-8` `private-capital-expenditure import` as the eighth Seed adapter-mode importer and the second post-cash-flow row-expansion importer.
+
+## Work Completed - 2026-04-28 Private Capital Expenditure
+
+- Added `PrivateCapitalExpenditureSeedPipeline` using `Infrastructure.Seed.DataPipeline`.
+- Updated `PrivateCapitalExpenditureImporter` so it no longer accepts the local `TrackedPipelineExecutor`.
+- Reused `AccountingSeedPipelineSupport` for context, stage trace recording, legacy exception mapping, and Seed error mapping.
+- Preserved existing private-capital-expenditure stages as the behavior source for header validation, seven-row expansion, amount parsing, write-plan shaping, persistence, and public CLI outcome projection.
+- Added red-first constructor boundary coverage plus success/failure public stage trace assertions.
+- Updated `MigratedImporterBoundaryTests` with `PrivateCapitalExpenditureImporter -> PrivateCapitalExpenditureSeedPipeline`.
+- Updated `AccountingSeedSupportBoundaryTests` so the shared helper remains report-neutral after adding private-capital-expenditure.
+- Added `accounting.private_capital_expenditure.import` 1.1.0 contract/narrative/changelog amendments.
+- Added three-round PO/System Architecture/QA contract review and three-round Existing/Exploratory/QA gate artifacts for private-capital-expenditure.
+- Updated the Seed adoption plan, runtime test plan, handoff, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-28 Private Capital Expenditure
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCapitalExpenditureImporterFunctionalTests` failed before implementation because `PrivateCapitalExpenditureImporter` still accepted `TrackedPipelineExecutor`.
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Migrated_importers_do_not_depend_on_legacy_pipeline_executor` failed before implementation because `PrivateCapitalExpenditureSeedPipeline` did not exist.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateCapitalExpenditureImporterFunctionalTests`: 3 passed.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 6 passed.
+- Green: `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 7 passed, functional 52 passed, architecture 6 passed, integration 4 passed, unit 107 passed.
+- Real W3 `財2-8` normalization: success true, 102 source rows, checksum `5d28e9ffb9d25e7d199f0c18a6a19b717979794fda33ad736a9dd4cff335b4a1`.
+- Real W3 `財2-8` JSON import: `success = true`, `sourceRowCount = 102`, `preparedRowCount = 714`, stage trace completed all seven public stages, database side effects false.
+- Real W3 `財2-8` MSSQL insert: `success = true`, `committedRowCount = 714`, database side effects true.
+- `verify_private_capital_expenditure_mssql_acceptance.py`: `success = true`, `databaseRowCount = 714`, `expandedRowCount = 714`, `actualSeqRptNowValue = 714`, numeric sums matched for `RPT_SEQ = 254541` and `NT = 27053746`.
+- Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.
+
+## Session - 2026-04-28 Private All Incomes
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Migrate W3 `財2-6` `private-all-incomes import` as the ninth Seed adapter-mode importer and the third post-cash-flow row-expansion importer.
+
+## Work Completed - 2026-04-28 Private All Incomes
+
+- Added `PrivateAllIncomesSeedPipeline` using `Infrastructure.Seed.DataPipeline`.
+- Updated `PrivateAllIncomesImporter` so it no longer accepts the local `TrackedPipelineExecutor`.
+- Reused `AccountingSeedPipelineSupport` for context, stage trace recording, legacy exception mapping, and Seed error mapping.
+- Preserved existing private-all-incomes stages as the behavior source for header validation, eight-row expansion, amount and percent parsing, write-plan shaping, persistence, and public CLI outcome projection.
+- Added red-first constructor boundary coverage plus success/failure public stage trace assertions.
+- Updated `MigratedImporterBoundaryTests` with `PrivateAllIncomesImporter -> PrivateAllIncomesSeedPipeline`.
+- Updated `AccountingSeedSupportBoundaryTests` so the shared helper remains report-neutral after adding private-all-incomes.
+- Added `accounting.private_all_incomes.import` 1.1.0 contract/narrative/changelog amendments.
+- Added three-round PO/System Architecture/QA contract review and three-round Existing/Exploratory/QA gate artifacts for private-all-incomes.
+- Updated the Seed adoption plan, runtime test plan, handoff, SOP status, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-28 Private All Incomes
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateAllIncomesImporterFunctionalTests` failed before implementation because `PrivateAllIncomesImporter` still accepted `TrackedPipelineExecutor`.
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Migrated_importers_do_not_depend_on_legacy_pipeline_executor` failed before implementation because `PrivateAllIncomesSeedPipeline` did not exist.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter PrivateAllIncomesImporterFunctionalTests`: 3 passed.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 6 passed.
+- Green: `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 7 passed, functional 53 passed, architecture 6 passed, integration 4 passed, unit 107 passed.
+- Python verifier compile: `python3 -m py_compile src/cli/tools/verify_private_all_incomes_mssql_acceptance.py src/cli/tools/normalize_accounting_excel.py`: passed.
+- Real W3 `財2-6` normalization: success true, 102 source rows, checksum `4ae04a6ec1165045a6ed3ea1ae9d27e9f8f9fcd68e08370f9a81b92094019338`.
+- Normalized workbook: `/tmp/ipweb-private-all-incomes-seed-acceptance-YOMyqo/私立學校-會計處-私立學校各項收入情形-財2-6-accounting-private-all-incomes-4ae04a6ec116.normalized.xlsx`.
+- Real W3 `財2-6` JSON import: `success = true`, `sourceRowCount = 102`, `preparedRowCount = 816`, stage trace completed all seven public stages, database side effects false.
+- Real W3 `財2-6` MSSQL insert: `success = true`, `committedRowCount = 816`, database side effects true.
+- `verify_private_all_incomes_mssql_acceptance.py`: `success = true`, `databaseRowCount = 816`, `expandedRowCount = 816`, `actualSeqRptNowValue = 816`, numeric sums matched for `RPT_SEQ = 332520`, `NT = 250401058`, and `INCOMES_PERCENT = 20400`.
 - Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.

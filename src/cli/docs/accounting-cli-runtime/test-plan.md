@@ -1,10 +1,13 @@
 # Accounting CLI Runtime Test Plan
 
 Document metadata:
-- Version: 1.5.5
+- Version: 1.5.8
 - Status: implemented
 - Last updated: 2026-04-28
 - Changelog:
+  - 1.5.8 / 2026-04-28: Added W3 `財2-6` private-all-incomes Seed adapter boundary and fail-stop scenarios.
+  - 1.5.7 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure Seed adapter boundary and fail-stop scenarios.
+  - 1.5.6 / 2026-04-28: Added W3 `財2-7` private-current-expenditure Seed adapter boundary and fail-stop scenarios.
   - 1.5.5 / 2026-04-28: Added W1 `財2-1` cash-flow Seed adapter boundary and fail-stop scenarios.
   - 1.5.4 / 2026-04-28: Added W1 `財2-2` tuition-fees-income Seed adapter boundary and fail-stop scenarios.
   - 1.5.3 / 2026-04-28: Added W1 `財2-3` balance-sheet Seed adapter boundary and fail-stop scenarios.
@@ -42,6 +45,15 @@ Document metadata:
 - Given a cash-flow import is migrated to adapter mode, when the importer is constructed, then it no longer accepts the local legacy pipeline executor as an external dependency.
 - Given a cash-flow import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
 - Given a cash-flow workbook is missing a required business header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
+- Given a private-current-expenditure import is migrated to adapter mode, when the importer is constructed, then it no longer accepts the local legacy pipeline executor as an external dependency.
+- Given a private-current-expenditure import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
+- Given a private-current-expenditure workbook is missing a required percent header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
+- Given a private-capital-expenditure import is migrated to adapter mode, when the importer is constructed, then it no longer accepts the local legacy pipeline executor as an external dependency.
+- Given a private-capital-expenditure import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
+- Given a private-capital-expenditure workbook is missing a required total header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
+- Given a private-all-incomes import is migrated to adapter mode, when the importer is constructed, then it no longer accepts the local legacy pipeline executor as an external dependency.
+- Given a private-all-incomes import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
+- Given a private-all-incomes workbook is missing a required percent header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
 - Given an importer is listed as migrated during adapter mode, when architecture tests run, then that importer must reference its Seed pipeline and must not reference the local legacy pipeline executor.
 - Given all importers are migrated and no accounting importer still references the local legacy pipeline executor, when the transition architecture test still exists, then it must fail with a sunset message requiring legacy-removal cleanup and deletion of the test.
 - Given shared accounting Seed support exists, when architecture tests run, then that support must not reference report-specific migrated types.
@@ -72,9 +84,18 @@ Document metadata:
 - Arrange the cash-flow importer after Seed adoption; Act inspect its public constructor boundary; Assert it does not accept `TrackedPipelineExecutor`.
 - Arrange a valid normalized cash-flow workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
 - Arrange a cash-flow workbook missing a required business header; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
-- Arrange migrated importer inventory with `financial-situation`, `related-ratio`, `balance-of-payments`, `balance-sheet`, `tuitions-fees-income`, and `cash-flows`; Act inspect importer references through architecture tests; Assert each importer references its Seed pipeline and does not reference `TrackedPipelineExecutor`.
+- Arrange the private-current-expenditure importer after Seed adoption; Act inspect its public constructor boundary; Assert it does not accept `TrackedPipelineExecutor`.
+- Arrange a valid normalized private-current-expenditure workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
+- Arrange a private-current-expenditure workbook missing `合計%`; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
+- Arrange the private-capital-expenditure importer after Seed adoption; Act inspect its public constructor boundary; Assert it does not accept `TrackedPipelineExecutor`.
+- Arrange a valid normalized private-capital-expenditure workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
+- Arrange a private-capital-expenditure workbook missing `合計`; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
+- Arrange the private-all-incomes importer after Seed adoption; Act inspect its public constructor boundary; Assert it does not accept `TrackedPipelineExecutor`.
+- Arrange a valid normalized private-all-incomes workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
+- Arrange a private-all-incomes workbook missing `合計%`; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
+- Arrange migrated importer inventory with `financial-situation`, `related-ratio`, `balance-of-payments`, `balance-sheet`, `tuitions-fees-income`, `cash-flows`, `private-current-expenditure`, `private-capital-expenditure`, and `private-all-incomes`; Act inspect importer references through architecture tests; Assert each importer references its Seed pipeline and does not reference `TrackedPipelineExecutor`.
 - Arrange the future state where no accounting importer references the local `TrackedPipelineExecutor`; Act run the transition architecture test if it still exists; Assert the test fails with a sunset deletion instruction.
-- Arrange shared accounting Seed support types; Act inspect direct type references; Assert the support layer does not reference `FinancialSituation`, `RelatedRatio`, `BalanceOfPayments`, `BalanceSheet`, `TuitionsFeesIncome`, or `CashFlows` report-specific types.
+- Arrange shared accounting Seed support types; Act inspect direct type references; Assert the support layer does not reference `FinancialSituation`, `RelatedRatio`, `BalanceOfPayments`, `BalanceSheet`, `TuitionsFeesIncome`, `CashFlows`, `PrivateCurrentExpenditure`, `PrivateCapitalExpenditure`, or `PrivateAllIncomes` report-specific types.
 - Arrange analyzer sample code with a Seed DataPipeline adapter wrapping a legacy stage; Act run analyzer tests; Assert `IPAC013` is not reported for the adapter and remains reported for ordinary direct calls.
 
 ## Technical Guards

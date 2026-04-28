@@ -1,12 +1,15 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.3.5
+- Version: 1.3.8
 - Status: active
 - Last updated: 2026-04-28
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.3.8 / 2026-04-28: Added W3 `財2-6` private-all-incomes evaluation after the ninth Seed adapter migration and third post-cash-flow row-expansion validation.
+  - 1.3.7 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure evaluation after the eighth Seed adapter migration and second post-cash-flow row-expansion validation.
+  - 1.3.6 / 2026-04-28: Added W3 `財2-7` private-current-expenditure evaluation after the seventh Seed adapter migration and first post-cash-flow row-expansion validation.
   - 1.3.5 / 2026-04-28: Added W1 `財2-1` cash-flow evaluation after the sixth Seed adapter migration and shared exception rename.
   - 1.3.4 / 2026-04-28: Added W1 `財2-2` tuition-fees-income evaluation after the fifth Seed adapter migration and second shared-helper-from-start validation.
   - 1.3.3 / 2026-04-28: Added W1 `財2-3` balance-sheet evaluation after the fourth Seed adapter migration and shared-helper validation.
@@ -615,7 +618,190 @@ Verdict:
 - propose Infrastructure.Seed change: not yet.
 - contract/test changes before next importer: require the next migrated importer to use `AccountingSeedPipelineSupport`, update `MigratedImporterBoundaryTests`, update the shared-support boundary prefix list, and record verifier-path evidence in acceptance.
 
-## 10. Required Evaluation Record For Next Importer
+## 10. W3 財2-7 Private-Current-Expenditure Evaluation
+
+Importer:
+- Command: `private-current-expenditure import`
+- Source profile: W3 `財2-7`
+- Target table: `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`
+- Migration mode: Seed adapter mode with existing report stages as behavior source.
+- Acceptance workbook: `/tmp/ipweb-private-current-expenditure-seed-acceptance-1777366497/私立學校-會計處-私立學校各項經常支出情形-財2-7-accounting-private-current-expenditure-4bd9e42b736c.normalized.xlsx`
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Seed definition owns the same seven-stage order for a row-expansion importer where 102 source rows become 1020 target rows.
+- observed defect: The adapter still repeats service registration and report-specific prepare/commit/project wrappers.
+- required Seed/API/test change: Keep success trace order and fail-stop tests on every migrated importer.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Adding the migrated importer inventory before implementation exposed the missing `PrivateCurrentExpenditureSeedPipeline`.
+- runtime issue found: None after adapter wiring.
+- type/model change needed: None; existing `PrivateCurrentExpenditureBusinessRulesResult`, shaped batch, write plan, commit result, and outcome types were sufficient.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.private_current_expenditure.import` 1.1.0 pipeline section.
+- related test: `PrivateCurrentExpenditureImporterFunctionalTests.Importer_constructor_no_longer_exposes_legacy_pipeline_executor` and `MigratedImporterBoundaryTests`.
+- related acceptance evidence: JSON import and MSSQL verifier both completed with 102 source rows and 1020 prepared/database rows.
+- review finding: The three-role contract review required no expansion order changes, shared-helper reuse, and red-first constructor boundary evidence before implementation closeout.
+
+Shortcut prevention result:
+- effective: partial.
+- shortcut attempted or possible: A migrated importer can still appear behaviorally correct while retaining a local executor dependency.
+- guard that caught it: Red-first boundary test rejecting `TrackedPipelineExecutor` on `PrivateCurrentExpenditureImporter`, plus `MigratedImporterBoundaryTests` requiring the migrated importer to reference its Seed pipeline.
+- missing guard: The transition test still requires manual updates for each migrated importer; keep this until all importers migrate, then delete it with the legacy executor.
+
+Error localization result:
+- effective: partial.
+- failing stage: Missing required percent header fails after `ReadSource`; public trace projects only successful stages.
+- public issue code: `MissingRequiredHeader`.
+- skipped side-effect stage: `PrepareWrite` and `Commit`.
+- trace improvement needed: Seed `NotRun` remains internal; do not expose it until CLI contract explicitly changes.
+
+Acceptance strength result:
+- effective: yes.
+- JSON evidence: success true, sourceRowCount 102, preparedRowCount 1020, seven public traces, no DB side effects.
+- MSSQL evidence: success true, committedRowCount 1020, database side effects true.
+- verifier evidence: success true, databaseRowCount 1020, expandedRowCount 1020, sourceRowCount 102, `RPT_SEQ` sum 519690, `NT` sum 236421442, `EXPENDITURE_PERCENT` sum 20399.98.
+- missing acceptance: None for this adapter batch; full `src/cli` suite passed after documentation closeout.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: `AccountingSeedPipelineSupport` again avoided creating another report-specific context, stage adapter, and error mapper.
+- difficult mapping: Row-expansion itself fit the existing adapter; duplication remains in service registration and wrapper stages.
+- proposed Seed improvement: Do not propose a bottom-layer `Infrastructure.Seed` API change yet; migrate another row-expansion importer before extracting a second helper.
+- apply now or after more importers: Use the shared helper for the eighth importer; evaluate wrapper duplication again after `private-all-incomes` or `private-capital-expenditure` migrates.
+
+Verdict:
+- continue adapter mode: yes.
+- extract common abstraction now: no additional abstraction yet; one row-expansion importer is not enough evidence.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: require the next migrated importer to use `AccountingSeedPipelineSupport`, update `MigratedImporterBoundaryTests`, update the shared-support boundary prefix list, and record verifier-path evidence in acceptance.
+
+## 11. W3 財2-8 Private-Capital-Expenditure Evaluation
+
+Importer:
+- Command: `private-capital-expenditure import`
+- Source profile: W3 `財2-8`
+- Target table: `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE`
+- Migration mode: Seed adapter mode with existing report stages as behavior source.
+- Acceptance workbook: `/tmp/ipweb-private-capital-expenditure-seed-acceptance-1777367406/私立學校-會計處-私立學校各項資本支出情形-財2-8-accounting-private-capital-expenditure-5d28e9ffb9d2.normalized.xlsx`
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Seed definition owns the same seven-stage order for the second row-expansion importer in this sequence, where 102 source rows become 714 target rows.
+- observed defect: The adapter still repeats service registration and report-specific prepare/commit/project wrappers.
+- required Seed/API/test change: Keep success trace order and fail-stop tests on every migrated importer.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Adding the migrated importer inventory before implementation exposed the missing `PrivateCapitalExpenditureSeedPipeline`.
+- runtime issue found: None after adapter wiring.
+- type/model change needed: None; existing `PrivateCapitalExpenditureBusinessRulesResult`, shaped batch, write plan, commit result, and outcome types were sufficient.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.private_capital_expenditure.import` 1.1.0 pipeline section.
+- related test: `PrivateCapitalExpenditureImporterFunctionalTests.Importer_constructor_no_longer_exposes_legacy_pipeline_executor` and `MigratedImporterBoundaryTests`.
+- related acceptance evidence: JSON import and MSSQL verifier both completed with 102 source rows and 714 prepared/database rows.
+- review finding: The three-role contract review required no expansion order changes, preservation of the legacy `LIBEARY` token, shared-helper reuse, and red-first constructor boundary evidence before implementation closeout.
+
+Shortcut prevention result:
+- effective: partial.
+- shortcut attempted or possible: A migrated importer can still appear behaviorally correct while retaining a local executor dependency.
+- guard that caught it: Red-first boundary test rejecting `TrackedPipelineExecutor` on `PrivateCapitalExpenditureImporter`, plus `MigratedImporterBoundaryTests` requiring the migrated importer to reference its Seed pipeline.
+- missing guard: The transition test still requires manual updates for each migrated importer; keep this until all importers migrate, then delete it with the legacy executor.
+
+Error localization result:
+- effective: partial.
+- failing stage: Missing required total header fails after `ReadSource`; public trace projects only successful stages.
+- public issue code: `MissingRequiredHeader`.
+- skipped side-effect stage: `PrepareWrite` and `Commit`.
+- trace improvement needed: Seed `NotRun` remains internal; do not expose it until CLI contract explicitly changes.
+
+Acceptance strength result:
+- effective: yes.
+- JSON evidence: success true, sourceRowCount 102, preparedRowCount 714, seven public traces, no DB side effects.
+- MSSQL evidence: success true, committedRowCount 714, database side effects true.
+- verifier evidence: success true, databaseRowCount 714, expandedRowCount 714, sourceRowCount 102, `RPT_SEQ` sum 254541, `NT` sum 27053746.
+- missing acceptance: None for this adapter batch; full `src/cli` suite passed before documentation closeout.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: `AccountingSeedPipelineSupport` again avoided creating another report-specific context, stage adapter, and error mapper.
+- difficult mapping: Row-expansion again fit the existing adapter; duplication remains in service registration and wrapper stages.
+- proposed Seed improvement: Do not propose a bottom-layer `Infrastructure.Seed` API change yet; migrate one more importer to confirm whether wrapper duplication should become a helper.
+- apply now or after more importers: Use the shared helper for the ninth importer; evaluate wrapper duplication again after `private-all-incomes` or `web-address` migrates.
+
+Verdict:
+- continue adapter mode: yes.
+- extract common abstraction now: not yet; two row-expansion importers show repetition, but the next importer should confirm whether the same wrapper shape holds for another report family.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: require the next migrated importer to use `AccountingSeedPipelineSupport`, update `MigratedImporterBoundaryTests`, update the shared-support boundary prefix list, and record verifier-path evidence in acceptance.
+
+## 12. W3 財2-6 Private-All-Incomes Evaluation
+
+Importer:
+- Command: `private-all-incomes import`
+- Source profile: W3 `財2-6`
+- Target table: `ACCOUNTING_PRIVATE_ALL_INCOMES`
+- Migration mode: Seed adapter mode with existing report stages as behavior source.
+- Acceptance workbook: `/tmp/ipweb-private-all-incomes-seed-acceptance-YOMyqo/私立學校-會計處-私立學校各項收入情形-財2-6-accounting-private-all-incomes-4ae04a6ec116.normalized.xlsx`
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Seed definition owns the same seven-stage order for another row-expansion importer, where 102 source rows become 816 target rows.
+- observed defect: The adapter still repeats service registration and report-specific prepare/commit/project wrappers.
+- required Seed/API/test change: Keep success trace order and fail-stop tests on every migrated importer; do not change bottom-layer Seed APIs only from this repetition.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Adding the migrated importer inventory before implementation exposed the missing `PrivateAllIncomesSeedPipeline`.
+- runtime issue found: None after adapter wiring.
+- type/model change needed: None; existing `PrivateAllIncomesBusinessRulesResult`, shaped batch, write plan, commit result, and outcome types were sufficient.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.private_all_incomes.import` 1.1.0 pipeline section.
+- related test: `PrivateAllIncomesImporterFunctionalTests.Importer_constructor_no_longer_exposes_legacy_pipeline_executor` and `MigratedImporterBoundaryTests`.
+- related acceptance evidence: JSON import and MSSQL verifier both completed with 102 source rows and 816 prepared/database rows.
+- review finding: The three-role contract review required no expansion order changes, shared-helper reuse, and red-first constructor boundary evidence before implementation closeout.
+
+Shortcut prevention result:
+- effective: partial.
+- shortcut attempted or possible: A migrated importer can still appear behaviorally correct while retaining a local executor dependency.
+- guard that caught it: Red-first boundary test rejecting `TrackedPipelineExecutor` on `PrivateAllIncomesImporter`, plus `MigratedImporterBoundaryTests` requiring the migrated importer to reference its Seed pipeline.
+- missing guard: The transition test still requires manual updates for each migrated importer; keep this until all importers migrate, then delete it with the legacy executor.
+
+Error localization result:
+- effective: partial.
+- failing stage: Missing required percent header fails after `ReadSource`; public trace projects only successful stages.
+- public issue code: `MissingRequiredHeader`.
+- skipped side-effect stage: `PrepareWrite` and `Commit`.
+- trace improvement needed: Seed `NotRun` remains internal; do not expose it until CLI contract explicitly changes.
+
+Acceptance strength result:
+- effective: yes.
+- JSON evidence: success true, sourceRowCount 102, preparedRowCount 816, seven public traces, no DB side effects.
+- MSSQL evidence: success true, committedRowCount 816, database side effects true.
+- verifier evidence: success true, databaseRowCount 816, expandedRowCount 816, sourceRowCount 102, `RPT_SEQ` sum 332520, `NT` sum 250401058, `INCOMES_PERCENT` sum 20400.
+- missing acceptance: None for this adapter batch; full `src/cli` suite passed after implementation and before documentation closeout.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: `AccountingSeedPipelineSupport` again avoided creating another report-specific context, stage adapter, and error mapper.
+- difficult mapping: Row-expansion again fit the existing adapter; duplication remains in service registration and wrapper stages.
+- proposed Seed improvement: Do not propose a bottom-layer `Infrastructure.Seed` API change yet; wrapper duplication is local and does not currently cause correctness drift.
+- apply now or after more importers: Keep the current helper. Revisit only if the next remaining importer family repeats the same wrapper shape and a small repo-local abstraction can reduce maintenance without hiding report-specific contracts.
+
+Verdict:
+- continue adapter mode: yes.
+- extract common abstraction now: no; three row-expansion migrations show repetition, but the remaining shape difference should be checked before adding another abstraction.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: require the next migrated importer to use `AccountingSeedPipelineSupport`, update `MigratedImporterBoundaryTests`, update the shared-support boundary prefix list, and record verifier-path evidence in acceptance.
+
+## 13. Required Evaluation Record For Next Importer
 
 For each next importer, add a new section with this template:
 
@@ -682,7 +868,7 @@ Verdict:
 - contract/test changes before next importer:
 ```
 
-## 11. Decision Rules
+## 14. Decision Rules
 
 - One importer finding may update tests or contract wording, but should not force a bottom-layer abstraction by itself.
 - Two repeated findings across different importers justify shared adapter helper design.
