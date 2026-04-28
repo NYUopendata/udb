@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_BALANCE_SHEET
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-28
 - Contract binding: `../accounting-balance-sheet.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-3`.
   - 1.1.0 / 2026-04-23: Accepted spreadsheet numeric percent tokens that normalize to exponent notation while preserving the business percent value.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-3` CLI import narrative.
+
+## Version 1.2.0
+
+This amendment moves W1 `財2-3` orchestration to `Infrastructure.Seed.DataPipeline` adapter mode through the shared accounting Seed support helper. Existing report stages remain the behavior source for header validation, one-source-row to one-target-row mapping, amount and percent parsing, write-plan shaping, persistence, and public CLI outcome projection.
+
+The observable contract is backward compatible: successful imports still report the same table name, source/prepared row counts, persistence summary, issues, and seven public `StageTrace` names. Seed owns ordered execution and halt-on-first-failed-stage behavior.
 
 ## Version 1.1.0
 
@@ -28,6 +35,16 @@ This contract covers W1 `財2-3`, the private-school liabilities-to-assets ratio
 
 The upstream normalization contract produces a single-header workbook with `學年度`, `學校代碼`, `負債金額`, `資產金額`, and `負債占資產比率%`. Source workbook immutability and data checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
 
+## Pipeline Bindings
+
+- Runtime foundation: `Infrastructure.Seed.DataPipeline` 3.2.0 through the shared CLI runtime environment contract.
+- Adoption mode: adapter-first for `balance-sheet import` only.
+- Shared support: `AccountingSeedPipelineSupport` owns context, public trace recording, legacy exception mapping, and Seed error mapping.
+- Canonical stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: Seed halts after the first failed stage; public CLI traces project only successful legacy-compatible stages.
+- Adapter boundary: legacy stage execution is allowed only inside Seed DataPipeline stage adapters while this importer remains in adapter mode.
+- Legacy removal follows `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates`.
+
 ## Persistence Bindings
 
 The import uses the same provider model as cash flow: JSON is the default artifact provider and MSSQL is explicit. The report-specific persistence contract is `accounting.balance_sheet.persistence`.
@@ -39,3 +56,9 @@ The import uses the same provider model as cash flow: JSON is the default artifa
 ## Quality Bindings
 
 The implementation pass includes functional import tests, exact persistence data model shape tests, command guard tests, MSSQL adapter coverage through acceptance, and final source-to-MSSQL acceptance comparing ordered values and numeric sums.
+
+The Seed adapter amendment must also include:
+
+- A red-first boundary test proving `BalanceSheetImporter` no longer accepts the local legacy pipeline executor.
+- A successful import test asserting the seven public stage traces remain in order.
+- A missing required assets header test asserting failure after `ReadSource` and before write stages.

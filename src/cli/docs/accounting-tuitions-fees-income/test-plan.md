@@ -1,10 +1,11 @@
 # ACCOUNTING_TUITIONS_FEES_INCOME Test Plan
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.2.0 / 2026-04-28: Added Seed adapter-mode boundary, stage trace, and fail-stop scenarios for W1 `財2-2`.
   - 1.1.0 / 2026-04-23: Marked test plan implemented after red-first, green, and real workbook MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Established GWT and AAA cases for W1 `財2-2` migration.
 
@@ -18,6 +19,9 @@ Document metadata:
 - Given school master data contains a matching school id, when a report is imported, then the stored school key follows the legacy lookup result.
 - Given accepted rows are committed to the report table, when keys are assigned, then each report row receives the legacy report key shape.
 - Given a source workbook has been committed to the report table, when final acceptance runs, then every compared table value and every numeric column total matches the source-derived business data.
+- Given `tuitions-fees-income import` is migrated to Seed adapter mode, when the importer is inspected, then it does not accept the local legacy `TrackedPipelineExecutor`.
+- Given a successful Seed adapter-mode import, when the public CLI outcome is projected, then `StageTrace` remains `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Given the normalized workbook is missing `總收入`, when Seed adapter-mode import runs, then it halts after `ReadSource`, returns `MissingRequiredHeader`, and does not enter write stages.
 
 ## AAA Test Cases
 
@@ -31,6 +35,9 @@ Document metadata:
 - Arrange school master data with a matching school id; Act resolve report rows; Assert the padded school code receives the stored school key.
 - Arrange a report-key sequence with a known starting point; Act assign report keys; Assert the first assigned key matches the legacy key format.
 - Arrange source data and committed table rows for the same `財2-2` report; Act final acceptance; Assert row count, row values, numeric totals, and sequence position match.
+- Arrange current `TuitionsFeesIncomeImporter`; Act constructor reflection; Assert no public constructor accepts `TrackedPipelineExecutor`.
+- Arrange a valid normalized workbook; Act Seed adapter-mode import; Assert public stage trace order remains legacy-compatible.
+- Arrange a workbook missing `總收入`; Act Seed adapter-mode import; Assert `ReadSource`-only stage trace, `MissingRequiredHeader`, no persistence result, and no `PrepareWrite` trace.
 
 ## Technical Guards
 
@@ -39,3 +46,5 @@ Document metadata:
 - JSON artifact schema id must be stable.
 - MSSQL persistence must allocate keys and bulk insert inside one context transaction.
 - Architecture tests must keep accounting pipeline code independent from infrastructure adapters.
+- `MigratedImporterBoundaryTests` must list `TuitionsFeesIncomeImporter -> TuitionsFeesIncomeSeedPipeline` during adapter mode.
+- `AccountingSeedSupportBoundaryTests` must include the `TuitionsFeesIncome` prefix to prove shared helper remains report-neutral.

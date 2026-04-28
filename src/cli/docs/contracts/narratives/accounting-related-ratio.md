@@ -1,12 +1,19 @@
 # Contract Narrative: ACCOUNTING_RELATED_RATIO
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-28
 - Contract binding: `../accounting-related-ratio.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W2 `財1-5`.
   - 1.0.0 / 2026-04-23: Established the W2 `財1-5` CLI import narrative.
+
+## Version 1.1.0
+
+This amendment moves W2 `財1-5` orchestration to `Infrastructure.Seed.DataPipeline` adapter mode. Existing report stages remain the behavior source for header validation, four-row ratio expansion, percent parsing, write-plan shaping, persistence, and public CLI outcome projection.
+
+The observable contract is backward compatible: successful imports still report the same table name, source/prepared row counts, persistence summary, issues, and seven public `StageTrace` names. Seed owns the ordered pipeline execution and halt-on-first-failed-stage behavior.
 
 ## Version 1.0.0
 
@@ -23,6 +30,15 @@ This contract covers W2 `財1-5`, the public-school financial related-ratio repo
 
 The upstream normalization contract produces a single-header workbook with year, school code, fund name, and four ratio columns. Source workbook immutability and data checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
 
+## Pipeline Bindings
+
+- Runtime foundation: `Infrastructure.Seed.DataPipeline` 3.2.0 through the shared CLI runtime environment contract.
+- Adoption mode: adapter-first for `related-ratio import` only.
+- Canonical stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: Seed halts after the first failed stage; public CLI traces project only successful legacy-compatible stages.
+- Adapter boundary: legacy stage execution is allowed only inside Seed DataPipeline stage adapters while this importer remains in adapter mode.
+- Legacy removal follows `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates`.
+
 ## Persistence Bindings
 
 The import uses the same provider model as the completed accounting migrations: JSON is the default artifact provider and MSSQL is explicit. The report-specific persistence contract is `accounting.related_ratio.persistence`.
@@ -34,3 +50,9 @@ Each source school row expands into `TotalIncome`, `Debts`, `Quick`, and `CashFl
 ## Quality Bindings
 
 The first implementation pass must include row-expansion functional tests, percent parsing tests, exact persistence data model shape tests including `RPT_SEQ`, command guard tests, and final source-to-MSSQL acceptance comparing ordered values and numeric sums.
+
+The Seed adapter amendment must also include:
+
+- A red-first boundary test proving `RelatedRatioImporter` no longer accepts the local legacy pipeline executor.
+- A successful import test asserting the seven public stage traces remain in order.
+- A missing required ratio header test asserting failure after `ReadSource` and before write stages.

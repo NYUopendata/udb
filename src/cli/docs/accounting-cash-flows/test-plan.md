@@ -1,10 +1,11 @@
 # ACCOUNTING_CASH_FLOWS_STATEMENT Test Plan
 
 Document metadata:
-- Version: 1.4.0
+- Version: 1.5.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.5.0 / 2026-04-28: Added Seed adapter-mode boundary, stage trace, and fail-stop scenarios for W1 `財2-1`.
   - 1.4.0 / 2026-04-23: Rewrote GWT and AAA entries into business-behavior semantics and moved implementation checks into technical guards.
   - 1.3.0 / 2026-04-23: Added MSSQL acceptance verifier scenario for source XLSX row values and numeric sums.
   - 1.2.0 / 2026-04-23: Updated lookup, sequence, YEAR_TYPE, and DATA_SOURCE cases to legacy equivalence behavior.
@@ -24,6 +25,9 @@ Document metadata:
 - Given a source workbook has been committed to the report table, when final acceptance runs, then every compared table value and every numeric column total matches the source-derived business data.
 - Given a user explicitly asks for a dry run, when the same command also asks for database write, then the system rejects the request instead of writing data.
 - Given database persistence fails before commit, when the report import ends, then no successful commit is recorded.
+- Given `cash-flows import` is migrated to Seed adapter mode, when the importer is inspected, then it does not accept the local legacy `TrackedPipelineExecutor`.
+- Given a successful Seed adapter-mode import, when the public CLI outcome is projected, then `StageTrace` remains `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Given the normalized workbook is missing a required business cash-flow header, when Seed adapter-mode import runs, then it halts after `ReadSource`, returns `MissingRequiredHeader`, and does not enter write stages.
 
 ## AAA Test Cases
 - Arrange a workbook using the current official 財2-1 header vocabulary; Act import without writing; Assert the accepted row count, year type, source type, school key, and cash-flow amounts match business expectations.
@@ -40,11 +44,16 @@ Document metadata:
 - Arrange a database persistence failure before commit; Act commit; Assert the database commit boundary is not marked successful.
 - Arrange a mutable contract shape; Act contract governance checks; Assert mutable contract data is rejected.
 - Arrange a direct bypass of the approved pipeline boundary; Act contract governance checks; Assert boundary bypass is rejected.
+- Arrange current `CashFlowsImporter`; Act constructor reflection; Assert no public constructor accepts `TrackedPipelineExecutor`.
+- Arrange a valid normalized workbook; Act Seed adapter-mode import; Assert public stage trace order remains legacy-compatible.
+- Arrange a workbook missing the business cash-flow header; Act Seed adapter-mode import; Assert `ReadSource`-only stage trace, `MissingRequiredHeader`, no persistence result, and no `PrepareWrite` trace.
 
 ## Technical Guards
 - `MissingRequiredHeader`, `InvalidAmount`, `InvalidYear`, `UniversityLookupUnavailable`, `DryRunTargetConflict`, and related issue codes are stable machine-readable failure identifiers.
 - `IPAC002` and `IPAC013` are analyzer-level governance diagnostics, not business behavior names.
 - `DataTable`, Dapper SQL shape, and stage names are implementation guards; they must trace back to a GWT or AAA business behavior above.
+- `MigratedImporterBoundaryTests` must list `CashFlowsImporter -> CashFlowsSeedPipeline` during adapter mode.
+- `AccountingSeedSupportBoundaryTests` must include the `CashFlows` prefix to prove shared helper remains report-neutral.
 
 ## QA Review Notes
 - Known Contract Guardian：header drift 與 mutable contract 是主要風險，已納入 analyzer/unit tests。

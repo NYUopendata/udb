@@ -1,16 +1,31 @@
 # Contract Narrative: ACCOUNTING_CASH_FLOWS_STATEMENT
 
 Document metadata:
-- Version: 3.2.0
+- Version: 3.3.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-28
 - Changelog:
+  - 3.3.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-1`.
   - 3.2.0 / 2026-04-23: Added a dry-run/database-write conflict guard and aligned write-plan dry-run state with selected persistence target.
   - 3.1.0 / 2026-04-23: Corrected legacy equivalence for SysSequence key generation, university lookup, QueryService SQL, YEAR_TYPE fallback, and DATA_SOURCE fallback.
   - 3.0.0 / 2026-04-23: Added provider-selected persistence target, JSON artifact output, and MSSQL commit contract bindings.
   - 2.0.0 / 2026-04-23: Added semantic bindings for the structured YAML contract and moved human-readable contract meaning out of YAML.
   - 1.1.0 / 2026-04-23: Added optional read-only university lookup and preprocessing clarifications.
   - 1.0.0 / 2026-04-23: Established the initial narrative for the cash-flow dry-run import contract.
+
+## Version 3.3.0
+This amendment moves `cash-flows import` orchestration to `Infrastructure.Seed.DataPipeline` in adapter mode. The existing cash-flow stages remain the behavior source for header validation, one-row cash-flow mapping, amount parsing, write-plan shape, persistence behavior, dry-run target semantics, and public CLI outcome projection.
+
+Seed owns the canonical stage order and halt-on-failure behavior. Public `StageTrace` remains legacy-compatible and lists only successful stages until the CLI runtime contract explicitly exposes Seed internal `NotRun` state.
+
+## Pipeline Bindings
+
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
+- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing business cash-flow header halt after `ReadSource`.
 
 ## Version 3.2.0
 `--dry-run` is a non-writing request. If a user combines it with `--target mssql`, the import must stop with `DryRunTargetConflict` before reading source data or creating a persistence adapter. A write plan's dry-run flag must reflect the selected persistence target instead of being hard-coded.

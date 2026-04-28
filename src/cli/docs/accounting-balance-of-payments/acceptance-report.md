@@ -1,10 +1,11 @@
 # ACCOUNTING_BALANCE_OF_PAYMENTS Acceptance Report
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-24
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.1.0 / 2026-04-28: Captured W3 `財2-10` Seed adapter rerun with red-first boundary test, green suite, JSON acceptance, MSSQL acceptance, verifier evidence, and cleanup.
   - 1.0.0 / 2026-04-24: Captured red-first, green tests, normalized-workbook MSSQL acceptance, source-to-database verification, and cleanup evidence for W3 `財2-10`.
 
 ## Process Evidence
@@ -131,10 +132,104 @@ Cleanup:
 - `ACCOUNTING_BALANCE_OF_PAYMENTS` row count returned to 0.
 - `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.
 
+## Seed Adapter Acceptance - 2026-04-28
+
+Scope:
+
+- Runtime change only: `balance-of-payments import` now executes through `Infrastructure.Seed.DataPipeline` adapter mode.
+- Behavior preserved: existing header validation, one-source-row mapping, amount parsing, persistence, and public CLI outcome projection.
+
+Red-first evidence:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter BalanceOfPaymentsImporterFunctionalTests
+```
+
+Result before adapter implementation:
+
+- Expected failure: `Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption`.
+- Cause: `BalanceOfPaymentsImporter` still accepted `TrackedPipelineExecutor`.
+
+Green verification:
+
+```bash
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter BalanceOfPaymentsImporterFunctionalTests
+dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests
+dotnet test src/cli/IPWeb.AccountingImport.slnx
+```
+
+Results:
+
+- Balance-of-payments functional tests: 3 passed.
+- Stage analyzer tests: 5 passed.
+- Full CLI solution: analyzer 7 passed, functional 47 passed, integration 4 passed, architecture 4 passed, unit 107 passed.
+
+Real normalized workbook:
+
+```text
+/tmp/accounting-normalization-policy-all-final/(2階)(會計私立)財2-4、財2-6至財2-10_-_備查/私立學校-會計處-私立學校收支餘絀情形表-財2-10-accounting-balance-of-payments-1a7c112ee947.normalized.xlsx
+```
+
+JSON acceptance:
+
+- success: true.
+- tableName: `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- sourceRowCount: 102.
+- preparedRowCount: 102.
+- stageTraces: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- provider: `json`.
+- database side effects: false.
+- artifact: `/tmp/ipweb-balance-of-payments-seed-adapter-20260428.json`.
+
+MSSQL acceptance:
+
+- Test DB reset before import: `SYS_SEQ.SEQ_RPT.NOW_VALUE = 0`.
+- success: true.
+- tableName: `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- sourceRowCount: 102.
+- preparedRowCount: 102.
+- provider: `mssql`.
+- committedRowCount: 102.
+- database side effects: true.
+
+Source-to-MSSQL verifier:
+
+```bash
+python3 src/cli/tools/verify_balance_of_payments_mssql_acceptance.py \
+  --xlsx "/tmp/accounting-normalization-policy-all-final/(2階)(會計私立)財2-4、財2-6至財2-10_-_備查/私立學校-會計處-私立學校收支餘絀情形表-財2-10-accounting-balance-of-payments-1a7c112ee947.normalized.xlsx" \
+  --sheet 財2-10 \
+  --container accounting-import-mssql \
+  --database IPWEB_ACCOUNTING_IT \
+  --expected-start-now-value 0
+```
+
+Verifier result:
+
+- schema: `ipweb.accounting.balance-of-payments.mssql-acceptance.v1`.
+- success: true.
+- sourceRowCount: 102.
+- databaseRowCount: 102.
+- expandedRowCount: 102.
+- actualSeqRptNowValue: 102.
+- mismatches: none.
+- numeric sums matched:
+  - `RPT_SEQ`: source `5151`, database `5151`.
+  - `INCOME`: source `125200529`, database `125200529`.
+  - `EXPENDITURE`: source `118210721`, database `118210721`.
+  - `SURPLUS_OR_DEFICIT`: source `6989808`, database `6989808`.
+  - `ACCUMULATED_PROFIT_AND_LOSS`: source `139427648`, database `139427648`.
+
+Cleanup:
+
+- Re-ran `docker/accounting-import-mssql/run.sh` after acceptance.
+- `ACCOUNTING_BALANCE_OF_PAYMENTS` row count returned to 0.
+- `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to 0.
+
 ## Implemented Surface
 
 - CLI command: `balance-of-payments import`.
 - Report-specific contracts and records for W3 `財2-10`.
+- Seed adapter-mode orchestration through `Infrastructure.Seed.DataPipeline`.
 - One-source-row to one-target-row mapping preserving `INCOME`, `EXPENDITURE`, `SURPLUS_OR_DEFICIT`, and `ACCUMULATED_PROFIT_AND_LOSS`.
 - Report-specific JSON and MSSQL persistence providers.
 - Exact `ACCOUNTING_BALANCE_OF_PAYMENTS` persistence data model and DataTable builder including `RPT_SEQ` and excluding `YEAR_TYPE`.

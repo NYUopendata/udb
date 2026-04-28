@@ -1,10 +1,15 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.29.0
+- Version: 1.34.0
 - Status: implemented
-- Last updated: 2026-04-27
+- Last updated: 2026-04-28
 - Changelog:
+  - 1.34.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `cash-flows import`.
+  - 1.33.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `tuitions-fees-income import`.
+  - 1.32.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `balance-sheet import`.
+  - 1.31.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `balance-of-payments import`.
+  - 1.30.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `related-ratio import`.
   - 1.29.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `financial-situation import` and documented legacy pipeline/test removal gates.
   - 1.28.0 / 2026-04-27: Added W4 `財2-9/114年全部畫面` private CPA audit source profile to the shared `ACCOUNTING_FINANCIAL_SITUATION` import contract.
   - 1.27.0 / 2026-04-24: Marked `ACCOUNTING_FINANCIAL_SITUATION` upsert persistence implemented with 113 update and 114 insert MSSQL acceptance evidence.
@@ -129,6 +134,16 @@ Change type: initial contract baseline.
 
 ## accounting.balance_of_payments.import
 
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Moved `balance-of-payments import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing header validation, one-row balance mapping, amount parsing, write-plan shape, persistence behavior, and public CLI outcome shape.
+- Added red-first boundary coverage that rejects the local legacy pipeline executor dependency for this migrated importer.
+- Added stage-trace tests for successful imports and missing required balance header fail-stop behavior.
+- Bound semantic details to `narratives/accounting-balance-of-payments.md`.
+
 ### 1.0.0 - 2026-04-24
 
 Change type: initial contract baseline.
@@ -200,6 +215,16 @@ Change type: initial contract baseline.
 
 ## accounting.related_ratio.import
 
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Moved `related-ratio import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing header validation, four-row ratio expansion, percent parsing, write-plan shape, persistence behavior, and public CLI outcome shape.
+- Added red-first boundary coverage that rejects the local legacy pipeline executor dependency for this migrated importer.
+- Added stage-trace tests for successful imports and missing required ratio header fail-stop behavior.
+- Bound semantic details to `narratives/accounting-related-ratio.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
@@ -244,6 +269,16 @@ Change type: initial contract baseline.
 
 ## accounting.balance_sheet.import
 
+### 1.2.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `balance-sheet import`.
+- Kept existing balance-sheet stages as the behavior source for header validation, one-row mapping, amount and percent parsing, persistence, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-assets-header fail-stop scenarios.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
 ### 1.1.0 - 2026-04-23
 
 Change type: minor, backward compatible.
@@ -272,6 +307,16 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
 
 ## accounting.tuitions_fees_income.import
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `tuitions-fees-income import`.
+- Kept existing tuition-fees-income stages as the behavior source for header validation, one-row mapping, amount and percent parsing, persistence, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-total-income-header fail-stop scenarios.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income.md`.
 
 ### 1.0.0 - 2026-04-23
 
@@ -318,6 +363,16 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
 
 ## accounting.cash_flows_statement.import
+
+### 3.3.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `cash-flows import`.
+- Kept existing cash-flow stages as the behavior source for header validation, one-row mapping, amount parsing, persistence, dry-run target semantics, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-business-header fail-stop scenarios.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
 
 ### 3.2.0 - 2026-04-23
 
@@ -455,34 +510,50 @@ Change type: initial contract baseline.
 ## Related Contract Governance Documents
 
 - `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/test-plan.md` - 1.4.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
 - `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
 - `../accounting-cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/test-plan.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting-tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
 - `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-balance-sheet/test-plan.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-balance-sheet/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting-balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
 - `../accounting-web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
 - `../accounting-web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-related-ratio/migration-contract-review.md` - 1.0.0, approved_for_implementation, 2026-04-23.
-- `../accounting-related-ratio/test-plan.md` - 1.0.0, approved_for_implementation, 2026-04-23.
-- `narratives/accounting-cash-flows.md` - 3.2.0, implemented, 2026-04-23.
+- `../accounting-balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting-related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `narratives/accounting-cash-flows.md` - 3.3.0, implemented, 2026-04-28.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
-- `narratives/accounting-tuitions-fees-income.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-tuitions-fees-income.md` - 1.1.0, implemented, 2026-04-28.
 - `narratives/accounting-tuitions-fees-income-persistence.md` - 1.0.0, implemented, 2026-04-23.
-- `narratives/accounting-balance-sheet.md` - 1.1.0, implemented, 2026-04-23.
+- `narratives/accounting-balance-sheet.md` - 1.2.0, implemented, 2026-04-28.
 - `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-web-address.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-web-address-persistence.md` - 1.0.0, implemented, 2026-04-23.
-- `narratives/accounting-related-ratio.md` - 1.0.0, approved_for_implementation, 2026-04-23.
-- `narratives/accounting-related-ratio-persistence.md` - 1.0.0, approved_for_implementation, 2026-04-23.
+- `narratives/accounting-balance-of-payments.md` - 1.1.0, implemented, 2026-04-28.
+- `narratives/accounting-balance-of-payments-persistence.md` - 1.0.0, implemented, 2026-04-24.
+- `narratives/accounting-related-ratio.md` - 1.1.0, implemented, 2026-04-28.
+- `narratives/accounting-related-ratio-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
 - `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.

@@ -1,12 +1,28 @@
 # Contract Narrative: ACCOUNTING_TUITIONS_FEES_INCOME
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-28
 - Contract binding: `../accounting-tuitions-fees-income.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-2`.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-2` CLI import narrative.
+
+## Version 1.1.0
+
+This amendment moves `tuitions-fees-income import` orchestration to `Infrastructure.Seed.DataPipeline` in adapter mode. The existing report-specific stages remain the behavior source for header validation, one-row tuition-fees-income mapping, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome projection.
+
+Seed owns the canonical stage order and halt-on-failure behavior. Public `StageTrace` remains legacy-compatible and lists only successful stages until the CLI runtime contract explicitly exposes Seed internal `NotRun` state.
+
+## Pipeline Bindings
+
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
+- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing `總收入` header halt after `ReadSource`.
 
 ## Version 1.0.0
 
