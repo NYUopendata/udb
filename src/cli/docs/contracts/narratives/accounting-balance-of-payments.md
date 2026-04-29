@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_BALANCE_OF_PAYMENTS
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-balance-of-payments.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced balance-of-payments Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-10`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-10` CLI import narrative.
+
+## Version 1.2.0
+
+`balance-of-payments import` is the fourth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `BalanceOfPaymentsSeedPipeline` binds `BalanceOfPaymentsReadSourceStage`, `BalanceOfPaymentsValidateStage`, `BalanceOfPaymentsApplyBusinessRulesStage`, `BalanceOfPaymentsShapeTargetStage`, `BalanceOfPaymentsPrepareWriteStage`, `BalanceOfPaymentsCommitStage`, and `BalanceOfPaymentsProjectResultStage` without `BalanceOfPaymentsSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W3 `財2-10` source interpretation, target table, one-source-row to one-target-row mapping, amount parsing, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -32,12 +39,12 @@ The upstream normalization contract produces a single-header workbook with year,
 
 ## Pipeline Bindings
 
-- Runtime foundation: `Infrastructure.Seed.DataPipeline` 3.2.0 through the shared CLI runtime environment contract.
-- Adoption mode: adapter-first for `balance-of-payments import` only.
-- Canonical stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
-- Failure policy: Seed halts after the first failed stage; public CLI traces project only successful legacy-compatible stages.
-- Adapter boundary: legacy stage execution is allowed only inside Seed DataPipeline stage adapters while this importer remains in adapter mode.
-- Legacy removal follows `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates`.
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: no `BalanceOfPaymentsSeed*Stage` adapter wrappers, successful stage trace order, and missing `累積餘絀` header halt after `ReadSource`.
 
 ## Persistence Bindings
 

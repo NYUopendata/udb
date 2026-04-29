@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_balance_of_payments_import
 metadata:
   created_date: "2026-04-24"
-  version: "1.1.0"
+  version: "1.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingbalance_of_paymentsimport
   changelog:
+    - version: "1.2.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_balance_of_payments
+      binding_ref: narratives/accounting-balance-of-payments.md#version-120
     - version: "1.1.0"
       date: "2026-04-28"
       category: minor
@@ -47,12 +52,13 @@ outcome:
   commit_mode: provider_selected
 pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
-  runtime_mode: infrastructure_seed_data_pipeline_adapter
+  runtime_mode: infrastructure_seed_data_pipeline_direct
   adoption_scope: balance_of_payments_import_only
-  legacy_bridge:
-    mode: adapter_first
-    reason: preserve existing one-row balance mapping and CLI outcome shape while delegating orchestration to the shared Seed pipeline executor
-    removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  direct_seed_stage:
+    mode: report_stages_implement_seed_interfaces
+    reason: remove balance-of-payments adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
   stage_order:
     - ReadSource
     - Validate
@@ -65,13 +71,14 @@ pipeline:
     executor_behavior: halt_on_first_failed_stage
     skipped_stage_authority: seed_step_trace
     cli_stage_trace_projection: succeeded_legacy_stages_only
-  adapter_error_mapping:
+  seed_error_mapping:
     validation_issue_source: legacy_validation_issue
     unexpected_issue_code: UnexpectedImportError
   test_scenarios:
     - importer_constructor_rejects_legacy_pipeline_executor_dependency
     - successful_import_preserves_public_stage_trace_order
     - missing_required_balance_header_halts_after_read_source
+    - direct_seed_importer_has_no_adapter_stage_wrappers
 command:
   executable: ipweb-import
   verbs:

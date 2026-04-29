@@ -52,6 +52,7 @@ public sealed class AccountingSeedSupportBoundaryTests
         "CashFlows",
         "TuitionsFeesIncome",
         "BalanceSheet",
+        "BalanceOfPayments",
     ];
 
     [Fact]
