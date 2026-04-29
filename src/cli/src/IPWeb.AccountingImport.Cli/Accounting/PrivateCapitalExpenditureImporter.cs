@@ -7,33 +7,18 @@ public sealed class PrivateCapitalExpenditureImporter
     private readonly PrivateCapitalExpenditureSeedPipeline _pipeline;
 
     public PrivateCapitalExpenditureImporter(
-        PrivateCapitalExpenditureReadSourceStage readSource,
-        PrivateCapitalExpenditureValidateStage validate,
-        PrivateCapitalExpenditureApplyBusinessRulesStage applyBusinessRules,
-        PrivateCapitalExpenditureShapeTargetStage shapeTarget,
-        PrivateCapitalExpenditurePrepareWriteStage prepareWrite,
-        PrivateCapitalExpenditureCommitStage commit,
-        PrivateCapitalExpenditureProjectResultStage projectResult)
-        => _pipeline = new PrivateCapitalExpenditureSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        IPrivateCapitalExpenditurePersistence persistence)
+        => _pipeline = new PrivateCapitalExpenditureSeedPipeline(reader, universityKeyResolver, persistence);
 
     public static PrivateCapitalExpenditureImporter CreateDefault(
         IPrivateCapitalExpenditurePersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new PrivateCapitalExpenditureReadSourceStage(new OpenXmlWorksheetReader()),
-            new PrivateCapitalExpenditureValidateStage(),
-            new PrivateCapitalExpenditureApplyBusinessRulesStage(universityKeyResolver),
-            new PrivateCapitalExpenditureShapeTargetStage(),
-            new PrivateCapitalExpenditurePrepareWriteStage(),
-            new PrivateCapitalExpenditureCommitStage(persistence),
-            new PrivateCapitalExpenditureProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public PrivateCapitalExpenditureImportOutcome Import(ImportRequest request)
         => _pipeline.Import(request);

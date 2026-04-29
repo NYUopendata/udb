@@ -1,16 +1,37 @@
+using Infrastructure.Contract.Pipeline;
+using Infrastructure.Seed.DataPipeline;
+using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class PrivateCapitalExpenditureReadSourceStage(OpenXmlWorksheetReader reader)
+public sealed class PrivateCapitalExpenditureReadSourceStage(OpenXmlWorksheetReader reader, AccountingSeedPipelineContext? context = null)
+    : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
+
+    ErrorCollection<SourceWorkbook> IStage<ImportRequest, ErrorCollection<SourceWorkbook>>.Execute(ImportRequest input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "ReadSource",
+            Execute,
+            input,
+            pipelineContext,
+            static _ => 1,
+            static output => output.Rows.Count,
+            output => pipelineContext.SetSourceRowCount(output.Rows.Count));
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Validate")]
-public sealed class PrivateCapitalExpenditureValidateStage
+public sealed class PrivateCapitalExpenditureValidateStage(AccountingSeedPipelineContext? context = null)
+    : IValidateStage<SourceWorkbook, PrivateCapitalExpenditureValidatedSourceWorkbook>
 {
     public PrivateCapitalExpenditureValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -32,10 +53,25 @@ public sealed class PrivateCapitalExpenditureValidateStage
 
         return new PrivateCapitalExpenditureValidatedSourceWorkbook(input, PrivateCapitalExpenditureHeaderMapBuilder.Build(input.Headers));
     }
+
+    ErrorCollection<PrivateCapitalExpenditureValidatedSourceWorkbook> IStage<SourceWorkbook, ErrorCollection<PrivateCapitalExpenditureValidatedSourceWorkbook>>.Execute(SourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "Validate",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Source.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ApplyBusinessRules")]
-public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
+public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(
+    IUniversityKeyResolver universityKeyResolver,
+    AccountingSeedPipelineContext? context = null)
+    : IApplyBusinessRulesStage<PrivateCapitalExpenditureValidatedSourceWorkbook, PrivateCapitalExpenditureBusinessRulesResult>
 {
     private static readonly CapitalExpenditureExpansionSpec[] ExpansionOrder =
     [
@@ -147,17 +183,43 @@ public sealed class PrivateCapitalExpenditureApplyBusinessRulesStage(IUniversity
         };
 
     private sealed record CapitalExpenditureExpansionSpec(PrivateCapitalExpenditureField AmountField, string CapitalExpenditureType);
+
+    ErrorCollection<PrivateCapitalExpenditureBusinessRulesResult> IStage<PrivateCapitalExpenditureValidatedSourceWorkbook, ErrorCollection<PrivateCapitalExpenditureBusinessRulesResult>>.Execute(PrivateCapitalExpenditureValidatedSourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "ApplyBusinessRules",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Source.Rows.Count,
+            static output => output.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ShapeTarget")]
-public sealed class PrivateCapitalExpenditureShapeTargetStage
+public sealed class PrivateCapitalExpenditureShapeTargetStage(AccountingSeedPipelineContext? context = null)
+    : IShapeTargetStage<PrivateCapitalExpenditureBusinessRulesResult, ShapedPrivateCapitalExpenditureBatch>
 {
     public ShapedPrivateCapitalExpenditureBatch Execute(PrivateCapitalExpenditureBusinessRulesResult input)
         => new(new PrivateCapitalExpenditureBatch(input.Rows), input.UniversityResolutionMode);
+
+    ErrorCollection<ShapedPrivateCapitalExpenditureBatch> IStage<PrivateCapitalExpenditureBusinessRulesResult, ErrorCollection<ShapedPrivateCapitalExpenditureBatch>>.Execute(PrivateCapitalExpenditureBusinessRulesResult input)
+        => AccountingSeedStageExecution.Execute(
+            "ShapeTarget",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Batch.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("PrepareWrite")]
-public sealed class PrivateCapitalExpenditurePrepareWriteStage
+public sealed class PrivateCapitalExpenditurePrepareWriteStage(AccountingSeedPipelineContext? context = null)
+    : IPrepareWriteStage<ShapedPrivateCapitalExpenditureBatch, PrivateCapitalExpenditureWritePlan>
 {
     public PrivateCapitalExpenditureWritePlan Execute(PrivateCapitalExpenditurePrepareWriteInput input)
     {
@@ -182,19 +244,54 @@ public sealed class PrivateCapitalExpenditurePrepareWriteStage
             input.ShapedBatch.UniversityResolutionMode,
             rows);
     }
+
+    ErrorCollection<PrivateCapitalExpenditureWritePlan> IStage<ShapedPrivateCapitalExpenditureBatch, ErrorCollection<PrivateCapitalExpenditureWritePlan>>.Execute(ShapedPrivateCapitalExpenditureBatch input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "PrepareWrite",
+            Execute,
+            new PrivateCapitalExpenditurePrepareWriteInput(input, pipelineContext.Request.Target == ReportPersistenceTarget.Json),
+            pipelineContext,
+            static source => source.ShapedBatch.Batch.Rows.Count,
+            static output => output.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class PrivateCapitalExpenditureCommitStage(IPrivateCapitalExpenditurePersistence persistence)
+public sealed class PrivateCapitalExpenditureCommitStage(IPrivateCapitalExpenditurePersistence persistence, AccountingSeedPipelineContext? context = null)
+    : ICommitStage<PrivateCapitalExpenditureWritePlan, PrivateCapitalExpenditureCommitResult>
 {
     public PrivateCapitalExpenditureCommitResult Execute(PrivateCapitalExpenditureCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
+
+    ErrorCollection<PrivateCapitalExpenditureCommitResult> IStage<PrivateCapitalExpenditureWritePlan, ErrorCollection<PrivateCapitalExpenditureCommitResult>>.Execute(PrivateCapitalExpenditureWritePlan input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "Commit",
+            Execute,
+            new PrivateCapitalExpenditureCommitInput(input, pipelineContext.Request),
+            pipelineContext,
+            static source => source.WritePlan.Rows.Count,
+            static output => output.WritePlan.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ProjectResult")]
-public sealed class PrivateCapitalExpenditureProjectResultStage
+public sealed class PrivateCapitalExpenditureProjectResultStage(AccountingSeedPipelineContext? context = null)
+    : IProjectResultStage<PrivateCapitalExpenditureCommitResult, PrivateCapitalExpenditureImportOutcome>
 {
     public PrivateCapitalExpenditureImportOutcome Execute(PrivateCapitalExpenditureProjectResultInput input)
+        => Project(input);
+
+    private static PrivateCapitalExpenditureImportOutcome Project(PrivateCapitalExpenditureProjectResultInput input)
         => new(
             Success: true,
             TableName: input.CommitResult.WritePlan.TableName,
@@ -203,6 +300,20 @@ public sealed class PrivateCapitalExpenditureProjectResultStage
             StageTraces: input.StageTraces,
             Issues: [],
             Persistence: input.CommitResult.Persistence);
+
+    PrivateCapitalExpenditureImportOutcome IStage<PrivateCapitalExpenditureCommitResult, PrivateCapitalExpenditureImportOutcome>.Execute(PrivateCapitalExpenditureCommitResult input)
+    {
+        var pipelineContext = RequiredContext();
+        var outcome = Project(new PrivateCapitalExpenditureProjectResultInput(
+            pipelineContext.SourceRowCount,
+            pipelineContext.SnapshotStageTraces(),
+            input));
+        pipelineContext.RecordSuccess("ProjectResult", input.WritePlan.Rows.Count, outcome.PreparedRowCount);
+        return outcome with { StageTraces = pipelineContext.SnapshotStageTraces() };
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 public sealed record PrivateCapitalExpenditureBusinessRulesResult(IReadOnlyList<PrivateCapitalExpenditureRow> Rows, string UniversityResolutionMode);
