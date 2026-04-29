@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.46.0
+- Version: 1.47.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.47.0 / 2026-04-29: Added direct Seed-stage convergence for `private-current-expenditure import` and removed its adapter stage wrappers.
   - 1.46.0 / 2026-04-29: Added direct Seed-stage convergence for `financial-situation import` and removed its adapter stage wrappers.
   - 1.45.0 / 2026-04-29: Added direct Seed-stage convergence for `related-ratio import` and removed its adapter stage wrappers.
   - 1.44.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-of-payments import` and removed its adapter stage wrappers.
@@ -118,6 +119,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-private-all-incomes-persistence.md`.
 
 ## accounting.private_current_expenditure.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `PrivateCurrentExpenditureSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W3 `財2-7` source interpretation, target table, ten-row expansion, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `PrivateCurrentExpenditureSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
 
 ### 1.1.0 - 2026-04-28
 

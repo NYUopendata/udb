@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-private-current-expenditure.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced private-current-expenditure Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-7`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-7` CLI import narrative.
+
+## Version 1.2.0
+
+`private-current-expenditure import` is the seventh direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `PrivateCurrentExpenditureSeedPipeline` binds `PrivateCurrentExpenditureReadSourceStage`, `PrivateCurrentExpenditureValidateStage`, `PrivateCurrentExpenditureApplyBusinessRulesStage`, `PrivateCurrentExpenditureShapeTargetStage`, `PrivateCurrentExpenditurePrepareWriteStage`, `PrivateCurrentExpenditureCommitStage`, and `PrivateCurrentExpenditureProjectResultStage` without `PrivateCurrentExpenditureSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W3 `財2-7` source interpretation, target table, one-source-row to ten-expenditure-row expansion, amount and percent parsing, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -33,11 +40,11 @@ The upstream normalization contract produces a single-header workbook with year,
 ## Pipeline Bindings
 
 - Runtime contract: `accounting.cli_runtime.environment`.
-- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
-- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
 - Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
 - Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
-- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing required header halt before write stages.
+- Required tests: no `PrivateCurrentExpenditureSeed*Stage` adapter wrappers, successful stage trace order, and missing required header halt before write stages.
 
 ## Persistence Bindings
 

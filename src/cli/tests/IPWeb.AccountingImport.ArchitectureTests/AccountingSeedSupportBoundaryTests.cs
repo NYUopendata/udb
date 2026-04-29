@@ -55,6 +55,7 @@ public sealed class AccountingSeedSupportBoundaryTests
         "BalanceOfPayments",
         "RelatedRatio",
         "FinancialSituation",
+        "PrivateCurrentExpenditure",
     ];
 
     [Fact]

@@ -7,33 +7,21 @@ public sealed class PrivateCurrentExpenditureImporter
     private readonly PrivateCurrentExpenditureSeedPipeline _pipeline;
 
     public PrivateCurrentExpenditureImporter(
-        PrivateCurrentExpenditureReadSourceStage readSource,
-        PrivateCurrentExpenditureValidateStage validate,
-        PrivateCurrentExpenditureApplyBusinessRulesStage applyBusinessRules,
-        PrivateCurrentExpenditureShapeTargetStage shapeTarget,
-        PrivateCurrentExpenditurePrepareWriteStage prepareWrite,
-        PrivateCurrentExpenditureCommitStage commit,
-        PrivateCurrentExpenditureProjectResultStage projectResult)
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        IPrivateCurrentExpenditurePersistence persistence)
         => _pipeline = new PrivateCurrentExpenditureSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+            reader,
+            universityKeyResolver,
+            persistence);
 
     public static PrivateCurrentExpenditureImporter CreateDefault(
         IPrivateCurrentExpenditurePersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new PrivateCurrentExpenditureReadSourceStage(new OpenXmlWorksheetReader()),
-            new PrivateCurrentExpenditureValidateStage(),
-            new PrivateCurrentExpenditureApplyBusinessRulesStage(universityKeyResolver),
-            new PrivateCurrentExpenditureShapeTargetStage(),
-            new PrivateCurrentExpenditurePrepareWriteStage(),
-            new PrivateCurrentExpenditureCommitStage(persistence),
-            new PrivateCurrentExpenditureProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public PrivateCurrentExpenditureImportOutcome Import(ImportRequest request)
         => _pipeline.Import(request);
