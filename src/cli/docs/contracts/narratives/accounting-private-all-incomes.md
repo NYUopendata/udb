@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_PRIVATE_ALL_INCOMES
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-private-all-incomes.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced private-all-incomes Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-6`.
   - 1.0.0 / 2026-04-24: Established the W3 `財2-6` CLI import narrative.
+
+## Version 1.2.0
+
+`private-all-incomes import` is the ninth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `PrivateAllIncomesSeedPipeline` binds `PrivateAllIncomesReadSourceStage`, `PrivateAllIncomesValidateStage`, `PrivateAllIncomesApplyBusinessRulesStage`, `PrivateAllIncomesShapeTargetStage`, `PrivateAllIncomesPrepareWriteStage`, `PrivateAllIncomesCommitStage`, and `PrivateAllIncomesProjectResultStage` without `PrivateAllIncomesSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W3 `財2-6` source interpretation, target table, one-source-row to eight-income-row expansion, amount and percent parsing, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -32,13 +39,12 @@ The upstream normalization contract produces a single-header workbook with year,
 
 ## Pipeline Bindings
 
-- Runtime mode: `Infrastructure.Seed.DataPipeline` adapter mode.
-- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
 - Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
-- Public CLI `StageTrace` remains the successful-stage compatibility projection.
-- Seed internal trace remains the authority for skipped/not-run stage status until the CLI contract explicitly changes.
-- Validation failures must halt before write stages.
-- `PrivateAllIncomesImporter` must not accept the local legacy `TrackedPipelineExecutor`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: no `PrivateAllIncomesSeed*Stage` adapter wrappers, successful stage trace order, and missing required header halt before write stages.
 
 ## Persistence Bindings
 

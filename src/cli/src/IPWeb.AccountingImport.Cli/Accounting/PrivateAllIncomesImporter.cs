@@ -7,33 +7,18 @@ public sealed class PrivateAllIncomesImporter
     private readonly PrivateAllIncomesSeedPipeline _pipeline;
 
     public PrivateAllIncomesImporter(
-        PrivateAllIncomesReadSourceStage readSource,
-        PrivateAllIncomesValidateStage validate,
-        PrivateAllIncomesApplyBusinessRulesStage applyBusinessRules,
-        PrivateAllIncomesShapeTargetStage shapeTarget,
-        PrivateAllIncomesPrepareWriteStage prepareWrite,
-        PrivateAllIncomesCommitStage commit,
-        PrivateAllIncomesProjectResultStage projectResult)
-        => _pipeline = new PrivateAllIncomesSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        IPrivateAllIncomesPersistence persistence)
+        => _pipeline = new PrivateAllIncomesSeedPipeline(reader, universityKeyResolver, persistence);
 
     public static PrivateAllIncomesImporter CreateDefault(
         IPrivateAllIncomesPersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new PrivateAllIncomesReadSourceStage(new OpenXmlWorksheetReader()),
-            new PrivateAllIncomesValidateStage(),
-            new PrivateAllIncomesApplyBusinessRulesStage(universityKeyResolver),
-            new PrivateAllIncomesShapeTargetStage(),
-            new PrivateAllIncomesPrepareWriteStage(),
-            new PrivateAllIncomesCommitStage(persistence),
-            new PrivateAllIncomesProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public PrivateAllIncomesImportOutcome Import(ImportRequest request)
         => _pipeline.Import(request);
