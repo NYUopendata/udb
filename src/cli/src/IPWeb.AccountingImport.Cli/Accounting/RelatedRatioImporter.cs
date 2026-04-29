@@ -7,33 +7,21 @@ public sealed class RelatedRatioImporter
     private readonly RelatedRatioSeedPipeline _pipeline;
 
     public RelatedRatioImporter(
-        RelatedRatioReadSourceStage readSource,
-        RelatedRatioValidateStage validate,
-        RelatedRatioApplyBusinessRulesStage applyBusinessRules,
-        RelatedRatioShapeTargetStage shapeTarget,
-        RelatedRatioPrepareWriteStage prepareWrite,
-        RelatedRatioCommitStage commit,
-        RelatedRatioProjectResultStage projectResult)
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        IRelatedRatioPersistence persistence)
         => _pipeline = new RelatedRatioSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+            reader,
+            universityKeyResolver,
+            persistence);
 
     public static RelatedRatioImporter CreateDefault(
         IRelatedRatioPersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new RelatedRatioReadSourceStage(new OpenXmlWorksheetReader()),
-            new RelatedRatioValidateStage(),
-            new RelatedRatioApplyBusinessRulesStage(universityKeyResolver),
-            new RelatedRatioShapeTargetStage(),
-            new RelatedRatioPrepareWriteStage(),
-            new RelatedRatioCommitStage(persistence),
-            new RelatedRatioProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public RelatedRatioImportOutcome Import(ImportRequest request) => _pipeline.Import(request);
 }

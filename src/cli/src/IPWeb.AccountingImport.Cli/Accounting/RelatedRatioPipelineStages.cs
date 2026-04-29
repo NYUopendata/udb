@@ -1,16 +1,37 @@
+using Infrastructure.Contract.Pipeline;
+using Infrastructure.Seed.DataPipeline;
+using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class RelatedRatioReadSourceStage(OpenXmlWorksheetReader reader)
+public sealed class RelatedRatioReadSourceStage(OpenXmlWorksheetReader reader, AccountingSeedPipelineContext? context = null)
+    : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
+
+    ErrorCollection<SourceWorkbook> IStage<ImportRequest, ErrorCollection<SourceWorkbook>>.Execute(ImportRequest input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "ReadSource",
+            Execute,
+            input,
+            pipelineContext,
+            static _ => 1,
+            static output => output.Rows.Count,
+            output => pipelineContext.SetSourceRowCount(output.Rows.Count));
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Validate")]
-public sealed class RelatedRatioValidateStage
+public sealed class RelatedRatioValidateStage(AccountingSeedPipelineContext? context = null)
+    : IValidateStage<SourceWorkbook, RelatedRatioValidatedSourceWorkbook>
 {
     public RelatedRatioValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -32,10 +53,25 @@ public sealed class RelatedRatioValidateStage
 
         return new RelatedRatioValidatedSourceWorkbook(input, RelatedRatioHeaderMapBuilder.Build(input.Headers));
     }
+
+    ErrorCollection<RelatedRatioValidatedSourceWorkbook> IStage<SourceWorkbook, ErrorCollection<RelatedRatioValidatedSourceWorkbook>>.Execute(SourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "Validate",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Source.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ApplyBusinessRules")]
-public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
+public sealed class RelatedRatioApplyBusinessRulesStage(
+    IUniversityKeyResolver universityKeyResolver,
+    AccountingSeedPipelineContext? context = null)
+    : IApplyBusinessRulesStage<RelatedRatioValidatedSourceWorkbook, RelatedRatioBusinessRulesResult>
 {
     public RelatedRatioBusinessRulesResult Execute(RelatedRatioValidatedSourceWorkbook input)
     {
@@ -110,17 +146,43 @@ public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver u
 
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<RelatedRatioField, int> map, RelatedRatioField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
+
+    ErrorCollection<RelatedRatioBusinessRulesResult> IStage<RelatedRatioValidatedSourceWorkbook, ErrorCollection<RelatedRatioBusinessRulesResult>>.Execute(RelatedRatioValidatedSourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "ApplyBusinessRules",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Source.Rows.Count,
+            static output => output.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ShapeTarget")]
-public sealed class RelatedRatioShapeTargetStage
+public sealed class RelatedRatioShapeTargetStage(AccountingSeedPipelineContext? context = null)
+    : IShapeTargetStage<RelatedRatioBusinessRulesResult, ShapedRelatedRatioBatch>
 {
     public ShapedRelatedRatioBatch Execute(RelatedRatioBusinessRulesResult input)
         => new(new RelatedRatioBatch(input.Rows), input.UniversityResolutionMode);
+
+    ErrorCollection<ShapedRelatedRatioBatch> IStage<RelatedRatioBusinessRulesResult, ErrorCollection<ShapedRelatedRatioBatch>>.Execute(RelatedRatioBusinessRulesResult input)
+        => AccountingSeedStageExecution.Execute(
+            "ShapeTarget",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Batch.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("PrepareWrite")]
-public sealed class RelatedRatioPrepareWriteStage
+public sealed class RelatedRatioPrepareWriteStage(AccountingSeedPipelineContext? context = null)
+    : IPrepareWriteStage<ShapedRelatedRatioBatch, RelatedRatioWritePlan>
 {
     public RelatedRatioWritePlan Execute(RelatedRatioPrepareWriteInput input)
     {
@@ -144,19 +206,54 @@ public sealed class RelatedRatioPrepareWriteStage
             input.ShapedBatch.UniversityResolutionMode,
             rows);
     }
+
+    ErrorCollection<RelatedRatioWritePlan> IStage<ShapedRelatedRatioBatch, ErrorCollection<RelatedRatioWritePlan>>.Execute(ShapedRelatedRatioBatch input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "PrepareWrite",
+            Execute,
+            new RelatedRatioPrepareWriteInput(input, pipelineContext.Request.Target == ReportPersistenceTarget.Json),
+            pipelineContext,
+            static source => source.ShapedBatch.Batch.Rows.Count,
+            static output => output.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class RelatedRatioCommitStage(IRelatedRatioPersistence persistence)
+public sealed class RelatedRatioCommitStage(IRelatedRatioPersistence persistence, AccountingSeedPipelineContext? context = null)
+    : ICommitStage<RelatedRatioWritePlan, RelatedRatioCommitResult>
 {
     public RelatedRatioCommitResult Execute(RelatedRatioCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
+
+    ErrorCollection<RelatedRatioCommitResult> IStage<RelatedRatioWritePlan, ErrorCollection<RelatedRatioCommitResult>>.Execute(RelatedRatioWritePlan input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "Commit",
+            Execute,
+            new RelatedRatioCommitInput(input, pipelineContext.Request),
+            pipelineContext,
+            static source => source.WritePlan.Rows.Count,
+            static output => output.WritePlan.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ProjectResult")]
-public sealed class RelatedRatioProjectResultStage
+public sealed class RelatedRatioProjectResultStage(AccountingSeedPipelineContext? context = null)
+    : IProjectResultStage<RelatedRatioCommitResult, RelatedRatioImportOutcome>
 {
     public RelatedRatioImportOutcome Execute(RelatedRatioProjectResultInput input)
+        => Project(input);
+
+    private static RelatedRatioImportOutcome Project(RelatedRatioProjectResultInput input)
         => new(
             Success: true,
             TableName: input.CommitResult.WritePlan.TableName,
@@ -165,6 +262,20 @@ public sealed class RelatedRatioProjectResultStage
             StageTraces: input.StageTraces,
             Issues: [],
             Persistence: input.CommitResult.Persistence);
+
+    RelatedRatioImportOutcome IStage<RelatedRatioCommitResult, RelatedRatioImportOutcome>.Execute(RelatedRatioCommitResult input)
+    {
+        var pipelineContext = RequiredContext();
+        var outcome = Project(new RelatedRatioProjectResultInput(
+            pipelineContext.SourceRowCount,
+            pipelineContext.SnapshotStageTraces(),
+            input));
+        pipelineContext.RecordSuccess("ProjectResult", input.WritePlan.Rows.Count, outcome.PreparedRowCount);
+        return outcome with { StageTraces = pipelineContext.SnapshotStageTraces() };
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 public sealed record RelatedRatioBusinessRulesResult(IReadOnlyList<RelatedRatioRow> Rows, string UniversityResolutionMode);

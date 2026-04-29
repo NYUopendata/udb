@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_RELATED_RATIO
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-related-ratio.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced related-ratio Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W2 `財1-5`.
   - 1.0.0 / 2026-04-23: Established the W2 `財1-5` CLI import narrative.
+
+## Version 1.2.0
+
+`related-ratio import` is the fifth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `RelatedRatioSeedPipeline` binds `RelatedRatioReadSourceStage`, `RelatedRatioValidateStage`, `RelatedRatioApplyBusinessRulesStage`, `RelatedRatioShapeTargetStage`, `RelatedRatioPrepareWriteStage`, `RelatedRatioCommitStage`, and `RelatedRatioProjectResultStage` without `RelatedRatioSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W2 `財1-5` source interpretation, target table, one-source-row to four-ratio-row expansion, percent parsing, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -32,12 +39,12 @@ The upstream normalization contract produces a single-header workbook with year,
 
 ## Pipeline Bindings
 
-- Runtime foundation: `Infrastructure.Seed.DataPipeline` 3.2.0 through the shared CLI runtime environment contract.
-- Adoption mode: adapter-first for `related-ratio import` only.
-- Canonical stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
-- Failure policy: Seed halts after the first failed stage; public CLI traces project only successful legacy-compatible stages.
-- Adapter boundary: legacy stage execution is allowed only inside Seed DataPipeline stage adapters while this importer remains in adapter mode.
-- Legacy removal follows `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates`.
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: no `RelatedRatioSeed*Stage` adapter wrappers, successful stage trace order, and missing `營運活動淨現金流量占流動負債比率(%)` header halt after `ReadSource`.
 
 ## Persistence Bindings
 
