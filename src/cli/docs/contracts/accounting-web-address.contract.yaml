@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_web_address_import
 metadata:
   created_date: "2026-04-23"
-  version: "1.1.0"
+  version: "1.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingweb_addressimport
   changelog:
+    - version: "1.2.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_web_address
+      binding_ref: narratives/accounting-web-address.md#version-120
     - version: "1.1.0"
       date: "2026-04-28"
       category: minor
@@ -102,12 +107,12 @@ preprocess:
       output_headers: [設立別, 學校類別, 學校代碼, 學校名稱, 財務公告網址]
 pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
-  runtime_mode: infrastructure_seed_data_pipeline_adapter
+  runtime_mode: infrastructure_seed_data_pipeline_direct
   adoption_scope: web_address_import_only
-  legacy_bridge:
-    mode: adapter_first
-    reason: preserve shared W2/W3 web-address mapping and public CLI outcome shape while delegating orchestration to the shared Seed pipeline executor
-    removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  direct_seed_stage:
+    mode: report_stages_implement_seed_interfaces
+    reason: remove web-address adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
   stage_order:
     - ReadSource
@@ -117,16 +122,18 @@ pipeline:
     - PrepareWrite
     - Commit
     - ProjectResult
-  public_trace_projection:
-    mode: successful_legacy_compatible_stages_only
-    skipped_stage_authority: seed_internal_trace
   failure_policy:
-    halt_on_validation_error: true
-    write_stages_after_validation_failure: forbidden
+    executor_behavior: halt_on_first_failed_stage
+    skipped_stage_authority: seed_step_trace
+    cli_stage_trace_projection: succeeded_legacy_stages_only
+  seed_error_mapping:
+    validation_issue_source: legacy_validation_issue
+    unexpected_issue_code: UnexpectedImportError
   required_tests:
     - web_address_importer_constructor_rejects_legacy_executor
     - successful_import_preserves_public_stage_trace_order
     - missing_required_header_halts_before_prepare_write
+    - direct_seed_importer_has_no_adapter_stage_wrappers
 persistence:
   port_contract_ref: accounting.report_persistence.port
   report_contract_ref: accounting.web_address.persistence

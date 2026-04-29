@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_WEB_ADDRESS
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-web-address.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced web-address Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration and legacy executor sunset evidence.
   - 1.0.0 / 2026-04-23: Established the shared W2 `財1-4` and W3 `財2-4(0130已提供)` CLI import narrative.
+
+## Version 1.2.0
+
+`web-address import` is the tenth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `WebAddressSeedPipeline` binds `WebAddressReadSourceStage`, `WebAddressValidateStage`, `WebAddressApplyBusinessRulesStage`, `WebAddressShapeTargetStage`, `WebAddressPrepareWriteStage`, `WebAddressCommitStage`, and `WebAddressProjectResultStage` without `WebAddressSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. Shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, nullable year behavior, web-address normalization, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -32,9 +39,12 @@ The upstream normalization contract produces a single-header workbook with `設�
 
 ## Pipeline Bindings
 
-Seed adapter mode uses `accounting.web_address.import` as the Seed definition id and executes `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` in order.
-
-The public CLI still projects the legacy-compatible successful `StageTrace` list. Validation failures stop before write stages, and skipped stage authority remains internal to Seed until a future CLI contract explicitly exposes it.
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: no `WebAddressSeed*Stage` adapter wrappers, successful stage trace order, and missing required header halt before write stages.
 
 ## Persistence Bindings
 

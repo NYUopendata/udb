@@ -58,6 +58,7 @@ public sealed class AccountingSeedSupportBoundaryTests
         "PrivateCurrentExpenditure",
         "PrivateCapitalExpenditure",
         "PrivateAllIncomes",
+        "WebAddress",
     ];
 
     [Fact]

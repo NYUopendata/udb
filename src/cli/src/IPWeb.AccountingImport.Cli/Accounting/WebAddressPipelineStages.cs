@@ -1,16 +1,37 @@
+using Infrastructure.Contract.Pipeline;
+using Infrastructure.Seed.DataPipeline;
+using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class WebAddressReadSourceStage(OpenXmlWorksheetReader reader)
+public sealed class WebAddressReadSourceStage(OpenXmlWorksheetReader reader, AccountingSeedPipelineContext? context = null)
+    : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
+
+    ErrorCollection<SourceWorkbook> IStage<ImportRequest, ErrorCollection<SourceWorkbook>>.Execute(ImportRequest input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "ReadSource",
+            Execute,
+            input,
+            pipelineContext,
+            static _ => 1,
+            static output => output.Rows.Count,
+            output => pipelineContext.SetSourceRowCount(output.Rows.Count));
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Validate")]
-public sealed class WebAddressValidateStage
+public sealed class WebAddressValidateStage(AccountingSeedPipelineContext? context = null)
+    : IValidateStage<SourceWorkbook, WebAddressValidatedSourceWorkbook>
 {
     public WebAddressValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -32,10 +53,25 @@ public sealed class WebAddressValidateStage
 
         return new WebAddressValidatedSourceWorkbook(input, WebAddressHeaderMapBuilder.Build(input.Headers));
     }
+
+    ErrorCollection<WebAddressValidatedSourceWorkbook> IStage<SourceWorkbook, ErrorCollection<WebAddressValidatedSourceWorkbook>>.Execute(SourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "Validate",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Source.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ApplyBusinessRules")]
-public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
+public sealed class WebAddressApplyBusinessRulesStage(
+    IUniversityKeyResolver universityKeyResolver,
+    AccountingSeedPipelineContext? context = null)
+    : IApplyBusinessRulesStage<WebAddressValidatedSourceWorkbook, WebAddressBusinessRulesResult>
 {
     public WebAddressBusinessRulesResult Execute(WebAddressValidatedSourceWorkbook input)
     {
@@ -101,17 +137,43 @@ public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver uni
 
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<WebAddressField, int> map, WebAddressField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
+
+    ErrorCollection<WebAddressBusinessRulesResult> IStage<WebAddressValidatedSourceWorkbook, ErrorCollection<WebAddressBusinessRulesResult>>.Execute(WebAddressValidatedSourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "ApplyBusinessRules",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Source.Rows.Count,
+            static output => output.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ShapeTarget")]
-public sealed class WebAddressShapeTargetStage
+public sealed class WebAddressShapeTargetStage(AccountingSeedPipelineContext? context = null)
+    : IShapeTargetStage<WebAddressBusinessRulesResult, ShapedWebAddressBatch>
 {
     public ShapedWebAddressBatch Execute(WebAddressBusinessRulesResult input)
         => new(new WebAddressBatch(input.Rows), input.UniversityResolutionMode);
+
+    ErrorCollection<ShapedWebAddressBatch> IStage<WebAddressBusinessRulesResult, ErrorCollection<ShapedWebAddressBatch>>.Execute(WebAddressBusinessRulesResult input)
+        => AccountingSeedStageExecution.Execute(
+            "ShapeTarget",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Batch.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("PrepareWrite")]
-public sealed class WebAddressPrepareWriteStage
+public sealed class WebAddressPrepareWriteStage(AccountingSeedPipelineContext? context = null)
+    : IPrepareWriteStage<ShapedWebAddressBatch, WebAddressWritePlan>
 {
     public WebAddressWritePlan Execute(WebAddressPrepareWriteInput input)
     {
@@ -134,19 +196,54 @@ public sealed class WebAddressPrepareWriteStage
             input.ShapedBatch.UniversityResolutionMode,
             rows);
     }
+
+    ErrorCollection<WebAddressWritePlan> IStage<ShapedWebAddressBatch, ErrorCollection<WebAddressWritePlan>>.Execute(ShapedWebAddressBatch input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "PrepareWrite",
+            Execute,
+            new WebAddressPrepareWriteInput(input, pipelineContext.Request.Target == ReportPersistenceTarget.Json),
+            pipelineContext,
+            static source => source.ShapedBatch.Batch.Rows.Count,
+            static output => output.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class WebAddressCommitStage(IWebAddressPersistence persistence)
+public sealed class WebAddressCommitStage(IWebAddressPersistence persistence, AccountingSeedPipelineContext? context = null)
+    : ICommitStage<WebAddressWritePlan, WebAddressCommitResult>
 {
     public WebAddressCommitResult Execute(WebAddressCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
+
+    ErrorCollection<WebAddressCommitResult> IStage<WebAddressWritePlan, ErrorCollection<WebAddressCommitResult>>.Execute(WebAddressWritePlan input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "Commit",
+            Execute,
+            new WebAddressCommitInput(input, pipelineContext.Request),
+            pipelineContext,
+            static source => source.WritePlan.Rows.Count,
+            static output => output.WritePlan.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ProjectResult")]
-public sealed class WebAddressProjectResultStage
+public sealed class WebAddressProjectResultStage(AccountingSeedPipelineContext? context = null)
+    : IProjectResultStage<WebAddressCommitResult, WebAddressImportOutcome>
 {
     public WebAddressImportOutcome Execute(WebAddressProjectResultInput input)
+        => Project(input);
+
+    private static WebAddressImportOutcome Project(WebAddressProjectResultInput input)
         => new(
             Success: true,
             TableName: input.CommitResult.WritePlan.TableName,
@@ -155,6 +252,20 @@ public sealed class WebAddressProjectResultStage
             StageTraces: input.StageTraces,
             Issues: [],
             Persistence: input.CommitResult.Persistence);
+
+    WebAddressImportOutcome IStage<WebAddressCommitResult, WebAddressImportOutcome>.Execute(WebAddressCommitResult input)
+    {
+        var pipelineContext = RequiredContext();
+        var outcome = Project(new WebAddressProjectResultInput(
+            pipelineContext.SourceRowCount,
+            pipelineContext.SnapshotStageTraces(),
+            input));
+        pipelineContext.RecordSuccess("ProjectResult", input.WritePlan.Rows.Count, outcome.PreparedRowCount);
+        return outcome with { StageTraces = pipelineContext.SnapshotStageTraces() };
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 public sealed record WebAddressBusinessRulesResult(IReadOnlyList<WebAddressRow> Rows, string UniversityResolutionMode);

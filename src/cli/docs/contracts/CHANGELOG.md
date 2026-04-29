@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.49.0
+- Version: 1.50.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.50.0 / 2026-04-29: Added direct Seed-stage convergence for `web-address import` and removed its adapter stage wrappers.
   - 1.49.0 / 2026-04-29: Added direct Seed-stage convergence for `private-all-incomes import` and removed its adapter stage wrappers.
   - 1.48.0 / 2026-04-29: Added direct Seed-stage convergence for `private-capital-expenditure import` and removed its adapter stage wrappers.
   - 1.47.0 / 2026-04-29: Added direct Seed-stage convergence for `private-current-expenditure import` and removed its adapter stage wrappers.
@@ -349,6 +350,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-related-ratio-persistence.md`.
 
 ## accounting.web_address.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `WebAddressSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, nullable year behavior, web-address normalization, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `WebAddressSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-web-address.md`.
 
 ### 1.1.0 - 2026-04-28
 
