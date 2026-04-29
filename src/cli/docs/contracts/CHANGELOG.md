@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.42.0
+- Version: 1.43.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.43.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-sheet import` and removed its adapter stage wrappers.
   - 1.42.0 / 2026-04-29: Added direct Seed-stage convergence for `tuitions-fees-income import` and removed its adapter stage wrappers.
   - 1.41.0 / 2026-04-29: Added direct Seed-stage convergence for `cash-flows import` and removed its adapter stage wrappers.
   - 1.40.0 / 2026-04-29: Removed remaining local legacy pipeline residue from `accounting.cli_runtime.environment` analyzer compatibility checks, wrapper naming, and transition-only tests.
@@ -318,6 +319,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-web-address-persistence.md`.
 
 ## accounting.balance_sheet.import
+
+### 1.3.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `BalanceSheetSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W1 `財2-3` source interpretation, target table, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `BalanceSheetSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
 
 ### 1.2.0 - 2026-04-28
 
