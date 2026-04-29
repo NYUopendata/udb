@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.45.0
+- Version: 1.46.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.46.0 / 2026-04-29: Added direct Seed-stage convergence for `financial-situation import` and removed its adapter stage wrappers.
   - 1.45.0 / 2026-04-29: Added direct Seed-stage convergence for `related-ratio import` and removed its adapter stage wrappers.
   - 1.44.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-of-payments import` and removed its adapter stage wrappers.
   - 1.43.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-sheet import` and removed its adapter stage wrappers.
@@ -218,6 +219,16 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-balance-of-payments-persistence.md`.
 
 ## accounting.financial_situation.import
+
+### 1.3.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `FinancialSituationSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W2 `財1-6` public behavior, W4 `財2-9` private CPA audit behavior, target table, row expansion, count mismatch validation, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `FinancialSituationSeed*Stage` wrappers remain.
+- Renamed an analyzer test sample class from a financial-situation-specific wrapper name to a generic adapter-mode bridge name so test code no longer carries financial-situation adapter residue.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
 
 ### 1.2.0 - 2026-04-27
 

@@ -54,6 +54,7 @@ public sealed class AccountingSeedSupportBoundaryTests
         "BalanceSheet",
         "BalanceOfPayments",
         "RelatedRatio",
+        "FinancialSituation",
     ];
 
     [Fact]

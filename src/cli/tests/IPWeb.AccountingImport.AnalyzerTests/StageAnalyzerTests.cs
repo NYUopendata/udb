@@ -127,7 +127,7 @@ public sealed class StageAnalyzerTests
                     public string Execute(string input) => input;
                 }
 
-                public sealed class FinancialSituationSeedProjectResultStage
+                public sealed class AdapterModeSeedProjectResultStage
                     : Infrastructure.Seed.DataPipeline.IProjectResultStage<string, string>
                 {
                     public string Execute(string input)

@@ -7,33 +7,21 @@ public sealed class FinancialSituationImporter
     private readonly FinancialSituationSeedPipeline _pipeline;
 
     public FinancialSituationImporter(
-        FinancialSituationReadSourceStage readSource,
-        FinancialSituationValidateStage validate,
-        FinancialSituationApplyBusinessRulesStage applyBusinessRules,
-        FinancialSituationShapeTargetStage shapeTarget,
-        FinancialSituationPrepareWriteStage prepareWrite,
-        FinancialSituationCommitStage commit,
-        FinancialSituationProjectResultStage projectResult)
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        IFinancialSituationPersistence persistence)
         => _pipeline = new FinancialSituationSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+            reader,
+            universityKeyResolver,
+            persistence);
 
     public static FinancialSituationImporter CreateDefault(
         IFinancialSituationPersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new FinancialSituationReadSourceStage(new OpenXmlWorksheetReader()),
-            new FinancialSituationValidateStage(),
-            new FinancialSituationApplyBusinessRulesStage(universityKeyResolver),
-            new FinancialSituationShapeTargetStage(),
-            new FinancialSituationPrepareWriteStage(),
-            new FinancialSituationCommitStage(persistence),
-            new FinancialSituationProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public FinancialSituationImportOutcome Import(ImportRequest request) => _pipeline.Import(request);
 }

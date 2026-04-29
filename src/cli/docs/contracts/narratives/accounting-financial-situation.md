@@ -1,14 +1,21 @@
 # Contract Narrative: ACCOUNTING_FINANCIAL_SITUATION
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
-- Last updated: 2026-04-27
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-financial-situation.contract.yaml`
 - Changelog:
+  - 1.3.0 / 2026-04-29: Replaced financial-situation Seed adapter wrappers with direct Seed stage interfaces.
   - 1.2.0 / 2026-04-27: Adopted `Infrastructure.Seed.DataPipeline` through adapter mode for the shared `financial-situation import` pipeline while preserving the existing CLI outcome shape.
   - 1.1.0 / 2026-04-27: Added the W4 `財2-9/114年全部畫面` private CPA audit source profile under the same `financial-situation import` command and `ACCOUNTING_FINANCIAL_SITUATION` target.
   - 1.0.0 / 2026-04-24: Established and implemented the shared W2 `財1-6-113` plus `財1-6-114` CLI import narrative.
+
+## Version 1.3.0
+
+`financial-situation import` is the sixth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `FinancialSituationSeedPipeline` binds `FinancialSituationReadSourceStage`, `FinancialSituationValidateStage`, `FinancialSituationApplyBusinessRulesStage`, `FinancialSituationShapeTargetStage`, `FinancialSituationPrepareWriteStage`, `FinancialSituationCommitStage`, and `FinancialSituationProjectResultStage` without `FinancialSituationSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W2 `財1-6` public source interpretation, W4 `財2-9/114年全部畫面` private CPA audit source interpretation, target table, row expansion, count mismatch validation, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.2.0
 
@@ -48,11 +55,12 @@ For W4 `114年全部畫面`, normalization produces one flattened header row wit
 
 ## Pipeline Bindings
 
-The canonical stage order is `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, then `ProjectResult`.
-
-For version 1.2.0, Seed is the runtime orchestrator and the report-specific stages are bridged through adapter classes. Validation exceptions are mapped into Seed error results, then projected back to `ValidationIssue` for the CLI outcome. This keeps existing command callers stable while moving the execution authority to the shared bottom-layer pipeline.
-
-Successful imports must expose the same seven public stage traces as before. Failures must stop before later write-related stages; for example, a private CPA audit count mismatch stops after `Validate`, and a missing required header stops after `ReadSource`.
+- Runtime contract: `accounting.cli_runtime.environment`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
+- Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
+- Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
+- Required tests: no `FinancialSituationSeed*Stage` adapter wrappers, successful public stage trace order, private CPA audit count-mismatch halt, and missing required header halt.
 
 ## Persistence Bindings
 
