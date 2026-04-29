@@ -12,7 +12,6 @@ public sealed class AccountingSeedSupportBoundaryTests
     private static readonly string[] SupportTypeNames =
     [
         "AccountingSeedPipelineContext",
-        "AccountingSeedStageAdapter",
         "AccountingSeedStageExecution",
         "AccountingSeedErrorMapper",
         "AccountingSeedValidationError",
@@ -79,6 +78,14 @@ public sealed class AccountingSeedSupportBoundaryTests
             .ToArray();
 
         Assert.Empty(reportSpecificReferences);
+    }
+
+    [Fact]
+    public void Shared_accounting_seed_support_does_not_keep_adapter_bridge()
+    {
+        var cliAssembly = typeof(CashFlowsCommand).Assembly;
+
+        Assert.Null(cliAssembly.GetType($"{AccountingNamespace}.AccountingSeedStageAdapter"));
     }
 
     [Fact]

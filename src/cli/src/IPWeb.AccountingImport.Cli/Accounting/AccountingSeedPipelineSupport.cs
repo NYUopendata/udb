@@ -22,26 +22,6 @@ public sealed class AccountingSeedPipelineContext(ImportRequest request)
         => _stageTraces.Add(new StageTrace(stage, inputCount, outputCount));
 }
 
-internal static class AccountingSeedStageAdapter
-{
-    public static ErrorCollection<TOutput> Execute<TInput, TOutput>(
-        string stage,
-        Func<TInput, TOutput> execute,
-        TInput input,
-        AccountingSeedPipelineContext context,
-        Func<TInput, int> inputCount,
-        Func<TOutput, int> outputCount,
-        Action<TOutput>? afterSuccess = null)
-        => AccountingSeedStageExecution.Execute(
-            stage,
-            execute,
-            input,
-            context,
-            inputCount,
-            outputCount,
-            afterSuccess);
-}
-
 internal static class AccountingSeedStageExecution
 {
     public static ErrorCollection<TOutput> Execute<TInput, TOutput>(

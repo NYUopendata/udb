@@ -106,7 +106,7 @@ public sealed class StageAnalyzerTests
     }
 
     [Fact]
-    public async Task Infrastructure_seed_stage_adapter_can_call_stage_behavior()
+    public async Task Seed_stage_adapter_wrapper_call_reports_diagnostic()
     {
         const string source = """
             using IPWeb.AccountingImport.Contracts.Governance;
@@ -132,6 +132,36 @@ public sealed class StageAnalyzerTests
                 {
                     public string Execute(string input)
                         => new ProjectResultBehaviorStage().Execute(input);
+                }
+            }
+            """;
+
+        var diagnostics = await AnalyzerTestHost.RunAsync(source);
+
+        Assert.Contains(diagnostics, diagnostic => diagnostic.Id == "IPAC013");
+    }
+
+    [Fact]
+    public async Task Direct_seed_stage_interface_implementation_does_not_report_direct_execute()
+    {
+        const string source = """
+            using IPWeb.AccountingImport.Contracts.Governance;
+
+            namespace Infrastructure.Seed.DataPipeline
+            {
+                public interface IProjectResultStage<TInput, TOutput>
+                {
+                    TOutput Execute(TInput input);
+                }
+            }
+
+            namespace IPWeb.AccountingImport.Cli.Accounting
+            {
+                [Stage("ProjectResult")]
+                public sealed class ProjectResultStage
+                    : Infrastructure.Seed.DataPipeline.IProjectResultStage<string, string>
+                {
+                    public string Execute(string input) => input;
                 }
             }
             """;

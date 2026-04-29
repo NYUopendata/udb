@@ -28,8 +28,7 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
         }
 
         var containingType = context.ContainingSymbol?.ContainingType;
-        if (containingType is null ||
-            IsInfrastructureSeedStageAdapter(containingType))
+        if (containingType is null)
         {
             return;
         }
@@ -49,9 +48,4 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
             attribute.AttributeClass.ContainingNamespace.ToDisplayString()
                 .StartsWith("IPWeb.AccountingImport.Contracts.Governance", StringComparison.Ordinal));
 
-    private static bool IsInfrastructureSeedStageAdapter(INamedTypeSymbol symbol)
-        => symbol.Name.Contains("Seed", StringComparison.Ordinal) &&
-           symbol.AllInterfaces.Any(static item =>
-               item.ContainingNamespace.ToDisplayString() == "Infrastructure.Seed.DataPipeline" &&
-               item.Name.EndsWith("Stage", StringComparison.Ordinal));
 }
