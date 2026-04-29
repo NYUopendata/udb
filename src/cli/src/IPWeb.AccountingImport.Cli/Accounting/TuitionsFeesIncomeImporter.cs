@@ -7,33 +7,21 @@ public sealed class TuitionsFeesIncomeImporter
     private readonly TuitionsFeesIncomeSeedPipeline _pipeline;
 
     public TuitionsFeesIncomeImporter(
-        TuitionsFeesIncomeReadSourceStage readSource,
-        TuitionsFeesIncomeValidateStage validate,
-        TuitionsFeesIncomeApplyBusinessRulesStage applyBusinessRules,
-        TuitionsFeesIncomeShapeTargetStage shapeTarget,
-        TuitionsFeesIncomePrepareWriteStage prepareWrite,
-        TuitionsFeesIncomeCommitStage commit,
-        TuitionsFeesIncomeProjectResultStage projectResult)
+        OpenXmlWorksheetReader reader,
+        IUniversityKeyResolver universityKeyResolver,
+        ITuitionsFeesIncomePersistence persistence)
         => _pipeline = new TuitionsFeesIncomeSeedPipeline(
-            readSource,
-            validate,
-            applyBusinessRules,
-            shapeTarget,
-            prepareWrite,
-            commit,
-            projectResult);
+            reader,
+            universityKeyResolver,
+            persistence);
 
     public static TuitionsFeesIncomeImporter CreateDefault(
         ITuitionsFeesIncomePersistence persistence,
         IUniversityKeyResolver universityKeyResolver)
         => new(
-            new TuitionsFeesIncomeReadSourceStage(new OpenXmlWorksheetReader()),
-            new TuitionsFeesIncomeValidateStage(),
-            new TuitionsFeesIncomeApplyBusinessRulesStage(universityKeyResolver),
-            new TuitionsFeesIncomeShapeTargetStage(),
-            new TuitionsFeesIncomePrepareWriteStage(),
-            new TuitionsFeesIncomeCommitStage(persistence),
-            new TuitionsFeesIncomeProjectResultStage());
+            new OpenXmlWorksheetReader(),
+            universityKeyResolver,
+            persistence);
 
     public TuitionsFeesIncomeImportOutcome Import(ImportRequest request)
         => _pipeline.Import(request);

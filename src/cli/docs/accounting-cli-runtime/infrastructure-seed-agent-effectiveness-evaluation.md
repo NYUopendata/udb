@@ -1,12 +1,13 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.4.2
+- Version: 1.4.3
 - Status: active
 - Last updated: 2026-04-29
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.4.3 / 2026-04-29: Added W1 `財2-2` tuition-fees-income direct Seed-stage convergence evaluation after adapter wrapper removal.
   - 1.4.2 / 2026-04-29: Added W1 `財2-1` cash-flow direct Seed-stage convergence evaluation after adapter wrapper removal.
   - 1.4.1 / 2026-04-29: Added legacy pipeline residue cleanup evaluation after direct Seed-stage convergence review.
   - 1.4.0 / 2026-04-29: Added direct Seed-stage convergence evaluation for removing local `IStage`.
@@ -1027,7 +1028,68 @@ Verdict:
 - propose Infrastructure.Seed change: not yet.
 - contract/test changes before next importer: require red-first wrapper-removal coverage, targeted functional/unit tests, and a three-round contract plus QA review gate.
 
-## 17. Required Evaluation Record For Next Importer Or Direct Seed Conversion
+## 17. Direct Seed-Stage Convergence Evaluation - Tuitions-Fees-Income
+
+Importer:
+- Command: `tuitions-fees-income import`
+- Source profile: W1 `財2-2`
+- Target table: `ACCOUNTING_TUITIONS_FEES_INCOME`
+- Migration mode: direct Seed-stage convergence after adapter-mode acceptance.
+- Acceptance workbook: Existing W1 `財2-2` normalized workbook evidence remains the data acceptance baseline; this slice changes orchestration binding only.
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: `TuitionsFeesIncomeSeedPipeline` now binds the seven Seed stage roles directly to tuition-fees-income report stage classes, so the report no longer needs `TuitionsFeesIncomeSeed*Stage` adapter wrappers.
+- observed defect: The same context-in-constructor pattern from cash-flow repeated, confirming this is a direct-stage implementation concern rather than a cash-flow-only detail.
+- required Seed/API/test change: Track one more direct-stage importer before extracting a package or local helper for context injection.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Direct Seed interfaces again require explicit implementation of `Infrastructure.Contract.Pipeline.IStage<,>` for the Seed executor.
+- runtime issue found: None in targeted tuition-fees-income functional tests.
+- type/model change needed: No DTO, write-plan, percent parsing, or persistence model changes.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.tuitions_fees_income.import` 1.2.0 direct Seed-stage convergence.
+- related test: `AccountingSeedSupportBoundaryTests.Direct_seed_importers_do_not_keep_adapter_stage_wrappers`.
+- related acceptance evidence: Existing tuition-fees-income JSON/MSSQL/verifier acceptance remains valid because source interpretation, write plan, target table, and persistence port did not change.
+- review finding: Global analyzer adapter exception must remain until the remaining eight report wrappers are converted.
+
+Shortcut prevention result:
+- effective: yes.
+- shortcut attempted or possible: Removing wrapper classes could have made importer code call public stage `Execute` methods directly.
+- guard that caught it: `IPAC013` remains active, and the direct implementation routes Seed execution through explicit stage interface implementations.
+- missing guard: Add a direct-stage architecture guard later to verify direct-stage importers do not use `AccountingSeedStageAdapter`.
+
+Error localization result:
+- effective: partial.
+- failing stage: Red-first architecture failure localized to the `TuitionsFeesIncomeSeed*Stage` wrapper list.
+- public issue code: Existing tuition-fees-income validation issue codes remain unchanged.
+- skipped side-effect stage: Existing missing-`總收入` functional coverage still proves no write-stage projection.
+- trace improvement needed: Seed internal `NotRun` status remains internal; public `StageTrace` is still the compatibility projection.
+
+Acceptance strength result:
+- effective: partial.
+- JSON evidence: Existing W1 `財2-2` JSON acceptance remains the baseline.
+- MSSQL evidence: Existing W1 `財2-2` MSSQL acceptance remains the baseline.
+- verifier evidence: Existing source-to-database verifier evidence remains the baseline.
+- missing acceptance: None after the full `src/cli` suite passed; no new real workbook run is required for this runtime-only direct-stage slice.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: Removed for cash-flow and tuition-fees-income; eight adapter-mode importers still use wrappers.
+- difficult mapping: `ProjectResultStage` again needed a private projection helper so explicit Seed interface execution would not look like a forbidden direct call to public stage `Execute`.
+- proposed Seed improvement: If the next direct-stage importer repeats the same context and projection helper pattern, consider a local direct-stage helper before proposing an `Infrastructure.Seed` package change.
+- apply now or after more importers: After one more direct-stage slice.
+
+Verdict:
+- continue adapter mode: yes, for the remaining eight importers.
+- extract common abstraction now: not yet; one more direct-stage slice should confirm whether the helper shape is stable.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: require red-first wrapper-removal coverage, targeted functional/unit tests, and a three-round contract plus QA review gate.
+
+## 18. Required Evaluation Record For Next Importer Or Direct Seed Conversion
 
 For each next importer, add a new section with this template:
 
@@ -1094,7 +1156,7 @@ Verdict:
 - contract/test changes before next importer:
 ```
 
-## 18. Decision Rules
+## 19. Decision Rules
 
 - One importer finding may update tests or contract wording, but should not force a bottom-layer abstraction by itself.
 - Two repeated findings across different importers justify shared adapter helper design.

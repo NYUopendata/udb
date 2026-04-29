@@ -1,16 +1,37 @@
+using Infrastructure.Contract.Pipeline;
+using Infrastructure.Seed.DataPipeline;
+using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class TuitionsFeesIncomeReadSourceStage(OpenXmlWorksheetReader reader)
+public sealed class TuitionsFeesIncomeReadSourceStage(OpenXmlWorksheetReader reader, AccountingSeedPipelineContext? context = null)
+    : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
+
+    ErrorCollection<SourceWorkbook> IStage<ImportRequest, ErrorCollection<SourceWorkbook>>.Execute(ImportRequest input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "ReadSource",
+            Execute,
+            input,
+            pipelineContext,
+            static _ => 1,
+            static output => output.Rows.Count,
+            output => pipelineContext.SetSourceRowCount(output.Rows.Count));
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Validate")]
-public sealed class TuitionsFeesIncomeValidateStage
+public sealed class TuitionsFeesIncomeValidateStage(AccountingSeedPipelineContext? context = null)
+    : IValidateStage<SourceWorkbook, TuitionsFeesIncomeValidatedSourceWorkbook>
 {
     public TuitionsFeesIncomeValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -32,10 +53,25 @@ public sealed class TuitionsFeesIncomeValidateStage
 
         return new TuitionsFeesIncomeValidatedSourceWorkbook(input, TuitionsFeesIncomeHeaderMapBuilder.Build(input.Headers));
     }
+
+    ErrorCollection<TuitionsFeesIncomeValidatedSourceWorkbook> IStage<SourceWorkbook, ErrorCollection<TuitionsFeesIncomeValidatedSourceWorkbook>>.Execute(SourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "Validate",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Source.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ApplyBusinessRules")]
-public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
+public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(
+    IUniversityKeyResolver universityKeyResolver,
+    AccountingSeedPipelineContext? context = null)
+    : IApplyBusinessRulesStage<TuitionsFeesIncomeValidatedSourceWorkbook, TuitionsFeesIncomeBusinessRulesResult>
 {
     public TuitionsFeesIncomeBusinessRulesResult Execute(TuitionsFeesIncomeValidatedSourceWorkbook input)
     {
@@ -113,17 +149,43 @@ public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(IUniversityKeyReso
 
     private static string? GetOptional(WorksheetRow row, IReadOnlyDictionary<TuitionsFeesIncomeField, int> map, TuitionsFeesIncomeField field)
         => map.TryGetValue(field, out var index) && index < row.Cells.Count ? row.Cells[index].Trim() : null;
+
+    ErrorCollection<TuitionsFeesIncomeBusinessRulesResult> IStage<TuitionsFeesIncomeValidatedSourceWorkbook, ErrorCollection<TuitionsFeesIncomeBusinessRulesResult>>.Execute(TuitionsFeesIncomeValidatedSourceWorkbook input)
+        => AccountingSeedStageExecution.Execute(
+            "ApplyBusinessRules",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Source.Rows.Count,
+            static output => output.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ShapeTarget")]
-public sealed class TuitionsFeesIncomeShapeTargetStage
+public sealed class TuitionsFeesIncomeShapeTargetStage(AccountingSeedPipelineContext? context = null)
+    : IShapeTargetStage<TuitionsFeesIncomeBusinessRulesResult, ShapedTuitionsFeesIncomeBatch>
 {
     public ShapedTuitionsFeesIncomeBatch Execute(TuitionsFeesIncomeBusinessRulesResult input)
         => new(new TuitionsFeesIncomeBatch(input.Rows), input.UniversityResolutionMode);
+
+    ErrorCollection<ShapedTuitionsFeesIncomeBatch> IStage<TuitionsFeesIncomeBusinessRulesResult, ErrorCollection<ShapedTuitionsFeesIncomeBatch>>.Execute(TuitionsFeesIncomeBusinessRulesResult input)
+        => AccountingSeedStageExecution.Execute(
+            "ShapeTarget",
+            Execute,
+            input,
+            RequiredContext(),
+            static source => source.Rows.Count,
+            static output => output.Batch.Rows.Count);
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("PrepareWrite")]
-public sealed class TuitionsFeesIncomePrepareWriteStage
+public sealed class TuitionsFeesIncomePrepareWriteStage(AccountingSeedPipelineContext? context = null)
+    : IPrepareWriteStage<ShapedTuitionsFeesIncomeBatch, TuitionsFeesIncomeWritePlan>
 {
     public TuitionsFeesIncomeWritePlan Execute(TuitionsFeesIncomePrepareWriteInput input)
     {
@@ -148,19 +210,54 @@ public sealed class TuitionsFeesIncomePrepareWriteStage
             input.ShapedBatch.UniversityResolutionMode,
             rows);
     }
+
+    ErrorCollection<TuitionsFeesIncomeWritePlan> IStage<ShapedTuitionsFeesIncomeBatch, ErrorCollection<TuitionsFeesIncomeWritePlan>>.Execute(ShapedTuitionsFeesIncomeBatch input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "PrepareWrite",
+            Execute,
+            new TuitionsFeesIncomePrepareWriteInput(input, pipelineContext.Request.Target == ReportPersistenceTarget.Json),
+            pipelineContext,
+            static source => source.ShapedBatch.Batch.Rows.Count,
+            static output => output.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class TuitionsFeesIncomeCommitStage(ITuitionsFeesIncomePersistence persistence)
+public sealed class TuitionsFeesIncomeCommitStage(ITuitionsFeesIncomePersistence persistence, AccountingSeedPipelineContext? context = null)
+    : ICommitStage<TuitionsFeesIncomeWritePlan, TuitionsFeesIncomeCommitResult>
 {
     public TuitionsFeesIncomeCommitResult Execute(TuitionsFeesIncomeCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
+
+    ErrorCollection<TuitionsFeesIncomeCommitResult> IStage<TuitionsFeesIncomeWritePlan, ErrorCollection<TuitionsFeesIncomeCommitResult>>.Execute(TuitionsFeesIncomeWritePlan input)
+    {
+        var pipelineContext = RequiredContext();
+        return AccountingSeedStageExecution.Execute(
+            "Commit",
+            Execute,
+            new TuitionsFeesIncomeCommitInput(input, pipelineContext.Request),
+            pipelineContext,
+            static source => source.WritePlan.Rows.Count,
+            static output => output.WritePlan.Rows.Count);
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 [Stage("ProjectResult")]
-public sealed class TuitionsFeesIncomeProjectResultStage
+public sealed class TuitionsFeesIncomeProjectResultStage(AccountingSeedPipelineContext? context = null)
+    : IProjectResultStage<TuitionsFeesIncomeCommitResult, TuitionsFeesIncomeImportOutcome>
 {
     public TuitionsFeesIncomeImportOutcome Execute(TuitionsFeesIncomeProjectResultInput input)
+        => Project(input);
+
+    private static TuitionsFeesIncomeImportOutcome Project(TuitionsFeesIncomeProjectResultInput input)
         => new(
             Success: true,
             TableName: input.CommitResult.WritePlan.TableName,
@@ -169,6 +266,20 @@ public sealed class TuitionsFeesIncomeProjectResultStage
             StageTraces: input.StageTraces,
             Issues: [],
             Persistence: input.CommitResult.Persistence);
+
+    TuitionsFeesIncomeImportOutcome IStage<TuitionsFeesIncomeCommitResult, TuitionsFeesIncomeImportOutcome>.Execute(TuitionsFeesIncomeCommitResult input)
+    {
+        var pipelineContext = RequiredContext();
+        var outcome = Project(new TuitionsFeesIncomeProjectResultInput(
+            pipelineContext.SourceRowCount,
+            pipelineContext.SnapshotStageTraces(),
+            input));
+        pipelineContext.RecordSuccess("ProjectResult", input.WritePlan.Rows.Count, outcome.PreparedRowCount);
+        return outcome with { StageTraces = pipelineContext.SnapshotStageTraces() };
+    }
+
+    private AccountingSeedPipelineContext RequiredContext()
+        => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
 public sealed record TuitionsFeesIncomeBusinessRulesResult(IReadOnlyList<TuitionsFeesIncomeRow> Rows, string UniversityResolutionMode);

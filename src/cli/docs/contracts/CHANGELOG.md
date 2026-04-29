@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.41.0
+- Version: 1.42.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.42.0 / 2026-04-29: Added direct Seed-stage convergence for `tuitions-fees-income import` and removed its adapter stage wrappers.
   - 1.41.0 / 2026-04-29: Added direct Seed-stage convergence for `cash-flows import` and removed its adapter stage wrappers.
   - 1.40.0 / 2026-04-29: Removed remaining local legacy pipeline residue from `accounting.cli_runtime.environment` analyzer compatibility checks, wrapper naming, and transition-only tests.
   - 1.39.0 / 2026-04-29: Started direct Seed-stage convergence for `accounting.cli_runtime.environment` by removing local `IStage` and rebinding analyzer stage execution checks to `[Stage]`.
@@ -356,6 +357,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
 
 ## accounting.tuitions_fees_income.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `TuitionsFeesIncomeSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W1 `財2-2` source interpretation, target table, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `TuitionsFeesIncomeSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income.md`.
 
 ### 1.1.0 - 2026-04-28
 

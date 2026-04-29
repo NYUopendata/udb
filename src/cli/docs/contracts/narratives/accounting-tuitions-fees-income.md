@@ -1,13 +1,20 @@
 # Contract Narrative: ACCOUNTING_TUITIONS_FEES_INCOME
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Contract binding: `../accounting-tuitions-fees-income.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-04-29: Replaced tuition-fees-income Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-2`.
   - 1.0.0 / 2026-04-23: Established the W1 `財2-2` CLI import narrative.
+
+## Version 1.2.0
+
+`tuitions-fees-income import` is the second direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `TuitionsFeesIncomeSeedPipeline` binds `TuitionsFeesIncomeReadSourceStage`, `TuitionsFeesIncomeValidateStage`, `TuitionsFeesIncomeApplyBusinessRulesStage`, `TuitionsFeesIncomeShapeTargetStage`, `TuitionsFeesIncomePrepareWriteStage`, `TuitionsFeesIncomeCommitStage`, and `TuitionsFeesIncomeProjectResultStage` without `TuitionsFeesIncomeSeed*Stage` adapter wrappers.
+
+This is a runtime-binding change only. W1 `財2-2` source interpretation, target table, amount and percent parsing, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -18,11 +25,11 @@ Seed owns the canonical stage order and halt-on-failure behavior. Public `StageT
 ## Pipeline Bindings
 
 - Runtime contract: `accounting.cli_runtime.environment`.
-- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
-- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport`.
 - Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
 - Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
-- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing `總收入` header halt after `ReadSource`.
+- Required tests: no `TuitionsFeesIncomeSeed*Stage` adapter wrappers, successful stage trace order, and missing `總收入` header halt after `ReadSource`.
 
 ## Version 1.0.0
 

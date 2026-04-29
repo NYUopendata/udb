@@ -50,6 +50,7 @@ public sealed class AccountingSeedSupportBoundaryTests
     private static readonly string[] DirectSeedReportPrefixes =
     [
         "CashFlows",
+        "TuitionsFeesIncome",
     ];
 
     [Fact]

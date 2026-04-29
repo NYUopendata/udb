@@ -1,10 +1,11 @@
 # Accounting CLI Runtime Worklog
 
 Document metadata:
-- Version: 1.15.0
+- Version: 1.16.0
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.16.0 / 2026-04-29: Completed the second direct Seed-stage importer slice for W1 `財2-2` tuition-fees-income by removing report-specific Seed adapter stage wrappers.
   - 1.15.0 / 2026-04-29: Completed the first direct Seed-stage importer slice for W1 `財2-1` cash-flow by removing report-specific Seed adapter stage wrappers.
   - 1.14.0 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
   - 1.13.0 / 2026-04-29: Added `尚需追蹤名單1` domain review and direct Seed-stage convergence start by removing local `IStage`.
@@ -450,6 +451,28 @@ The CLI resolves `Infrastructure.Seed` by `PackageReference` from `src/cli/packa
 - Green targeted architecture: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Direct_seed_importers_do_not_keep_adapter_stage_wrappers`: 1 passed.
 - Green targeted functional: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter CashFlowsImporterFunctionalTests`: 4 passed.
 - Green targeted unit: `dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter "PrepareWriteStageTests|PersistenceModelTests"`: 20 passed.
+- Green targeted analyzer: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests`: 6 passed.
+- Green targeted architecture full project: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 7 passed.
+- Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 8 passed, functional 45 passed, architecture 7 passed, integration 4 passed, unit 107 passed.
+
+## Session - 2026-04-29 Direct Seed Tuitions-Fees-Income Slice
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Follow the Seed migration SOP for the second direct Seed-stage importer slice and remove W1 `財2-2` tuition-fees-income adapter stage wrappers only.
+
+## Work Completed - 2026-04-29 Direct Seed Tuitions-Fees-Income Slice
+
+- Added red-first architecture coverage proving `tuitions-fees-income import` must not keep `TuitionsFeesIncomeSeed*Stage` adapter wrapper classes.
+- Updated `TuitionsFeesIncomeReadSourceStage`, `TuitionsFeesIncomeValidateStage`, `TuitionsFeesIncomeApplyBusinessRulesStage`, `TuitionsFeesIncomeShapeTargetStage`, `TuitionsFeesIncomePrepareWriteStage`, `TuitionsFeesIncomeCommitStage`, and `TuitionsFeesIncomeProjectResultStage` so the existing report behavior classes implement `Infrastructure.Seed.DataPipeline` stage interfaces directly.
+- Rebound `TuitionsFeesIncomeSeedPipeline` to direct report stages and removed `TuitionsFeesIncomeSeedReadSourceStage`, `TuitionsFeesIncomeSeedValidateStage`, `TuitionsFeesIncomeSeedApplyBusinessRulesStage`, `TuitionsFeesIncomeSeedShapeTargetStage`, `TuitionsFeesIncomeSeedPrepareWriteStage`, `TuitionsFeesIncomeSeedCommitStage`, and `TuitionsFeesIncomeSeedProjectResultStage`.
+- Kept the existing public tuition-fees-income stage `Execute` methods for unit tests and routed Seed execution through explicit `Infrastructure.Contract.Pipeline.IStage<,>` interface implementations.
+- Updated tuition-fees-income contract 1.2.0, narrative, test plan, runtime test plan, contract review rounds, QA gate, adoption plan, SOP, handoff, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-29 Direct Seed Tuitions-Fees-Income Slice
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Direct_seed_importers_do_not_keep_adapter_stage_wrappers` failed before implementation with the expected `TuitionsFeesIncomeSeed*Stage` wrapper names.
+- Green targeted architecture: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Direct_seed_importers_do_not_keep_adapter_stage_wrappers`: 1 passed.
+- Green targeted functional: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter TuitionsFeesIncomeImporterFunctionalTests`: 3 passed.
 - Green targeted analyzer: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests`: 6 passed.
 - Green targeted architecture full project: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 7 passed.
 - Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 8 passed, functional 45 passed, architecture 7 passed, integration 4 passed, unit 107 passed.

@@ -1,10 +1,11 @@
 # Accounting CLI Runtime Test Plan
 
 Document metadata:
-- Version: 1.6.2
+- Version: 1.6.3
 - Status: implemented
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.6.3 / 2026-04-29: Added tuition-fees-income direct Seed-stage convergence guard for removing report adapter wrappers.
   - 1.6.2 / 2026-04-29: Added cash-flow direct Seed-stage convergence guard for removing report adapter wrappers.
   - 1.6.1 / 2026-04-29: Replaced transition-only legacy executor constructor tests with Seed pipeline boundary architecture coverage.
   - 1.6.0 / 2026-04-29: Added direct Seed-stage convergence analyzer scenarios for removing local `IStage`.
@@ -40,8 +41,8 @@ Document metadata:
 - Given a balance-of-payments workbook is missing a required balance header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
 - Given a balance-sheet import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
 - Given a balance-sheet workbook is missing the required assets header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
-- Given a tuition-fees-income import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
-- Given a tuition-fees-income workbook is missing the required total-income header, when adapter mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
+- Given a tuition-fees-income import is executed through direct Seed-stage mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
+- Given a tuition-fees-income workbook is missing the required total-income header, when direct Seed-stage mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
 - Given a cash-flow import is executed through direct Seed-stage mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
 - Given a cash-flow workbook is missing a required business header, when direct Seed-stage mode executes validation, then the public CLI trace stops after `ReadSource` and write stages do not run.
 - Given a private-current-expenditure import is executed through adapter mode, when all stages succeed, then the public CLI stage trace order remains the existing seven-stage order.
@@ -55,6 +56,7 @@ Document metadata:
 - Given all importers are migrated and no accounting importer still references the local legacy pipeline executor, when sunset cleanup runs, then the local executor and transition architecture test are removed.
 - Given all active accounting importers are in Seed adapter mode, when architecture tests inspect importer boundaries, then every public importer delegates to its report Seed pipeline.
 - Given cash-flow has completed direct Seed-stage convergence, when architecture tests inspect accounting stage types, then no `CashFlowsSeed*Stage` adapter wrappers remain.
+- Given tuition-fees-income has completed direct Seed-stage convergence, when architecture tests inspect accounting stage types, then no `TuitionsFeesIncomeSeed*Stage` adapter wrappers remain.
 - Given shared accounting Seed support exists, when architecture tests run, then that support must not reference report-specific migrated types.
 - Given direct Seed-stage convergence removes the local `IStage` contract, when analyzer rules run, then `[Stage]` classes remain valid without `IStage`.
 - Given a developer calls a `[Stage]` behavior class directly outside a Seed adapter, when analyzer rules run, then `IPAC013` still reports the violation.
@@ -75,8 +77,8 @@ Document metadata:
 - Arrange a balance-of-payments workbook missing the accumulated profit and loss header; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
 - Arrange a valid normalized balance-sheet workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
 - Arrange a balance-sheet workbook missing `資產金額`; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
-- Arrange a valid normalized tuition-fees-income workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
-- Arrange a tuition-fees-income workbook missing `總收入`; Act import with the Seed adapter; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
+- Arrange a valid normalized tuition-fees-income workbook; Act import with direct Seed-stage execution; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
+- Arrange a tuition-fees-income workbook missing `總收入`; Act import with direct Seed-stage execution; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
 - Arrange a valid normalized cash-flow workbook; Act import with direct Seed-stage execution; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
 - Arrange a cash-flow workbook missing a required business header; Act import with direct Seed-stage execution; Assert the outcome fails with `MissingRequiredHeader`, public traces stop after `ReadSource`, and no persistence result is returned.
 - Arrange a valid normalized private-current-expenditure workbook; Act import with the Seed adapter; Assert `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult` are projected in order.
@@ -90,6 +92,7 @@ Document metadata:
 - Arrange the post-sunset source tree; Act search runtime references; Assert the local `TrackedPipelineExecutor` class and `MigratedImporterBoundaryTests` no longer exist.
 - Arrange all active public accounting importers; Act inspect their orchestration boundary; Assert each importer delegates to its report-specific Seed pipeline.
 - Arrange cash-flow direct Seed-stage convergence; Act inspect accounting stage types; Assert `CashFlowsSeed*Stage` adapter wrappers are absent.
+- Arrange tuition-fees-income direct Seed-stage convergence; Act inspect accounting stage types; Assert `TuitionsFeesIncomeSeed*Stage` adapter wrappers are absent.
 - Arrange shared accounting Seed support types; Act inspect direct type references; Assert the support layer does not reference `FinancialSituation`, `RelatedRatio`, `BalanceOfPayments`, `BalanceSheet`, `TuitionsFeesIncome`, `CashFlows`, `PrivateCurrentExpenditure`, `PrivateCapitalExpenditure`, `PrivateAllIncomes`, or `WebAddress` report-specific types.
 - Arrange analyzer sample code with a `[Stage]` sealed class that does not implement local `IStage`; Act run analyzer tests; Assert `IPAC010` is not reported.
 - Arrange analyzer sample code with a Seed DataPipeline adapter wrapping a `[Stage]` behavior class; Act run analyzer tests; Assert `IPAC013` is not reported for the adapter and remains reported for ordinary direct calls.

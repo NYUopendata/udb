@@ -1,10 +1,11 @@
 # Accounting CLI Runtime Handoff
 
 Document metadata:
-- Version: 1.5.2
+- Version: 1.5.3
 - Status: active
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.5.3 / 2026-04-29: Recorded W1 `財2-2` tuition-fees-income as the second direct Seed-stage importer and kept the remaining eight importers in adapter mode.
   - 1.5.2 / 2026-04-29: Recorded W1 `財2-1` cash-flow as the first direct Seed-stage importer and kept the remaining nine importers in adapter mode.
   - 1.5.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
   - 1.5.0 / 2026-04-29: Recorded `尚需追蹤名單1` domain review and first direct Seed-stage convergence slice removing local `IStage`.
@@ -29,7 +30,7 @@ Document metadata:
 - `related-ratio import` is the second Seed adapter-mode importer.
 - `balance-of-payments import` is the third Seed adapter-mode importer.
 - `balance-sheet import` is the fourth Seed adapter-mode importer.
-- `tuitions-fees-income import` is the fifth Seed adapter-mode importer.
+- `tuitions-fees-income import` was the fifth Seed adapter-mode importer and is now the second direct Seed-stage importer.
 - `cash-flows import` was the sixth Seed adapter-mode importer and is now the first direct Seed-stage importer.
 - `private-current-expenditure import` is the seventh Seed adapter-mode importer.
 - `private-capital-expenditure import` is the eighth Seed adapter-mode importer.
@@ -50,7 +51,7 @@ Document metadata:
 - The shared exception type is now `AccountingImportException`; the old cash-flow-specific exception name was removed from source and tests.
 - No active accounting importer uses the legacy local executor.
 - The local `TrackedPipelineExecutor` and `MigratedImporterBoundaryTests` were removed after sunset.
-- Local `IStage` was removed on 2026-04-29. Report behavior classes remain `[Stage]`-attributed sealed classes with one public `Execute` method. Cash-flow stages implement Seed stage interfaces directly; the remaining nine importers still invoke behavior through Seed adapter stages.
+- Local `IStage` was removed on 2026-04-29. Report behavior classes remain `[Stage]`-attributed sealed classes with one public `Execute` method. Cash-flow and tuition-fees-income stages implement Seed stage interfaces directly; the remaining eight importers still invoke behavior through Seed adapter stages.
 - Analyzer rules no longer contain the deleted local pipeline contract compatibility branch; arbitrary executor type names no longer bypass `IPAC013`.
 - Transition-only constructor tests that asserted the deleted local executor type name were replaced by architecture coverage proving every public importer delegates to its report Seed pipeline.
 - `尚需追蹤名單1` completed domain review and remains intentionally deferred; do not implement it until PO/domain chooses standalone, financial-situation amendment, or support-only semantics.
@@ -98,6 +99,6 @@ Document metadata:
 
 - `Infrastructure.Seed` is currently resolved from the repository-local `src/cli/packages` source. Future upgrades should replace the nupkg intentionally and bump the contract version.
 - Seed internal step traces are not yet surfaced in CLI JSON; only the existing successful-stage `StageTrace` projection is public.
-- Nine adapter-mode Seed pipeline files still repeat service registration and report-specific prepare/commit/project wrappers. Revisit whether a second shared helper is justified only after more direct Seed-stage slices are complete.
+- Eight adapter-mode Seed pipeline files still repeat service registration and report-specific prepare/commit/project wrappers. Revisit whether a second shared helper is justified only after more direct Seed-stage slices are complete.
 - The fourth, fifth, and sixth importers confirmed the normalized workbook path must be used by verifiers when `YEAR_TYPE` or `DATA_SOURCE` are inferred from file name.
-- Seed adapter wrappers still call report behavior `Execute` inside the approved Seed adapter boundary for the remaining nine importers. Replacing those wrappers requires the same direct Seed-stage SOP used by cash-flow.
+- Seed adapter wrappers still call report behavior `Execute` inside the approved Seed adapter boundary for the remaining eight importers. Replacing those wrappers requires the same direct Seed-stage SOP used by cash-flow and tuition-fees-income.

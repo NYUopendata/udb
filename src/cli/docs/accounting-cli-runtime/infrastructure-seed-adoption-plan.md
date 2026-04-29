@@ -1,10 +1,11 @@
 # Infrastructure.Seed Pipeline Adoption Plan
 
 Document metadata:
-- Version: 1.7.2
+- Version: 1.7.3
 - Status: active
 - Last updated: 2026-04-29
 - Changelog:
+  - 1.7.3 / 2026-04-29: Completed the second direct Seed-stage convergence slice by removing W1 `財2-2` tuition-fees-income adapter stage wrappers.
   - 1.7.2 / 2026-04-29: Completed the first direct Seed-stage convergence slice by removing W1 `財2-1` cash-flow adapter stage wrappers.
   - 1.7.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
   - 1.7.0 / 2026-04-29: Started direct Seed-stage convergence by removing the local `IStage` contract and rebinding analyzer checks to `[Stage]` classes.
@@ -66,6 +67,7 @@ Agent-effectiveness evaluation items are defined in `infrastructure-seed-agent-e
 - Balance-of-payments acceptance status: current W3 `財2-10` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 - Balance-sheet acceptance status: current W1 `財2-3` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 - Tuition-fees-income acceptance status: current W1 `財2-2` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
+- Tuition-fees-income direct-stage status: second direct Seed-stage importer; `TuitionsFeesIncomeSeed*Stage` adapter wrappers were removed and report stages now implement Seed stage interfaces directly.
 - Cash-flow acceptance status: current W1 `財2-1` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
 - Cash-flow direct-stage status: first direct Seed-stage importer; `CashFlowsSeed*Stage` adapter wrappers were removed and report stages now implement Seed stage interfaces directly.
 - Private-current-expenditure acceptance status: current W3 `財2-7` normalized workbook passed JSON import, MSSQL insert, and source-to-database verifier checks after adapter wiring.
@@ -108,7 +110,7 @@ Legacy pipeline runtime can be removed only after all gates below are complete:
 Current gate status:
 
 - Gates 1, 2, 4, and 7 are satisfied for the ten active accounting importers.
-- Gate 3 is partially satisfied by `AccountingSeedPipelineSupport` and the cash-flow direct Seed-stage implementation.
+- Gate 3 is partially satisfied by `AccountingSeedPipelineSupport` and the cash-flow plus tuition-fees-income direct Seed-stage implementations.
 - Gate 5 is satisfied: active report stage classes no longer implement the local `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract, and the local contract file was removed.
 - Gate 6 is partially satisfied by behavior, fail-stop, analyzer, and Seed pipeline boundary tests. Seed internal `NotRun` projection remains the main open expansion before replacing the adapter helper/wrapper pattern.
 
@@ -139,8 +141,8 @@ Do not delete a legacy test because it is old. Delete it only when there is a re
 
 ## Next Adoption Steps
 
-1. Keep the remaining nine accounting importers in Seed adapter mode until each direct Seed-stage convergence slice is planned and reviewed.
+1. Keep the remaining eight accounting importers in Seed adapter mode until each direct Seed-stage convergence slice is planned and reviewed.
 2. Do not recreate a repo-local pipeline executor; orchestration authority is now the `Infrastructure.Seed.DataPipeline` package.
 3. Keep report-specific Seed definitions, prepare/commit/project input wrappers, and outcome construction in each importer until a stronger shared abstraction is justified.
 4. Carry forward the finding that verifier source path must match the actual imported normalized file when fields are inferred from file name.
-5. Use the cash-flow direct-stage slice as the reference pattern for the next importer, while adding replacement tests for Seed `NotRun`/fail-stop semantics before changing public trace projection.
+5. Use the cash-flow and tuition-fees-income direct-stage slices as the reference pattern for the next importer, while adding replacement tests for Seed `NotRun`/fail-stop semantics before changing public trace projection.

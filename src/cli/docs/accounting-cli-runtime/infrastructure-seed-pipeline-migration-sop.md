@@ -1,12 +1,13 @@
 # Infrastructure.Seed Pipeline Migration SOP
 
 Document metadata:
-- Version: 1.2.2
+- Version: 1.2.3
 - Status: active
 - Last updated: 2026-04-29
 - Owner: Accounting CLI migration
 - Scope: Accounting import pipeline migration from local legacy executor to `Infrastructure.Seed.DataPipeline`.
 - Changelog:
+  - 1.2.3 / 2026-04-29: Recorded the second direct Seed-stage slice after W1 `財2-2` tuition-fees-income removed its adapter stage wrappers.
   - 1.2.2 / 2026-04-29: Added the direct Seed-stage path after W1 `財2-1` cash-flow removed its adapter stage wrappers.
   - 1.2.1 / 2026-04-29: Recorded cleanup of remaining local legacy pipeline analyzer, wrapper naming, and transition-test residue.
   - 1.2.0 / 2026-04-29: Recorded direct Seed-stage convergence start: `尚需追蹤名單1` domain review completed, local `IStage` removed, and analyzer checks rebound to `[Stage]`.
@@ -374,8 +375,8 @@ Partial sunset already completed on 2026-04-28:
 As of 2026-04-29:
 
 - Current migrated importers: `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, `cash-flows import`, `private-current-expenditure import`, `private-capital-expenditure import`, `private-all-incomes import`, and `web-address import`.
-- Status: Seed adapter-mode completed for all ten active accounting importers; `cash-flows import` is the first direct Seed-stage importer.
+- Status: Seed adapter-mode completed for all ten active accounting importers; `cash-flows import` and `tuitions-fees-income import` are direct Seed-stage importers.
 - Real workbook acceptance: W4 `財2-9/114年全部畫面`, W2 `財1-5`, W3 `財2-10`, W1 `財2-3`, W1 `財2-2`, W1 `財2-1`, W3 `財2-7`, W3 `財2-8`, W3 `財2-6`, W2 `財1-4`, and W3 `財2-4(0130已提供)` passed JSON, MSSQL insert, and verifier.
 - Agent-effectiveness evaluation: recorded per migrated importer in `infrastructure-seed-agent-effectiveness-evaluation.md`.
-- Legacy runtime status: local executor removed; local `IStage` removed; report behavior classes remain `[Stage]`-attributed. Cash-flow stages implement Seed interfaces directly; remaining report behavior classes are invoked through Seed adapter stages. Active source and tests no longer contain the deleted local pipeline contract or transition-only constructor assertions.
+- Legacy runtime status: local executor removed; local `IStage` removed; report behavior classes remain `[Stage]`-attributed. Cash-flow and tuition-fees-income stages implement Seed interfaces directly; remaining report behavior classes are invoked through Seed adapter stages. Active source and tests no longer contain the deleted local pipeline contract or transition-only constructor assertions.
 - Next migration: convert the next selected adapter-mode importer to direct Seed-stage mode after contract review, red-first wrapper-removal coverage, and targeted functional/unit tests.
