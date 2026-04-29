@@ -72,14 +72,14 @@ internal sealed class TuitionsFeesIncomeSeedPipeline(
 }
 
 internal sealed class TuitionsFeesIncomeSeedReadSourceStage(
-    TuitionsFeesIncomeReadSourceStage legacyStage,
+    TuitionsFeesIncomeReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class TuitionsFeesIncomeSeedReadSourceStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedValidateStage(
-    TuitionsFeesIncomeValidateStage legacyStage,
+    TuitionsFeesIncomeValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, TuitionsFeesIncomeValidatedSourceWorkbook>
 {
     public ErrorCollection<TuitionsFeesIncomeValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class TuitionsFeesIncomeSeedValidateStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedApplyBusinessRulesStage(
-    TuitionsFeesIncomeApplyBusinessRulesStage legacyStage,
+    TuitionsFeesIncomeApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<TuitionsFeesIncomeValidatedSourceWorkbook, TuitionsFeesIncomeBusinessRulesResult>
 {
     public ErrorCollection<TuitionsFeesIncomeBusinessRulesResult> Execute(TuitionsFeesIncomeValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class TuitionsFeesIncomeSeedApplyBusinessRulesStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedShapeTargetStage(
-    TuitionsFeesIncomeShapeTargetStage legacyStage,
+    TuitionsFeesIncomeShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<TuitionsFeesIncomeBusinessRulesResult, ShapedTuitionsFeesIncomeBatch>
 {
     public ErrorCollection<ShapedTuitionsFeesIncomeBatch> Execute(TuitionsFeesIncomeBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class TuitionsFeesIncomeSeedShapeTargetStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedPrepareWriteStage(
-    TuitionsFeesIncomePrepareWriteStage legacyStage,
+    TuitionsFeesIncomePrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedTuitionsFeesIncomeBatch, TuitionsFeesIncomeWritePlan>
 {
     public ErrorCollection<TuitionsFeesIncomeWritePlan> Execute(ShapedTuitionsFeesIncomeBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new TuitionsFeesIncomePrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class TuitionsFeesIncomeSeedPrepareWriteStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedCommitStage(
-    TuitionsFeesIncomeCommitStage legacyStage,
+    TuitionsFeesIncomeCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<TuitionsFeesIncomeWritePlan, TuitionsFeesIncomeCommitResult>
 {
     public ErrorCollection<TuitionsFeesIncomeCommitResult> Execute(TuitionsFeesIncomeWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new TuitionsFeesIncomeCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class TuitionsFeesIncomeSeedCommitStage(
 }
 
 internal sealed class TuitionsFeesIncomeSeedProjectResultStage(
-    TuitionsFeesIncomeProjectResultStage legacyStage,
+    TuitionsFeesIncomeProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<TuitionsFeesIncomeCommitResult, TuitionsFeesIncomeImportOutcome>
 {
     public TuitionsFeesIncomeImportOutcome Execute(TuitionsFeesIncomeCommitResult input)
     {
-        var outcome = legacyStage.Execute(new TuitionsFeesIncomeProjectResultInput(
+        var outcome = behaviorStage.Execute(new TuitionsFeesIncomeProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

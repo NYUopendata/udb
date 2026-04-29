@@ -13,6 +13,7 @@ public sealed class AccountingSeedSupportBoundaryTests
     [
         "AccountingSeedPipelineContext",
         "AccountingSeedStageAdapter",
+        "AccountingSeedStageExecution",
         "AccountingSeedErrorMapper",
         "AccountingSeedValidationError",
         "AccountingSeedUnexpectedError",
@@ -29,6 +30,26 @@ public sealed class AccountingSeedSupportBoundaryTests
         "PrivateCurrentExpenditure",
         "PrivateCapitalExpenditure",
         "PrivateAllIncomes",
+        "WebAddress",
+    ];
+
+    private static readonly (string Importer, string SeedPipeline)[] MigratedImporterPipelines =
+    [
+        ("FinancialSituationImporter", "FinancialSituationSeedPipeline"),
+        ("RelatedRatioImporter", "RelatedRatioSeedPipeline"),
+        ("BalanceOfPaymentsImporter", "BalanceOfPaymentsSeedPipeline"),
+        ("BalanceSheetImporter", "BalanceSheetSeedPipeline"),
+        ("TuitionsFeesIncomeImporter", "TuitionsFeesIncomeSeedPipeline"),
+        ("CashFlowsImporter", "CashFlowsSeedPipeline"),
+        ("PrivateCurrentExpenditureImporter", "PrivateCurrentExpenditureSeedPipeline"),
+        ("PrivateCapitalExpenditureImporter", "PrivateCapitalExpenditureSeedPipeline"),
+        ("PrivateAllIncomesImporter", "PrivateAllIncomesSeedPipeline"),
+        ("WebAddressImporter", "WebAddressSeedPipeline"),
+    ];
+
+    private static readonly string[] DirectSeedReportPrefixes =
+    [
+        "CashFlows",
     ];
 
     [Fact]
@@ -49,6 +70,46 @@ public sealed class AccountingSeedSupportBoundaryTests
             .ToArray();
 
         Assert.Empty(reportSpecificReferences);
+    }
+
+    [Fact]
+    public void Public_accounting_importers_delegate_to_seed_pipeline_boundary()
+    {
+        var cliAssembly = typeof(CashFlowsCommand).Assembly;
+        var mismatches = new List<string>();
+
+        foreach (var (importer, seedPipeline) in MigratedImporterPipelines)
+        {
+            var importerType = RequiredCliType(cliAssembly, importer);
+            var seedPipelineType = RequiredCliType(cliAssembly, seedPipeline);
+            var hasSeedPipelineField = importerType
+                .GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
+                .Any(field => field.FieldType == seedPipelineType);
+
+            if (!hasSeedPipelineField)
+            {
+                mismatches.Add($"{importer} -> {seedPipeline}");
+            }
+        }
+
+        Assert.Empty(mismatches);
+    }
+
+    [Fact]
+    public void Direct_seed_importers_do_not_keep_adapter_stage_wrappers()
+    {
+        var cliAssembly = typeof(CashFlowsCommand).Assembly;
+        var adapterWrappers = cliAssembly.GetTypes()
+            .Where(static type => type.Namespace == AccountingNamespace)
+            .Where(static type => DirectSeedReportPrefixes.Any(prefix =>
+                type.Name.StartsWith(prefix, StringComparison.Ordinal) &&
+                type.Name.StartsWith($"{prefix}Seed", StringComparison.Ordinal) &&
+                type.Name.EndsWith("Stage", StringComparison.Ordinal)))
+            .Select(static type => type.Name)
+            .OrderBy(static name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Empty(adapterWrappers);
     }
 
     private static Type RequiredCliType(System.Reflection.Assembly cliAssembly, string typeName)

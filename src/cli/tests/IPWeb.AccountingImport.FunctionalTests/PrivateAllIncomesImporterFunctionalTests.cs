@@ -6,17 +6,6 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class PrivateAllIncomesImporterFunctionalTests
 {
     [Fact]
-    public void Importer_constructor_no_longer_exposes_legacy_pipeline_executor()
-    {
-        var constructorParameters = typeof(PrivateAllIncomesImporter)
-            .GetConstructors()
-            .SelectMany(static constructor => constructor.GetParameters())
-            .ToArray();
-
-        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
-    }
-
-    [Fact]
     public void Import_normalized_headers_expand_legacy_income_order_with_year_type_and_percent_rounding()
     {
         var path = TestWorkbookFactory.CreateWorkbook(

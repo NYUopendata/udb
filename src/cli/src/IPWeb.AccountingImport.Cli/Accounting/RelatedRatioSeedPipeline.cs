@@ -72,14 +72,14 @@ internal sealed class RelatedRatioSeedPipeline(
 }
 
 internal sealed class RelatedRatioSeedReadSourceStage(
-    RelatedRatioReadSourceStage legacyStage,
+    RelatedRatioReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class RelatedRatioSeedReadSourceStage(
 }
 
 internal sealed class RelatedRatioSeedValidateStage(
-    RelatedRatioValidateStage legacyStage,
+    RelatedRatioValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, RelatedRatioValidatedSourceWorkbook>
 {
     public ErrorCollection<RelatedRatioValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class RelatedRatioSeedValidateStage(
 }
 
 internal sealed class RelatedRatioSeedApplyBusinessRulesStage(
-    RelatedRatioApplyBusinessRulesStage legacyStage,
+    RelatedRatioApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<RelatedRatioValidatedSourceWorkbook, RelatedRatioBusinessRulesResult>
 {
     public ErrorCollection<RelatedRatioBusinessRulesResult> Execute(RelatedRatioValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class RelatedRatioSeedApplyBusinessRulesStage(
 }
 
 internal sealed class RelatedRatioSeedShapeTargetStage(
-    RelatedRatioShapeTargetStage legacyStage,
+    RelatedRatioShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<RelatedRatioBusinessRulesResult, ShapedRelatedRatioBatch>
 {
     public ErrorCollection<ShapedRelatedRatioBatch> Execute(RelatedRatioBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class RelatedRatioSeedShapeTargetStage(
 }
 
 internal sealed class RelatedRatioSeedPrepareWriteStage(
-    RelatedRatioPrepareWriteStage legacyStage,
+    RelatedRatioPrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedRelatedRatioBatch, RelatedRatioWritePlan>
 {
     public ErrorCollection<RelatedRatioWritePlan> Execute(ShapedRelatedRatioBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new RelatedRatioPrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class RelatedRatioSeedPrepareWriteStage(
 }
 
 internal sealed class RelatedRatioSeedCommitStage(
-    RelatedRatioCommitStage legacyStage,
+    RelatedRatioCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<RelatedRatioWritePlan, RelatedRatioCommitResult>
 {
     public ErrorCollection<RelatedRatioCommitResult> Execute(RelatedRatioWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new RelatedRatioCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class RelatedRatioSeedCommitStage(
 }
 
 internal sealed class RelatedRatioSeedProjectResultStage(
-    RelatedRatioProjectResultStage legacyStage,
+    RelatedRatioProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<RelatedRatioCommitResult, RelatedRatioImportOutcome>
 {
     public RelatedRatioImportOutcome Execute(RelatedRatioCommitResult input)
     {
-        var outcome = legacyStage.Execute(new RelatedRatioProjectResultInput(
+        var outcome = behaviorStage.Execute(new RelatedRatioProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

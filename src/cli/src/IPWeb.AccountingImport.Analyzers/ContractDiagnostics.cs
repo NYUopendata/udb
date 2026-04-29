@@ -22,8 +22,8 @@ internal static class ContractDiagnostics
 
     public static readonly DiagnosticDescriptor StageShape = new(
         "IPAC010",
-        "Pipeline stages must be sealed IStage implementations",
-        "Stage '{0}' must be sealed and implement IStage<TInput,TOutput>",
+        "Pipeline stages must be sealed classes",
+        "Stage '{0}' must be sealed",
         "Pipeline",
         DiagnosticSeverity.Error,
         isEnabledByDefault: true);

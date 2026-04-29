@@ -1,10 +1,14 @@
 # Accounting CLI Runtime Worklog
 
 Document metadata:
-- Version: 1.11.0
+- Version: 1.15.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Changelog:
+  - 1.15.0 / 2026-04-29: Completed the first direct Seed-stage importer slice for W1 `財2-1` cash-flow by removing report-specific Seed adapter stage wrappers.
+  - 1.14.0 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
+  - 1.13.0 / 2026-04-29: Added `尚需追蹤名單1` domain review and direct Seed-stage convergence start by removing local `IStage`.
+  - 1.12.0 / 2026-04-28: Added shared W2/W3 web-address Seed adapter migration, local executor sunset cleanup, and acceptance evidence.
   - 1.11.0 / 2026-04-28: Added W3 `財2-6` private-all-incomes Seed adapter migration and acceptance evidence.
   - 1.10.0 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure Seed adapter migration and acceptance evidence.
   - 1.9.0 / 2026-04-28: Added W3 `財2-7` private-current-expenditure Seed adapter migration and acceptance evidence.
@@ -338,3 +342,114 @@ The CLI resolves `Infrastructure.Seed` by `PackageReference` from `src/cli/packa
 - Real W3 `財2-6` MSSQL insert: `success = true`, `committedRowCount = 816`, database side effects true.
 - `verify_private_all_incomes_mssql_acceptance.py`: `success = true`, `databaseRowCount = 816`, `expandedRowCount = 816`, `actualSeqRptNowValue = 816`, numeric sums matched for `RPT_SEQ = 332520`, `NT = 250401058`, and `INCOMES_PERCENT = 20400`.
 - Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.
+
+## Session - 2026-04-28 Web Address
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Migrate shared W2 `財1-4` and W3 `財2-4(0130已提供)` `web-address import` as the tenth Seed adapter-mode importer and run the local executor sunset cleanup.
+
+## Work Completed - 2026-04-28 Web Address
+
+- Added `WebAddressSeedPipeline` using `Infrastructure.Seed.DataPipeline`.
+- Updated `WebAddressImporter` so it no longer accepts the local `TrackedPipelineExecutor`.
+- Reused `AccountingSeedPipelineSupport` for context, stage trace recording, legacy exception mapping, and Seed error mapping.
+- Preserved existing web-address stages as the behavior source for shared W2/W3 header validation, university lookup, write-plan shaping, persistence, and public CLI outcome projection.
+- Added red-first constructor boundary coverage plus success/failure public stage trace assertions.
+- Updated `AccountingSeedSupportBoundaryTests` so the shared helper remains report-neutral after adding web-address.
+- The transition boundary test reached sunset because no accounting importer still referenced the local executor.
+- Removed `src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TrackedPipelineExecutor.cs`.
+- Removed `src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/MigratedImporterBoundaryTests.cs`.
+- Updated constructor-boundary tests to compare the old executor type name instead of retaining the deleted type for tests.
+- Added `accounting.web_address.import` 1.1.0 contract/narrative/changelog amendments.
+- Added three-round PO/System Architecture/QA contract review and three-round Existing/Exploratory/QA gate artifacts for web-address.
+- Updated the Seed adoption plan, runtime test plan, handoff, SOP, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-28 Web Address
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter WebAddressImporterFunctionalTests` failed before implementation because `WebAddressImporter` still accepted `TrackedPipelineExecutor`.
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Migrated_importers_do_not_depend_on_legacy_pipeline_executor` failed before implementation because `WebAddressSeedPipeline` did not exist.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter WebAddressImporterFunctionalTests`: 5 passed.
+- Green after sunset cleanup: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 5 passed.
+- Real W2 `財1-4` normalization: success true, 46 source rows, checksum `da54f1e5c7e26cb158cf0b7dfa109be9c84b07739c21f47eef263d59294abbc5`.
+- Real W3 `財2-4(0130已提供)` normalization: success true, 104 source rows, checksum `c1cb2d7b10e6feb8272e66b5d2aead291994a0852e30eb87db4648600e93f4eb`.
+- Real W2 `財1-4` JSON import: `success = true`, `sourceRowCount = 46`, `preparedRowCount = 46`, stage trace completed all seven public stages, database side effects false.
+- Real W3 `財2-4(0130已提供)` JSON import: `success = true`, `sourceRowCount = 104`, `preparedRowCount = 104`, stage trace completed all seven public stages, database side effects false.
+- Real W2 `財1-4` MSSQL insert: `success = true`, `committedRowCount = 46`, database side effects true.
+- `verify_web_address_mssql_acceptance.py`: `success = true`, `databaseRowCount = 46`, `sourceRowCount = 46`, `actualSeqRptNowValue = 46`, numeric sum matched for `RPT_SEQ = 1035`.
+- Real W3 `財2-4(0130已提供)` MSSQL insert: `success = true`, `committedRowCount = 104`, database side effects true.
+- `verify_web_address_mssql_acceptance.py`: `success = true`, `databaseRowCount = 104`, `sourceRowCount = 104`, `actualSeqRptNowValue = 104`, numeric sum matched for `RPT_SEQ = 5356`.
+- Cleanup: re-ran `docker/accounting-import-mssql/run.sh`; report tables and `SYS_SEQ.SEQ_RPT.NOW_VALUE` returned to clean test baseline.
+- Verifier note: Python verifier requires `--password` or `MSSQL_SA_PASSWORD`; CLI local appsettings do not pass the credential to Python.
+- Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 7 passed, functional 54 passed, architecture 5 passed, integration 4 passed, unit 107 passed.
+
+## Session - 2026-04-29 Follow-Up Review And Direct Seed Convergence
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Complete W4 `尚需追蹤名單1` domain review, then start direct Seed-stage convergence by removing local `IStage`.
+
+## Work Completed - 2026-04-29 Follow-Up Review And Direct Seed Convergence
+
+- Added `accounting-financial-situation/follow-up-list-domain-review.md`.
+- Recorded the domain decision for W4 `尚需追蹤名單1`: keep normalization-only and do not implement importer until PO/domain confirms standalone import, financial-situation amendment, or support-only semantics.
+- Updated the normalization migration checklist note for `尚需追蹤名單1`.
+- Added red-first analyzer tests proving `[Stage]` no longer requires local `IStage`, while direct `[Stage].Execute()` remains forbidden outside Seed adapters.
+- Updated `StageShapeAnalyzer` so `IPAC010` requires sealed `[Stage]` classes instead of `IStage` implementations.
+- Updated `StageExecutionAnalyzer` so `IPAC013` detects direct calls through `[Stage]` classes.
+- Removed local `IPWeb.AccountingImport.Contracts.Pipeline.IStage`.
+- Removed `IStage` implementation declarations from all report pipeline stage classes.
+- Added direct Seed-stage convergence contract review and QA gate artifacts.
+- Updated runtime contract, narrative, changelog, adoption plan, SOP, test plan, handoff, and evaluation.
+
+## Verification - 2026-04-29 Follow-Up Review And Direct Seed Convergence
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests` failed before analyzer update because `IPAC010` still required `IStage` and direct no-interface stage calls did not report `IPAC013`.
+- Green: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests`: 5 passed.
+- Green targeted importers: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter "WebAddressImporterFunctionalTests|FinancialSituationImporterFunctionalTests|CashFlowsImporterFunctionalTests"`: 16 passed.
+- Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 7 passed, functional 54 passed, architecture 5 passed, integration 4 passed, unit 107 passed.
+
+## Session - 2026-04-29 Legacy Pipeline Residue Cleanup
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Follow-up review across System Architecture, SD, and QA for whether local legacy pipeline implementation and tests still had active residue after local executor and `IStage` removal.
+
+## Work Completed - 2026-04-29 Legacy Pipeline Residue Cleanup
+
+- Removed the `StageExecutionAnalyzer` compatibility branch for the deleted `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract.
+- Removed the broad analyzer allow-list for arbitrary `Executor` and `PipelineExecutor` type names.
+- Added analyzer coverage proving a non-Seed executor cannot call `[Stage]` behavior directly.
+- Renamed Seed wrapper constructor parameters from `legacyStage` to `behaviorStage` in all ten Seed pipeline wrappers.
+- Removed nine transition-only functional constructor tests that asserted the deleted local executor type name.
+- Added architecture coverage proving every active public accounting importer delegates to its report-specific Seed pipeline.
+- Updated runtime contract, narrative, changelog, adoption plan, SOP, test plan, handoff, web-address test artifacts, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-29 Legacy Pipeline Residue Cleanup
+
+- Search: `rg "IPWeb.AccountingImport.Cli.Accounting.TrackedPipelineExecutor|Importer_constructor_.*legacy_pipeline|legacyStage|IsLegacyStage|IPWeb.AccountingImport.Contracts.Pipeline|IStage<|MigratedImporterBoundaryTests" src/cli/src src/cli/tests -g"*.cs"` returned no active source/test matches.
+- Green targeted analyzer: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests`: 6 passed.
+- Green targeted architecture: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 6 passed.
+- Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 8 passed, functional 45 passed, architecture 6 passed, integration 4 passed, unit 107 passed.
+- `git diff --check`: passed.
+
+## Session - 2026-04-29 Direct Seed Cash-Flow Slice
+
+- Branch: `feature/accounting-cash-flows-cli-prototype`
+- Scope: Follow the Seed migration SOP for the first direct Seed-stage importer slice and remove W1 `財2-1` cash-flow adapter stage wrappers only.
+
+## Work Completed - 2026-04-29 Direct Seed Cash-Flow Slice
+
+- Added red-first architecture coverage proving `cash-flows import` must not keep `CashFlowsSeed*Stage` adapter wrapper classes.
+- Updated `ReadSourceStage`, `ValidateStage`, `ApplyBusinessRulesStage`, `ShapeTargetStage`, `PrepareWriteStage`, `CommitStage`, and `ProjectResultStage` so the existing cash-flow behavior classes implement `Infrastructure.Seed.DataPipeline` stage interfaces directly.
+- Rebound `CashFlowsSeedPipeline` to direct report stages and removed `CashFlowsSeedReadSourceStage`, `CashFlowsSeedValidateStage`, `CashFlowsSeedApplyBusinessRulesStage`, `CashFlowsSeedShapeTargetStage`, `CashFlowsSeedPrepareWriteStage`, `CashFlowsSeedCommitStage`, and `CashFlowsSeedProjectResultStage`.
+- Kept the existing public cash-flow stage `Execute` methods for unit tests and routed Seed execution through explicit `Infrastructure.Contract.Pipeline.IStage<,>` interface implementations.
+- Added `AccountingSeedStageExecution` as the shared direct-stage execution helper and kept `AccountingSeedStageAdapter` for the remaining nine adapter-mode importers.
+- Updated cash-flow contract 3.4.0, narrative, test plan, runtime test plan, contract review rounds, QA gate, adoption plan, SOP, handoff, and agent-effectiveness evaluation.
+
+## Verification - 2026-04-29 Direct Seed Cash-Flow Slice
+
+- Red-first: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Direct_seed_importers_do_not_keep_adapter_stage_wrappers` failed before implementation with the expected `CashFlowsSeed*Stage` wrapper names.
+- Green targeted architecture: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj --filter Direct_seed_importers_do_not_keep_adapter_stage_wrappers`: 1 passed.
+- Green targeted functional: `dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --filter CashFlowsImporterFunctionalTests`: 4 passed.
+- Green targeted unit: `dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --filter "PrepareWriteStageTests|PersistenceModelTests"`: 20 passed.
+- Green targeted analyzer: `dotnet test src/cli/tests/IPWeb.AccountingImport.AnalyzerTests/IPWeb.AccountingImport.AnalyzerTests.csproj --filter StageAnalyzerTests`: 6 passed.
+- Green targeted architecture full project: `dotnet test src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/IPWeb.AccountingImport.ArchitectureTests.csproj`: 7 passed.
+- Final `dotnet test src/cli/IPWeb.AccountingImport.slnx`: analyzer 8 passed, functional 45 passed, architecture 7 passed, integration 4 passed, unit 107 passed.

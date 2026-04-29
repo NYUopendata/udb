@@ -1,10 +1,14 @@
 # Accounting CLI Runtime Handoff
 
 Document metadata:
-- Version: 1.4.8
+- Version: 1.5.2
 - Status: active
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Changelog:
+  - 1.5.2 / 2026-04-29: Recorded W1 `財2-1` cash-flow as the first direct Seed-stage importer and kept the remaining nine importers in adapter mode.
+  - 1.5.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
+  - 1.5.0 / 2026-04-29: Recorded `尚需追蹤名單1` domain review and first direct Seed-stage convergence slice removing local `IStage`.
+  - 1.4.9 / 2026-04-28: Recorded completed shared W2 `財1-4` and W3 `財2-4` web-address Seed adapter migration plus local executor sunset cleanup.
   - 1.4.8 / 2026-04-28: Recorded completed W3 `財2-6` private-all-incomes Seed adapter migration and acceptance.
   - 1.4.7 / 2026-04-28: Recorded completed W3 `財2-8` private-capital-expenditure Seed adapter migration and acceptance.
   - 1.4.6 / 2026-04-28: Recorded completed W3 `財2-7` private-current-expenditure Seed adapter migration and acceptance.
@@ -26,10 +30,11 @@ Document metadata:
 - `balance-of-payments import` is the third Seed adapter-mode importer.
 - `balance-sheet import` is the fourth Seed adapter-mode importer.
 - `tuitions-fees-income import` is the fifth Seed adapter-mode importer.
-- `cash-flows import` is the sixth Seed adapter-mode importer.
+- `cash-flows import` was the sixth Seed adapter-mode importer and is now the first direct Seed-stage importer.
 - `private-current-expenditure import` is the seventh Seed adapter-mode importer.
 - `private-capital-expenditure import` is the eighth Seed adapter-mode importer.
 - `private-all-incomes import` is the ninth Seed adapter-mode importer.
+- `web-address import` is the tenth Seed adapter-mode importer.
 - 財1-6 and 財2-9 behavior still comes from the existing financial-situation stages.
 - 財1-5 behavior still comes from the existing related-ratio stages.
 - 財2-10 behavior still comes from the existing balance-of-payments stages.
@@ -39,10 +44,16 @@ Document metadata:
 - 財2-7 behavior still comes from the existing private-current-expenditure stages.
 - 財2-8 behavior still comes from the existing private-capital-expenditure stages.
 - 財2-6 behavior still comes from the existing private-all-incomes stages.
-- Seed now owns the orchestration path for those nine importers.
-- `AccountingSeedPipelineSupport` now owns the shared Seed context, stage execution wrapper, and Seed error mapping used by the nine migrated importers.
+- 財1-4 and 財2-4 behavior still comes from the existing web-address stages.
+- Seed now owns the orchestration path for all ten active accounting importers.
+- `AccountingSeedPipelineSupport` now owns the shared Seed context, adapter execution helper, direct-stage execution helper, and Seed error mapping used by the migrated importers.
 - The shared exception type is now `AccountingImportException`; the old cash-flow-specific exception name was removed from source and tests.
-- Other accounting importers still use the legacy local executor.
+- No active accounting importer uses the legacy local executor.
+- The local `TrackedPipelineExecutor` and `MigratedImporterBoundaryTests` were removed after sunset.
+- Local `IStage` was removed on 2026-04-29. Report behavior classes remain `[Stage]`-attributed sealed classes with one public `Execute` method. Cash-flow stages implement Seed stage interfaces directly; the remaining nine importers still invoke behavior through Seed adapter stages.
+- Analyzer rules no longer contain the deleted local pipeline contract compatibility branch; arbitrary executor type names no longer bypass `IPAC013`.
+- Transition-only constructor tests that asserted the deleted local executor type name were replaced by architecture coverage proving every public importer delegates to its report Seed pipeline.
+- `尚需追蹤名單1` completed domain review and remains intentionally deferred; do not implement it until PO/domain chooses standalone, financial-situation amendment, or support-only semantics.
 - Real W4 `財2-9/114年全部畫面` JSON and MSSQL acceptance passed after adapter wiring.
 - MSSQL verifier confirmed 36 source rows expanded to 100 database rows with matched `COUNT`, `RPT_SEQ`, and `YEAR` sums.
 - Real W2 `財1-5` JSON and MSSQL acceptance passed after adapter wiring.
@@ -61,28 +72,32 @@ Document metadata:
 - MSSQL verifier confirmed 102 source rows expanded to 714 database rows with matched `SEQ_RPT`, `RPT_SEQ`, and `NT` sums.
 - Real W3 `財2-6` JSON and MSSQL acceptance passed after adapter wiring.
 - MSSQL verifier confirmed 102 source rows expanded to 816 database rows with matched `SEQ_RPT`, `RPT_SEQ`, `NT`, and `INCOMES_PERCENT` sums.
+- Real W2 `財1-4` JSON and MSSQL acceptance passed after adapter wiring.
+- MSSQL verifier confirmed 46 source rows mapped to 46 database rows with matched `SEQ_RPT` and `RPT_SEQ` sum `1035`.
+- Real W3 `財2-4(0130已提供)` JSON and MSSQL acceptance passed after adapter wiring.
+- MSSQL verifier confirmed 104 source rows mapped to 104 database rows with matched `SEQ_RPT` and `RPT_SEQ` sum `5356`.
 
 ## Keep
 
 - Keep the public CLI outcome stable until all importers migrate.
-- Keep `IPAC013` active; the adapter exception is intentionally narrow.
-- Keep the local legacy executor until every importer has a Seed definition and equivalent tests.
-- Keep `MigratedImporterBoundaryTests` only during the mixed migrated/non-migrated period.
+- Keep `IPAC013` active; direct stage execution is allowed only through Seed DataPipeline stage implementations.
+- Do not reintroduce the local legacy executor; orchestration authority is now `Infrastructure.Seed.DataPipeline`.
 - Keep `AccountingSeedPipelineSupport` report-neutral; do not move report-specific input wrappers or outcome construction into it without a separate contract review.
-- Keep three-round contract review and three-round QA gate as mandatory for the next importer.
+- Keep three-round contract review and three-round QA gate as mandatory for any future importer or direct Seed-stage conversion.
 - For fields inferred from file name, run the verifier against the same normalized workbook path used by the CLI import.
+- For Python MSSQL verifier runs, pass `--password` or set `MSSQL_SA_PASSWORD`; CLI local appsettings do not supply that to Python.
 
 ## Next Steps
 
 1. Run the full `src/cli` suite one final time before commit if code changes continue after this handoff.
-2. Use `AccountingSeedPipelineSupport` for the next importer and avoid adding another report-specific Seed context, stage adapter, or error mapper.
-3. Update `MigratedImporterBoundaryTests` whenever another importer is migrated during adapter mode.
-4. Remove the legacy executor, legacy pipeline tests, and `MigratedImporterBoundaryTests` only after the gates in `infrastructure-seed-adoption-plan.md` pass.
+2. Treat importer-by-importer Seed adapter migration as complete for the ten active accounting importers.
+3. Continue direct Seed-stage convergence one importer at a time, using cash-flow as the reference slice.
+4. Keep `尚需追蹤名單1` out of importer work until its domain decision is complete.
 
 ## Risks
 
 - `Infrastructure.Seed` is currently resolved from the repository-local `src/cli/packages` source. Future upgrades should replace the nupkg intentionally and bump the contract version.
 - Seed internal step traces are not yet surfaced in CLI JSON; only the existing successful-stage `StageTrace` projection is public.
-- The ninth importer still repeats service registration and report-specific prepare/commit/project wrappers. Revisit whether a second shared helper is justified only if the next importer family repeats the same shape.
+- Nine adapter-mode Seed pipeline files still repeat service registration and report-specific prepare/commit/project wrappers. Revisit whether a second shared helper is justified only after more direct Seed-stage slices are complete.
 - The fourth, fifth, and sixth importers confirmed the normalized workbook path must be used by verifiers when `YEAR_TYPE` or `DATA_SOURCE` are inferred from file name.
-- `MigratedImporterBoundaryTests` is transitional by design. If no accounting importer still references `TrackedPipelineExecutor`, or if `TrackedPipelineExecutor` is removed while this test still exists, the test fails and instructs maintainers to run the legacy-removal cleanup and delete it.
+- Seed adapter wrappers still call report behavior `Execute` inside the approved Seed adapter boundary for the remaining nine importers. Replacing those wrappers requires the same direct Seed-stage SOP used by cash-flow.

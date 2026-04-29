@@ -6,16 +6,6 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class RelatedRatioImporterFunctionalTests
 {
     [Fact]
-    public void Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption()
-    {
-        var constructorParameters = typeof(RelatedRatioImporter)
-            .GetConstructors()
-            .SelectMany(static constructor => constructor.GetParameters());
-
-        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
-    }
-
-    [Fact]
     public void Import_normalized_headers_expands_each_source_row_to_four_ratio_rows()
     {
         var path = TestWorkbookFactory.CreateWorkbook(

@@ -1,10 +1,14 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.37.0
+- Version: 1.41.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Changelog:
+  - 1.41.0 / 2026-04-29: Added direct Seed-stage convergence for `cash-flows import` and removed its adapter stage wrappers.
+  - 1.40.0 / 2026-04-29: Removed remaining local legacy pipeline residue from `accounting.cli_runtime.environment` analyzer compatibility checks, wrapper naming, and transition-only tests.
+  - 1.39.0 / 2026-04-29: Started direct Seed-stage convergence for `accounting.cli_runtime.environment` by removing local `IStage` and rebinding analyzer stage execution checks to `[Stage]`.
+  - 1.38.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `web-address import` and recorded local executor sunset cleanup.
   - 1.37.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-all-incomes import`.
   - 1.36.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-capital-expenditure import`.
   - 1.35.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-current-expenditure import`.
@@ -51,6 +55,15 @@ change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
 ## accounting.cli_runtime.environment
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Removed the repository-local `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract from active report stage classes.
+- Kept report stage behavior as `[Stage]`-attributed sealed classes with one public `Execute` method.
+- Updated analyzer policy so `IPAC013` blocks direct calls to `[Stage]` behavior classes while still allowing Seed DataPipeline adapter stages.
+- Bound semantic details to `narratives/accounting-cli-runtime.md`.
 
 ### 1.1.0 - 2026-04-27
 
@@ -274,6 +287,15 @@ Change type: initial contract baseline.
 
 ## accounting.web_address.import
 
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for shared W2 `財1-4` and W3 `財2-4(0130已提供)`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, successful public trace projection, validation halt policy, and W2/W3 renewed JSON/MSSQL acceptance.
+- Recorded that the local `TrackedPipelineExecutor` and `MigratedImporterBoundaryTests` were removed after every accounting importer left the local executor boundary.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
@@ -390,6 +412,15 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
 
 ## accounting.cash_flows_statement.import
+
+### 3.4.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `CashFlowsSeed*Stage` adapter wrappers with direct Seed stage interfaces on the cash-flow report stages.
+- Kept public CLI `StageTrace`, JSON/MSSQL behavior, target table, and source-to-database acceptance meaning unchanged.
+- Added architecture coverage that fails if cash-flow adapter stage wrappers remain.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
 
 ### 3.3.0 - 2026-04-28
 

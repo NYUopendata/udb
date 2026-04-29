@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class BalanceSheetReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class BalanceSheetReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class BalanceSheetValidateStage : IStage<SourceWorkbook, BalanceSheetValidatedSourceWorkbook>
+public sealed class BalanceSheetValidateStage
 {
     public BalanceSheetValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class BalanceSheetValidateStage : IStage<SourceWorkbook, BalanceSh
 
 [Stage("ApplyBusinessRules")]
 public sealed class BalanceSheetApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<BalanceSheetValidatedSourceWorkbook, BalanceSheetBusinessRulesResult>
 {
     public BalanceSheetBusinessRulesResult Execute(BalanceSheetValidatedSourceWorkbook input)
     {
@@ -115,14 +113,14 @@ public sealed class BalanceSheetApplyBusinessRulesStage(IUniversityKeyResolver u
 }
 
 [Stage("ShapeTarget")]
-public sealed class BalanceSheetShapeTargetStage : IStage<BalanceSheetBusinessRulesResult, ShapedBalanceSheetBatch>
+public sealed class BalanceSheetShapeTargetStage
 {
     public ShapedBalanceSheetBatch Execute(BalanceSheetBusinessRulesResult input)
         => new(new BalanceSheetBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class BalanceSheetPrepareWriteStage : IStage<BalanceSheetPrepareWriteInput, BalanceSheetWritePlan>
+public sealed class BalanceSheetPrepareWriteStage
 {
     public BalanceSheetWritePlan Execute(BalanceSheetPrepareWriteInput input)
     {
@@ -150,14 +148,14 @@ public sealed class BalanceSheetPrepareWriteStage : IStage<BalanceSheetPrepareWr
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class BalanceSheetCommitStage(IBalanceSheetPersistence persistence) : IStage<BalanceSheetCommitInput, BalanceSheetCommitResult>
+public sealed class BalanceSheetCommitStage(IBalanceSheetPersistence persistence)
 {
     public BalanceSheetCommitResult Execute(BalanceSheetCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class BalanceSheetProjectResultStage : IStage<BalanceSheetProjectResultInput, BalanceSheetImportOutcome>
+public sealed class BalanceSheetProjectResultStage
 {
     public BalanceSheetImportOutcome Execute(BalanceSheetProjectResultInput input)
         => new(

@@ -41,7 +41,7 @@ public sealed class StageShapeAnalyzer : DiagnosticAnalyzer
             return;
         }
 
-        if (!symbol.IsSealed || !ImplementsIStage(symbol))
+        if (!symbol.IsSealed)
         {
             context.ReportDiagnostic(Diagnostic.Create(
                 ContractDiagnostics.StageShape,
@@ -76,11 +76,6 @@ public sealed class StageShapeAnalyzer : DiagnosticAnalyzer
             }
         }
     }
-
-    private static bool ImplementsIStage(INamedTypeSymbol symbol)
-        => symbol.AllInterfaces.Any(static item =>
-            item.Name == "IStage" &&
-            item.ContainingNamespace.ToDisplayString() == "IPWeb.AccountingImport.Contracts.Pipeline");
 
     private static bool IsPureStage(INamedTypeSymbol symbol)
     {

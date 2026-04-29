@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class BalanceOfPaymentsReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class BalanceOfPaymentsReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class BalanceOfPaymentsValidateStage : IStage<SourceWorkbook, BalanceOfPaymentsValidatedSourceWorkbook>
+public sealed class BalanceOfPaymentsValidateStage
 {
     public BalanceOfPaymentsValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class BalanceOfPaymentsValidateStage : IStage<SourceWorkbook, Bala
 
 [Stage("ApplyBusinessRules")]
 public sealed class BalanceOfPaymentsApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<BalanceOfPaymentsValidatedSourceWorkbook, BalanceOfPaymentsBusinessRulesResult>
 {
     public BalanceOfPaymentsBusinessRulesResult Execute(BalanceOfPaymentsValidatedSourceWorkbook input)
     {
@@ -113,14 +111,14 @@ public sealed class BalanceOfPaymentsApplyBusinessRulesStage(IUniversityKeyResol
 }
 
 [Stage("ShapeTarget")]
-public sealed class BalanceOfPaymentsShapeTargetStage : IStage<BalanceOfPaymentsBusinessRulesResult, ShapedBalanceOfPaymentsBatch>
+public sealed class BalanceOfPaymentsShapeTargetStage
 {
     public ShapedBalanceOfPaymentsBatch Execute(BalanceOfPaymentsBusinessRulesResult input)
         => new(new BalanceOfPaymentsBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class BalanceOfPaymentsPrepareWriteStage : IStage<BalanceOfPaymentsPrepareWriteInput, BalanceOfPaymentsWritePlan>
+public sealed class BalanceOfPaymentsPrepareWriteStage
 {
     public BalanceOfPaymentsWritePlan Execute(BalanceOfPaymentsPrepareWriteInput input)
     {
@@ -150,14 +148,13 @@ public sealed class BalanceOfPaymentsPrepareWriteStage : IStage<BalanceOfPayment
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class BalanceOfPaymentsCommitStage(IBalanceOfPaymentsPersistence persistence)
-    : IStage<BalanceOfPaymentsCommitInput, BalanceOfPaymentsCommitResult>
 {
     public BalanceOfPaymentsCommitResult Execute(BalanceOfPaymentsCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class BalanceOfPaymentsProjectResultStage : IStage<BalanceOfPaymentsProjectResultInput, BalanceOfPaymentsImportOutcome>
+public sealed class BalanceOfPaymentsProjectResultStage
 {
     public BalanceOfPaymentsImportOutcome Execute(BalanceOfPaymentsProjectResultInput input)
         => new(

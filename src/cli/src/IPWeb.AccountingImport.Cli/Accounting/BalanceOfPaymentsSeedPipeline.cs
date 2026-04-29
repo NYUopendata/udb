@@ -72,14 +72,14 @@ internal sealed class BalanceOfPaymentsSeedPipeline(
 }
 
 internal sealed class BalanceOfPaymentsSeedReadSourceStage(
-    BalanceOfPaymentsReadSourceStage legacyStage,
+    BalanceOfPaymentsReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class BalanceOfPaymentsSeedReadSourceStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedValidateStage(
-    BalanceOfPaymentsValidateStage legacyStage,
+    BalanceOfPaymentsValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, BalanceOfPaymentsValidatedSourceWorkbook>
 {
     public ErrorCollection<BalanceOfPaymentsValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class BalanceOfPaymentsSeedValidateStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedApplyBusinessRulesStage(
-    BalanceOfPaymentsApplyBusinessRulesStage legacyStage,
+    BalanceOfPaymentsApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<BalanceOfPaymentsValidatedSourceWorkbook, BalanceOfPaymentsBusinessRulesResult>
 {
     public ErrorCollection<BalanceOfPaymentsBusinessRulesResult> Execute(BalanceOfPaymentsValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class BalanceOfPaymentsSeedApplyBusinessRulesStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedShapeTargetStage(
-    BalanceOfPaymentsShapeTargetStage legacyStage,
+    BalanceOfPaymentsShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<BalanceOfPaymentsBusinessRulesResult, ShapedBalanceOfPaymentsBatch>
 {
     public ErrorCollection<ShapedBalanceOfPaymentsBatch> Execute(BalanceOfPaymentsBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class BalanceOfPaymentsSeedShapeTargetStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedPrepareWriteStage(
-    BalanceOfPaymentsPrepareWriteStage legacyStage,
+    BalanceOfPaymentsPrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedBalanceOfPaymentsBatch, BalanceOfPaymentsWritePlan>
 {
     public ErrorCollection<BalanceOfPaymentsWritePlan> Execute(ShapedBalanceOfPaymentsBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new BalanceOfPaymentsPrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class BalanceOfPaymentsSeedPrepareWriteStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedCommitStage(
-    BalanceOfPaymentsCommitStage legacyStage,
+    BalanceOfPaymentsCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<BalanceOfPaymentsWritePlan, BalanceOfPaymentsCommitResult>
 {
     public ErrorCollection<BalanceOfPaymentsCommitResult> Execute(BalanceOfPaymentsWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new BalanceOfPaymentsCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class BalanceOfPaymentsSeedCommitStage(
 }
 
 internal sealed class BalanceOfPaymentsSeedProjectResultStage(
-    BalanceOfPaymentsProjectResultStage legacyStage,
+    BalanceOfPaymentsProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<BalanceOfPaymentsCommitResult, BalanceOfPaymentsImportOutcome>
 {
     public BalanceOfPaymentsImportOutcome Execute(BalanceOfPaymentsCommitResult input)
     {
-        var outcome = legacyStage.Execute(new BalanceOfPaymentsProjectResultInput(
+        var outcome = behaviorStage.Execute(new BalanceOfPaymentsProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

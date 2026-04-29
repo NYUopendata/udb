@@ -1,12 +1,16 @@
 # Infrastructure.Seed Pipeline Migration SOP
 
 Document metadata:
-- Version: 1.1.1
+- Version: 1.2.2
 - Status: active
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Owner: Accounting CLI migration
 - Scope: Accounting import pipeline migration from local legacy executor to `Infrastructure.Seed.DataPipeline`.
 - Changelog:
+  - 1.2.2 / 2026-04-29: Added the direct Seed-stage path after W1 `財2-1` cash-flow removed its adapter stage wrappers.
+  - 1.2.1 / 2026-04-29: Recorded cleanup of remaining local legacy pipeline analyzer, wrapper naming, and transition-test residue.
+  - 1.2.0 / 2026-04-29: Recorded direct Seed-stage convergence start: `尚需追蹤名單1` domain review completed, local `IStage` removed, and analyzer checks rebound to `[Stage]`.
+  - 1.1.2 / 2026-04-28: Updated current status after all ten active importers completed adapter migration and the local executor sunset cleanup ran.
   - 1.1.1 / 2026-04-28: Updated current pilot status after the ninth Seed adapter importer completed.
   - 1.1.0 / 2026-04-28: Added the mandatory agent-effectiveness evaluation step after each importer acceptance.
   - 1.0.0 / 2026-04-27: Established the standard operating procedure for adapter-mode migration, acceptance, and legacy removal gates.
@@ -18,15 +22,16 @@ This SOP defines the repeatable process for replacing accounting import pipeline
 The expected migration path is gradual:
 
 1. Start with adapter mode.
-2. Keep legacy stage behavior stable while Seed owns orchestration.
+2. Keep existing report stage behavior stable while Seed owns orchestration.
 3. Repeat importer by importer with contract, tests, acceptance, and review gates.
-4. Remove legacy runtime only after all removal gates pass.
+4. Convert adapter-mode importers to direct Seed stage implementations one importer at a time after tests and review evidence exist.
+5. Remove temporary adapter exceptions only after all remaining adapter wrappers are gone.
 
 ## 2. Non-Goals
 
 This SOP does not authorize immediate deletion of all legacy pipeline code.
 
-Do not remove the local legacy executor, local `IStage` contract, or legacy-only tests until every importer has completed Seed migration and equivalent tests exist.
+Do not remove legacy-only tests until equivalent Seed-era tests exist. The local legacy executor has already been removed after all ten active importers left that boundary. The local `IStage` contract was removed after analyzer rules were rebound to `[Stage]`.
 
 ## 3. Preconditions
 
@@ -72,7 +77,7 @@ Required contract points:
 - Seed owns orchestration order and fail-stop behavior.
 - Existing public CLI outcome remains stable.
 - Public `StageTrace` compatibility is explicitly stated.
-- Legacy stage calls are allowed only inside Seed adapter boundary during adapter mode.
+- Stage behavior calls are allowed only inside Seed DataPipeline stage boundaries.
 - JSON and MSSQL acceptance requirements are listed.
 - Legacy removal impact is recorded.
 
@@ -114,7 +119,7 @@ Minimum scenarios:
   - `ProjectResult`
 - Validation failure stops before write stages.
 - Missing required header or source failure stops at the earliest observable stage.
-- Analyzer rejects direct legacy stage execution outside the approved adapter boundary.
+- Analyzer rejects direct report stage behavior execution outside the approved adapter boundary.
 - Analyzer allows only the Seed adapter boundary.
 
 Exit criteria:
@@ -122,23 +127,31 @@ Exit criteria:
 - Red evidence is captured or explicitly reconstructed and documented.
 - Tests fail for the expected reason before implementation.
 
-### Step 5 - Add Seed Pipeline Adapter
+### Step 5 - Add Seed Pipeline Adapter Or Direct Stage Binding
 
-Create an importer-specific Seed pipeline wrapper.
+Create an importer-specific Seed pipeline wrapper, or bind report stages directly to Seed interfaces when the importer is ready for direct-stage convergence.
 
 Adapter-mode rules:
 
 - Seed definition owns the canonical seven-stage role order.
-- Existing legacy stage classes remain the behavior source.
-- Legacy `Execute()` calls are wrapped only inside Seed adapter code.
-- Adapter maps legacy success and validation failures to Seed result semantics.
+- Existing report stage classes remain the behavior source.
+- Stage behavior `Execute()` calls are wrapped only inside Seed adapter code.
+- Adapter maps report-stage success and validation failures to Seed result semantics.
 - Adapter maps Seed execution result back to the existing CLI outcome type.
+
+Direct-stage rules:
+
+- Existing report stage classes implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly.
+- Public stage `Execute` methods remain available for existing unit tests unless a separate contract removes them.
+- Seed execution uses explicit stage interface implementations, not ordinary direct calls from importer code.
+- Report-specific `*Seed*Stage` adapter wrapper classes are removed only for the selected importer.
 
 Exit criteria:
 
 - Importer public entry delegates to the Seed pipeline wrapper.
 - Existing CLI output shape remains backward compatible.
 - No unrelated importer is changed.
+- Architecture tests prove the selected direct-stage importer no longer has report-specific adapter wrappers.
 
 ### Step 6 - Analyzer Guard
 
@@ -146,14 +159,14 @@ Update analyzer policy only as narrowly as required.
 
 Required behavior:
 
-- Direct concrete legacy stage calls remain rejected.
-- Direct interface-typed `IStage<TInput,TOutput>.Execute()` calls remain rejected.
-- Seed adapter boundary is the only approved exception.
+- Direct concrete report stage behavior calls remain rejected.
+- Direct `[Stage].Execute()` calls remain rejected outside Seed DataPipeline stage implementations.
+- Seed DataPipeline stage boundaries are the only approved exception.
 
 Exit criteria:
 
 - Analyzer tests cover positive and negative cases.
-- Exception is documented as temporary adapter-mode policy.
+- Exception is documented as temporary migration policy until all adapter wrappers are removed.
 
 ### Step 7 - Functional And Unit Tests
 
@@ -262,7 +275,7 @@ Update all relevant documentation before commit:
 
 Exit criteria:
 
-- Documentation states whether migration is adapter-mode or full replacement.
+- Documentation states whether migration is adapter-mode, direct Seed-stage mode, or full replacement.
 - Legacy removal conditions are still accurate.
 - Any hook or environment exception is documented.
 - The evaluation records whether `Infrastructure.Seed`, typed boundaries, contract traceability, analyzer guards, and acceptance evidence constrained agent implementation errors.
@@ -311,7 +324,7 @@ Staging rule:
 Commit message must include:
 
 - Change type and importer.
-- Seed adapter or full replacement status.
+- Seed adapter, direct Seed-stage, or full replacement status.
 - Verification commands.
 - Real workbook acceptance summary.
 - Any pre-commit hook exception and reason.
@@ -346,18 +359,23 @@ dotnet test src/cli/IPWeb.AccountingImport.slnx
 
 After all gates pass, remove:
 
-- `src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TrackedPipelineExecutor.cs`
-- `src/cli/src/IPWeb.AccountingImport.Contracts/Pipeline/IStage.cs`
 - Legacy-only tests with equivalent Seed-era replacements.
 - Temporary analyzer exceptions that exist only for adapter mode.
 
+Partial sunset already completed on 2026-04-28:
+
+- `src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TrackedPipelineExecutor.cs` was removed after all ten active accounting importers left the local executor boundary.
+- `src/cli/tests/IPWeb.AccountingImport.ArchitectureTests/MigratedImporterBoundaryTests.cs` was removed after its transition-only sunset condition was reached.
+- Transition-only constructor tests that compared the old executor type name were removed after equivalent Seed pipeline boundary architecture coverage was added.
+- `src/cli/src/IPWeb.AccountingImport.Contracts/Pipeline/IStage.cs` was removed after direct Seed-stage convergence started.
+
 ## 11. Current Pilot Status
 
-As of 2026-04-28:
+As of 2026-04-29:
 
-- Current migrated importers: `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, `cash-flows import`, `private-current-expenditure import`, `private-capital-expenditure import`, and `private-all-incomes import`.
-- Status: Seed adapter-mode completed for the nine listed importers.
-- Real workbook acceptance: W4 `財2-9/114年全部畫面`, W2 `財1-5`, W3 `財2-10`, W1 `財2-3`, W1 `財2-2`, W1 `財2-1`, W3 `財2-7`, W3 `財2-8`, and W3 `財2-6` passed JSON, MSSQL insert, and verifier.
+- Current migrated importers: `financial-situation import`, `related-ratio import`, `balance-of-payments import`, `balance-sheet import`, `tuitions-fees-income import`, `cash-flows import`, `private-current-expenditure import`, `private-capital-expenditure import`, `private-all-incomes import`, and `web-address import`.
+- Status: Seed adapter-mode completed for all ten active accounting importers; `cash-flows import` is the first direct Seed-stage importer.
+- Real workbook acceptance: W4 `財2-9/114年全部畫面`, W2 `財1-5`, W3 `財2-10`, W1 `財2-3`, W1 `財2-2`, W1 `財2-1`, W3 `財2-7`, W3 `財2-8`, W3 `財2-6`, W2 `財1-4`, and W3 `財2-4(0130已提供)` passed JSON, MSSQL insert, and verifier.
 - Agent-effectiveness evaluation: recorded per migrated importer in `infrastructure-seed-agent-effectiveness-evaluation.md`.
-- Legacy runtime status: not removed.
-- Next migration: select the next remaining importer and repeat this SOP from Step 1.
+- Legacy runtime status: local executor removed; local `IStage` removed; report behavior classes remain `[Stage]`-attributed. Cash-flow stages implement Seed interfaces directly; remaining report behavior classes are invoked through Seed adapter stages. Active source and tests no longer contain the deleted local pipeline contract or transition-only constructor assertions.
+- Next migration: convert the next selected adapter-mode importer to direct Seed-stage mode after contract review, red-first wrapper-removal coverage, and targeted functional/unit tests.

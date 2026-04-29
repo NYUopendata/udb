@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class RelatedRatioReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class RelatedRatioReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class RelatedRatioValidateStage : IStage<SourceWorkbook, RelatedRatioValidatedSourceWorkbook>
+public sealed class RelatedRatioValidateStage
 {
     public RelatedRatioValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class RelatedRatioValidateStage : IStage<SourceWorkbook, RelatedRa
 
 [Stage("ApplyBusinessRules")]
 public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<RelatedRatioValidatedSourceWorkbook, RelatedRatioBusinessRulesResult>
 {
     public RelatedRatioBusinessRulesResult Execute(RelatedRatioValidatedSourceWorkbook input)
     {
@@ -115,14 +113,14 @@ public sealed class RelatedRatioApplyBusinessRulesStage(IUniversityKeyResolver u
 }
 
 [Stage("ShapeTarget")]
-public sealed class RelatedRatioShapeTargetStage : IStage<RelatedRatioBusinessRulesResult, ShapedRelatedRatioBatch>
+public sealed class RelatedRatioShapeTargetStage
 {
     public ShapedRelatedRatioBatch Execute(RelatedRatioBusinessRulesResult input)
         => new(new RelatedRatioBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class RelatedRatioPrepareWriteStage : IStage<RelatedRatioPrepareWriteInput, RelatedRatioWritePlan>
+public sealed class RelatedRatioPrepareWriteStage
 {
     public RelatedRatioWritePlan Execute(RelatedRatioPrepareWriteInput input)
     {
@@ -150,14 +148,13 @@ public sealed class RelatedRatioPrepareWriteStage : IStage<RelatedRatioPrepareWr
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class RelatedRatioCommitStage(IRelatedRatioPersistence persistence)
-    : IStage<RelatedRatioCommitInput, RelatedRatioCommitResult>
 {
     public RelatedRatioCommitResult Execute(RelatedRatioCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class RelatedRatioProjectResultStage : IStage<RelatedRatioProjectResultInput, RelatedRatioImportOutcome>
+public sealed class RelatedRatioProjectResultStage
 {
     public RelatedRatioImportOutcome Execute(RelatedRatioProjectResultInput input)
         => new(

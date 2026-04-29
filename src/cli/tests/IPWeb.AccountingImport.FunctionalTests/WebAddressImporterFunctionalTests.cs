@@ -25,6 +25,9 @@ public sealed class WebAddressImporterFunctionalTests
 
         Assert.True(outcome.Success);
         Assert.Equal(1, outcome.PreparedRowCount);
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
         var row = persistence.LastWritePlan!.Rows[0];
         Assert.Equal("ACCOUNTING_WEB_ADDRESS", persistence.LastWritePlan.TableName);
         Assert.Equal(0, row.RptSeq);
@@ -100,6 +103,8 @@ public sealed class WebAddressImporterFunctionalTests
         Assert.False(outcome.Success);
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == WebAddressField.UniversityId.ToString());
         Assert.Null(outcome.Persistence);
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
 
     private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver

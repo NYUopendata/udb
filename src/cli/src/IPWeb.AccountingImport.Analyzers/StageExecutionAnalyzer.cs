@@ -22,15 +22,13 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
     {
         var invocation = (IInvocationOperation)context.Operation;
         if (invocation.TargetMethod.Name != "Execute" ||
-            !IsLegacyStageContract(invocation.TargetMethod.ContainingType))
+            !IsPipelineStageExecute(invocation.TargetMethod.ContainingType))
         {
             return;
         }
 
         var containingType = context.ContainingSymbol?.ContainingType;
         if (containingType is null ||
-            containingType.Name.Contains("PipelineExecutor", StringComparison.Ordinal) ||
-            containingType.Name.EndsWith("Executor", StringComparison.Ordinal) ||
             IsInfrastructureSeedStageAdapter(containingType))
         {
             return;
@@ -42,13 +40,14 @@ public sealed class StageExecutionAnalyzer : DiagnosticAnalyzer
             containingType.Name));
     }
 
-    private static bool IsLegacyStageContract(INamedTypeSymbol? symbol)
-        => symbol is not null &&
-           (IsLegacyStageInterface(symbol) || symbol.AllInterfaces.Any(IsLegacyStageInterface));
+    private static bool IsPipelineStageExecute(INamedTypeSymbol? symbol)
+        => symbol is not null && HasStageAttribute(symbol);
 
-    private static bool IsLegacyStageInterface(INamedTypeSymbol symbol)
-        => symbol.Name == "IStage" &&
-           symbol.ContainingNamespace.ToDisplayString() == "IPWeb.AccountingImport.Contracts.Pipeline";
+    private static bool HasStageAttribute(INamedTypeSymbol symbol)
+        => symbol.GetAttributes().Any(static attribute =>
+            attribute.AttributeClass?.Name == "StageAttribute" &&
+            attribute.AttributeClass.ContainingNamespace.ToDisplayString()
+                .StartsWith("IPWeb.AccountingImport.Contracts.Governance", StringComparison.Ordinal));
 
     private static bool IsInfrastructureSeedStageAdapter(INamedTypeSymbol symbol)
         => symbol.Name.Contains("Seed", StringComparison.Ordinal) &&

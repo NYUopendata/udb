@@ -4,11 +4,21 @@ kind: cli_runtime_contract
 display_key: accounting_cli_runtime_environment
 metadata:
   created_date: "2026-04-24"
-  version: "1.1.0"
+  version: "1.2.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcliruntimeenvironment
   changelog:
+    - version: "1.2.1"
+      date: "2026-04-29"
+      category: patch
+      change_set: legacy_pipeline_residue_cleanup
+      binding_ref: narratives/accounting-cli-runtime.md#version-121
+    - version: "1.2.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_started_local_istage_removed
+      binding_ref: narratives/accounting-cli-runtime.md#version-120
     - version: "1.1.0"
       date: "2026-04-27"
       category: minor
@@ -131,8 +141,9 @@ pipeline_runtime:
     package_source_config: src/cli/NuGet.config
     local_development_fallback: none
   adoption:
-    mode: adapter_first
+    mode: adapter_first_direct_stage_convergence_started
     first_consumer_contract_ref: accounting.financial_situation.import
+    local_stage_contract_status: removed
     canonical_stage_roles:
       - ReadSource
       - Validate
@@ -146,7 +157,8 @@ pipeline_runtime:
     public_stage_trace_projection: succeeded_legacy_stages_only
     seed_step_trace_authority: internal_execution_status
   analyzer_policy:
-    direct_legacy_stage_execute_rule: IPAC013
+    direct_stage_execute_rule: IPAC013
+    stage_shape_rule: StageAttribute + sealed class + exactly one public Execute method
     adapter_exception_scope: Infrastructure.Seed.DataPipeline stage adapters only
   legacy_removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
 secrets:

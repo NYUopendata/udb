@@ -72,14 +72,14 @@ internal sealed class PrivateCurrentExpenditureSeedPipeline(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedReadSourceStage(
-    PrivateCurrentExpenditureReadSourceStage legacyStage,
+    PrivateCurrentExpenditureReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class PrivateCurrentExpenditureSeedReadSourceStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedValidateStage(
-    PrivateCurrentExpenditureValidateStage legacyStage,
+    PrivateCurrentExpenditureValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, PrivateCurrentExpenditureValidatedSourceWorkbook>
 {
     public ErrorCollection<PrivateCurrentExpenditureValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class PrivateCurrentExpenditureSeedValidateStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedApplyBusinessRulesStage(
-    PrivateCurrentExpenditureApplyBusinessRulesStage legacyStage,
+    PrivateCurrentExpenditureApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<PrivateCurrentExpenditureValidatedSourceWorkbook, PrivateCurrentExpenditureBusinessRulesResult>
 {
     public ErrorCollection<PrivateCurrentExpenditureBusinessRulesResult> Execute(PrivateCurrentExpenditureValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class PrivateCurrentExpenditureSeedApplyBusinessRulesStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedShapeTargetStage(
-    PrivateCurrentExpenditureShapeTargetStage legacyStage,
+    PrivateCurrentExpenditureShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<PrivateCurrentExpenditureBusinessRulesResult, ShapedPrivateCurrentExpenditureBatch>
 {
     public ErrorCollection<ShapedPrivateCurrentExpenditureBatch> Execute(PrivateCurrentExpenditureBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class PrivateCurrentExpenditureSeedShapeTargetStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedPrepareWriteStage(
-    PrivateCurrentExpenditurePrepareWriteStage legacyStage,
+    PrivateCurrentExpenditurePrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedPrivateCurrentExpenditureBatch, PrivateCurrentExpenditureWritePlan>
 {
     public ErrorCollection<PrivateCurrentExpenditureWritePlan> Execute(ShapedPrivateCurrentExpenditureBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new PrivateCurrentExpenditurePrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class PrivateCurrentExpenditureSeedPrepareWriteStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedCommitStage(
-    PrivateCurrentExpenditureCommitStage legacyStage,
+    PrivateCurrentExpenditureCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<PrivateCurrentExpenditureWritePlan, PrivateCurrentExpenditureCommitResult>
 {
     public ErrorCollection<PrivateCurrentExpenditureCommitResult> Execute(PrivateCurrentExpenditureWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new PrivateCurrentExpenditureCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class PrivateCurrentExpenditureSeedCommitStage(
 }
 
 internal sealed class PrivateCurrentExpenditureSeedProjectResultStage(
-    PrivateCurrentExpenditureProjectResultStage legacyStage,
+    PrivateCurrentExpenditureProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<PrivateCurrentExpenditureCommitResult, PrivateCurrentExpenditureImportOutcome>
 {
     public PrivateCurrentExpenditureImportOutcome Execute(PrivateCurrentExpenditureCommitResult input)
     {
-        var outcome = legacyStage.Execute(new PrivateCurrentExpenditureProjectResultInput(
+        var outcome = behaviorStage.Execute(new PrivateCurrentExpenditureProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

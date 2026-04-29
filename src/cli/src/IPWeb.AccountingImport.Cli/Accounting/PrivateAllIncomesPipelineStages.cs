@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class PrivateAllIncomesReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class PrivateAllIncomesReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class PrivateAllIncomesValidateStage : IStage<SourceWorkbook, PrivateAllIncomesValidatedSourceWorkbook>
+public sealed class PrivateAllIncomesValidateStage
 {
     public PrivateAllIncomesValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class PrivateAllIncomesValidateStage : IStage<SourceWorkbook, Priv
 
 [Stage("ApplyBusinessRules")]
 public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<PrivateAllIncomesValidatedSourceWorkbook, PrivateAllIncomesBusinessRulesResult>
 {
     private static readonly IncomeExpansionSpec[] ExpansionOrder =
     [
@@ -172,14 +170,14 @@ public sealed class PrivateAllIncomesApplyBusinessRulesStage(IUniversityKeyResol
 }
 
 [Stage("ShapeTarget")]
-public sealed class PrivateAllIncomesShapeTargetStage : IStage<PrivateAllIncomesBusinessRulesResult, ShapedPrivateAllIncomesBatch>
+public sealed class PrivateAllIncomesShapeTargetStage
 {
     public ShapedPrivateAllIncomesBatch Execute(PrivateAllIncomesBusinessRulesResult input)
         => new(new PrivateAllIncomesBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class PrivateAllIncomesPrepareWriteStage : IStage<PrivateAllIncomesPrepareWriteInput, PrivateAllIncomesWritePlan>
+public sealed class PrivateAllIncomesPrepareWriteStage
 {
     public PrivateAllIncomesWritePlan Execute(PrivateAllIncomesPrepareWriteInput input)
     {
@@ -209,14 +207,13 @@ public sealed class PrivateAllIncomesPrepareWriteStage : IStage<PrivateAllIncome
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class PrivateAllIncomesCommitStage(IPrivateAllIncomesPersistence persistence)
-    : IStage<PrivateAllIncomesCommitInput, PrivateAllIncomesCommitResult>
 {
     public PrivateAllIncomesCommitResult Execute(PrivateAllIncomesCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class PrivateAllIncomesProjectResultStage : IStage<PrivateAllIncomesProjectResultInput, PrivateAllIncomesImportOutcome>
+public sealed class PrivateAllIncomesProjectResultStage
 {
     public PrivateAllIncomesImportOutcome Execute(PrivateAllIncomesProjectResultInput input)
         => new(

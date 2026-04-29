@@ -1,10 +1,11 @@
 # Contract Narrative: ACCOUNTING_CASH_FLOWS_STATEMENT
 
 Document metadata:
-- Version: 3.3.0
+- Version: 3.4.0
 - Status: implemented
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Changelog:
+  - 3.4.0 / 2026-04-29: Replaced cash-flow Seed adapter wrappers with direct Seed stage interfaces.
   - 3.3.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W1 `財2-1`.
   - 3.2.0 / 2026-04-23: Added a dry-run/database-write conflict guard and aligned write-plan dry-run state with selected persistence target.
   - 3.1.0 / 2026-04-23: Corrected legacy equivalence for SysSequence key generation, university lookup, QueryService SQL, YEAR_TYPE fallback, and DATA_SOURCE fallback.
@@ -12,6 +13,11 @@ Document metadata:
   - 2.0.0 / 2026-04-23: Added semantic bindings for the structured YAML contract and moved human-readable contract meaning out of YAML.
   - 1.1.0 / 2026-04-23: Added optional read-only university lookup and preprocessing clarifications.
   - 1.0.0 / 2026-04-23: Established the initial narrative for the cash-flow dry-run import contract.
+
+## Version 3.4.0
+`cash-flows import` is the first direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `CashFlowsSeedPipeline` binds `ReadSourceStage`, `ValidateStage`, `ApplyBusinessRulesStage`, `ShapeTargetStage`, `PrepareWriteStage`, `CommitStage`, and `ProjectResultStage` without `CashFlowsSeed*Stage` adapter wrappers.
+
+The public CLI outcome remains unchanged: successful imports still project the seven public `StageTrace` entries, and validation failures still halt before write stages. The direct conversion is runtime-only; it does not change header mapping, cash-flow row transformation, persistence table, JSON/MSSQL behavior, or source-to-database acceptance rules.
 
 ## Version 3.3.0
 This amendment moves `cash-flows import` orchestration to `Infrastructure.Seed.DataPipeline` in adapter mode. The existing cash-flow stages remain the behavior source for header validation, one-row cash-flow mapping, amount parsing, write-plan shape, persistence behavior, dry-run target semantics, and public CLI outcome projection.
@@ -21,11 +27,11 @@ Seed owns the canonical stage order and halt-on-failure behavior. Public `StageT
 ## Pipeline Bindings
 
 - Runtime contract: `accounting.cli_runtime.environment`.
-- Runtime mode: `infrastructure_seed_data_pipeline_adapter`.
-- Shared adapter support: `AccountingSeedPipelineSupport`.
+- Runtime mode: `infrastructure_seed_data_pipeline_direct`.
+- Shared Seed support: `AccountingSeedPipelineSupport` for context, trace recording, and error mapping.
 - Stage order: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, `ProjectResult`.
 - Failure policy: validation errors halt the Seed pipeline; skipped stages are internal Seed trace authority; CLI output projects successful legacy-compatible stages only.
-- Required tests: constructor boundary rejecting `TrackedPipelineExecutor`, successful stage trace order, and missing business cash-flow header halt after `ReadSource`.
+- Required tests: no `CashFlowsSeed*Stage` adapter wrappers, successful stage trace order, and missing business cash-flow header halt after `ReadSource`.
 
 ## Version 3.2.0
 `--dry-run` is a non-writing request. If a user combines it with `--target mssql`, the import must stop with `DryRunTargetConflict` before reading source data or creating a persistence adapter. A write plan's dry-run flag must reflect the selected persistence target instead of being hard-coded.

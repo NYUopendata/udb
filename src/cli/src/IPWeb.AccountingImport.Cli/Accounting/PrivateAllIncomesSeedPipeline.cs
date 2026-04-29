@@ -72,14 +72,14 @@ internal sealed class PrivateAllIncomesSeedPipeline(
 }
 
 internal sealed class PrivateAllIncomesSeedReadSourceStage(
-    PrivateAllIncomesReadSourceStage legacyStage,
+    PrivateAllIncomesReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class PrivateAllIncomesSeedReadSourceStage(
 }
 
 internal sealed class PrivateAllIncomesSeedValidateStage(
-    PrivateAllIncomesValidateStage legacyStage,
+    PrivateAllIncomesValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, PrivateAllIncomesValidatedSourceWorkbook>
 {
     public ErrorCollection<PrivateAllIncomesValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class PrivateAllIncomesSeedValidateStage(
 }
 
 internal sealed class PrivateAllIncomesSeedApplyBusinessRulesStage(
-    PrivateAllIncomesApplyBusinessRulesStage legacyStage,
+    PrivateAllIncomesApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<PrivateAllIncomesValidatedSourceWorkbook, PrivateAllIncomesBusinessRulesResult>
 {
     public ErrorCollection<PrivateAllIncomesBusinessRulesResult> Execute(PrivateAllIncomesValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class PrivateAllIncomesSeedApplyBusinessRulesStage(
 }
 
 internal sealed class PrivateAllIncomesSeedShapeTargetStage(
-    PrivateAllIncomesShapeTargetStage legacyStage,
+    PrivateAllIncomesShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<PrivateAllIncomesBusinessRulesResult, ShapedPrivateAllIncomesBatch>
 {
     public ErrorCollection<ShapedPrivateAllIncomesBatch> Execute(PrivateAllIncomesBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class PrivateAllIncomesSeedShapeTargetStage(
 }
 
 internal sealed class PrivateAllIncomesSeedPrepareWriteStage(
-    PrivateAllIncomesPrepareWriteStage legacyStage,
+    PrivateAllIncomesPrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedPrivateAllIncomesBatch, PrivateAllIncomesWritePlan>
 {
     public ErrorCollection<PrivateAllIncomesWritePlan> Execute(ShapedPrivateAllIncomesBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new PrivateAllIncomesPrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class PrivateAllIncomesSeedPrepareWriteStage(
 }
 
 internal sealed class PrivateAllIncomesSeedCommitStage(
-    PrivateAllIncomesCommitStage legacyStage,
+    PrivateAllIncomesCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<PrivateAllIncomesWritePlan, PrivateAllIncomesCommitResult>
 {
     public ErrorCollection<PrivateAllIncomesCommitResult> Execute(PrivateAllIncomesWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new PrivateAllIncomesCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class PrivateAllIncomesSeedCommitStage(
 }
 
 internal sealed class PrivateAllIncomesSeedProjectResultStage(
-    PrivateAllIncomesProjectResultStage legacyStage,
+    PrivateAllIncomesProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<PrivateAllIncomesCommitResult, PrivateAllIncomesImportOutcome>
 {
     public PrivateAllIncomesImportOutcome Execute(PrivateAllIncomesCommitResult input)
     {
-        var outcome = legacyStage.Execute(new PrivateAllIncomesProjectResultInput(
+        var outcome = behaviorStage.Execute(new PrivateAllIncomesProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

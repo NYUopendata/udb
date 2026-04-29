@@ -1,18 +1,17 @@
 using System.Text.RegularExpressions;
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class FinancialSituationReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class FinancialSituationReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class FinancialSituationValidateStage : IStage<SourceWorkbook, FinancialSituationValidatedSourceWorkbook>
+public sealed class FinancialSituationValidateStage
 {
     public FinancialSituationValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -39,7 +38,6 @@ public sealed class FinancialSituationValidateStage : IStage<SourceWorkbook, Fin
 
 [Stage("ApplyBusinessRules")]
 public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<FinancialSituationValidatedSourceWorkbook, FinancialSituationBusinessRulesResult>
 {
     private static readonly SituationExpansionSpec[] ExpansionOrder =
     [
@@ -342,14 +340,14 @@ public sealed class FinancialSituationApplyBusinessRulesStage(IUniversityKeyReso
 }
 
 [Stage("ShapeTarget")]
-public sealed class FinancialSituationShapeTargetStage : IStage<FinancialSituationBusinessRulesResult, ShapedFinancialSituationBatch>
+public sealed class FinancialSituationShapeTargetStage
 {
     public ShapedFinancialSituationBatch Execute(FinancialSituationBusinessRulesResult input)
         => new(new FinancialSituationBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class FinancialSituationPrepareWriteStage : IStage<FinancialSituationPrepareWriteInput, FinancialSituationWritePlan>
+public sealed class FinancialSituationPrepareWriteStage
 {
     public FinancialSituationWritePlan Execute(FinancialSituationPrepareWriteInput input)
     {
@@ -381,14 +379,13 @@ public sealed class FinancialSituationPrepareWriteStage : IStage<FinancialSituat
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class FinancialSituationCommitStage(IFinancialSituationPersistence persistence)
-    : IStage<FinancialSituationCommitInput, FinancialSituationCommitResult>
 {
     public FinancialSituationCommitResult Execute(FinancialSituationCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class FinancialSituationProjectResultStage : IStage<FinancialSituationProjectResultInput, FinancialSituationImportOutcome>
+public sealed class FinancialSituationProjectResultStage
 {
     public FinancialSituationImportOutcome Execute(FinancialSituationProjectResultInput input)
         => new(

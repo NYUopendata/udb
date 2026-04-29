@@ -6,16 +6,6 @@ namespace IPWeb.AccountingImport.FunctionalTests;
 public sealed class BalanceOfPaymentsImporterFunctionalTests
 {
     [Fact]
-    public void Importer_constructor_does_not_accept_legacy_pipeline_executor_after_seed_adoption()
-    {
-        var constructorParameters = typeof(BalanceOfPaymentsImporter)
-            .GetConstructors()
-            .SelectMany(static constructor => constructor.GetParameters());
-
-        Assert.DoesNotContain(constructorParameters, parameter => parameter.ParameterType == typeof(TrackedPipelineExecutor));
-    }
-
-    [Fact]
     public void Import_normalized_headers_creates_balance_of_payments_write_plan()
     {
         var path = TestWorkbookFactory.CreateWorkbook(

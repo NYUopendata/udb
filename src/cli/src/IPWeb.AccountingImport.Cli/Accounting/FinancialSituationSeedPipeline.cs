@@ -72,14 +72,14 @@ internal sealed class FinancialSituationSeedPipeline(
 }
 
 internal sealed class FinancialSituationSeedReadSourceStage(
-    FinancialSituationReadSourceStage legacyStage,
+    FinancialSituationReadSourceStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IReadSourceStage<ImportRequest, SourceWorkbook>
 {
     public ErrorCollection<SourceWorkbook> Execute(ImportRequest input)
         => AccountingSeedStageAdapter.Execute(
             "ReadSource",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static _ => 1,
@@ -88,14 +88,14 @@ internal sealed class FinancialSituationSeedReadSourceStage(
 }
 
 internal sealed class FinancialSituationSeedValidateStage(
-    FinancialSituationValidateStage legacyStage,
+    FinancialSituationValidateStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IValidateStage<SourceWorkbook, FinancialSituationValidatedSourceWorkbook>
 {
     public ErrorCollection<FinancialSituationValidatedSourceWorkbook> Execute(SourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "Validate",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -103,14 +103,14 @@ internal sealed class FinancialSituationSeedValidateStage(
 }
 
 internal sealed class FinancialSituationSeedApplyBusinessRulesStage(
-    FinancialSituationApplyBusinessRulesStage legacyStage,
+    FinancialSituationApplyBusinessRulesStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IApplyBusinessRulesStage<FinancialSituationValidatedSourceWorkbook, FinancialSituationBusinessRulesResult>
 {
     public ErrorCollection<FinancialSituationBusinessRulesResult> Execute(FinancialSituationValidatedSourceWorkbook input)
         => AccountingSeedStageAdapter.Execute(
             "ApplyBusinessRules",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Source.Rows.Count,
@@ -118,14 +118,14 @@ internal sealed class FinancialSituationSeedApplyBusinessRulesStage(
 }
 
 internal sealed class FinancialSituationSeedShapeTargetStage(
-    FinancialSituationShapeTargetStage legacyStage,
+    FinancialSituationShapeTargetStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IShapeTargetStage<FinancialSituationBusinessRulesResult, ShapedFinancialSituationBatch>
 {
     public ErrorCollection<ShapedFinancialSituationBatch> Execute(FinancialSituationBusinessRulesResult input)
         => AccountingSeedStageAdapter.Execute(
             "ShapeTarget",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             input,
             context,
             static source => source.Rows.Count,
@@ -133,14 +133,14 @@ internal sealed class FinancialSituationSeedShapeTargetStage(
 }
 
 internal sealed class FinancialSituationSeedPrepareWriteStage(
-    FinancialSituationPrepareWriteStage legacyStage,
+    FinancialSituationPrepareWriteStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IPrepareWriteStage<ShapedFinancialSituationBatch, FinancialSituationWritePlan>
 {
     public ErrorCollection<FinancialSituationWritePlan> Execute(ShapedFinancialSituationBatch input)
         => AccountingSeedStageAdapter.Execute(
             "PrepareWrite",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new FinancialSituationPrepareWriteInput(input, context.Request.Target == ReportPersistenceTarget.Json),
             context,
             static source => source.ShapedBatch.Batch.Rows.Count,
@@ -148,14 +148,14 @@ internal sealed class FinancialSituationSeedPrepareWriteStage(
 }
 
 internal sealed class FinancialSituationSeedCommitStage(
-    FinancialSituationCommitStage legacyStage,
+    FinancialSituationCommitStage behaviorStage,
     AccountingSeedPipelineContext context)
     : ICommitStage<FinancialSituationWritePlan, FinancialSituationCommitResult>
 {
     public ErrorCollection<FinancialSituationCommitResult> Execute(FinancialSituationWritePlan input)
         => AccountingSeedStageAdapter.Execute(
             "Commit",
-            source => legacyStage.Execute(source),
+            source => behaviorStage.Execute(source),
             new FinancialSituationCommitInput(input, context.Request),
             context,
             static source => source.WritePlan.Rows.Count,
@@ -163,13 +163,13 @@ internal sealed class FinancialSituationSeedCommitStage(
 }
 
 internal sealed class FinancialSituationSeedProjectResultStage(
-    FinancialSituationProjectResultStage legacyStage,
+    FinancialSituationProjectResultStage behaviorStage,
     AccountingSeedPipelineContext context)
     : IProjectResultStage<FinancialSituationCommitResult, FinancialSituationImportOutcome>
 {
     public FinancialSituationImportOutcome Execute(FinancialSituationCommitResult input)
     {
-        var outcome = legacyStage.Execute(new FinancialSituationProjectResultInput(
+        var outcome = behaviorStage.Execute(new FinancialSituationProjectResultInput(
             context.SourceRowCount,
             context.SnapshotStageTraces(),
             input));

@@ -8,10 +8,9 @@ public sealed class StageAnalyzerTests
         const string source = """
             using System.Net.Http;
             using IPWeb.AccountingImport.Contracts.Governance;
-            using IPWeb.AccountingImport.Contracts.Pipeline;
 
             [Stage("Bad")]
-            public sealed class BadStage : IStage<string, string>
+            public sealed class BadStage
             {
                 private readonly HttpClient _client = new();
                 public string Execute(string input) => input;
@@ -24,13 +23,13 @@ public sealed class StageAnalyzerTests
     }
 
     [Fact]
-    public async Task Stage_without_istage_reports_diagnostic()
+    public async Task Stage_no_longer_requires_local_istage_contract()
     {
         const string source = """
             using IPWeb.AccountingImport.Contracts.Governance;
 
-            [Stage("Bad")]
-            public sealed class BadStage
+            [Stage("Good")]
+            public sealed class GoodStage
             {
                 public string Execute(string input) => input;
             }
@@ -38,7 +37,7 @@ public sealed class StageAnalyzerTests
 
         var diagnostics = await AnalyzerTestHost.RunAsync(source);
 
-        Assert.Contains(diagnostics, diagnostic => diagnostic.Id == "IPAC010");
+        Assert.DoesNotContain(diagnostics, diagnostic => diagnostic.Id == "IPAC010");
     }
 
     [Fact]
@@ -46,10 +45,9 @@ public sealed class StageAnalyzerTests
     {
         const string source = """
             using IPWeb.AccountingImport.Contracts.Governance;
-            using IPWeb.AccountingImport.Contracts.Pipeline;
 
             [Stage("Good")]
-            public sealed class GoodStage : IStage<string, string>
+            public sealed class GoodStage
             {
                 public string Execute(string input) => input;
             }
@@ -66,14 +64,39 @@ public sealed class StageAnalyzerTests
     }
 
     [Fact]
-    public async Task Interface_typed_direct_stage_execute_call_reports_diagnostic()
+    public async Task Unsealed_stage_reports_diagnostic()
     {
         const string source = """
-            using IPWeb.AccountingImport.Contracts.Pipeline;
+            using IPWeb.AccountingImport.Contracts.Governance;
 
-            public sealed class BadCaller
+            [Stage("Bad")]
+            public class BadStage
             {
-                public string Run(IStage<string, string> stage) => stage.Execute("x");
+                public string Execute(string input) => input;
+            }
+            """;
+
+        var diagnostics = await AnalyzerTestHost.RunAsync(source);
+
+        Assert.Contains(diagnostics, diagnostic => diagnostic.Id == "IPAC010");
+    }
+
+    [Fact]
+    public async Task Non_seed_executor_cannot_call_stage_behavior_directly()
+    {
+        const string source = """
+            using IPWeb.AccountingImport.Contracts.Governance;
+
+            [Stage("ProjectResult")]
+            public sealed class ProjectResultBehaviorStage
+            {
+                public string Execute(string input) => input;
+            }
+
+            public sealed class ReportExecutor
+            {
+                public string Run(string input)
+                    => new ProjectResultBehaviorStage().Execute(input);
             }
             """;
 
@@ -83,11 +106,10 @@ public sealed class StageAnalyzerTests
     }
 
     [Fact]
-    public async Task Infrastructure_seed_stage_adapter_can_call_legacy_stage()
+    public async Task Infrastructure_seed_stage_adapter_can_call_stage_behavior()
     {
         const string source = """
             using IPWeb.AccountingImport.Contracts.Governance;
-            using IPWeb.AccountingImport.Contracts.Pipeline;
 
             namespace Infrastructure.Seed.DataPipeline
             {
@@ -100,7 +122,7 @@ public sealed class StageAnalyzerTests
             namespace IPWeb.AccountingImport.Cli.Accounting
             {
                 [Stage("ProjectResult")]
-                public sealed class LegacyProjectResultStage : IStage<string, string>
+                public sealed class ProjectResultBehaviorStage
                 {
                     public string Execute(string input) => input;
                 }
@@ -109,7 +131,7 @@ public sealed class StageAnalyzerTests
                     : Infrastructure.Seed.DataPipeline.IProjectResultStage<string, string>
                 {
                     public string Execute(string input)
-                        => new LegacyProjectResultStage().Execute(input);
+                        => new ProjectResultBehaviorStage().Execute(input);
                 }
             }
             """;

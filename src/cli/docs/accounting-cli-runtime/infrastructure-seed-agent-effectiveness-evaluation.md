@@ -1,12 +1,16 @@
 # Infrastructure.Seed Agent Effectiveness Evaluation
 
 Document metadata:
-- Version: 1.3.8
+- Version: 1.4.2
 - Status: active
-- Last updated: 2026-04-28
+- Last updated: 2026-04-29
 - Owner: Accounting CLI migration
 - Scope: 評估 `Infrastructure.Seed` 與 contract-driven typed pipeline 對 agent 實作限制、缺陷提早暴露、review 效率的效益。
 - Changelog:
+  - 1.4.2 / 2026-04-29: Added W1 `財2-1` cash-flow direct Seed-stage convergence evaluation after adapter wrapper removal.
+  - 1.4.1 / 2026-04-29: Added legacy pipeline residue cleanup evaluation after direct Seed-stage convergence review.
+  - 1.4.0 / 2026-04-29: Added direct Seed-stage convergence evaluation for removing local `IStage`.
+  - 1.3.9 / 2026-04-28: Added shared W2/W3 web-address evaluation after the tenth Seed adapter migration and recorded local executor sunset cleanup.
   - 1.3.8 / 2026-04-28: Added W3 `財2-6` private-all-incomes evaluation after the ninth Seed adapter migration and third post-cash-flow row-expansion validation.
   - 1.3.7 / 2026-04-28: Added W3 `財2-8` private-capital-expenditure evaluation after the eighth Seed adapter migration and second post-cash-flow row-expansion validation.
   - 1.3.6 / 2026-04-28: Added W3 `財2-7` private-current-expenditure evaluation after the seventh Seed adapter migration and first post-cash-flow row-expansion validation.
@@ -126,7 +130,7 @@ Contract traceability result:
 評估問題：
 
 - analyzer 是否阻止 direct legacy stage execution？
-- interface-typed `IStage<TInput,TOutput>.Execute()` 是否也被擋下？
+- direct `[Stage].Execute()` 呼叫是否仍被擋下？
 - Seed adapter exception 是否足夠窄？
 - agent 是否仍能透過 helper、service locator、static method 繞過 pipeline？
 - package / DLL reference 是否避免 agent 依賴 sibling checkout 或 submodule？
@@ -801,7 +805,229 @@ Verdict:
 - propose Infrastructure.Seed change: not yet.
 - contract/test changes before next importer: require the next migrated importer to use `AccountingSeedPipelineSupport`, update `MigratedImporterBoundaryTests`, update the shared-support boundary prefix list, and record verifier-path evidence in acceptance.
 
-## 13. Required Evaluation Record For Next Importer
+## 13. W2/W3 Web-Address Evaluation
+
+Importer:
+- Command: `web-address import`
+- Source profiles: W2 `財1-4`, W3 `財2-4(0130已提供)`
+- Target table: `ACCOUNTING_WEB_ADDRESS`
+- Migration mode: Seed adapter mode with existing shared web-address stages as behavior source.
+- Acceptance workbooks:
+  - `/tmp/ipweb-web-address-seed-acceptance-0Fw6Jb/w2/公立學校-會計處-國立學校財務報表公告網址-財1-4-accounting-public-web-address-da54f1e5c7e2.normalized.xlsx`
+  - `/tmp/ipweb-web-address-seed-acceptance-0Fw6Jb/w3/私立學校-會計處-私立學校財務報表公告網址-財2-4_0130已提供_-accounting-private-web-address-c1cb2d7b10e6.normalized.xlsx`
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Seed definition now owns the seven-stage order for the shared W2/W3 web-address importer, while both source variants still use one destination and one importer surface.
+- observed defect: The adapter still repeats service registration and report-specific prepare/commit/project wrappers.
+- required Seed/API/test change: No bottom-layer Seed API change from this batch. The next required change is direct Seed-stage convergence planning, not another adapter abstraction.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Adding the migrated importer inventory before implementation exposed the missing `WebAddressSeedPipeline`.
+- runtime issue found: None after adapter wiring. The first verifier attempt failed only because Python did not receive the MSSQL password.
+- type/model change needed: None; existing `WebAddressBusinessRulesResult`, shaped batch, write plan, commit result, and outcome types were sufficient.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.web_address.import` 1.1.0 pipeline section.
+- related test: `WebAddressImporterFunctionalTests.Importer_constructor_no_longer_exposes_legacy_pipeline_executor` and public stage trace/fail-stop assertions.
+- related acceptance evidence: JSON import and MSSQL verifier completed for W2 46 rows and W3 104 rows.
+- review finding: The three-role contract review confirmed W2 and W3 must stay one shared importer and target table. It also identified the sunset cleanup: remove the local executor and transition boundary test once the last importer migrates.
+
+Shortcut prevention result:
+- effective: partial.
+- shortcut attempted or possible: Before implementation, `WebAddressImporter` could still appear behaviorally correct while retaining the local executor dependency.
+- guard that caught it: Red-first boundary test rejected `TrackedPipelineExecutor` on `WebAddressImporter`; the transition architecture test rejected the missing `WebAddressSeedPipeline`.
+- missing guard: Local `IStage` remains in adapter-mode stage classes. Removing that requires direct Seed-stage convergence and replacement tests, not another transition inventory test.
+
+Error localization result:
+- effective: partial.
+- failing stage: Missing required school-code header fails after `ReadSource`; public trace projects only successful stages.
+- public issue code: `MissingRequiredHeader`.
+- skipped side-effect stage: `PrepareWrite` and `Commit`.
+- trace improvement needed: Seed `NotRun` remains internal; do not expose it until CLI contract explicitly changes.
+
+Acceptance strength result:
+- effective: yes.
+- JSON evidence: W2 success true, sourceRowCount 46, preparedRowCount 46, seven public traces, no DB side effects; W3 success true, sourceRowCount 104, preparedRowCount 104, seven public traces, no DB side effects.
+- MSSQL evidence: W2 success true, committedRowCount 46; W3 success true, committedRowCount 104.
+- verifier evidence: W2 success true, databaseRowCount 46, `actualSeqRptNowValue` 46, `RPT_SEQ` sum 1035; W3 success true, databaseRowCount 104, `actualSeqRptNowValue` 104, `RPT_SEQ` sum 5356.
+- missing acceptance: None for this adapter batch; full `src/cli` suite passed after documentation closeout.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: `AccountingSeedPipelineSupport` again avoided creating another report-specific context, stage adapter, and error mapper.
+- difficult mapping: The final shared importer still repeats service registration and wrapper stages, but no correctness defect came from this repetition.
+- proposed Seed improvement: Do not change `Infrastructure.Seed` API from adapter-mode evidence alone. Plan direct Seed-stage convergence and remove local `IStage` before proposing package changes.
+- apply now or after more importers: After all active importers migrated, stop importer-by-importer adapter work and shift to cleanup gates.
+
+Verdict:
+- continue adapter mode: yes, for current production behavior.
+- extract common abstraction now: no; the remaining work is direct Seed-stage convergence, not another adapter helper.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: no remaining active importer. Before direct Seed-stage convergence, add replacement tests for Seed `NotRun`, fail-stop behavior, error mapping, and CLI trace projection.
+
+## 14. Direct Seed-Stage Convergence Evaluation - Local IStage Removal
+
+Scope:
+- Removed local `IPWeb.AccountingImport.Contracts.Pipeline.IStage`.
+- Kept report behavior classes as `[Stage]`-attributed sealed classes.
+- Rebound analyzer direct-execution detection from `IStage` to `[Stage]`.
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Pipeline authority is no longer split between `Infrastructure.Seed.DataPipeline` and a repository-local stage interface.
+- observed defect: Seed adapter wrapper classes still call report behavior classes through a helper; this is adapter-mode debt, not a local contract dependency.
+- required Seed/API/test change: Add future tests for Seed `NotRun` visibility before changing public CLI trace projection.
+
+Typed boundary result:
+- effective: partial.
+- compile-time issue found: Red-first analyzer tests exposed that `[Stage]` without `IStage` still failed `IPAC010` before the analyzer update.
+- runtime issue found: None in targeted importer functional tests.
+- type/model change needed: None for report DTOs or write plans.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.cli_runtime.environment` 1.2.0 pipeline runtime section.
+- related test: `StageAnalyzerTests.Stage_no_longer_requires_local_istage_contract` and `StageAnalyzerTests.Direct_stage_execute_call_reports_diagnostic`.
+- related acceptance evidence: Targeted analyzer tests and selected importer functional tests passed.
+- review finding: `尚需追蹤名單1` remains outside implementation; direct convergence is runtime-governance only.
+
+Shortcut prevention result:
+- effective: yes.
+- shortcut attempted or possible: Removing `IStage` could have allowed ordinary direct calls to stage `Execute`.
+- guard that caught it: Red-first analyzer test for direct `[Stage].Execute()` calls failed before implementation and passed after rebinding `IPAC013`.
+- missing guard: Future direct Seed implementation should add stronger tests for Seed internal `NotRun` status and wrapper removal.
+
+Error localization result:
+- effective: partial.
+- failing stage: Analyzer failure localizes to `IPAC010`/`IPAC013`.
+- public issue code: Not applicable; this slice does not change CLI validation issue projection.
+- skipped side-effect stage: Not applicable.
+- trace improvement needed: Public CLI still projects only successful `StageTrace`; Seed internal status remains private.
+
+Acceptance strength result:
+- effective: partial.
+- JSON evidence: Not rerun for every workbook in this slice because business behavior did not change.
+- MSSQL evidence: Not rerun for every workbook in this slice because persistence behavior did not change.
+- verifier evidence: Existing importer acceptance remains the evidence baseline.
+- missing acceptance: None for this convergence slice; full `src/cli` suite passed after documentation closeout.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: Service registration and wrapper stage duplication remain.
+- difficult mapping: None introduced by removing local `IStage`.
+- proposed Seed improvement: Do not change `Infrastructure.Seed` package until wrapper duplication and Seed `NotRun` projection are evaluated in the next cleanup slice.
+- apply now or after more importers: Apply after full suite passes and docs are closed.
+
+Verdict:
+- continue adapter mode: yes.
+- extract common abstraction now: not in this slice.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next cleanup: add replacement tests for wrapper reduction and Seed `NotRun`/fail-stop projection before removing adapter exceptions.
+
+## 15. Legacy Pipeline Residue Cleanup Evaluation
+
+Scope:
+- Removed analyzer compatibility logic for the deleted local `IStage` contract.
+- Removed the broad `Executor`/`PipelineExecutor` analyzer exception.
+- Renamed Seed wrapper constructor parameters from legacy-stage terminology to stage behavior terminology.
+- Replaced transition-only constructor tests that asserted the deleted local executor type name with Seed pipeline boundary architecture coverage.
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: Active orchestration evidence now points to Seed pipeline boundaries instead of absence of the old local executor.
+- observed defect: Seed adapter wrappers still repeat report-specific service registration and input wrapping.
+- required Seed/API/test change: Seed `NotRun`/fail-stop projection tests remain the next prerequisite before reducing wrapper duplication.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: A non-Seed executor sample would have bypassed `IPAC013` before the cleanup because the analyzer allowed generic executor type names.
+- runtime issue found: None expected; business import behavior was not changed.
+- type/model change needed: None.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.cli_runtime.environment` 1.2.1 pipeline runtime section.
+- related test: `StageAnalyzerTests.Non_seed_executor_cannot_call_stage_behavior_directly` and `AccountingSeedSupportBoundaryTests.Public_accounting_importers_delegate_to_seed_pipeline_boundary`.
+- related acceptance evidence: Targeted analyzer and architecture tests must pass before full suite closeout.
+- review finding: After this cleanup, remaining `legacy` wording in active source/tests belongs to ImportExcel parity, legacy university lookup, or historical business compatibility, not to the local pipeline runtime.
+
+Shortcut prevention result:
+- effective: yes.
+- shortcut attempted or possible: Keeping constructor string tests could make the suite look migrated while still carrying transition-only test design.
+- guard that caught it: Three-role review separated runtime removal from test residue and required a Seed-era positive boundary test.
+- missing guard: Add package-level `NotRun` status assertions before replacing adapter wrappers.
+
+Verdict:
+- continue adapter mode: yes.
+- extract common abstraction now: not yet.
+- propose Infrastructure.Seed change: not from this cleanup alone.
+- contract/test changes before next cleanup: preserve Seed pipeline boundary coverage and add fail-stop/`NotRun` tests before wrapper reduction.
+
+## 16. Direct Seed-Stage Convergence Evaluation - Cash-Flows
+
+Importer:
+- Command: `cash-flows import`
+- Source profile: W1 `財2-1`
+- Target table: `ACCOUNTING_CASH_FLOWS_STATEMENT`
+- Migration mode: direct Seed-stage convergence after adapter-mode acceptance.
+- Acceptance workbook: Existing W1 `財2-1` normalized workbook evidence remains the data acceptance baseline; this slice changes orchestration binding only.
+
+Pipeline shape result:
+- effective: yes.
+- observed benefit: `CashFlowsSeedPipeline` now binds the seven Seed stage roles directly to cash-flow report stage classes, so the report no longer needs `CashFlowsSeed*Stage` adapter wrappers.
+- observed defect: The direct stages still need a public `AccountingSeedPipelineContext` because public stage constructors accept the context for Seed execution while preserving unit-test constructors.
+- required Seed/API/test change: Add more direct-stage slices before proposing a package-level helper; one importer is enough to prove feasibility, not enough to change `Infrastructure.Seed`.
+
+Typed boundary result:
+- effective: yes.
+- compile-time issue found: Direct Seed interfaces require explicit implementation of `Infrastructure.Contract.Pipeline.IStage<,>`, not only the role-specific `Infrastructure.Seed.DataPipeline` interface names.
+- runtime issue found: None in targeted cash-flow functional and unit tests.
+- type/model change needed: No DTO, write-plan, or persistence model changes.
+
+Contract traceability result:
+- effective: yes.
+- contract clause: `accounting.cash_flows_statement.import` 3.4.0 direct Seed-stage convergence.
+- related test: `AccountingSeedSupportBoundaryTests.Direct_seed_importers_do_not_keep_adapter_stage_wrappers`.
+- related acceptance evidence: Existing cash-flow JSON/MSSQL/verifier acceptance remains valid because source interpretation, write plan, target table, and persistence port did not change.
+- review finding: Global analyzer adapter exception must remain until the remaining nine report wrappers are converted.
+
+Shortcut prevention result:
+- effective: yes.
+- shortcut attempted or possible: Removing wrapper classes could have reintroduced ordinary direct calls to public stage `Execute` methods from importer code.
+- guard that caught it: `IPAC013` remains active, and the cash-flow direct implementation routes Seed execution through explicit stage interface implementations.
+- missing guard: Add a broader architecture test later to verify direct-stage importers do not use `AccountingSeedStageAdapter`.
+
+Error localization result:
+- effective: partial.
+- failing stage: Red-first architecture failure localized to the `CashFlowsSeed*Stage` wrapper list.
+- public issue code: Existing cash-flow validation issue codes remain unchanged.
+- skipped side-effect stage: Existing missing-header functional coverage still proves no write-stage projection.
+- trace improvement needed: Seed internal `NotRun` status remains internal; public `StageTrace` is still the compatibility projection.
+
+Acceptance strength result:
+- effective: partial.
+- JSON evidence: Existing W1 `財2-1` JSON acceptance remains the baseline.
+- MSSQL evidence: Existing W1 `財2-1` MSSQL acceptance remains the baseline.
+- verifier evidence: Existing source-to-database verifier evidence remains the baseline.
+- missing acceptance: None after the full `src/cli` suite passed; no new real workbook run is required for this runtime-only direct-stage slice.
+
+Seed API usability result:
+- effective: partial.
+- repeated adapter pattern: Removed for cash-flow only; nine adapter-mode importers still use wrappers.
+- difficult mapping: `ProjectResultStage` needed a private projection helper so explicit Seed interface execution would not look like a forbidden direct call to public stage `Execute`.
+- proposed Seed improvement: No package change yet. Track whether multiple direct-stage conversions repeat the same context and projection helper pattern.
+- apply now or after more importers: After at least two direct-stage slices show the same friction.
+
+Verdict:
+- continue adapter mode: yes, for the remaining nine importers.
+- extract common abstraction now: no; keep the direct-stage pattern visible through one more importer first.
+- propose Infrastructure.Seed change: not yet.
+- contract/test changes before next importer: require red-first wrapper-removal coverage, targeted functional/unit tests, and a three-round contract plus QA review gate.
+
+## 17. Required Evaluation Record For Next Importer Or Direct Seed Conversion
 
 For each next importer, add a new section with this template:
 
@@ -868,7 +1094,7 @@ Verdict:
 - contract/test changes before next importer:
 ```
 
-## 14. Decision Rules
+## 18. Decision Rules
 
 - One importer finding may update tests or contract wording, but should not force a bottom-layer abstraction by itself.
 - Two repeated findings across different importers justify shared adapter helper design.

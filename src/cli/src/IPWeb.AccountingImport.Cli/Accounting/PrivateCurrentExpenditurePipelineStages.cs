@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class PrivateCurrentExpenditureReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class PrivateCurrentExpenditureReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class PrivateCurrentExpenditureValidateStage : IStage<SourceWorkbook, PrivateCurrentExpenditureValidatedSourceWorkbook>
+public sealed class PrivateCurrentExpenditureValidateStage
 {
     public PrivateCurrentExpenditureValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class PrivateCurrentExpenditureValidateStage : IStage<SourceWorkbo
 
 [Stage("ApplyBusinessRules")]
 public sealed class PrivateCurrentExpenditureApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<PrivateCurrentExpenditureValidatedSourceWorkbook, PrivateCurrentExpenditureBusinessRulesResult>
 {
     private static readonly ExpenditureExpansionSpec[] ExpansionOrder =
     [
@@ -182,14 +180,14 @@ public sealed class PrivateCurrentExpenditureApplyBusinessRulesStage(IUniversity
 }
 
 [Stage("ShapeTarget")]
-public sealed class PrivateCurrentExpenditureShapeTargetStage : IStage<PrivateCurrentExpenditureBusinessRulesResult, ShapedPrivateCurrentExpenditureBatch>
+public sealed class PrivateCurrentExpenditureShapeTargetStage
 {
     public ShapedPrivateCurrentExpenditureBatch Execute(PrivateCurrentExpenditureBusinessRulesResult input)
         => new(new PrivateCurrentExpenditureBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class PrivateCurrentExpenditurePrepareWriteStage : IStage<PrivateCurrentExpenditurePrepareWriteInput, PrivateCurrentExpenditureWritePlan>
+public sealed class PrivateCurrentExpenditurePrepareWriteStage
 {
     public PrivateCurrentExpenditureWritePlan Execute(PrivateCurrentExpenditurePrepareWriteInput input)
     {
@@ -219,14 +217,13 @@ public sealed class PrivateCurrentExpenditurePrepareWriteStage : IStage<PrivateC
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class PrivateCurrentExpenditureCommitStage(IPrivateCurrentExpenditurePersistence persistence)
-    : IStage<PrivateCurrentExpenditureCommitInput, PrivateCurrentExpenditureCommitResult>
 {
     public PrivateCurrentExpenditureCommitResult Execute(PrivateCurrentExpenditureCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class PrivateCurrentExpenditureProjectResultStage : IStage<PrivateCurrentExpenditureProjectResultInput, PrivateCurrentExpenditureImportOutcome>
+public sealed class PrivateCurrentExpenditureProjectResultStage
 {
     public PrivateCurrentExpenditureImportOutcome Execute(PrivateCurrentExpenditureProjectResultInput input)
         => new(

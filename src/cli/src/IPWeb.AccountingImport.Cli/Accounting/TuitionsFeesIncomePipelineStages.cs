@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class TuitionsFeesIncomeReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class TuitionsFeesIncomeReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class TuitionsFeesIncomeValidateStage : IStage<SourceWorkbook, TuitionsFeesIncomeValidatedSourceWorkbook>
+public sealed class TuitionsFeesIncomeValidateStage
 {
     public TuitionsFeesIncomeValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class TuitionsFeesIncomeValidateStage : IStage<SourceWorkbook, Tui
 
 [Stage("ApplyBusinessRules")]
 public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<TuitionsFeesIncomeValidatedSourceWorkbook, TuitionsFeesIncomeBusinessRulesResult>
 {
     public TuitionsFeesIncomeBusinessRulesResult Execute(TuitionsFeesIncomeValidatedSourceWorkbook input)
     {
@@ -118,14 +116,14 @@ public sealed class TuitionsFeesIncomeApplyBusinessRulesStage(IUniversityKeyReso
 }
 
 [Stage("ShapeTarget")]
-public sealed class TuitionsFeesIncomeShapeTargetStage : IStage<TuitionsFeesIncomeBusinessRulesResult, ShapedTuitionsFeesIncomeBatch>
+public sealed class TuitionsFeesIncomeShapeTargetStage
 {
     public ShapedTuitionsFeesIncomeBatch Execute(TuitionsFeesIncomeBusinessRulesResult input)
         => new(new TuitionsFeesIncomeBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class TuitionsFeesIncomePrepareWriteStage : IStage<TuitionsFeesIncomePrepareWriteInput, TuitionsFeesIncomeWritePlan>
+public sealed class TuitionsFeesIncomePrepareWriteStage
 {
     public TuitionsFeesIncomeWritePlan Execute(TuitionsFeesIncomePrepareWriteInput input)
     {
@@ -154,14 +152,13 @@ public sealed class TuitionsFeesIncomePrepareWriteStage : IStage<TuitionsFeesInc
 
 [Stage("Commit", StageBoundary.Effect)]
 public sealed class TuitionsFeesIncomeCommitStage(ITuitionsFeesIncomePersistence persistence)
-    : IStage<TuitionsFeesIncomeCommitInput, TuitionsFeesIncomeCommitResult>
 {
     public TuitionsFeesIncomeCommitResult Execute(TuitionsFeesIncomeCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class TuitionsFeesIncomeProjectResultStage : IStage<TuitionsFeesIncomeProjectResultInput, TuitionsFeesIncomeImportOutcome>
+public sealed class TuitionsFeesIncomeProjectResultStage
 {
     public TuitionsFeesIncomeImportOutcome Execute(TuitionsFeesIncomeProjectResultInput input)
         => new(

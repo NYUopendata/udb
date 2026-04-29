@@ -1,12 +1,26 @@
 # Contract Narrative: Accounting CLI Runtime Environment
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.1
 - Status: implemented
-- Last updated: 2026-04-27
+- Last updated: 2026-04-29
 - Changelog:
+  - 1.2.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
+  - 1.2.0 / 2026-04-29: Started direct Seed-stage convergence by removing the local `IStage` contract and rebinding analyzer stage execution rules to `[Stage]`.
   - 1.1.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for accounting import orchestration.
   - 1.0.0 / 2026-04-24: Established semantic bindings for CLI environment profiles, named connection resolution, target policy, and readiness gates.
+
+## Version 1.2.1
+
+The direct Seed-stage convergence cleanup removed the remaining local legacy pipeline residue from active source and tests. `IPAC013` no longer recognizes the deleted `IPWeb.AccountingImport.Contracts.Pipeline.IStage` interface and no longer grants a broad exception to arbitrary `Executor` or `PipelineExecutor` type names. The only direct `[Stage].Execute()` bridge remains a class implementing an `Infrastructure.Seed.DataPipeline` stage interface.
+
+Transition-only constructor tests that checked the deleted local `TrackedPipelineExecutor` type name were replaced by an architecture boundary test that positively verifies every public accounting importer delegates to its report-specific Seed pipeline. Seed adapter wrappers now describe the wrapped report class as stage behavior instead of legacy stage.
+
+## Version 1.2.0
+
+All active accounting importers have Seed DataPipeline definitions. The local `TrackedPipelineExecutor` and transition boundary test were removed after the final importer migrated. Direct Seed-stage convergence has now started by deleting the local `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract.
+
+Report stage behavior classes remain `[Stage]`-attributed, sealed classes with one public `Execute` method, but they no longer implement a repository-local stage interface. Analyzer policy now identifies protected stage execution through `[Stage]`, not through `IStage<TInput,TOutput>`. Ordinary direct calls to stage `Execute` remain blocked by `IPAC013`; Seed DataPipeline adapter stages remain the only approved bridge.
 
 ## Version 1.1.0
 
@@ -42,7 +56,9 @@ The dependency is the `Infrastructure.Seed` package at version 3.2.0. This repos
 
 ## Pipeline Bindings
 - Seed stage roles are the canonical runtime vocabulary: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult`.
-- Adapter-mode importers may bridge legacy stages only from classes that implement Seed DataPipeline stage interfaces. General direct calls to legacy stage `Execute` remain blocked by `IPAC013`.
+- Adapter-mode importers may bridge report stage behavior only from classes that implement Seed DataPipeline stage interfaces. General direct calls to `[Stage]` behavior `Execute` remain blocked by `IPAC013`.
+- Arbitrary executor type names do not bypass `IPAC013`; the allow-list is semantic and bound to Seed DataPipeline stage interfaces.
+- Local `IStage<TInput,TOutput>` is no longer part of the runtime contract.
 - The public CLI outcome remains the compatibility surface. Seed step traces are the internal execution-status authority; CLI `StageTrace` remains the existing successful-stage count projection until all commands are migrated.
 - Legacy pipeline removal is gated by `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
 

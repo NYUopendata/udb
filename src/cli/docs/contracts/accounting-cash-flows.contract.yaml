@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: accounting_cash_flows_statement_import
 metadata:
   created_date: "2026-04-23"
-  version: "3.3.0"
+  version: "3.4.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
   changelog:
+    - version: "3.4.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_cash_flows
+      binding_ref: narratives/accounting-cash-flows.md#version-340
     - version: "3.3.0"
       date: "2026-04-28"
       category: minor
@@ -166,12 +171,12 @@ preprocess:
       right_ref: artifacts.none_for_failed_mapping
 pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
-  runtime_mode: infrastructure_seed_data_pipeline_adapter
+  runtime_mode: infrastructure_seed_data_pipeline_direct
   adoption_scope: cash_flows_statement_import_only
-  legacy_bridge:
-    mode: adapter_first
-    reason: preserve existing one-source-row to one-target-row cash-flow mapping and CLI outcome shape while delegating orchestration to the shared Seed pipeline executor
-    removal_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  direct_seed_stage:
+    mode: direct_stage_interfaces
+    reason: remove cash-flow adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
   stage_order:
     - ReadSource
@@ -185,11 +190,11 @@ pipeline:
     executor_behavior: halt_on_first_failed_stage
     skipped_stage_authority: seed_step_trace
     cli_stage_trace_projection: succeeded_legacy_stages_only
-  adapter_error_mapping:
-    validation_issue_source: legacy_validation_issue
+  seed_error_mapping:
+    validation_issue_source: accounting_validation_issue
     unexpected_issue_code: UnexpectedImportError
   test_scenarios:
-    - importer_constructor_rejects_legacy_pipeline_executor_dependency
+    - direct_seed_importer_has_no_adapter_stage_wrappers
     - successful_import_preserves_public_stage_trace_order
     - missing_required_business_header_halts_after_read_source
   stages:

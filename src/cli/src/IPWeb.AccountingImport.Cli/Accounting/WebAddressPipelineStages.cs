@@ -1,17 +1,16 @@
 using IPWeb.AccountingImport.Contracts.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Pipeline;
 
 namespace IPWeb.AccountingImport.Cli.Accounting;
 
 [Stage("ReadSource", StageBoundary.Effect)]
-public sealed class WebAddressReadSourceStage(OpenXmlWorksheetReader reader) : IStage<ImportRequest, SourceWorkbook>
+public sealed class WebAddressReadSourceStage(OpenXmlWorksheetReader reader)
 {
     public SourceWorkbook Execute(ImportRequest input) => reader.Read(input);
 }
 
 [Stage("Validate")]
-public sealed class WebAddressValidateStage : IStage<SourceWorkbook, WebAddressValidatedSourceWorkbook>
+public sealed class WebAddressValidateStage
 {
     public WebAddressValidatedSourceWorkbook Execute(SourceWorkbook input)
     {
@@ -37,7 +36,6 @@ public sealed class WebAddressValidateStage : IStage<SourceWorkbook, WebAddressV
 
 [Stage("ApplyBusinessRules")]
 public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver universityKeyResolver)
-    : IStage<WebAddressValidatedSourceWorkbook, WebAddressBusinessRulesResult>
 {
     public WebAddressBusinessRulesResult Execute(WebAddressValidatedSourceWorkbook input)
     {
@@ -106,14 +104,14 @@ public sealed class WebAddressApplyBusinessRulesStage(IUniversityKeyResolver uni
 }
 
 [Stage("ShapeTarget")]
-public sealed class WebAddressShapeTargetStage : IStage<WebAddressBusinessRulesResult, ShapedWebAddressBatch>
+public sealed class WebAddressShapeTargetStage
 {
     public ShapedWebAddressBatch Execute(WebAddressBusinessRulesResult input)
         => new(new WebAddressBatch(input.Rows), input.UniversityResolutionMode);
 }
 
 [Stage("PrepareWrite")]
-public sealed class WebAddressPrepareWriteStage : IStage<WebAddressPrepareWriteInput, WebAddressWritePlan>
+public sealed class WebAddressPrepareWriteStage
 {
     public WebAddressWritePlan Execute(WebAddressPrepareWriteInput input)
     {
@@ -139,14 +137,14 @@ public sealed class WebAddressPrepareWriteStage : IStage<WebAddressPrepareWriteI
 }
 
 [Stage("Commit", StageBoundary.Effect)]
-public sealed class WebAddressCommitStage(IWebAddressPersistence persistence) : IStage<WebAddressCommitInput, WebAddressCommitResult>
+public sealed class WebAddressCommitStage(IWebAddressPersistence persistence)
 {
     public WebAddressCommitResult Execute(WebAddressCommitInput input)
         => new(persistence.Commit(input.WritePlan, input.Request), input.WritePlan);
 }
 
 [Stage("ProjectResult")]
-public sealed class WebAddressProjectResultStage : IStage<WebAddressProjectResultInput, WebAddressImportOutcome>
+public sealed class WebAddressProjectResultStage
 {
     public WebAddressImportOutcome Execute(WebAddressProjectResultInput input)
         => new(
