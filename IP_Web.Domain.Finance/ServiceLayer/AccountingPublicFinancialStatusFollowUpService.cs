@@ -73,6 +73,11 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 AccountingPublicFinancialStatusFollowUpParameterRequest parameters = ParameterTranslate.Deserialize<AccountingPublicFinancialStatusFollowUpParameterRequest>(Parameter);
                 if (parameters.Year != null && parameters.Year.Length > 0)
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
+                else
+                {
+                    var topTwoYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(3).ToList();
+                    AddCondition(x => topTwoYears.Contains(x.YEAR));
+                }
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
                 if (parameters.UniversityType != null && parameters.UniversityType.Length > 0)
@@ -82,14 +87,28 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                 if (parameters.UniversityKey != null && parameters.UniversityKey.Length > 0)
                     AddCondition(x => x.UNIVERSITY_KEY.Equals(parameters.UniversityKey));
             }
+            else
+            {
+                var topTwoYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(3).ToList();
+                AddCondition(x => topTwoYears.Contains(x.YEAR));
+            }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
         }
 
         public StatCardModel BuildSampleData(IEnumerable<AccountingPublicFinancialStatusFollowUpViewModel> source, string objectId)
         {
+            var topTwoYears = source
+                .Where(_currentStateSpecification.IsSatisfiedBy)
+                .Select(x => x.YEAR)
+                .Distinct()
+                .OrderByDescending(y => y)
+                .Take(3)
+                .ToList();
+
             var sumList = source
                 .Where(_currentStateSpecification.IsSatisfiedBy)
+                .Where(x => topTwoYears.Contains(x.YEAR))
                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                          .Select(m => new OpenDataSampleData
                          {
