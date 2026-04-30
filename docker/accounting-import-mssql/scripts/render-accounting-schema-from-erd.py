@@ -22,8 +22,8 @@ ACCOUNTING_TABLES = [
     "ACCOUNTING_FINANCIAL_MONITORING_INDICATOR",
 ]
 
-DERIVED_LOG_TABLE = "ACCOUNTING_FINANCIAL_SITUATION_LOG"
-DERIVED_LOG_SOURCE_TABLE = "ACCOUNTING_FINANCIAL_SITUATION"
+LOG_TABLE = "ACCOUNTING_FINANCIAL_SITUATION_LOG"
+LOG_SOURCE_DOCUMENT = "ACCOUNTING_FINANCIAL_SITUATION"
 
 
 class SchemaRenderError(ValueError):
@@ -35,16 +35,28 @@ def extract_create_table(erd_tables_dir: Path, table_name: str) -> str:
     if not path.exists():
         raise SchemaRenderError(f"ERD table document not found: {path}")
 
-    text = path.read_text(encoding="utf-8")
-    match = re.search(r"```sql\s*(CREATE TABLE\s+\[dbo\]\.\[[^\]]+\]\s*\(.*?\);\s*)```", text, re.S | re.I)
-    if match is None:
-        raise SchemaRenderError(f"CREATE TABLE block not found in {path}")
+    return extract_create_table_from_path(path, table_name)
 
-    sql = match.group(1).replace("\r\n", "\n").strip()
+
+def extract_create_table_from_document(erd_tables_dir: Path, document_name: str, table_name: str) -> str:
+    path = erd_tables_dir / f"{document_name}.md"
+    if not path.exists():
+        raise SchemaRenderError(f"ERD table document not found: {path}")
+
+    return extract_create_table_from_path(path, table_name)
+
+
+def extract_create_table_from_path(path: Path, table_name: str) -> str:
+    text = path.read_text(encoding="utf-8")
     expected = f"CREATE TABLE [dbo].[{table_name}]"
-    if not sql.upper().startswith(expected.upper()):
-        raise SchemaRenderError(f"CREATE TABLE block in {path} does not target {table_name}")
-    return sql
+    create_table_pattern = r"```sql\s*(CREATE TABLE\s+\[dbo\]\.\[[^\]]+\]\s*\(.*?\);\s*)```"
+
+    for match in re.finditer(create_table_pattern, text, re.S | re.I):
+        sql = match.group(1).replace("\r\n", "\n").strip()
+        if sql.upper().startswith(expected.upper()):
+            return sql
+
+    raise SchemaRenderError(f"CREATE TABLE block for {table_name} not found in {path}")
 
 
 def render_drop(table_name: str) -> str:
@@ -57,26 +69,9 @@ def render_drop(table_name: str) -> str:
     )
 
 
-def derive_financial_situation_log(main_sql: str) -> str:
-    sql = main_sql.replace(
-        "[dbo].[ACCOUNTING_FINANCIAL_SITUATION]",
-        "[dbo].[ACCOUNTING_FINANCIAL_SITUATION_LOG]",
-        1,
-    )
-    marker = "\n);"
-    if marker not in sql:
-        raise SchemaRenderError("Financial situation CREATE TABLE block has an unexpected terminator")
-
-    return sql.replace(
-        marker,
-        ",\n    [LOG_DATE] VARCHAR(19) NOT NULL\n);",
-        1,
-    )
-
-
 def render_schema(erd_tables_dir: Path) -> str:
     creates = {table: extract_create_table(erd_tables_dir, table) for table in ACCOUNTING_TABLES}
-    log_create = derive_financial_situation_log(creates[DERIVED_LOG_SOURCE_TABLE])
+    log_create = extract_create_table_from_document(erd_tables_dir, LOG_SOURCE_DOCUMENT, LOG_TABLE)
 
     parts: list[str] = [
         "USE [$(DB_NAME)];",
@@ -90,7 +85,7 @@ def render_schema(erd_tables_dir: Path) -> str:
         "",
     ]
 
-    for table in [DERIVED_LOG_TABLE, *reversed(ACCOUNTING_TABLES)]:
+    for table in [LOG_TABLE, *reversed(ACCOUNTING_TABLES)]:
         parts.append(render_drop(table).rstrip())
         parts.append("")
 
@@ -99,9 +94,7 @@ def render_schema(erd_tables_dir: Path) -> str:
         parts.append("GO")
         parts.append("")
 
-    parts.append(
-        "-- ACCOUNTING_FINANCIAL_SITUATION_LOG is derived from the main-table ERD because the LOG ERD file is absent."
-    )
+    parts.append("-- ACCOUNTING_FINANCIAL_SITUATION_LOG is sourced from ACCOUNTING_FINANCIAL_SITUATION.md.")
     parts.append(log_create)
     parts.append("GO")
     parts.append("")

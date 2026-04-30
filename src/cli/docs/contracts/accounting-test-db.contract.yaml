@@ -4,11 +4,16 @@ kind: docker_database_bootstrap_contract
 display_key: accounting_test_db_bootstrap
 metadata:
   created_date: "2026-04-23"
-  version: "1.4.1"
+  version: "1.4.2"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtest_dbbootstrap
   changelog:
+    - version: "1.4.2"
+      date: "2026-04-30"
+      category: patch
+      change_set: financial_situation_log_ssot_documented
+      binding_ref: narratives/accounting-test-db.md#version-142
     - version: "1.4.1"
       date: "2026-04-30"
       category: patch
@@ -139,6 +144,9 @@ accounting_schema:
     generator: docker/accounting-import-mssql/scripts/render-accounting-schema-from-erd.py
     generated_sql: docker/accounting-import-mssql/.local/generated/02-accounting-schema.sql
     tracked_sql_policy: sentinel_only_not_schema_source
+    same_document_tables:
+      - table: ACCOUNTING_FINANCIAL_SITUATION_LOG
+        source_document: Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_SITUATION.md
   empty_after_init: true
   sequence_tables:
     SYS_SEQ:
@@ -158,6 +166,7 @@ accounting_schema:
     - ACCOUNTING_WEB_ADDRESS
     - ACCOUNTING_RELATED_RATIO
     - ACCOUNTING_FINANCIAL_SITUATION
+    - ACCOUNTING_FINANCIAL_SITUATION_LOG
     - ACCOUNTING_PRIVATE_ALL_INCOMES
     - ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
     - ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE

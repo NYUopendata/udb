@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.51.1
+- Version: 1.51.2
 - Status: implemented
 - Last updated: 2026-04-30
 - Changelog:
+  - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
   - 1.50.0 / 2026-04-29: Added direct Seed-stage convergence for `web-address import` and removed its adapter stage wrappers.
@@ -508,6 +509,14 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
 
 ## accounting.test_db.bootstrap
+
+### 1.4.2 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` table schema and `CREATE TABLE` to `Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_SITUATION.md`.
+- Changed the Docker schema generator to read the LOG table from that SSOT document instead of deriving it in code.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
 
 ### 1.4.1 - 2026-04-30
 

@@ -54,9 +54,22 @@ class RenderAccountingSchemaFromErdTests(unittest.TestCase):
         self.assertIn("[RATIO] DECIMAL(6, 2) NOT NULL", sql)
         self.assertIn("CREATE TABLE [dbo].[ACCOUNTING_FINANCIAL_SITUATION_LOG]", sql)
         self.assertIn("[LOG_DATE] VARCHAR(19) NOT NULL", sql)
+        self.assertIn("ACCOUNTING_FINANCIAL_SITUATION_LOG is sourced from ACCOUNTING_FINANCIAL_SITUATION.md", sql)
+        self.assertNotIn("derived from the main-table ERD", sql)
 
         self.assertNotIn("[YEAR] int NULL", sql)
         self.assertNotIn("nvarchar(64)", sql)
+
+    def test_gwt_financial_situation_log_is_read_from_same_erd_document(self):
+        sql = self.generator.extract_create_table_from_document(
+            ERD_TABLES_DIR,
+            "ACCOUNTING_FINANCIAL_SITUATION",
+            "ACCOUNTING_FINANCIAL_SITUATION_LOG",
+        )
+
+        self.assertIn("CREATE TABLE [dbo].[ACCOUNTING_FINANCIAL_SITUATION_LOG]", sql)
+        self.assertIn("[LOG_DATE] VARCHAR(19) NOT NULL", sql)
+        self.assertIn("[FINANCIAL_SITUATION_KEY] VARCHAR(12) NOT NULL", sql)
 
     def test_gwt_missing_erd_doc_fails_fast(self):
         with tempfile.TemporaryDirectory() as temp_dir:

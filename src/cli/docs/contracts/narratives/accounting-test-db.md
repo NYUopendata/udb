@@ -1,11 +1,12 @@
 # Accounting Test DB Narrative
 
 Document metadata:
-- Version: 1.4.1
+- Version: 1.4.2
 - Status: implemented
 - Last updated: 2026-04-30
 - Contract binding: `../accounting-test-db.contract.yaml`
 - Changelog:
+  - 1.4.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as a documented SSOT entry in `ACCOUNTING_FINANCIAL_SITUATION.md`.
   - 1.4.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting schema list because HEIP marks it IN_USE.
   - 1.4.0 / 2026-04-30: Replaced hand-written QueryService support DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION`; the view-only lookup source is materialized as a local projection table.
   - 1.3.0 / 2026-04-30: Replaced hand-written accounting DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION/tables`.
@@ -41,6 +42,10 @@ QueryService support schema is no longer hand-maintained in `docker/accounting-i
 
 `ACCOUNTING_FINANCIAL_RATIO` is included in the generated accounting schema because `Docs/ERD/HEIP_114_PRODUCTION/checklist.md` marks it as an IN_USE ImportExcel accounting table and `Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_RATIO.md` provides its `CREATE TABLE` block.
 
+## Version 1.4.2
+
+`ACCOUNTING_FINANCIAL_SITUATION_LOG` no longer depends on code-only schema derivation. Its table schema and `CREATE TABLE` block are documented in the same SSOT file as the source table: `Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_SITUATION.md`. The Docker schema generator reads that LOG `CREATE TABLE` block directly.
+
 ## Runtime Bindings
 
 測試環境採兩個容器：SQL Server 長駐，初始化 runner 短生命週期執行後退出。SQL Server image 使用 Microsoft 官方 2022 Linux container，並透過 compose memory limit、memory reservation、shared memory、`MSSQL_MEMORY_LIMIT_MB` 限制本機資源使用。
@@ -55,7 +60,7 @@ QueryService support schema is no longer hand-maintained in `docker/accounting-i
 
 QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要的三張支撐表。`SSYS_COMBOBOX_LIST` 與 `SYS_B_UNIVERSITY` 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中的 `CREATE TABLE` block；`OPENDATA_B_SBRD_UNIVERSITY_MTL` 在 HEIP ERD 是 view，因此本機 container 只依 view 欄位結構建立 projection table 供 seed 與 lookup 使用。
 
-報表 schema 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中每張表冊的 `CREATE TABLE` block；CLI/ImportExcel 來源只用來決定本機 container 要納入哪些 accounting target tables。
+報表 schema 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中每張表冊的 `CREATE TABLE` block；CLI/ImportExcel 來源只用來決定本機 container 要納入哪些 accounting target tables。`ACCOUNTING_FINANCIAL_SITUATION_LOG` 的 SSOT 與 `ACCOUNTING_FINANCIAL_SITUATION` 放在同一份 ERD 文件中。
 
 報表資料表初始化後必須為空，避免假資料污染後續整合測試的寫入行為；目前 seed QueryService legacy lookup 會讀取的學校基本資料，combo list 與 current state 則保留給其他查詢測試使用。
 
