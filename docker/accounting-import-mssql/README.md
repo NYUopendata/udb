@@ -10,7 +10,7 @@ docker/accounting-import-mssql/run.sh
 docker/accounting-import-mssql/write-cli-appsettings-local.sh
 ```
 
-`run.sh` 會先從 `Docs/ERD/HEIP_114_PRODUCTION/tables` 產生 accounting table schema SQL，並從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，再透過 docker compose 啟動 MSSQL 並初始化 schema。
+`run.sh` 會先從 `Docs/ERD/HEIP_114_PRODUCTION/tables` 產生 QueryService base table 與 accounting table schema SQL，並從 `Docs/ERD/HEIP_114_PRODUCTION/views` 產生本機用的 `OPENDATA_B_SBRD_UNIVERSITY_MTL` view projection table，再從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，最後透過 docker compose 啟動 MSSQL 並初始化 schema。
 
 `write-cli-appsettings-local.sh` 會把 CLI local override 寫成：
 
@@ -45,9 +45,9 @@ docker/accounting-import-mssql/down.sh -v
 
 ## 初始化內容
 
-- `SYS_B_UNIVERSITY`
-- `SSYS_COMBOBOX_LIST`
-- `OPENDATA_B_SBRD_UNIVERSITY_MTL`
+- `SYS_B_UNIVERSITY`，`CREATE TABLE` 來源為 `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md`
+- `SSYS_COMBOBOX_LIST`，`CREATE TABLE` 來源為 `Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md`
+- `OPENDATA_B_SBRD_UNIVERSITY_MTL`，ERD 來源是 view；container 使用從 `Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md` 欄位結構產生的本機 projection table
 - ImportExcel 財務匯入對應的 accounting report tables，其 `CREATE TABLE` 來源為 `Docs/ERD/HEIP_114_PRODUCTION/tables/*.md`
 
 報表資料表在每次 init 後保持空表。QueryService 支撐表會依 Excel `學校清單` 建立 fake but deterministic university seed。

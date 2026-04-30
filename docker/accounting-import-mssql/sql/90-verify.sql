@@ -68,6 +68,42 @@ BEGIN
     THROW 51006, 'ACCOUNTING_CASH_FLOWS_STATEMENT.RPT_SEQ must be NOT NULL from HEIP ERD.', 1;
 END;
 
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.SSYS_COMBOBOX_LIST', N'U')
+      AND name = N'COMBOBOX_KEY'
+      AND is_nullable = 0
+)
+BEGIN
+    THROW 51007, 'SSYS_COMBOBOX_LIST.COMBOBOX_KEY must exist and be NOT NULL from HEIP ERD.', 1;
+END;
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.SYS_B_UNIVERSITY', N'U')
+      AND name = N'UNIVERSITY_SERIAL_KEY'
+      AND is_nullable = 0
+)
+BEGIN
+    THROW 51008, 'SYS_B_UNIVERSITY.UNIVERSITY_SERIAL_KEY must exist and be NOT NULL from HEIP ERD.', 1;
+END;
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.columns
+    WHERE object_id = OBJECT_ID(N'dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL', N'U')
+      AND name = N'UNIVERSITY_GROUP_KEY'
+      AND is_nullable = 0
+)
+BEGIN
+    THROW 51009, 'OPENDATA_B_SBRD_UNIVERSITY_MTL.UNIVERSITY_GROUP_KEY must exist and be NOT NULL from HEIP view projection schema.', 1;
+END;
+
 DECLARE @activeUniversityCount int;
 SELECT @activeUniversityCount = COUNT(*)
 FROM dbo.SYS_B_UNIVERSITY

@@ -19,6 +19,11 @@ set +a
 GENERATED_DIR="${SCRIPT_DIR}/.local/generated"
 mkdir -p "${GENERATED_DIR}"
 
+python3 "${SCRIPT_DIR}/scripts/render-queryservice-schema-from-erd.py" \
+  --erd-tables-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/tables" \
+  --erd-views-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/views" \
+  --output "${GENERATED_DIR}/01-queryservice-schema.sql"
+
 python3 "${SCRIPT_DIR}/scripts/render-accounting-schema-from-erd.py" \
   --erd-tables-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/tables" \
   --output "${GENERATED_DIR}/02-accounting-schema.sql"

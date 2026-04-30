@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.50.0
+- Version: 1.51.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-04-30
 - Changelog:
+  - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
   - 1.50.0 / 2026-04-29: Added direct Seed-stage convergence for `web-address import` and removed its adapter stage wrappers.
   - 1.49.0 / 2026-04-29: Added direct Seed-stage convergence for `private-all-incomes import` and removed its adapter stage wrappers.
   - 1.48.0 / 2026-04-29: Added direct Seed-stage convergence for `private-capital-expenditure import` and removed its adapter stage wrappers.
@@ -506,6 +507,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
 
 ## accounting.test_db.bootstrap
+
+### 1.4.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Replaced the hand-written QueryService support bootstrap DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION`.
+- Kept `SSYS_COMBOBOX_LIST` and `SYS_B_UNIVERSITY` bound to base table `CREATE TABLE` blocks, and documented `OPENDATA_B_SBRD_UNIVERSITY_MTL` as a local projection table derived from the HEIP view schema.
+- Updated seed and verification bindings to use ERD column names such as `SORTING_CODE` and `UNIVERSITY_SERIAL_KEY`.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
 
 ### 1.3.0 - 2026-04-30
 

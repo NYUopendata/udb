@@ -162,22 +162,29 @@ def render_insert_rows(rows: list[SchoolRow], chunk_size: int = 500) -> str:
                 + ", ".join(
                     [
                         sql_literal(row.university_key),
+                        "1",
                         sql_literal(row.university_id),
                         sql_literal(row.university_name),
-                        sql_literal(row.build_type),
+                        "NULL",
+                        "NULL",
                         sql_literal(row.university_type),
-                        "'N'",
+                        "NULL",
+                        sql_literal(row.build_type),
+                        "NULL",
+                        "NULL",
                         "'Y'",
-                        "sysdatetime()",
-                        "N'Robot'",
+                        "CONVERT(varchar(19), sysdatetime(), 120)",
+                        "'Robot'",
                         "1",
+                        "'N'",
+                        "NULL",
                     ]
                 )
                 + ")"
             )
         chunks.append(
             "INSERT INTO dbo.SYS_B_UNIVERSITY\n"
-            "    (UNIVERSITY_KEY, UNIVERSITY_ID, UNIVERSITY_NAME, UNIVERSITY_KIND, UNIVERSITY_TYPE, IS_OLD, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY)\n"
+            "    (UNIVERSITY_KEY, UNIVERSITY_SERIAL_KEY, UNIVERSITY_ID, UNIVERSITY_NAME, SHORT_NAME, ENGLISH_NAME, UNIVERSITY_TYPE, UNIVERSITY_SORT, UNIVERSITY_KIND, WEB_ADDRESS, COMMENT, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, IS_OLD, CUSTOMIEZ_UNIVERSITY_ID)\n"
             "VALUES\n"
             + ",\n".join(values)
             + ";\n"
@@ -263,8 +270,8 @@ def render_sql(rows: list[SchoolRow]) -> str:
         "DELETE FROM dbo.SYS_B_UNIVERSITY;\n\n"
         f"{render_insert_rows(rows)}\n"
         "INSERT INTO dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL\n"
-        "    (STAT_UNIVERSITY_ID, UNIVERSITY_STATE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY)\n"
-        "SELECT UNIVERSITY_ID, N'CURRENT', sysdatetime(), N'Robot', 1\n"
+        "    (UNIVERSITY_KEY, UNIVERSITY_GROUP_KEY, BUILD_TYPE, UNIVERSITY_TYPE, STAT_UNIVERSITY_ID, UNIVERSITY_CHT_NAME, UNIVERSITY_STATE, ACTIVE, IS_OLD)\n"
+        "SELECT UNIVERSITY_KEY, UNIVERSITY_KEY, UNIVERSITY_KIND, UNIVERSITY_TYPE, UNIVERSITY_ID, UNIVERSITY_NAME, 'Current', ACTIVE, IS_OLD\n"
         "FROM dbo.SYS_B_UNIVERSITY;\n\n"
         "COMMIT TRANSACTION;\n"
         "GO\n"

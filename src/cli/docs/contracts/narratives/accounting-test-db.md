@@ -1,11 +1,12 @@
 # Accounting Test DB Narrative
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: implemented
 - Last updated: 2026-04-30
 - Contract binding: `../accounting-test-db.contract.yaml`
 - Changelog:
+  - 1.4.0 / 2026-04-30: Replaced hand-written QueryService support DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION`; the view-only lookup source is materialized as a local projection table.
   - 1.3.0 / 2026-04-30: Replaced hand-written accounting DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION/tables`.
   - 1.2.0 / 2026-04-23: Replaced local SQL Server sequence binding with legacy `SYS_SEQ` table semantics.
   - 1.1.0 / 2026-04-23: Added local key source for persistence integration.
@@ -29,6 +30,12 @@ Accounting report table schema is no longer hand-maintained in `docker/accountin
 
 After imports commit rows, `docker/accounting-import-mssql/sql/91-verify-imported-not-null.sql` can be run to scan every `ACCOUNTING_%` table and report NOT NULL columns that contain NULL or blank text values.
 
+## Version 1.4.0
+
+QueryService support schema is no longer hand-maintained in `docker/accounting-import-mssql/sql/01-queryservice-schema.sql`. `run.sh` renders `docker/accounting-import-mssql/.local/generated/01-queryservice-schema.sql` before container initialization.
+
+`SSYS_COMBOBOX_LIST` and `SYS_B_UNIVERSITY` use the exact `CREATE TABLE` blocks from `Docs/ERD/HEIP_114_PRODUCTION/tables`. `OPENDATA_B_SBRD_UNIVERSITY_MTL` is recorded in ERD as a view, so the container creates a local projection table from the view schema under `Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md`; this keeps the local Dapper lookup runnable without claiming that the view is a base table.
+
 ## Runtime Bindings
 
 測試環境採兩個容器：SQL Server 長駐，初始化 runner 短生命週期執行後退出。SQL Server image 使用 Microsoft 官方 2022 Linux container，並透過 compose memory limit、memory reservation、shared memory、`MSSQL_MEMORY_LIMIT_MB` 限制本機資源使用。
@@ -41,7 +48,9 @@ After imports commit rows, `docker/accounting-import-mssql/sql/91-verify-importe
 
 ## Schema Bindings
 
-QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要的三張表。報表 schema 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中每張表冊的 `CREATE TABLE` block；CLI/ImportExcel 來源只用來決定本機 container 要納入哪些 accounting target tables。
+QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要的三張支撐表。`SSYS_COMBOBOX_LIST` 與 `SYS_B_UNIVERSITY` 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中的 `CREATE TABLE` block；`OPENDATA_B_SBRD_UNIVERSITY_MTL` 在 HEIP ERD 是 view，因此本機 container 只依 view 欄位結構建立 projection table 供 seed 與 lookup 使用。
+
+報表 schema 的 DDL source 是 `Docs/ERD/HEIP_114_PRODUCTION/tables` 中每張表冊的 `CREATE TABLE` block；CLI/ImportExcel 來源只用來決定本機 container 要納入哪些 accounting target tables。
 
 報表資料表初始化後必須為空，避免假資料污染後續整合測試的寫入行為；目前 seed QueryService legacy lookup 會讀取的學校基本資料，combo list 與 current state 則保留給其他查詢測試使用。
 
@@ -49,6 +58,6 @@ QueryService schema 只包含 `DapperUniversityQueryService` 查詢實際需要�
 
 ## Verification Bindings
 
-初始化最後執行 SQL verification：檢查必要資料表存在、QueryService legacy lookup 可取得 university rows、所有 accounting report tables row count 為 0，並確認關鍵 ERD 欄位如 `ACCOUNTING_FINANCIAL_SITUATION.YEAR` 與 `ACCOUNTING_CASH_FLOWS_STATEMENT.RPT_SEQ` 是 NOT NULL。CLI smoke test 使用預設 legacy lookup 驗證 CLI 能透過 `ConnectionStrings:Opendata` 走 Dapper resolver。
+初始化最後執行 SQL verification：檢查必要資料表存在、QueryService legacy lookup 可取得 university rows、所有 accounting report tables row count 為 0，並確認關鍵 ERD 欄位如 `SSYS_COMBOBOX_LIST.COMBOBOX_KEY`、`SYS_B_UNIVERSITY.UNIVERSITY_SERIAL_KEY`、`OPENDATA_B_SBRD_UNIVERSITY_MTL.UNIVERSITY_GROUP_KEY`、`ACCOUNTING_FINANCIAL_SITUATION.YEAR` 與 `ACCOUNTING_CASH_FLOWS_STATEMENT.RPT_SEQ` 是 NOT NULL。CLI smoke test 使用預設 legacy lookup 驗證 CLI 能透過 `ConnectionStrings:Opendata` 走 Dapper resolver。
 
 Persistence smoke test 會另外驗證 cash-flow table insert 與 rollback 行為：成功路徑應寫入指定 row count，失敗路徑不得留下 partial rows。

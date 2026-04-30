@@ -7,15 +7,24 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 TOOLS_PATH = REPO_ROOT / "src" / "cli" / "tools"
-SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-accounting-schema-from-erd.py"
+ACCOUNTING_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-accounting-schema-from-erd.py"
+QUERYSERVICE_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "render-queryservice-schema-from-erd.py"
+UNIVERSITY_SEED_SCRIPT_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "scripts" / "generate-university-seed.py"
+REFERENCE_SEED_SQL_PATH = REPO_ROOT / "docker" / "accounting-import-mssql" / "sql" / "03-reference-seed.sql"
 ERD_TABLES_DIR = REPO_ROOT / "Docs" / "ERD" / "HEIP_114_PRODUCTION" / "tables"
+ERD_VIEWS_DIR = REPO_ROOT / "Docs" / "ERD" / "HEIP_114_PRODUCTION" / "views"
+
+
+def load_module_from_path(module_name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 def load_generator_module():
-    spec = importlib.util.spec_from_file_location("render_accounting_schema_from_erd", SCRIPT_PATH)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return load_module_from_path("render_accounting_schema_from_erd", ACCOUNTING_SCRIPT_PATH)
 
 
 def load_tool_module(file_name: str):
@@ -66,6 +75,75 @@ class RenderAccountingSchemaFromErdTests(unittest.TestCase):
             with self.subTest(verifier_file=verifier_file):
                 module = load_tool_module(verifier_file)
                 self.assertEqual("RPT_SEQ", module.OUTPUT_COLUMNS[0])
+
+
+class RenderQueryServiceSchemaFromErdTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.generator = load_module_from_path("render_queryservice_schema_from_erd", QUERYSERVICE_SCRIPT_PATH)
+
+    def test_gwt_rendered_queryservice_schema_uses_heip_erd_base_tables(self):
+        sql = self.generator.render_schema(ERD_TABLES_DIR, ERD_VIEWS_DIR)
+
+        self.assertIn("CREATE TABLE [dbo].[SSYS_COMBOBOX_LIST]", sql)
+        self.assertIn("[COMBOBOX_KEY] VARCHAR(12) NOT NULL", sql)
+        self.assertIn("[SORTING_CODE] INT", sql)
+        self.assertIn("CREATE TABLE [dbo].[SYS_B_UNIVERSITY]", sql)
+        self.assertIn("[UNIVERSITY_SERIAL_KEY] INT NOT NULL", sql)
+        self.assertIn("[UNIVERSITY_NAME] NVARCHAR(80) NOT NULL", sql)
+
+        self.assertNotIn("SORT_ORDER", sql)
+        self.assertNotIn("datetime2", sql)
+        self.assertNotIn("CREATE UNIQUE INDEX", sql)
+        self.assertNotIn("FOREIGN KEY", sql)
+
+    def test_gwt_view_projection_is_derived_from_heip_view_schema(self):
+        sql = self.generator.render_schema(ERD_TABLES_DIR, ERD_VIEWS_DIR)
+
+        self.assertIn("CREATE TABLE [dbo].[OPENDATA_B_SBRD_UNIVERSITY_MTL]", sql)
+        self.assertIn("[UNIVERSITY_GROUP_KEY] VARCHAR(12) NOT NULL", sql)
+        self.assertIn("[UNIVERSITY_CHT_NAME] VARCHAR(120) NOT NULL", sql)
+        self.assertIn("[IS_OLD] VARCHAR(1) NOT NULL", sql)
+        self.assertIn("OPENDATA_B_SBRD_UNIVERSITY_MTL is a HEIP view", sql)
+
+    def test_gwt_missing_queryservice_erd_doc_fails_fast(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+
+            with self.assertRaisesRegex(self.generator.SchemaRenderError, "ERD table document not found"):
+                self.generator.extract_create_table(temp, "SSYS_COMBOBOX_LIST")
+
+
+class QueryServiceSeedSqlTests(unittest.TestCase):
+    def test_gwt_reference_seed_uses_erd_combobox_columns(self):
+        sql = REFERENCE_SEED_SQL_PATH.read_text(encoding="utf-8")
+
+        self.assertIn("COMBOBOX_KEY", sql)
+        self.assertIn("COMBOBOX_SERIAL_KEY", sql)
+        self.assertIn("SORTING_CODE", sql)
+        self.assertNotIn("SORT_ORDER", sql)
+        self.assertNotIn("ID, DATA_TYPE", sql)
+
+    def test_gwt_university_seed_uses_erd_university_columns_and_view_projection_columns(self):
+        generator = load_module_from_path("generate_university_seed", UNIVERSITY_SEED_SCRIPT_PATH)
+        row = generator.SchoolRow(
+            source_file="sample.xlsx",
+            source_mtime_ns=1,
+            row_number=2,
+            build_type="公立",
+            university_type="一般大學",
+            university_id="0001",
+            university_name="測試大學",
+        )
+
+        sql = generator.render_sql([row])
+
+        self.assertIn("UNIVERSITY_SERIAL_KEY", sql)
+        self.assertIn("UNIVERSITY_SORT", sql)
+        self.assertIn("CUSTOMIEZ_UNIVERSITY_ID", sql)
+        self.assertIn("UNIVERSITY_GROUP_KEY", sql)
+        self.assertIn("UNIVERSITY_CHT_NAME", sql)
+        self.assertNotIn("SORT_ORDER", sql)
 
 
 if __name__ == "__main__":
