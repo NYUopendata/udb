@@ -12,6 +12,7 @@ public static class TuitionsFeesIncomeDataTable
         foreach (var row in rows)
         {
             table.Rows.Add(
+                row.RPT_SEQ,
                 row.INCOME_KEY,
                 row.INCOME_SERIAL_KEY,
                 row.YEAR,
@@ -34,6 +35,7 @@ public static class TuitionsFeesIncomeDataTable
     private static DataTable CreateSchema()
     {
         var table = new DataTable(TableName);
+        table.Columns.Add("RPT_SEQ", typeof(int));
         table.Columns.Add("INCOME_KEY", typeof(string));
         table.Columns.Add("INCOME_SERIAL_KEY", typeof(int));
         table.Columns.Add("YEAR", typeof(int));

@@ -351,12 +351,20 @@ Change type: initial contract baseline.
 
 ## accounting.web_address.import
 
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible for normalized inputs.
+
+- Required `年度` / `學年度` in normalized web-address inputs because HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL`.
+- Bound W2 `財1-4` and W3 `財2-4(0130已提供)` normalization outputs to include the prepended target year.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
 ### 1.2.0 - 2026-04-29
 
 Change type: minor, backward compatible.
 
 - Replaced `WebAddressSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
-- Kept shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, nullable year behavior, web-address normalization, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Kept shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, year handling, web-address normalization, write-plan shape, persistence behavior, and public CLI outcome unchanged.
 - Added required architecture guard proving no `WebAddressSeed*Stage` wrappers remain.
 - Bound semantic details to `narratives/accounting-web-address.md`.
 
@@ -374,11 +382,18 @@ Change type: minor, backward compatible.
 Change type: initial contract baseline.
 
 - Added shared W2 `財1-4` and W3 `財2-4(0130已提供)` CLI import contract for `ACCOUNTING_WEB_ADDRESS`.
-- Bound both source variants, normalization configs, legacy form, headers, nullable year, provider-selected persistence, legacy university lookup, and web-address value rules.
+- Bound both source variants, normalization configs, legacy form, headers, year handling, provider-selected persistence, legacy university lookup, and web-address value rules.
 - Marked shared web-address import contract implemented after green tests and MSSQL acceptance for both source variants.
 - Bound semantic details to `narratives/accounting-web-address.md`.
 
 ## accounting.web_address.persistence
+
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible for normalized inputs.
+
+- Required `YEAR` in `WebAddressDataModel` and DataTable binding because HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL`.
+- Bound semantic details to `narratives/accounting-web-address-persistence.md`.
 
 ### 1.0.0 - 2026-04-23
 
@@ -428,12 +443,19 @@ Change type: initial contract baseline.
 
 ## accounting.balance_sheet.persistence
 
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_BALANCE_SHEET`, matching the HEIP ERD DDL.
+- Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
 
 - Added report-specific persistence contract for `ACCOUNTING_BALANCE_SHEET`.
-- Captured exact table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Captured table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
 - Marked W1 `財2-3` persistence contract implemented after source-to-MSSQL acceptance.
 - Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
 
@@ -468,15 +490,30 @@ Change type: initial contract baseline.
 
 ## accounting.tuitions_fees_income.persistence
 
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_TUITIONS_FEES_INCOME`, matching the HEIP ERD DDL.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
+
 ### 1.0.0 - 2026-04-23
 
 Change type: initial contract baseline.
 
 - Added report-specific persistence contract for `ACCOUNTING_TUITIONS_FEES_INCOME`.
-- Captured exact table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Captured table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
 - Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
 
 ## accounting.test_db.bootstrap
+
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Replaced the hand-written accounting table bootstrap DDL with a generated schema rendered from `Docs/ERD/HEIP_114_PRODUCTION/tables/*.md`.
+- Added an import-result NOT NULL verification script for checking committed accounting rows after acceptance imports.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
 
 ### 1.2.0 - 2026-04-23
 
@@ -590,6 +627,13 @@ Change type: initial contract baseline.
 - Bound the machine-readable YAML to `narratives/accounting-report-persistence.md`.
 
 ## accounting.cash_flows_statement.persistence
+
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_CASH_FLOWS_STATEMENT`, matching the HEIP ERD DDL.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
 
 ### 1.2.0 - 2026-04-23
 

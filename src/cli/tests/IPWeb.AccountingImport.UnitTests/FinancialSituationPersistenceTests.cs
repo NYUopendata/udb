@@ -90,6 +90,7 @@ public sealed class FinancialSituationPersistenceTests
             "TRX_USER_KEY",
             "TRX_USER_SERIAL_KEY",
         ], table.Columns.Cast<DataColumn>().Select(static column => column.ColumnName));
+        Assert.Equal(113, table.Rows[0]["YEAR"]);
         Assert.Equal(DBNull.Value, table.Rows[0]["RESULT"]);
         Assert.Equal(DBNull.Value, table.Rows[0]["COMMENT"]);
         Assert.Equal("N", table.Rows[0]["ACTIVE"]);
@@ -222,6 +223,7 @@ public sealed class FinancialSituationPersistenceTests
         Assert.Single(context.BulkTables);
         Assert.Equal("dbo.ACCOUNTING_FINANCIAL_SITUATION", context.BulkTables[0].TableName);
         Assert.Equal("000000000001", context.BulkTables[0].Rows[0]["FINANCIAL_SITUATION_KEY"]);
+        Assert.Equal(114, context.BulkTables[0].Rows[0]["YEAR"]);
         Assert.Empty(context.ExecutedCommands);
     }
 

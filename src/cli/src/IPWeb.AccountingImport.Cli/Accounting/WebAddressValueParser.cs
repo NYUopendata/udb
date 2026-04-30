@@ -6,11 +6,14 @@ namespace IPWeb.AccountingImport.Cli.Accounting;
 
 public static class WebAddressValueParser
 {
-    public static int? ParseOptionalYear(string? rawValue, int rowNumber)
+    public static int ParseYear(string rawValue, int rowNumber)
     {
         if (string.IsNullOrWhiteSpace(rawValue))
         {
-            return null;
+            throw new AccountingImportException(
+            [
+                new("MissingYear", "Year is required.", rowNumber, WebAddressField.Year.ToString()),
+            ]);
         }
 
         var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();

@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_tuitions_fees_income_persistence
 metadata:
   created_date: "2026-04-23"
-  version: "1.0.0"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtuitions_fees_incomepersistence
   changelog:
+    - version: "1.1.0"
+      date: "2026-04-30"
+      category: patch
+      change_set: erd_backed_rpt_seq_column_binding
+      binding_ref: narratives/accounting-tuitions-fees-income-persistence.md#version-110
     - version: "1.0.0"
       date: "2026-04-23"
       category: initial
@@ -33,6 +38,7 @@ name_binding:
     ordered: true
 columns:
   ordered:
+    - RPT_SEQ
     - INCOME_KEY
     - INCOME_SERIAL_KEY
     - YEAR
@@ -48,6 +54,7 @@ columns:
     - TRX_USER_KEY
     - TRX_USER_SERIAL_KEY
   required:
+    - RPT_SEQ
     - INCOME_KEY
     - INCOME_SERIAL_KEY
     - YEAR
@@ -65,6 +72,9 @@ columns:
     - TRX_USER_SERIAL_KEY
 mapping:
   source_ref: accounting.tuitions_fees_income.write_plan_row
+  row_index:
+    source_property: RptSeq
+    target_column: RPT_SEQ
   key:
     source: sys_sequence_service
     allocator_id: SEQ_RPT
@@ -98,6 +108,7 @@ acceptance:
   database:
     table: ACCOUNTING_TUITIONS_FEES_INCOME
     order_by:
+      - RPT_SEQ
       - INCOME_KEY
       - INCOME_SERIAL_KEY
   row_compare:
@@ -105,6 +116,7 @@ acceptance:
     count: exact
   value_compare:
     columns:
+      - RPT_SEQ
       - INCOME_KEY
       - INCOME_SERIAL_KEY
       - YEAR

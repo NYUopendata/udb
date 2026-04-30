@@ -1,6 +1,7 @@
 namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
 public sealed record CashFlowsStatementDataModel(
+    int RPT_SEQ,
     string CASH_FLOWS_KEY,
     int CASH_FLOWS_SERIAL_KEY,
     int YEAR,

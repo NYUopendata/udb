@@ -188,6 +188,7 @@ public sealed class PrepareWriteStage(AccountingSeedPipelineContext? context = n
     public CashFlowsWritePlan Execute(PrepareWriteInput input)
     {
         var rows = input.ShapedBatch.Batch.Rows.Select((row, index) => new CashFlowsWritePlanRow(
+            RptSeq: index,
             TemporaryCashFlowsKey: $"DRYRUN-CASH-FLOWS-{index + 1:000000}",
             CashFlowsSerialKey: 1,
             Year: row.Year,

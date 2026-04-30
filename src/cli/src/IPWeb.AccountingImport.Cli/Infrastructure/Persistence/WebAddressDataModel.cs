@@ -4,7 +4,7 @@ public sealed record WebAddressDataModel(
     int RPT_SEQ,
     string WEB_ADDRESS_KEY,
     int WEB_ADDRESS_SERIAL_KEY,
-    int? YEAR,
+    int YEAR,
     string DATA_SOURCE,
     string UNIVERSITY_KEY,
     string WEB_ADDRESS,

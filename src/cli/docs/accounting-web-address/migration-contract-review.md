@@ -1,10 +1,11 @@
 # ACCOUNTING_WEB_ADDRESS Migration Contract Review
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-30
 - Changelog:
+  - 1.2.0 / 2026-04-30: Updated year contract after HEIP ERD confirmed `ACCOUNTING_WEB_ADDRESS.YEAR` is `INT NOT NULL`.
   - 1.1.0 / 2026-04-23: Marked shared W2/W3 `ACCOUNTING_WEB_ADDRESS` contract gate implemented after green tests and MSSQL acceptance.
   - 1.0.0 / 2026-04-23: Recorded failure baseline, root cause matrix, contract amendments, versioning, and test design gate for shared W2 `財1-4` plus W3 `財2-4(0130已提供)` migration.
 
@@ -38,7 +39,7 @@ Observed migration gap:
 | W2 `財1-4` and W3 `財2-4(0130已提供)` could split into divergent paths | Both sheets use `FrmAccountingWebAddress.cs` and target `ACCOUNTING_WEB_ADDRESS` | Add one shared import contract with two source variants | Add functional tests for both variants |
 | No DB write model exists | Existing persistence models are report-specific | Add report-specific persistence contract | Add exact data model member and DataTable column tests |
 | `RPT_SEQ` could be omitted | This table includes the legacy auto-increment `RPT_SEQ` column | Bind `RPT_SEQ` to ordered generated row index | Add DataTable column-order and value tests |
-| Missing year could be mishandled | Normalized source headers do not include year | Bind year as optional nullable output | Add import test for absent year |
+| Missing year could be mishandled | HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL` | Bind normalized year as a required output | Add import test for missing year rejection |
 | Data source fallback could drift | Legacy form only maps selected file-name tokens | Bind unmatched file-name source to the established `N/A` fallback | Add parser test for unmatched file name |
 | Acceptance could be too weak | This report has no source numeric business columns | Require row count, ordered value, generated numeric fields, and sequence checks | Add Python source-to-MSSQL verifier evidence |
 
@@ -70,8 +71,8 @@ QA review:
 
 | Test topic | Contract refs | GWT scenario | Assertion list |
 | --- | --- | --- | --- |
-| Public workbook import | `accounting.web_address.import` | Given accepted W2 `財1-4` rows, when the user imports without database side effects, then reviewable web-address rows are produced | row count, nullable year, data source, university key, web address |
-| Private workbook import | `accounting.web_address.import` | Given accepted W3 `財2-4(0130已提供)` rows, when the user imports without database side effects, then reviewable web-address rows are produced | row count, nullable year, data source, university key, web address |
+| Public workbook import | `accounting.web_address.import` | Given accepted W2 `財1-4` rows, when the user imports without database side effects, then reviewable web-address rows are produced | row count, required year, data source, university key, web address |
+| Private workbook import | `accounting.web_address.import` | Given accepted W3 `財2-4(0130已提供)` rows, when the user imports without database side effects, then reviewable web-address rows are produced | row count, required year, data source, university key, web address |
 | Required headers | `accounting.web_address.import` | Given a report missing a required business column, when import runs, then no writeable rows are produced | `MissingRequiredHeader`, no persistence result |
 | JSON provider | `accounting.web_address.persistence` | Given valid rows and JSON target, when import commits, then a JSON artifact is written without DB side effects | artifact schema, table name, row count, no DB side effect |
 | MSSQL provider | `accounting.web_address.persistence` | Given valid rows and MSSQL target, when import commits, then rows are inserted with legacy key and fixed values | `RPT_SEQ`, `WEB_ADDRESS_KEY`, fixed values, committed row count |

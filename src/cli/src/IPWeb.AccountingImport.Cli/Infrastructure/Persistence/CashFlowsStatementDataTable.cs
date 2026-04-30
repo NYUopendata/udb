@@ -12,6 +12,7 @@ public static class CashFlowsStatementDataTable
         foreach (var row in rows)
         {
             table.Rows.Add(
+                row.RPT_SEQ,
                 row.CASH_FLOWS_KEY,
                 row.CASH_FLOWS_SERIAL_KEY,
                 row.YEAR,
@@ -37,6 +38,7 @@ public static class CashFlowsStatementDataTable
     private static DataTable CreateSchema()
     {
         var table = new DataTable(TableName);
+        table.Columns.Add("RPT_SEQ", typeof(int));
         table.Columns.Add("CASH_FLOWS_KEY", typeof(string));
         table.Columns.Add("CASH_FLOWS_SERIAL_KEY", typeof(int));
         table.Columns.Add("YEAR", typeof(int));

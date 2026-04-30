@@ -1,6 +1,7 @@
 namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
 public sealed record BalanceSheetDataModel(
+    int RPT_SEQ,
     string BALANCE_SHEET_KEY,
     int BALANCE_SHEET_SERIAL_KEY,
     int YEAR,

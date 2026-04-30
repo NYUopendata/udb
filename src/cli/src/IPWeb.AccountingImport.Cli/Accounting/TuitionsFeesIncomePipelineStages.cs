@@ -190,6 +190,7 @@ public sealed class TuitionsFeesIncomePrepareWriteStage(AccountingSeedPipelineCo
     public TuitionsFeesIncomeWritePlan Execute(TuitionsFeesIncomePrepareWriteInput input)
     {
         var rows = input.ShapedBatch.Batch.Rows.Select((row, index) => new TuitionsFeesIncomeWritePlanRow(
+            RptSeq: index,
             TemporaryIncomeKey: $"DRYRUN-INCOME-{index + 1:000000}",
             IncomeSerialKey: 1,
             Year: row.Year,

@@ -1,15 +1,20 @@
 # Accounting Cash Flows Persistence Narrative
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-30
 - Contract binding: `../accounting-cash-flows-persistence.contract.yaml`
 - Changelog:
+  - 1.3.0 / 2026-04-30: Bound `RPT_SEQ` as the first persistence data-model column from the HEIP ERD DDL.
   - 1.2.0 / 2026-04-23: Added source XLSX to MSSQL acceptance verification for row values and numeric sums.
   - 1.1.0 / 2026-04-23: Bound `CASH_FLOWS_KEY` to legacy SysSequenceService key formatting and interface usage.
   - 1.0.1 / 2026-04-23: Bound `CashFlowsStatementDataModel` public constructor parameters to exact `ACCOUNTING_CASH_FLOWS_STATEMENT` column names.
   - 1.0.0 / 2026-04-23: Added report-specific JSON and MSSQL persistence behavior.
+
+## Version 1.3.0
+
+`Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_CASH_FLOWS_STATEMENT.md` is the DDL source for container schema generation. The table includes `RPT_SEQ INT NOT NULL` as the first column, so `CashFlowsStatementDataModel`, `CashFlowsStatementDataTable`, MSSQL persistence, and acceptance comparisons must carry `RPT_SEQ` instead of relying on the previous hand-written container DDL.
 
 ## Version 1.2.0
 
@@ -33,7 +38,7 @@ MSSQL 驗收不能只看資料表筆數。驗收工具必須重新讀取來源 X
 
 ## Data Model Bindings
 
-`CashFlowsStatementDataModel` 的 public 欄位名稱必須與 ImportExcel 寫入 `ACCOUNTING_CASH_FLOWS_STATEMENT` 的資料表欄位完全一致，不得自行改成 application 命名。`CASH_FLOWS_KEY` 由 key allocator 配置，`CASH_FLOWS_SERIAL_KEY` 固定為 1；`HAVE_DATA`、`ACTIVE`、`TRX_USER_KEY`、`TRX_USER_SERIAL_KEY` 沿用既有 write-plan 固定值。
+`CashFlowsStatementDataModel` 的 public 欄位名稱必須與 ImportExcel 寫入 `ACCOUNTING_CASH_FLOWS_STATEMENT` 的資料表欄位完全一致，不得自行改成 application 命名。欄位順序從 `RPT_SEQ` 開始，接著才是 `CASH_FLOWS_KEY` 與 `CASH_FLOWS_SERIAL_KEY`。`CASH_FLOWS_KEY` 由 key allocator 配置，`CASH_FLOWS_SERIAL_KEY` 固定為 1；`RPT_SEQ` 由 write-plan row index 帶入，`HAVE_DATA`、`ACTIVE`、`TRX_USER_KEY`、`TRX_USER_SERIAL_KEY` 沿用既有 write-plan 固定值。
 
 ## Adapter Bindings
 

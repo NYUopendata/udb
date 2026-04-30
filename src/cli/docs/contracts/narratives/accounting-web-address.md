@@ -1,20 +1,25 @@
 # Contract Narrative: ACCOUNTING_WEB_ADDRESS
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
-- Last updated: 2026-04-29
+- Last updated: 2026-04-30
 - Contract binding: `../accounting-web-address.contract.yaml`
 - Changelog:
+  - 1.3.0 / 2026-04-30: Aligned YEAR with HEIP ERD NOT NULL schema by requiring normalized workbooks to carry the prepended target year.
   - 1.2.0 / 2026-04-29: Replaced web-address Seed adapter wrappers with direct Seed stage interfaces.
   - 1.1.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration and legacy executor sunset evidence.
   - 1.0.0 / 2026-04-23: Established the shared W2 `財1-4` and W3 `財2-4(0130已提供)` CLI import narrative.
+
+## Version 1.3.0
+
+The SQL container now builds accounting tables from `Docs/ERD/HEIP_114_PRODUCTION`, where `ACCOUNTING_WEB_ADDRESS.YEAR` is `INT NOT NULL`. The importer therefore treats `年度` / `學年度` as a required normalized header. The upstream normalization rules for W2 `財1-4` and W3 `財2-4(0130已提供)` already declare `target.year = 113` and `prependTargetYear`, so the CLI contract now consumes that normalized year instead of emitting nullable database rows.
 
 ## Version 1.2.0
 
 `web-address import` is the tenth direct Seed-stage convergence slice. The report stage classes now implement the relevant `Infrastructure.Seed.DataPipeline` stage interfaces directly, so `WebAddressSeedPipeline` binds `WebAddressReadSourceStage`, `WebAddressValidateStage`, `WebAddressApplyBusinessRulesStage`, `WebAddressShapeTargetStage`, `WebAddressPrepareWriteStage`, `WebAddressCommitStage`, and `WebAddressProjectResultStage` without `WebAddressSeed*Stage` adapter wrappers.
 
-This is a runtime-binding change only. Shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, nullable year behavior, web-address normalization, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
+This is a runtime-binding change only. Shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, web-address normalization, write-plan shape, JSON/MSSQL provider behavior, and public CLI outcome remain unchanged.
 
 ## Version 1.1.0
 
@@ -35,7 +40,7 @@ This contract covers the web-address reports for public and private institutions
 
 ## Preprocessing Bindings
 
-The upstream normalization contract produces a single-header workbook with `設立別`, `學校類別`, `學校代碼`, `學校名稱`, and `財務公告網址`. Source workbook immutability and data checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
+The upstream normalization contract produces a single-header workbook with `年度`, `設立別`, `學校類別`, `學校代碼`, `學校名稱`, and `財務公告網址`. Source workbook immutability and data checksum preservation are inherited from `accounting.excel_normalization.preprocessor`.
 
 ## Pipeline Bindings
 
@@ -52,7 +57,7 @@ The import uses the same provider model as the completed accounting migrations: 
 
 ## Rule Bindings
 
-The source sheets do not provide a year column, so `YEAR` is nullable. `DATA_SOURCE` is file-name based and falls back to `N/A` when source tokens are absent. School-code lookup follows the legacy `Public.GetUniversityKey` SQL predicate through the read-only Dapper query service.
+The source sheets do not provide a year column, so normalization prepends the configured target year before CLI import. `YEAR` is required by the HEIP ERD schema. `DATA_SOURCE` is file-name based and falls back to `N/A` when source tokens are absent. School-code lookup follows the legacy `Public.GetUniversityKey` SQL predicate through the read-only Dapper query service.
 
 ## Quality Bindings
 

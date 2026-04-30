@@ -88,7 +88,7 @@ public sealed class WebAddressApplyBusinessRulesStage(
 
                 rows.Add(new WebAddressRow(
                     raw.SourceRowNumber,
-                    WebAddressValueParser.ParseOptionalYear(raw.Year, raw.SourceRowNumber),
+                    WebAddressValueParser.ParseYear(raw.Year, raw.SourceRowNumber),
                     dataSource,
                     universityId,
                     universityKeyResolver.Resolve(universityId, raw.SourceRowNumber),
@@ -114,7 +114,7 @@ public sealed class WebAddressApplyBusinessRulesStage(
         IReadOnlyDictionary<WebAddressField, int> map)
         => new(
             row.RowNumber,
-            GetOptional(row, map, WebAddressField.Year),
+            GetRequired(row, map, WebAddressField.Year),
             GetOptional(row, map, WebAddressField.EstablishmentType),
             GetOptional(row, map, WebAddressField.SchoolCategory),
             GetRequired(row, map, WebAddressField.UniversityId),

@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_balance_sheet_persistence
 metadata:
   created_date: "2026-04-23"
-  version: "1.0.0"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingbalance_sheetpersistence
   changelog:
+    - version: "1.1.0"
+      date: "2026-04-30"
+      category: patch
+      change_set: erd_backed_rpt_seq_column_binding
+      binding_ref: narratives/accounting-balance-sheet-persistence.md#version-110
     - version: "1.0.0"
       date: "2026-04-23"
       category: initial
@@ -29,6 +34,7 @@ name_binding:
     ordered: true
 columns:
   ordered:
+    - RPT_SEQ
     - BALANCE_SHEET_KEY
     - BALANCE_SHEET_SERIAL_KEY
     - YEAR
@@ -43,8 +49,28 @@ columns:
     - TRX_DATE
     - TRX_USER_KEY
     - TRX_USER_SERIAL_KEY
+  required:
+    - RPT_SEQ
+    - BALANCE_SHEET_KEY
+    - BALANCE_SHEET_SERIAL_KEY
+    - YEAR
+    - UNIVERSITY_KEY
+    - HAVE_DATA
+    - ACTIVE
+  optional:
+    - YEAR_TYPE
+    - DATA_SOURCE
+    - LIABILITIES
+    - ASSETS
+    - BALANCE_PERCENT
+    - TRX_DATE
+    - TRX_USER_KEY
+    - TRX_USER_SERIAL_KEY
 mapping:
   source_ref: accounting.balance_sheet.write_plan_row
+  row_index:
+    source_property: RptSeq
+    target_column: RPT_SEQ
   key:
     source: sys_sequence_service
     allocator_id: SEQ_RPT
@@ -75,7 +101,9 @@ acceptance:
     sheet: 財2-3
   database:
     table: ACCOUNTING_BALANCE_SHEET
-    order_by: [BALANCE_SHEET_KEY, BALANCE_SHEET_SERIAL_KEY]
+    order_by: [RPT_SEQ, BALANCE_SHEET_KEY, BALANCE_SHEET_SERIAL_KEY]
+  value_compare:
+    columns: [RPT_SEQ, BALANCE_SHEET_KEY, BALANCE_SHEET_SERIAL_KEY, YEAR, YEAR_TYPE, DATA_SOURCE, UNIVERSITY_KEY, LIABILITIES, ASSETS, BALANCE_PERCENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
   numeric_sum_compare:
     columns: [LIABILITIES, ASSETS, BALANCE_PERCENT]
   sequence_compare:

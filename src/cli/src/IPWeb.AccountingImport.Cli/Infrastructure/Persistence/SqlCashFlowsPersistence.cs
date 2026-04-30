@@ -16,6 +16,7 @@ public sealed class SqlCashFlowsPersistence(
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock();
         var rows = writePlan.Rows.Select((row, index) => new CashFlowsStatementDataModel(
+            RPT_SEQ: row.RptSeq,
             CASH_FLOWS_KEY: keys[index],
             CASH_FLOWS_SERIAL_KEY: row.CashFlowsSerialKey,
             YEAR: row.Year,

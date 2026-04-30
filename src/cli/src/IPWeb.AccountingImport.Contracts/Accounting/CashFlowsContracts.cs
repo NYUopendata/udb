@@ -81,6 +81,7 @@ public sealed record CashFlowsWritePlan(
 
 [DataContract("accounting.cash_flows.write_plan_row")]
 public sealed record CashFlowsWritePlanRow(
+    int RptSeq,
     string TemporaryCashFlowsKey,
     int CashFlowsSerialKey,
     int Year,

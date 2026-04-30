@@ -26,6 +26,7 @@ NUMERIC_COLUMNS = [
 ]
 
 OUTPUT_COLUMNS = [
+    "RPT_SEQ",
     "INCOME_KEY",
     "INCOME_SERIAL_KEY",
     "YEAR",
@@ -123,6 +124,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> list
         source_row_number = row_index + 1
         university_id = base.normalize_university_id(get_required(row, header_map, "UniversityId"), source_row_number)
         values: dict[str, str | Decimal] = {
+            "RPT_SEQ": str(len(rows)),
             "INCOME_KEY": f"{expected_start + len(rows) + 1:012X}",
             "INCOME_SERIAL_KEY": "1",
             "YEAR": str(base.parse_year(get_required(row, header_map, "Year"), source_row_number)),
@@ -226,6 +228,7 @@ def read_database_rows(args: argparse.Namespace) -> list[dict[str, str]]:
     query = """
 SET NOCOUNT ON;
 SELECT
+  CAST(RPT_SEQ AS varchar(20)),
   INCOME_KEY,
   CAST(INCOME_SERIAL_KEY AS varchar(20)),
   CAST([YEAR] AS varchar(20)),
@@ -240,7 +243,7 @@ SELECT
   TRX_USER_KEY,
   CAST(TRX_USER_SERIAL_KEY AS varchar(20))
 FROM dbo.ACCOUNTING_TUITIONS_FEES_INCOME
-ORDER BY INCOME_KEY,INCOME_SERIAL_KEY;
+ORDER BY RPT_SEQ,INCOME_KEY,INCOME_SERIAL_KEY;
 """.strip()
     lines = base.run_sqlcmd(args, query)
     rows: list[dict[str, str]] = []

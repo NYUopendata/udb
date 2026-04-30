@@ -20,6 +20,7 @@ import verify_cash_flows_mssql_acceptance as base
 
 NUMERIC_COLUMNS = [
     "RPT_SEQ",
+    "YEAR",
 ]
 
 OUTPUT_COLUMNS = [
@@ -121,7 +122,7 @@ def read_expected_rows(path: Path, sheet_name: str, expected_start: int) -> list
             "RPT_SEQ": Decimal(len(rows)),
             "WEB_ADDRESS_KEY": f"{expected_start + len(rows) + 1:012X}",
             "WEB_ADDRESS_SERIAL_KEY": "1",
-            "YEAR": parse_optional_year(get_optional(row, header_map, "Year"), source_row_number),
+            "YEAR": parse_year(get_required(row, header_map, "Year"), source_row_number),
             "DATA_SOURCE": data_source,
             "UNIVERSITY_KEY": "",
             "WEB_ADDRESS": get_required(row, header_map, "WebAddress").strip(),
@@ -231,7 +232,7 @@ SELECT
   TRX_USER_KEY,
   CAST(TRX_USER_SERIAL_KEY AS varchar(20))
 FROM dbo.ACCOUNTING_WEB_ADDRESS
-ORDER BY WEB_ADDRESS_KEY,WEB_ADDRESS_SERIAL_KEY;
+ORDER BY RPT_SEQ,WEB_ADDRESS_KEY,WEB_ADDRESS_SERIAL_KEY;
 """.strip()
     lines = base.run_sqlcmd(args, query)
     rows: list[dict[str, str]] = []
@@ -253,6 +254,7 @@ ALIASES: dict[str, list[str]] = {
 }
 
 REQUIRED_FIELDS = [
+    "Year",
     "UniversityId",
     "WebAddress",
 ]
@@ -304,9 +306,7 @@ def get_optional(row: list[str], header_map: dict[str, int], field: str) -> str:
     return row[index].strip() if index < len(row) else ""
 
 
-def parse_optional_year(value: str, source_row_number: int) -> str:
-    if not value:
-        return ""
+def parse_year(value: str, source_row_number: int) -> str:
     return str(base.parse_year(value, source_row_number))
 
 

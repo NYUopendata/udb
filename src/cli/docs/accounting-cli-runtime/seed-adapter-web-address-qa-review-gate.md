@@ -1,11 +1,12 @@
 # Web-Address Seed Adapter QA Review Gate
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: active
-- Last updated: 2026-04-28
+- Last updated: 2026-04-30
 - Scope: QA gate for shared W2 `財1-4` and W3 `財2-4(0130已提供)` `web-address import` Seed adapter migration.
 - Changelog:
+  - 1.0.1 / 2026-04-30: Updated required proof wording after HEIP ERD confirmed `ACCOUNTING_WEB_ADDRESS.YEAR` is not nullable.
   - 1.0.0 / 2026-04-28: Added three-round Existing/Exploratory/QA review gate for shared web-address importer and local executor sunset cleanup.
 
 ## Review Rule
@@ -21,7 +22,7 @@ The adapter migration must pass three QA review roles across three rounds:
 ### Existing Reviewer
 
 - Status: pass with conditions.
-- Required proof: Existing W2 `財1-4` and W3 `財2-4(0130已提供)` import assertions for row count, nullable year, university key, data source, and web address must remain green.
+- Required proof: Existing W2 `財1-4` and W3 `財2-4(0130已提供)` import assertions for row count, required year, university key, data source, and web address must remain green.
 - Required proof: Existing JSON and MSSQL provider-selected persistence behavior must remain unchanged.
 
 ### Exploratory Reviewer

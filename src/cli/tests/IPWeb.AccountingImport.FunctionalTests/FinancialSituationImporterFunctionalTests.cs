@@ -31,6 +31,7 @@ public sealed class FinancialSituationImporterFunctionalTests
         Assert.Equal([0, 1, 2, 3], persistence.LastWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(["IMPROVE", "RECOVER", "INQUIRY", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
         Assert.Equal([6, 2, 5, 0], persistence.LastWritePlan.Rows.Select(static row => row.Count));
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal(113, row.Year));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Null(row.Factor));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("本部持續追蹤改善結果說明：已改善完畢。", row.Result));
         Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal("備註A", row.Comment));
@@ -110,6 +111,7 @@ public sealed class FinancialSituationImporterFunctionalTests
         Assert.True(outcome.Success);
         Assert.Equal(8, outcome.PreparedRowCount);
         Assert.Equal([0, 1, 2, 3, 4, 5, 6, 7], persistence.LastWritePlan!.Rows.Select(static row => row.RptSeq));
+        Assert.All(persistence.LastWritePlan.Rows, row => Assert.Equal(114, row.Year));
         Assert.Equal(["NONE", "IMPROVE", "OTHER", "TRACE", "NONE", "NONE", "IMPROVE", "TRACE"], persistence.LastWritePlan.Rows.Select(static row => row.Situation));
         Assert.Equal([0, 2, 1, 0, 1, 0, 2, 0], persistence.LastWritePlan.Rows.Select(static row => row.Count));
         Assert.Equal("不動產循環：建議改進事項：2件。\n其他循環：其他事項：1件。", persistence.LastWritePlan.Rows[3].Factor);

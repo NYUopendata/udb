@@ -1,12 +1,17 @@
 # Accounting Web Address Persistence Narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-04-23
+- Last updated: 2026-04-30
 - Contract binding: `../accounting-web-address-persistence.contract.yaml`
 - Changelog:
   - 1.0.0 / 2026-04-23: Established report-specific persistence behavior for `ACCOUNTING_WEB_ADDRESS`.
+  - 1.1.0 / 2026-04-30: Clarified that `YEAR` is required because HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL`.
+
+## Version 1.1.0
+
+`YEAR` is required in the DataModel and DataTable shape. Missing year values must fail before MSSQL persistence because the container schema is now rendered from the HEIP ERD `CREATE TABLE` block.
 
 ## Version 1.0.0
 

@@ -12,6 +12,7 @@ public static class BalanceSheetDataTable
         foreach (var row in rows)
         {
             table.Rows.Add(
+                row.RPT_SEQ,
                 row.BALANCE_SHEET_KEY,
                 row.BALANCE_SHEET_SERIAL_KEY,
                 row.YEAR,
@@ -34,6 +35,7 @@ public static class BalanceSheetDataTable
     private static DataTable CreateSchema()
     {
         var table = new DataTable(TableName);
+        table.Columns.Add("RPT_SEQ", typeof(int));
         table.Columns.Add("BALANCE_SHEET_KEY", typeof(string));
         table.Columns.Add("BALANCE_SHEET_SERIAL_KEY", typeof(int));
         table.Columns.Add("YEAR", typeof(int));

@@ -10,7 +10,7 @@ public sealed record WebAddressValidatedSourceWorkbook(
 [DataContract("accounting.web_address.raw_row")]
 public sealed record WebAddressRawRow(
     int SourceRowNumber,
-    string? Year,
+    string Year,
     string? EstablishmentType,
     string? SchoolCategory,
     string UniversityId,
@@ -20,7 +20,7 @@ public sealed record WebAddressRawRow(
 [DataContract("accounting.web_address.normalized_row")]
 public sealed record WebAddressRow(
     int SourceRowNumber,
-    int? Year,
+    int Year,
     string DataSource,
     string UniversityId,
     string UniversityKey,
@@ -42,7 +42,7 @@ public sealed record WebAddressWritePlanRow(
     int RptSeq,
     string TemporaryWebAddressKey,
     int WebAddressSerialKey,
-    int? Year,
+    int Year,
     string DataSource,
     string UniversityKey,
     string WebAddress,

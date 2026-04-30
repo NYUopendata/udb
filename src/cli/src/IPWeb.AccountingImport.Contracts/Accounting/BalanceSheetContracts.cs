@@ -45,6 +45,7 @@ public sealed record BalanceSheetWritePlan(
 
 [DataContract("accounting.balance_sheet.write_plan_row")]
 public sealed record BalanceSheetWritePlanRow(
+    int RptSeq,
     string TemporaryBalanceSheetKey,
     int BalanceSheetSerialKey,
     int Year,

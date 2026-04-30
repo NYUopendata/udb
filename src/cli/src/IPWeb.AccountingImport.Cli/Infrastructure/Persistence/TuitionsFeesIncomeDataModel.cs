@@ -1,6 +1,7 @@
 namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
 public sealed record TuitionsFeesIncomeDataModel(
+    int RPT_SEQ,
     string INCOME_KEY,
     int INCOME_SERIAL_KEY,
     int YEAR,

@@ -32,6 +32,7 @@ SQLCMD="$(resolve_sqlcmd)" || {
 : "${MSSQL_PASSWORD:?MSSQL_PASSWORD is required}"
 : "${DB_NAME:=IPWEB_ACCOUNTING_IT}"
 : "${SCHEMA_ROOT:=docker/accounting-import-mssql/sql}"
+: "${ACCOUNTING_SCHEMA_PATH:=docker/accounting-import-mssql/.local/generated/02-accounting-schema.sql}"
 : "${UNIVERSITY_SEED_PATH:=docker/accounting-import-mssql/.local/generated/03-seed-universities.sql}"
 
 if [[ ! "${DB_NAME}" =~ ^[A-Za-z0-9_]+$ ]]; then
@@ -74,9 +75,15 @@ if [ ! -f "/workspace/${UNIVERSITY_SEED_PATH}" ]; then
   exit 2
 fi
 
+if [ ! -f "/workspace/${ACCOUNTING_SCHEMA_PATH}" ]; then
+  echo "[accounting-db] ERROR: generated accounting schema not found: ${ACCOUNTING_SCHEMA_PATH}" >&2
+  echo "[accounting-db] Run docker/accounting-import-mssql/run.sh so ERD-backed schema is generated before compose starts." >&2
+  exit 2
+fi
+
 run_sql master "${SCHEMA_ROOT}/00-create-database.sql"
 run_sql "${DB_NAME}" "${SCHEMA_ROOT}/01-queryservice-schema.sql"
-run_sql "${DB_NAME}" "${SCHEMA_ROOT}/02-accounting-schema.sql"
+run_sql "${DB_NAME}" "${ACCOUNTING_SCHEMA_PATH}"
 run_sql "${DB_NAME}" "${SCHEMA_ROOT}/03-reference-seed.sql"
 run_sql "${DB_NAME}" "${UNIVERSITY_SEED_PATH}"
 run_sql "${DB_NAME}" "${SCHEMA_ROOT}/04-clear-report-tables.sql"

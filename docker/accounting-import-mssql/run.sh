@@ -19,6 +19,10 @@ set +a
 GENERATED_DIR="${SCRIPT_DIR}/.local/generated"
 mkdir -p "${GENERATED_DIR}"
 
+python3 "${SCRIPT_DIR}/scripts/render-accounting-schema-from-erd.py" \
+  --erd-tables-dir "${SCRIPT_DIR}/../../Docs/ERD/HEIP_114_PRODUCTION/tables" \
+  --output "${GENERATED_DIR}/02-accounting-schema.sql"
+
 python3 "${SCRIPT_DIR}/scripts/generate-university-seed.py" \
   --source-dir "${SOURCE_EXCEL_DIR}" \
   --output "${GENERATED_DIR}/03-seed-universities.sql" \

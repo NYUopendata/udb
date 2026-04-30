@@ -5,16 +5,17 @@ namespace IPWeb.AccountingImport.UnitTests;
 public sealed class WebAddressValueParserTests
 {
     [Fact]
-    public void Parse_optional_year_returns_null_for_missing_source_year()
+    public void Parse_year_rejects_missing_source_year()
     {
-        Assert.Null(WebAddressValueParser.ParseOptionalYear(null, 2));
-        Assert.Null(WebAddressValueParser.ParseOptionalYear("", 2));
+        var exception = Assert.Throws<AccountingImportException>(() => WebAddressValueParser.ParseYear("", 2));
+
+        Assert.Contains(exception.Issues, issue => issue.Code == "MissingYear" && issue.Field == "Year");
     }
 
     [Fact]
-    public void Parse_optional_year_accepts_legacy_year_text()
+    public void Parse_year_accepts_legacy_year_text()
     {
-        Assert.Equal(113, WebAddressValueParser.ParseOptionalYear("113學年度", 2));
+        Assert.Equal(113, WebAddressValueParser.ParseYear("113學年度", 2));
     }
 
     [Fact]

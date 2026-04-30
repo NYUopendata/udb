@@ -16,6 +16,7 @@ public sealed class SqlTuitionsFeesIncomePersistence(
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock();
         var rows = writePlan.Rows.Select((row, index) => new TuitionsFeesIncomeDataModel(
+            RPT_SEQ: row.RptSeq,
             INCOME_KEY: keys[index],
             INCOME_SERIAL_KEY: row.IncomeSerialKey,
             YEAR: row.Year,

@@ -156,7 +156,7 @@ public sealed class PersistenceModelTests
             RPT_SEQ: 0,
             WEB_ADDRESS_KEY: "1",
             WEB_ADDRESS_SERIAL_KEY: 1,
-            YEAR: null,
+            YEAR: 113,
             DATA_SOURCE: "N/A",
             UNIVERSITY_KEY: "UT-0001",
             WEB_ADDRESS: "https://public.example.edu",
@@ -184,7 +184,7 @@ public sealed class PersistenceModelTests
             "TRX_USER_KEY",
             "TRX_USER_SERIAL_KEY",
         ], table.Columns.Cast<System.Data.DataColumn>().Select(static column => column.ColumnName));
-        Assert.Equal(DBNull.Value, table.Rows[0]["YEAR"]);
+        Assert.Equal(113, table.Rows[0]["YEAR"]);
     }
 
     [Fact]
@@ -204,7 +204,7 @@ public sealed class PersistenceModelTests
                     RptSeq: 0,
                     TemporaryWebAddressKey: "DRYRUN-WEB-ADDRESS-000001",
                     WebAddressSerialKey: 1,
-                    Year: null,
+                    Year: 113,
                     DataSource: "N/A",
                     UniversityKey: "UT-0001",
                     WebAddress: "https://public.example.edu",
@@ -245,6 +245,7 @@ public sealed class PersistenceModelTests
 
         Assert.Equal(
         [
+            "RPT_SEQ",
             "BALANCE_SHEET_KEY",
             "BALANCE_SHEET_SERIAL_KEY",
             "YEAR",
@@ -266,6 +267,7 @@ public sealed class PersistenceModelTests
     public void Balance_sheet_data_table_uses_database_column_shape()
     {
         var row = new BalanceSheetDataModel(
+            RPT_SEQ: 0,
             BALANCE_SHEET_KEY: "1",
             BALANCE_SHEET_SERIAL_KEY: 1,
             YEAR: 113,
@@ -286,6 +288,7 @@ public sealed class PersistenceModelTests
         Assert.Equal("dbo.ACCOUNTING_BALANCE_SHEET", table.TableName);
         Assert.Equal(
         [
+            "RPT_SEQ",
             "BALANCE_SHEET_KEY",
             "BALANCE_SHEET_SERIAL_KEY",
             "YEAR",
@@ -317,6 +320,7 @@ public sealed class PersistenceModelTests
             "Legacy",
             [
                 new BalanceSheetWritePlanRow(
+                    RptSeq: 0,
                     TemporaryBalanceSheetKey: "DRYRUN-BALANCE-SHEET-000001",
                     BalanceSheetSerialKey: 1,
                     Year: 113,
@@ -347,6 +351,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["BALANCE_SHEET_KEY"]);
+        Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
         Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
@@ -362,6 +367,7 @@ public sealed class PersistenceModelTests
 
         Assert.Equal(
         [
+            "RPT_SEQ",
             "INCOME_KEY",
             "INCOME_SERIAL_KEY",
             "YEAR",
@@ -383,6 +389,7 @@ public sealed class PersistenceModelTests
     public void Tuitions_fees_income_data_table_uses_database_column_shape()
     {
         var row = new TuitionsFeesIncomeDataModel(
+            RPT_SEQ: 0,
             INCOME_KEY: "1",
             INCOME_SERIAL_KEY: 1,
             YEAR: 113,
@@ -403,6 +410,7 @@ public sealed class PersistenceModelTests
         Assert.Equal("dbo.ACCOUNTING_TUITIONS_FEES_INCOME", table.TableName);
         Assert.Equal(
         [
+            "RPT_SEQ",
             "INCOME_KEY",
             "INCOME_SERIAL_KEY",
             "YEAR",
@@ -436,6 +444,7 @@ public sealed class PersistenceModelTests
             "Legacy",
             [
                 new TuitionsFeesIncomeWritePlanRow(
+                    RptSeq: 0,
                     TemporaryIncomeKey: "DRYRUN-INCOME-000001",
                     IncomeSerialKey: 1,
                     Year: 113,
@@ -466,6 +475,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["INCOME_KEY"]);
+        Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
         Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
@@ -481,6 +491,7 @@ public sealed class PersistenceModelTests
 
         Assert.Equal(
         [
+            "RPT_SEQ",
             "CASH_FLOWS_KEY",
             "CASH_FLOWS_SERIAL_KEY",
             "YEAR",
@@ -505,6 +516,7 @@ public sealed class PersistenceModelTests
     public void Cash_flows_data_table_uses_database_column_shape()
     {
         var row = new CashFlowsStatementDataModel(
+            RPT_SEQ: 0,
             CASH_FLOWS_KEY: "1",
             CASH_FLOWS_SERIAL_KEY: 1,
             YEAR: 113,
@@ -528,6 +540,7 @@ public sealed class PersistenceModelTests
         Assert.Equal("dbo.ACCOUNTING_CASH_FLOWS_STATEMENT", table.TableName);
         Assert.Equal(
         [
+            "RPT_SEQ",
             "CASH_FLOWS_KEY",
             "CASH_FLOWS_SERIAL_KEY",
             "YEAR",
@@ -590,6 +603,7 @@ public sealed class PersistenceModelTests
             "Passthrough",
             [
                 new CashFlowsWritePlanRow(
+                    RptSeq: 0,
                     TemporaryCashFlowsKey: "DRYRUN-CASH-FLOWS-000001",
                     CashFlowsSerialKey: 1,
                     Year: 113,
@@ -623,6 +637,7 @@ public sealed class PersistenceModelTests
         Assert.True(context.Committed);
         Assert.NotNull(context.LastBulkTable);
         Assert.Equal("000000000001", context.LastBulkTable!.Rows[0]["CASH_FLOWS_KEY"]);
+        Assert.Equal(0, context.LastBulkTable.Rows[0]["RPT_SEQ"]);
         Assert.Equal("2026/04/23 12:00:00", context.LastBulkTable.Rows[0]["TRX_DATE"]);
     }
 
@@ -702,6 +717,7 @@ public sealed class PersistenceModelTests
             "Legacy",
             [
                 new CashFlowsWritePlanRow(
+                    RptSeq: 0,
                     TemporaryCashFlowsKey: "DRYRUN-CASH-FLOWS-000001",
                     CashFlowsSerialKey: 1,
                     Year: 113,

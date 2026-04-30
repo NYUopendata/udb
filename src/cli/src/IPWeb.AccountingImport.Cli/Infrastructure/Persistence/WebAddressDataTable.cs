@@ -15,7 +15,7 @@ public static class WebAddressDataTable
                 row.RPT_SEQ,
                 row.WEB_ADDRESS_KEY,
                 row.WEB_ADDRESS_SERIAL_KEY,
-                row.YEAR.HasValue ? row.YEAR.Value : DBNull.Value,
+                row.YEAR,
                 row.DATA_SOURCE,
                 row.UNIVERSITY_KEY,
                 row.WEB_ADDRESS,

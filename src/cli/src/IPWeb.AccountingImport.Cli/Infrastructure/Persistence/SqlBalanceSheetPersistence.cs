@@ -16,6 +16,7 @@ public sealed class SqlBalanceSheetPersistence(
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock();
         var rows = writePlan.Rows.Select((row, index) => new BalanceSheetDataModel(
+            RPT_SEQ: row.RptSeq,
             BALANCE_SHEET_KEY: keys[index],
             BALANCE_SHEET_SERIAL_KEY: row.BalanceSheetSerialKey,
             YEAR: row.Year,

@@ -10,7 +10,7 @@ docker/accounting-import-mssql/run.sh
 docker/accounting-import-mssql/write-cli-appsettings-local.sh
 ```
 
-`run.sh` 會先從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，再透過 docker compose 啟動 MSSQL 並初始化 schema。
+`run.sh` 會先從 `Docs/ERD/HEIP_114_PRODUCTION/tables` 產生 accounting table schema SQL，並從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，再透過 docker compose 啟動 MSSQL 並初始化 schema。
 
 `write-cli-appsettings-local.sh` 會把 CLI local override 寫成：
 
@@ -48,6 +48,8 @@ docker/accounting-import-mssql/down.sh -v
 - `SYS_B_UNIVERSITY`
 - `SSYS_COMBOBOX_LIST`
 - `OPENDATA_B_SBRD_UNIVERSITY_MTL`
-- ImportExcel 財務匯入對應的 accounting report tables
+- ImportExcel 財務匯入對應的 accounting report tables，其 `CREATE TABLE` 來源為 `Docs/ERD/HEIP_114_PRODUCTION/tables/*.md`
 
 報表資料表在每次 init 後保持空表。QueryService 支撐表會依 Excel `學校清單` 建立 fake but deterministic university seed。
+
+匯入後可執行 `docker/accounting-import-mssql/sql/91-verify-imported-not-null.sql`，檢查所有 `ACCOUNTING_%` 表中 ERD 定義為 `NOT NULL` 的欄位是否出現 `NULL` 或空字串。

@@ -46,6 +46,7 @@ public sealed record TuitionsFeesIncomeWritePlan(
 
 [DataContract("accounting.tuitions_fees_income.write_plan_row")]
 public sealed record TuitionsFeesIncomeWritePlanRow(
+    int RptSeq,
     string TemporaryIncomeKey,
     int IncomeSerialKey,
     int Year,

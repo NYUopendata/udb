@@ -17,6 +17,7 @@ public static class WebAddressHeaderMapBuilder
 
     private static readonly WebAddressField[] RequiredFields =
     [
+        WebAddressField.Year,
         WebAddressField.UniversityId,
         WebAddressField.WebAddress,
     ];

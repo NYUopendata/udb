@@ -4,11 +4,16 @@ kind: report_persistence_contract
 display_key: accounting_cash_flows_statement_persistence
 metadata:
   created_date: "2026-04-23"
-  version: "1.2.0"
+  version: "1.3.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingcash_flows_statementpersistence
   changelog:
+    - version: "1.3.0"
+      date: "2026-04-30"
+      category: patch
+      change_set: erd_backed_rpt_seq_column_binding
+      binding_ref: narratives/accounting-cash-flows-persistence.md#version-130
     - version: "1.2.0"
       date: "2026-04-23"
       category: minor
@@ -48,6 +53,7 @@ name_binding:
     ordered: true
 columns:
   ordered:
+    - RPT_SEQ
     - CASH_FLOWS_KEY
     - CASH_FLOWS_SERIAL_KEY
     - YEAR
@@ -66,6 +72,7 @@ columns:
     - TRX_USER_KEY
     - TRX_USER_SERIAL_KEY
   required:
+    - RPT_SEQ
     - CASH_FLOWS_KEY
     - CASH_FLOWS_SERIAL_KEY
     - YEAR
@@ -86,6 +93,9 @@ columns:
     - TRX_USER_SERIAL_KEY
 mapping:
   source_ref: accounting.cash_flows.write_plan_row
+  row_index:
+    source_property: RptSeq
+    target_column: RPT_SEQ
   key:
     source: sys_sequence_service
     allocator_id: SEQ_RPT
@@ -119,6 +129,7 @@ acceptance:
   database:
     table: ACCOUNTING_CASH_FLOWS_STATEMENT
     order_by:
+      - RPT_SEQ
       - CASH_FLOWS_KEY
       - CASH_FLOWS_SERIAL_KEY
   row_compare:
@@ -126,6 +137,7 @@ acceptance:
     count: exact
   value_compare:
     columns:
+      - RPT_SEQ
       - CASH_FLOWS_KEY
       - CASH_FLOWS_SERIAL_KEY
       - YEAR

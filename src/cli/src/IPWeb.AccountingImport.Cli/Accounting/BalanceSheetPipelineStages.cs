@@ -187,6 +187,7 @@ public sealed class BalanceSheetPrepareWriteStage(AccountingSeedPipelineContext?
     public BalanceSheetWritePlan Execute(BalanceSheetPrepareWriteInput input)
     {
         var rows = input.ShapedBatch.Batch.Rows.Select((row, index) => new BalanceSheetWritePlanRow(
+            RptSeq: index,
             TemporaryBalanceSheetKey: $"DRYRUN-BALANCE-SHEET-{index + 1:000000}",
             BalanceSheetSerialKey: 1,
             Year: row.Year,

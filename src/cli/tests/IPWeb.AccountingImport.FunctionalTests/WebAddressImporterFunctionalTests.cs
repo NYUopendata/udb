@@ -12,8 +12,8 @@ public sealed class WebAddressImporterFunctionalTests
             "會計國立財1-4.normalized.xlsx",
             "財1-4",
             [
-                ["設立別", "學校類別", "學校代碼", "學校名稱", "財務公告網址"],
-                ["公立", "一般大學", "1", "測試大學", "https://public.example.edu"],
+                ["年度", "設立別", "學校類別", "學校代碼", "學校名稱", "財務公告網址"],
+                ["113", "公立", "一般大學", "1", "測試大學", "https://public.example.edu"],
             ]);
 
         var persistence = new RecordingWebAddressPersistence();
@@ -31,7 +31,7 @@ public sealed class WebAddressImporterFunctionalTests
         var row = persistence.LastWritePlan!.Rows[0];
         Assert.Equal("ACCOUNTING_WEB_ADDRESS", persistence.LastWritePlan.TableName);
         Assert.Equal(0, row.RptSeq);
-        Assert.Null(row.Year);
+        Assert.Equal(113, row.Year);
         Assert.Equal("N/A", row.DataSource);
         Assert.Equal("UT-0001", row.UniversityKey);
         Assert.Equal("https://public.example.edu", row.WebAddress);
@@ -44,8 +44,8 @@ public sealed class WebAddressImporterFunctionalTests
             "會計私立財2-4.normalized.xlsx",
             "財2-4(0130已提供)",
             [
-                ["設立別", "學校類別", "學校代碼", "學校名稱", "財務公告網址"],
-                ["私立", "一般大學", "12", "第二大學", "https://private.example.edu"],
+                ["年度", "設立別", "學校類別", "學校代碼", "學校名稱", "財務公告網址"],
+                ["113", "私立", "一般大學", "12", "第二大學", "https://private.example.edu"],
             ]);
 
         var persistence = new RecordingWebAddressPersistence();
@@ -58,7 +58,7 @@ public sealed class WebAddressImporterFunctionalTests
         Assert.True(outcome.Success);
         var row = persistence.LastWritePlan!.Rows[0];
         Assert.Equal(0, row.RptSeq);
-        Assert.Null(row.Year);
+        Assert.Equal(113, row.Year);
         Assert.Equal("UT-0012", row.UniversityKey);
         Assert.Equal("https://private.example.edu", row.WebAddress);
     }
@@ -70,8 +70,8 @@ public sealed class WebAddressImporterFunctionalTests
             "會計國立財1-4-legacy.xlsx",
             "Sheet1",
             [
-                ["學校代碼", "財務報表公告網址"],
-                ["9", "https://legacy.example.edu"],
+                ["年度", "學校代碼", "財務報表公告網址"],
+                ["113", "9", "https://legacy.example.edu"],
             ]);
 
         var persistence = new RecordingWebAddressPersistence();
@@ -92,8 +92,8 @@ public sealed class WebAddressImporterFunctionalTests
             "會計國立財1-4-missing-header.xlsx",
             "財1-4",
             [
-                ["學校名稱", "財務公告網址"],
-                ["測試大學", "https://public.example.edu"],
+                ["年度", "學校名稱", "財務公告網址"],
+                ["113", "測試大學", "https://public.example.edu"],
             ]);
 
         var persistence = new RecordingWebAddressPersistence();
