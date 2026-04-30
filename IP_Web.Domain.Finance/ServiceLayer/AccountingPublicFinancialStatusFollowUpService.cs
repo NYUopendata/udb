@@ -20,6 +20,7 @@ namespace IP_Web.Domain.Finance.ServiceLayer
     public class AccountingPublicFinancialStatusFollowUpService : ReadOnlyReportService<AccountingPublicFinancialStatusFollowUpViewModel, OPENDATA_ACCOUNTING_PUBLIC_FINANCIAL_STATUS_FOLLOW_UP_REPORT_VIEW>
         , IAccountingPublicFinancialStatusFollowUpService
     {
+        private const int RecentYearsCount = 3;
         private readonly IReportDisplayFormService _reportDisplayFormService;
         protected List<string> reportDisplayFormList = new List<string>();
         private bool isNextVersionField;
@@ -75,8 +76,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
                     AddCondition(x => parameters.Year.Contains(x.YEAR.ToString()));
                 else
                 {
-                    var topTwoYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(3).ToList();
-                    AddCondition(x => topTwoYears.Contains(x.YEAR));
+                    var recentYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(RecentYearsCount).ToList();
+                    AddCondition(x => recentYears.Contains(x.YEAR));
                 }
                 if (parameters.BuildType != null && parameters.BuildType.Length > 0)
                     AddCondition(x => parameters.BuildType.Contains(x.BUILD_TYPE_ID.ToUpper()));
@@ -89,8 +90,8 @@ namespace IP_Web.Domain.Finance.ServiceLayer
             }
             else
             {
-                var topTwoYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(3).ToList();
-                AddCondition(x => topTwoYears.Contains(x.YEAR));
+                var recentYears = _FilterResult.Select(x => x.YEAR).Distinct().OrderByDescending(y => y).Take(RecentYearsCount).ToList();
+                AddCondition(x => recentYears.Contains(x.YEAR));
             }
             _FilterResult = _FilterResult.OrderBy(x => x.YEAR).ThenBy(x => x.UNIVERSITY_ID);
             return _FilterResult;
@@ -98,17 +99,17 @@ namespace IP_Web.Domain.Finance.ServiceLayer
 
         public StatCardModel BuildSampleData(IEnumerable<AccountingPublicFinancialStatusFollowUpViewModel> source, string objectId)
         {
-            var topTwoYears = source
+            var recentYears = source
                 .Where(_currentStateSpecification.IsSatisfiedBy)
                 .Select(x => x.YEAR)
                 .Distinct()
                 .OrderByDescending(y => y)
-                .Take(3)
+                .Take(RecentYearsCount)
                 .ToList();
 
             var sumList = source
                 .Where(_currentStateSpecification.IsSatisfiedBy)
-                .Where(x => topTwoYears.Contains(x.YEAR))
+                .Where(x => recentYears.Contains(x.YEAR))
                          .GroupBy(x => new { x.YEAR, x.UNIVERSITY_KEY })
                          .Select(m => new OpenDataSampleData
                          {
