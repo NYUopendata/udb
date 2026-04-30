@@ -1,11 +1,12 @@
 # Accounting Test DB Narrative
 
 Document metadata:
-- Version: 1.4.0
+- Version: 1.4.1
 - Status: implemented
 - Last updated: 2026-04-30
 - Contract binding: `../accounting-test-db.contract.yaml`
 - Changelog:
+  - 1.4.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting schema list because HEIP marks it IN_USE.
   - 1.4.0 / 2026-04-30: Replaced hand-written QueryService support DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION`; the view-only lookup source is materialized as a local projection table.
   - 1.3.0 / 2026-04-30: Replaced hand-written accounting DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION/tables`.
   - 1.2.0 / 2026-04-23: Replaced local SQL Server sequence binding with legacy `SYS_SEQ` table semantics.
@@ -35,6 +36,10 @@ After imports commit rows, `docker/accounting-import-mssql/sql/91-verify-importe
 QueryService support schema is no longer hand-maintained in `docker/accounting-import-mssql/sql/01-queryservice-schema.sql`. `run.sh` renders `docker/accounting-import-mssql/.local/generated/01-queryservice-schema.sql` before container initialization.
 
 `SSYS_COMBOBOX_LIST` and `SYS_B_UNIVERSITY` use the exact `CREATE TABLE` blocks from `Docs/ERD/HEIP_114_PRODUCTION/tables`. `OPENDATA_B_SBRD_UNIVERSITY_MTL` is recorded in ERD as a view, so the container creates a local projection table from the view schema under `Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md`; this keeps the local Dapper lookup runnable without claiming that the view is a base table.
+
+## Version 1.4.1
+
+`ACCOUNTING_FINANCIAL_RATIO` is included in the generated accounting schema because `Docs/ERD/HEIP_114_PRODUCTION/checklist.md` marks it as an IN_USE ImportExcel accounting table and `Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_RATIO.md` provides its `CREATE TABLE` block.
 
 ## Runtime Bindings
 

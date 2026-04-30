@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.51.0
+- Version: 1.51.1
 - Status: implemented
 - Last updated: 2026-04-30
 - Changelog:
+  - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
   - 1.50.0 / 2026-04-29: Added direct Seed-stage convergence for `web-address import` and removed its adapter stage wrappers.
   - 1.49.0 / 2026-04-29: Added direct Seed-stage convergence for `private-all-incomes import` and removed its adapter stage wrappers.
@@ -507,6 +508,14 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
 
 ## accounting.test_db.bootstrap
+
+### 1.4.1 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `ACCOUNTING_FINANCIAL_RATIO` to the generated accounting schema because HEIP ERD marks it IN_USE for ImportExcel and provides the table `CREATE TABLE` block.
+- Updated empty-table verification and reset SQL so the local container covers both private financial ratio tables: `ACCOUNTING_FINANCIAL_RATIO` and `ACCOUNTING_FINANCIAL_MONITORING_INDICATOR`.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
 
 ### 1.4.0 - 2026-04-30
 

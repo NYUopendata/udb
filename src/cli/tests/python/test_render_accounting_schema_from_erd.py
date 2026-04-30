@@ -50,6 +50,8 @@ class RenderAccountingSchemaFromErdTests(unittest.TestCase):
         self.assertIn("[YEAR] INT NOT NULL", sql)
         self.assertIn("CREATE TABLE [dbo].[ACCOUNTING_CASH_FLOWS_STATEMENT]", sql)
         self.assertIn("[RPT_SEQ] INT NOT NULL", sql)
+        self.assertIn("CREATE TABLE [dbo].[ACCOUNTING_FINANCIAL_RATIO]", sql)
+        self.assertIn("[RATIO] DECIMAL(6, 2) NOT NULL", sql)
         self.assertIn("CREATE TABLE [dbo].[ACCOUNTING_FINANCIAL_SITUATION_LOG]", sql)
         self.assertIn("[LOG_DATE] VARCHAR(19) NOT NULL", sql)
 

@@ -4,11 +4,16 @@ kind: docker_database_bootstrap_contract
 display_key: accounting_test_db_bootstrap
 metadata:
   created_date: "2026-04-23"
-  version: "1.4.0"
+  version: "1.4.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtest_dbbootstrap
   changelog:
+    - version: "1.4.1"
+      date: "2026-04-30"
+      category: patch
+      change_set: include_financial_ratio_erd_table
+      binding_ref: narratives/accounting-test-db.md#version-141
     - version: "1.4.0"
       date: "2026-04-30"
       category: patch
@@ -157,6 +162,7 @@ accounting_schema:
     - ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE
     - ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE
     - ACCOUNTING_BALANCE_OF_PAYMENTS
+    - ACCOUNTING_FINANCIAL_RATIO
     - ACCOUNTING_FINANCIAL_MONITORING_INDICATOR
 verification:
   import_not_null:
