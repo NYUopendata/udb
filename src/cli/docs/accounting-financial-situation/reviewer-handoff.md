@@ -1,8 +1,8 @@
 # FinancialSituation Upsert Reviewer Handoff
 
-**目標分支**：`feature/accounting-cash-flows-cli-prototype`  
-**批次範圍**：`ACCOUNTING_FINANCIAL_SITUATION` upsert amendment  
-**狀態**：ready for review  
+**目標分支**：`feature/accounting-cash-flows-cli-prototype`
+**批次範圍**：`ACCOUNTING_FINANCIAL_SITUATION` upsert amendment
+**狀態**：ready for review
 **日期**：2026-04-24
 
 ---
@@ -230,5 +230,5 @@ docker/accounting-import-mssql/run.sh
 
 ## 7. 舊 handoff 說明
 
-[upsert-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/upsert-handoff.md) 是**實作前 handoff / 需求拆解稿**。  
+[upsert-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/upsert-handoff.md) 是**實作前 handoff / 需求拆解稿**。
 review 請以本檔和 contract / acceptance evidence 為主，不要再把舊 handoff 當成目前實作狀態。

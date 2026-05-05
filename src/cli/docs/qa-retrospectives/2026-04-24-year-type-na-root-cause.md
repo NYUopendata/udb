@@ -1,7 +1,7 @@
 # QA 根因分析：YEAR_TYPE='N/A' 與 TRX_DATE 型別錯誤
 
-**日期：** 2026-04-24  
-**分析方式：** rubber-duck agent review（獨立推理）  
+**日期：** 2026-04-24
+**分析方式：** rubber-duck agent review（獨立推理）
 **問題觸發：** W1 財2-1/2-2/2-3 production 匯入後，YEAR_TYPE='N/A'；TRX_DATE SqlBulkCopy 型別錯誤
 
 ---
@@ -21,7 +21,7 @@
 
 test project 在 `TRX_DATE` 型別錯誤時其實**編譯失敗**，但 solution-level build/test gate 對失敗的 test project 沒有正確回報（exit code 被忽略或 build script 沒有串接所有 project）。結果是「測試通過」的假象讓問題穿透到 production。
 
-**直接影響：** TRX_DATE 型別錯誤在 CI 沒被擋下  
+**直接影響：** TRX_DATE 型別錯誤在 CI 沒被擋下
 **改善方向：** build/test script 確保所有 project 編譯成功才算 pass，任何 project 編譯失敗視為整體失敗
 
 ---
@@ -30,7 +30,7 @@ test project 在 `TRX_DATE` 型別錯誤時其實**編譯失敗**，但 solution
 
 所有 functional tests 走 `--target json`（in-memory/JSON 輸出路徑），從未實際打到 `SqlBulkCopy`。`TRX_DATE=DateTime` 傳給 `varchar(19)` 的型別不相容問題，只有在 MSSQL BCP 協議下才會爆出來。
 
-**直接影響：** DataModel 型別錯誤在測試環境完全看不到  
+**直接影響：** DataModel 型別錯誤在測試環境完全看不到
 **改善方向：** 補充至少一個 MSSQL container integration test（SQL Server LocalDB 或 testcontainers），覆蓋 SqlBulkCopy 完整路徑
 
 ---
@@ -44,8 +44,8 @@ Python normalize 工具輸出的檔名，與 CLI 端 `ReportYearType.cs` / `Repo
 - 真實的 normalize 輸出（當時）沒有前綴，不含關鍵字，regex 得到 N/A
 - 測試「偶然通過」的假象遮蔽了「生產環境會失敗」的事實
 
-**直接影響：** YEAR_TYPE='N/A' 進入 production  
-**改善方向（根治）：** 改由 normalize manifest 顯式傳遞 `yearType`/`dataSource`，消滅 filename regex 這條隱性路徑  
+**直接影響：** YEAR_TYPE='N/A' 進入 production
+**改善方向（根治）：** 改由 normalize manifest 顯式傳遞 `yearType`/`dataSource`，消滅 filename regex 這條隱性路徑
 **改善方向（止血）：** 補充「normalize 前綴格式 → CLI 正確推斷」的 contract test；normalize 輸出檔名加明確前綴（已實作）
 
 ---
@@ -54,7 +54,7 @@ Python normalize 工具輸出的檔名，與 CLI 端 `ReportYearType.cs` / `Repo
 
 `verify_*.py` 驗收腳本只比對資料列數與數值加總，完全沒有驗 `YEAR_TYPE`、`DATA_SOURCE`、`TRX_DATE` 格式等 metadata 欄位。即使 `YEAR_TYPE='N/A'` 也會通過驗收。
 
-**直接影響：** YEAR_TYPE='N/A' 通過驗收關卡，未被即時發現  
+**直接影響：** YEAR_TYPE='N/A' 通過驗收關卡，未被即時發現
 **改善方向：** 在 `verify_*.py` 補充 metadata 斷言，例如：
 ```python
 assert all(r['YEAR_TYPE'] != 'N/A' for r in rows if 'YEAR_TYPE' in columns)
@@ -68,7 +68,7 @@ assert all(re.match(r'\d{4}/\d{2}/\d{2}', r['TRX_DATE']) for r in rows)
 
 匯入前沒有任何機制驗「即將寫入的 metadata 是否符合 DB schema 業務規則」。例如：此表有 YEAR_TYPE 欄位，但推斷值是 N/A → 應拒絕匯入。
 
-**直接影響：** 資料帶著錯誤 metadata 被寫入，後來才發現需重匯  
+**直接影響：** 資料帶著錯誤 metadata 被寫入，後來才發現需重匯
 **改善方向：** 在 CLI commit stage 前加 preflight gate；若 `YEAR_TYPE='N/A'` 且該表不允許 N/A，直接 fail 並輸出可讀錯誤訊息
 
 ---

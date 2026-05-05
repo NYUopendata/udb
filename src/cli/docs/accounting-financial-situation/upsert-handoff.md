@@ -11,7 +11,7 @@
 
 `ACCOUNTING_FINANCIAL_SITUATION` 每年由教育部查核後存在兩種狀態：
 
-- **已存在年度（113）**：查核歷史資料已在 DB，本次匯入是「改善結果說明」更新，  
+- **已存在年度（113）**：查核歷史資料已在 DB，本次匯入是「改善結果說明」更新，
   應走 **UPDATE** 路徑，並將舊版本寫入 LOG 表（SCD Type 2 + in-place update）
 - **新年度（114）**：首次匯入，走原有 **INSERT** 路徑
 
@@ -112,7 +112,7 @@ public sealed record FinancialSituationPersistenceResult(
     int UpdatedRowCount = 0);
 ```
 
-> ⚠️ `IAccountingDbContext` 需從 `IPWeb.AccountingImport.Cli.Infrastructure.Database` 使用，  
+> ⚠️ `IAccountingDbContext` 需從 `IPWeb.AccountingImport.Cli.Infrastructure.Database` 使用，
 > Contracts 專案如不能直接引用，改將介面放在 `Cli` 專案的 `Queries/` 目錄。
 
 ---
@@ -271,9 +271,9 @@ public sealed class SqlFinancialSituationPersistence(
 }
 ```
 
-> ⚠️ `context.Transaction` 型別是 `IDbTransaction`（interface），  
-> `cmd.Transaction` 需要 `SqlTransaction`（concrete），  
-> 請用 `(SqlTransaction)context.Transaction` 強轉，  
+> ⚠️ `context.Transaction` 型別是 `IDbTransaction`（interface），
+> `cmd.Transaction` 需要 `SqlTransaction`（concrete），
+> 請用 `(SqlTransaction)context.Transaction` 強轉，
 > 或在 `IAccountingDbContext` 加一個 `SqlTransaction SqlTransaction { get; }` 屬性。
 
 ---
