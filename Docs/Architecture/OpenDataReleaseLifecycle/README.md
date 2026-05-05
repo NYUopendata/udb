@@ -132,3 +132,4 @@ SBR/SYS metadata
 - `state-model.md`：生命週期狀態與轉移。
 - `schema-design.md`：原表欄位變更、新增表、DDL 草案。
 - `migration-options.md`：相容補強方案與完整破壞性目標方案。
+- `accounting-cli-pilot-memo.md`：以會計 CLI migration 表冊落地驗證生命週期模型的第一輪備忘。
