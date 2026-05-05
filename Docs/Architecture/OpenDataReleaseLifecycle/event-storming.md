@@ -3,7 +3,7 @@
 Document metadata:
 - Version: 0.1.0
 - Status: draft
-- Last updated: 2026-05-04
+- Last updated: 2026-05-05
 - Scope: Events, commands, actors, policies, and read models for the OpenData release lifecycle.
 
 ## 1. Actors
@@ -27,6 +27,8 @@ Document metadata:
 | SubmitRawData | RawDataSubmitted | ImportBatch |
 | ExecuteImportPipeline | ImportBatchStarted / ImportBatchCompleted / ImportBatchFailed | ImportBatch |
 | CreateDatasetVersion | DatasetVersionCreated | DatasetVersion |
+| EvaluateDatasetBusinessKeys | DatasetBusinessKeysAccepted / BusinessKeyConflictDetected / DuplicateSubmissionDetected | DatasetVersion |
+| ResolveDuplicateDatasetVersion | DatasetVersionMarkedAsSuperseding / DatasetVersionRejectedAsDuplicate | DatasetVersion |
 | CompleteValidation | DatasetValidationCompleted | DatasetVersion |
 | FailValidation | DatasetValidationFailed | DatasetVersion |
 | RequestCorrection | CorrectionRequested | DatasetVersion |
@@ -38,6 +40,7 @@ Document metadata:
 | ApproveSchoolReview | SchoolReviewApproved | ReviewTask |
 | RejectSchoolReview | SchoolReviewRejected | ReviewTask |
 | CreateReleaseCandidate | ReleaseCandidateCreated | Release |
+| RunReleaseUniquenessGate | ReleaseUniquenessGatePassed / ReleaseUniquenessGateFailed | Release |
 | SchedulePublication | PublicationScheduled | Release |
 | PublishRelease | ReleasePublished | Release |
 | FailPublication | ReleasePublicationFailed | Release |
@@ -48,11 +51,14 @@ Document metadata:
 | Policy | Trigger | Action |
 | --- | --- | --- |
 | Import success creates dataset version | `ImportBatchCompleted` | 建立 `DatasetVersion` 與 `DatasetVersionRow`。 |
+| Dataset version evaluates business keys | `DatasetVersionCreated` | 依 report business key definition 計算 `BUSINESS_KEY_HASH`，比對同 collection cycle / report definition 的既有 dataset versions。 |
+| Duplicate requires explicit decision | `BusinessKeyConflictDetected` | 依 duplicate policy 拒絕新 dataset version，或標示新版本取代舊版本。不得直接進入 review。 |
 | Validation failure blocks review | `DatasetValidationFailed` | 狀態轉為 `ValidationFailed`，可要求修正。 |
 | Correction creates a new version | `CorrectedDataResubmitted` | 新增 dataset version，舊版轉為 `Superseded` 或 `Rejected`。 |
 | Internal approval gates school review | `InternalReviewApproved` | 建立 school review task。 |
 | School approval gates release candidate | `SchoolReviewApproved` | dataset version 可進入 release candidate。 |
 | Release candidate freezes item list | `ReleaseCandidateCreated` | release item 不可隨意替換；替換需產生新事件。 |
+| Release uniqueness gate blocks duplicate publication | `ReleaseCandidateCreated` | 檢查同一 `RELEASE_KEY + REPORT_DEFINITION_VERSION_KEY + BUSINESS_KEY_HASH` 是否唯一；失敗則不得排程或發布。 |
 | Scheduled publication owns public table | `PublicationScheduled` | 到期後 release publisher 建立 material table rows。 |
 | Public read model only changes on release | `ReleasePublished` | 外部 read-only material table 才切換版本。 |
 
@@ -65,12 +71,14 @@ RawDataSubmitted
 ImportBatchStarted
 ImportBatchCompleted
 DatasetVersionCreated
+DatasetBusinessKeysAccepted
 DatasetValidationCompleted
 InternalReviewRequested
 InternalReviewApproved
 SchoolReviewRequested
 SchoolReviewApproved
 ReleaseCandidateCreated
+ReleaseUniquenessGatePassed
 PublicationScheduled
 ReleasePublished
 ```
@@ -86,6 +94,28 @@ DatasetVersionCreated
 PreviousDatasetVersionSuperseded
 ```
 
+重複匯入：
+
+```text
+RawDataSubmitted
+ImportBatchCompleted
+DatasetVersionCreated
+BusinessKeyConflictDetected
+DatasetVersionRejectedAsDuplicate
+```
+
+修正版取代舊版：
+
+```text
+CorrectedDataResubmitted
+ImportBatchCompleted
+DatasetVersionCreated
+BusinessKeyConflictDetected
+DatasetVersionMarkedAsSuperseding
+PreviousDatasetVersionSuperseded
+DatasetBusinessKeysAccepted
+```
+
 發布後修正：
 
 ```text
@@ -94,6 +124,7 @@ PostPublicationIssueReported
 CorrectedDataResubmitted
 DatasetVersionCreated
 ReleaseCandidateCreated
+ReleaseUniquenessGatePassed
 PublicationScheduled
 ReleasePublished
 PreviousReleaseSuperseded

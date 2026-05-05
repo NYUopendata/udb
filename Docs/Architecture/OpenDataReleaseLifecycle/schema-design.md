@@ -3,7 +3,7 @@
 Document metadata:
 - Version: 0.1.0
 - Status: draft
-- Last updated: 2026-05-04
+- Last updated: 2026-05-05
 - Scope: Existing table amendments, new lifecycle tables, public material table rules, and DDL draft.
 
 ## 1. 設計原則
@@ -13,6 +13,7 @@ Document metadata:
 - lifecycle tables 是版本與發布 SSOT。
 - legacy `ACTIVE` / `SERIAL_KEY` 不承擔發布版本語意。
 - 每個 review、error、signature、SWIP state 都要能追溯到 dataset version。
+- business key definition 是重複匯入判斷與發布唯一性 gate 的 SSOT。
 
 ## 2. 原表建議新增欄位
 
@@ -26,7 +27,8 @@ ALTER TABLE dbo.<RAW_TABLE_NAME> ADD
     DATASET_VERSION_KEY VARCHAR(32) NULL,
     REPORT_DEFINITION_VERSION_KEY VARCHAR(32) NULL,
     RAW_ROW_ORDINAL INT NULL,
-    SOURCE_ROW_HASH CHAR(64) NULL;
+    SOURCE_ROW_HASH CHAR(64) NULL,
+    BUSINESS_KEY_HASH CHAR(64) NULL;
 ```
 
 建議索引：
@@ -37,6 +39,10 @@ ON dbo.<RAW_TABLE_NAME> (DATASET_VERSION_KEY);
 
 CREATE INDEX IX_<RAW_TABLE_NAME>_IMPORT_BATCH
 ON dbo.<RAW_TABLE_NAME> (IMPORT_BATCH_KEY);
+
+CREATE INDEX IX_<RAW_TABLE_NAME>_BUSINESS_KEY
+ON dbo.<RAW_TABLE_NAME> (REPORT_DEFINITION_VERSION_KEY, BUSINESS_KEY_HASH)
+WHERE BUSINESS_KEY_HASH IS NOT NULL;
 ```
 
 ### 2.2 SBR Report Metadata
@@ -133,7 +139,43 @@ CREATE TABLE dbo.OPENDATA_REPORT_DEFINITION_VERSION (
 );
 ```
 
-### 3.3 Import Batch
+### 3.3 Report Business Key Definition
+
+每一個 report definition version 必須宣告判斷同一筆業務資料的欄位集合。這是重複匯入偵測、資料修正版取代與發布唯一性檢查的共同基準。
+
+```sql
+CREATE TABLE dbo.OPENDATA_REPORT_BUSINESS_KEY_DEFINITION (
+    BUSINESS_KEY_DEFINITION_KEY VARCHAR(32) NOT NULL PRIMARY KEY,
+    REPORT_DEFINITION_VERSION_KEY VARCHAR(32) NOT NULL,
+    REPORT_DISPLAY_KEY VARCHAR(12) NOT NULL,
+    RAW_SCHEMA_NAME SYSNAME NOT NULL,
+    RAW_TABLE_NAME SYSNAME NOT NULL,
+    BUSINESS_KEY_COLUMNS_JSON NVARCHAR(MAX) NOT NULL,
+    DUPLICATE_POLICY VARCHAR(30) NOT NULL,
+    HASH_ALGORITHM VARCHAR(20) NOT NULL,
+    STATUS VARCHAR(20) NOT NULL,
+    ACTIVE VARCHAR(1) NOT NULL,
+    TRX_DATE DATETIME2 NOT NULL,
+    TRX_USER_KEY VARCHAR(12) NOT NULL,
+    TRX_USER_SERIAL_KEY INT NOT NULL
+);
+```
+
+`DUPLICATE_POLICY` 建議值：
+
+| Policy | Meaning |
+| --- | --- |
+| `RejectDuplicate` | 同 business key 再匯入時視為誤重複，阻擋 review/release。 |
+| `SupersedePrevious` | 同 business key 再匯入時必須指定被取代的 dataset version，供修正版流程使用。 |
+| `AllowMultipleRows` | 業務上允許同 business key 多列；仍需在表冊定義中明確宣告。 |
+
+財 2-1、財 2-2、財 2-3 第一階段 business key：
+
+```json
+["YEAR", "YEAR_TYPE", "DATA_SOURCE", "UNIVERSITY_KEY"]
+```
+
+### 3.4 Import Batch
 
 ```sql
 CREATE TABLE dbo.OPENDATA_IMPORT_BATCH (
@@ -159,7 +201,7 @@ CREATE TABLE dbo.OPENDATA_IMPORT_BATCH (
 );
 ```
 
-### 3.4 Dataset Version
+### 3.5 Dataset Version
 
 ```sql
 CREATE TABLE dbo.OPENDATA_DATASET_VERSION (
@@ -172,6 +214,9 @@ CREATE TABLE dbo.OPENDATA_DATASET_VERSION (
     DATA_OWNER_KEY VARCHAR(12) NULL,
     VERSION_NO INT NOT NULL,
     PREVIOUS_DATASET_VERSION_KEY VARCHAR(32) NULL,
+    BUSINESS_KEY_SET_HASH CHAR(64) NULL,
+    DUPLICATE_STATUS VARCHAR(30) NULL,
+    DUPLICATE_OF_DATASET_VERSION_KEY VARCHAR(32) NULL,
     STATUS VARCHAR(30) NOT NULL,
     VALIDATION_STATUS VARCHAR(30) NULL,
     INTERNAL_REVIEW_STATUS VARCHAR(30) NULL,
@@ -184,7 +229,7 @@ CREATE TABLE dbo.OPENDATA_DATASET_VERSION (
 );
 ```
 
-### 3.5 Dataset Version Row
+### 3.6 Dataset Version Row
 
 ```sql
 CREATE TABLE dbo.OPENDATA_DATASET_VERSION_ROW (
@@ -197,6 +242,7 @@ CREATE TABLE dbo.OPENDATA_DATASET_VERSION_ROW (
     RPT_SEQ INT NULL,
     RAW_ROW_ORDINAL INT NULL,
     SOURCE_ROW_HASH CHAR(64) NULL,
+    BUSINESS_KEY_HASH CHAR(64) NULL,
     ROW_STATE VARCHAR(20) NOT NULL,
     ACTIVE VARCHAR(1) NOT NULL,
     TRX_DATE DATETIME2 NOT NULL,
@@ -205,7 +251,7 @@ CREATE TABLE dbo.OPENDATA_DATASET_VERSION_ROW (
 );
 ```
 
-### 3.6 Review Task
+### 3.7 Review Task
 
 ```sql
 CREATE TABLE dbo.OPENDATA_REVIEW_TASK (
@@ -229,7 +275,7 @@ CREATE TABLE dbo.OPENDATA_REVIEW_TASK (
 );
 ```
 
-### 3.7 Release
+### 3.8 Release
 
 ```sql
 CREATE TABLE dbo.OPENDATA_RELEASE (
@@ -248,7 +294,7 @@ CREATE TABLE dbo.OPENDATA_RELEASE (
 );
 ```
 
-### 3.8 Release Item
+### 3.9 Release Item
 
 ```sql
 CREATE TABLE dbo.OPENDATA_RELEASE_ITEM (
@@ -267,7 +313,7 @@ CREATE TABLE dbo.OPENDATA_RELEASE_ITEM (
 );
 ```
 
-### 3.9 Public Table Registry
+### 3.10 Public Table Registry
 
 ```sql
 CREATE TABLE dbo.OPENDATA_PUBLIC_TABLE_REGISTRY (
@@ -285,7 +331,7 @@ CREATE TABLE dbo.OPENDATA_PUBLIC_TABLE_REGISTRY (
 );
 ```
 
-### 3.10 Domain Event Log
+### 3.11 Domain Event Log
 
 ```sql
 CREATE TABLE dbo.OPENDATA_DOMAIN_EVENT_LOG (
@@ -309,10 +355,24 @@ RELEASE_KEY VARCHAR(32) NOT NULL,
 RELEASE_ITEM_KEY VARCHAR(32) NOT NULL,
 DATASET_VERSION_KEY VARCHAR(32) NOT NULL,
 REPORT_DEFINITION_VERSION_KEY VARCHAR(32) NOT NULL,
+BUSINESS_KEY_HASH CHAR(64) NOT NULL,
 SOURCE_ROW_HASH CHAR(64) NULL,
 PUBLIC_ROW_HASH CHAR(64) NULL,
 MATERIALIZED_AT DATETIME2 NOT NULL
 ```
+
+預設每張 material table 必須套用發布唯一性約束：
+
+```sql
+CREATE UNIQUE INDEX UX_<MATERIAL_TABLE_NAME>_RELEASE_BUSINESS_KEY
+ON dbo.<MATERIAL_TABLE_NAME> (
+    RELEASE_KEY,
+    REPORT_DEFINITION_VERSION_KEY,
+    BUSINESS_KEY_HASH
+);
+```
+
+若表冊明確宣告 `AllowMultipleRows`，必須先在 business key definition 中補足可區分公開列的欄位，或改用等價的 release row identity 約束；不得讓 material table 完全缺少發布唯一性保護。
 
 命名規則：
 
@@ -321,3 +381,16 @@ dbo.OPENDATA_PUB_{REPORT_ID_NORMALIZED}
 ```
 
 相容 SQL view 可以保留，但只能讀取最新 `Published` release 的 material table，不得直接讀 raw data table。
+
+## 5. 重複匯入防線
+
+重複匯入應在四層被阻擋或要求明確決策：
+
+| Layer | Guard | Required result |
+| --- | --- | --- |
+| Raw row | `BUSINESS_KEY_HASH` | 保留每次匯入歷史，但可辨識同一筆業務資料。 |
+| Dataset version | `DUPLICATE_STATUS`, `DUPLICATE_OF_DATASET_VERSION_KEY` | 判斷為誤重複、修正版取代，或允許多列。 |
+| Release candidate | release uniqueness gate | 未處理的 business key 重複不得排程發布。 |
+| Material table | unique index 或等價 release row identity 約束 | 即使 publisher 有缺陷，也不能寫出同 release 重複公開列。 |
+
+若表冊使用 `AllowMultipleRows`，必須在 `OPENDATA_REPORT_BUSINESS_KEY_DEFINITION` 明確宣告，且 QA 測試需覆蓋該例外。

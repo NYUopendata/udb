@@ -3,7 +3,7 @@
 Document metadata:
 - Version: 0.1.0
 - Status: draft
-- Last updated: 2026-05-04
+- Last updated: 2026-05-05
 - Scope: Canonical lifecycle states and transitions.
 
 ## 1. CollectionCycle
@@ -43,7 +43,10 @@ Document metadata:
 
 | State | Meaning | Allowed next states |
 | --- | --- | --- |
-| Imported | 已由 import batch 建立。 | ValidationFailed, Validated |
+| Imported | 已由 import batch 建立。 | DuplicateDetected, ValidationFailed, Validated |
+| DuplicateDetected | business key 與既有 dataset version 發生衝突，等待重複處理決策。 | DuplicateRejected, Superseding, Rejected |
+| DuplicateRejected | 判定為誤重複匯入，不得進入 review 或 release。 | - |
+| Superseding | 判定為修正版，將取代指定的前一個 dataset version。 | ValidationFailed, Validated |
 | ValidationFailed | 自動檢核失敗。 | CorrectionRequested, Rejected |
 | CorrectionRequested | 已要求資料單位修正。 | Superseded, Rejected |
 | Validated | 自動檢核通過。 | InternalReview |
@@ -110,3 +113,8 @@ Review task types:
 - raw data table 的 `ACTIVE` 不代表外部發布狀態。
 - QA / SWIP 狀態必須能追溯到 dataset version。
 - 修正資料必須建立新的 dataset version，不得覆蓋舊版。
+- dataset version 進入 review 前，必須完成 business key 重複檢查。
+- `DuplicateDetected` 不得直接進入 review、release candidate 或 published。
+- 若 duplicate policy 是 `RejectDuplicate`，重複 dataset version 必須停在 `DuplicateRejected` 或 `Rejected`。
+- 若 duplicate policy 是 `SupersedePrevious`，新 dataset version 必須記錄被取代的前一版，前一版必須在發布前轉為 `Superseded`。
+- public material table 同一 `RELEASE_KEY + REPORT_DEFINITION_VERSION_KEY + BUSINESS_KEY_HASH` 最多只能有一筆資料；除非該 report business key definition 明確標示 `AllowMultipleRows`。
