@@ -1,7 +1,7 @@
 # Primitive Model Handoff To kernal
 
-**目的**：將本輪在 `IP_Web.Git/src/cli` 形成的 primitive model / Roslyn 治理討論，整理成可移交給 `kernal` 基礎建設專案的文件包。  
-**主體方法論**：以 `contract-driven` 為主，不預設套用 DDD 架構詞。  
+**目的**：將本輪在 `IP_Web.Git/src/cli` 形成的 primitive model / Roslyn 治理討論，整理成可移交給 `kernal` 基礎建設專案的文件包。
+**主體方法論**：以 `contract-driven` 為主，不預設套用 DDD 架構詞。
 **日期**：2026-04-26
 
 ## 建議目標位置

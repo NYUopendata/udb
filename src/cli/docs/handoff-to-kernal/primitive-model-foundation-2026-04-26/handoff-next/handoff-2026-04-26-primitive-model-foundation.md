@@ -1,7 +1,7 @@
 # Handoff — Primitive Model Foundation (2026-04-26)
 
-**交接給**：`kernal` 基礎建設專案 / 下一位 Agent  
-**前置工作**：見 `../worklog/worklog-2026-04-26-primitive-model-foundation.md`  
+**交接給**：`kernal` 基礎建設專案 / 下一位 Agent
+**前置工作**：見 `../worklog/worklog-2026-04-26-primitive-model-foundation.md`
 **主文件**：`../context/primitive-model-contract-driven-foundation-2026-04-26.md`
 
 ---
@@ -85,7 +85,7 @@
 
 ### 🟡 Priority 5 — 最後才處理 normalization 偵測
 
-`PM130x` 是有價值的，但實作成本與誤判風險較高。  
+`PM130x` 是有價值的，但實作成本與誤判風險較高。
 建議先從幾個明顯 anti-pattern 開始：
 
 - `Substring`
@@ -139,7 +139,7 @@
 
 ### 3. 把 schema 細節塞回型別名稱
 
-像把 `varchar(19)`、`12-char key` 直接寫進型別名，會讓型別語意被 storage 汙染。  
+像把 `varchar(19)`、`12-char key` 直接寫進型別名，會讓型別語意被 storage 汙染。
 應改由 contract / schema test 表達。
 
 ---

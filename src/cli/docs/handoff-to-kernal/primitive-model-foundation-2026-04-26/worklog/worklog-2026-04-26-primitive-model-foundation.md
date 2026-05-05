@@ -1,14 +1,14 @@
 # Worklog — Primitive Model Foundation (2026-04-26)
 
-**Session**：primitive model / Roslyn 邊界治理整理  
-**Agent**：Codex (GPT-5)  
+**Session**：primitive model / Roslyn 邊界治理整理
+**Agent**：Codex (GPT-5)
 **來源工作區**：`IP_Web.Git/src/cli`
 
 ---
 
 ## 本輪工作性質
 
-本輪為 **跨 repo 基礎建設交接整理**。  
+本輪為 **跨 repo 基礎建設交接整理**。
 目標不是直接在 `IP_Web.Git` 落 code，而是把本輪對 primitive model 的討論整理成可移交給 `kernal` 的基礎設計文件。
 
 ---

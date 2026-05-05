@@ -1,8 +1,8 @@
 # Primitive Model — Contract-Driven Foundation Proposal
 
-**文件定位**：這份文件是給 `kernal` 基礎建設專案的正式技術報告。  
-**用途**：定義 primitive model 的術語、治理目標、Roslyn 規則、底層 interface 與可行的落地順序。  
-**主體方法論**：`contract-driven`。  
+**文件定位**：這份文件是給 `kernal` 基礎建設專案的正式技術報告。
+**用途**：定義 primitive model 的術語、治理目標、Roslyn 規則、底層 interface 與可行的落地順序。
+**主體方法論**：`contract-driven`。
 **非目標**：不把 DDD 架構詞當作母體敘事；外部的 `domain primitive` / `value object` 僅作為相近概念參照。
 
 ---
@@ -48,7 +48,7 @@
 
 ### Canonical Factory
 
-primitive model 的唯一正式建立入口。  
+primitive model 的唯一正式建立入口。
 它負責：
 
 - 驗證不變量
@@ -87,7 +87,7 @@ primitive model 的唯一正式建立入口。
 
 ### 1. 型別名稱只表達語意
 
-不要把 `varchar(12)`、`varchar(19)` 這類 storage 細節塞進 primitive model 名稱。  
+不要把 `varchar(12)`、`varchar(19)` 這類 storage 細節塞進 primitive model 名稱。
 
 正確做法：
 
@@ -440,7 +440,7 @@ internal static class BalanceOfPaymentsDataModelMapper
 
 ## 最終建議
 
-這套 primitive model 治理值得放進 `kernal`，而不是留在單一業務專案內部演化。  
+這套 primitive model 治理值得放進 `kernal`，而不是留在單一業務專案內部演化。
 原因不是它「像 DDD」，而是它本質上屬於：
 
 - contract governance
