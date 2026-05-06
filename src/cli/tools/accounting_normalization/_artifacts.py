@@ -1,0 +1,177 @@
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+from ._models import NormalizationError, NormalizationRule, NormalizedSheet
+from ._openxml import read_sheet_matrix, read_workbook, write_single_sheet_xlsx
+from ._text import checksum_rows, is_metadata_row, pad_row, safe_name, sha256_file, trim_empty_tail
+
+
+# Python 3.10 compatibility: dt.UTC was added in 3.11.
+if not hasattr(dt, "UTC"):
+    dt.UTC = dt.timezone.utc  # type: ignore[attr-defined]
+
+
+def write_normalized_artifacts(
+    source: Path,
+    out_dir: Path,
+    rule: NormalizationRule,
+    normalized: NormalizedSheet,
+    source_hash_before: str,
+) -> dict:
+    data_checksum = checksum_rows(normalized.data_rows)
+    source_data_checksum = checksum_rows(normalized.source_data_rows)
+    expected_data_checksum = checksum_rows(normalized.expected_data_rows)
+
+    prefix = safe_name(rule.file_name_prefix)
+    raw_base = "-".join(part for part in [rule.report_name, rule.sheet_name, rule.id, data_checksum[:12]] if part)
+    base_name = f"{prefix}-{safe_name(raw_base)}" if prefix else safe_name(raw_base)
+    output_xlsx = out_dir / f"{base_name}.normalized.xlsx"
+    manifest_path = out_dir / f"{base_name}.manifest.json"
+    report_path = out_dir / f"{base_name}.validation-report.json"
+
+    write_single_sheet_xlsx(output_xlsx, rule.sheet_name, [normalized.headers, *normalized.data_rows])
+    output_rows = read_sheet_matrix(output_xlsx, read_workbook(output_xlsx)[rule.sheet_name])
+    output_data_rows = [pad_row(trim_empty_tail(row), len(normalized.headers)) for row in output_rows[1 : 1 + len(normalized.data_rows)]]
+    output_data_checksum = checksum_rows(output_data_rows)
+    source_hash_after = sha256_file(source)
+    output_hash = sha256_file(output_xlsx)
+
+    checks = validation_checks(
+        source_hash_before=source_hash_before,
+        source_hash_after=source_hash_after,
+        normalized=normalized,
+        output_rows=output_rows,
+        output_data_rows=output_data_rows,
+        data_checksum=data_checksum,
+        source_data_checksum=source_data_checksum,
+        expected_data_checksum=expected_data_checksum,
+        output_data_checksum=output_data_checksum,
+    )
+    success = all(check["passed"] for check in checks)
+
+    manifest = {
+        "schema": "ipweb.accounting.normalized-sheet.v2",
+        "configId": normalized.config_id,
+        "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
+        "sourcePath": str(source),
+        "sourceSha256": source_hash_after,
+        "sourceSheet": rule.sheet_name,
+        "sourceHeaderRows": normalized.source_header_rows,
+        "sourceDataStartRow": normalized.source_data_start_row,
+        "sourceDataEndRow": normalized.source_data_end_row,
+        "sourceDataChecksum": source_data_checksum,
+        "outputPath": str(output_xlsx),
+        "outputSha256": output_hash,
+        "outputFileNamePrefix": rule.file_name_prefix,
+        "outputReportName": rule.report_name,
+        "headers": normalized.headers,
+        "dataRowCount": len(normalized.data_rows),
+        "dataChecksum": data_checksum,
+        "expectedDataChecksum": expected_data_checksum,
+        "allowedDataRowTransforms": rule.allowed_data_row_transforms or [],
+        "appliedDataRowTransforms": normalized.applied_data_row_transforms,
+    }
+
+    report = {
+        "schema": "ipweb.accounting.normalization-validation.v1",
+        "success": success,
+        "checks": checks,
+        "manifestPath": str(manifest_path),
+    }
+
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if not success:
+        raise NormalizationError("ValidationFailed", f"Validation checks failed for sheet '{rule.sheet_name}'.")
+
+    return {
+        "id": rule.id,
+        "sheetName": rule.sheet_name,
+        "outputPath": str(output_xlsx),
+        "manifestPath": str(manifest_path),
+        "validationReportPath": str(report_path),
+        "dataRowCount": len(normalized.data_rows),
+        "dataChecksum": data_checksum,
+    }
+
+
+def validation_checks(
+    *,
+    source_hash_before: str,
+    source_hash_after: str,
+    normalized: NormalizedSheet,
+    output_rows: list[list[str]],
+    output_data_rows: list[list[str]],
+    data_checksum: str,
+    source_data_checksum: str,
+    expected_data_checksum: str,
+    output_data_checksum: str,
+) -> list[dict]:
+    return [
+        {
+            "name": "source_file_unchanged",
+            "passed": source_hash_before == source_hash_after,
+            "expected": source_hash_before,
+            "actual": source_hash_after,
+        },
+        {
+            "name": "data_row_count_preserved",
+            "passed": len(normalized.data_rows) == len(output_data_rows),
+            "expected": len(normalized.data_rows),
+            "actual": len(output_data_rows),
+        },
+        {
+            "name": "data_cell_checksum_preserved",
+            "passed": data_checksum == output_data_checksum,
+            "expected": data_checksum,
+            "actual": output_data_checksum,
+        },
+        {
+            "name": "source_data_rows_match_allowed_transforms",
+            "passed": data_checksum == expected_data_checksum,
+            "expected": expected_data_checksum,
+            "actual": data_checksum,
+        },
+        {
+            "name": "source_data_checksum_recorded",
+            "passed": bool(source_data_checksum),
+            "expected": True,
+            "actual": bool(source_data_checksum),
+        },
+        {
+            "name": "single_header_row",
+            "passed": len(output_rows) == len(normalized.data_rows) + 1,
+            "expected": len(normalized.data_rows) + 1,
+            "actual": len(output_rows),
+        },
+        {
+            "name": "definition_sections_removed",
+            "passed": not any(is_metadata_row(row) for row in output_rows),
+            "expected": False,
+            "actual": any(is_metadata_row(row) for row in output_rows),
+        },
+    ]
+
+
+def create_batch_result(source: Path, source_sha256: str, succeeded: list[dict], failed: list[dict]) -> dict:
+    return {
+        "schema": "ipweb.accounting.normalization-batch-result.v1",
+        "success": bool(succeeded) and not failed,
+        "sourcePath": str(source),
+        "sourceSha256": source_sha256,
+        "succeeded": succeeded,
+        "failed": failed,
+    }
+
+
+def failure_item(config_id: str | None, sheet_name: str | None, code: str, message: str) -> dict:
+    return {
+        "id": config_id,
+        "sheetName": sheet_name,
+        "code": code,
+        "message": message,
+    }

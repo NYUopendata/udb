@@ -1,0 +1,177 @@
+schema: ipweb.contract.v1
+id: accounting.financial_situation.persistence
+kind: report_persistence_contract
+display_key: accounting_financial_situation_persistence
+metadata:
+  created_date: "2026-04-24"
+  version: "1.1.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingfinancial_situationpersistence
+  changelog:
+    - version: "1.1.0"
+      date: "2026-04-24"
+      category: minor
+      change_set: financial_situation_upsert_contract_amendment
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-24"
+      category: initial
+      change_set: initial_financial_situation_persistence_contract
+      binding_ref: narratives/accounting-financial-situation-persistence.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-financial-situation-persistence.md
+target:
+  table: ACCOUNTING_FINANCIAL_SITUATION
+  log_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
+  data_model: FinancialSituationDataModel
+  data_table_builder: FinancialSituationDataTable
+  log_data_model: FinancialSituationLogDataModel
+  log_data_table_builder: FinancialSituationLogDataTable
+name_binding:
+  data_model_members:
+    target: constructor_parameters
+    source: columns.ordered
+    match: exact
+    case_sensitive: true
+    ordered: true
+  log_data_model_members:
+    target: constructor_parameters
+    source: log_columns.ordered
+    match: exact
+    case_sensitive: true
+    ordered: true
+columns:
+  ordered:
+    - RPT_SEQ
+    - FINANCIAL_SITUATION_KEY
+    - FINANCIAL_SITUATION_SERIAL_KEY
+    - YEAR
+    - DATA_SOURCE
+    - UNIVERSITY_KEY
+    - AUDIT_RANGE
+    - SITUATION
+    - FACTOR
+    - COUNT
+    - RESULT
+    - COMMENT
+    - HAVE_DATA
+    - ACTIVE
+    - TRX_DATE
+    - TRX_USER_KEY
+    - TRX_USER_SERIAL_KEY
+log_columns:
+  ordered:
+    - RPT_SEQ
+    - FINANCIAL_SITUATION_KEY
+    - FINANCIAL_SITUATION_SERIAL_KEY
+    - YEAR
+    - DATA_SOURCE
+    - UNIVERSITY_KEY
+    - AUDIT_RANGE
+    - SITUATION
+    - FACTOR
+    - COUNT
+    - RESULT
+    - COMMENT
+    - HAVE_DATA
+    - ACTIVE
+    - TRX_DATE
+    - TRX_USER_KEY
+    - TRX_USER_SERIAL_KEY
+    - LOG_DATE
+mapping:
+  source_ref: accounting.financial_situation.write_plan_row
+  match_key:
+    ordered_columns: [YEAR, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION]
+  insert:
+    key:
+      source: sys_sequence_service
+      allocator_id: SEQ_RPT
+      service_interface: ISysSequenceService
+      service_method: GetsysKey
+      target_column: FINANCIAL_SITUATION_KEY
+    generated_values:
+      RPT_SEQ:
+        source: expanded_row_index
+        start: 0
+        step: 1
+    fixed_values:
+      FINANCIAL_SITUATION_SERIAL_KEY: 1
+      HAVE_DATA: "Y"
+      ACTIVE: "T"
+      TRX_USER_KEY: Robot
+      TRX_USER_SERIAL_KEY: 1
+  update:
+    query_service:
+      interface: IFinancialSituationQueryService
+      implementation: SqlFinancialSituationQueryService
+      methods:
+        find: Find
+    mutable_columns: [RESULT, COMMENT, TRX_DATE]
+    serial_key:
+      source: existing_row
+      operation: increment
+      target_column: FINANCIAL_SITUATION_SERIAL_KEY
+    preserve_columns:
+      - RPT_SEQ
+      - FINANCIAL_SITUATION_KEY
+      - YEAR
+      - DATA_SOURCE
+      - UNIVERSITY_KEY
+      - AUDIT_RANGE
+      - SITUATION
+      - FACTOR
+      - COUNT
+      - HAVE_DATA
+      - ACTIVE
+      - TRX_USER_KEY
+      - TRX_USER_SERIAL_KEY
+  log_snapshot:
+    target_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
+    source: existing_row
+    additional_columns:
+      LOG_DATE:
+        source: clock_now_formatted
+providers:
+  json:
+    implementation: JsonFinancialSituationPersistence
+    artifact_schema: ipweb.accounting.financial-situation.persistence-artifact.v1
+  mssql:
+    implementation: SqlFinancialSituationPersistence
+    bulk_insert: true
+    transaction: true
+    result_fields:
+      inserted_row_count: true
+      updated_row_count: true
+acceptance:
+  verifier:
+    runtime: python3
+    path: src/cli/tools/verify_financial_situation_mssql_acceptance.py
+    output_schema: ipweb.accounting.financial-situation.mssql-acceptance.v2
+  source:
+    type: xlsx
+    sheet_variants:
+      - 財1-6-113年度查核(已更新至115年3月)
+      - 財1-6-114年度查核(已更新至115年3月)
+  database:
+    table: ACCOUNTING_FINANCIAL_SITUATION
+    log_table: ACCOUNTING_FINANCIAL_SITUATION_LOG
+    order_by: [FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY]
+  value_compare:
+    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY]
+  numeric_sum_compare:
+    columns: [RPT_SEQ, YEAR, COUNT]
+  sequence_compare:
+    allocator_id: SEQ_RPT
+    modes:
+      - code: existing_year_update
+        year_values: [113]
+        start_now_value: 0
+        expected_now_value: start_now_value
+      - code: new_year_insert
+        year_values: [114]
+        start_now_value: 0
+        expected_now_value: expanded_row_count_plus_start
+  log_compare:
+    columns: [RPT_SEQ, FINANCIAL_SITUATION_KEY, FINANCIAL_SITUATION_SERIAL_KEY, YEAR, DATA_SOURCE, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION, FACTOR, COUNT, RESULT, COMMENT, HAVE_DATA, ACTIVE, TRX_USER_KEY, TRX_USER_SERIAL_KEY, LOG_DATE]

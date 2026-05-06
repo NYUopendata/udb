@@ -1,0 +1,197 @@
+schema: ipweb.contract.v1
+id: accounting.related_ratio.import
+kind: cli_import_contract
+display_key: accounting_related_ratio_import
+metadata:
+  created_date: "2026-04-23"
+  version: "1.2.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingrelated_ratioimport
+  changelog:
+    - version: "1.2.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_related_ratio
+      binding_ref: narratives/accounting-related-ratio.md#version-120
+    - version: "1.1.0"
+      date: "2026-04-28"
+      category: minor
+      change_set: infrastructure_seed_adapter_pipeline_added
+      binding_ref: narratives/accounting-related-ratio.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_related_ratio_import_contract
+      binding_ref: narratives/accounting-related-ratio.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-related-ratio.md
+  sections:
+    context: narratives/accounting-related-ratio.md#context-bindings
+    preprocessing: narratives/accounting-related-ratio.md#preprocessing-bindings
+    pipeline: narratives/accounting-related-ratio.md#pipeline-bindings
+    persistence: narratives/accounting-related-ratio.md#persistence-bindings
+    rules: narratives/accounting-related-ratio.md#rule-bindings
+    quality: narratives/accounting-related-ratio.md#quality-bindings
+context:
+  source:
+    code: finance_statement_1_5
+    workbook_alias: W2
+    sheet_label: 財1-5
+    normalization_config_id: accounting-public-related-ratio
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingRelatedRatio.cs
+    entity_path: ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_RELATED_RATIO.cs
+  target:
+    table: ACCOUNTING_RELATED_RATIO
+outcome:
+  kind: persistence_summary
+  target_ref: context.target.table
+  commit_mode: provider_selected
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  adoption_scope: related_ratio_import_only
+  direct_seed_stage:
+    mode: report_stages_implement_seed_interfaces
+    reason: remove related-ratio adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  failure_policy:
+    executor_behavior: halt_on_first_failed_stage
+    skipped_stage_authority: seed_step_trace
+    cli_stage_trace_projection: succeeded_legacy_stages_only
+  seed_error_mapping:
+    validation_issue_source: legacy_validation_issue
+    unexpected_issue_code: UnexpectedImportError
+  test_scenarios:
+    - importer_constructor_rejects_legacy_pipeline_executor_dependency
+    - successful_import_preserves_public_stage_trace_order
+    - missing_required_ratio_header_halts_after_read_source
+    - direct_seed_importer_has_no_adapter_stage_wrappers
+command:
+  executable: ipweb-import
+  verbs:
+    - related-ratio
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
+    sheet:
+      token: --sheet
+      required: true
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+preprocess:
+  contract_ref: accounting.excel_normalization.preprocessor
+  config_id: accounting-public-related-ratio
+  source_sheet: 財1-5
+  output_headers:
+    - 年度
+    - 設立別
+    - 學校類別
+    - 學校代碼
+    - 基金名稱
+    - 學雜費收入占總收入比率(%)
+    - 負債占資產比率(%)
+    - 速動比率(%)
+    - 營運活動淨現金流量占流動負債比率(%)
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.related_ratio.persistence
+headers:
+  required:
+    - field: year
+      aliases: [年度, 學年度]
+    - field: university_id
+      aliases: [學校代碼, 學校統計處代碼]
+    - field: total_income_percent
+      aliases: [學雜費收入占總收入比率(%), 學雜費收入占總收入比率100, 學雜費收入占總收入比率]
+    - field: debts_percent
+      aliases: [負債占資產比率(%), 負債占總資產比率(%), 負債占資產比率100, 負債占資產比率]
+    - field: quick_percent
+      aliases: [速動比率(%), 速動比率100, 速動比率]
+    - field: cash_flow_percent
+      aliases: [營運活動淨現金流量占流動負債比率(%), 營運活動淨現金流量占流動負債比率100, 營運活動淨現金流量占流動負債比率]
+  optional:
+    - field: establishment_type
+      aliases: [設立別]
+    - field: school_category
+      aliases: [學校類別]
+    - field: fund_name
+      aliases: [基金名稱]
+rules:
+  year:
+    source: required_header
+  data_source:
+    resolver: file_name
+    default: N/A
+  university_key:
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
+  row_expansion:
+    ratio_types:
+      - source_field: total_income_percent
+        target_ratio_type: TotalIncome
+      - source_field: debts_percent
+        target_ratio_type: Debts
+      - source_field: quick_percent
+        target_ratio_type: Quick
+      - source_field: cash_flow_percent
+        target_ratio_type: CashFlow
+  percent_parsing:
+    supported_tokens: [thousands_separator, decimal_point, leading_sign, parentheses_negative, exponent]
+    normal_header_mode: do_not_times_100
+    legacy_100_header_mode: times_100
+    scale: 2
+    invalid_failure: InvalidPercent
+write_plan:
+  generated_values:
+    rpt_seq:
+      source: expanded_row_index
+      start: 0
+      step: 1
+  fixed_values:
+    related_ratio_serial_key: 1
+    have_data: "Y"
+    active: "N"
+    trx_user_key: Robot
+    trx_user_serial_key: 1

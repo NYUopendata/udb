@@ -1,0 +1,226 @@
+schema: ipweb.contract.v1
+id: accounting.tuitions_fees_income.import
+kind: cli_import_contract
+display_key: accounting_tuitions_fees_income_import
+metadata:
+  created_date: "2026-04-23"
+  version: "1.2.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingtuitions_fees_incomeimport
+  changelog:
+    - version: "1.2.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_tuitions_fees_income
+      binding_ref: narratives/accounting-tuitions-fees-income.md#version-120
+    - version: "1.1.0"
+      date: "2026-04-28"
+      category: minor
+      change_set: infrastructure_seed_adapter_pipeline_added
+      binding_ref: narratives/accounting-tuitions-fees-income.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_tuitions_fees_income_import_contract
+      binding_ref: narratives/accounting-tuitions-fees-income.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-tuitions-fees-income.md
+  sections:
+    context: narratives/accounting-tuitions-fees-income.md#context-bindings
+    preprocessing: narratives/accounting-tuitions-fees-income.md#preprocessing-bindings
+    pipeline: narratives/accounting-tuitions-fees-income.md#pipeline-bindings
+    persistence: narratives/accounting-tuitions-fees-income.md#persistence-bindings
+    rules: narratives/accounting-tuitions-fees-income.md#rule-bindings
+    quality: narratives/accounting-tuitions-fees-income.md#quality-bindings
+context:
+  source:
+    code: finance_statement_2_2
+    sheet_label: 財2-2
+    normalization_config_id: accounting-tuitions-fees-income
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingTuitionsFeesIncome.cs
+    entity_path: ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_TUITIONS_FEES_INCOME.cs
+  target:
+    table: ACCOUNTING_TUITIONS_FEES_INCOME
+outcome:
+  kind: persistence_summary
+  target_ref: context.target.table
+  commit_mode: provider_selected
+command:
+  executable: ipweb-import
+  verbs:
+    - tuitions-fees-income
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
+    sheet:
+      token: --sheet
+      required: true
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+preprocess:
+  contract_ref: accounting.excel_normalization.preprocessor
+  config_id: accounting-tuitions-fees-income
+  source_sheet: 財2-2
+  output_headers:
+    - 學年度
+    - 設立別
+    - 學校類別
+    - 學校代碼
+    - 學校名稱
+    - 學雜費收入
+    - 總收入
+    - 學雜費收入占總收入比率%
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  adoption_scope: tuitions_fees_income_import_only
+  direct_seed_stage:
+    mode: report_stages_implement_seed_interfaces
+    reason: remove tuition-fees-income adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  failure_policy:
+    executor_behavior: halt_on_first_failed_stage
+    skipped_stage_authority: seed_step_trace
+    cli_stage_trace_projection: succeeded_legacy_stages_only
+  seed_error_mapping:
+    validation_issue_source: legacy_validation_issue
+    unexpected_issue_code: UnexpectedImportError
+  test_scenarios:
+    - importer_constructor_rejects_legacy_pipeline_executor_dependency
+    - successful_import_preserves_public_stage_trace_order
+    - missing_required_total_income_header_halts_after_read_source
+    - direct_seed_importer_has_no_adapter_stage_wrappers
+  stages:
+    - id: read_source
+      implementation_stage: ReadSource
+    - id: validate
+      implementation_stage: Validate
+    - id: apply_business_rules
+      implementation_stage: ApplyBusinessRules
+    - id: shape_target
+      implementation_stage: ShapeTarget
+    - id: prepare_write
+      implementation_stage: PrepareWrite
+    - id: commit
+      implementation_stage: Commit
+    - id: project_result
+      implementation_stage: ProjectResult
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.tuitions_fees_income.persistence
+  default_target: json
+  providers:
+    json:
+      output_required: true
+      database_side_effects: false
+    mssql:
+      connection_string_key: Opendata
+      transaction_required: true
+      bulk_insert: true
+      key_allocator: SEQ_RPT
+      key_service_interface: ISysSequenceService
+      database_side_effects: true
+headers:
+  required:
+    - field: year
+      aliases: [年度, 學年度]
+    - field: university_id
+      aliases: [學校代碼, 學校統計處代碼]
+    - field: tuition_income
+      aliases: [學雜費收入]
+    - field: total_income
+      aliases: [總收入]
+    - field: income_percent
+      aliases: [學雜費收入占總收入比率, 學雜費收入占總收入比率%]
+  optional:
+    - field: establishment_type
+      aliases: [設立別]
+    - field: school_category
+      aliases: [學校類別]
+    - field: university_name
+      aliases: [學校名稱]
+rules:
+  year_type:
+    resolver_order: [file_name]
+    fallback: N/A
+  data_source:
+    resolver: file_name
+    default: N/A
+  university_key:
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
+    optional_mode: dapper
+    connection_string_key: Opendata
+    unavailable_failure: UniversityLookupUnavailable
+    not_found_value: ""
+  amount_parsing:
+    supported_tokens:
+      - thousands_separator
+      - decimal_point
+      - leading_sign
+      - parentheses_negative
+  percent_parsing:
+    normalized_percent_header_mode: do_not_times_100
+    invalid_failure: InvalidPercent
+write_plan:
+  fixed_values:
+    income_serial_key: 1
+    have_data: "Y"
+    active: "N"
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+quality_gates:
+  - id: tuitions_fees_income_import_red_first
+    assertion: test_fails_before_implementation
+    subject: accounting.tuitions_fees_income.import
+  - id: tuitions_fees_income_import_green
+    assertion: test_passes_after_implementation
+    subject: accounting.tuitions_fees_income.import

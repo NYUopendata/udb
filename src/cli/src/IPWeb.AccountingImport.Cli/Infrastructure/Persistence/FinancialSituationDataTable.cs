@@ -1,0 +1,59 @@
+using System.Data;
+
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
+public static class FinancialSituationDataTable
+{
+    public const string TableName = "dbo.ACCOUNTING_FINANCIAL_SITUATION";
+
+    public static DataTable Create(IEnumerable<FinancialSituationDataModel> rows)
+    {
+        var table = CreateSchema();
+        foreach (var row in rows)
+        {
+            table.Rows.Add(
+                row.RPT_SEQ,
+                row.FINANCIAL_SITUATION_KEY,
+                row.FINANCIAL_SITUATION_SERIAL_KEY,
+                row.YEAR,
+                row.DATA_SOURCE,
+                row.UNIVERSITY_KEY,
+                row.AUDIT_RANGE ?? (object)DBNull.Value,
+                row.SITUATION,
+                row.FACTOR ?? (object)DBNull.Value,
+                row.COUNT,
+                row.RESULT ?? (object)DBNull.Value,
+                row.COMMENT ?? (object)DBNull.Value,
+                row.HAVE_DATA,
+                row.ACTIVE,
+                row.TRX_DATE,
+                row.TRX_USER_KEY,
+                row.TRX_USER_SERIAL_KEY);
+        }
+
+        return table;
+    }
+
+    private static DataTable CreateSchema()
+    {
+        var table = new DataTable(TableName);
+        table.Columns.Add("RPT_SEQ", typeof(int));
+        table.Columns.Add("FINANCIAL_SITUATION_KEY", typeof(string));
+        table.Columns.Add("FINANCIAL_SITUATION_SERIAL_KEY", typeof(int));
+        table.Columns.Add("YEAR", typeof(int));
+        table.Columns.Add("DATA_SOURCE", typeof(string));
+        table.Columns.Add("UNIVERSITY_KEY", typeof(string));
+        table.Columns.Add("AUDIT_RANGE", typeof(string));
+        table.Columns.Add("SITUATION", typeof(string));
+        table.Columns.Add("FACTOR", typeof(string));
+        table.Columns.Add("COUNT", typeof(int));
+        table.Columns.Add("RESULT", typeof(string));
+        table.Columns.Add("COMMENT", typeof(string));
+        table.Columns.Add("HAVE_DATA", typeof(string));
+        table.Columns.Add("ACTIVE", typeof(string));
+        table.Columns.Add("TRX_DATE", typeof(string));
+        table.Columns.Add("TRX_USER_KEY", typeof(string));
+        table.Columns.Add("TRX_USER_SERIAL_KEY", typeof(int));
+        return table;
+    }
+}

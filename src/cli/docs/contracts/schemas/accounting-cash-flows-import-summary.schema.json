@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ipweb.accounting.cash-flows.import-summary.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "success",
+    "tableName",
+    "sourceRowCount",
+    "preparedRowCount",
+    "stageTraces",
+    "issues"
+  ],
+  "properties": {
+    "success": { "type": "boolean" },
+    "tableName": { "type": "string" },
+    "sourceRowCount": { "type": "integer", "minimum": 0 },
+    "preparedRowCount": { "type": "integer", "minimum": 0 },
+    "stageTraces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/stageTrace" }
+    },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/validationIssue" }
+    },
+    "persistence": {
+      "anyOf": [
+        { "$ref": "#/$defs/persistenceResult" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "$defs": {
+    "stageTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "inputCount", "outputCount"],
+      "properties": {
+        "stage": { "type": "string" },
+        "inputCount": { "type": "integer", "minimum": 0 },
+        "outputCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "validationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "sourceRowNumber": { "type": ["integer", "null"], "minimum": 0 },
+        "field": { "type": ["string", "null"] }
+      }
+    },
+    "persistenceResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "tableName",
+        "preparedRowCount",
+        "committedRowCount",
+        "hasDatabaseSideEffects"
+      ],
+      "properties": {
+        "provider": { "enum": ["json", "mssql"] },
+        "tableName": { "type": "string" },
+        "preparedRowCount": { "type": "integer", "minimum": 0 },
+        "committedRowCount": { "type": "integer", "minimum": 0 },
+        "artifactPath": { "type": ["string", "null"] },
+        "hasDatabaseSideEffects": { "type": "boolean" }
+      }
+    }
+  }
+}

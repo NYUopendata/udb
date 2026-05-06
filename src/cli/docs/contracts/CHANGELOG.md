@@ -1,0 +1,786 @@
+# CLI Contracts Changelog
+
+Document metadata:
+- Version: 1.51.2
+- Status: implemented
+- Last updated: 2026-04-30
+- Changelog:
+  - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
+  - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
+  - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
+  - 1.50.0 / 2026-04-29: Added direct Seed-stage convergence for `web-address import` and removed its adapter stage wrappers.
+  - 1.49.0 / 2026-04-29: Added direct Seed-stage convergence for `private-all-incomes import` and removed its adapter stage wrappers.
+  - 1.48.0 / 2026-04-29: Added direct Seed-stage convergence for `private-capital-expenditure import` and removed its adapter stage wrappers.
+  - 1.47.0 / 2026-04-29: Added direct Seed-stage convergence for `private-current-expenditure import` and removed its adapter stage wrappers.
+  - 1.46.0 / 2026-04-29: Added direct Seed-stage convergence for `financial-situation import` and removed its adapter stage wrappers.
+  - 1.45.0 / 2026-04-29: Added direct Seed-stage convergence for `related-ratio import` and removed its adapter stage wrappers.
+  - 1.44.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-of-payments import` and removed its adapter stage wrappers.
+  - 1.43.0 / 2026-04-29: Added direct Seed-stage convergence for `balance-sheet import` and removed its adapter stage wrappers.
+  - 1.42.0 / 2026-04-29: Added direct Seed-stage convergence for `tuitions-fees-income import` and removed its adapter stage wrappers.
+  - 1.41.0 / 2026-04-29: Added direct Seed-stage convergence for `cash-flows import` and removed its adapter stage wrappers.
+  - 1.40.0 / 2026-04-29: Removed remaining local legacy pipeline residue from `accounting.cli_runtime.environment` analyzer compatibility checks, wrapper naming, and transition-only tests.
+  - 1.39.0 / 2026-04-29: Started direct Seed-stage convergence for `accounting.cli_runtime.environment` by removing local `IStage` and rebinding analyzer stage execution checks to `[Stage]`.
+  - 1.38.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `web-address import` and recorded local executor sunset cleanup.
+  - 1.37.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-all-incomes import`.
+  - 1.36.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-capital-expenditure import`.
+  - 1.35.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `private-current-expenditure import`.
+  - 1.34.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `cash-flows import`.
+  - 1.33.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `tuitions-fees-income import`.
+  - 1.32.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `balance-sheet import`.
+  - 1.31.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `balance-of-payments import`.
+  - 1.30.0 / 2026-04-28: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `related-ratio import`.
+  - 1.29.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for `financial-situation import` and documented legacy pipeline/test removal gates.
+  - 1.28.0 / 2026-04-27: Added W4 `財2-9/114年全部畫面` private CPA audit source profile to the shared `ACCOUNTING_FINANCIAL_SITUATION` import contract.
+  - 1.27.0 / 2026-04-24: Marked `ACCOUNTING_FINANCIAL_SITUATION` upsert persistence implemented with 113 update and 114 insert MSSQL acceptance evidence.
+  - 1.26.0 / 2026-04-24: Added `ACCOUNTING_FINANCIAL_SITUATION` upsert contract amendment covering existing-row update, LOG snapshot persistence, and inserted-versus-updated result reporting.
+  - 1.25.0 / 2026-04-24: Added shared CLI runtime environment contract covering profile selection, named connection resolution, and production readiness gating.
+  - 1.24.0 / 2026-04-24: Marked W3 財2-10 balance-of-payments migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.23.0 / 2026-04-24: Added W3 財2-10 balance-of-payments import and persistence contracts for the next migration step.
+  - 1.22.0 / 2026-04-24: Marked W3 財2-8 private-capital-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.21.0 / 2026-04-24: Added W3 財2-8 private-capital-expenditure import and persistence contracts for the next migration step.
+  - 1.20.0 / 2026-04-24: Marked W3 財2-7 private-current-expenditure migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.19.0 / 2026-04-24: Added W3 財2-7 private-current-expenditure import and persistence contracts for the next migration step.
+  - 1.18.0 / 2026-04-24: Marked W3 財2-6 private-all-incomes migration implemented with normalized-workbook MSSQL acceptance evidence.
+  - 1.17.0 / 2026-04-24: Added W3 財2-6 private-all-incomes import and persistence contracts for the next migration step.
+  - 1.16.0 / 2026-04-24: Marked shared W2 財1-6-113 and W2 財1-6-114 financial-situation migration implemented with dual MSSQL acceptance evidence.
+  - 1.15.0 / 2026-04-24: Added shared W2 財1-6-113 and W2 財1-6-114 financial-situation import and persistence contracts for the next migration step.
+  - 1.14.0 / 2026-04-24: Marked W2 財1-5 related-ratio migration implemented with real MSSQL acceptance evidence.
+  - 1.13.0 / 2026-04-23: Added W2 財1-5 related-ratio import and persistence contracts for the next migration step.
+  - 1.12.0 / 2026-04-23: Marked shared W2 財1-4 and W3 財2-4 web-address migration implemented with real MSSQL acceptance evidence.
+  - 1.11.0 / 2026-04-23: Added shared W2 財1-4 and W3 財2-4 web-address import and persistence contracts for the next migration step.
+  - 1.10.0 / 2026-04-23: Marked W1 財2-3 balance-sheet migration implemented with real MSSQL acceptance evidence.
+  - 1.9.0 / 2026-04-23: Added W1 財2-3 balance-sheet import and persistence contracts for the next migration step.
+  - 1.8.0 / 2026-04-23: Added W1 財2-2 tuitions-fees-income import and persistence contracts for the next migration step.
+  - 1.7.0 / 2026-04-23: Added quality assurance review evidence, dry-run conflict guard, and mutation testing baseline for cash-flow CLI.
+  - 1.6.0 / 2026-04-23: Added source-to-MSSQL value and numeric-sum acceptance verification for cash-flow persistence.
+  - 1.5.0 / 2026-04-23: Added legacy equivalence corrections for cash-flow persistence and lookup behavior.
+  - 1.4.1 / 2026-04-23: Tightened cash-flow persistence data model naming to exact ImportExcel/table column names.
+  - 1.4.0 / 2026-04-23: Added cash-flow persistence port and report persistence contracts.
+  - 1.3.0 / 2026-04-23: Added local accounting import MSSQL test database bootstrap contract.
+  - 1.2.0 / 2026-04-23: Converted contract YAML to machine-only structure and moved human-readable semantics into narrative bindings.
+  - 1.1.0 / 2026-04-23: Added related contract governance documents to the tracked version set.
+  - 1.0.0 / 2026-04-23: Established the CLI contracts changelog.
+
+This changelog tracks contract document versions under `src/cli/docs/contracts`.
+Contract YAML changelog entries are structured as version, date, category,
+change set, and binding reference. Human-readable details live here and in the
+narrative binding documents.
+
+## accounting.cli_runtime.environment
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Removed the repository-local `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract from active report stage classes.
+- Kept report stage behavior as `[Stage]`-attributed sealed classes with one public `Execute` method.
+- Updated analyzer policy so `IPAC013` blocks direct calls to `[Stage]` behavior classes while still allowing Seed DataPipeline adapter stages.
+- Bound semantic details to `narratives/accounting-cli-runtime.md`.
+
+### 1.1.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` 3.2.0 as the shared pipeline runtime foundation for accounting import orchestration.
+- Bound adapter-first adoption, narrow `IPAC013` adapter exception scope, public CLI trace compatibility, and legacy pipeline/test removal gates.
+- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added shared CLI runtime contract for `Debug`, `Test`, and `Production` profile selection.
+- Bound ImportExcel-style `AppSettings:opendata -> ConnectionStrings:*` resolution, direct `Opendata` fallback, target gating, blank tracked profiles, and local override secret placement.
+- Bound test DB readiness requirements and explicit production reachability gating before real import.
+- Bound semantic details to `narratives/accounting-cli-runtime.md`.
+
+## accounting.private_all_incomes.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `PrivateAllIncomesSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W3 `財2-6` source interpretation, target table, eight-row expansion, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `PrivateAllIncomesSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-private-all-incomes.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-6`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-all-incomes.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-6` CLI import contract for `ACCOUNTING_PRIVATE_ALL_INCOMES`.
+- Bound source sheet, normalization config, legacy form, grouped amount/percent headers, eight-row expansion, provider-selected persistence, file-name-based `YEAR_TYPE`, and legacy university lookup.
+- Marked W3 `財2-6` private-all-incomes import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-private-all-incomes.md`.
+
+## accounting.private_all_incomes.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_PRIVATE_ALL_INCOMES`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-6` private-all-incomes persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-private-all-incomes-persistence.md`.
+
+## accounting.private_current_expenditure.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `PrivateCurrentExpenditureSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W3 `財2-7` source interpretation, target table, ten-row expansion, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `PrivateCurrentExpenditureSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-7`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-7` CLI import contract for `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`.
+- Bound source sheet, normalization config, legacy form, grouped amount/percent headers, ten-row expansion, provider-selected persistence, file-name-based `YEAR_TYPE`, and legacy university lookup.
+- Marked W3 `財2-7` private-current-expenditure import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-private-current-expenditure.md`.
+
+## accounting.private_current_expenditure.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-7` private-current-expenditure persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-private-current-expenditure-persistence.md`.
+
+## accounting.private_capital_expenditure.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `PrivateCapitalExpenditureSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W3 `財2-8` source interpretation, target table, seven-row expansion, amount parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `PrivateCapitalExpenditureSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for W3 `財2-8`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, legacy bridge removal gate, successful public trace projection, and validation halt policy.
+- Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-8` CLI import contract for `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE`.
+- Bound source sheet, normalization config, legacy form, capital-expenditure amount headers, seven-row expansion, provider-selected persistence, file-name-based `YEAR_TYPE`, and legacy university lookup.
+- Marked W3 `財2-8` private-capital-expenditure import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-private-capital-expenditure.md`.
+
+## accounting.private_capital_expenditure.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-8` private-capital-expenditure persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-private-capital-expenditure-persistence.md`.
+
+## accounting.balance_of_payments.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `BalanceOfPaymentsSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W3 `財2-10` source interpretation, target table, one-row mapping, amount parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `BalanceOfPaymentsSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-balance-of-payments.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Moved `balance-of-payments import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing header validation, one-row balance mapping, amount parsing, write-plan shape, persistence behavior, and public CLI outcome shape.
+- Added red-first boundary coverage that rejects the local legacy pipeline executor dependency for this migrated importer.
+- Added stage-trace tests for successful imports and missing required balance header fail-stop behavior.
+- Bound semantic details to `narratives/accounting-balance-of-payments.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added W3 `財2-10` CLI import contract for `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- Bound source sheet, normalization config, legacy form/handler, one-row mapping, provider-selected persistence, file-name-based `DATA_SOURCE`, and legacy university lookup.
+- Marked W3 `財2-10` balance-of-payments import contract implemented after green tests and normalized-workbook MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-balance-of-payments.md`.
+
+## accounting.balance_of_payments.persistence
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_BALANCE_OF_PAYMENTS`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and normalized-workbook-to-MSSQL numeric-sum acceptance gates.
+- Marked W3 `財2-10` balance-of-payments persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-balance-of-payments-persistence.md`.
+
+## accounting.financial_situation.import
+
+### 1.3.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `FinancialSituationSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W2 `財1-6` public behavior, W4 `財2-9` private CPA audit behavior, target table, row expansion, count mismatch validation, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `FinancialSituationSeed*Stage` wrappers remain.
+- Renamed an analyzer test sample class from a financial-situation-specific wrapper name to a generic adapter-mode bridge name so test code no longer carries financial-situation adapter residue.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
+
+### 1.2.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Moved `financial-situation import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing stage behavior and CLI outcome shape while Seed owns stage order, failure halt, and internal execution status.
+- Added tests for successful public stage trace order, private CPA audit count-mismatch halt, missing required header halt, and analyzer adapter exception scope.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
+
+### 1.1.0 - 2026-04-27
+
+Change type: minor, backward compatible.
+
+- Added W4 `財2-9/114年全部畫面` as a private CPA audit source profile under the existing `financial-situation import` command.
+- Bound the profile to the same `ACCOUNTING_FINANCIAL_SITUATION` table while keeping row expansion rules separate from public W2 `財1-6`.
+- Recorded paired-row tracking-result handling, flattened W4 headers, count mismatch failure, and the decision to leave `尚需追蹤名單1` outside persistence until its semantics are confirmed.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added shared W2 `財1-6-113` and W2 `財1-6-114` CLI import contract for `ACCOUNTING_FINANCIAL_SITUATION`.
+- Bound normalized public financial-situation headers, legacy form, provider-selected persistence, legacy university lookup, variable-row expansion, and `TRACE` row semantics.
+- Marked shared public financial-situation import contract implemented after green tests and MSSQL acceptance for both sheets.
+- Bound semantic details to `narratives/accounting-financial-situation.md`.
+
+## accounting.financial_situation.persistence
+
+### 1.1.0 - 2026-04-24
+
+Change type: minor, backward compatible.
+
+- Amended the persistence contract for existing-row upsert behavior using `(YEAR, UNIVERSITY_KEY, AUDIT_RANGE, SITUATION)` as the match key.
+- Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` snapshot persistence, insert-only `SEQ_RPT` allocation, and explicit inserted-versus-updated result counts.
+- Marked shared public financial-situation persistence implemented after 113 update acceptance, 114 insert acceptance, and cleanup verification.
+- Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
+
+### 1.0.0 - 2026-04-24
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_FINANCIAL_SITUATION`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values including `ACTIVE = T`, JSON/MSSQL providers, and normalized-workbook-to-MSSQL acceptance gates.
+- Marked shared public financial-situation persistence contract implemented after dual-sheet MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-financial-situation-persistence.md`.
+
+## accounting.related_ratio.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `RelatedRatioSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W2 `財1-5` source interpretation, target table, four-row ratio expansion, percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `RelatedRatioSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-related-ratio.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Moved `related-ratio import` orchestration to `Infrastructure.Seed.DataPipeline` through adapter mode.
+- Kept existing header validation, four-row ratio expansion, percent parsing, write-plan shape, persistence behavior, and public CLI outcome shape.
+- Added red-first boundary coverage that rejects the local legacy pipeline executor dependency for this migrated importer.
+- Added stage-trace tests for successful imports and missing required ratio header fail-stop behavior.
+- Bound semantic details to `narratives/accounting-related-ratio.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added W2 `財1-5` CLI import contract for `ACCOUNTING_RELATED_RATIO`.
+- Bound source sheet, normalization config, legacy form, required ratio headers, row expansion, percent parsing modes, provider-selected persistence, and legacy university lookup.
+- Marked W2 `財1-5` related-ratio import contract implemented after green tests and MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-related-ratio.md`.
+
+## accounting.related_ratio.persistence
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_RELATED_RATIO`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation for expanded rows, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Marked W2 `財1-5` related-ratio persistence contract implemented after source-to-MSSQL acceptance and cleanup verification.
+- Bound semantic details to `narratives/accounting-related-ratio-persistence.md`.
+
+## accounting.web_address.import
+
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible for normalized inputs.
+
+- Required `年度` / `學年度` in normalized web-address inputs because HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL`.
+- Bound W2 `財1-4` and W3 `財2-4(0130已提供)` normalization outputs to include the prepended target year.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `WebAddressSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept shared W2 `財1-4` and W3 `財2-4(0130已提供)` source interpretation, target table, year handling, web-address normalization, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `WebAddressSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for shared W2 `財1-4` and W3 `財2-4(0130已提供)`.
+- Bound the seven-stage Seed adapter order, shared `AccountingSeedPipelineSupport`, successful public trace projection, validation halt policy, and W2/W3 renewed JSON/MSSQL acceptance.
+- Recorded that the local `TrackedPipelineExecutor` and `MigratedImporterBoundaryTests` were removed after every accounting importer left the local executor boundary.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added shared W2 `財1-4` and W3 `財2-4(0130已提供)` CLI import contract for `ACCOUNTING_WEB_ADDRESS`.
+- Bound both source variants, normalization configs, legacy form, headers, year handling, provider-selected persistence, legacy university lookup, and web-address value rules.
+- Marked shared web-address import contract implemented after green tests and MSSQL acceptance for both source variants.
+- Bound semantic details to `narratives/accounting-web-address.md`.
+
+## accounting.web_address.persistence
+
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible for normalized inputs.
+
+- Required `YEAR` in `WebAddressDataModel` and DataTable binding because HEIP ERD defines `ACCOUNTING_WEB_ADDRESS.YEAR` as `INT NOT NULL`.
+- Bound semantic details to `narratives/accounting-web-address-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_WEB_ADDRESS`.
+- Captured exact table column order including `RPT_SEQ`, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL acceptance gates.
+- Marked shared web-address persistence contract implemented after source-to-MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-web-address-persistence.md`.
+
+## accounting.balance_sheet.import
+
+### 1.3.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `BalanceSheetSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W1 `財2-3` source interpretation, target table, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `BalanceSheetSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
+### 1.2.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `balance-sheet import`.
+- Kept existing balance-sheet stages as the behavior source for header validation, one-row mapping, amount and percent parsing, persistence, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-assets-header fail-stop scenarios.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Marked W1 `財2-3` CLI import contract implemented after green tests and MSSQL acceptance.
+- Accepted normalized spreadsheet numeric percent tokens represented with exponent notation while preserving the business percent value.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added W1 `財2-3` CLI import contract for `ACCOUNTING_BALANCE_SHEET`.
+- Bound source sheet, normalization config, legacy form, headers, provider-selected persistence, legacy university lookup, amount parsing, and percent parsing behavior.
+- Bound semantic details to `narratives/accounting-balance-sheet.md`.
+
+## accounting.balance_sheet.persistence
+
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_BALANCE_SHEET`, matching the HEIP ERD DDL.
+- Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_BALANCE_SHEET`.
+- Captured table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Marked W1 `財2-3` persistence contract implemented after source-to-MSSQL acceptance.
+- Bound semantic details to `narratives/accounting-balance-sheet-persistence.md`.
+
+## accounting.tuitions_fees_income.import
+
+### 1.2.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `TuitionsFeesIncomeSeed*Stage` adapter wrapper classes with direct Seed stage interface implementations on the existing report stages.
+- Kept W1 `財2-2` source interpretation, target table, amount and percent parsing, write-plan shape, persistence behavior, and public CLI outcome unchanged.
+- Added required architecture guard proving no `TuitionsFeesIncomeSeed*Stage` wrappers remain.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income.md`.
+
+### 1.1.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `tuitions-fees-income import`.
+- Kept existing tuition-fees-income stages as the behavior source for header validation, one-row mapping, amount and percent parsing, persistence, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-total-income-header fail-stop scenarios.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added W1 `財2-2` CLI import contract for `ACCOUNTING_TUITIONS_FEES_INCOME`.
+- Bound source sheet, normalization config, legacy form, headers, provider-selected persistence, legacy university lookup, amount parsing, and percent parsing behavior.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income.md`.
+
+## accounting.tuitions_fees_income.persistence
+
+### 1.1.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_TUITIONS_FEES_INCOME`, matching the HEIP ERD DDL.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added report-specific persistence contract for `ACCOUNTING_TUITIONS_FEES_INCOME`.
+- Captured table column order, `SEQ_RPT` key allocation, fixed values, JSON/MSSQL providers, and source-to-MSSQL numeric-sum acceptance gates.
+- Bound semantic details to `narratives/accounting-tuitions-fees-income-persistence.md`.
+
+## accounting.test_db.bootstrap
+
+### 1.4.2 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` table schema and `CREATE TABLE` to `Docs/ERD/HEIP_114_PRODUCTION/tables/ACCOUNTING_FINANCIAL_SITUATION.md`.
+- Changed the Docker schema generator to read the LOG table from that SSOT document instead of deriving it in code.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.4.1 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `ACCOUNTING_FINANCIAL_RATIO` to the generated accounting schema because HEIP ERD marks it IN_USE for ImportExcel and provides the table `CREATE TABLE` block.
+- Updated empty-table verification and reset SQL so the local container covers both private financial ratio tables: `ACCOUNTING_FINANCIAL_RATIO` and `ACCOUNTING_FINANCIAL_MONITORING_INDICATOR`.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.4.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Replaced the hand-written QueryService support bootstrap DDL with schema generated from `Docs/ERD/HEIP_114_PRODUCTION`.
+- Kept `SSYS_COMBOBOX_LIST` and `SYS_B_UNIVERSITY` bound to base table `CREATE TABLE` blocks, and documented `OPENDATA_B_SBRD_UNIVERSITY_MTL` as a local projection table derived from the HEIP view schema.
+- Updated seed and verification bindings to use ERD column names such as `SORTING_CODE` and `UNIVERSITY_SERIAL_KEY`.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Replaced the hand-written accounting table bootstrap DDL with a generated schema rendered from `Docs/ERD/HEIP_114_PRODUCTION/tables/*.md`.
+- Added an import-result NOT NULL verification script for checking committed accounting rows after acceptance imports.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.2.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Replaced the local SQL Server sequence source with the legacy `SYS_SEQ` table shape.
+- Seeded `SYS_SEQ.ID = SEQ_RPT` with deterministic `NOW_VALUE = 0` for acceptance tests.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Added `SEQ_RPT` local key allocation support for MSSQL persistence integration tests.
+- Added persistence smoke verification bindings for cash-flow insert and rollback behavior.
+- Bound the semantic details to `narratives/accounting-test-db.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added a Docker Compose based SQL Server 2022 local test database contract for CLI accounting import integration.
+- Captured QueryService support tables, generated UniversityInfo seed policy, accounting report table empty-state rule, init order, and verification checks.
+- Bound the machine-readable YAML to `narratives/accounting-test-db.md`.
+
+## accounting.cash_flows_statement.import
+
+### 3.4.0 - 2026-04-29
+
+Change type: minor, backward compatible.
+
+- Replaced `CashFlowsSeed*Stage` adapter wrappers with direct Seed stage interfaces on the cash-flow report stages.
+- Kept public CLI `StageTrace`, JSON/MSSQL behavior, target table, and source-to-database acceptance meaning unchanged.
+- Added architecture coverage that fails if cash-flow adapter stage wrappers remain.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
+
+### 3.3.0 - 2026-04-28
+
+Change type: minor, backward compatible.
+
+- Added `Infrastructure.Seed.DataPipeline` adapter-mode orchestration for `cash-flows import`.
+- Kept existing cash-flow stages as the behavior source for header validation, one-row mapping, amount parsing, persistence, dry-run target semantics, and public outcome projection.
+- Bound the importer to the shared accounting Seed support helper for context, public trace recording, and Seed error mapping.
+- Added required constructor-boundary, success stage trace, and missing-business-header fail-stop scenarios.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
+
+### 3.2.0 - 2026-04-23
+
+Change type: patch, backward compatible.
+
+- Added `DryRunTargetConflict` when `--dry-run` is combined with `--target mssql`.
+- Required the write plan dry-run flag to follow the selected persistence target.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
+
+### 3.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Bound dry-run and MSSQL university lookup to legacy `Public.GetUniversityKey` semantics.
+- Changed `YEAR_TYPE` and `DATA_SOURCE` fallback contracts to `N/A`.
+- Required Dapper QueryService SQL to preserve the legacy predicate and avoid additional active/current/old filters.
+- Bound the semantic details to `narratives/accounting-cash-flows.md`.
+
+### 3.0.0 - 2026-04-23
+
+Change type: major, breaking behavior.
+
+- Replaced the dry-run-only outcome with provider-selected persistence summary.
+- Added `--target json|mssql`; JSON remains the default target and requires `--output`.
+- Bound JSON artifact output and MSSQL commit behavior to dedicated persistence contracts.
+- Kept natural-language interpretation in `narratives/accounting-cash-flows.md`.
+
+### 2.0.0 - 2026-04-23
+
+Change type: major, breaking contract document format.
+
+- Converted the YAML from human-readable sentences to a machine-oriented structure using ids, enum values, refs, command option objects, operators, and artifact schema references.
+- Moved semantic explanations for context, preprocessing, rules, and quality gates into `narratives/accounting-cash-flows.md`.
+- Added `bindings` so tooling can locate the Markdown explanation without treating natural language as contract data.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Added the explicit CLI command contract for `cash-flows import`.
+- Added the optional university lookup mode, configured database source, and deterministic lookup failure classes.
+- Clarified preprocessing outputs, configured header invariant, and column-count failure behavior.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Established the initial dry-run write-plan contract for `ACCOUNTING_CASH_FLOWS_STATEMENT` import.
+- Captured required and optional headers, core business rules, write-plan fixed values, and quality gates.
+
+## accounting.report_persistence.port
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Bound `SEQ_RPT` key allocation to the legacy SysSequenceService behavior.
+- Required 12-character uppercase hexadecimal key formatting.
+- Bound the semantic details to `narratives/accounting-report-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added the persistence port contract for provider selection, JSON artifact output, MSSQL transaction, bulk insert, key allocation, and expected persistence failure classes.
+- Bound the machine-readable YAML to `narratives/accounting-report-persistence.md`.
+
+## accounting.cash_flows_statement.persistence
+
+### 1.3.0 - 2026-04-30
+
+Change type: patch, backward compatible.
+
+- Added `RPT_SEQ` as the first data-model, DataTable, and acceptance value column for `ACCOUNTING_CASH_FLOWS_STATEMENT`, matching the HEIP ERD DDL.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.2.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Added a Python MSSQL acceptance verifier that reads the source XLSX and compares database row values.
+- Required numeric-sum comparison for `AVAILABLE_FUNDS`, `BUSINESS`, `INVESTMENT`, `FINANCING`, `REMITTANCE_SPREAD`, and `TOTAL`.
+- Added row count, ordered value, numeric sum, and `SEQ_RPT` final value acceptance gates.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.1.0 - 2026-04-23
+
+Change type: minor, backward compatible.
+
+- Required `CASH_FLOWS_KEY` to come from the SysSequenceService interface using legacy `GetsysKey("SEQ_RPT", count)` behavior.
+- Added a key-value quality gate for uppercase 12-character hexadecimal keys.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.0.1 - 2026-04-23
+
+Change type: patch, backward compatible.
+
+- Required `CashFlowsStatementDataModel` public constructor parameter names to match `ACCOUNTING_CASH_FLOWS_STATEMENT` column names exactly.
+- Added ordered column binding and a data model member-name quality gate to the machine-readable contract.
+- Bound the semantic details to `narratives/accounting-cash-flows-persistence.md`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Added the cash-flow report-specific persistence contract for `ACCOUNTING_CASH_FLOWS_STATEMENT`.
+- Captured DB column shape, fixed value mapping, `SEQ_RPT` key allocation, JSON artifact provider, and MSSQL bulk insert provider.
+- Bound the machine-readable YAML to `narratives/accounting-cash-flows-persistence.md`.
+
+## accounting.excel_normalization.preprocessor
+
+### 3.0.0 - 2026-04-23
+
+Change type: major, breaking contract document format.
+
+- Converted the YAML from human-readable rule sentences to a machine-oriented structure using ids, enum values, refs, command option objects, selectors, operators, and schema references.
+- Moved semantic explanations for context, command options, config selectors, invariants, and failure codes into `narratives/accounting-preprocessor.md`.
+- Added `bindings` so tooling can locate the Markdown explanation without treating natural language as contract data.
+
+### 2.0.0 - 2026-04-23
+
+Change type: major, breaking contract revision.
+
+- Replaced the v1 sheet-specific contract with a generic config-driven batch normalization contract.
+- Made `sourceHeaders` mandatory for detection and `headers` mandatory for the flattened output row.
+- Added batch result, manifest, validation report, schema references, matching rules, and expected failure classes.
+- Rejected dual v1 and v2 config support so every mapping follows one contract path.
+- Bumped normalized sheet manifest instances to `ipweb.accounting.normalized-sheet.v2` because `configId` became required traceability.
+- Brought the normalization schema artifacts into the versioned contract set:
+  `accounting-normalization-config.schema.json`,
+  `accounting-normalization-batch-result.schema.json`,
+  `accounting-normalized-sheet-manifest.schema.json`, and
+  `accounting-normalization-validation-report.schema.json`.
+
+### 1.0.0 - 2026-04-23
+
+Change type: initial contract baseline.
+
+- Established the initial `財2-1` normalized acceptance workbook contract.
+- Captured source immutability, single-sheet normalized workbook shape, header detection, stop rules, and validation gates.
+
+## Related Contract Governance Documents
+
+- `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
+- `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
+- `../accounting-cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting-tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting-balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting-web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting-web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting-related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting-related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `narratives/accounting-cash-flows.md` - 3.3.0, implemented, 2026-04-28.
+- `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
+- `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
+- `narratives/accounting-tuitions-fees-income.md` - 1.1.0, implemented, 2026-04-28.
+- `narratives/accounting-tuitions-fees-income-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-balance-sheet.md` - 1.2.0, implemented, 2026-04-28.
+- `narratives/accounting-balance-sheet-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-web-address.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-web-address-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-balance-of-payments.md` - 1.1.0, implemented, 2026-04-28.
+- `narratives/accounting-balance-of-payments-persistence.md` - 1.0.0, implemented, 2026-04-24.
+- `narratives/accounting-related-ratio.md` - 1.1.0, implemented, 2026-04-28.
+- `narratives/accounting-related-ratio-persistence.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
+- `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/qa-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.

@@ -1,0 +1,32 @@
+{
+  "stryker-config": {
+    "solution": "IPWeb.AccountingImport.slnx",
+    "project": "src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+    "test-projects": [
+      "tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj",
+      "tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj",
+      "tests/IPWeb.AccountingImport.IntegrationTests/IPWeb.AccountingImport.IntegrationTests.csproj"
+    ],
+    "mutate": [
+      "**/Accounting/CashFlowsValueParser.cs",
+      "**/Accounting/HeaderMapBuilder.cs",
+      "**/Infrastructure/Persistence/CashFlowsStatementDataTable.cs",
+      "**/Infrastructure/Persistence/SqlCashFlowsPersistence.cs"
+    ],
+    "mutation-level": "Standard",
+    "coverage-analysis": "perTest",
+    "concurrency": 2,
+    "thresholds": {
+      "high": 80,
+      "low": 80,
+      "break": 80
+    },
+    "reporters": [
+      "Progress",
+      "ClearText",
+      "Json",
+      "Html"
+    ],
+    "report-file-name": "cli-core-mutation-report"
+  }
+}

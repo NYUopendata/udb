@@ -1,0 +1,303 @@
+schema: ipweb.contract.v1
+id: accounting.cash_flows_statement.import
+kind: cli_import_contract
+display_key: accounting_cash_flows_statement_import
+metadata:
+  created_date: "2026-04-23"
+  version: "3.4.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingcash_flows_statementimport
+  changelog:
+    - version: "3.4.0"
+      date: "2026-04-29"
+      category: minor
+      change_set: direct_seed_stage_convergence_cash_flows
+      binding_ref: narratives/accounting-cash-flows.md#version-340
+    - version: "3.3.0"
+      date: "2026-04-28"
+      category: minor
+      change_set: infrastructure_seed_adapter_pipeline_added
+      binding_ref: narratives/accounting-cash-flows.md#version-330
+    - version: "3.2.0"
+      date: "2026-04-23"
+      category: patch
+      change_set: dry_run_target_conflict_guard
+      binding_ref: narratives/accounting-cash-flows.md#version-320
+    - version: "3.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: legacy_equivalence_corrections
+      binding_ref: narratives/accounting-cash-flows.md#version-310
+    - version: "3.0.0"
+      date: "2026-04-23"
+      category: breaking_behavior
+      change_set: persistence_target_adapter
+      binding_ref: narratives/accounting-cash-flows.md#version-300
+    - version: "2.0.0"
+      date: "2026-04-23"
+      category: breaking_format
+      change_set: structured_yaml_contract
+      binding_ref: narratives/accounting-cash-flows.md#version-200
+    - version: "1.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: optional_university_lookup
+      binding_ref: narratives/accounting-cash-flows.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: initial_dry_run_import
+      binding_ref: narratives/accounting-cash-flows.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-cash-flows.md
+  sections:
+    context: narratives/accounting-cash-flows.md#context-bindings
+    preprocessing: narratives/accounting-cash-flows.md#preprocessing-bindings
+    pipeline: narratives/accounting-cash-flows.md#pipeline-bindings
+    persistence: narratives/accounting-cash-flows.md#persistence-bindings
+    rules: narratives/accounting-cash-flows.md#rule-bindings
+    quality: narratives/accounting-cash-flows.md#quality-bindings
+context:
+  source:
+    code: finance_statement_2_1
+    sheet_label: 財2-1
+  legacy:
+    form_path: ImportExcel/OpenData/Financial/FrmAccountingCashFlowsStatement.cs
+  target:
+    table: ACCOUNTING_CASH_FLOWS_STATEMENT
+outcome:
+  kind: persistence_summary
+  target_ref: context.target.table
+  commit_mode: provider_selected
+  stdout_schema_ref: schemas/accounting-cash-flows-import-summary.schema.json
+command:
+  executable: ipweb-import
+  verbs:
+    - cash-flows
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+      value_ref: preprocess.outputs.normalized_workbook
+    sheet:
+      token: --sheet
+      required: true
+      value_type: worksheet_name
+      value_ref: context.source.sheet_label
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values:
+        - json
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values:
+        - json
+        - mssql
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+      schema_ref: schemas/accounting-cash-flows-persistence-artifact.schema.json
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values:
+        - legacy
+        - dapper
+      default: legacy
+preprocess:
+  contract_ref: accounting.excel_normalization.preprocessor
+  tool_id: accounting_normalization_preprocessor
+  script_path: src/cli/tools/normalize_accounting_excel.py
+  config_path: src/cli/config/accounting-normalization.headers.json
+  inputs:
+    source_workbook:
+      type: xlsx
+      mutation: forbidden
+  outputs:
+    batch_result:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalization-batch-result.schema.json
+      channel: stdout
+    normalized_workbook:
+      artifact_type: xlsx
+      cardinality: one_per_successful_mapping
+    manifest:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalized-sheet-manifest.schema.json
+    validation_report:
+      artifact_type: json
+      schema_ref: schemas/accounting-normalization-validation-report.schema.json
+  invariants:
+    - id: source_hash_unchanged
+      operator: equals
+      left_ref: source.sha256.before
+      right_ref: source.sha256.after
+    - id: data_rows_checksum_preserved
+      operator: equals
+      left_ref: source.data_rows.checksum
+      right_ref: normalized.data_rows.checksum
+    - id: configured_header_row_count
+      operator: equals
+      left_ref: normalized.header.row_count
+      right_value: 1
+    - id: metadata_sections_excluded
+      operator: not_contains
+      left_ref: normalized.rows
+      right_ref: preprocess.stop_markers
+    - id: column_count_mismatch_blocks_artifacts
+      operator: implies
+      left_ref: failures.ColumnCountMismatch
+      right_ref: artifacts.none_for_failed_mapping
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  adoption_scope: cash_flows_statement_import_only
+  direct_seed_stage:
+    mode: direct_stage_interfaces
+    reason: remove cash-flow adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
+    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+  shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  failure_policy:
+    executor_behavior: halt_on_first_failed_stage
+    skipped_stage_authority: seed_step_trace
+    cli_stage_trace_projection: succeeded_legacy_stages_only
+  seed_error_mapping:
+    validation_issue_source: accounting_validation_issue
+    unexpected_issue_code: UnexpectedImportError
+  test_scenarios:
+    - direct_seed_importer_has_no_adapter_stage_wrappers
+    - successful_import_preserves_public_stage_trace_order
+    - missing_required_business_header_halts_after_read_source
+  stages:
+    - id: read_source
+      implementation_stage: ReadSource
+    - id: validate
+      implementation_stage: Validate
+    - id: apply_business_rules
+      implementation_stage: ApplyBusinessRules
+    - id: shape_target
+      implementation_stage: ShapeTarget
+    - id: prepare_write
+      implementation_stage: PrepareWrite
+    - id: commit
+      implementation_stage: Commit
+    - id: project_result
+      implementation_stage: ProjectResult
+persistence:
+  port_contract_ref: accounting.report_persistence.port
+  report_contract_ref: accounting.cash_flows_statement.persistence
+  default_target: json
+  providers:
+    json:
+      output_required: true
+      artifact_schema_ref: schemas/accounting-cash-flows-persistence-artifact.schema.json
+      database_side_effects: false
+    mssql:
+      connection_string_key: Opendata
+      transaction_required: true
+      bulk_insert: true
+      key_allocator: SEQ_RPT
+      key_service_interface: ISysSequenceService
+      database_side_effects: true
+headers:
+  required:
+    - field: year
+      aliases: [年度, 學年度]
+    - field: university_id
+      aliases: [學校代碼, 學校統計處代碼]
+    - field: available_funds
+      aliases: [學校可用資金, 私立學校可用資金, 私立學校可用資金(單位:千元)]
+    - field: business
+      aliases: [業務活動之淨現金流入(出), 業務活動淨現金流入(出), 營運活動淨現金流入(出)]
+    - field: investment
+      aliases: [投資活動之淨現金流入(出), 投資活動淨現金流入(出)]
+    - field: financing
+      aliases: [融資活動之淨現金流入(出), 融資活動淨現金流入(出), 籌資活動淨現金流入(出)]
+    - field: remittance_spread
+      aliases: [匯率變動影響數]
+    - field: total
+      aliases: [合計, 小計]
+  optional:
+    - field: establishment_type
+      aliases: [設立別]
+    - field: school_category
+      aliases: [學校類別]
+    - field: university_name
+      aliases: [學校名稱]
+rules:
+  year_type:
+    resolver_order:
+      - file_name
+    fallback: N/A
+  data_source:
+    resolver: file_name
+    default: N/A
+  university_key:
+    default_mode: legacy
+    dry_run_mode: legacy
+    mssql_mode: legacy
+    optional_mode: dapper
+    connection_string_key: Opendata
+    unavailable_failure: UniversityLookupUnavailable
+    not_found_value: ""
+    query_contract:
+      source: SYS_B_UNIVERSITY
+      projection:
+        - UNIVERSITY_KEY
+        - UNIVERSITY_NAME
+      predicate:
+        function: right_pad
+        column: UNIVERSITY_ID
+        left_pad: "00"
+        width: 4
+      excluded_predicates:
+        - ACTIVE
+        - IS_OLD
+        - UNIVERSITY_STATE
+  amount_parsing:
+    supported_tokens:
+      - thousands_separator
+      - decimal_point
+      - leading_sign
+      - parentheses_negative
+write_plan:
+  fixed_values:
+    cash_flows_serial_key: 1
+    have_data: "Y"
+    active: "N"
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+quality_gates:
+  po_review: passed
+  system_architecture_review: passed
+  qa_planner_review: passed
+  implementation_review_rounds: 3

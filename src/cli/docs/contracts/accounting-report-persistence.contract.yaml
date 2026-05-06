@@ -1,0 +1,65 @@
+schema: ipweb.contract.v1
+id: accounting.report_persistence.port
+kind: persistence_port_contract
+display_key: accounting_report_persistence_port
+metadata:
+  created_date: "2026-04-23"
+  version: "1.1.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#accountingreport_persistenceport
+  changelog:
+    - version: "1.1.0"
+      date: "2026-04-23"
+      category: minor
+      change_set: legacy_sys_sequence_service_binding
+      binding_ref: narratives/accounting-report-persistence.md#version-110
+    - version: "1.0.0"
+      date: "2026-04-23"
+      category: initial
+      change_set: provider_transaction_bulk_port
+      binding_ref: narratives/accounting-report-persistence.md#version-100
+bindings:
+  narrative_ref: narratives/accounting-report-persistence.md
+  sections:
+    context: narratives/accounting-report-persistence.md#context-bindings
+    port: narratives/accounting-report-persistence.md#port-bindings
+    provider: narratives/accounting-report-persistence.md#provider-bindings
+port:
+  interface_id: accounting.cash_flows.persistence_port
+  input_ref: accounting.cash_flows.write_plan
+  request_ref: accounting.cash_flows.import_request
+  output_ref: accounting.cash_flows.persistence_result
+providers:
+  allowed_values:
+    - json
+    - mssql
+capabilities:
+  transaction:
+    provider: mssql
+    required: true
+  bulk_insert:
+    provider: mssql
+    required: true
+  artifact_write:
+    provider: json
+    required: true
+key_allocation:
+  provider: mssql
+  allocator_id: SEQ_RPT
+  replaceable: true
+  service:
+    interface: ISysSequenceService
+    method: GetsysKey
+    source_table: SYS_SEQ
+    id_column: ID
+    value_column: NOW_VALUE
+  value_format:
+    radix: 16
+    casing: upper
+    width: 12
+    pad_char: "0"
+failure_classes:
+  expected:
+    - MissingOutputPath
+    - PersistenceUnavailable

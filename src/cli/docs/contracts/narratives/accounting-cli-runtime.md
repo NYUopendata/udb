@@ -1,0 +1,69 @@
+# Contract Narrative: Accounting CLI Runtime Environment
+
+Document metadata:
+- Version: 1.2.1
+- Status: implemented
+- Last updated: 2026-04-29
+- Changelog:
+  - 1.2.1 / 2026-04-29: Removed remaining local legacy pipeline residue from analyzer compatibility checks, Seed wrapper naming, and transition-only constructor tests.
+  - 1.2.0 / 2026-04-29: Started direct Seed-stage convergence by removing the local `IStage` contract and rebinding analyzer stage execution rules to `[Stage]`.
+  - 1.1.0 / 2026-04-27: Added `Infrastructure.Seed.DataPipeline` adapter-mode adoption for accounting import orchestration.
+  - 1.0.0 / 2026-04-24: Established semantic bindings for CLI environment profiles, named connection resolution, target policy, and readiness gates.
+
+## Version 1.2.1
+
+The direct Seed-stage convergence cleanup removed the remaining local legacy pipeline residue from active source and tests. `IPAC013` no longer recognizes the deleted `IPWeb.AccountingImport.Contracts.Pipeline.IStage` interface and no longer grants a broad exception to arbitrary `Executor` or `PipelineExecutor` type names. The only direct `[Stage].Execute()` bridge remains a class implementing an `Infrastructure.Seed.DataPipeline` stage interface.
+
+Transition-only constructor tests that checked the deleted local `TrackedPipelineExecutor` type name were replaced by an architecture boundary test that positively verifies every public accounting importer delegates to its report-specific Seed pipeline. Seed adapter wrappers now describe the wrapped report class as stage behavior instead of legacy stage.
+
+## Version 1.2.0
+
+All active accounting importers have Seed DataPipeline definitions. The local `TrackedPipelineExecutor` and transition boundary test were removed after the final importer migrated. Direct Seed-stage convergence has now started by deleting the local `IPWeb.AccountingImport.Contracts.Pipeline.IStage` contract.
+
+Report stage behavior classes remain `[Stage]`-attributed, sealed classes with one public `Execute` method, but they no longer implement a repository-local stage interface. Analyzer policy now identifies protected stage execution through `[Stage]`, not through `IStage<TInput,TOutput>`. Ordinary direct calls to stage `Execute` remain blocked by `IPAC013`; Seed DataPipeline adapter stages remain the only approved bridge.
+
+## Version 1.1.0
+
+The accounting CLI runtime now recognizes `Infrastructure.Seed.DataPipeline` from `kernal` version 3.2.0 as the target bottom-layer pipeline foundation. Adoption starts in adapter mode: a report can keep its existing stage behavior while Seed owns stage ordering, halt-on-failure execution, and internal step status.
+
+The dependency is the `Infrastructure.Seed` package at version 3.2.0. This repository resolves it from `src/cli/packages` unless a future approved package feed replaces the repository-local package source.
+
+## Version 1.0.0
+`accounting-cli-runtime.contract.yaml` defines the shared runtime profile used by all accounting import commands. The YAML stores profile ids, file order, alias keys, target policy, secret placement, and readiness references only. Human-readable interpretation lives in this narrative.
+
+## Context Bindings
+- `ImportExcel/App.config` and `ImportExcel/Infrastructure/OpendataContext.cs` are the legacy references for `appSettings -> connectionStrings` resolution.
+- All accounting CLI commands share one runtime configuration path instead of each command inventing its own connection loading rule.
+- `Opendata` remains the logical connection name consumed by QueryService and MSSQL persistence.
+
+## Profile Bindings
+- `Debug` is the default runtime profile when no explicit environment override is supplied.
+- `Debug` is a non-writing profile. It allows JSON output only and rejects explicit database-write targets.
+- `Test` is the docker-backed integration profile. It allows JSON and MSSQL targets.
+- `Production` is the real-import profile. It allows JSON and MSSQL targets, but its live connection string must come from a local override or process environment selection.
+
+## Resolution Bindings
+- Environment selection follows this precedence: `IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT`, then `DOTNET_ENVIRONMENT`, then `appsettings.local.json:EnvironmentName`, then `appsettings.json:EnvironmentName`.
+- Settings files are loaded in this order: base file, environment file, local file, then environment-local file.
+- `AppSettings:opendata` maps the logical `Opendata` connection to a named connection string, matching ImportExcel semantics.
+- A direct `ConnectionStrings:Opendata` entry remains a backward-compatible fallback.
+- When both direct and alias-based values exist, the newest loaded alias path wins if its binding is at least as new as the direct connection value.
+
+## Secret Bindings
+- Tracked profile files declare profile shape and alias names only; they do not carry live production credentials.
+- Local override files are the only repository-side place where live connection strings may be materialized.
+- `docker/accounting-import-mssql/write-cli-appsettings-local.sh` writes a local override that selects the `Test` profile and fills the test aliases.
+
+## Pipeline Bindings
+- Seed stage roles are the canonical runtime vocabulary: `ReadSource`, `Validate`, `ApplyBusinessRules`, `ShapeTarget`, `PrepareWrite`, `Commit`, and `ProjectResult`.
+- Adapter-mode importers may bridge report stage behavior only from classes that implement Seed DataPipeline stage interfaces. General direct calls to `[Stage]` behavior `Execute` remain blocked by `IPAC013`.
+- Arbitrary executor type names do not bypass `IPAC013`; the allow-list is semantic and bound to Seed DataPipeline stage interfaces.
+- Local `IStage<TInput,TOutput>` is no longer part of the runtime contract.
+- The public CLI outcome remains the compatibility surface. Seed step traces are the internal execution-status authority; CLI `StageTrace` remains the existing successful-stage count projection until all commands are migrated.
+- Legacy pipeline removal is gated by `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+
+## Readiness Bindings
+- `Test` readiness depends on the docker bootstrap contract and requires `SYS_SEQ`, `SYS_B_UNIVERSITY`, and `ACCOUNTING_CASH_FLOWS_STATEMENT` to be queryable.
+- `SEQ_RPT` must exist in `SYS_SEQ` because all migrated accounting report writers allocate report keys through that sequence.
+- The legacy university lookup SQL remains the readiness probe for read-side equivalence.
+- `Production` readiness is not inferred from the tracked profile files. It requires an actually reachable database plus the same queryable objects as `Test`.

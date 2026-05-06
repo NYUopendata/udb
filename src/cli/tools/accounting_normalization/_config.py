@@ -1,0 +1,105 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from ._models import NormalizationRule
+from ._text import normalize_header
+
+
+KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear"}
+
+
+def load_config(path: Path) -> list[NormalizationRule]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("schema") != "ipweb.accounting.normalization-config.v1":
+        raise ValueError("unsupported normalization config schema")
+
+    mappings = payload.get("mappings")
+    if not isinstance(mappings, list) or not mappings:
+        raise ValueError("normalization config requires non-empty mappings")
+
+    rules: list[NormalizationRule] = []
+    for index, mapping in enumerate(mappings):
+        config_id = str(mapping.get("id") or "").strip()
+        file_name_pattern = str(mapping.get("fileNamePattern") or "").strip()
+        sheet_name = str(mapping.get("sheetName") or "")
+        source_headers = mapping.get("sourceHeaders")
+        headers = mapping.get("headers")
+        stop_before = mapping.get("stopBefore", ["統計說明", "備註", "資料來源"])
+
+        if not config_id:
+            raise ValueError(f"mapping[{index}] requires id")
+        if not file_name_pattern:
+            raise ValueError(f"mapping[{index}] requires fileNamePattern")
+        if not sheet_name.strip():
+            raise ValueError(f"mapping[{index}] requires sheetName")
+        if not isinstance(source_headers, list) or not source_headers:
+            raise ValueError(f"mapping[{index}] requires non-empty sourceHeaders")
+        if not all(is_valid_header_row(row) for row in source_headers):
+            raise ValueError(f"mapping[{index}] sourceHeaders must be non-empty string arrays")
+        if not isinstance(headers, list) or not headers or not all(isinstance(header, str) and header.strip() for header in headers):
+            raise ValueError(f"mapping[{index}] requires non-empty string headers")
+        if not isinstance(stop_before, list) or not all(isinstance(value, str) and value.strip() for value in stop_before):
+            raise ValueError(f"mapping[{index}] stopBefore must be string array")
+
+        target = mapping.get("target") or {}
+        year_type = str(target.get("yearType") or "N/A").strip()
+        data_source = str(target.get("dataSource") or "N/A").strip()
+        raw_year = target.get("year")
+        year = int(raw_year) if raw_year is not None else None
+        output = mapping.get("output") or {}
+        if not isinstance(output, dict):
+            raise ValueError(f"mapping[{index}] output must be object")
+        data_row_policy = mapping.get("dataRowPolicy") or {}
+        if not isinstance(data_row_policy, dict):
+            raise ValueError(f"mapping[{index}] dataRowPolicy must be object")
+
+        file_name_prefix = str(output.get("fileNamePrefix") or default_file_name_prefix(year_type, data_source)).strip()
+        report_name = str(output.get("reportName") or target.get("titleZh") or sheet_name or config_id).strip()
+        allowed_data_row_transforms = data_row_policy.get("allowedTransforms", [])
+
+        if not report_name:
+            raise ValueError(f"mapping[{index}] output.reportName must be non-empty")
+        if not isinstance(allowed_data_row_transforms, list) or not all(
+            isinstance(value, str) and value.strip() for value in allowed_data_row_transforms
+        ):
+            raise ValueError(f"mapping[{index}] dataRowPolicy.allowedTransforms must be string array")
+        unknown_transforms = sorted(set(allowed_data_row_transforms) - KNOWN_DATA_ROW_TRANSFORMS)
+        if unknown_transforms:
+            raise ValueError(f"mapping[{index}] dataRowPolicy.allowedTransforms contains unsupported transforms: {unknown_transforms}")
+
+        re.compile(file_name_pattern)
+        rules.append(
+            NormalizationRule(
+                config_id,
+                file_name_pattern,
+                sheet_name,
+                [[normalize_header(header) for header in row] for row in source_headers],
+                [normalize_header(header) for header in headers],
+                [value.strip() for value in stop_before],
+                file_name_prefix,
+                report_name,
+                [value.strip() for value in allowed_data_row_transforms],
+                year_type,
+                data_source,
+                year,
+            )
+        )
+
+    return rules
+
+
+def find_matching_rules(config: list[NormalizationRule], source_file_name: str) -> list[NormalizationRule]:
+    return [rule for rule in config if re.search(rule.file_name_pattern, source_file_name)]
+
+
+def is_valid_header_row(row: object) -> bool:
+    return isinstance(row, list) and bool(row) and all(isinstance(header, str) and header.strip() for header in row)
+
+
+def default_file_name_prefix(year_type: str, data_source: str) -> str:
+    year_type_prefix = {"SY": "私立學校", "FY": "公立學校"}.get(year_type, "")
+    data_source_prefix = {"ACCOUNTING": "會計處"}.get(data_source, "")
+    return "-".join(part for part in [year_type_prefix, data_source_prefix] if part)
