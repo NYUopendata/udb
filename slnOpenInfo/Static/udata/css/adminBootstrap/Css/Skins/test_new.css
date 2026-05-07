@@ -52,9 +52,9 @@
 
 /*左欄各超連結文字間距*/
 .sidebar-menu > li > a {
-    padding: 6px 3px 3px 15px;
+    padding: 2px 3px 2px 15px;
 }
 
 .treeview-menu > li > a {
-    padding: 3.7px 5px 5px 15px;
+    padding: 4px 5px 3px 15px;
 }
