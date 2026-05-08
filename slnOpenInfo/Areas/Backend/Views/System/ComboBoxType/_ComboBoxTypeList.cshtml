@@ -14,7 +14,7 @@
 }
 @section bodyContent
 {
-    <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+    <table class="table table-striped table-bordered table-hover align-middle dataTable no-footer dtr-inline">
         <tr>
             <th>
                 @Html.DisplayNameFor(model => model.Entity.DATA_TYPE)
@@ -29,7 +29,7 @@
                 @Html.DisplayNameFor(model => model.Entity.DATA_LENGTH)
             </th>
             <th>
-                <div class="pull-right">
+                <div class="float-end">
                     @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span>", "AddNew", "AddNew", Model.ControllerName
                    , routeValues: new FormDataRequest { PageSize = Model.PageSize, PageNumber = Model.PageNumber }
                    , htmlAttributes: new { @class = "btn btn-primary" })
@@ -55,14 +55,14 @@
 
 
                 <td>
-                    <div class="pull-right">
+                    <div class="float-end">
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span>", "Edit", "Edit", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.DATA_TYPE, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-default" })
+                       , htmlAttributes: new { @class = "btn btn-outline-secondary" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-search'></span>", "Details", "Details", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.DATA_TYPE, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-default" })
+                       , htmlAttributes: new { @class = "btn btn-outline-secondary" })
                         &nbsp;
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.DATA_TYPE, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
