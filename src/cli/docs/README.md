@@ -4,14 +4,14 @@ Document metadata:
 - Version: 1.0.0
 - Status: active
 - Last updated: 2026-04-30
-- Owner: Accounting CLI migration
+- Owner: CLI migration documentation
 - Scope: `src/cli/docs`
 - Changelog:
   - 1.0.0 / 2026-04-30: Established the folder-level entry point, routing rules, and reading order for CLI documentation.
 
 ## Purpose
 
-This folder contains the contract, migration, acceptance, and review evidence for the accounting CLI import work.
+This folder contains the contract, migration, acceptance, and review evidence for CLI import migration work.
 
 Use this index before reading individual report folders. It defines where each type of document belongs and prevents new files from being placed in the wrong folder.
 
@@ -23,6 +23,7 @@ Use this index before reading individual report folders. It defines where each t
 | `accounting-normalization/` | Excel split/transpose SOP, migration checklist, reverse analysis, QA plan, and handoff. | Normalization workflow source of truth. |
 | `accounting-cli-runtime/` | Cross-report CLI runtime, Infrastructure.Seed migration, review gates, acceptance, worklog, and handoff. | Runtime and pipeline migration source of truth. |
 | `accounting-*` report folders | Report-specific test plans, migration reviews, acceptance reports, and handoff notes. | Report-specific behavior evidence. |
+| `student-report-migration/` | Student-series migration kickoff, inventory, worklog, and handoff. | Student migration planning and handoff record. |
 | `qa-retrospectives/` | Post-incident findings and root-cause notes that apply across reports. | QA learning record. |
 | `handoff-to-kernal/` | Historical primitive-model handoff material for the separate kernal project. | Transition archive; do not add new CLI work here. |
 
@@ -36,7 +37,9 @@ Use this index before reading individual report folders. It defines where each t
    - Read when CLI runtime, Infrastructure.Seed, direct stage convergence, review gates, or cross-report acceptance is in scope.
 4. The relevant report folder.
    - Read its `test-plan.md`, `migration-contract-review.md`, and `acceptance-report.md` before changing report behavior.
-5. `qa-retrospectives/`
+5. `student-report-migration/`
+   - Read when student-series report migration, inventory, first-slice selection, or handoff is in scope.
+6. `qa-retrospectives/`
    - Read when a defect resembles a previous root-cause finding.
 
 ## Document Placement Rules
@@ -48,6 +51,7 @@ Use this index before reading individual report folders. It defines where each t
 - Workbook normalization process, checklist, and transpose SOP belong in `accounting-normalization/`.
 - Runtime, pipeline, Seed migration, and cross-report review gates belong in `accounting-cli-runtime/`.
 - Report-specific test plans, reviews, acceptance evidence, and handoffs belong in that report's `accounting-*` folder.
+- Student-series migration planning and first-slice handoff belong in `student-report-migration/` until report-specific student folders are established.
 - Cross-report defect analysis belongs in `qa-retrospectives/`.
 - New primitive-model governance material belongs in the kernal project, not under `handoff-to-kernal/`.
 
