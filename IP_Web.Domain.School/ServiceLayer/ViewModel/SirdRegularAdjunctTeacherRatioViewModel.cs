@@ -41,19 +41,19 @@ namespace IP_Web.Domain.School.ServiceLayer.ViewModel
 		public string HEIP_SYSTEM_NAME { get; set; }
 				
 
-		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[DisplayFormat(DataFormatString = "{0:#,0}")]
 		[Display(Name = "專任教師授課數	-必修")]
 		public int Full_Teacher_Required { get; set; }
 
-		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[DisplayFormat(DataFormatString = "{0:#,0}")]
 		[Display(Name = "專任教師授課數	-選修")]
 		public int Full_Teacher_Elective { get; set; }
 
-		[DisplayFormat(DataFormatString = "{0:0,0}")]
+		[DisplayFormat(DataFormatString = "{0:#,0}")]
 		[Display(Name = "兼任教師授課數	-必修")]
 		public int Part_Teacher_Required { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0:0,0}")]
+        [DisplayFormat(DataFormatString = "{0:#,0}")]
         [Display(Name = "兼任教師授課數	-選修")]
         public int Part_Teacher_Elective { get; set; }
 

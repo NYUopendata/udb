@@ -1,0 +1,6 @@
+<Project>
+  <!-- 讓 dotnet CLI 在不需安裝 Visual Studio 的情況下編譯 .NET Framework 4.8 專案 -->
+  <ItemGroup Condition="'$(TargetFrameworkVersion)' != ''">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
