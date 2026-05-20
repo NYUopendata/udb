@@ -58,3 +58,21 @@
 .treeview-menu > li > a {
     padding: 4px 5px 3px 15px;
 }
+
+/* bootstrap-select 下拉按鈕框線 */
+.bootstrap-select .dropdown-toggle {
+    border: 1px solid #ced4da !important;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+/* hover 效果 */
+.bootstrap-select .dropdown-toggle:hover {
+    border-color: #86b7fe !important;
+}
+
+/* focus 效果 */
+.bootstrap-select .dropdown-toggle:focus {
+    border-color: #86b7fe !important;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
