@@ -1,4 +1,4 @@
-@{
+ï»¿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
 @using IP_Web.Domain.Report.WebExtension.Interface;
@@ -17,28 +17,28 @@
 {
     <div class="form-horizontal">
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end" for="ddlYearList">¾Ç¦~«×¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlYearList">å­¸å¹´åº¦ï¼š</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "½Ğ¿ï¾Ü" })
+                @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "è«‹é¸æ“‡" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end" for="ddlBuildTypeList">³]¥ß§O¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlBuildTypeList">è¨­ç«‹åˆ¥ï¼š</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "½Ğ¿ï¾Ü" })
+                @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "è«‹é¸æ“‡" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end" for="ddlUniversityType">¾Ç®ÕÃş§O¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlUniversityType">å­¸æ ¡é¡åˆ¥ï¼š</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "½Ğ¿ï¾Ü" })
+                @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "è«‹é¸æ“‡" })
             </div>
         </div>
         <hr />
         <div class="row mb-3" id="replacetargetComboBox">
-            <label class="col-sm-2 col-form-label text-sm-end" for="ddluniversityList">¾Ç®Õ¦WºÙ¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddluniversityList">å­¸æ ¡åç¨±ï¼š</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new
                 {
@@ -47,29 +47,29 @@
                     @data_selected_text_format = "count>3",
                     @data_live_search = "true",
                     @data_actions_box = "true",
-                    @title = "½Ğ¿ï¾Ü"
+                    @title = "è«‹é¸æ“‡"
                 })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end" for="DepartmentName">¨t©Ò¦WºÙ¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="DepartmentName">ç³»æ‰€åç¨±ï¼š</label>
             <div class="col-sm-4">
                 <input class="form-control text-box single-line" id="DepartmentName" type="text" value="" />
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end" for="ddlEduSystem">¾Ç¨î¯Z§O(¤é¶¡)¡G</label>
+            <label class="col-sm-2 col-form-label text-sm-end" for="ddlEduSystem">å­¸åˆ¶ç­åˆ¥(æ—¥é–“)ï¼š</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "½Ğ¿ï¾Ü" })
+                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "è«‹é¸æ“‡" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
             <div class="col-sm-10 offset-sm-2">
                 <div class="submit">
-                    <div class="btn btn-primary" id="QueryData" title="¬d¸ß" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                    <div class="btn btn-primary" id="QueryData" title="æŸ¥è©¢" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
                 </div>
             </div>
         </div>
@@ -87,11 +87,11 @@
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
         if ($.fn && $.fn.selectpicker) {
-            $('.selectpicker').selectpicker({ selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï", noneResultsText: "¬dµL¦¹µ²ªG" });
+            $('.selectpicker').selectpicker({ selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸", noneResultsText: "æŸ¥ç„¡æ­¤çµæœ" });
             if ($('#ddluniversityList').length) {
                 $('#ddluniversityList').selectpicker({
-                    selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï",
-                    countSelectedText: function (num) { return "{0} ¶¡¾Ç®Õ"; }
+                    selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸",
+                    countSelectedText: function (num) { return "{0} é–“å­¸æ ¡"; }
                 });
             }
         }
@@ -109,15 +109,15 @@
                 },
             traditional: true,
             async: true,
-            success: function (htmlVal) {//°õ¦æ¦¨¥\ªº¸Ü
-                //¸m´«<div >¸Ìªº¤å¦r
+            success: function (htmlVal) {//åŸ·è¡ŒæˆåŠŸçš„è©±
+                //ç½®æ›<div >è£¡çš„æ–‡å­—
                 $('#replacetargetComboBox').html(htmlVal);
                 if ($.fn && $.fn.selectpicker) {
-                    $('.selectpicker').selectpicker({ selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï", noneResultsText: "¬dµL¦¹µ²ªG" });
+                    $('.selectpicker').selectpicker({ selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸", noneResultsText: "æŸ¥ç„¡æ­¤çµæœ" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
-                            selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï",
-                            countSelectedText: function (num) { return "{0} ¶¡¾Ç®Õ"; }
+                            selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸",
+                            countSelectedText: function (num) { return "{0} é–“å­¸æ ¡"; }
                         });
                     }
                     $('.selectpicker').selectpicker('refresh');
@@ -138,15 +138,15 @@
                 },
             traditional: true,
             async: true,
-            success: function (htmlVal) {//°õ¦æ¦¨¥\ªº¸Ü
-                //¸m´«<div >¸Ìªº¤å¦r
+            success: function (htmlVal) {//åŸ·è¡ŒæˆåŠŸçš„è©±
+                //ç½®æ›<div >è£¡çš„æ–‡å­—
                 $('#replacetargetComboBox').html(htmlVal);
                 if ($.fn && $.fn.selectpicker) {
-                    $('.selectpicker').selectpicker({ selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï", noneResultsText: "¬dµL¦¹µ²ªG" });
+                    $('.selectpicker').selectpicker({ selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸", noneResultsText: "æŸ¥ç„¡æ­¤çµæœ" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
-                            selectAllText: "¥ş¿ï", deselectAllText: "¨ú®ø¥ş¿ï",
-                            countSelectedText: function (num) { return "{0} ¶¡¾Ç®Õ"; }
+                            selectAllText: "å…¨é¸", deselectAllText: "å–æ¶ˆå…¨é¸",
+                            countSelectedText: function (num) { return "{0} é–“å­¸æ ¡"; }
                         });
                     }
                     $('.selectpicker').selectpicker('refresh');
