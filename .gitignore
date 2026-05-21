@@ -285,6 +285,7 @@ src/cli/src/IPWeb.AccountingImport.Cli/appsettings.local.json
 src/cli/src/IPWeb.AccountingImport.Cli/appsettings.debug.local.json
 src/cli/src/IPWeb.AccountingImport.Cli/appsettings.test.local.json
 src/cli/src/IPWeb.AccountingImport.Cli/appsettings.production.local.json
+src/cli/.local/
 
 # Local dev secrets (never commit)
 docker/dbpatch/.env

@@ -29,7 +29,7 @@ Document metadata:
 
 選擇理由：
 
-- 三張表冊已在 `src/cli/docs/accounting-normalization/migration-checklist.yaml` 標記完成 CLI migration。
+- 三張表冊已在 `src/cli/docs/shared-workbook-normalization/migration-checklist.yaml` 標記完成 CLI migration。
 - `migration-options.md` 已指定財 2-1、財 2-2、財 2-3 作為 2025-12-06 重複匯入根因驗證的第一批。
 - 三張表冊的初始 business key 可先共用同一組欄位。
 
@@ -118,5 +118,5 @@ post-commit lifecycle projection
 - `Docs/Architecture/OpenDataReleaseLifecycle/migration-options.md`
 - `Docs/Architecture/OpenDataReleaseLifecycle/schema-design.md`
 - `Docs/Architecture/OpenDataReleaseLifecycle/state-model.md`
-- `src/cli/docs/accounting-normalization/migration-sop.md`
-- `src/cli/docs/accounting-normalization/migration-checklist.yaml`
+- `src/cli/docs/shared-workbook-normalization/migration-sop.md`
+- `src/cli/docs/shared-workbook-normalization/migration-checklist.yaml`

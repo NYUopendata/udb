@@ -2,35 +2,20 @@
 
 Document metadata:
 - Version: 0.1.0
-- Status: kickoff
-- Last updated: 2026-05-19
+- Status: active
+- Last updated: 2026-05-21
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
-  - 0.1.0 / 2026-05-19: Recorded the separate branch/worktree handoff for student report migration.
+  - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
 
 ## Current State
 
-student migration 已從乾淨的 `github1/master` 建立獨立工作樹。
+Student migration 已從乾淨的 `github1/master` 建立獨立工作樹，但尚未正式選定或完成第一張 student CLI slice。
 
-目前只完成 kickoff 文件與第一輪 inventory，尚未修改 CLI 程式碼、contract YAML、測試或既有 `ImportExcel` 行為。
-
-## Worktree
-
-使用此工作目錄繼續 student 線：
-
-```bash
-cd /home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration
-git status --short --branch
-```
-
-預期分支：
-
-```text
-migration/student-report-migration...github1/master
-```
+校17 teacher teaching ratio 是 school / 課程網報表，已移至 `../../school/report-migration/`。
 
 ## Initial Evidence
 
@@ -42,7 +27,7 @@ migration/student-report-migration...github1/master
 
 ## Gate
 
-student 表冊進入 CLI migration 前，至少需要完成：
+Student 表冊進入 CLI migration 前，至少需要完成：
 - legacy form pipeline 反查。
 - 目標資料表與 business key 確認。
 - source workbook 樣本確認。
@@ -59,8 +44,3 @@ student 表冊進入 CLI migration 前，至少需要完成：
 - `StudbStudentStatistics`：已有 command / report 類別，適合反查是否存在清楚的 application boundary。
 - Internship 兩張：範圍較小，但要先確認資料表與匯入規則是否足夠單純。
 
-尚未正式選定第一張表冊；下一步應先建立 checklist，再由 checklist 決定 slice。
-
-## Do Not Mix
-
-不要把 accounting branch 的未提交檔案搬進此 worktree。若需要重用 accounting CLI runtime pattern，應以文件或已合併的 `github1/master` 內容為準，必要時再明確 cherry-pick 或重建。

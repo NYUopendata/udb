@@ -1,10 +1,15 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.51.2
+- Version: 1.54.1
 - Status: implemented
-- Last updated: 2026-04-30
+- Last updated: 2026-05-21
 - Changelog:
+  - 1.54.1 / 2026-05-21: Bound school17 shared bootstrap seed to the `UNI-` university key prefix after renderer-based MSSQL acceptance rerun.
+  - 1.54.0 / 2026-05-21: Implemented the shared MSSQL acceptance DB bootstrap renderer and standardized generated bootstrap artifacts.
+  - 1.53.0 / 2026-05-20: Added shared acceptance DB bootstrap contract and school17 acceptance DB dependency inventory bindings from the pilot findings.
+  - 1.52.1 / 2026-05-20: Synced 校17 teacher-teaching-ratio import contract options with CLI behavior and bound additional quality guards required by the shared SOP.
+  - 1.52.0 / 2026-05-20: Added 校17 school teacher-teaching-ratio import and dual-table persistence contracts.
   - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
@@ -66,6 +71,77 @@ Contract YAML changelog entries are structured as version, date, category,
 change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
+## shared.acceptance_db.bootstrap
+
+### 1.1.1 - 2026-05-21
+
+Change type: patch, slice override support.
+
+- Added renderer support for `acceptance_db.university_key_prefix`, defaulting to `UT-` while allowing school17 to bind `UNI-`.
+
+### 1.1.0 - 2026-05-21
+
+Change type: minor, implemented tooling.
+
+- Implemented `src/cli/tools/bootstrap_acceptance_db.py` as the shared MSSQL acceptance DB bootstrap renderer.
+- Added the shared `src/cli/tools/acceptance_db/university_seed.py` module so the accounting first-adopter wrapper and shared renderer use the same deterministic `學校清單` seed parser.
+- Standardized generated artifacts: create-database SQL, shared reference schema SQL, slice target schema SQL, reference seed SQL, reset SQL, bootstrap verify SQL, optional local connection override, and `bootstrap-summary.json`.
+- Required SHA-256 provenance for contracts, ERD sources, source workbooks, and generated non-secret outputs in the renderer summary; local connection override hashes are redacted because those files contain credentials.
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added shared acceptance DB bootstrap governance for cross-report MSSQL acceptance.
+- Declared shared baseline reference tables, including `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, `SSYS_COMBOBOX_LIST`, `OPENDATA_B_SBRD_UNIVERSITY_MTL`, and `SYS_SYSTEM_DET`.
+- Bound slice dependency inventory, bootstrap verification, planned tooling design, and evidence tier definitions.
+- Bound semantic details to `narratives/shared-acceptance-db-bootstrap.md`.
+
+## school.teacher_teaching_ratio.import
+
+### 1.3.0 - 2026-05-21
+
+Change type: patch, acceptance DB seed binding.
+
+- Added `acceptance_db.university_key_prefix: UNI-` for school17 so generated `SYS_B_UNIVERSITY` seed matches the accepted school17 source replay artifact.
+- Recorded the shared bootstrap renderer rerun against container DB `IPWEB_SCHOOL17_ACCEPTANCE_IT`, with `146 / 146` primary rows, `584 / 584` detail rows, matched numeric sums, and no verifier mismatches.
+
+### 1.2.0 - 2026-05-20
+
+Change type: minor, documentation/acceptance governance.
+
+- Added acceptance DB dependency inventory bindings for the school17 pilot.
+- Recorded `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, and the two SIRD target tables as actual current call-site dependencies.
+- Recorded `SYS_SEQ`, `OPENDATA_B_SBRD_UNIVERSITY_MTL`, and `SYS_SYSTEM_DET` as shared baseline readiness dependencies that are not used by the current school17 call-site.
+- Bound evidence tier wording to distinguish source-copy replay parity from mounted-source direct comparison.
+
+### 1.1.0 - 2026-05-20
+
+Change type: minor, backward compatible.
+
+- Added optional `--university-lookup legacy|dapper` to the machine-readable command contract.
+- Bound structured-failure command guards for invalid lookup mode and dry-run plus MSSQL target conflict.
+- Bound JSON artifact provider, dual-table SQL commit, and dual-table fail-stop quality guards to the contract narrative.
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added the 校17 CLI import contract for `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO` and `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION`.
+- Bound ImportExcel reverse-analysis evidence from `FrmStatTeacherTeachingRatio`, `CreateTeacherTeachingRatioCommand`, and `BatchInsertTeacherTeachingRatioCommand`.
+- Bound accepted source shapes for both legacy single-row headers and 156 course-network multi-row header blocks.
+- Bound semantic details to `narratives/school-teacher-teaching-ratio.md`.
+
+## school.teacher_teaching_ratio.persistence
+
+### 1.0.0 - 2026-05-20
+
+Change type: initial contract baseline.
+
+- Added dual-table persistence contract for 校17.
+- Captured ERD-backed column order and the `trx_user` name-mapping correction required by CLI SqlBulkCopy.
+- Bound semantic details to `narratives/school-teacher-teaching-ratio-persistence.md`.
+
 ## accounting.cli_runtime.environment
 
 ### 1.2.0 - 2026-04-29
@@ -83,7 +159,7 @@ Change type: minor, backward compatible.
 
 - Added `Infrastructure.Seed.DataPipeline` 3.2.0 as the shared pipeline runtime foundation for accounting import orchestration.
 - Bound adapter-first adoption, narrow `IPAC013` adapter exception scope, public CLI trace compatibility, and legacy pipeline/test removal gates.
-- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+- Bound semantic details to `narratives/accounting-cli-runtime.md` and `../shared-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ### 1.0.0 - 2026-04-24
 
@@ -730,38 +806,38 @@ Change type: initial contract baseline.
 
 ## Related Contract Governance Documents
 
-- `../accounting-cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
-- `../accounting-cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
-- `../accounting-cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
-- `../accounting-web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
-- `../accounting-web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
-- `../accounting-related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
-- `../accounting-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/prd.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/test-plan.md` - 1.5.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/preprocessor-qa-plan.md` - 2.0.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/implementation-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/persistence-contract-review.md` - 1.2.0, implemented, 2026-04-23.
+- `../accounting/cash-flows/persistence-acceptance-report.md` - 1.4.0, implemented, 2026-04-28.
+- `../accounting/cash-flows/quality-assurance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/tuitions-fees-income/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/tuitions-fees-income/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/tuitions-fees-income/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting/balance-sheet/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/balance-sheet/test-plan.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/balance-sheet/acceptance-report.md` - 1.2.0, implemented, 2026-04-28.
+- `../accounting/web-address/migration-contract-review.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/web-address/test-plan.md` - 1.1.0, implemented, 2026-04-23.
+- `../accounting/web-address/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/balance-of-payments/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/balance-of-payments/test-plan.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/balance-of-payments/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../accounting/related-ratio/migration-contract-review.md` - 1.1.0, implemented, 2026-04-24.
+- `../accounting/related-ratio/test-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../accounting/related-ratio/acceptance-report.md` - 1.1.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-related-ratio-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-related-ratio-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-of-payments-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-of-payments-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-sheet-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-balance-sheet-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-tuitions-fees-income-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-tuitions-fees-income-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-cash-flows-contract-review-rounds.md` - 1.0.0, implemented, 2026-04-28.
+- `../shared-cli-runtime/seed-adapter-cash-flows-qa-review-gate.md` - 1.0.0, implemented, 2026-04-28.
 - `narratives/accounting-cash-flows.md` - 3.3.0, implemented, 2026-04-28.
 - `narratives/accounting-report-persistence.md` - 1.1.0, implemented, 2026-04-23.
 - `narratives/accounting-cash-flows-persistence.md` - 1.2.0, implemented, 2026-04-23.
@@ -777,10 +853,10 @@ Change type: initial contract baseline.
 - `narratives/accounting-related-ratio-persistence.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-preprocessor.md` - 1.0.0, implemented, 2026-04-23.
 - `narratives/accounting-test-db.md` - 1.2.0, implemented, 2026-04-23.
-- `../accounting-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/qa-plan.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
-- `../accounting-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/reverse-analysis.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/contract-revision-proposal.md` - 2.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/review-rounds.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/qa-plan.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
+- `../shared-workbook-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.

@@ -1,0 +1,86 @@
+schema: ipweb.contract.v1
+id: school.teacher_teaching_ratio.persistence
+kind: report_persistence_contract
+display_key: school_teacher_teaching_ratio_persistence
+metadata:
+  created_date: "2026-05-20"
+  version: "1.0.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratiopersistence
+  changelog:
+    - version: "1.0.0"
+      date: "2026-05-20"
+      category: initial
+      change_set: initial_school_teacher_teaching_ratio_persistence_contract
+      binding_ref: narratives/school-teacher-teaching-ratio-persistence.md#version-100
+bindings:
+  narrative_ref: narratives/school-teacher-teaching-ratio-persistence.md
+targets:
+  primary:
+    table: SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
+    data_table_builder: TeacherTeachingRatioDataTables
+    columns:
+      ordered:
+        - rpt_seq
+        - serial_number
+        - id
+        - data_source
+        - period_key
+        - university_key
+        - full_time_teacher_teaching_ratio
+        - part_time_teacher_teaching_ratio
+        - active
+        - trx_date
+        - trx_user
+        - trx_user_serial_key
+  detail:
+    table: SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
+    data_table_builder: TeacherTeachingRatioDataTables
+    columns:
+      ordered:
+        - rpt_seq
+        - serial_number
+        - teacher_course_id
+        - teacher_type
+        - course_type
+        - allocation
+        - active
+        - trx_date
+        - trx_user
+        - trx_user_serial_key
+mapping:
+  generated_values:
+    rpt_seq:
+      source: row_index_per_table
+      start: 0
+      step: 1
+  fixed_values:
+    serial_number: 1
+    active: "N"
+    trx_user: Robot
+    trx_user_serial_key: 1
+providers:
+  json:
+    implementation: JsonTeacherTeachingRatioPersistence
+    artifact_schema: ipweb.school.teacher-teaching-ratio.persistence-artifact.v1
+  mssql:
+    implementation: SqlTeacherTeachingRatioPersistence
+    bulk_insert: true
+    transaction: true
+acceptance:
+  source:
+    host: "156"
+    path: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
+    sheet: 校17
+  database:
+    tables:
+      - SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
+      - SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
+  compare:
+    primary_rows: source_row_count
+    detail_rows: source_row_count_times_4
+    numeric_sums:
+      - full_time_teacher_teaching_ratio
+      - part_time_teacher_teaching_ratio
+      - allocation

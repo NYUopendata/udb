@@ -1,15 +1,19 @@
-# Accounting Normalization Index
+# Shared Workbook Migration SOP Index
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.2.0
 - Status: active
-- Last updated: 2026-04-24
+- Last updated: 2026-05-21
 - Changelog:
+  - 1.2.0 / 2026-05-21: Renamed the folder to `shared-workbook-normalization/` as the shared normalization and migration SOP root.
+  - 1.1.0 / 2026-05-20: Clarified that this folder hosts the shared workbook-migration SOP; accounting remains the first reference rollout and keeps the stable path.
   - 1.0.0 / 2026-04-24: Established the agent entry index, reading order, and document routing for accounting normalization work.
 
 ## Purpose
 
-This index is the entry point for agents working on accounting Excel normalization and downstream CLI migration. It defines the stable reading order and tells the reader which file is the source of truth for each question.
+This index is the entry point for the shared workbook normalization and downstream CLI migration SOP in this repo.
+
+The folder path is `shared-workbook-normalization/` because the SOP, gates, and reading order are not limited to accounting. The accounting-specific checklist and evidence in this folder are the first reference rollout.
 
 ## Required Reading Order
 
@@ -49,7 +53,7 @@ This index is the entry point for agents working on accounting Excel normalizati
 | Question | Source of truth |
 | --- | --- |
 | What process order is mandatory? | `migration-sop.md` |
-| What sheet is next? | `migration-checklist.yaml`, then `migration-checklist.md` |
+| What slice is next in the current rollout board? | In this folder: `migration-checklist.yaml`, then `migration-checklist.md` |
 | What workbook/header shape does this sheet have? | `reverse-analysis.md` |
 | Does normalization contract need to change? | `contract-revision-proposal.md` |
 | What QA behaviors are required? | `qa-plan.md` |
@@ -85,7 +89,7 @@ This index is the entry point for agents working on accounting Excel normalizati
 
 ## Operating Rules
 
-- `migration-checklist.yaml` is the structured status source of truth.
-- `migration-checklist.md` is the human-readable projection of the same migration board.
+- `migration-checklist.yaml` is the structured status source of truth for the accounting-first rollout board in this folder.
+- `migration-checklist.md` is the human-readable projection of the same accounting rollout board.
 - `migration-sop.md` defines the required order; do not infer a new order from session convenience.
-- Report-specific implementation details belong in the report folder under `src/cli/docs/`, not in this normalization index.
+- Report-specific implementation details belong in the report folder under `src/cli/docs/`, not in this SOP index.

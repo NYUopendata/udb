@@ -1,6 +1,6 @@
 # FinancialSituation Upsert 實作 Handoff
 
-> 目前已完成實作。reviewer 請優先閱讀 [reviewer-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/reviewer-handoff.md)；本檔保留為實作前 handoff / 拆解紀錄。
+> 目前已完成實作。reviewer 請優先閱讀 [reviewer-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting/financial-situation/reviewer-handoff.md)；本檔保留為實作前 handoff / 拆解紀錄。
 
 **目標分支**：`feature/accounting-cash-flows-cli-prototype`
 **建立日期**：2026-04-24

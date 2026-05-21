@@ -24,7 +24,7 @@ Decision:
 Contract actions:
 - Bump `accounting.cli_runtime.environment` to 1.1.0.
 - Bump `accounting.financial_situation.import` to 1.2.0.
-- Add `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md` as the removal-gate authority.
+- Add `src/cli/docs/shared-cli-runtime/infrastructure-seed-adoption-plan.md` as the removal-gate authority.
 - Add `seed-adapter-contract-review-rounds.md` as the three-round PO/System Architecture/QA contract review authority.
 - Add `seed-adapter-qa-review-gate.md` as the three-round Existing/Exploratory/QA gate authority.
 

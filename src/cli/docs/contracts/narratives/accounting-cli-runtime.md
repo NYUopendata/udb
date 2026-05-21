@@ -60,7 +60,7 @@ The dependency is the `Infrastructure.Seed` package at version 3.2.0. This repos
 - Arbitrary executor type names do not bypass `IPAC013`; the allow-list is semantic and bound to Seed DataPipeline stage interfaces.
 - Local `IStage<TInput,TOutput>` is no longer part of the runtime contract.
 - The public CLI outcome remains the compatibility surface. Seed step traces are the internal execution-status authority; CLI `StageTrace` remains the existing successful-stage count projection until all commands are migrated.
-- Legacy pipeline removal is gated by `src/cli/docs/accounting-cli-runtime/infrastructure-seed-adoption-plan.md`.
+- Legacy pipeline removal is gated by `src/cli/docs/shared-cli-runtime/infrastructure-seed-adoption-plan.md`.
 
 ## Readiness Bindings
 - `Test` readiness depends on the docker bootstrap contract and requires `SYS_SEQ`, `SYS_B_UNIVERSITY`, and `ACCOUNTING_CASH_FLOWS_STATEMENT` to be queryable.

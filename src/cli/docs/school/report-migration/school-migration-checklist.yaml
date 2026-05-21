@@ -1,0 +1,88 @@
+schema: ipweb.school.migration-checklist.v1
+version: 1.3.0
+status: active
+last_updated: 2026-05-21
+revision_log:
+  - version: 1.3.0
+    date: 2026-05-21
+    change_set:
+      - school_packet_moved_to_school_family_root
+    status_delta: folder_boundary_corrected
+  - version: 1.2.0
+    date: 2026-05-20
+    change_set:
+      - school17_acceptance_db_dependency_inventory_recorded
+      - school17_evidence_tier_recorded
+    status_delta: evidence_classified
+  - version: 1.1.0
+    date: 2026-05-20
+    change_set:
+      - school17_container_mssql_acceptance_recorded
+      - school17_promoted_to_cli_done
+    status_delta: acceptance_closed
+  - version: 1.0.0
+    date: 2026-05-20
+    change_set:
+      - school_rollout_board_established
+      - school17_teacher_teaching_ratio_recorded
+    status_delta: initial
+scope:
+  family: school_course_network
+  folder: src/cli/docs/school/report-migration
+  shared_sop: src/cli/docs/shared-workbook-normalization/migration-sop.md
+status_codes:
+  - DISCOVERED
+  - CLI_PENDING
+  - CLI_DONE
+gate_codes:
+  - CONTRACT_ENTRY
+  - LEGACY_EQUIVALENCE
+  - HEADERS_LOCKED
+  - XLSX_DTO
+  - DOMAIN_MODEL
+  - DATA_MODEL
+  - SCHEMA_TYPE_LENGTH_CONTRACT
+  - WRITER_IMPLEMENTATION
+  - TRANSACTION_BULK_INSERT
+  - DRY_RUN_UNIVERSITY_READ
+  - ACCEPTANCE_DB_DEPENDENCY_INVENTORY
+  - SOURCE_FIXTURE_GOVERNANCE
+  - EVIDENCE_TIER_RECORDED
+  - ROW_AND_NUMERIC_ACCEPTANCE
+slices:
+  - report_code: school_17
+    sheet: 校17
+    title: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
+    legacy_form: FrmStatTeacherTeachingRatio.cs
+    source_file: /home/cys/掛載/wd_data/windows_backup/E/計畫業務/匯入資料/11410/資訊公開/教育部/技職司/原始資料/(1階)校17-大專校院-專兼任教師授課比率表(技職子瑜)-回填1205修.xlsx
+    target_tables:
+      - SIRD_REGULAR_ADJUNCT_TEACHER_RATIO
+      - SIRD_REGULAR_COURSE_TEACHING_ALLOCATION
+    status: [DISCOVERED, CLI_DONE]
+    completed_gates:
+      - CONTRACT_ENTRY
+      - LEGACY_EQUIVALENCE
+      - HEADERS_LOCKED
+      - XLSX_DTO
+      - DOMAIN_MODEL
+      - DATA_MODEL
+      - SCHEMA_TYPE_LENGTH_CONTRACT
+      - WRITER_IMPLEMENTATION
+      - TRANSACTION_BULK_INSERT
+      - DRY_RUN_UNIVERSITY_READ
+      - ACCEPTANCE_DB_DEPENDENCY_INVENTORY
+      - SOURCE_FIXTURE_GOVERNANCE
+      - EVIDENCE_TIER_RECORDED
+      - ROW_AND_NUMERIC_ACCEPTANCE
+    remaining_gates: []
+    evidence_state: json_and_container_mssql_acceptance_recorded
+    acceptance_evidence:
+      container: accounting-import-mssql
+      database: IPWEB_SCHOOL17_ACCEPTANCE_IT
+      parity_anchor: /tmp/ipweb-school17-acceptance/school17-artifact.json
+      acceptance_fixture: /tmp/ipweb-school17-mssql-acceptance/school17-legacy-equivalent.xlsx
+      verifier: src/cli/tools/verify_teacher_teaching_ratio_mssql_acceptance.py
+      verification_output: /tmp/ipweb-school17-mssql-acceptance/school17-mssql-verification.json
+      evidence_tier: B
+      source_replay_artifact: /tmp/ipweb-school17-evidence-review/source-replay-artifact.json
+      direct_mounted_source_compare: unavailable

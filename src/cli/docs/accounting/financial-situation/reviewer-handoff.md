@@ -27,9 +27,9 @@
 1. 契約與證據
    - [accounting-financial-situation-persistence.contract.yaml](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/contracts/accounting-financial-situation-persistence.contract.yaml)
    - [accounting-financial-situation-persistence.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/contracts/narratives/accounting-financial-situation-persistence.md)
-   - [migration-contract-review.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/migration-contract-review.md)
-   - [test-plan.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/test-plan.md)
-   - [acceptance-report.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/acceptance-report.md)
+   - [migration-contract-review.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting/financial-situation/migration-contract-review.md)
+   - [test-plan.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting/financial-situation/test-plan.md)
+   - [acceptance-report.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting/financial-situation/acceptance-report.md)
 
 2. 核心實作
    - [FinancialSituationContracts.cs](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/src/IPWeb.AccountingImport.Contracts/Accounting/FinancialSituationContracts.cs)
@@ -230,5 +230,5 @@ docker/accounting-import-mssql/run.sh
 
 ## 7. 舊 handoff 說明
 
-[upsert-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting-financial-situation/upsert-handoff.md) 是**實作前 handoff / 需求拆解稿**。
+[upsert-handoff.md](/home/cys/mnt/e/work/repos/IP_Web.Git/src/cli/docs/accounting/financial-situation/upsert-handoff.md) 是**實作前 handoff / 需求拆解稿**。
 review 請以本檔和 contract / acceptance evidence 為主，不要再把舊 handoff 當成目前實作狀態。

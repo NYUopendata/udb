@@ -24,11 +24,11 @@ Document metadata:
 ## Work Completed
 - Reverse analysis 四個 Excel 與 `ImportExcel/OpenData/Financial/Frm*.cs` 對應。
 - 新增 governance artifacts:
-  - `src/cli/docs/accounting-normalization/reverse-analysis.md`
-  - `src/cli/docs/accounting-normalization/contract-revision-proposal.md`
-  - `src/cli/docs/accounting-normalization/review-rounds.md`
-  - `src/cli/docs/accounting-normalization/qa-plan.md`
-  - `src/cli/docs/accounting-normalization/acceptance-report.md`
+  - `src/cli/docs/shared-workbook-normalization/reverse-analysis.md`
+  - `src/cli/docs/shared-workbook-normalization/contract-revision-proposal.md`
+  - `src/cli/docs/shared-workbook-normalization/review-rounds.md`
+  - `src/cli/docs/shared-workbook-normalization/qa-plan.md`
+  - `src/cli/docs/shared-workbook-normalization/acceptance-report.md`
 - Contract revision:
   - `sourceHeaders` 必填，用於定位來源標題區塊。
   - `headers` 必填，用於輸出唯一扁平化標題列。

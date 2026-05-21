@@ -127,7 +127,7 @@ pipeline:
   direct_seed_stage:
     mode: report_stages_implement_seed_interfaces
     reason: remove private-current-expenditure adapter wrapper classes after Seed orchestration and public outcome compatibility were proven
-    remaining_adapter_gate_ref: ../accounting-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
+    remaining_adapter_gate_ref: ../shared-cli-runtime/infrastructure-seed-adoption-plan.md#legacy-removal-gates
   shared_support_ref: IPWeb.AccountingImport.Cli.Accounting.AccountingSeedPipelineSupport
   stage_order:
     - ReadSource

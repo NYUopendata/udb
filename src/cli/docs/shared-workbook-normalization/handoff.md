@@ -36,7 +36,7 @@ Document metadata:
   - `src/cli/docs/contracts/schemas/accounting-normalization-config.schema.json`
   - `src/cli/docs/contracts/schemas/accounting-normalization-batch-result.schema.json`
   - `src/cli/docs/contracts/schemas/accounting-normalized-sheet-manifest.schema.json`
-  - `src/cli/docs/accounting-normalization/*.md`
+  - `src/cli/docs/shared-workbook-normalization/*.md`
 
 ## Verification Already Run
 - Python compile and unit tests: passed.

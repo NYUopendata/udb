@@ -2,22 +2,18 @@
 
 Document metadata:
 - Version: 0.1.0
-- Status: kickoff
-- Last updated: 2026-05-19
+- Status: active
+- Last updated: 2026-05-21
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
-  - 0.1.0 / 2026-05-19: Created the separate student migration branch/worktree and recorded the first inventory pass.
+  - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
 
 ## 2026-05-19 Kickoff
 
 已建立獨立分支 `migration/student-report-migration`，來源為 `github1/master`，避免混入 accounting migration convergence 工作樹中的未提交變更。
-
-本輪已先讀取 repository governance：
-- `CHARTER.md`
-- `PRINCIPLES.md`
 
 第一輪盤點範圍：
 - `ImportExcel/OpenData/Student`
@@ -53,3 +49,4 @@ Document metadata:
 2. 對第一批 candidate 表冊做 legacy reverse analysis：讀取 form pipeline、欄位 mapping、target table、insert/update 邏輯與例外處理。
 3. 找到實際來源 Excel 後，先用 dry-run / normalized output 驗證 header flattening，再進入 persistence 等價測試。
 4. 第一張表冊完成前，不標記任何 student 表冊為 CLI_DONE。
+

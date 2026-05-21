@@ -1,12 +1,13 @@
-# Accounting CLI Runtime Docs Index
+# Shared CLI Runtime Docs Index
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: active
-- Last updated: 2026-04-30
-- Owner: Accounting CLI migration
-- Scope: `src/cli/docs/accounting-cli-runtime`
+- Last updated: 2026-05-21
+- Owner: CLI migration
+- Scope: `src/cli/docs/shared-cli-runtime`
 - Changelog:
+  - 1.1.0 / 2026-05-21: Renamed the folder to `shared-cli-runtime/` because the runtime decisions apply across report families.
   - 1.0.0 / 2026-04-30: Established the runtime folder entry point and separated current direct Seed evidence from historical adapter evidence.
 
 ## Purpose

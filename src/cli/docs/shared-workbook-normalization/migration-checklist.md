@@ -1,10 +1,11 @@
-# Accounting Excel Migration Checklist
+# Accounting First-Rollout Migration Checklist
 
 Document metadata:
-- Version: 1.13.0
+- Version: 1.14.0
 - Status: active
-- Last updated: 2026-04-27
+- Last updated: 2026-05-20
 - Changelog:
+  - 1.14.0 / 2026-05-20: Clarified that this checklist is the accounting-first rollout board under the shared report-migration SOP.
   - 1.13.0 / 2026-04-27: Recorded formal production MSSQL insert acceptance for W4 `114年全部畫面`; production repeat-update was intentionally skipped to avoid extra LOG mutation.
   - 1.12.0 / 2026-04-27: Marked W4 `114年全部畫面` as `CLI_DONE` after real normalized-workbook JSON/MSSQL insert acceptance, repeat-import update acceptance, LOG verification, and cleanup evidence.
   - 1.11.0 / 2026-04-27: Updated W4 `114年全部畫面` after paired-row normalization and private CPA audit source-profile implementation; kept it `CLI_PENDING` until DB lookup/MSSQL acceptance is recorded.
@@ -24,7 +25,9 @@ Document metadata:
 
 Source folder: `/home/cys/計畫工作/115/會計處`
 
-Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-checklist.yaml`
+Machine-readable checklist: `src/cli/docs/shared-workbook-normalization/migration-checklist.yaml`
+
+This checklist is the accounting-first rollout board for the shared SOP in `migration-sop.md`. Later non-accounting series should reuse the same SOP and gates, but keep their own rollout board instead of redefining the process.
 
 | Alias | Source Excel |
 | --- | --- |
@@ -70,7 +73,7 @@ Machine-readable checklist: `src/cli/docs/accounting-normalization/migration-che
 | W3 | `財2-8` | 114 x 12 | 102 | `accounting-private-capital-expenditure` | `FrmAccountingPrivateCapitalExpenditure.cs` -> `ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with ordered seven-row expansion, preserved `LIBEARY` token, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W3 | `財2-10` | 117 x 9 | 102 | `accounting-balance-of-payments` | `FrmAccountingBalanceOfPayments.cs` -> `ACCOUNTING_BALANCE_OF_PAYMENTS` | `NORMALIZATION_READY`, `CLI_DONE` | Completed with direct row mapping, preserved omission of `YEAR_TYPE`, and normalized-workbook MSSQL numeric-sum acceptance. |
 | W4 | `114年全部畫面` | 96 x 13 | 36 | `accounting-private-cpa-audit-114` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_DONE` | Completed through shared `financial-situation import`: 36 normalized rows expand to 100 MSSQL rows; test-container insert/update verified row values, LOG rows, numeric sums, and `SEQ_RPT`; formal production insert acceptance also passed. |
-| W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Domain review completed in `../accounting-financial-situation/follow-up-list-domain-review.md`; do not implement importer until PO confirms standalone, financial-situation amendment, or support-only semantics. |
+| W4 | `尚需追蹤名單1` | 68 x 13 | 44 | `accounting-private-cpa-follow-up-list` | `FrmAccountingFinancialSituation.cs` -> `ACCOUNTING_FINANCIAL_SITUATION` | `NORMALIZATION_READY`, `CLI_PENDING`, `DOMAIN_DECISION` | Domain review completed in `../accounting/financial-situation/follow-up-list-domain-review.md`; do not implement importer until PO confirms standalone, financial-situation amendment, or support-only semantics. |
 | W4 | `尚需追蹤名單` | 19 x 6 | - | - | - | `SUPPORT_ONLY` | Keep as summary/reference evidence; do not migrate as a report importer unless PO creates a separate report requirement. |
 
 ## Target Table Groups

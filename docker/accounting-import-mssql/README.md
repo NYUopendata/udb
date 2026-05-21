@@ -12,6 +12,8 @@ docker/accounting-import-mssql/write-cli-appsettings-local.sh
 
 `run.sh` 會先從 `Docs/ERD/HEIP_114_PRODUCTION/tables` 產生 QueryService base table 與 accounting table schema SQL，並從 `Docs/ERD/HEIP_114_PRODUCTION/views` 產生本機用的 `OPENDATA_B_SBRD_UNIVERSITY_MTL` view projection table，再從 `SOURCE_EXCEL_DIR` 的 Excel `學校清單` 產生本機 seed SQL，最後透過 docker compose 啟動 MSSQL 並初始化 schema。
 
+University seed 解析已抽到 shared module：`src/cli/tools/acceptance_db/university_seed.py`。此資料夾仍是 accounting first-adopter compose wrapper；新的跨表冊 bootstrap renderer 是 `src/cli/tools/bootstrap_acceptance_db.py`，後續非 accounting slice 應優先使用 shared renderer 產生 acceptance DB SQL artifacts。
+
 `write-cli-appsettings-local.sh` 會把 CLI local override 寫成：
 
 ```text
