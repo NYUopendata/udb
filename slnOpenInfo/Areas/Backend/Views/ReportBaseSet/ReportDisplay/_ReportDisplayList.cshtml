@@ -77,10 +77,6 @@
                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-default" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='fa-solid fa-search'></span>", "Details", "Details", Model.ControllerName
-                       , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { @class = "btn btn-default" })
-                        &nbsp;
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.REPORT_DISPLAY_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { @class = "btn btn-danger" })
