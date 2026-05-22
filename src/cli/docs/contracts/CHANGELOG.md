@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.54.1
+- Version: 1.55.0
 - Status: implemented
-- Last updated: 2026-05-21
+- Last updated: 2026-05-22
 - Changelog:
+  - 1.55.0 / 2026-05-22: Added the first student STAT import contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
   - 1.54.1 / 2026-05-21: Bound school17 shared bootstrap seed to the `UNI-` university key prefix after renderer-based MSSQL acceptance rerun.
   - 1.54.0 / 2026-05-21: Implemented the shared MSSQL acceptance DB bootstrap renderer and standardized generated bootstrap artifacts.
   - 1.53.0 / 2026-05-20: Added shared acceptance DB bootstrap contract and school17 acceptance DB dependency inventory bindings from the pilot findings.
@@ -131,6 +132,17 @@ Change type: initial contract baseline.
 - Bound ImportExcel reverse-analysis evidence from `FrmStatTeacherTeachingRatio`, `CreateTeacherTeachingRatioCommand`, and `BatchInsertTeacherTeachingRatioCommand`.
 - Bound accepted source shapes for both legacy single-row headers and 156 course-network multi-row header blocks.
 - Bound semantic details to `narratives/school-teacher-teaching-ratio.md`.
+
+## student.stat_student_statistics.import
+
+### 1.0.0 - 2026-05-22
+
+Change type: initial contract baseline.
+
+- Added the first student STAT migration contract for `SRC-STAT-P3 / 學1-1 -> STAT_STUDENT_STATISTICS`.
+- Bound the STAT P3 raw header block aliases, `計=男+女` invariant, fixed `DATA_SOURCE=STAT`, fixed `STATUS=Normal`, and `學期=1` default.
+- Recorded actual acceptance DB call-site dependencies: `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, and `STAT_STUDENT_STATISTICS`; `SYS_SYSTEM_DET` is shared-baseline only for this slice.
+- Bound semantic details to `narratives/student-stat-student-statistics.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

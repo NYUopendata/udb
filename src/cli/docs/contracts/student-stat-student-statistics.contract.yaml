@@ -1,0 +1,283 @@
+schema: ipweb.contract.v1
+id: student.stat_student_statistics.import
+kind: cli_import_contract
+display_key: student_stat_student_statistics_import
+metadata:
+  created_date: "2026-05-22"
+  version: "1.0.0"
+  status: implemented
+  reviewers:
+    - rubber-duck/stat-slice-plan-review
+  changelog_ref: CHANGELOG.md#studentstat_student_statisticsimport
+  changelog:
+    - version: "1.0.0"
+      date: "2026-05-22"
+      category: initial
+      change_set: initial_stat_student_statistics_import_contract
+      binding_ref: narratives/student-stat-student-statistics.md#version-100
+bindings:
+  narrative_ref: narratives/student-stat-student-statistics.md
+  sections:
+    context: narratives/student-stat-student-statistics.md#context-bindings
+    source: narratives/student-stat-student-statistics.md#source-bindings
+    normalization: narratives/student-stat-student-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-student-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-student-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-student-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-student-statistics.md#quality-bindings
+context:
+  report:
+    code: 學1-1
+    report_id: StatStudent
+    title_zh: 正式學籍在學學生人數-以「系(所)」統計
+    source_catalog_id: SRC-STAT-P3
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs
+    processor: ImportExcel/ReportProcessing/Processors/StatStudentStatisticsProcessor.cs
+    input_model: ImportExcel/OpenDataInputModel/Student/STAT_STUDENT_STATISTICS.cs
+    specification:
+      reviewed:
+        - ImportExcel/Specifications/ExcludeIntegratedSevenYearGraduateSpecification.cs
+      applicable_to_this_slice: []
+      note: 學1-1 only expands Normal male/female rows; the seven-year graduate exclusion only applies to MinorGraduate/DoubleMajorGraduate detail rows.
+  target:
+    table: STAT_STUDENT_STATISTICS
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-student-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx
+    sha256: bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1
+    size_bytes: 9103351
+    worksheet: 學1-1
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 科系代碼
+        - 科系名稱
+        - 日夜別
+        - 等級別
+        - 男
+        - 女
+      optional_headers:
+        - 學期
+        - 班次
+        - 縣市名稱
+        - 計
+    - shape: stat_p3_student_count_header_block
+      title_row: 1
+      unit_row: 2
+      header_row: 3
+      data_start_row: 4
+      source_headers:
+        - 學年度
+        - 設立別
+        - 學校類別
+        - 學校名稱
+        - 系所名稱
+        - 日間∕進修別
+        - 等級別
+        - 計
+        - 男
+        - 女
+        - 學校代號
+        - 科系代號
+      observed_data_rows: 9642
+      observed_sums:
+        total: 1057361
+        male: 523821
+        female: 533540
+normalization:
+  policy: in_reader_header_alias_normalization_without_source_mutation
+  data_row_policy: preserve_all_data_cells
+  derived_defaults:
+    semester:
+      value: "1"
+      reason: 學1-1 annual STAT source has no 學期 column; legacy requires SYS_B_PERIOD lookup by year and semester.
+    data_source:
+      value: STAT
+      reason: SRC-STAT-P3 is the 統計處 package; this supersedes filename substring inference for this slice.
+    student_status:
+      value: Normal
+      reason: StatStudent 學1-1 is formal-enrollment student count, not graduate statistics.
+    county_id:
+      value: "-"
+      reason: Source shape does not include 縣市名稱 and legacy writes '-' when COUNTY_ID is null.
+  header_aliases:
+    學校代號: 學校代碼
+    科系代號: 科系代碼
+    系所名稱: 科系名稱
+    日間∕進修別: 日夜別
+  dropped_source_columns:
+    - column: 設立別
+      rationale: Target raw table stores UNIVERSITY_KEY only; establishment metadata is not written by legacy form.
+    - column: 學校類別
+      rationale: Target raw table stores UNIVERSITY_KEY only; school type metadata is not written by legacy form.
+    - column: 學校名稱
+      rationale: Target raw table stores UNIVERSITY_KEY only; school name is resolved through SYS_B_UNIVERSITY when needed.
+    - column: 計
+      rationale: Used as row-level invariant only; target stores the male/female detail rows.
+  source_invariants:
+    - id: row_sum_equals_total
+      expression: 計 == 男 + 女
+      failure_issue_code: TotalMismatch
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  period_key:
+    source: SYS_B_PERIOD lookup by year and semester
+    default_semester: "1"
+    connection_role: ulist
+    production_database: IP_114_PRODUCTION
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: skip_row_as_non_current_school
+  row_expansion:
+    rows_per_source_row: 2
+    order:
+      - gender: Male
+        source_header: 男
+      - gender: Female
+        source_header: 女
+  target_defaults:
+    DATA_SOURCE: STAT
+    STATUS: Normal
+    GRADE: 0
+    COUNTY_ID: "-"
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  canonical_order:
+    - source_row_number
+    - gender_order
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  key_generation:
+    STAT_STUDENT_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      format: uppercase_hex_12
+    RPT_SEQ:
+      source: write_plan_placeholder_or_database_identity_if_production_schema_has_identity
+      verification_status: production_identity_not_verified_in_this_worktree
+  table_columns:
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: pending
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsPeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      seed_source: "114/1=PERIOD-114-1"
+      reset_policy: recreate_database_or upsert deterministic period seed
+      verification_query_or_assertion: lookup 114/1 returns PERIOD-114-1
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: STAT_STUDENT_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+      seed_source: empty target table
+      reset_policy: delete all rows before each acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared rows
+  shared_baseline_not_used_by_current_callsite:
+    - SSYS_COMBOBOX_LIST
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+    - SYS_SYSTEM_DET
+quality:
+  required_tests:
+    - raw_stat_p3_header_aliases_are_mapped
+    - raw_sheet_header_block_detected_without_data_row_mutation
+    - row_total_must_equal_male_plus_female
+    - business_rules_expand_two_gender_rows_per_current_school
+    - missing_required_header_halts_before_prepare_write
+    - invalid_university_lookup_mode_returns_structured_failure
+    - dry_run_rejects_mssql_target_to_prevent_database_side_effects
+    - json_persistence_writes_artifact_without_database_side_effects
+    - sql_persistence_allocates_stat_student_keys_bulk_inserts_and_commits
+    - data_table_columns_match_erd_order_type_length_nullability
