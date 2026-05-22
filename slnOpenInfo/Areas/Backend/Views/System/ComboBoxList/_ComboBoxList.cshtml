@@ -64,10 +64,7 @@
                        , routeValues: new FormDataRequest { PrimaryKey = item.COMBOBOX_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-outline-secondary" })
                         &nbsp;
-                        @Html.NoEncodeActionLink("<span class='fa-solid fa-search'></span>", "Details", "Details", Model.ControllerName
-                       , routeValues: new FormDataRequest { PrimaryKey = item.COMBOBOX_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-                       , htmlAttributes: new { data_modal = "", @class = "btn btn-outline-secondary" })
-                        &nbsp;
+
                         @Html.NoEncodeActionLink("<span class='fa-solid fa-trash'></span>", "Delete", "Delete", Model.ControllerName
                        , routeValues: new FormDataRequest { PrimaryKey = item.COMBOBOX_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
                        , htmlAttributes: new { data_modal = "", @class = "btn btn-danger" })
