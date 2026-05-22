@@ -107,7 +107,7 @@
                             重設密碼
                         </button>
 
-                        <button type="button" data-loading-text="處理中..." class="btn btn-success" onclick="PermissionReset('@item.USER_ID')">
+                        <button type="button" data-loading-text="處理中..." class="btn btn-secondary" onclick="PermissionReset('@item.USER_ID')">
                             @permissionStatus
                         </button>
 
@@ -163,8 +163,7 @@
 
     });
 
-        function SendMail(UserId) {
-            var $btn = $('.btn.btn-success');
+        function SendMail(UserId, buttonElement) {
                 $.ajax({
                     url: '@Url.Action("SendMail", Model.ControllerName)',
                     data: {UserId: UserId},
@@ -173,8 +172,6 @@
                     traditional: true,
                     async: true,
                     success: function (htmlVal) {//執行成功的話
-                        //置換<div >裡的文字
-                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
@@ -193,6 +190,7 @@
                         }
                     },
                     complete: function (XMLHttpRequest, textStatus) {
+                        bsButton.reset(buttonElement);
                         RefreshPage();
                     }
                 });
@@ -233,9 +231,7 @@
                 });
         }
 
-        function PermissionReset(UserId) {
-            var form = $('#__AjaxAntiForgeryForm');
-            var $btn = $('.btn.btn-success');
+        function PermissionReset(UserId, buttonElement) {
                     $.ajax({
                         url: '@Url.Action("PermissionReset", Model.ControllerName)',
                         data: { UserId: UserId},
@@ -244,8 +240,6 @@
                         traditional: true,
                         async: true,
                         success: function (htmlVal) {//執行成功的話
-                        //置換<div >裡的文字
-                        $btn.each(function () { bsButton.reset(this); });
                         if (!htmlVal.success) {
                             if (htmlVal.messageUrl != null) {
                                 $("#EditFormModalDialog").show();
@@ -264,6 +258,7 @@
                         }
                         },
                         complete: function (XMLHttpRequest, textStatus) {
+                            bsButton.reset(buttonElement);
                             RefreshPage();
                         }
                 });
