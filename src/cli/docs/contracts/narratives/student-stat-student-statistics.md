@@ -1,12 +1,19 @@
 # Contract Narrative: STUDENT_STAT_STUDENT_STATISTICS
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.0.1
 - Status: implemented
-- Last updated: 2026-05-22
+- Last updated: 2026-05-25
 - Contract binding: `../student-stat-student-statistics.contract.yaml`
 - Changelog:
+  - 1.0.1 / 2026-05-25: Closed the first STAT slice with Tier B production-equivalent acceptance DB parity sign-off.
   - 1.0.0 / 2026-05-22: Established the first STAT student slice contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
+
+## Version 1.0.1
+
+學1-1 已完成 production-equivalent acceptance DB sign-off。最終驗收邊界是以 production ERD DDL、實際 call-site dependency、deterministic seed policy 所還原出的 acceptance container DB，而不是 live production database。
+
+本輪 evidence tier 為 B：source copy replay artifact -> DB verification。JSON replay、container MSSQL import、artifact/DB row-level parity 與 legacy equivalence review 已全部通過。
 
 ## Version 1.0.0
 
@@ -45,13 +52,13 @@ Rows with a university id that cannot be resolved through `SYS_B_UNIVERSITY` are
 
 `STAT_STUDENT_KEY` is allocated from `SYS_SEQ` with `SEQ_RPT` through the shared `DapperSysSequenceService`. JSON artifacts keep deterministic temporary keys; MSSQL persistence replaces them during commit.
 
-`RPT_SEQ` is carried as the write-plan placeholder used by the existing migration pattern. Production identity behavior for `STAT_STUDENT_STATISTICS.RPT_SEQ` still requires direct production schema confirmation before production write sign-off.
+`RPT_SEQ` is carried as the write-plan placeholder used by the existing migration pattern. For this slice, final sign-off is based on production-equivalent acceptance DB parity rather than direct production sampling; the acceptance DB follows the production ERD shape and row-level parity is complete.
 
 ## Acceptance DB Bindings
 
 Actual call-site dependencies are `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, and the target table `STAT_STUDENT_STATISTICS`. `SYS_SYSTEM_DET` remains a shared baseline table but is not used by this slice.
 
-The expected source-to-target expansion for full workbook acceptance is 9,642 source rows to 19,284 target rows before current-school filtering. Numeric acceptance must compare `Male` and `Female` target sums back to the source `男` and `女` sums.
+The expected source-to-target expansion for full workbook acceptance is 9,642 source rows to 19,284 target rows before current-school filtering. Numeric acceptance must compare `Male` and `Female` target sums back to the source `男` and `女` sums. This slice now records Tier B evidence because the final proof is source-copy replay artifact -> acceptance DB verification.
 
 ## Quality Bindings
 

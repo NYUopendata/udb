@@ -8,6 +8,7 @@ public sealed class DapperUniversityQueryService(IDbConnectionFactory connection
         SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
         FROM SYS_B_UNIVERSITY
         WHERE RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)=@UniversityId
+          AND ACTIVE='Y'
         """;
 
     public UniversityKeyDto? GetUniversityKey(string universityId)

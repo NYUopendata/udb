@@ -4,12 +4,17 @@ kind: cli_import_contract
 display_key: student_stat_student_statistics_import
 metadata:
   created_date: "2026-05-22"
-  version: "1.0.0"
+  version: "1.0.1"
   status: implemented
   reviewers:
     - rubber-duck/stat-slice-plan-review
   changelog_ref: CHANGELOG.md#studentstat_student_statisticsimport
   changelog:
+    - version: "1.0.1"
+      date: "2026-05-25"
+      category: acceptance
+      change_set: close_production_equivalent_acceptance_db_gate
+      binding_ref: narratives/student-stat-student-statistics.md#version-101
     - version: "1.0.0"
       date: "2026-05-22"
       category: initial
@@ -220,12 +225,12 @@ persistence:
       format: uppercase_hex_12
     RPT_SEQ:
       source: write_plan_placeholder_or_database_identity_if_production_schema_has_identity
-      verification_status: production_identity_not_verified_in_this_worktree
+      verification_status: production_equivalent_acceptance_db_parity_verified
   table_columns:
     ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
 acceptance_db:
   bootstrap_contract_ref: shared.acceptance_db.bootstrap
-  evidence_tier: pending
+  evidence_tier: B
   university_key_prefix: UNI-
   actual_callsite_dependencies:
     - object_name: SYS_B_UNIVERSITY

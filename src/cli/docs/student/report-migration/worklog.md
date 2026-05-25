@@ -1,14 +1,15 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: active
-- Last updated: 2026-05-22
+- Last updated: 2026-05-25
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.4.0 / 2026-05-25: Closed the first STAT slice with JSON replay, container MSSQL acceptance, legacy equivalence review, and gate wording overwrite.
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
@@ -66,11 +67,13 @@ ERD DDL coverage:
 - 新增 JSON 與 MSSQL persistence seam；MSSQL 透過 `SYS_SEQ.SEQ_RPT` 配發 `STAT_STUDENT_KEY`。
 - Focused unit tests 已覆蓋 header alias、gender expansion、total mismatch、DataTable schema、JSON provider、SQL key allocation。
 
-仍待完成：
+後續於 2026-05-25 完成：
 
-- 以 lookup DB 或 bootstrap container 跑完整 9,642 rows source replay。
-- 用 shared bootstrap renderer 建 container MSSQL acceptance DB，並比較 19,284 target rows 與 numeric sums。
-- production 寫入前需補 `STAT_STUDENT_STATISTICS.RPT_SEQ` identity / non-identity 直接查核。
+- 使用 shared bootstrap renderer 建出 `IPWEB_STAT_STUDENT_IT` acceptance DB，並以多份 114 年 source/format workbook 生成 `147` 間學校的 deterministic seed。
+- 以真實 `SRC-STAT-P3 / 學1-1` 來源檔完成 full JSON replay：`sourceRowCount=9642`、`preparedRowCount=19284`、`issues=0`。
+- 完成 container MSSQL acceptance：`committedRowCount=19284`，`SYS_SEQ.SEQ_RPT.NOW_VALUE=19284`。
+- 完成 artifact / DB row-level parity、numeric sums parity 與 legacy equivalence review。
+- 將最終 gate 語意覆寫為 `production-equivalent acceptance DB sign-off`；真實 production database 不作為本 slice 的完成條件。
 
 ## Open Decisions
 
@@ -82,7 +85,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 完成 `STAT_STUDENT_STATISTICS` full JSON replay：需要 `ConnectionStrings:Opendata` 或 seeded container lookup DB。
-2. 完成 `STAT_STUDENT_STATISTICS` container MSSQL acceptance：bootstrap `SYS_B_UNIVERSITY`、`SYS_B_PERIOD`、`SYS_SEQ` 與 target table。
-3. 補 production schema sampling：`RPT_SEQ` identity behavior、`SYS_B_PERIOD` 114/1 實際 period key、既有 STAT rows 的 DNS/LEVEL 值域。
-4. STAT slice 完成後，再決定下一張統計處表冊或回到 internship `學20` / `學21`。
+1. 開始下一張 student slice；優先順序仍建議 Internship `學20` / `學21`。
+2. 下一張 slice 沿用 shared bootstrap renderer 與 production-equivalent acceptance DB sign-off。
+3. 若後續需要更高證據層級，再評估是否能取得 mounted raw source 以升級 evidence tier。

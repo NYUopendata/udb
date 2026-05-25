@@ -159,6 +159,6 @@ Document metadata:
 開始實作時仍需由實際 reverse analysis 補出的資料：
 
 - `FrmStatStudentStatistics.cs` 的完整欄位 mapping 與 legacy row filtering 細節。
-- `STAT_STUDENT_STATISTICS` 的 production identity / sequence 實際行為。
+- `STAT_STUDENT_STATISTICS` 在 production-equivalent acceptance DB 下的 `RPT_SEQ` / `SEQ_RPT` parity 行為與 sign-off 定義。
 - `SRC-STAT-P3 / 學1-1` 的 checksum、資料列範圍與 numeric sum 欄位。
 - Acceptance DB dependency inventory 中 reference seed 的最小必要資料列。

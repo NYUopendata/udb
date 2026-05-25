@@ -1,25 +1,26 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 0.3.0
+- Version: 0.4.0
 - Status: active
-- Last updated: 2026-05-22
+- Last updated: 2026-05-25
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.4.0 / 2026-05-25: Closed the first STAT slice gates, updated gate semantics to production-equivalent acceptance DB sign-off, and advanced the slice to `CLI_DONE`.
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
 
 ## Current State
 
-Student migration 已進入第一張 STAT slice trial：`STAT_STUDENT_STATISTICS` / `學1-1` 已有 contract、獨立 slice packet、CLI command、reader normalization、JSON/MSSQL persistence seam 與 focused tests。
+Student migration 的第一張 STAT slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 已完成 contract、獨立 slice packet、CLI command、reader normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review。
 
 校17 teacher teaching ratio 是 school / 課程網報表，已移至 `../../school/report-migration/`。
 
-`student-migration-checklist.md` 已標記 `STAT_STUDENT_STATISTICS` 為 `CLI_PARTIAL`；尚未標記 `CLI_DONE`，因 full JSON replay 與 MSSQL acceptance 尚未完成。
+`student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS` 標記為 `CLI_DONE`；本 slice 的最終 gate 已改寫為 production-equivalent acceptance DB sign-off，並已完成。
 
 ## Initial Evidence
 
@@ -43,15 +44,15 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Current STAT Slice Gate
 
-`stat-student-statistics/acceptance-evidence.md` 是目前 remaining gate source of truth：
+`stat-student-statistics/acceptance-evidence.md` 是目前 closeout source of truth：
 
-- full real-source JSON replay pending：需要 `ConnectionStrings:Opendata` 或 seeded local container lookup DB。
-- container MSSQL acceptance pending：需要 shared bootstrap renderer 產出 DB、seed `SYS_B_UNIVERSITY` / `SYS_B_PERIOD` / `SYS_SEQ`。
-- production write sign-off blocked：需先查 `STAT_STUDENT_STATISTICS.RPT_SEQ` identity behavior。
+- production-equivalent acceptance DB sign-off：已完成。
+- evidence tier：Tier B（source copy replay artifact -> DB verification）。
+- 真實 production database 不在本 slice SOP 驗收邊界內。
 
 ## Suggested First Slice
 
-`STAT_STUDENT_STATISTICS` 完成前不要切到下一張。若完成後要繼續 student 系列，原先第一批建議仍是 Internship 兩張：
+本 slice 已完成。若要繼續 student 系列，原先第一批建議仍是 Internship 兩張：
 
 - `StudentInternshipSituation` / `學20`
 - `StudentInternshipInstitution` / `學21`

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.55.0
+- Version: 1.55.1
 - Status: implemented
-- Last updated: 2026-05-22
+- Last updated: 2026-05-25
 - Changelog:
+  - 1.55.1 / 2026-05-25: Closed the first student STAT slice with Tier B production-equivalent acceptance DB parity sign-off and updated its contract bindings.
   - 1.55.0 / 2026-05-22: Added the first student STAT import contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
   - 1.54.1 / 2026-05-21: Bound school17 shared bootstrap seed to the `UNI-` university key prefix after renderer-based MSSQL acceptance rerun.
   - 1.54.0 / 2026-05-21: Implemented the shared MSSQL acceptance DB bootstrap renderer and standardized generated bootstrap artifacts.

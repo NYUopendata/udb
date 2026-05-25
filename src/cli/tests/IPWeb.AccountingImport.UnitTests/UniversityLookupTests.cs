@@ -40,7 +40,10 @@ public sealed class UniversityLookupTests
             NormalizeSql("RIGHT('00'+CAST(UNIVERSITY_ID AS VARCHAR),4)=@UniversityId"),
             NormalizeSql(sql),
             StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("ACTIVE", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(
+            NormalizeSql("AND ACTIVE='Y'"),
+            NormalizeSql(sql),
+            StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("IS_OLD", sql, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("UNIVERSITY_STATE", sql, StringComparison.OrdinalIgnoreCase);
     }

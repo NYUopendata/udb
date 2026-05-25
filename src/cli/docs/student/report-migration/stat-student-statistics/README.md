@@ -1,9 +1,9 @@
 # STAT_STUDENT_STATISTICS Migration Slice
 
 Document metadata:
-- Version: 0.1.0
-- Status: implemented-json-ready
-- Last updated: 2026-05-22
+- Version: 0.2.0
+- Status: acceptance-complete
+- Last updated: 2026-05-25
 
 ## Scope
 
@@ -22,7 +22,7 @@ Document metadata:
 | --- | --- |
 | `reverse-analysis.md` | Legacy behavior, source shape, root-cause matrix, and normalization decisions. |
 | `test-design.md` | GWT/AAA test packet used before implementation. |
-| `acceptance-evidence.md` | Current validation evidence and remaining MSSQL gate. |
+| `acceptance-evidence.md` | Final validation evidence, production-equivalent acceptance DB sign-off, and legacy equivalence result. |
 
 ## Current implementation
 
@@ -38,3 +38,5 @@ dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImpo
 ```
 
 The importer accepts the raw STAT P3 header block directly, preserves source data cells, validates `計=男+女`, expands male/female into separate target rows, and writes `DATA_SOURCE=STAT`, `STATUS=Normal`, `GRADE=0`, `HAVE_DATA=Y`, `ACTIVE=N`.
+
+This slice has completed full JSON replay, container MSSQL acceptance, artifact/DB row parity, and legacy equivalence review with Tier B evidence.

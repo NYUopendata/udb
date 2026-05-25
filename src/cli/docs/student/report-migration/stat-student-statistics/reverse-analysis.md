@@ -2,8 +2,8 @@
 
 Document metadata:
 - Version: 0.1.0
-- Status: implemented-json-ready
-- Last updated: 2026-05-22
+- Status: acceptance-reviewed
+- Last updated: 2026-05-25
 
 ## Legacy findings
 
@@ -46,7 +46,7 @@ Contract-declared defaults:
 | --- | --- | --- |
 | `學期` | `1` | The STAT annual source omits semester but legacy period lookup requires it. |
 | `DATA_SOURCE` | `STAT` | Slice source catalog is 統計處; filename substring inference is not reliable for this package file. |
-| `STATUS` | `Normal` | 學1-1 is formal-enrollment student count. |
+| `STATUS` | `Normal` | 學1-1 is formal-enrollment student count. When the raw `TO平台PART3...` package file is used directly, this is a contract-level normalization over legacy filename inference. |
 | `COUNTY_ID` | `-` | Source shape omits city. |
 
 ## Root-cause matrix
@@ -59,3 +59,9 @@ Contract-declared defaults:
 | No STAT CLI command existed | Add command contract | Pipeline/write-plan tests | `student-stat-student-statistics import`. |
 | Target key requires `SEQ_RPT` | Add `SYS_SEQ` dependency | SQL persistence key allocation test | `SqlStatStudentStatisticsPersistence` uses `DapperSysSequenceService`. |
 | Acceptance DB dependencies were implicit | Add inventory | Contract YAML parse and bootstrap use | Contract records actual call-site dependencies. |
+
+## Legacy equivalence notes
+
+1. `DapperUniversityQueryService` now restricts lookup to `SYS_B_UNIVERSITY.ACTIVE='Y'`, matching `UniversityQueryService.Initial()`.
+2. For this acceptance source, lookup coverage is complete (`147` distinct `UNIVERSITY_KEY`, `9642` source rows, `19284` prepared rows), so the CLI's skip-on-miss branch is not exercised.
+3. The remaining intentional deviation is `STATUS='Normal'` for raw `TO平台PART3...` input. Legacy would only derive `Normal` from filenames containing `學生人數`; the contract fixes the value based on report scope rather than package filename.
