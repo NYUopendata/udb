@@ -1,12 +1,13 @@
 # 校17 Teacher Teaching Ratio Migration
 
 Document metadata:
-- Version: 1.5.0
+- Version: 1.6.0
 - Status: implemented
 - Last updated: 2026-05-21
 - Scope: `teacher-teaching-ratio import`
 - Source report: 校17.學校課程數由專兼任教師授課數及其比率-以「校」統計
 - Changelog:
+  - 1.6.0 / 2026-05-21: Recorded production tunnel import acceptance, production `rpt_seq` IDENTITY behavior, and separate HEIP/IP connection binding for university/period lookup.
   - 1.5.0 / 2026-05-21: Recorded shared-bootstrap-renderer MSSQL acceptance rerun and `UNI-` university key prefix binding.
   - 1.4.0 / 2026-05-21: Added the formal shared bootstrap renderer command for 校17 acceptance DB artifacts.
   - 1.3.0 / 2026-05-20: Added acceptance DB dependency matrix and evidence tier classification from the pilot review.
@@ -46,6 +47,7 @@ ERD DDL 來源：
 CLI persistence 修正：
 - legacy DataTable 欄位使用 `TRX_USER_KEY`，但 ERD 實體欄位是 `trx_user`。
 - 新 CLI 的 SqlBulkCopy 採 name mapping，因此 DataTable 欄位使用 ERD 實際欄名 `trx_user`。
+- Formal production schema confirms both target `rpt_seq` columns are `IDENTITY(1,1)`. CLI SqlBulkCopy does not use `KeepIdentity`, so production generates `rpt_seq`; container bootstrap DDL must not be treated as proof that production requires caller-supplied `rpt_seq` values.
 
 ## Acceptance DB Dependency Matrix
 
@@ -56,7 +58,7 @@ Shared bootstrap contract：`src/cli/docs/contracts/shared-acceptance-db-bootstr
 | Object | Role | Required by school17 call-site | Call-site refs | DDL source | Seed / reset / verification |
 | --- | --- | --- | --- | --- | --- |
 | `SYS_B_UNIVERSITY` | University lookup | Yes | `DapperUniversityQueryService.cs` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md` | Seed current-school rows from accepted source/artifact; reset by delete/reseed; verify selected school ids resolve to `UNIVERSITY_KEY`. |
-| `SYS_B_PERIOD` | Period lookup | Yes | `PeriodKeyResolvers.cs` | `Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md` | Seed accepted year/semester rows; reset by delete/reseed; verify `YEAR` + `SEMESTER` returns expected `PERIOD_KEY`. |
+| `SYS_B_PERIOD` | Period lookup | Yes | `PeriodKeyResolvers.cs` | `Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md` | Production lookup uses `ulist` / `IP_Conn_Production`; container acceptance may co-locate the table but must preserve the source database distinction. |
 | `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO` | Target report raw table | Yes | `SqlTeacherTeachingRatioPersistence.cs` | `Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_adjunct_teacher_ratio.md` | Starts empty; reset before import; verify row count, ordered values, and ratio sums. |
 | `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION` | Target report raw table | Yes | `SqlTeacherTeachingRatioPersistence.cs` | `Docs/ERD/HEIP_114_PRODUCTION/tables/sird_regular_course_teaching_allocation.md` | Starts empty; reset before import; verify row count, ordered values, and allocation sum. |
 
@@ -238,6 +240,27 @@ Shared bootstrap renderer rerun（2026-05-21）：
   - `part_time_teacher_teaching_ratio` sum：`4153.64`
   - `allocation` sum：`209731`
   - Mismatches：`[]`
+
+Formal production 福智 import acceptance（2026-05-21）：
+- Connectivity：direct ARP route to `140.125.243.100` was unavailable in this runtime; production SQL was reached through the local tunnel `127.0.0.1:11433`.
+- Runtime connection binding：
+  - `opendata` / HEIP target and university lookup：`HEIP_114_PRODUCTION`.
+  - `ulist` / period lookup：`IP_114_PRODUCTION`.
+  - Local credentials were loaded from an uncommitted temporary override and are intentionally omitted.
+- Production schema preflight：
+  - `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO.rpt_seq` is `IDENTITY(1,1)`.
+  - `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION.rpt_seq` is `IDENTITY(1,1)`.
+  - `SYS_B_PERIOD` exists in `IP_114_PRODUCTION`, not `HEIP_114_PRODUCTION`.
+- CLI import outcome for `/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/高教司/(1階)【校17】課程數比率表_福智.xlsx`：
+  - `success = true`.
+  - `sourceRowCount = 1`.
+  - `preparedRowCount = 5`.
+  - `committedRowCount = 5`.
+- Production DB verification：
+  - `SYS_B_UNIVERSITY` 福智：`UNIVERSITY_ID = 1R10`, `UNIVERSITY_KEY = 00001F02B415`, `ACTIVE = Y`.
+  - `SYS_B_PERIOD` 114/1：`PERIOD_KEY = 00002090C5F2`.
+  - `SIRD_REGULAR_ADJUNCT_TEACHER_RATIO`：`ID = 114-S20-1R10-1`, `RPT_SEQ = 3097`, `ACTIVE = N`.
+  - `SIRD_REGULAR_COURSE_TEACHING_ALLOCATION`：4 rows, `RPT_SEQ = 12382..12385`, all `ACTIVE = N`, allocation sum `26`.
 
 ## Remaining Gate
 

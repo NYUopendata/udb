@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: school_teacher_teaching_ratio_import
 metadata:
   created_date: "2026-05-20"
-  version: "1.3.0"
+  version: "1.4.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#schoolteacher_teaching_ratioimport
   changelog:
+    - version: "1.4.0"
+      date: "2026-05-21"
+      category: patch
+      change_set: production_connection_split_and_identity_acceptance
+      binding_ref: narratives/school-teacher-teaching-ratio.md#version-140
     - version: "1.3.0"
       date: "2026-05-21"
       category: patch
@@ -140,11 +145,15 @@ pipeline:
 rules:
   period_key:
     source: SYS_B_PERIOD lookup by year and semester
+    connection_role: ulist
+    production_database: IP_114_PRODUCTION
     semester_transfer:
       上: "1"
       下: "2"
   university_key:
     source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
     not_found: skip_row_as_non_current_school
   id:
     template: "{year}-S20-{university_id}-{semester}"
@@ -171,6 +180,8 @@ rules:
         source_header: 兼任教師授課數選修
 persistence:
   report_contract_ref: school.teacher_teaching_ratio.persistence
+  production_database: HEIP_114_PRODUCTION
+  rpt_seq_generation: database_identity_without_keep_identity
 acceptance_db:
   bootstrap_contract_ref: shared.acceptance_db.bootstrap
   evidence_tier: B

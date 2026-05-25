@@ -179,20 +179,28 @@ public static class TeacherTeachingRatioCommand
             return false;
         }
 
-        var connectionString = CliSettings.LoadDefault().GetConnectionString("Opendata");
-        if (string.IsNullOrWhiteSpace(connectionString))
+        var settings = CliSettings.LoadDefault();
+        var opendataConnectionString = settings.GetConnectionString("Opendata");
+        if (string.IsNullOrWhiteSpace(opendataConnectionString))
         {
             universityResolver = default!;
             periodResolver = default!;
-            issue = new("ReferenceLookupUnavailable", "ConnectionStrings:Opendata is required for legacy university and period lookup.", null, null);
+            issue = new("ReferenceLookupUnavailable", "ConnectionStrings:Opendata is required for legacy university lookup.", null, null);
             return false;
         }
 
-        var connectionFactory = new SqlConnectionFactory(connectionString);
+        var periodConnectionString = settings.GetConnectionString("Ulist");
+        if (string.IsNullOrWhiteSpace(periodConnectionString))
+        {
+            periodConnectionString = opendataConnectionString;
+        }
+
+        var connectionFactory = new SqlConnectionFactory(opendataConnectionString);
+        var periodConnectionFactory = new SqlConnectionFactory(periodConnectionString);
         universityResolver = new LegacyUniversityKeyResolver(
             new DapperUniversityQueryService(connectionFactory),
             string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
-        periodResolver = new DapperPeriodKeyResolver(connectionFactory);
+        periodResolver = new DapperPeriodKeyResolver(periodConnectionFactory);
         issue = default!;
         return true;
     }
