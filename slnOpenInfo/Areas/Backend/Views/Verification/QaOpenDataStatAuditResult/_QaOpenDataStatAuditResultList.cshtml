@@ -35,9 +35,9 @@
                     @{ string userkey = User.GetUserKey(); }
                     @if (Model.DataList.ToList().Where(x => x.QA_OPENDATA_STAT_KEY.Equals(Model.MasterPrimaryKey) && x.TRX_USER_KEY.Equals(userkey)).Count() == 0)
                     {
-                        @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'>填寫錯誤原因</span>", "AddNew", "AddNew", Model.ControllerName
+                        @Html.NoEncodeActionLink("<span class='fa-solid fa-plus'></span> <span style='white-space: nowrap;'>填寫錯誤原因</span>", "AddNew", "AddNew", Model.ControllerName
 , routeValues: new FormDataRequest { MasterPrimaryKey = Model.MasterPrimaryKey, PageSize = Model.PageSize, PageNumber = Model.PageNumber }
-, htmlAttributes: new { data_modal = "", @class = "btn btn-primary" })
+, htmlAttributes: new { data_modal = "", @class = "btn btn-primary", style = "white-space: nowrap;" })
                     }
                 </div>
             </th>
@@ -70,9 +70,9 @@
                         }
                         @if (!hasFile)
                         {
-                            @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'>修改</span>", "Edit", "Edit", Model.ControllerName
+                            @Html.NoEncodeActionLink("<span class='fa-solid fa-pencil'></span> <span style='white-space: nowrap;'>修改</span>", "Edit", "Edit", Model.ControllerName
 , routeValues: new FormDataRequest { PrimaryKey = item.AUDIT_RESULT_KEY, PageNumber = Model.PageNumber, PageSize = Model.PageSize }
-, htmlAttributes: new { data_modal = "", @class = "btn btn-outline-secondary" })
+, htmlAttributes: new { data_modal = "", @class = "btn btn-outline-secondary", style = "white-space: nowrap;" })
                         }
                     </div>
                 </td>
