@@ -88,6 +88,67 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "教育業", "4", "0", "4", "0", "0", "0", "0", "0", "4"], matrix[1])
             self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "公共行政及國防、強制性社會安全", "3", "0", "9", "0", "0", "0", "0", "0", "9"], matrix[2])
 
+    def test_gwt_moe_part_time_student_assistant_hedb_sheet_is_flattened_from_title_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)【學17】兼任助理-4.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學17", self.moe_part_time_student_assistant_rows())
+            self.write_config(config, [self.moe_part_time_student_assistant_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學17")
+
+            self.assertEqual("student-moe-part-time-student-assistant-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2], manifest["sourceHeaderRows"])
+            self.assertEqual(3, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.moe_part_time_student_assistant_headers(), manifest["headers"])
+            self.assertEqual(self.moe_part_time_student_assistant_headers(), matrix[0])
+            self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "15", "27"], matrix[1])
+            self.assertEqual(["113", "公立", "一般大學", "0002", "國立清華大學", "30", "44"], matrix[2])
+
+    def test_gwt_moe_part_time_student_assistant_tvedb_sheet_stops_before_footer(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學17", self.moe_part_time_student_assistant_tvedb_rows())
+            self.write_config(config, [self.moe_part_time_student_assistant_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學17")
+
+            self.assertEqual("student-moe-part-time-student-assistant-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2], manifest["sourceHeaderRows"])
+            self.assertEqual(3, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.moe_part_time_student_assistant_headers(), matrix[0])
+            self.assertEqual(["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "9", "12"], matrix[1])
+            self.assertEqual(["113", "私立", "技專校院", "1058", "朝陽科技大學", "5", "8"], matrix[2])
+
     def test_gwt_student_internship_situation_sheet_is_flattened_from_grouped_headers(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -230,6 +291,74 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             "headers": NormalizeStudentExcelTests.student_internship_institution_headers(),
             "stopBefore": ["註", "備註", "資料來源"],
         }
+
+    @staticmethod
+    def moe_part_time_student_assistant_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-moe-part-time-student-assistant-{source}",
+            "fileNamePattern": ".*【學17】兼任助理.*\\.xlsx$" if is_hedb else ".*學17、學18、學19\\.兼任助理.*\\.xlsx$",
+            "sheetName": "學17",
+            "target": {
+                "titleZh": "獎助生及勞僱型學生兼任助理人數-以「校」統計",
+                "legacyForm": "FrmMoePartTimeStudentAssistant.cs",
+                "table": "MOE_PART_TIME_STUDENT_ASSISTANT",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學17-獎助生及勞僱型學生兼任助理人數-校統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.moe_part_time_student_assistant_source_headers(),
+            "headers": NormalizeStudentExcelTests.moe_part_time_student_assistant_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def moe_part_time_student_assistant_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校代碼",
+            "學校名稱",
+            "獎助生人數",
+            "勞僱型學生兼任助理人數",
+        ]
+
+    @staticmethod
+    def moe_part_time_student_assistant_source_headers():
+        return [
+            ["學17.獎助生及勞僱型學生兼任助理人數-以「校」統計"],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "獎助生人數(含研究獎助生、附服務負擔助學生)",
+                "勞僱型學生兼任助理人數(含研究助理、教學助理、工讀生)",
+            ],
+        ]
+
+    @classmethod
+    def moe_part_time_student_assistant_rows(cls):
+        return [
+            *cls.moe_part_time_student_assistant_source_headers(),
+            ["113", "公立", "一般大學", "0001", "國立政治大學", "15", "27"],
+            ["113", "公立", "一般大學", "0002", "國立清華大學", "30", "44"],
+            [],
+            ["統計說明", "測試說明"],
+        ]
+
+    @classmethod
+    def moe_part_time_student_assistant_tvedb_rows(cls):
+        return [
+            *cls.moe_part_time_student_assistant_source_headers(),
+            ["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "9", "12"],
+            ["113", "私立", "技專校院", "1058", "朝陽科技大學", "5", "8"],
+            [],
+            ["統計說明", "測試說明"],
+        ]
 
     @staticmethod
     def student_internship_institution_headers():

@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 0.7.0
+- Version: 0.8.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.8.0 / 2026-05-26: Added the `學17 / MoePartTimeStudentAssistant` implementation, acceptance evidence, and assistant-family sequencing notes.
   - 0.7.0 / 2026-05-26: Added the `學20 / StudentInternshipSituation` implementation, acceptance evidence, and closeout notes.
   - 0.6.0 / 2026-05-26: Added the `學21 / StudentInternshipInstitution` implementation, acceptance evidence, and bootstrap hardening notes.
   - 0.5.0 / 2026-05-26: Added the `學1-1` Python normalization remediation and rebound the slice to the shared normalized-workbook SOP.
@@ -134,6 +135,26 @@ ERD DDL coverage:
   - combined MSSQL `2961` situation rows, `29610` stats rows, `14805` hours rows
   - combined sums `stats=169770`, `hours=78117039.29`
 
+## 2026-05-26 Assistant Slice `學17`
+
+- 新增 `student-moe-part-time-student-assistant import`，對應 legacy `FrmMoePartTimeStudentAssistant`。
+- 完成 dual-source reverse analysis：HEDB `學17` 與 TVEDB `學17` 都是 title row + single header row + data rows。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-moe-part-time-student-assistant-hedb` / `student-moe-part-time-student-assistant-tvedb`，將 `學校統計處代碼` 與長中文 count headers canonicalize 成 flat headers。
+- 明確處理三個高風險邊界：
+  - `ASSISTANT_TYPE` 必須寫 `AWARD` / `LABOR`，不是中文欄名；
+  - `DATA_SOURCE` 必須用 full path 或 normalized artifact prefix 推斷；
+  - sequential MSSQL acceptance 的 `rpt_seq` 必須先讀 `MAX(rpt_seq)+1` offset，不能每次從 `0` 重頭開始。
+- 新增單表 persistence：
+  - `MOE_PART_TIME_STUDENT_ASSISTANT`
+- 真實 normalization 結果：
+  - HEDB `74` rows，data checksum `3ba622068dacec1d6bdbdb1362b12783346be372d9e0d09a253780e5c9693e43`
+  - TVEDB `73` rows，data checksum `97fb53843420b1acc30cdf516845f132733fca2e9dfdd58f59c95bbfa7f76261`
+- 真實 acceptance 結果：
+  - HEDB JSON `74 -> 148`
+  - TVEDB JSON `73 -> 146`
+  - combined MSSQL `294` target rows
+  - combined sums `count=258010`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -143,6 +164,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `MoePartTimeStudentAssistant` / `學17`。
-2. 沿用 `raw multi-sheet workbook -> Python normalization -> CLI import`、shared bootstrap renderer、dual-source sequential MSSQL acceptance。
-3. `學17` 完成後，接著處理 `學18` / `學19` assistant 系列。
+1. 直接接 `MoePartTimeStudentAssistantImplementation` / `學18`。
+2. 沿用 `raw workbook -> Python normalization -> CLI import`、shared bootstrap renderer、dual-source sequential MSSQL acceptance。
+3. `學18` 完成後，接著處理 `學19 / MoePartTimeStudentAssistantAvgSalary`。

@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 0.7.0
+- Version: 0.8.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.8.0 / 2026-05-26: Closed `學17 / MoePartTimeStudentAssistant` and moved the next recommendation to `學18 / MoePartTimeStudentAssistantImplementation`.
   - 0.7.0 / 2026-05-26: Closed `學20 / StudentInternshipSituation` and moved the next recommendation to `學17 / MoePartTimeStudentAssistant`.
   - 0.6.0 / 2026-05-26: Closed `學21 / StudentInternshipInstitution` and advanced the next recommendation to `學20 / StudentInternshipSituation`.
   - 0.5.0 / 2026-05-26: Rebound `學1-1` to the Python normalization path fed from the 156 統計處 multi-sheet raw workbook.
@@ -19,15 +20,16 @@ Document metadata:
 
 ## Current State
 
-Student migration 目前已完成三張 slices：
+Student migration 目前已完成四張 slices：
 
 - `STAT_STUDENT_STATISTICS` / `學1-1`
 - `StudentInternshipInstitution` / `學21`
 - `StudentInternshipSituation` / `學20`
+- `MoePartTimeStudentAssistant` / `學17`
 
 校17 teacher teaching ratio 是 school / 課程網報表，已移至 `../../school/report-migration/`。
 
-`student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS`、`StudentInternshipInstitution` 與 `StudentInternshipSituation` 標記為 `CLI_DONE`；三張 slice 都以 production-equivalent acceptance DB sign-off 關閉。
+`student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS`、`StudentInternshipInstitution`、`StudentInternshipSituation` 與 `MoePartTimeStudentAssistant` 標記為 `CLI_DONE`；四張 slice 都以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Initial Evidence
 
@@ -62,12 +64,12 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 本 slice 已完成。若要繼續 student 系列，下一張建議直接接：
 
-- `MoePartTimeStudentAssistant` / `學17`
+- `MoePartTimeStudentAssistantImplementation` / `學18`
 
 理由：
 
-- 使用者先前指定 assistant family 是 internship 後的次順位，現在 internship `學20 / 學21` 已全部完成。
-- `學17` source pair 已明確（高教 / 技職各一份），target table 也相對集中，適合先建立 assistant family 的 shared import pattern。
-- `學17` 完成後即可沿同 family 再處理 `學18` / `學19`。
+- `學17` 已完成並建立 assistant family 的 shared import pattern：normalization mapping、`AWARD/LABOR` row expansion、`SEQ_RPT` key allocation、sequential `rpt_seq` MSSQL acceptance。
+- `學18` 與 `學19` 仍共用相同 source family，接續成本最低。
+- `學18` 比 `學19` 更接近 headcount-style single-table slice，適合先接。
 
-次順位是 `MoePartTimeStudentAssistantImplementation` / `學18`，再來是 `MoePartTimeStudentAssistantAvgSalary` / `學19`。
+次順位是 `MoePartTimeStudentAssistantAvgSalary` / `學19`。
