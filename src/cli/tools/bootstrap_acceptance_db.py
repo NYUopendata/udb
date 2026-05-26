@@ -116,7 +116,10 @@ def render_command(args: argparse.Namespace) -> dict[str, Any]:
 
     baseline_entries = required_baseline_entries(shared_contract)
     combobox_seed_rows = seed_policy_rows(baseline_entries, "SSYS_COMBOBOX_LIST")
-    system_det_seed_rows = seed_policy_rows(baseline_entries, "SYS_SYSTEM_DET")
+    system_det_seed_rows = [
+        *seed_policy_rows(baseline_entries, "SYS_SYSTEM_DET"),
+        *slice_system_det_seed_rows(slice_contract),
+    ]
     university_key_prefix = read_university_key_prefix(slice_contract)
     target_entries = target_dependency_entries(slice_contract)
     extra_targets = [
@@ -289,6 +292,23 @@ def read_university_key_prefix(contract: dict[str, Any]) -> str:
     return value
 
 
+def slice_system_det_seed_rows(contract: dict[str, Any]) -> list[dict[str, Any]]:
+    acceptance_db = contract.get("acceptance_db") if isinstance(contract, dict) else None
+    if not isinstance(acceptance_db, dict):
+        return []
+    overrides = acceptance_db.get("reference_seed_overrides")
+    if overrides is None:
+        return []
+    if not isinstance(overrides, dict):
+        raise BootstrapRenderError("acceptance_db.reference_seed_overrides must be an object when provided.")
+    rows = overrides.get("system_det_rows")
+    if rows is None:
+        return []
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise BootstrapRenderError("acceptance_db.reference_seed_overrides.system_det_rows must be a list of objects.")
+    return rows
+
+
 def seed_policy_rows(baseline_entries: list[dict[str, Any]], table_name: str) -> list[dict[str, Any]]:
     for entry in baseline_entries:
         if entry.get("table") != table_name:
@@ -392,7 +412,7 @@ def render_create_database_sql() -> str:
         "SET NOCOUNT ON;\n\n"
         "IF DB_ID(N'$(DB_NAME)') IS NULL\n"
         "BEGIN\n"
-        "    DECLARE @createDatabaseSql nvarchar(max) = N'CREATE DATABASE ' + QUOTENAME(N'$(DB_NAME)') + N';';\n"
+        "    DECLARE @createDatabaseSql nvarchar(max) = N'CREATE DATABASE ' + QUOTENAME(N'$(DB_NAME)') + N' COLLATE Chinese_Taiwan_Stroke_CI_AS;';\n"
         "    EXEC sys.sp_executesql @createDatabaseSql;\n"
         "END;\n"
         "GO\n\n"
@@ -633,6 +653,7 @@ def render_verify_sql(
 
 def render_lookup_smoke(slice_contract: dict[str, Any], periods: list[PeriodSeed]) -> str:
     dependencies = slice_contract.get("acceptance_db", {}).get("actual_callsite_dependencies", [])
+    system_det_rows = slice_system_det_seed_rows(slice_contract)
     names = {
         dependency.get("object_name")
         for dependency in dependencies
@@ -665,6 +686,24 @@ def render_lookup_smoke(slice_contract: dict[str, Any], periods: list[PeriodSeed
             "    THROW 51111, 'DapperPeriodKeyResolver support query returns no rows.', 1;\n"
             "END;\n"
         )
+    if "SYS_SYSTEM_DET" in names and system_det_rows:
+        system_names = [
+            require_string(row, "system_name")
+            for row in system_det_rows
+        ]
+        for index, system_name in enumerate(dict.fromkeys(system_names), start=1):
+            checks.append(
+                "IF NOT EXISTS\n"
+                "(\n"
+                "    SELECT 1\n"
+                "    FROM dbo.SYS_SYSTEM_DET\n"
+                f"    WHERE LTRIM(RTRIM(SYSTEM_NAME)) = {sql_literal(system_name)}\n"
+                "      AND ACTIVE = 'Y'\n"
+                ")\n"
+                "BEGIN\n"
+                f"    THROW {51111 + index}, 'SYS_SYSTEM_DET support query returns no rows for {system_name}.', 1;\n"
+                "END;\n"
+            )
     return "\n".join(checks)
 
 
@@ -845,7 +884,7 @@ def git_rev(repo_root: Path) -> str | None:
 
 
 def sql_literal(value: str) -> str:
-    return "'" + value.replace("'", "''") + "'"
+    return "N'" + value.replace("'", "''") + "'"
 
 
 def sql_value(value: object) -> str:

@@ -54,6 +54,40 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "216", "58", "158", "0001", "01111001"], matrix[1])
             self.assertEqual(["114", "公立", "一般", "國立政治大學", "教育學系", "D", "D", "103", "47", "56", "0001", "01111001"], matrix[2])
 
+    def test_gwt_student_internship_institution_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)學20、學21.學生實習(高教)(1141215).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學21", self.student_internship_institution_rows())
+            self.write_config(config, [self.student_internship_institution_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學21")
+
+            self.assertEqual("student-internship-institution-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.student_internship_institution_headers(), manifest["headers"])
+            self.assertEqual(self.student_internship_institution_headers(), matrix[0])
+            self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "教育業", "4", "0", "4", "0", "0", "0", "0", "0", "4"], matrix[1])
+            self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "公共行政及國防、強制性社會安全", "3", "0", "9", "0", "0", "0", "0", "0", "9"], matrix[2])
+
     def run_main(self, *args):
         stdout = io.StringIO()
         stderr = io.StringIO()
@@ -139,6 +173,105 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             *cls.stat_student_source_headers(),
             ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "216", "58", "158", "0001", "01111001"],
             ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "D", "103", "47", "56", "0001", "01111001"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def student_internship_institution_mapping():
+        return {
+            "id": "student-internship-institution-hedb",
+            "fileNamePattern": ".*學生實習\\(高教\\).*\\.xlsx$",
+            "sheetName": "學21",
+            "target": {
+                "titleZh": "學生實習機構及權益保障",
+                "legacyForm": "FrmStudentInternshipInstitution.cs",
+                "table": "SIRD_STUDENT_INTERNSHIP_INSTITUTION",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類",
+                "reportName": "學21-學生實習機構及權益保障",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.student_internship_institution_source_headers(),
+            "headers": NormalizeStudentExcelTests.student_internship_institution_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def student_internship_institution_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校代碼",
+            "學校名稱",
+            "學系代碼",
+            "學系名稱",
+            "學制名稱",
+            "實習機構行業別",
+            "實習機構數",
+            "投保勞保",
+            "投保校外實習保險",
+            "投保兩者皆有",
+            "投保兩者皆無",
+            "待遇工資",
+            "待遇獎學金",
+            "待遇津貼",
+            "待遇無",
+        ]
+
+    @staticmethod
+    def student_internship_institution_source_headers():
+        return [
+            ["學21.學生實習機構及權益保障"],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "系所代碼",
+                "系所名稱",
+                "學制班別",
+                "實習機構行業別",
+                "實習機構數",
+                "投保情形(人次)",
+                "投保情形(人次)",
+                "投保情形(人次)",
+                "投保情形(人次)",
+                "實習待遇(人次)",
+                "實習待遇(人次)",
+                "實習待遇(人次)",
+                "實習待遇(人次)",
+            ],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校代碼",
+                "學校名稱",
+                "系所代碼",
+                "系所名稱",
+                "學制班別",
+                "實習機構行業別",
+                "實習機構數",
+                "僅勞保",
+                "僅校外實習保險",
+                "兩者皆有",
+                "兩者皆無",
+                "工資",
+                "獎學金",
+                "津貼",
+                "無",
+            ],
+        ]
+
+    @classmethod
+    def student_internship_institution_rows(cls):
+        return [
+            *cls.student_internship_institution_source_headers(),
+            ["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "教育業", "4", "0", "4", "0", "0", "0", "0", "0", "4"],
+            ["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "公共行政及國防、強制性社會安全", "3", "0", "9", "0", "0", "0", "0", "0", "9"],
             [],
             ["註", "測試說明"],
         ]

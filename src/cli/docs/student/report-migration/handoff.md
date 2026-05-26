@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 0.5.0
+- Version: 0.6.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.6.0 / 2026-05-26: Closed `學21 / StudentInternshipInstitution` and advanced the next recommendation to `學20 / StudentInternshipSituation`.
   - 0.5.0 / 2026-05-26: Rebound `學1-1` to the Python normalization path fed from the 156 統計處 multi-sheet raw workbook.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice gates, updated gate semantics to production-equivalent acceptance DB sign-off, and advanced the slice to `CLI_DONE`.
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
@@ -17,11 +18,14 @@ Document metadata:
 
 ## Current State
 
-Student migration 的第一張 STAT slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 已完成 contract、獨立 slice packet、CLI command、Python normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review。
+Student migration 目前已完成兩張 slices：
+
+- `STAT_STUDENT_STATISTICS` / `學1-1`
+- `StudentInternshipInstitution` / `學21`
 
 校17 teacher teaching ratio 是 school / 課程網報表，已移至 `../../school/report-migration/`。
 
-`student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS` 標記為 `CLI_DONE`；本 slice 的最終 gate 已改寫為 production-equivalent acceptance DB sign-off，並已完成。
+`student-migration-checklist.md` 已將 `STAT_STUDENT_STATISTICS` 與 `StudentInternshipInstitution` 標記為 `CLI_DONE`；兩張 slice 都以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Initial Evidence
 
@@ -54,15 +58,14 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Suggested First Slice
 
-本 slice 已完成。若要繼續 student 系列，原先第一批建議仍是 Internship 兩張：
+本 slice 已完成。若要繼續 student 系列，下一張建議直接接：
 
 - `StudentInternshipSituation` / `學20`
-- `StudentInternshipInstitution` / `學21`
 
 理由：
 
-- 高教司與技職司 114 source workbook 明確，sheet 名稱直接是 `學20` / `學21`。
-- target table 集中在五張 internship SIRD tables，ERD DDL 已存在。
-- `OpenDataInputModel/Student` 已有 command handler，可直接 reverse application boundary。
+- 與已完成的 `學21` 共用同一對 HEDB / TVEDB raw workbooks、同一套 normalization / bootstrap renderer / acceptance SOP。
+- `學20` 雖然 target tables 增為三張，但 source / lookup / data_source provenance 邊界已在 `學21` closeout 中驗證。
+- 可以直接沿用本次補強過的 shared bootstrap renderer（`SYS_SYSTEM_DET` slice seed + Traditional Chinese collation）與 dual-source sequential MSSQL acceptance pattern。
 
-次順位可選 `MoePartTimeStudentAssistant*` (`學17` / `學18` / `學19`)，source 也明確，但會牽涉三個 MOE target table。
+次順位才是 `MoePartTimeStudentAssistant*` (`學17` / `學18` / `學19`)。

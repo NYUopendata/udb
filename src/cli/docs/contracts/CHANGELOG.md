@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.56.0
+- Version: 1.58.0
 - Status: implemented
 - Last updated: 2026-05-26
 - Changelog:
+  - 1.58.0 / 2026-05-26: Closed the student `學21` internship institution slice with dual-source normalization, JSON/MSSQL acceptance evidence, and contract bindings.
+  - 1.57.0 / 2026-05-26: Added shared bootstrap support for slice-level `SYS_SYSTEM_DET` seed overrides and Traditional Chinese acceptance DB collation.
   - 1.56.0 / 2026-05-26: Remediated the first student STAT slice to use Python normalization artifacts as the SOP primary path and added student normalization schemas.
   - 1.55.1 / 2026-05-25: Closed the first student STAT slice with Tier B production-equivalent acceptance DB parity sign-off and updated its contract bindings.
   - 1.55.0 / 2026-05-22: Added the first student STAT import contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
@@ -75,6 +77,13 @@ change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
 ## shared.acceptance_db.bootstrap
+
+### 1.2.0 - 2026-05-26
+
+Change type: minor, renderer capability extension.
+
+- Added slice-level `acceptance_db.reference_seed_overrides.system_det_rows` so report slices can render deterministic local `SYS_SYSTEM_DET` lookup rows without hand-editing generated SQL.
+- Updated generated create-database SQL to use `Chinese_Taiwan_Stroke_CI_AS`, preserving zh-TW `varchar` lookup values such as `SYS_SYSTEM_DET.SYSTEM_NAME`.
 
 ### 1.1.1 - 2026-05-21
 
@@ -154,6 +163,24 @@ Change type: initial contract baseline.
 - Bound the STAT P3 raw header block aliases, `計=男+女` invariant, fixed `DATA_SOURCE=STAT`, fixed `STATUS=Normal`, and `學期=1` default.
 - Recorded actual acceptance DB call-site dependencies: `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, and `STAT_STUDENT_STATISTICS`; `SYS_SYSTEM_DET` is shared-baseline only for this slice.
 - Bound semantic details to `narratives/student-stat-student-statistics.md`.
+
+## student.student_internship_institution.import
+
+### 1.1.0 - 2026-05-26
+
+Change type: patch, acceptance closeout and key hardening.
+
+- Decoupled the slice deterministic business key from lookup seed values by hashing `education_system_name` instead of embedding `school_system_id`.
+- Recorded dual-source acceptance evidence for HEDB `學21` (`3337 -> 30033`) and TVEDB `學21` (`3344 -> 30096`), including combined MSSQL verification of `6681` parent rows, `53448` detail rows, and matched numeric sums.
+- Bound slice-specific `SYS_SYSTEM_DET` acceptance seeds and sequential `rpt_seq` offset behavior required for dual-source MSSQL convergence.
+
+### 1.0.0 - 2026-05-26
+
+Change type: initial contract baseline.
+
+- Added the student internship institution CLI import contract for `SRC-HEDB-INTERNSHIP-20-21` and `SRC-TVEDB-INTERNSHIP-20-21` `學21 -> SIRD_STUDENT_INTERNSHIP_INSTITUTION` / `SIRD_STUDENT_INTERNSHIP_EQUITY`.
+- Bound grouped-header normalization, `SYS_B_UNIVERSITY` and `SYS_SYSTEM_DET` lookup dependencies, dual-table persistence, and deterministic identifier policy.
+- Bound semantic details to `narratives/student-internship-institution.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

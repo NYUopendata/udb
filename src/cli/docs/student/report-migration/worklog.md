@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 0.5.0
+- Version: 0.6.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.6.0 / 2026-05-26: Added the `學21 / StudentInternshipInstitution` implementation, acceptance evidence, and bootstrap hardening notes.
   - 0.5.0 / 2026-05-26: Added the `學1-1` Python normalization remediation and rebound the slice to the shared normalized-workbook SOP.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice with JSON replay, container MSSQL acceptance, legacy equivalence review, and gate wording overwrite.
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
@@ -89,16 +90,35 @@ ERD DDL coverage:
 - 以 normalized workbook 重跑 temporary MSSQL acceptance DB `IPWEB_STAT_STUDENT_IT`：`committedRowCount=19284`、`male_sum=523821`、`female_sum=533540`、`SEQ_RPT=19284`。
 - `學1-1` 的 reader raw header-block ingestion 保留為 compatibility path，不再視為 SOP 主路徑。
 
+## 2026-05-26 Internship Slice `學21`
+
+- 新增 `student-internship-institution import`，對應 legacy `FrmStudentInternshipInstitution`。
+- 完成 dual-source reverse analysis：`SRC-HEDB-INTERNSHIP-20-21 / 學21` 與 `SRC-TVEDB-INTERNSHIP-20-21 / 學21` 皆為 grouped-header raw workbook。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-internship-institution-hedb` / `student-internship-institution-tvedb` 兩個 mappings，保留 `高教司` / `技職司` provenance prefix。
+- 新增 `SYS_SYSTEM_DET` lookup resolver 與 dual-table persistence（`SIRD_STUDENT_INTERNSHIP_INSTITUTION` + `SIRD_STUDENT_INTERNSHIP_EQUITY`）。
+- 將 deterministic business key 從 legacy `GetHashCode()` 改成 source-intrinsic SHA-256 token，避免 parent/detail linkage 漂移。
+- shared bootstrap renderer 補強：
+  - slice-level `acceptance_db.reference_seed_overrides.system_det_rows`
+  - create-database 使用 `Chinese_Taiwan_Stroke_CI_AS`
+- 修補 `SqlStudentInternshipInstitutionPersistence` 的 `rpt_seq` offset，讓 HEDB / TVEDB 可 sequential 匯入同一 acceptance DB。
+- 真實 normalization 結果：
+  - HEDB `3337` rows，data checksum `21f5de29d898c1320ceae1f555d93ad92808572ab3d140ec15c6d0b71acb793b`
+  - TVEDB `3344` rows，data checksum `3237be23b9b379c5c5cb47f7fe275b1b5f9b6f5314f9aa13e59f87c35a46086d`
+- 真實 acceptance 結果：
+  - HEDB JSON `3337 -> 30033`
+  - TVEDB JSON `3344 -> 30096`
+  - combined MSSQL `6681` institution rows, `53448` equity rows
+  - combined sums `institution=41393`, `insurance=186501`, `salary=186501`
+
 ## Open Decisions
 
 尚未收斂的決策：
-- 第一張 STAT slice 的 MSSQL acceptance bootstrap seed 要使用哪份可提交外部的 deterministic school-list fixture provenance。
 - 各表冊的目標資料表、business key、upsert 規則與 LOG 規則。
 - source workbook 的權威路徑與年度驗收樣本。
 - 是否再補獨立的 student preprocessor contract YAML；目前先以 slice contract + normalization schema refs 管理。
 
 ## Next Steps
 
-1. 開始下一張 student slice；優先順序仍建議 Internship `學20` / `學21`。
-2. 下一張 slice 沿用 `raw multi-sheet workbook -> Python normalization -> CLI import` 與 shared bootstrap renderer / production-equivalent acceptance DB sign-off。
-3. 若後續需要更高證據層級，再評估是否能取得 mounted raw source 以升級 evidence tier。
+1. 直接接 `StudentInternshipSituation` / `學20`。
+2. 沿用 `raw multi-sheet workbook -> Python normalization -> CLI import`、shared bootstrap renderer、dual-source sequential MSSQL acceptance。
+3. `學20` 完成後，再回到 `學17` / `學18` / `學19` assistant 系列。

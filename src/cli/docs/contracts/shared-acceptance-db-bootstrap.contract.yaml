@@ -4,11 +4,16 @@ kind: docker_database_bootstrap_contract
 display_key: shared_acceptance_db_bootstrap
 metadata:
   created_date: "2026-05-20"
-  version: "1.1.1"
+  version: "1.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#sharedacceptance_dbbootstrap
   changelog:
+    - version: "1.2.0"
+      date: "2026-05-26"
+      category: minor
+      change_set: slice_system_det_seed_override_and_traditional_chinese_collation
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-120
     - version: "1.1.1"
       date: "2026-05-21"
       category: patch
@@ -160,6 +165,7 @@ tooling_design:
       - slice_dependency_inventory
       - source_fixture_manifest
       - optional_slice_university_key_prefix
+      - optional_slice_reference_seed_overrides_for_SYS_SYSTEM_DET
     output:
       - generated_reference_schema_sql
       - generated_target_schema_sql
@@ -170,6 +176,7 @@ tooling_design:
       - bootstrap_summary_json
   safety_rules:
     - ddl_paths_must_come_from_contract_ddl_source
+    - generated_database_must_use_traditional_chinese_collation_when_zh_tw_varchar_reference_seeds_are_required
     - generated_connection_override_must_be_local_only
     - summary_must_record_sha256_for_contracts_erd_sources_source_workbooks_and_non_secret_outputs
     - local_connection_override_hash_must_be_redacted_because_it_contains_credentials

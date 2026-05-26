@@ -1,14 +1,21 @@
 # Contract Narrative: SHARED_ACCEPTANCE_DB_BOOTSTRAP
 
 Document metadata:
-- Version: 1.1.1
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-05-21
+- Last updated: 2026-05-26
 - Contract binding: `../shared-acceptance-db-bootstrap.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-05-26: Added slice-level `SYS_SYSTEM_DET` seed overrides and created databases with Traditional Chinese collation for zh-TW `varchar` lookup parity.
   - 1.1.1 / 2026-05-21: Added slice-level university key prefix override support after the school17 renderer rerun.
   - 1.1.0 / 2026-05-21: Implemented the shared MSSQL bootstrap renderer and standardized generated artifact outputs.
   - 1.0.0 / 2026-05-20: Established shared acceptance DB bootstrap governance from the school17 pilot findings.
+
+## Version 1.2.0
+
+The renderer now accepts slice-level `acceptance_db.reference_seed_overrides.system_det_rows`. This is required for slices such as student `學21` where the repo contains `SYS_SYSTEM_DET` schema but not the production reference rows needed by the active call-site. The override rows are deterministic local acceptance seeds keyed by `SYSTEM_NAME`, so lookup readiness can be proven without hand-editing generated SQL.
+
+The generated create-database SQL also creates the local acceptance database with `Chinese_Taiwan_Stroke_CI_AS`. This matters because several legacy reference tables, especially `SYS_SYSTEM_DET.SYSTEM_NAME`, use `varchar` columns that still need to round-trip zh-TW text in acceptance.
 
 ## Version 1.1.1
 
@@ -62,7 +69,7 @@ Shared baseline tables are created and seeded before acceptance. Slice target re
 
 ## Tooling Design Bindings
 
-The implemented renderer accepts the shared bootstrap contract, a slice dependency inventory, and source fixture inputs, then produces generated schema SQL, seed SQL, reset SQL, verify SQL, optional local connection override content, and `bootstrap-summary.json`.
+The implemented renderer accepts the shared bootstrap contract, a slice dependency inventory, source fixture inputs, and optional slice-level seed overrides, then produces generated schema SQL, seed SQL, reset SQL, verify SQL, optional local connection override content, and `bootstrap-summary.json`.
 
 Implemented components:
 - shared reference schema renderer
