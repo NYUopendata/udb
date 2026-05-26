@@ -7,10 +7,16 @@ namespace IPWeb.AccountingImport.IntegrationTests;
 internal static class TestWorkbookFactory
 {
     public static string CreateWorkbook(IReadOnlyList<IReadOnlyList<string>> rows)
+        => CreateWorkbook(rows, "財2-1", "會計處私校財2-1.normalized.xlsx");
+
+    public static string CreateWorkbook(
+        IReadOnlyList<IReadOnlyList<string>> rows,
+        string sheetName,
+        string fileName)
     {
         var directory = Path.Combine(Path.GetTempPath(), "ipweb-accounting-import-integration", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
-        var path = Path.Combine(directory, "會計處私校財2-1.normalized.xlsx");
+        var path = Path.Combine(directory, fileName);
 
         using var document = SpreadsheetDocument.Create(path, SpreadsheetDocumentType.Workbook);
         var workbookPart = document.AddWorkbookPart();
@@ -22,7 +28,7 @@ internal static class TestWorkbookFactory
         {
             Id = workbookPart.GetIdOfPart(worksheetPart),
             SheetId = 1,
-            Name = "財2-1",
+            Name = sheetName,
         });
 
         var sheetData = worksheetPart.Worksheet.GetFirstChild<SheetData>()!;

@@ -47,6 +47,15 @@ class NormalizationRule:
     year: int | None = None
 
 
+@dataclass(frozen=True)
+class NormalizationProfile:
+    parser_description: str
+    config_schema: str
+    batch_schema: str
+    manifest_schema: str
+    validation_schema: str
+
+
 class NormalizationError(ValueError):
     def __init__(self, code: str, message: str):
         super().__init__(message)

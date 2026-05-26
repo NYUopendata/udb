@@ -11,9 +11,9 @@ from ._text import normalize_header
 KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear"}
 
 
-def load_config(path: Path) -> list[NormalizationRule]:
+def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("schema") != "ipweb.accounting.normalization-config.v1":
+    if payload.get("schema") != expected_schema:
         raise ValueError("unsupported normalization config schema")
 
     mappings = payload.get("mappings")

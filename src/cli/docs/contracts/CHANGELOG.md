@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.55.1
+- Version: 1.56.0
 - Status: implemented
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 - Changelog:
+  - 1.56.0 / 2026-05-26: Remediated the first student STAT slice to use Python normalization artifacts as the SOP primary path and added student normalization schemas.
   - 1.55.1 / 2026-05-25: Closed the first student STAT slice with Tier B production-equivalent acceptance DB parity sign-off and updated its contract bindings.
   - 1.55.0 / 2026-05-22: Added the first student STAT import contract for `學1-1 -> STAT_STUDENT_STATISTICS`.
   - 1.54.1 / 2026-05-21: Bound school17 shared bootstrap seed to the `UNI-` university key prefix after renderer-based MSSQL acceptance rerun.
@@ -135,6 +136,15 @@ Change type: initial contract baseline.
 - Bound semantic details to `narratives/school-teacher-teaching-ratio.md`.
 
 ## student.stat_student_statistics.import
+
+### 1.1.0 - 2026-05-26
+
+Change type: patch, normalization remediation.
+
+- Rebound `學1-1` to use the Python preprocessor path (`src/cli/tools/normalize_student_excel.py` + `src/cli/config/student-normalization.headers.json`) as the SOP primary path.
+- Kept reader-side raw STAT P3 header-block ingestion only as a compatibility path.
+- Added student normalization schema bindings for config, batch result, manifest, and validation report artifacts.
+- Recorded the normalized-workbook acceptance rerun with `9642` source rows, `19284` prepared rows, `19284` committed rows, `male_sum = 523821`, `female_sum = 533540`, and `SEQ_RPT = 19284`.
 
 ### 1.0.0 - 2026-05-22
 

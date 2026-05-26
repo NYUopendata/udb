@@ -1,9 +1,12 @@
 # STAT_STUDENT_STATISTICS Migration Slice
 
 Document metadata:
-- Version: 0.2.0
+- Version: 0.3.0
 - Status: acceptance-complete
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
+- Changelog:
+  - 0.3.0 / 2026-05-26: Remediated `學1-1` to use Python normalized workbook artifacts as the SOP primary path.
+  - 0.2.0 / 2026-05-25: Marked the slice acceptance complete.
 
 ## Scope
 
@@ -26,17 +29,26 @@ Document metadata:
 
 ## Current implementation
 
+Normalization command:
+
+```bash
+python3 src/cli/tools/normalize_student_excel.py \
+  --source "/home/cys/mnt/openinfo/.../TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx" \
+  --config src/cli/config/student-normalization.headers.json \
+  --out /tmp/ipweb-stat-student-normalized
+```
+
 CLI command:
 
 ```bash
 dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj -- \
   student-stat-student-statistics import \
-  --file "<source.xlsx>" \
+  --file "<normalized.xlsx>" \
   --sheet 學1-1 \
   --target json \
   --output src/cli/.local/stat-student-statistics/outcome.json
 ```
 
-The importer accepts the raw STAT P3 header block directly, preserves source data cells, validates `計=男+女`, expands male/female into separate target rows, and writes `DATA_SOURCE=STAT`, `STATUS=Normal`, `GRADE=0`, `HAVE_DATA=Y`, `ACTIVE=N`.
+SOP 主路徑是以 156 統計處 raw multi-sheet workbook 作為 source of truth，先由 Python preprocessor 將 `學1-1` 的 title / unit / header block 扁平成單列 flat headers workbook，再交給 CLI importer。CLI 仍保留 raw header-block reader 作為相容路徑，但不再作為本 slice 的簽核主路徑。
 
-This slice has completed full JSON replay, container MSSQL acceptance, artifact/DB row parity, and legacy equivalence review with Tier B evidence.
+The importer validates `計=男+女`, expands male/female into separate target rows, and writes `DATA_SOURCE=STAT`, `STATUS=Normal`, `GRADE=0`, `HAVE_DATA=Y`, `ACTIVE=N`. This slice has completed normalized-workbook JSON replay, normalized-workbook container MSSQL acceptance, artifact/DB parity baseline, and legacy equivalence review with Tier B evidence.

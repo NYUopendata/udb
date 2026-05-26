@@ -1,12 +1,13 @@
 # Student Report Migration
 
 Document metadata:
-- Version: 0.5.0
+- Version: 0.6.0
 - Status: active
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 0.6.0 / 2026-05-26: Remediated `學1-1` to use Python normalization from the 156 統計處 multi-sheet workbook as the SOP primary path.
   - 0.5.0 / 2026-05-25: Closed the first STAT slice with production-equivalent acceptance DB sign-off and moved its status to complete.
   - 0.4.0 / 2026-05-22: Added the first implemented STAT slice packet for `STAT_STUDENT_STATISTICS`.
   - 0.3.0 / 2026-05-22: Added STAT implementation gates companion document for execution and self-check.
@@ -17,7 +18,7 @@ Document metadata:
 
 本資料夾記錄 student 系列表冊由既有 `ImportExcel` WinForms 匯入流程收斂到 CLI / pipeline 的盤點、決策、驗證與交接紀錄。
 
-第一張 student CLI slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 的 contract、reader normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review 均已完成；最終 gate 已改為 production-equivalent acceptance DB sign-off 並已關閉。
+第一張 student CLI slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 的 contract、Python normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review 均已完成；最終 gate 已改為 production-equivalent acceptance DB sign-off 並已關閉。
 
 ## Reading Order
 

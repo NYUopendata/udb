@@ -9,14 +9,39 @@ from xml.etree import ElementTree as ET
 
 from ._artifacts import create_batch_result, failure_item, write_normalized_artifacts
 from ._config import find_matching_rules, load_config
-from ._models import NormalizationError
+from ._models import NormalizationError, NormalizationProfile
 from ._normalization import normalize_with_rule
 from ._openxml import read_merged_cell_ranges, read_sheet_matrix, read_workbook
 from ._text import sha256_file
 
 
+ACCOUNTING_PROFILE = NormalizationProfile(
+    parser_description="Normalize accounting Excel sheets from JSON header mappings.",
+    config_schema="ipweb.accounting.normalization-config.v1",
+    batch_schema="ipweb.accounting.normalization-batch-result.v1",
+    manifest_schema="ipweb.accounting.normalized-sheet.v2",
+    validation_schema="ipweb.accounting.normalization-validation.v1",
+)
+
+STUDENT_PROFILE = NormalizationProfile(
+    parser_description="Normalize student Excel sheets from JSON header mappings.",
+    config_schema="ipweb.student.normalization-config.v1",
+    batch_schema="ipweb.student.normalization-batch-result.v1",
+    manifest_schema="ipweb.student.normalized-sheet.v1",
+    validation_schema="ipweb.student.normalization-validation.v1",
+)
+
+
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Normalize accounting Excel sheets from JSON header mappings.")
+    return run(argv, ACCOUNTING_PROFILE)
+
+
+def student_main(argv: list[str]) -> int:
+    return run(argv, STUDENT_PROFILE)
+
+
+def run(argv: list[str], profile: NormalizationProfile) -> int:
+    parser = argparse.ArgumentParser(description=profile.parser_description)
     parser.add_argument("--source", required=True, help="Source .xlsx path.")
     parser.add_argument("--config", required=True, help="Header mapping JSON path.")
     parser.add_argument("--out", required=True, help="External artifact output directory.")
@@ -36,7 +61,7 @@ def main(argv: list[str]) -> int:
     source_hash_before = sha256_file(source)
     try:
         sheets = read_workbook(source)
-        config = load_config(config_path)
+        config = load_config(config_path, profile.config_schema)
     except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
         print(f"normalization failed: {exc}", file=sys.stderr)
         return 2
@@ -55,6 +80,7 @@ def main(argv: list[str]) -> int:
                     message=f"No config mapping matched source file '{source.name}'.",
                 )
             ],
+            profile,
         )
         print(json.dumps(batch, ensure_ascii=False))
         return 2
@@ -70,13 +96,13 @@ def main(argv: list[str]) -> int:
             matrix = read_sheet_matrix(source, sheets[rule.sheet_name])
             merged_ranges = read_merged_cell_ranges(source, sheets[rule.sheet_name])
             normalized = normalize_with_rule(matrix, rule, merged_ranges)
-            succeeded.append(write_normalized_artifacts(source, out_dir, rule, normalized, source_hash_before))
+            succeeded.append(write_normalized_artifacts(source, out_dir, profile, rule, normalized, source_hash_before))
         except NormalizationError as exc:
             failed.append(failure_item(rule.id, rule.sheet_name, exc.code, exc.message))
         except (KeyError, ValueError, zipfile.BadZipFile, ET.ParseError) as exc:
             failed.append(failure_item(rule.id, rule.sheet_name, "NormalizationFailed", str(exc)))
 
-    batch = create_batch_result(source, sha256_file(source), succeeded, failed)
+    batch = create_batch_result(source, sha256_file(source), succeeded, failed, profile)
     print(json.dumps(batch, ensure_ascii=False))
     if failed:
         return 3

@@ -1,13 +1,14 @@
 # STAT Implementation Steps and Gate Checklist
 
 Document metadata:
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: active
-- Last updated: 2026-05-22
+- Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Companion checklist: `student-migration-checklist.md`
 - Changelog:
+  - 0.2.0 / 2026-05-26: Added the required Python normalization path to the STAT slice execution gates.
   - 0.1.0 / 2026-05-22: Added contract-driven and normalization SOP execution baseline for the first STAT slice.
 
 ## Purpose
@@ -62,7 +63,7 @@ Document metadata:
    - 若新增 analyzer / architecture surface，先補對應 red guard。
 
 7. **Implementation**
-   - 實作 normalization config / mapping。
+   - 實作 Python normalization script / config / mapping。
    - Source workbook 維持唯讀，只產生 normalized workbook、manifest、validation report、batch result。
    - Read-from-XLSX DTO、domain/business model、persistence model 必須分離。
    - DB lookup 走 Dapper QueryService readonly DTO。
@@ -83,6 +84,7 @@ Document metadata:
     - Bootstrap verification 必須證明 reference tables ready、target table exists、target table import 前為空。
 
 11. **Acceptance**
+    - 先跑 raw workbook -> Python normalized workbook。
     - 跑 normalized workbook -> JSON。
     - 跑 normalized workbook -> container MSSQL。
     - 比對 source rows、target rows、ordered values、numeric sums、key / sequence / audit / `ACTIVE` 行為。
@@ -122,6 +124,7 @@ Document metadata:
 - [ ] Test design packet 已完成。
 - [ ] QA 自檢已通過。
 - [ ] Red tests 已先失敗。
+- [ ] Python normalization script / config 已實作。
 - [ ] DTO / domain / persistence model 未重用。
 - [ ] Source workbook 未被修改。
 - [ ] Dry-run / JSON path 不會寫 DB。
@@ -131,6 +134,8 @@ Document metadata:
 ### Verification and acceptance
 
 - [ ] Green tests 已通過。
+- [ ] Python normalization batch result 已通過。
+- [ ] Normalized workbook manifest / checksum 已記錄。
 - [ ] Schema parity 已通過。
 - [ ] Bootstrap SQL 由 renderer 產生。
 - [ ] Bootstrap verification 已通過。

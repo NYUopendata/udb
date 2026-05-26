@@ -4,7 +4,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from ._models import NormalizationError, NormalizationRule, NormalizedSheet
+from ._models import NormalizationError, NormalizationProfile, NormalizationRule, NormalizedSheet
 from ._openxml import read_sheet_matrix, read_workbook, write_single_sheet_xlsx
 from ._text import checksum_rows, is_metadata_row, pad_row, safe_name, sha256_file, trim_empty_tail
 
@@ -17,6 +17,7 @@ if not hasattr(dt, "UTC"):
 def write_normalized_artifacts(
     source: Path,
     out_dir: Path,
+    profile: NormalizationProfile,
     rule: NormalizationRule,
     normalized: NormalizedSheet,
     source_hash_before: str,
@@ -53,7 +54,7 @@ def write_normalized_artifacts(
     success = all(check["passed"] for check in checks)
 
     manifest = {
-        "schema": "ipweb.accounting.normalized-sheet.v2",
+        "schema": profile.manifest_schema,
         "configId": normalized.config_id,
         "generatedUtc": dt.datetime.now(dt.UTC).isoformat(),
         "sourcePath": str(source),
@@ -76,7 +77,7 @@ def write_normalized_artifacts(
     }
 
     report = {
-        "schema": "ipweb.accounting.normalization-validation.v1",
+        "schema": profile.validation_schema,
         "success": success,
         "checks": checks,
         "manifestPath": str(manifest_path),
@@ -157,9 +158,15 @@ def validation_checks(
     ]
 
 
-def create_batch_result(source: Path, source_sha256: str, succeeded: list[dict], failed: list[dict]) -> dict:
+def create_batch_result(
+    source: Path,
+    source_sha256: str,
+    succeeded: list[dict],
+    failed: list[dict],
+    profile: NormalizationProfile,
+) -> dict:
     return {
-        "schema": "ipweb.accounting.normalization-batch-result.v1",
+        "schema": profile.batch_schema,
         "success": bool(succeeded) and not failed,
         "sourcePath": str(source),
         "sourceSha256": source_sha256,

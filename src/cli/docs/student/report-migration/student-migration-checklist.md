@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 0.4.0
+- Version: 0.5.0
 - Status: active
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 0.5.0 / 2026-05-26: Recorded the `學1-1` Python normalization remediation so the first STAT slice now follows the shared normalized-workbook SOP.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice as `CLI_DONE` with production-equivalent acceptance DB sign-off.
   - 0.3.0 / 2026-05-22: Added implemented first STAT slice packet link and status for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
@@ -49,7 +50,7 @@ Document metadata:
 
 | Report / legacy entry | Target table DDL | Source candidate | Status / next gate |
 | --- | --- | --- | --- |
-| `STAT_STUDENT_STATISTICS` / [`FrmStatStudentStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs) | [STAT_STUDENT_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md) | `SRC-STAT-P3` / `學1-1` | `CLI_DONE`; first STAT slice packet [`stat-student-statistics/`](stat-student-statistics/) has completed full JSON replay, container MSSQL acceptance, artifact/DB parity, and production-equivalent acceptance DB sign-off. |
+| `STAT_STUDENT_STATISTICS` / [`FrmStatStudentStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs) | [STAT_STUDENT_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md) | `SRC-STAT-P3` / `學1-1` | `CLI_DONE`; first STAT slice packet [`stat-student-statistics/`](stat-student-statistics/) has completed Python normalization from the 156 raw multi-sheet workbook, normalized-workbook JSON replay, container MSSQL acceptance, artifact/DB parity baseline, and production-equivalent acceptance DB sign-off. |
 | `STAT_FOREIGN_STUDENT_STATISTICS` / [`FrmStatForeignStudentStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatForeignStudentStatistics.cs) | [STAT_FOREIGN_STUDENT_STATISTICS/HEIP](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md), [STAT_FOREIGN_STUDENT_STATISTICS/IP](../../../../../Docs/ERD/IP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md) | `SRC-STAT-P3` / `學3-1~4`, `學3-5`, `學3-7` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; confirm HEIP vs IP write target before contract. |
 | `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` / [`FrmStatDepartmentRegistrationRateStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatDepartmentRegistrationRateStatistics.cs), [`BatchInsertRowCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SataDepartmentRegistrationRate/Command/BatchInsertRowCommand.cs) | [STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS.md) | `SRC-STAT-P3` / `學12-1`, `註冊率調整規則` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; validate rule sheet usage. |
 | `STAT_SYSTEM_REGISTRATION_RATE_STATISTICS` / [`FrmStatSystemRegistrationRateStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatSystemRegistrationRateStatistics.cs) | [STAT_SYSTEM_REGISTRATION_RATE_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_SYSTEM_REGISTRATION_RATE_STATISTICS.md) | `SRC-STAT-P3` / `學12-2`, `註冊率調整規則` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; reverse legacy direct SQL insert. |

@@ -1,14 +1,15 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 0.4.0
+- Version: 0.5.0
 - Status: active
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.5.0 / 2026-05-26: Rebound `學1-1` to the Python normalization path fed from the 156 統計處 multi-sheet raw workbook.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice gates, updated gate semantics to production-equivalent acceptance DB sign-off, and advanced the slice to `CLI_DONE`.
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
@@ -16,7 +17,7 @@ Document metadata:
 
 ## Current State
 
-Student migration 的第一張 STAT slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 已完成 contract、獨立 slice packet、CLI command、reader normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review。
+Student migration 的第一張 STAT slice 已完成：`STAT_STUDENT_STATISTICS` / `學1-1` 已完成 contract、獨立 slice packet、CLI command、Python normalization、JSON/MSSQL persistence seam、full JSON replay、container MSSQL acceptance、artifact/DB parity 與 legacy equivalence review。
 
 校17 teacher teaching ratio 是 school / 課程網報表，已移至 `../../school/report-migration/`。
 
@@ -48,6 +49,7 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 - production-equivalent acceptance DB sign-off：已完成。
 - evidence tier：Tier B（source copy replay artifact -> DB verification）。
+- SOP primary path：156 統計處 raw multi-sheet workbook -> `normalize_student_excel.py` -> normalized workbook -> CLI import。
 - 真實 production database 不在本 slice SOP 驗收邊界內。
 
 ## Suggested First Slice

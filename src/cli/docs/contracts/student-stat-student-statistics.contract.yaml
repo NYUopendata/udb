@@ -4,12 +4,17 @@ kind: cli_import_contract
 display_key: student_stat_student_statistics_import
 metadata:
   created_date: "2026-05-22"
-  version: "1.0.1"
+  version: "1.1.0"
   status: implemented
   reviewers:
     - rubber-duck/stat-slice-plan-review
   changelog_ref: CHANGELOG.md#studentstat_student_statisticsimport
   changelog:
+    - version: "1.1.0"
+      date: "2026-05-26"
+      category: patch
+      change_set: normalize_stat_slice_via_python_preprocessor
+      binding_ref: narratives/student-stat-student-statistics.md#version-110
     - version: "1.0.1"
       date: "2026-05-25"
       category: acceptance
@@ -103,6 +108,7 @@ source:
     worksheet: 學1-1
   accepted_shapes:
     - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
       header_row: first_row
       required_headers:
         - 學年度
@@ -119,6 +125,7 @@ source:
         - 縣市名稱
         - 計
     - shape: stat_p3_student_count_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
       title_row: 1
       unit_row: 2
       header_row: 3
@@ -142,7 +149,32 @@ source:
         male: 523821
         female: 533540
 normalization:
-  policy: in_reader_header_alias_normalization_without_source_mutation
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shape: stat_p3_student_count_header_block
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校名稱
+      - 科系名稱
+      - 日夜別
+      - 等級別
+      - 計
+      - 男
+      - 女
+      - 學校代碼
+      - 科系代碼
+  compatibility_path:
+    policy: in_reader_header_alias_normalization_without_source_mutation
+    note: raw STAT P3 header-block ingestion remains implemented for compatibility and fixture review only; the SOP primary path is Python normalization followed by CLI import.
   data_row_policy: preserve_all_data_cells
   derived_defaults:
     semester:
@@ -162,15 +194,15 @@ normalization:
     科系代號: 科系代碼
     系所名稱: 科系名稱
     日間∕進修別: 日夜別
-  dropped_source_columns:
+  non_persisted_source_columns:
     - column: 設立別
-      rationale: Target raw table stores UNIVERSITY_KEY only; establishment metadata is not written by legacy form.
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw table stores UNIVERSITY_KEY only.
     - column: 學校類別
-      rationale: Target raw table stores UNIVERSITY_KEY only; school type metadata is not written by legacy form.
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw table stores UNIVERSITY_KEY only.
     - column: 學校名稱
-      rationale: Target raw table stores UNIVERSITY_KEY only; school name is resolved through SYS_B_UNIVERSITY when needed.
+      rationale: Python normalized workbook preserves this column for provenance, but school name is not persisted by the target raw table.
     - column: 計
-      rationale: Used as row-level invariant only; target stores the male/female detail rows.
+      rationale: Python normalized workbook preserves this column so CLI can enforce `計 = 男 + 女`; target write still stores only the male/female detail rows.
   source_invariants:
     - id: row_sum_equals_total
       expression: 計 == 男 + 女
@@ -276,8 +308,10 @@ acceptance_db:
     - SYS_SYSTEM_DET
 quality:
   required_tests:
+    - student_python_normalizer_flattens_stat_p3_header_block
     - raw_stat_p3_header_aliases_are_mapped
     - raw_sheet_header_block_detected_without_data_row_mutation
+    - normalized_workbook_is_read_as_flat_headers
     - row_total_must_equal_male_plus_female
     - business_rules_expand_two_gender_rows_per_current_school
     - missing_required_header_halts_before_prepare_write

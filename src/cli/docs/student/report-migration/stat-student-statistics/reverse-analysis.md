@@ -1,9 +1,12 @@
 # STAT_STUDENT_STATISTICS Reverse Analysis
 
 Document metadata:
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: acceptance-reviewed
-- Last updated: 2026-05-25
+- Last updated: 2026-05-26
+- Changelog:
+  - 0.2.0 / 2026-05-26: Recorded the Python normalization remediation path and kept raw header-block ingestion as compatibility only.
+  - 0.1.0 / 2026-05-25: Added the first acceptance-reviewed reverse analysis.
 
 ## Legacy findings
 
@@ -29,6 +32,12 @@ The bound source worksheet has title and unit rows before the real header:
 
 Observed data rows: `9642`. Observed sums: `計=1057361`, `男=523821`, `女=533540`.
 
+2026-05-26 remediation path:
+
+- Raw multi-sheet workbook remains the source of truth.
+- `src/cli/tools/normalize_student_excel.py` with `src/cli/config/student-normalization.headers.json` now flattens the `學1-1` title / unit / header block into one flat-header workbook before CLI import.
+- Reader-side raw header-block ingestion remains implemented only for compatibility and fixture review.
+
 ## Normalization decisions
 
 | Source column | Decision |
@@ -37,8 +46,8 @@ Observed data rows: `9642`. Observed sums: `計=1057361`, `男=523821`, `女=533
 | `科系代號` | Alias to legacy `科系代碼`. |
 | `系所名稱` | Alias to legacy `科系名稱`. |
 | `日間∕進修別` | Alias to legacy `日夜別`; direct code passthrough, no `SYS_SYSTEM_DET` lookup. |
-| `計` | Not persisted; every row must satisfy `計=男+女`. |
-| `設立別`, `學校類別`, `學校名稱` | Dropped; legacy target write does not persist them. |
+| `計` | Preserved in the normalized workbook as an invariant input; not persisted to the target table. |
+| `設立別`, `學校類別`, `學校名稱` | Preserved in the normalized workbook for provenance; legacy target write still does not persist them. |
 
 Contract-declared defaults:
 
@@ -53,7 +62,8 @@ Contract-declared defaults:
 
 | Gap | Contract action | Test action | Implementation action |
 | --- | --- | --- | --- |
-| Raw workbook is not a legacy flat workbook | Add `stat_p3_student_count_header_block` source shape | Reader detects row 3 header block | `StatStudentStatisticsWorksheetReader` scans for required headers. |
+| Shared SOP requires normalized workbooks, but the slice only closed with reader-side raw handling | Bind Python preprocessor config/script/schema refs and make normalized workbook the primary path | Add Python normalization test and flat-header reader integration test | `normalize_student_excel.py` + `student-normalization.headers.json` + normalized-workbook rerun |
+| Raw workbook is not a legacy flat workbook | Keep `stat_p3_student_count_header_block` as preprocessor input and compatibility shape | Reader detects row 3 header block | `StatStudentStatisticsWorksheetReader` scans for required headers when compatibility path is exercised. |
 | Source aliases differ from legacy labels | Bind alias map | Header map test for U+2215 separator | `StatStudentStatisticsHeaderMapBuilder`. |
 | Source total could drift from gender counts | Bind `row_sum_equals_total` invariant | Negative total mismatch case | `EnsureTotalMatches` fail-stop. |
 | No STAT CLI command existed | Add command contract | Pipeline/write-plan tests | `student-stat-student-statistics import`. |
@@ -65,3 +75,4 @@ Contract-declared defaults:
 1. `DapperUniversityQueryService` now restricts lookup to `SYS_B_UNIVERSITY.ACTIVE='Y'`, matching `UniversityQueryService.Initial()`.
 2. For this acceptance source, lookup coverage is complete (`147` distinct `UNIVERSITY_KEY`, `9642` source rows, `19284` prepared rows), so the CLI's skip-on-miss branch is not exercised.
 3. The remaining intentional deviation is `STATUS='Normal'` for raw `TO平台PART3...` input. Legacy would only derive `Normal` from filenames containing `學生人數`; the contract fixes the value based on report scope rather than package filename.
+4. The 2026-05-26 remediation reran the slice through the Python normalized-workbook path and preserved the same source row count, prepared row count, and numeric sums; therefore the SOP path no longer depends on direct raw ingestion.
