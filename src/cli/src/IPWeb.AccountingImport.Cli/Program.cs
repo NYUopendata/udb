@@ -6,8 +6,10 @@ return args.Length > 0 && args[0] == "related-ratio"
         ? StatStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-internship-institution"
         ? StudentInternshipInstitutionCommand.Run(args, Console.Out, Console.Error)
-    : args.Length > 0 && args[0] == "teacher-teaching-ratio"
-        ? TeacherTeachingRatioCommand.Run(args, Console.Out, Console.Error)
+        : args.Length > 0 && args[0] == "student-internship-situation"
+            ? StudentInternshipSituationCommand.Run(args, Console.Out, Console.Error)
+        : args.Length > 0 && args[0] == "teacher-teaching-ratio"
+            ? TeacherTeachingRatioCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "private-all-incomes"
         ? PrivateAllIncomesCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "private-current-expenditure"

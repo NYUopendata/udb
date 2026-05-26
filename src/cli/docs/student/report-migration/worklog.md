@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 0.6.0
+- Version: 0.7.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.7.0 / 2026-05-26: Added the `學20 / StudentInternshipSituation` implementation, acceptance evidence, and closeout notes.
   - 0.6.0 / 2026-05-26: Added the `學21 / StudentInternshipInstitution` implementation, acceptance evidence, and bootstrap hardening notes.
   - 0.5.0 / 2026-05-26: Added the `學1-1` Python normalization remediation and rebound the slice to the shared normalized-workbook SOP.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice with JSON replay, container MSSQL acceptance, legacy equivalence review, and gate wording overwrite.
@@ -110,6 +111,29 @@ ERD DDL coverage:
   - combined MSSQL `6681` institution rows, `53448` equity rows
   - combined sums `institution=41393`, `insurance=186501`, `salary=186501`
 
+## 2026-05-26 Internship Slice `學20`
+
+- 新增 `student-internship-situation import`，對應 legacy `FrmStudentInternshipSituation`。
+- 完成 dual-source reverse analysis：`SRC-HEDB-INTERNSHIP-20-21 / 學20` 與 `SRC-TVEDB-INTERNSHIP-20-21 / 學20` 皆為 grouped-header raw workbook。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-internship-situation-hedb` / `student-internship-situation-tvedb`，將 raw 4-row header block 扁平成 flat headers。
+- 明確處理三個高風險邊界：
+  - `id VARCHAR(50)` 上限；
+  - `暑期實習` -> `暑假實習` alias；
+  - `全學年實習` merged-header 下的 female count 不得遺失。
+- 新增三表 persistence：
+  - `SIRD_STUDENT_INTERNSHIP_SITUATION`
+  - `SIRD_STUDENT_INTERNSHIP_PERIOD_STATS`
+  - `SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS`
+- 將 deterministic business key 從 legacy `GetHashCode()` 改成 source-intrinsic SHA-256 token，避免 parent/detail linkage 漂移且不依賴 acceptance-local `school_system_id`。
+- 真實 normalization 結果：
+  - HEDB `1512` rows，data checksum `85b6f3ef9f0563c08ed97ecb95b44b06dd87503c3b65e7aece3e2975b05d4f15`
+  - TVEDB `1449` rows，data checksum `6d7b2ee3ba57d5de5f1713430352309aa7304a0f79e2ff09bd1e042cad82d7f8`
+- 真實 acceptance 結果：
+  - HEDB JSON `1512 -> 24192`
+  - TVEDB JSON `1449 -> 23184`
+  - combined MSSQL `2961` situation rows, `29610` stats rows, `14805` hours rows
+  - combined sums `stats=169770`, `hours=78117039.29`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -119,6 +143,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `StudentInternshipSituation` / `學20`。
+1. 直接接 `MoePartTimeStudentAssistant` / `學17`。
 2. 沿用 `raw multi-sheet workbook -> Python normalization -> CLI import`、shared bootstrap renderer、dual-source sequential MSSQL acceptance。
-3. `學20` 完成後，再回到 `學17` / `學18` / `學19` assistant 系列。
+3. `學17` 完成後，接著處理 `學18` / `學19` assistant 系列。

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.58.0
+- Version: 1.59.0
 - Status: implemented
 - Last updated: 2026-05-26
 - Changelog:
+  - 1.59.0 / 2026-05-26: Added the student `學20` internship situation slice contract with dual-source normalization, three-table persistence, and acceptance DB bindings.
   - 1.58.0 / 2026-05-26: Closed the student `學21` internship institution slice with dual-source normalization, JSON/MSSQL acceptance evidence, and contract bindings.
   - 1.57.0 / 2026-05-26: Added shared bootstrap support for slice-level `SYS_SYSTEM_DET` seed overrides and Traditional Chinese acceptance DB collation.
   - 1.56.0 / 2026-05-26: Remediated the first student STAT slice to use Python normalization artifacts as the SOP primary path and added student normalization schemas.
@@ -181,6 +182,16 @@ Change type: initial contract baseline.
 - Added the student internship institution CLI import contract for `SRC-HEDB-INTERNSHIP-20-21` and `SRC-TVEDB-INTERNSHIP-20-21` `學21 -> SIRD_STUDENT_INTERNSHIP_INSTITUTION` / `SIRD_STUDENT_INTERNSHIP_EQUITY`.
 - Bound grouped-header normalization, `SYS_B_UNIVERSITY` and `SYS_SYSTEM_DET` lookup dependencies, dual-table persistence, and deterministic identifier policy.
 - Bound semantic details to `narratives/student-internship-institution.md`.
+
+## student.student_internship_situation.import
+
+### 1.0.0 - 2026-05-26
+
+Change type: initial contract baseline.
+
+- Added the student internship situation CLI import contract for `SRC-HEDB-INTERNSHIP-20-21` and `SRC-TVEDB-INTERNSHIP-20-21` `學20 -> SIRD_STUDENT_INTERNSHIP_SITUATION` / `SIRD_STUDENT_INTERNSHIP_PERIOD_STATS` / `SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS`.
+- Bound 4-row grouped-header normalization, `暑期` to `暑假` aliasing, `全學年實習` headcount semantics, three-table persistence, and deterministic identifier policy.
+- Bound semantic details to `narratives/student-internship-situation.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

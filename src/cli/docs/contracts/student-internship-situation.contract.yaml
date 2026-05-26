@@ -1,0 +1,495 @@
+schema: ipweb.contract.v1
+id: student.student_internship_situation.import
+kind: cli_import_contract
+display_key: student_student_internship_situation_import
+metadata:
+  created_date: "2026-05-26"
+  version: "1.0.0"
+  status: implemented
+  reviewers:
+    - rubber-duck/student-20-plan-review
+  changelog_ref: CHANGELOG.md#studentstudent_internship_situationimport
+  changelog:
+    - version: "1.0.0"
+      date: "2026-05-26"
+      category: initial
+      change_set: initial_student_internship_situation_import_contract
+      binding_ref: narratives/student-internship-situation.md#version-100
+bindings:
+  narrative_ref: narratives/student-internship-situation.md
+  sections:
+    context: narratives/student-internship-situation.md#context-bindings
+    source: narratives/student-internship-situation.md#source-bindings
+    normalization: narratives/student-internship-situation.md#normalization-bindings
+    pipeline: narratives/student-internship-situation.md#pipeline-bindings
+    persistence: narratives/student-internship-situation.md#persistence-bindings
+    acceptance_db: narratives/student-internship-situation.md#acceptance-db-bindings
+    quality: narratives/student-internship-situation.md#quality-bindings
+context:
+  report:
+    code: 學20
+    report_id: StudentInternshipSituation
+    title_zh: 學20.學生實習情形
+    source_catalog_ids:
+      - SRC-HEDB-INTERNSHIP-20-21
+      - SRC-TVEDB-INTERNSHIP-20-21
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStudentInternshipSituation.cs
+    form: ImportExcel/OpenData/Student/FrmStudentInternshipSituation.cs
+    command: ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/CreateStudentInternshipSituationCommand.cs
+    batch_command: ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/BatchInsertStudentInternshipSituationCommand.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/AggregateModel/StudentInternshipSituationReport.cs
+  target:
+    primary_table: SIRD_STUDENT_INTERNSHIP_SITUATION
+    detail_tables:
+      - SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+      - SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+command:
+  executable: ipweb-import
+  verbs:
+    - student-internship-situation
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-INTERNSHIP-20-21
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/高教司/1141216更新學20數據/(1階)學20、學21.學生實習(高教)(1141215).xlsx
+      sha256: 3aaf92296512dd121a57f39ed28a893c35113e7439285325ba059ff7c2f5fdbc
+      worksheet: 學20
+      observed_data_rows: 1512
+    - source_id: SRC-TVEDB-INTERNSHIP-20-21
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/技職司/(1階)原始資料(不用匯)/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx
+      sha256: 4e3e00e4251ad40d08e4fb64ace74d1d0c18f92e9ce5c5aa9a1dfc1e150002f0
+      worksheet: 學20
+      observed_data_rows: 1449
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 學系代碼
+        - 學系名稱
+        - 學制名稱
+        - 寒假實習人次男
+        - 寒假實習人次女
+        - 寒假實習總時數
+        - 暑假實習人次男
+        - 暑假實習人次女
+        - 暑假實習總時數
+        - 全學期/單一學期實習人次男
+        - 全學期/單一學期實習人次女
+        - 全學期/單一學期實習總時數
+        - 學期期間實習人次男
+        - 學期期間實習人次女
+        - 學期期間實習總時數
+        - 全學年實習人次男
+        - 全學年實習人次女
+        - 全學年實習總時數
+      optional_headers:
+        - 設立別
+        - 學校類別
+        - 學校名稱
+    - shape: student_internship_situation_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      group_header_row: 2
+      subgroup_header_row: 3
+      detail_header_row: 4
+      data_start_row: 5
+      normalized_headers:
+        - 學年度
+        - 學校代碼
+        - 學系代碼
+        - 學系名稱
+        - 學制名稱
+        - 寒假實習人次男
+        - 寒假實習人次女
+        - 寒假實習總時數
+        - 暑假實習人次男
+        - 暑假實習人次女
+        - 暑假實習總時數
+        - 全學期/單一學期實習人次男
+        - 全學期/單一學期實習人次女
+        - 全學期/單一學期實習總時數
+        - 學期期間實習人次男
+        - 學期期間實習人次女
+        - 學期期間實習總時數
+        - 全學年實習人次男
+        - 全學年實習人次女
+        - 全學年實習總時數
+normalization:
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-INTERNSHIP-20-21
+        config_id: student-internship-situation-hedb
+      - source_id: SRC-TVEDB-INTERNSHIP-20-21
+        config_id: student-internship-situation-tvedb
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校代碼
+      - 學校名稱
+      - 學系代碼
+      - 學系名稱
+      - 學制名稱
+      - 寒假實習人次男
+      - 寒假實習人次女
+      - 寒假實習總時數
+      - 暑假實習人次男
+      - 暑假實習人次女
+      - 暑假實習總時數
+      - 全學期/單一學期實習人次男
+      - 全學期/單一學期實習人次女
+      - 全學期/單一學期實習總時數
+      - 學期期間實習人次男
+      - 學期期間實習人次女
+      - 學期期間實習總時數
+      - 全學年實習人次男
+      - 全學年實習人次女
+      - 全學年實習總時數
+  compatibility_path:
+    policy: in_reader_grouped_header_block_normalization_without_source_mutation
+    note: raw grouped-header ingestion remains implemented for compatibility and fixture review only; the SOP primary path is Python normalization followed by CLI import.
+  header_aliases:
+    系所代碼: 學系代碼
+    系所名稱: 學系名稱
+    學制班別: 學制名稱
+    暑期實習人次男: 暑假實習人次男
+    暑期實習人次女: 暑假實習人次女
+    暑期實習總時數: 暑假實習總時數
+    全學年實習人數男: 全學年實習人次男
+    全學年實習人數女: 全學年實習人次女
+  known_lossy_semantics:
+    - source_header_group: 全學年實習
+      source_metric: 人數
+      normalized_metric: 全學年實習人次男/女
+      rationale: target tables only persist a generic integer count; the raw workbook distinguishes 全學年 by headcount wording while other periods use 人次.
+  non_persisted_source_columns:
+    - column: 設立別
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables do not persist establishment type.
+    - column: 學校類別
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables do not persist school category.
+    - column: 學校名稱
+      rationale: Python normalized workbook preserves this column for provenance, but the target raw tables resolve school metadata through SYS_B_UNIVERSITY.
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  school_system_id:
+    source: SYS_SYSTEM_DET lookup by exact SYSTEM_NAME
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  id:
+    template: "{year}-S20-{university_id}-{department_id}-{sha256_12(department_name)}-{sha256_12(education_system_name)}"
+    ddl_max_length: 50
+    rationale: CLI replaces legacy GetHashCode-based identifiers with deterministic stable hash tokens derived from source-intrinsic values so parent and child rows remain stable across runs without depending on lookup seed ids.
+  data_source:
+    resolver: file_path_text_or_normalized_artifact_prefix
+    allowed_values: [HEDB, TVEDB]
+    fallback: validation_failure
+  row_expansion:
+    primary_rows_per_source_row: 1
+    period_stats_rows_per_source_row: 10
+    period_hours_rows_per_source_row: 5
+    detail_order:
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: winter
+        gender: Male
+        source_header: 寒假實習人次男
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: winter
+        gender: Female
+        source_header: 寒假實習人次女
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+        internship: winter
+        source_header: 寒假實習總時數
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: summer
+        gender: Male
+        source_header: 暑假實習人次男
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: summer
+        gender: Female
+        source_header: 暑假實習人次女
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+        internship: summer
+        source_header: 暑假實習總時數
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: semester
+        gender: Male
+        source_header: 全學期/單一學期實習人次男
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: semester
+        gender: Female
+        source_header: 全學期/單一學期實習人次女
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+        internship: semester
+        source_header: 全學期/單一學期實習總時數
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: in_semester
+        gender: Male
+        source_header: 學期期間實習人次男
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: in_semester
+        gender: Female
+        source_header: 學期期間實習人次女
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+        internship: in_semester
+        source_header: 學期期間實習總時數
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: year
+        gender: Male
+        source_header: 全學年實習人次男
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+        internship: year
+        gender: Female
+        source_header: 全學年實習人次女
+      - target_table: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+        internship: year
+        source_header: 全學年實習總時數
+  target_defaults:
+    ACTIVE: N
+    TRX_USER: Robot
+    TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  rpt_seq_generation: write_plan_zero_based_placeholder
+  table_columns:
+    primary_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_situation.md
+    stats_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_stats.md
+    hours_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_hours.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  reference_seed_overrides:
+    note: Acceptance DB uses deterministic local SCHOOL_SYSTEM codes keyed by SYSTEM_NAME because repo-governed artifacts include `SYS_SYSTEM_DET` schema but not production reference rows. The slice business key intentionally does not depend on these seeded SCHOOL_SYSTEM values.
+    system_det_rows:
+      - system_det_key: SYSDET200001
+        system_det_serial_key: "200001"
+        school_system: S200001
+        system_name: 二專(日)
+        system_type: STUDENT20
+        data_id: S200001
+      - system_det_key: SYSDET200002
+        system_det_serial_key: "200002"
+        school_system: S200002
+        system_name: 二專在職專班
+        system_type: STUDENT20
+        data_id: S200002
+      - system_det_key: SYSDET200003
+        system_det_serial_key: "200003"
+        school_system: S200003
+        system_name: 二專進修部
+        system_type: STUDENT20
+        data_id: S200003
+      - system_det_key: SYSDET200004
+        system_det_serial_key: "200004"
+        school_system: S200004
+        system_name: 二年制在職專班
+        system_type: STUDENT20
+        data_id: S200004
+      - system_det_key: SYSDET200005
+        system_det_serial_key: "200005"
+        school_system: S200005
+        system_name: 二技(日)
+        system_type: STUDENT20
+        data_id: S200005
+      - system_det_key: SYSDET200006
+        system_det_serial_key: "200006"
+        school_system: S200006
+        system_name: 二技進修部
+        system_type: STUDENT20
+        data_id: S200006
+      - system_det_key: SYSDET200007
+        system_det_serial_key: "200007"
+        school_system: S200007
+        system_name: 五專(日)
+        system_type: STUDENT20
+        data_id: S200007
+      - system_det_key: SYSDET200008
+        system_det_serial_key: "200008"
+        school_system: S200008
+        system_name: 五年制專科班
+        system_type: STUDENT20
+        data_id: S200008
+      - system_det_key: SYSDET200009
+        system_det_serial_key: "200009"
+        school_system: S200009
+        system_name: 博士班
+        system_type: STUDENT20
+        data_id: S200009
+      - system_det_key: SYSDET200010
+        system_det_serial_key: "200010"
+        school_system: S200010
+        system_name: 四技(日)
+        system_type: STUDENT20
+        data_id: S200010
+      - system_det_key: SYSDET200011
+        system_det_serial_key: "200011"
+        school_system: S200011
+        system_name: 四技在職專班
+        system_type: STUDENT20
+        data_id: S200011
+      - system_det_key: SYSDET200012
+        system_det_serial_key: "200012"
+        school_system: S200012
+        system_name: 四技進修部
+        system_type: STUDENT20
+        data_id: S200012
+      - system_det_key: SYSDET200013
+        system_det_serial_key: "200013"
+        school_system: S200013
+        system_name: 學士班
+        system_type: STUDENT20
+        data_id: S200013
+      - system_det_key: SYSDET200014
+        system_det_serial_key: "200014"
+        school_system: S200014
+        system_name: 碩士在職專班
+        system_type: STUDENT20
+        data_id: S200014
+      - system_det_key: SYSDET200015
+        system_det_serial_key: "200015"
+        school_system: S200015
+        system_name: 碩士班
+        system_type: STUDENT20
+        data_id: S200015
+      - system_det_key: SYSDET200016
+        system_det_serial_key: "200016"
+        school_system: S200016
+        system_name: 進修學士班
+        system_type: STUDENT20
+        data_id: S200016
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SYSTEM_DET
+      object_role: education_system_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionEduSystemResolver.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names
+      reset_policy: recreate_database_or_upsert_slice_specific_system_rows
+      verification_query_or_assertion: lookup by SYSTEM_NAME returns SYSTEM_DET_KEY and SCHOOL_SYSTEM
+    - object_name: SIRD_STUDENT_INTERNSHIP_SITUATION
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipSituationPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_situation.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared situation rows
+    - object_name: SIRD_STUDENT_INTERNSHIP_PERIOD_STATS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipSituationPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_stats.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared stats rows
+    - object_name: SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipSituationPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_hours.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared hours rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+    - SYS_SEQ
+    - SSYS_COMBOBOX_LIST
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+quality:
+  required_tests:
+    - student_python_normalizer_flattens_grouped_學20_headers
+    - flat_header_import_creates_situation_stats_and_hours_write_plan
+    - raw_header_block_flattens_to_legacy_command_shape
+    - missing_required_header_halts_before_prepare_write
+    - invalid_university_lookup_mode_returns_structured_failure
+    - dry_run_rejects_mssql_target_to_prevent_database_side_effects
+    - data_source_inference_supports_tech_vocational_paths
+    - deterministic_identifier_is_stable_and_within_ddl_limit
+    - deterministic_identifier_throws_when_exceeding_ddl_limit
+    - json_persistence_writes_artifact_without_database_side_effects
+    - sql_persistence_commits_situation_stats_and_hours_tables
+    - sql_persistence_offsets_rpt_seq_from_existing_rows

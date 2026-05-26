@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 0.6.0
+- Version: 0.7.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 0.7.0 / 2026-05-26: Closed `學20 / StudentInternshipSituation` and advanced the next recommendation to `學17 / MoePartTimeStudentAssistant`.
   - 0.6.0 / 2026-05-26: Closed `學21 / StudentInternshipInstitution` and moved the next recommendation to `學20 / StudentInternshipSituation`.
   - 0.5.0 / 2026-05-26: Recorded the `學1-1` Python normalization remediation so the first STAT slice now follows the shared normalized-workbook SOP.
   - 0.4.0 / 2026-05-25: Closed the first STAT slice as `CLI_DONE` with production-equivalent acceptance DB sign-off.
@@ -93,7 +94,7 @@ Document metadata:
 | `MoePartTimeStudentAssistantImplementation` / [`FrmMoePartTimeStudentAssistantImplementation`](../../../../../ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantImplementation.cs) | [MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION.md) | `SRC-HEDB-ASSISTANT-18-19` / `學18`; `SRC-TVEDB-ASSISTANT-17-19` / `學18` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; direct SQL insert path. |
 | `MoePartTimeStudentAssistantAvgSalary` / [`FrmMoePartTimeStudentAssistantAvgSalary`](../../../../../ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantAvgSalary.cs) | [MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY.md) | `SRC-HEDB-ASSISTANT-18-19` / `學19`; `SRC-TVEDB-ASSISTANT-17-19` / `學19` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; direct SQL insert path. |
 | `StudentInternshipInstitution` / [`FrmStudentInternshipInstitution`](../../../../../ImportExcel/OpenData/Student/FrmStudentInternshipInstitution.cs), [`BatchInsertStudentInternshipInstitutionCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/Command/BatchInsertStudentInternshipInstitutionCommand.cs) | [sird_student_internship_institution](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_institution.md), [sird_student_internship_equity](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_equity.md) | `SRC-HEDB-INTERNSHIP-20-21` / `學21`; `SRC-TVEDB-INTERNSHIP-20-21` / `學21` | `CLI_DONE`; slice packet [`student-internship-institution/`](student-internship-institution/) 已完成 dual-source normalization、JSON replay、container MSSQL acceptance、numeric-sum parity 與 legacy equivalence review。 |
-| `StudentInternshipSituation` / [`FrmStudentInternshipSituation`](../../../../../ImportExcel/OpenData/Student/FrmStudentInternshipSituation.cs), [`BatchInsertStudentInternshipSituationCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/BatchInsertStudentInternshipSituationCommand.cs) | [sird_student_internship_situation](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_situation.md), [sird_student_internship_period_stats](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_stats.md), [sird_student_internship_period_hours](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_hours.md) | `SRC-HEDB-INTERNSHIP-20-21` / `學20`; `SRC-TVEDB-INTERNSHIP-20-21` / `學20` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; next recommended slice now that `學21` has closed the shared internship bootstrap / normalization boundary. |
+| `StudentInternshipSituation` / [`FrmStudentInternshipSituation`](../../../../../ImportExcel/OpenData/Student/FrmStudentInternshipSituation.cs), [`BatchInsertStudentInternshipSituationCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/BatchInsertStudentInternshipSituationCommand.cs) | [sird_student_internship_situation](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_situation.md), [sird_student_internship_period_stats](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_stats.md), [sird_student_internship_period_hours](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/sird_student_internship_period_hours.md) | `SRC-HEDB-INTERNSHIP-20-21` / `學20`; `SRC-TVEDB-INTERNSHIP-20-21` / `學20` | `CLI_DONE`; slice packet [`student-internship-situation/`](student-internship-situation/) 已完成 dual-source normalization、three-table JSON replay、container MSSQL acceptance、numeric-sum parity 與 legacy equivalence review。 |
 
 ## Migration Gates
 
@@ -107,8 +108,8 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-slice Recommendation
 
-Start with `StudentInternshipSituation` (`學20`) next because:
+Start with `MoePartTimeStudentAssistant` (`學17`) next because:
 
-- it reuses the same HEDB / TVEDB raw workbook pair and the same normalization / bootstrap / acceptance pattern already proven by `學21`;
-- the remaining work is concentrated on the extra internship target tables, not on rediscovering source provenance or lookup infrastructure;
-- after `學20`, the workflow can move to the `學17` / `學18` / `學19` assistant family without losing internship context.
+- `學20` / `學21` internship family已全部關閉，下一個自然切換點就是使用者先前指定的 assistant family；
+- `學17` 是三張 assistant slices 中最集中、最適合先建立 shared patterns 的第一張；
+- `學17` 完成後可以直接沿用 reverse-analysis / acceptance 邏輯，連續處理 `學18` / `學19`。

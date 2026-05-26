@@ -1,12 +1,13 @@
 # Student Report Migration
 
 Document metadata:
-- Version: 0.7.0
+- Version: 0.8.0
 - Status: active
 - Last updated: 2026-05-26
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 0.8.0 / 2026-05-26: Closed the third student slice `學20 / StudentInternshipSituation` and moved the next recommendation to `學17 / MoePartTimeStudentAssistant`.
   - 0.7.0 / 2026-05-26: Closed the second student slice `學21 / StudentInternshipInstitution` with dual-source normalization and acceptance evidence.
   - 0.6.0 / 2026-05-26: Remediated `學1-1` to use Python normalization from the 156 統計處 multi-sheet workbook as the SOP primary path.
   - 0.5.0 / 2026-05-25: Closed the first STAT slice with production-equivalent acceptance DB sign-off and moved its status to complete.
@@ -19,12 +20,13 @@ Document metadata:
 
 本資料夾記錄 student 系列表冊由既有 `ImportExcel` WinForms 匯入流程收斂到 CLI / pipeline 的盤點、決策、驗證與交接紀錄。
 
-目前已完成兩張 student CLI slices：
+目前已完成三張 student CLI slices：
 
 1. `STAT_STUDENT_STATISTICS` / `學1-1`
 2. `StudentInternshipInstitution` / `學21`
+3. `StudentInternshipSituation` / `學20`
 
-兩者都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
+三者都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Reading Order
 
@@ -47,5 +49,6 @@ Document metadata:
 | `stat-implementation-gates.md` | 統計處第一張 slice 的 contract-driven implementation steps 與 gate checklist。 |
 | `stat-student-statistics/` | 第一張 STAT slice 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-internship-institution/` | 第二張 internship slice (`學21`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
+| `student-internship-situation/` | 第三張 internship slice (`學20`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `worklog.md` | Student migration kickoff 與盤點紀錄。 |
 | `handoff.md` | Student migration 分支交接、下一步與 gate。 |
