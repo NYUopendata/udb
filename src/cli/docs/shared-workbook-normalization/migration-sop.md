@@ -1,10 +1,13 @@
 # Shared Report Migration SOP
 
 Document metadata:
-- Version: 1.10.0
+- Version: 1.13.0
 - Status: active
-- Last updated: 2026-05-21
+- Last updated: 2026-05-26
 - Changelog:
+  - 1.13.0 / 2026-05-26: Moved handoff/checklist/next-migration confirmation to the explicit SOP session-start sequence.
+  - 1.12.0 / 2026-05-26: Added an explicit closeout step to update the active migration checklist before commit and handoff.
+  - 1.11.0 / 2026-05-26: Split the final closeout into explicit commit and handoff steps before moving to the next sheet.
   - 1.10.0 / 2026-05-21: Renamed the documentation folder to `shared-workbook-normalization/` and kept accounting as first-rollout evidence only.
   - 1.9.0 / 2026-05-21: Bound the implemented shared acceptance DB bootstrap renderer as the standard MSSQL container bootstrap path.
   - 1.8.0 / 2026-05-20: Added shared acceptance DB bootstrap governance, dependency inventory, source fixture evidence tiers, and bootstrap completeness gates from the school17 pilot.
@@ -26,6 +29,14 @@ Accounting is the first report series that exercised this SOP end to end, so the
 For the current accounting-first rollout, the active sheet inventory is maintained in:
 - `src/cli/docs/shared-workbook-normalization/migration-checklist.yaml`
 - `src/cli/docs/shared-workbook-normalization/migration-checklist.md`
+
+## Session Start
+
+Every migration session starts with this order:
+
+1. Read the latest handoff for the current series.
+2. Read the active migration checklist/board for the current series.
+3. Confirm which slice is the next migration target before reading deeper implementation documents or changing code.
 
 ## Core Strategy
 
@@ -52,21 +63,26 @@ For the current accounting-first rollout, the active sheet inventory is maintain
 
 ## Required Workflow
 
-1. Read current handoff/worklog, `CHARTER.md`, `PRINCIPLES.md`, contracts, and the active rollout checklist.
-2. Select the next migration slice from the active rollout board. For the accounting-first rollout this is the next `CLI_PENDING` sheet in `migration-checklist.yaml`; later series may use their own board once established.
-3. Run a failure baseline for the relevant solution/tests before changing behavior.
-4. Build a root cause matrix: every missing capability maps to one contract action and one test action.
-5. Review or amend contracts before implementation.
-6. Update contract versioning: YAML, narrative Markdown, schemas if needed, and `src/cli/docs/contracts/CHANGELOG.md`.
-7. Create a test design packet. GWT scenarios describe business behavior; AAA cases describe observable cases; implementation details go under technical guards.
-8. Pass QA planner review before implementation. Reject duplicate tests, multi-objective tests, implementation-coupled business wording, and file-existence-only tests.
-9. Red first: add tests that fail because the approved capability does not exist yet.
-10. Implement only the approved scope.
-11. Green: run unit, functional, integration, analyzer, and architecture tests appropriate to the changed surface.
-12. Verify the schema contract: production DDL or documented production schema, Docker MSSQL schema, DataTable columns, persistence data models, and contract docs must agree on type, length, nullability, and column order. Record explicit evidence for audit fields such as `TRX_DATE`.
-13. Bootstrap acceptance DB: render or create shared reference tables, slice target report tables, seeds, resets, and bootstrap verification from the slice dependency inventory.
-14. Acceptance: run real workbook normalization and source-to-target verification. MSSQL acceptance must compare numeric sums, not row counts only.
-15. Record evidence tier, source fixture provenance, docs, synchronized rollout checklist artifacts (Markdown/YAML where applicable), and commit the completed migration step before starting the next sheet.
+1. Read the latest handoff for the current series.
+2. Read the active migration checklist/board for the current series.
+3. Confirm the next migration slice from that active board. For the accounting-first rollout this is the next `CLI_PENDING` sheet in `migration-checklist.yaml`; student slices confirm against `src/cli/docs/student/report-migration/student-migration-checklist.md`; later series may use their own board once established.
+4. Read current worklog, `CHARTER.md`, `PRINCIPLES.md`, and the relevant contracts for the confirmed slice.
+5. Run a failure baseline for the relevant solution/tests before changing behavior.
+6. Build a root cause matrix: every missing capability maps to one contract action and one test action.
+7. Review or amend contracts before implementation.
+8. Update contract versioning: YAML, narrative Markdown, schemas if needed, and `src/cli/docs/contracts/CHANGELOG.md`.
+9. Create a test design packet. GWT scenarios describe business behavior; AAA cases describe observable cases; implementation details go under technical guards.
+10. Pass QA planner review before implementation. Reject duplicate tests, multi-objective tests, implementation-coupled business wording, and file-existence-only tests.
+11. Red first: add tests that fail because the approved capability does not exist yet.
+12. Implement only the approved scope.
+13. Green: run unit, functional, integration, analyzer, and architecture tests appropriate to the changed surface.
+14. Verify the schema contract: production DDL or documented production schema, Docker MSSQL schema, DataTable columns, persistence data models, and contract docs must agree on type, length, nullability, and column order. Record explicit evidence for audit fields such as `TRX_DATE`.
+15. Bootstrap acceptance DB: render or create shared reference tables, slice target report tables, seeds, resets, and bootstrap verification from the slice dependency inventory.
+16. Acceptance: run real workbook normalization and source-to-target verification. MSSQL acceptance must compare numeric sums, not row counts only.
+17. Update the active migration checklist/board for the current series. For the accounting-first rollout this means `migration-checklist.yaml` and `migration-checklist.md`; for student slices this means `src/cli/docs/student/report-migration/student-migration-checklist.md`; other series must update their own active board.
+18. Record evidence tier, source fixture provenance, docs, and synchronized rollout checklist artifacts (Markdown/YAML where applicable).
+19. Commit the completed migration step before starting the next sheet.
+20. Refresh worklog and handoff with the completed slice, acceptance facts, commit reference, remaining risks, and the next recommended sheet before ending the session.
 
 ## Standard Architecture
 
@@ -167,7 +183,7 @@ The completed `ACCOUNTING_CASH_FLOWS_STATEMENT` migration is the baseline patter
 - Do not build/test net4.8 legacy projects on this machine unless explicitly re-approved.
 - Do not widen mutation-test scope to physical IO, command composition, or DB wiring until those surfaces have proper seams.
 - Do not accept row-count-only MSSQL evidence.
-- Do not start the next sheet migration before the current sheet has evidence and a commit.
+- Do not start the next sheet migration before the current sheet has an updated active checklist, evidence, a commit, and refreshed handoff/worklog.
 - Do not delete the legacy local pipeline executor or legacy pipeline tests until equivalent Seed tests cover stage shape, fail-stop behavior, error mapping, CLI trace projection, and source-to-target data equivalence for every importer.
 
 ## Known Mistakes To Prevent
@@ -195,9 +211,11 @@ The completed `ACCOUNTING_CASH_FLOWS_STATEMENT` migration is the baseline patter
 | Rollback/no-partial-row behavior lacked tests. | Add adapter/integration coverage for failure before commit. |
 | Mutation baseline included unisolated glue and IO. | Keep the 80% baseline on business-rule and persistence-mapping core until seams are added. |
 
-## Commit Discipline
+## Checklist, Commit And Handoff Discipline
 
+- Update the active migration checklist for the current series before closeout. Student slices update `src/cli/docs/student/report-migration/student-migration-checklist.md`; accounting-first rollout updates `migration-checklist.yaml` and `migration-checklist.md`.
 - Commit after each completed migration step.
 - Stage only files belonging to the completed step.
 - Exclude `.codex`, local cache files, generated workbooks, Docker `.local` artifacts, and unrelated user changes.
 - Commit messages use zh-TW subject and include a body for feature, refactor, SQL, or broad changes.
+- After the commit is created, update worklog and handoff in the same closeout so the next session can resume from the committed state instead of reconstructing in-flight context.
