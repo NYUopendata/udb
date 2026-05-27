@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.3.0 / 2026-05-27: Closed `SirdGraudatedMasterAndDoctorateThesis` and advanced the next recommendation to `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
   - 1.2.0 / 2026-05-27: Closed `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` and advanced the next recommendation to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.1.0 / 2026-05-27: Closed `SirdParticipationStatisticscs` and advanced the next recommendation to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Closed `學19 / MoePartTimeStudentAssistantAvgSalary` and advanced the next recommendation to `SirdParticipationStatisticscs`.
@@ -89,7 +90,7 @@ Document metadata:
 | `SirdStudentOutSideSchoolTraining` / [`FrmSirdStudentOutSideSchoolTraining`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentOutSideSchoolTraining.cs) | [SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; distinguish from newer `學20/學21` internship source. |
 | `SirdStudentCounselingAndGuidance` / [`FrmSirdStudentCounselingAndGuidance`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentCounselingAndGuidance.cs) | [SIRD_STUDENT_COUNSELING_AND_GUIDANCE](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_COUNSELING_AND_GUIDANCE.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; note legacy table assignment has trailing tab. |
 | `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` / [`FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo`](../../../../../ImportExcel/OpenData/Student/FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs) | [SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-3(大漢也要匯)`; `SRC-HEDB-STUDENT-1141201` / `學20-2(含停辦)` | `CLI_DONE`; slice packet [`student-sird-college-grand-people-statistics-and-degree-info/`](student-sird-college-grand-people-statistics-and-degree-info/) 已完成 dual-source normalization、single-table JSON replay、container MSSQL acceptance、male/female parity 與 short-name space removal verification。 |
-| `SirdGraudatedMasterAndDoctorateThesis` / [`FrmSirdGraudatedMasterAndDoctorateThesis`](../../../../../ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs) | [GraudatedMasterAndDoctorateThesisMaster](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md), [GraudatedMasterAndDoctorateThesisDetail](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-4`; `SRC-HEDB-STUDENT-1141201` / `學20-3` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; keep legacy misspelling `Graudated` in DB contract. |
+| `SirdGraudatedMasterAndDoctorateThesis` / [`FrmSirdGraudatedMasterAndDoctorateThesis`](../../../../../ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs) | [GraudatedMasterAndDoctorateThesisMaster](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md), [GraudatedMasterAndDoctorateThesisDetail](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-4`; `SRC-HEDB-STUDENT-1141201` / `學20-3` | `CLI_DONE`; slice packet [`student-sird-graudated-master-and-doctorate-thesis/`](student-sird-graudated-master-and-doctorate-thesis/) 已完成 dual-source normalization、master/detail JSON replay、container MSSQL acceptance、scientific-notation fraction parsing、TVEDB synthetic blank `學籍分組` normalization 與 `RptSeq` continuity 驗證。 |
 | `SirdStudyProgramingSituation` / [`FrmSirdStudyProgramingSituation`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudyProgramingSituation.cs), [`BatchInsertStudyProgramingSituationCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SirdStudyPrograming/Command/BatchInsertStudyProgramingSituationCommand.cs) | [SIRD_STUDY_PROGRAMING_SITUATION_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDY_PROGRAMING_SITUATION_STATISTICS.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; keep legacy spelling `PROGRAMING`. |
 
 ### MOE assistant / internship
@@ -114,8 +115,8 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-slice Recommendation
 
-Start with `SirdGraudatedMasterAndDoctorateThesis` next because:
+Start with `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS` next because:
 
-- 使用者已明示 `學2-4` 與 `學20-3` 必須視為同一張非統計處 student slice，兩邊要一起 acceptance / verification；
-- `SRC-TVEDB-STUDENT-1141201 / 學2-4` 與 `SRC-HEDB-STUDENT-1141201 / 學20-3` 的雙來源候選已明確；
-- college-grand 已重新驗證 dual-source `SYS_B_UNIVERSITY` / `SYS_SYSTEM_DET` acceptance 路徑，下一張可直接進雙表 thesis slice 的 reverse analysis。
+- 使用者已明示所有非統計處 student 類表冊都必須把 TVEDB + HEDB 視為同一張 slice 一起 acceptance / verification；
+- `SRC-TVEDB-STUDENT-1141201 / 學5` 與 `SRC-HEDB-STUDENT-1141201 / 學8(上下)` 的雙來源候選已明確；
+- thesis 已再次驗證 shared dual-source normalization、`SYS_B_UNIVERSITY` / `SYS_SYSTEM_DET` lookup 與 acceptance DB closeout SOP，下一張可直接沿用同一條 student workbook family 路徑。

@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.64.0
+- Version: 1.65.0
 - Status: implemented
 - Last updated: 2026-05-27
 - Changelog:
+  - 1.65.0 / 2026-05-27: Added the student `SirdGraudatedMasterAndDoctorateThesis` slice contract with dual-source normalization, master/detail persistence, scientific-notation percentage parsing, and acceptance DB bindings.
   - 1.64.0 / 2026-05-27: Added the student `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
   - 1.63.0 / 2026-05-27: Added the student `SirdParticipationStatisticscs` slice contract and extended the shared acceptance bootstrap contract with `SYS_RPT_MST` seed / verify support for `RPT_MST_KEY`-backed slices.
   - 1.62.0 / 2026-05-27: Added the student `學19` moe part-time assistant avg-salary slice contract with dual-source normalization, twelve-row expansion, exact `SEQ_RPT` allocation, and single-table persistence.
@@ -245,6 +246,16 @@ Change type: initial contract baseline.
 - Added the student college-grand CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學20-2/學2-3 -> SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO`.
 - Bound five-row HEDB grouped-header normalization, TVEDB flat-header aliasing, dual-path `SYS_SYSTEM_DET` lookup, blank-fallback degree fields, short-name space removal, and exact `rpt_seq` offset persistence behavior.
 - Bound semantic details to `narratives/student-sird-college-grand-people-statistics-and-degree-info.md`.
+
+## student.sird_graudated_master_and_doctorate_thesis.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student graudated-master-and-doctorate-thesis CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學20-3/學2-4 -> GraudatedMasterAndDoctorateThesisMaster/Detail`.
+- Bound dual-source normalization, TVEDB synthetic blank `學籍分組`, name-first `SYS_SYSTEM_DET` lookup with code fallback, scientific-notation percentage parsing, and exact master/detail `RptSeq` offset persistence behavior.
+- Bound semantic details to `narratives/student-sird-graudated-master-and-doctorate-thesis.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

@@ -431,6 +431,68 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "", "理學博士學位", "Doctor of Philosophy", "Ph. D.", "3", "2", "1"], matrix[1])
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "碩士在職專班", "(空白)", "理學碩士學位", "Master of Science", "M. S.", "10", "3", "7"], matrix[2])
 
+    def test_gwt_sird_graudated_thesis_hedb_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學20-3", self.sird_graudated_thesis_hedb_rows())
+            self.write_config(config, [self.sird_graudated_thesis_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學20-3")
+
+            self.assertEqual("student-sird-graudated-master-and-doctorate-thesis-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3, 4], manifest["sourceHeaderRows"])
+            self.assertEqual(5, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_graudated_thesis_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_graudated_thesis_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RD1", "博士班", "", "9", "6", "0", "3", "", "9", "0", "0", "", "45", "0", "0", "", "一般系所"], matrix[1])
+            self.assertEqual(["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "文化組", "16", "16", "0", "0", "1", "16", "0", "0", "0", "48", "0", "0", "0", "一般系所"], matrix[2])
+
+    def test_gwt_sird_graudated_thesis_tvedb_sheet_canonicalizes_flat_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學2-4", self.sird_graudated_thesis_tvedb_rows())
+            self.write_config(config, [self.sird_graudated_thesis_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學2-4")
+
+            self.assertEqual("student-sird-graudated-master-and-doctorate-thesis-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_graudated_thesis_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_graudated_thesis_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "3", "3", "0", "0", "100%", "2", "1", "0", "33.33%", "15", "0", "0", "0%"], matrix[1])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "工程學院", "07111026", "化學工程系碩士班", "碩士班", "134", "120", "10", "4", "97.01%", "100", "20", "14", "25.37%", "409", "16", "3", "0.7%"], matrix[2])
+
     def test_gwt_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -1169,6 +1231,185 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             *cls.sird_college_grand_tvedb_source_headers(),
             ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "", "理學博士學位", "Doctor of Philosophy", "Ph. D.", "3", "2", "1", ""],
             ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "碩士在職專班", "(空白)", "理學碩士學位", "Master of Science", "M. S.", "10", "3", "7", ""],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_graudated_thesis_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-graudated-master-and-doctorate-thesis-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學20-3" if is_hedb else "學2-4",
+            "target": {
+                "titleZh": "畢業碩、博士學位論文資料-以「系(所)」統計",
+                "legacyForm": "FrmSirdGraudatedMasterAndDoctorateThesis.cs",
+                "table": "GRAUDATEDMASTERANDDOCTORATETHESISMASTER",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學2-4-畢業碩博士學位論文資料-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_graudated_thesis_hedb_source_headers() if is_hedb else NormalizeStudentExcelTests.sird_graudated_thesis_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_graudated_thesis_hedb_headers() if is_hedb else NormalizeStudentExcelTests.sird_graudated_thesis_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_graudated_thesis_hedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制代碼",
+            "學制名稱",
+            "學籍分組",
+            "畢業總人數(A)",
+            "課程必修或畢業條件(A1)",
+            "自主修讀(A2)",
+            "無修讀(A3)",
+            "修習比率(%)(B)",
+            "公開件數(C1)",
+            "延後公開件數(C2)",
+            "不公開件數(C3)",
+            "延後及不公開比率(%)(D)",
+            "符合各學位考試委員職級之教師或院士(E)",
+            "有博士學位且學術有成就(F)",
+            "屬稀少或特殊性考試委員(G)",
+            "遴聘稀少或特殊條件之考試委員人次比率(%)(H)",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_graudated_thesis_hedb_source_headers():
+        return [
+            ["本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料"],
+            ["學2-4.畢業碩、博士學位論文資料-以「系(所)」統計(每年10月)"],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院名稱",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "學籍分組",
+                "畢業總人數(A)",
+                "畢業生修讀學術倫理教育課程人數及比率",
+                "畢業生修讀學術倫理教育課程人數及比率",
+                "畢業生修讀學術倫理教育課程人數及比率",
+                "畢業生修讀學術倫理教育課程人數及比率",
+                "學位論文",
+                "學位論文",
+                "學位論文",
+                "學位論文",
+                "學位論文考試委員人次",
+                "學位論文考試委員人次",
+                "學位論文考試委員人次",
+                "學位論文考試委員人次",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院名稱",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "學籍分組",
+                "畢業總人數(A)",
+                "課程必修或畢業條件(A1)",
+                "自主修讀(A2)",
+                "無修讀(A3)",
+                "修習比率(%)(B)=[(A1+A2)/A]*100%",
+                "公開件數(C1)",
+                "延後公開件數(C2)",
+                "不公開件數(C3)",
+                "延後及不公開比率(%)(D)=[(C2+C3)/A]*100%",
+                "符合各學位考試委員職級之教師或院士(E)",
+                "有博士學位且學術有成就(F)",
+                "屬稀少或特殊性考試委員(G)",
+                "遴聘稀少或特殊條件之考試委員人次比率(%)(H)=[G/(E+F+G)]*100%",
+                "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_graudated_thesis_hedb_rows(cls):
+        return [
+            *cls.sird_graudated_thesis_hedb_source_headers(),
+            ["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RD1", "博士班", "", "9", "6", "0", "3", "", "9", "0", "0", "", "45", "0", "0", "", "一般系所"],
+            ["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "文化組", "16", "16", "0", "0", "1", "16", "0", "0", "0", "48", "0", "0", "0", "一般系所"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_graudated_thesis_tvedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制名稱",
+            "畢業總人數(A)",
+            "課程必修或畢業條件(A1)",
+            "自主修讀(A2)",
+            "無修讀(A3)",
+            "修習比率(%)(B)",
+            "公開件數(C1)",
+            "延後公開件數(C2)",
+            "不公開件數(C3)",
+            "延後及不公開比率(%)(D)",
+            "符合各學位考試委員職級之教師或院士(E)",
+            "有博士學位且學術有成就(F)",
+            "屬稀少或特殊性考試委員(G)",
+            "遴聘稀少或特殊條件之考試委員人次比率(%)(H)",
+            "學籍分組",
+        ]
+
+    @staticmethod
+    def sird_graudated_thesis_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院名稱",
+                "單位代碼(統計處代碼)",
+                "單位名稱",
+                "學制班別",
+                "畢業總人數(A)",
+                "畢業生修讀學術倫理教育課程人數及比率-課程必修或畢業條件(A1)",
+                "畢業生修讀學術倫理教育課程人數及比率-自主修讀(A2)",
+                "畢業生修讀學術倫理教育課程人數及比率-無修讀(A3)",
+                "畢業生修讀學術倫理教育課程人數及比率-修習比率(%)",
+                "學位論文-公開件數(C1)",
+                "學位論文-延後公開件數(C2)",
+                "學位論文-不公開件數(C3)",
+                "學位論文-延後及不公開比率(%)",
+                "學位論文考試委員人次-符合各學位考試委員職級之教師或院士(E)",
+                "學位論文考試委員人次-有博士學位且學術有成就(F)",
+                "學位論文考試委員人次-屬稀少或特殊性考試委員(G)",
+                "學位論文考試委員人次-遴聘稀少或特殊條件之考試委員人次比率(%)",
+            ]
+        ]
+
+    @classmethod
+    def sird_graudated_thesis_tvedb_rows(cls):
+        return [
+            *cls.sird_graudated_thesis_tvedb_source_headers(),
+            ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "3", "3", "0", "0", "100%", "2", "1", "0", "33.33%", "15", "0", "0", "0%"],
+            ["113", "0022", "國立臺灣科技大學", "工程學院", "07111026", "化學工程系碩士班", "碩士班", "134", "120", "10", "4", "97.01%", "100", "20", "14", "25.37%", "409", "16", "3", "0.7%"],
             [],
             ["註", "測試說明"],
         ]

@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.3.0 / 2026-05-27: Added the `SirdGraudatedMasterAndDoctorateThesis` implementation, dual-source master/detail acceptance evidence, scientific-notation parser fix, and the next-slice handoff to `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
   - 1.2.0 / 2026-05-27: Added the `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` implementation, dual-source acceptance evidence, minimal extra-school-list bootstrap note, and the next-slice handoff to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.1.0 / 2026-05-27: Added the `SirdParticipationStatisticscs` implementation, `SYS_RPT_MST` bootstrap extension, dual-source acceptance evidence, and the next-slice handoff to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Added the `學19 / MoePartTimeStudentAssistantAvgSalary` implementation, acceptance evidence, normalization config fix, and assistant-family closeout notes.
@@ -263,6 +264,35 @@ ERD DDL coverage:
   - DB `short_name_with_space=0`
   - combined sums `male=124182`, `female=134498`, `male+female=258680`
 
+## 2026-05-27 SIRD Slice `學2-4` / `學20-3`
+
+- 新增 `student-sird-graudated-master-and-doctorate-thesis import`，對應 legacy `FrmSirdGraudatedMasterAndDoctorateThesis`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學2-4` 是 flat-header workbook，row 1 header、row 2 起 data。
+  - HEDB `學20-3` 是 note + title + 2-row grouped-header workbook，row 1-4 header block、row 5 起 data。
+  - 每筆來源列展開成 `1 master + 13 detail`，target tables 為 `GraudatedMasterAndDoctorateThesisMaster` / `Detail`。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-sird-graudated-master-and-doctorate-thesis-hedb` / `student-sird-graudated-master-and-doctorate-thesis-tvedb`：
+  - HEDB mapping 對齊 grouped-header flattening 後的 canonical欄位。
+  - TVEDB mapping 對齊 `學校代碼(統計處)` / `單位代碼(統計處)` / `學制班別` aliases。
+  - 真實 acceptance 後確認 raw `學2-4` 沒有 `學籍分組`，因此 normalizer 會在輸出尾端補一欄 blank canonical `學籍分組`。
+- CLI 實作重點：
+  - `EDU_SYSTEM_ID` 採 name-first / code-fallback lookup。
+  - `B/D/H` 百分比欄維持 legacy 規則：`%` literal 直接 parse、fraction literal 乘 `100`、blank -> `0`。
+  - HEDB normalized workbook 的 fraction cell 可能以 scientific notation 出現，因此 parser 改成 `NumberStyles.Float`。
+  - MSSQL persistence `RptSeq` offset 改成讀 `MAX([RptSeq])`，避免誤用不存在的 `[rpt_seq]` 欄位名。
+- 真實 normalization 結果：
+  - HEDB `3667` rows，data checksum `e5c77f0ce4b174c96b1a4fb38f934e0f6b63889f1a29462bcd23804740bc762c`
+  - TVEDB `949` rows，data checksum `e371878f9ba58a56c89a7c639ba0206d6637aa346405431ad77c816eb1ab8bef`
+- 真實 acceptance 結果：
+  - bootstrap DB `IPWEB_STUDENT_THESIS_IT`
+  - HEDB JSON `3667 -> 51338`
+  - TVEDB JSON `949 -> 13286`
+  - combined master `4616`、detail `60008`
+  - master `RptSeq=0..4615`、detail `RptSeq=0..60007`
+  - HEDB master/detail `3667/47671`；TVEDB master/detail `949/12337`
+  - `SEQ_RPT.NOW_VALUE = 64624`
+  - ordered spot checks：HEDB blank `B/D/H` -> DB `0.000/0.000/0.000`；TVEDB `100% / 33.33% / 0%` -> DB `100.000 / 33.330 / 0.000`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -272,6 +302,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `SirdGraudatedMasterAndDoctorateThesis`。
-2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學2-4` 與 HEDB `114【校庫】學生類.xlsx / 學20-3`。
-3. 先確認 master/detail target schema、legacy misspelling `Graudated`、以及 thesis family 的 source-to-target expansion 規則，再進入 contract / reverse analysis。
+1. 直接接 `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`。
+2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學5` 與 HEDB `114【校庫】學生類.xlsx / 學8(上下)`。
+3. 先確認 continuing-education slice 的 male/female row split、學制/交換類別展開規則與 target schema，再進入 contract / reverse analysis。

@@ -1,12 +1,13 @@
 # Student Report Migration
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.4.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.4.0 / 2026-05-27: Closed the ninth student slice `SirdGraudatedMasterAndDoctorateThesis`, added its packet, and advanced the next recommendation to `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
   - 1.3.0 / 2026-05-27: Closed the eighth student slice `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`, added its packet, and advanced the next recommendation to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.2.0 / 2026-05-27: Closed the seventh student slice `SirdParticipationStatisticscs`, added its packet, and advanced the next recommendation to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.1.0 / 2026-05-27: Closed the sixth student slice `學19 / MoePartTimeStudentAssistantAvgSalary`, added its packet, and advanced the next recommendation to `SirdParticipationStatisticscs`.
@@ -25,7 +26,7 @@ Document metadata:
 
 本資料夾記錄 student 系列表冊由既有 `ImportExcel` WinForms 匯入流程收斂到 CLI / pipeline 的盤點、決策、驗證與交接紀錄。
 
-目前已完成八張 student CLI slices：
+目前已完成九張 student CLI slices：
 
 1. `STAT_STUDENT_STATISTICS` / `學1-1`
 2. `StudentInternshipInstitution` / `學21`
@@ -35,8 +36,9 @@ Document metadata:
 6. `MoePartTimeStudentAssistantAvgSalary` / `學19`
 7. `SirdParticipationStatisticscs` / `TVEDB 學15` + `HEDB 學19`
 8. `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` / `TVEDB 學2-3` + `HEDB 學20-2`
+9. `SirdGraudatedMasterAndDoctorateThesis` / `TVEDB 學2-4` + `HEDB 學20-3`
 
-八張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
+九張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Reading Order
 
@@ -67,5 +69,6 @@ Document metadata:
 | `student-moe-part-time-student-assistant-avg-salary/` | 第六張 assistant slice (`學19`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-sird-participation-statistics/` | 第七張 SIRD slice（TVEDB `學15` / HEDB `學19`）的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-sird-college-grand-people-statistics-and-degree-info/` | 第八張 SIRD slice（TVEDB `學2-3` / HEDB `學20-2`）的 reverse analysis、test design 與 acceptance evidence packet。 |
+| `student-sird-graudated-master-and-doctorate-thesis/` | 第九張 SIRD slice（TVEDB `學2-4` / HEDB `學20-3`）的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `worklog.md` | Student migration kickoff 與盤點紀錄。 |
 | `handoff.md` | Student migration 分支交接、下一步與 gate。 |
