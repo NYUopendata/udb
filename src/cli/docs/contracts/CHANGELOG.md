@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.60.0
+- Version: 1.61.0
 - Status: implemented
-- Last updated: 2026-05-26
+- Last updated: 2026-05-27
 - Changelog:
+  - 1.61.0 / 2026-05-27: Added the student `學18` moe part-time assistant implementation slice contract with grouped-header normalization, NULL-to-zero coercion, and single-table persistence.
   - 1.60.0 / 2026-05-26: Added the student `學17` moe part-time assistant slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
   - 1.59.0 / 2026-05-26: Added the student `學20` internship situation slice contract with dual-source normalization, three-table persistence, and acceptance DB bindings.
   - 1.58.0 / 2026-05-26: Closed the student `學21` internship institution slice with dual-source normalization, JSON/MSSQL acceptance evidence, and contract bindings.
@@ -203,6 +204,16 @@ Change type: initial contract baseline.
 - Added the student moe part-time assistant CLI import contract for `SRC-HEDB-MOE-ASSISTANT-17` and `SRC-TVEDB-MOE-ASSISTANT-17` `學17 -> MOE_PART_TIME_STUDENT_ASSISTANT`.
 - Bound title-row normalization, `學校統計處代碼` / long count-header aliasing, `AWARD` / `LABOR` row expansion, `SYS_B_UNIVERSITY` lookup, and `SEQ_RPT` key allocation.
 - Bound semantic details to `narratives/student-moe-part-time-student-assistant.md`.
+
+## student.moe_part_time_student_assistant_implementation.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student moe part-time assistant implementation CLI import contract for `SRC-HEDB-MOE-ASSISTANT-18-19` and `SRC-TVEDB-MOE-ASSISTANT-17-19` `學18 -> MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`.
+- Bound 4-row grouped-header normalization, blank-year carry-forward, aggregate-row skipping, `NULL` / blank numeric coercion, five-row expansion, `SYS_B_UNIVERSITY` lookup, and `SEQ_RPT` / `rpt_seq` persistence behavior.
+- Bound semantic details to `narratives/student-moe-part-time-student-assistant-implementation.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

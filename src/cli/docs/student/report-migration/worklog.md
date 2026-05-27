@@ -1,14 +1,15 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 0.8.0
+- Version: 0.9.0
 - Status: active
-- Last updated: 2026-05-26
+- Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 0.9.0 / 2026-05-27: Added the `學18 / MoePartTimeStudentAssistantImplementation` implementation, acceptance evidence, and assistant-family normalization edge notes.
   - 0.8.0 / 2026-05-26: Added the `學17 / MoePartTimeStudentAssistant` implementation, acceptance evidence, and assistant-family sequencing notes.
   - 0.7.0 / 2026-05-26: Added the `學20 / StudentInternshipSituation` implementation, acceptance evidence, and closeout notes.
   - 0.6.0 / 2026-05-26: Added the `學21 / StudentInternshipInstitution` implementation, acceptance evidence, and bootstrap hardening notes.
@@ -155,6 +156,27 @@ ERD DDL coverage:
   - combined MSSQL `294` target rows
   - combined sums `count=258010`
 
+## 2026-05-27 Assistant Slice `學18`
+
+- 新增 `student-moe-part-time-student-assistant-implementation import`，對應 legacy `FrmMoePartTimeStudentAssistantImplementation`。
+- 完成 dual-source reverse analysis：HEDB `學18` 與 TVEDB `學18` 都是 title row + 3-row grouped header + data rows 的 raw workbook。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-moe-part-time-student-assistant-implementation-hedb` / `student-moe-part-time-student-assistant-implementation-tvedb`，將 raw 4-row header block 扁平成 flat headers。
+- 明確處理三個高風險邊界：
+  - HEDB normalized workbook 的 blank `學年度` 只能 year carry-forward；
+  - TVEDB year-only aggregate total row 必須在 reader 階段 skip；
+  - `NULL` / blank numeric cells 明確 canonicalize 成 `0`。
+- 新增單表 persistence：
+  - `MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`
+- 真實 normalization 結果：
+  - HEDB `74` rows，data checksum `67a4c733334f801fc28c4e389ce95b4d27a24ec3e498d43bf20ff6d74427e891`
+  - TVEDB `74` rows（含 `1` 筆 aggregate total row），data checksum `f42843e5a96cfe77645c1b3a1c3efeef959ff1f5efa0cb8ecc87c3823444a76a`
+- 真實 acceptance 結果：
+  - HEDB JSON `74 -> 370`
+  - TVEDB JSON `73 -> 365`
+  - combined MSSQL `735` target rows
+  - combined sums `count=95950`, `nt=1865070`, `hour=7985.00`
+  - `SEQ_RPT.NOW_VALUE=735`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -164,6 +186,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `MoePartTimeStudentAssistantImplementation` / `學18`。
+1. 直接接 `MoePartTimeStudentAssistantAvgSalary` / `學19`。
 2. 沿用 `raw workbook -> Python normalization -> CLI import`、shared bootstrap renderer、dual-source sequential MSSQL acceptance。
-3. `學18` 完成後，接著處理 `學19 / MoePartTimeStudentAssistantAvgSalary`。
+3. 注意 assistant family 的 `學19` 與 `SirdParticipationStatistics` 在 `114【校庫】學生類.xlsx` 的 `學19` 是不同來源，不可混用。
