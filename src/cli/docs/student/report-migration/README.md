@@ -1,12 +1,13 @@
 # Student Report Migration
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.1.0 / 2026-05-27: Closed the sixth student slice `學19 / MoePartTimeStudentAssistantAvgSalary`, added its packet, and advanced the next recommendation to `SirdParticipationStatisticscs`.
   - 1.0.0 / 2026-05-27: Closed the fifth student slice `學18 / MoePartTimeStudentAssistantImplementation` and advanced the next recommendation to `學19 / MoePartTimeStudentAssistantAvgSalary`.
   - 0.9.0 / 2026-05-26: Closed the fourth student slice `學17 / MoePartTimeStudentAssistant` and advanced the next recommendation to `學18 / MoePartTimeStudentAssistantImplementation`.
   - 0.8.0 / 2026-05-26: Closed the third student slice `學20 / StudentInternshipSituation` and moved the next recommendation to `學17 / MoePartTimeStudentAssistant`.
@@ -22,15 +23,16 @@ Document metadata:
 
 本資料夾記錄 student 系列表冊由既有 `ImportExcel` WinForms 匯入流程收斂到 CLI / pipeline 的盤點、決策、驗證與交接紀錄。
 
-目前已完成五張 student CLI slices：
+目前已完成六張 student CLI slices：
 
 1. `STAT_STUDENT_STATISTICS` / `學1-1`
 2. `StudentInternshipInstitution` / `學21`
 3. `StudentInternshipSituation` / `學20`
 4. `MoePartTimeStudentAssistant` / `學17`
 5. `MoePartTimeStudentAssistantImplementation` / `學18`
+6. `MoePartTimeStudentAssistantAvgSalary` / `學19`
 
-五張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
+六張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Reading Order
 
@@ -56,5 +58,6 @@ Document metadata:
 | `student-internship-situation/` | 第三張 internship slice (`學20`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-moe-part-time-student-assistant/` | 第四張 assistant slice (`學17`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-moe-part-time-student-assistant-implementation/` | 第五張 assistant slice (`學18`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
+| `student-moe-part-time-student-assistant-avg-salary/` | 第六張 assistant slice (`學19`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `worklog.md` | Student migration kickoff 與盤點紀錄。 |
 | `handoff.md` | Student migration 分支交接、下一步與 gate。 |

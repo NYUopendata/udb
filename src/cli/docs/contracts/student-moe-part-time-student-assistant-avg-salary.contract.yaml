@@ -1,0 +1,307 @@
+schema: ipweb.contract.v1
+id: student.moe_part_time_student_assistant_avg_salary.import
+kind: cli_import_contract
+display_key: student_moe_part_time_student_assistant_avg_salary_import
+metadata:
+  created_date: "2026-05-27"
+  version: "1.0.0"
+  status: implemented
+  reviewers:
+    - rubber-duck/student19-duck
+  changelog_ref: CHANGELOG.md#studentmoe_part_time_student_assistant_avg_salaryimport
+  changelog:
+    - version: "1.0.0"
+      date: "2026-05-27"
+      category: initial
+      change_set: initial_student_moe_part_time_student_assistant_avg_salary_import_contract
+      binding_ref: narratives/student-moe-part-time-student-assistant-avg-salary.md#version-100
+bindings:
+  narrative_ref: narratives/student-moe-part-time-student-assistant-avg-salary.md
+  sections:
+    context: narratives/student-moe-part-time-student-assistant-avg-salary.md#context-bindings
+    source: narratives/student-moe-part-time-student-assistant-avg-salary.md#source-bindings
+    normalization: narratives/student-moe-part-time-student-assistant-avg-salary.md#normalization-bindings
+    pipeline: narratives/student-moe-part-time-student-assistant-avg-salary.md#pipeline-bindings
+    persistence: narratives/student-moe-part-time-student-assistant-avg-salary.md#persistence-bindings
+    acceptance_db: narratives/student-moe-part-time-student-assistant-avg-salary.md#acceptance-db-bindings
+    quality: narratives/student-moe-part-time-student-assistant-avg-salary.md#quality-bindings
+context:
+  report:
+    code: 學19
+    report_id: MoePartTimeStudentAssistantAvgSalary
+    title_zh: 學19.兼任助理平均每月支給金額人數統計表-以「校」統計
+    source_catalog_ids:
+      - SRC-HEDB-MOE-ASSISTANT-18-19
+      - SRC-TVEDB-MOE-ASSISTANT-17-19
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantAvgSalary.cs
+    form: ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantAvgSalary.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Entity/MoePartTimeStudentAssistant.cs
+  target:
+    primary_table: MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY
+command:
+  executable: ipweb-import
+  verbs:
+    - student-moe-part-time-student-assistant-avg-salary
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-MOE-ASSISTANT-18-19
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/高教司/(1階)【學18、學19】兼任助理-3.xlsx
+      sha256: 7e872a4c76bce507200fccae0e90f652ac5a436a776a986a58524cae3142a0fe
+      worksheet: 學19
+      observed_data_rows: 888
+    - source_id: SRC-TVEDB-MOE-ASSISTANT-17-19
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/技職司/(1階)原始資料(不用匯)/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx
+      sha256: f9361e803002d6f552930307e8015e1bd0bc9c67f719140ff9084d679835437f
+      worksheet: 學19
+      observed_data_rows: 804
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 工作月數
+        - 獎助生月支領金額人數月領3,000元以下
+        - 勞僱型學生兼任助理月支領金額人數月領基本工資以上
+      optional_headers:
+        - 設立別
+        - 學校類別
+        - 學校名稱
+    - shape: moe_part_time_student_assistant_avg_salary_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      grouped_header_rows: [2, 3]
+      data_start_row: 4
+normalization:
+  policy: python_preprocessor_grouped_header_flattening_then_cli_row_guarding
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-MOE-ASSISTANT-18-19
+        config_id: student-moe-part-time-student-assistant-avg-salary-hedb
+      - source_id: SRC-TVEDB-MOE-ASSISTANT-17-19
+        config_id: student-moe-part-time-student-assistant-avg-salary-tvedb
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校代碼
+      - 學校名稱
+      - 工作月數
+      - 獎助生月支領金額人數月領3,000元以下
+      - 獎助生月支領金額人數月領3,001~6,000元以下
+      - 獎助生月支領金額人數月領6,001~9,000元以下
+      - 獎助生月支領金額人數月領9,001~基本工資一半以下
+      - 獎助生月支領金額人數月領基本工資一半以上~未達基本工資以下
+      - 獎助生月支領金額人數月領基本工資以上
+      - 勞僱型學生兼任助理月支領金額人數月領3,000元以下
+      - 勞僱型學生兼任助理月支領金額人數月領3,001~6,000元以下
+      - 勞僱型學生兼任助理月支領金額人數月領6,001~9,000元以下
+      - 勞僱型學生兼任助理月支領金額人數月領9,001~基本工資一半以下
+      - 勞僱型學生兼任助理月支領金額人數月領基本工資一半以上~未達基本工資以下
+      - 勞僱型學生兼任助理月支領金額人數月領基本工資以上
+  compatibility_path:
+    policy: in_reader_two_row_grouped_header_flattening_with_year_carry_forward
+    note: raw grouped-header ingestion remains available for fixture review and compatibility, but SOP primary path is Python normalization followed by CLI import.
+  row_policy:
+    year:
+      merged_blank_behavior: carry_forward_previous_nonblank_year
+    blank_spacer_rows:
+      policy: skip
+      rationale: TVEDB school blocks are separated by empty rows.
+    aggregate_rows:
+      policy: skip_rows_without_university_identity_working_month_and_measures
+      rationale: compatibility path must not let non-data rows overwrite carry-forward year state.
+  value_policy:
+    literal_NULL_or_blank_numeric: coerce_to_zero
+    working_month:
+      remove_inner_whitespace: true
+      canonical_12_month: 12個月內
+      allowed_values: [1個月, 2個月, 3個月, 4個月, 5個月, 6個月, 7個月, 8個月, 9個月, 10個月, 11個月, 12個月內]
+  header_aliases:
+    學校統計處代碼: 學校代碼
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+rules:
+  university_key:
+    source: legacy university lookup by padded university id
+    connection_role: opendata
+    production_database: HEIP_114_PRODUCTION
+    not_found: validation_failure
+  data_source:
+    resolver: full_file_path_text_or_normalized_artifact_prefix
+    allowed_values: [HEDB, TVEDB]
+    fallback: validation_failure
+  row_expansion:
+    rows_per_source_row: 12
+    order:
+      - assistant_type: 獎助生
+        salary_type: "3000"
+        source_header: 獎助生月支領金額人數月領3,000元以下
+      - assistant_type: 獎助生
+        salary_type: "6000"
+        source_header: 獎助生月支領金額人數月領3,001~6,000元以下
+      - assistant_type: 獎助生
+        salary_type: "9000"
+        source_header: 獎助生月支領金額人數月領6,001~9,000元以下
+      - assistant_type: 獎助生
+        salary_type: 9000-half
+        source_header: 獎助生月支領金額人數月領9,001~基本工資一半以下
+      - assistant_type: 獎助生
+        salary_type: half-base
+        source_header: 獎助生月支領金額人數月領基本工資一半以上~未達基本工資以下
+      - assistant_type: 獎助生
+        salary_type: base
+        source_header: 獎助生月支領金額人數月領基本工資以上
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: "3000"
+        source_header: 勞僱型學生兼任助理月支領金額人數月領3,000元以下
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: "6000"
+        source_header: 勞僱型學生兼任助理月支領金額人數月領3,001~6,000元以下
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: "9000"
+        source_header: 勞僱型學生兼任助理月支領金額人數月領6,001~9,000元以下
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: 9000-half
+        source_header: 勞僱型學生兼任助理月支領金額人數月領9,001~基本工資一半以下
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: half-base
+        source_header: 勞僱型學生兼任助理月支領金額人數月領基本工資一半以上~未達基本工資以下
+      - assistant_type: 勞僱型學生兼任助理
+        salary_type: base
+        source_header: 勞僱型學生兼任助理月支領金額人數月領基本工資以上
+  target_defaults:
+    ASSISTANT_IMPLEMENTATION_SERIAL_KEY: 1
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  canonical_order:
+    - source_row_number
+    - assistant_type_order
+    - salary_type_order
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  key_generation:
+    ASSISTANT_IMPLEMENTATION_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      allocation: prepared_row_count_exact
+      note: legacy form requests dataList.Count() * 12 * 2 * 6 keys, but only one key per prepared row is consumed in the insert loop; CLI allocates exact prepared-row count to avoid artificial sequence gaps.
+    RPT_SEQ:
+      source: write_plan_zero_based_placeholder
+      sql_offset: select_max_rpt_seq_plus_one
+  table_columns:
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlMoePartTimeStudentAssistantAvgSalaryPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlMoePartTimeStudentAssistantAvgSalaryPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY.md
+      seed_source: empty target table
+      reset_policy: delete all rows before each acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+    - SSYS_COMBOBOX_LIST
+    - OPENDATA_B_SBRD_UNIVERSITY_MTL
+    - SYS_SYSTEM_DET
+quality:
+  required_tests:
+    - student_python_normalizer_flattens_moe_assistant_avg_salary_hedb_grouped_headers
+    - student_python_normalizer_flattens_moe_assistant_avg_salary_tvedb_grouped_headers
+    - student_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping
+    - flat_header_import_carries_forward_year_and_canonicalizes_month
+    - skipped_aggregate_row_does_not_overwrite_year_carry_forward
+    - raw_grouped_header_compatibility_path_is_readable
+    - null_or_blank_counts_are_coerced_to_zero
+    - invalid_lookup_mode_returns_structured_failure
+    - dry_run_target_conflict_returns_structured_failure
+    - json_persistence_artifact_schema_matches_contract
+    - mssql_persistence_offsets_rpt_seq_for_sequential_dual_source_acceptance

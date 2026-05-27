@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.61.0
+- Version: 1.62.0
 - Status: implemented
 - Last updated: 2026-05-27
 - Changelog:
+  - 1.62.0 / 2026-05-27: Added the student `學19` moe part-time assistant avg-salary slice contract with dual-source normalization, twelve-row expansion, exact `SEQ_RPT` allocation, and single-table persistence.
   - 1.61.0 / 2026-05-27: Added the student `學18` moe part-time assistant implementation slice contract with grouped-header normalization, NULL-to-zero coercion, and single-table persistence.
   - 1.60.0 / 2026-05-26: Added the student `學17` moe part-time assistant slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
   - 1.59.0 / 2026-05-26: Added the student `學20` internship situation slice contract with dual-source normalization, three-table persistence, and acceptance DB bindings.

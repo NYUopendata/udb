@@ -245,6 +245,97 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "0", "0", "0", "3", "2", "1600", "0", "1", "720", "0", "2", "800", "1", "12", "1660"], matrix[1])
             self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "1", "0", "120", "0", "0", "0", "0", "0", "0", "2", "3", "456.5", "4", "5", "789"], matrix[2])
 
+    def test_gwt_moe_part_time_student_assistant_avg_salary_hedb_sheet_is_flattened_and_skips_blank_spacers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)【學18、學19】兼任助理-3.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學19", self.moe_part_time_student_assistant_avg_salary_rows())
+            self.write_config(config, [self.moe_part_time_student_assistant_avg_salary_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學19")
+
+            self.assertEqual("student-moe-part-time-student-assistant-avg-salary-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(["skipBlankSpacerRows"], manifest["appliedDataRowTransforms"])
+            self.assertEqual(self.moe_part_time_student_assistant_avg_salary_headers(), matrix[0])
+            self.assertEqual(["113", "公立", "一般大學", "0001", "國立政治大學", "1個月", "906", "449", "109", "117", "101", "144", "417", "272", "122", "146", "127", "118"], matrix[1])
+            self.assertEqual(["", "私立", "一般大學", "0002", "世新大學", "12個月", "NULL", "12", "15", "52", "5", "28", "2", "12", "17", "34", "12", "37"], matrix[2])
+
+    def test_gwt_moe_part_time_student_assistant_avg_salary_tvedb_sheet_skips_blank_spacers_before_footer(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學19", self.moe_part_time_student_assistant_avg_salary_tvedb_rows())
+            self.write_config(config, [self.moe_part_time_student_assistant_avg_salary_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學19")
+
+            self.assertEqual("student-moe-part-time-student-assistant-avg-salary-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(["skipBlankSpacerRows"], manifest["appliedDataRowTransforms"])
+            self.assertEqual(self.moe_part_time_student_assistant_avg_salary_headers(), matrix[0])
+            self.assertEqual(["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "1 個月", "17", "104", "47", "75", "41", "6", "245", "88", "47", "24", "30", "4"], matrix[1])
+            self.assertEqual(["113", "公立", "技專校院", "0023", "國立雲林科技大學", "12 個月", "16", "133", "70", "75", "23", "3", "10", "27", "76", "10", "15", "6"], matrix[2])
+
+    def test_gwt_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"
+            out_dir = temp / "artifacts"
+            repo_config = Path(__file__).resolve().parents[2] / "config" / "student-normalization.headers.json"
+            config = temp / "student-headers.json"
+            mappings = json.loads(repo_config.read_text(encoding="utf-8"))["mappings"]
+            self.write_config(
+                config,
+                [
+                    item
+                    for item in mappings
+                    if item["id"] in
+                    {
+                        "student-moe-part-time-student-assistant-avg-salary-hedb",
+                        "student-moe-part-time-student-assistant-avg-salary-tvedb",
+                    }
+                ],
+            )
+            normalization_openxml.write_single_sheet_xlsx(source, "學19", self.moe_part_time_student_assistant_avg_salary_tvedb_rows())
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(["student-moe-part-time-student-assistant-avg-salary-tvedb"], [item["id"] for item in batch["succeeded"]])
+
     def run_main(self, *args):
         stdout = io.StringIO()
         stderr = io.StringIO()
@@ -558,6 +649,119 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             ["113", "公立", "技專校院", "0023", "國立雲林科技大學", "", "", "", "1260", "4401", "24", "", "", "", "99", "6000", "0", "20", "6000", "30"],
             ["113", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
             [],
+            ["統計說明", "測試說明"],
+        ]
+
+    @staticmethod
+    def moe_part_time_student_assistant_avg_salary_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-moe-part-time-student-assistant-avg-salary-{source}",
+            "fileNamePattern": ".*【學18、學19】兼任助理.*\\.xlsx$" if is_hedb else ".*學17、學18、學19\\.兼任助理.*\\.xlsx$",
+            "sheetName": "學19",
+            "target": {
+                "titleZh": "兼任助理平均每月支給金額人數統計表-以「校」統計",
+                "legacyForm": "FrmMoePartTimeStudentAssistantAvgSalary.cs",
+                "table": "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學19-兼任助理平均每月支給金額人數-校統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.moe_part_time_student_assistant_avg_salary_source_headers(),
+            "headers": NormalizeStudentExcelTests.moe_part_time_student_assistant_avg_salary_headers(),
+            "dataRowPolicy": {
+                "allowedTransforms": ["skipBlankSpacerRows"],
+            },
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def moe_part_time_student_assistant_avg_salary_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校代碼",
+            "學校名稱",
+            "工作月數",
+            "獎助生月支領金額人數月領3,000元以下",
+            "獎助生月支領金額人數月領3,001~6,000元以下",
+            "獎助生月支領金額人數月領6,001~9,000元以下",
+            "獎助生月支領金額人數月領9,001~基本工資一半以下",
+            "獎助生月支領金額人數月領基本工資一半以上~未達基本工資以下",
+            "獎助生月支領金額人數月領基本工資以上",
+            "勞僱型學生兼任助理月支領金額人數月領3,000元以下",
+            "勞僱型學生兼任助理月支領金額人數月領3,001~6,000元以下",
+            "勞僱型學生兼任助理月支領金額人數月領6,001~9,000元以下",
+            "勞僱型學生兼任助理月支領金額人數月領9,001~基本工資一半以下",
+            "勞僱型學生兼任助理月支領金額人數月領基本工資一半以上~未達基本工資以下",
+            "勞僱型學生兼任助理月支領金額人數月領基本工資以上",
+        ]
+
+    @staticmethod
+    def moe_part_time_student_assistant_avg_salary_source_headers():
+        return [
+            ["學19.兼任助理平均每月支給金額人數統計表-以「校」統計"],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "工作月數",
+                "獎助生月支領金額人數",
+                "獎助生月支領金額人數",
+                "獎助生月支領金額人數",
+                "獎助生月支領金額人數",
+                "獎助生月支領金額人數",
+                "獎助生月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+                "勞僱型學生兼任助理月支領金額人數",
+            ],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校統計處代碼",
+                "學校名稱",
+                "工作月數",
+                "月領3,000元以下",
+                "月領3,001~6,000元以下",
+                "月領6,001~9,000元以下",
+                "月領9,001~基本工資一半以下",
+                "月領基本工資一半以上~未達基本工資以下",
+                "月領基本工資以上",
+                "月領3,000元以下",
+                "月領3,001~6,000元以下",
+                "月領6,001~9,000元以下",
+                "月領9,001~基本工資一半以下",
+                "月領基本工資一半以上~未達基本工資以下",
+                "月領基本工資以上",
+            ],
+        ]
+
+    @classmethod
+    def moe_part_time_student_assistant_avg_salary_rows(cls):
+        return [
+            *cls.moe_part_time_student_assistant_avg_salary_source_headers(),
+            ["113", "公立", "一般大學", "0001", "國立政治大學", "1個月", "906", "449", "109", "117", "101", "144", "417", "272", "122", "146", "127", "118"],
+            [],
+            ["", "私立", "一般大學", "0002", "世新大學", "12個月", "NULL", "12", "15", "52", "5", "28", "2", "12", "17", "34", "12", "37"],
+            ["統計說明", "測試說明"],
+        ]
+
+    @classmethod
+    def moe_part_time_student_assistant_avg_salary_tvedb_rows(cls):
+        return [
+            *cls.moe_part_time_student_assistant_avg_salary_source_headers(),
+            ["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "1 個月", "17", "104", "47", "75", "41", "6", "245", "88", "47", "24", "30", "4"],
+            [],
+            ["113", "公立", "技專校院", "0023", "國立雲林科技大學", "12 個月", "16", "133", "70", "75", "23", "3", "10", "27", "76", "10", "15", "6"],
             ["統計說明", "測試說明"],
         ]
 

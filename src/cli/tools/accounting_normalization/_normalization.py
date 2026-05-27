@@ -7,6 +7,7 @@ from ._text import is_blank, is_metadata_row, normalize_header, pad_row, trim_em
 DATA_ROW_TRANSFORM_MATERIALIZE_MERGED_CELLS = "materializeMergedCells"
 DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS = "mergePairedResultExplanationRows"
 DATA_ROW_TRANSFORM_PREPEND_TARGET_YEAR = "prependTargetYear"
+DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS = "skipBlankSpacerRows"
 RESULT_EXPLANATION_SOURCE_INDEX = 7
 
 
@@ -24,10 +25,17 @@ def normalize_with_rule(
     allows_paired_result_merge = DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS in set(
         rule.allowed_data_row_transforms or []
     )
+    allows_blank_spacer_skip = DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS in set(rule.allowed_data_row_transforms or [])
+    skipped_blank_spacer_rows = False
 
     for row_index in range(data_start_index, len(matrix)):
         row = trim_empty_tail(list(matrix[row_index]))
-        if is_blank(row) or is_metadata_row(row, rule.stop_before):
+        if is_metadata_row(row, rule.stop_before):
+            break
+        if is_blank(row):
+            if allows_blank_spacer_skip:
+                skipped_blank_spacer_rows = True
+                continue
             break
         if len(row) > len(rule.headers) and not allows_paired_result_merge:
             raise NormalizationError(
@@ -55,6 +63,8 @@ def normalize_with_rule(
         rows = merge_paired_result_explanation_rows(rows, len(headers), rule.sheet_name)
         expected_rows = rows
         applied_transforms.append(DATA_ROW_TRANSFORM_MERGE_PAIRED_RESULT_EXPLANATION_ROWS)
+    if skipped_blank_spacer_rows:
+        applied_transforms.append(DATA_ROW_TRANSFORM_SKIP_BLANK_SPACER_ROWS)
     if rule.year is not None and "年度" not in headers:
         require_allowed_transform(rule, DATA_ROW_TRANSFORM_PREPEND_TARGET_YEAR, allowed_transforms)
         applied_transforms.append(DATA_ROW_TRANSFORM_PREPEND_TARGET_YEAR)

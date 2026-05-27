@@ -8,7 +8,7 @@ from ._models import NormalizationRule
 from ._text import normalize_header
 
 
-KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear"}
+KNOWN_DATA_ROW_TRANSFORMS = {"materializeMergedCells", "mergePairedResultExplanationRows", "prependTargetYear", "skipBlankSpacerRows"}
 
 
 def load_config(path: Path, expected_schema: str) -> list[NormalizationRule]:
