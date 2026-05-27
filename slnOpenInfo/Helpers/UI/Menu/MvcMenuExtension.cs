@@ -96,6 +96,10 @@ namespace OpenData.Helpers.UI.Menu
                     string RootCss = string.Empty;
                     switch (item.MenuItem.Text)
                     {
+                        case "使用者個人資料":
+                            RootCss = "fa-solid fa-user";
+                            break;
+
                         case "管理者功能":
                             RootCss = "fa-solid fa-pen-to-square";
                             break;
@@ -104,12 +108,16 @@ namespace OpenData.Helpers.UI.Menu
                             RootCss = "fa-solid fa-chart-column";
                             break;
 
+                        case "資訊公開資料匯入":
+                            RootCss = "fa-solid  fa-download";
+                            break;
+
                         case "整合平台檢核功能":
                             RootCss = "fa-solid fa-floppy-saved";
                             break;
 
                         case "一覽表檢核功能":
-                            RootCss = "fa-solid fa-floppy-saved";
+                            RootCss = "fa-solid fa-list";
                             break;
 
                         case "資訊公開表冊核章":

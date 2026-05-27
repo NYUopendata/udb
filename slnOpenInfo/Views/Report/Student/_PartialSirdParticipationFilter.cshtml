@@ -1,4 +1,4 @@
-@{
+﻿@{
     Layout = "~/Views/Shared/_LayoutFormFilter.cshtml";
 }
 @using IP_Web.Domain.Report.WebExtension.Interface;
@@ -15,28 +15,28 @@
 {
     <div class="form-horizontal">
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end"for="ddlYearList">�Ǧ~�סG</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlYearList">學年度：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "�п��" })
+                @Html.DropDownList("ddlYearList", ViewBag.PeriodList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end"for="ddlBuildTypeList">�]�ߧO�G</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlBuildTypeList">設立別：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "�п��" })
+                @Html.DropDownList("ddlBuildTypeList", ViewBag.BuildTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end"for="ddlUniversityType">�Ǯ����O�G</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlUniversityType">學校類別：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "�п��" })
+                @Html.DropDownList("ddlUniversityType", ViewBag.universityTypeList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3" id="replacetargetComboBox">
-            <label class="col-sm-2 col-form-label text-sm-end"for="ddluniversityList">�ǮզW�١G</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddluniversityList">學校名稱：</label>
             <div class="col-sm-10">
                 @Html.DropDownList("ddluniversityList", ViewBag.universityList as SelectList, new
                 {
@@ -45,29 +45,29 @@
                     @data_selected_text_format = "count>3",
                     @data_live_search = "true",
                     @data_actions_box = "true",
-                    @title = "�п��"
+                    @title = "請選擇"
                 })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end"for="DepartmentName">�t�ҦW�١G</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="DepartmentName">系所名稱：</label>
             <div class="col-sm-4">
                 <input class="form-control text-box single-line" id="DepartmentName" type="text" value="" />
             </div>
         </div>
         <hr />
         <div class="row mb-3">
-            <label class="col-sm-2 col-form-label text-sm-end"for="ddlEduSystem">�Ǩ�Z�O�G</label>
+            <label class="col-sm-2 col-form-label text-sm-end"for="ddlEduSystem">學制班別：</label>
             <div class="col-sm-10">
-                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "�п��" })
+                @Html.DropDownList("ddlEduSystem", ViewBag.heipEduSystemList as SelectList, new { @class = "selectpicker", @multiple = string.Empty, @data_selected_text_format = "count>3", @data_actions_box = "true", @title = "請選擇" })
             </div>
         </div>
         <hr />
         <div class="row mb-3">
             <div class="col-sm-10 offset-sm-2">
                 <div class="submit">
-                    <div class="btn btn-primary" id="QueryData" title="�d��" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                    <div class="btn btn-primary" id="QueryData" title="查詢" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
                 </div>
             </div>
         </div>
@@ -85,11 +85,11 @@
         $('#QueryData').on("focusin", treegridFocusin);
         $('#QueryData').on("focusout", treegridFocusout);
         if ($.fn && $.fn.selectpicker) {
-            $('.selectpicker').selectpicker({ selectAllText: "����", deselectAllText: "��������", noneResultsText: "�d�L�����G" });
+            $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
             if ($('#ddluniversityList').length) {
                 $('#ddluniversityList').selectpicker({
-                    selectAllText: "����", deselectAllText: "��������",
-                    countSelectedText: function (num) { return "{0} ���Ǯ�"; }
+                    selectAllText: "全選", deselectAllText: "取消全選",
+                    countSelectedText: function (num) { return "{0} 間學校"; }
                 });
             }
         }
@@ -107,15 +107,15 @@
                 },
             traditional: true,
             async: true,
-            success: function (htmlVal) {//���榨�\����
-                //�m��<div >�̪���r
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
                 if ($.fn && $.fn.selectpicker) {
-                    $('.selectpicker').selectpicker({ selectAllText: "����", deselectAllText: "��������", noneResultsText: "�d�L�����G" });
+                    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
-                            selectAllText: "����", deselectAllText: "��������",
-                            countSelectedText: function (num) { return "{0} ���Ǯ�"; }
+                            selectAllText: "全選", deselectAllText: "取消全選",
+                            countSelectedText: function (num) { return "{0} 間學校"; }
                         });
                     }
                     $('.selectpicker').selectpicker('refresh');
@@ -136,15 +136,15 @@
                 },
             traditional: true,
             async: true,
-            success: function (htmlVal) {//���榨�\����
-                //�m��<div >�̪���r
+            success: function (htmlVal) {//執行成功的話
+                //置換<div >裡的文字
                 $('#replacetargetComboBox').html(htmlVal);
                 if ($.fn && $.fn.selectpicker) {
-                    $('.selectpicker').selectpicker({ selectAllText: "����", deselectAllText: "��������", noneResultsText: "�d�L�����G" });
+                    $('.selectpicker').selectpicker({ selectAllText: "全選", deselectAllText: "取消全選", noneResultsText: "查無此結果" });
                     if ($('#ddluniversityList').length) {
                         $('#ddluniversityList').selectpicker({
-                            selectAllText: "����", deselectAllText: "��������",
-                            countSelectedText: function (num) { return "{0} ���Ǯ�"; }
+                            selectAllText: "全選", deselectAllText: "取消全選",
+                            countSelectedText: function (num) { return "{0} 間學校"; }
                         });
                     }
                     $('.selectpicker').selectpicker('refresh');

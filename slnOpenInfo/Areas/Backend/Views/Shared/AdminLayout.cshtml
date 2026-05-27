@@ -40,29 +40,25 @@
                 <a class="fa-solid fa-align-justify" style="padding-top: 15px;font-size: 0.975rem;color: white;" 
                 data-bs-toggle="push-menu" role="button" aria-label="切換側邊欄">
                     <span class="visually-hidden">Toggle navigation</span>
-                    <!-- TODO(BS5): push-menu 為 AdminLTE 插件屬性，非 Bootstrap 原生 API；保留現有行為。 -->
                 </a>
                 <div class="navbar-custom-menu ms-auto">
-
-                    <ul class="navbar-nav flex-row gap-3 align-items-center mb-0">
+                    <ul class="navbar-nav flex-row flex-nowrap gap-4 align-items-center mb-0 pe-3">
 
                         <!-- User Account: style can be found in dropdown.less -->
 
                         @Html.Partial("_LoginPartial")
+                        <li class="nav-item">
+                            <a href="/udata/Index" class="nav-link text-white d-flex align-items-center gap-1 px-2 text-nowrap">
+                                <i class="fa-solid fa-home" title="移至首頁" aria-hidden="true"></i>
+                                首頁
+                            </a>
+                        </li>
                         <!-- Control Sidebar Toggle Button -->
                         @* <li>
                             <a href="#" data-bs-toggle="control-sidebar"><i class="fa-solid fa-cog"></i></a>
                         </li> *@
                     </ul>
                 </div>
-            <ul class="navbar-nav ms-auto">
-                <li> 
-                    <a href="/udata/Index">
-                        <i class="fa-solid fa-home" title="移至首頁" aria-hidden="true"></i>
-                        首頁
-                    </a>
-                </li> 
-            </ul>
             </nav>
 
         </header>

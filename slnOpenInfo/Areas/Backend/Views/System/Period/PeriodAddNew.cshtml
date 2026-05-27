@@ -7,12 +7,12 @@
 }
 @section MainContent
 {
-    <div class="panel panel-default">
-        <div class="panel-heading">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light border-bottom">
 
             <h3 class="card-title">新增</h3>
         </div>
-        <div class="panel-body">
+        <div class="card-body">
             @using (Html.BeginForm())
             {
                 @Html.AntiForgeryToken()
@@ -38,7 +38,7 @@
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-offset-2 col-md-10">
-                            <button class="btn btn-default">Create</button>
+                            <button class="btn btn-outline-secondary">Create</button>
                         </div>
                     </div>
                 </div>
@@ -46,7 +46,7 @@
 
 
         </div>
-        <div class="panel-footer">
+        <div class="card-footer bg-white">
             <div>
                 @Html.ActionLink("回上頁", "Index", new { PageNumber = ViewData["PageNumber"], PageSize = ViewData["PageSize"] })
             </div>

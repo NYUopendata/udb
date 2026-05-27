@@ -2,7 +2,7 @@
 @if (Request.IsAuthenticated)
 {
     <li class="nav-item">
-        <a class="nav-link text-white" href="/Backend/Home" title="移至管理功能">
+        <a class="nav-link text-white px-2 text-nowrap" href="/Backend/Home" title="移至管理功能">
             <i class="fa fa-gear"></i>
             管理功能
         </a>
@@ -11,7 +11,7 @@
         @using (Html.BeginForm("LogOff", "Account", new { Area = "Backend" }, FormMethod.Post, new { id = "logoutForm" }))
         {
             @Html.AntiForgeryToken()
-            <a class="nav-link text-white" href="javascript:document.getElementById('logoutForm').submit()">
+            <a class="nav-link text-white px-2 text-nowrap" href="javascript:document.getElementById('logoutForm').submit()">
                 @User.Identity.GetUserName() 登出
             </a>
         }
@@ -20,6 +20,6 @@
 else
 {
     <li class="nav-item">
-        @Html.ActionLink("登入", "Login", "Account", routeValues: new { Area = "Backend" }, htmlAttributes: new { data_modal = "", id = "loginLink", @class = "nav-link text-white" })
+        @Html.ActionLink("登入", "Login", "Account", routeValues: new { Area = "Backend" }, htmlAttributes: new { data_modal = "", id = "loginLink", @class = "nav-link text-white px-2 text-nowrap" })
     </li>
 }
