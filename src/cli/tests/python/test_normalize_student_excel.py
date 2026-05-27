@@ -369,6 +369,68 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "四技(日)", "在學學生", "71", "2", "3", "4"], matrix[1])
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "博士班", "當學年度畢業生", "21", "46", "32", "34"], matrix[2])
 
+    def test_gwt_sird_college_grand_hedb_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學20-2(含停辦)", self.sird_college_grand_hedb_rows())
+            self.write_config(config, [self.sird_college_grand_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學20-2(含停辦)")
+
+            self.assertEqual("student-sird-college-grand-people-statistics-and-degree-info-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3, 4, 5], manifest["sourceHeaderRows"])
+            self.assertEqual(6, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_college_grand_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_college_grand_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "", "文學學士", "Bachelor of Arts", "B.A.", "68", "20", "48", "", "一般系所"], matrix[1])
+            self.assertEqual(["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RD1", "博士班", "", "文學博士", "Doctor of Philosophy", "Ph.D.", "5", "2", "3", "", "一般系所"], matrix[2])
+
+    def test_gwt_sird_college_grand_tvedb_sheet_canonicalizes_flat_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學2-3(大漢也要匯)", self.sird_college_grand_tvedb_rows())
+            self.write_config(config, [self.sird_college_grand_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學2-3(大漢也要匯)")
+
+            self.assertEqual("student-sird-college-grand-people-statistics-and-degree-info-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_college_grand_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_college_grand_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "", "理學博士學位", "Doctor of Philosophy", "Ph. D.", "3", "2", "1"], matrix[1])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "碩士在職專班", "(空白)", "理學碩士學位", "Master of Science", "M. S.", "10", "3", "7"], matrix[2])
+
     def test_gwt_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -941,6 +1003,174 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             ["113", "0022", "國立臺灣科技大學", "博士班", "當學年度畢業生", "21", "46", "32", "34"],
             [],
             ["統計說明", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_college_grand_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-college-grand-people-statistics-and-degree-info-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學20-2(含停辦)" if is_hedb else "學2-3(大漢也要匯)",
+            "target": {
+                "titleZh": "畢業授予學位之中英文名稱及人數表-以「系(所)」統計",
+                "legacyForm": "FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs",
+                "table": "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學2-3-畢業授予學位之中英文名稱及人數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_college_grand_hedb_source_headers() if is_hedb else NormalizeStudentExcelTests.sird_college_grand_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_college_grand_hedb_headers() if is_hedb else NormalizeStudentExcelTests.sird_college_grand_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_college_grand_hedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學院",
+            "單位代碼",
+            "單位名稱",
+            "學制代碼",
+            "學制名稱",
+            "學籍分組",
+            "畢業授予學位中文名稱",
+            "畢業授予學位英文名稱全稱",
+            "畢業授予學位英文名稱簡稱",
+            "畢業總人數小計",
+            "畢業總人數男",
+            "畢業總人數女",
+            "備註",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_college_grand_hedb_source_headers():
+        return [
+            ["本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料"],
+            ["學2-3. 畢業授予學位之中英文名稱及人數表-以「系(所)」統計(每年10月)"],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "學籍分組",
+                "畢業授予學位",
+                "畢業授予學位",
+                "畢業授予學位",
+                "畢業總人數",
+                "畢業總人數",
+                "畢業總人數",
+                "備註",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "學籍分組",
+                "中文名稱",
+                "英文名稱",
+                "英文名稱",
+                "畢業總人數",
+                "畢業總人數",
+                "畢業總人數",
+                "備註",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "學籍分組",
+                "中文名稱",
+                "全稱",
+                "簡稱",
+                "小計",
+                "男",
+                "女",
+                "備註",
+                "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_college_grand_hedb_rows(cls):
+        return [
+            *cls.sird_college_grand_hedb_source_headers(),
+            ["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "", "文學學士", "Bachelor of Arts", "B.A.", "68", "20", "48", "", "一般系所"],
+            ["113", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RD1", "博士班", "", "文學博士", "Doctor of Philosophy", "Ph.D.", "5", "2", "3", "", "一般系所"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_college_grand_tvedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學院",
+            "單位代碼",
+            "單位名稱",
+            "學制名稱",
+            "學籍分組",
+            "畢業授予學位中文名稱",
+            "畢業授予學位英文名稱全稱",
+            "畢業授予學位英文名稱簡稱",
+            "畢業總人數小計",
+            "畢業總人數男",
+            "畢業總人數女",
+        ]
+
+    @staticmethod
+    def sird_college_grand_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制班別",
+                "學籍分組",
+                "畢業授予學位-中文名稱",
+                "畢業授予學位-英文名稱-全稱",
+                "畢業授予學位-英文名稱-簡稱",
+                "畢業生數-小計",
+                "畢業生數-男",
+                "畢業生數-女",
+                "備註",
+            ]
+        ]
+
+    @classmethod
+    def sird_college_grand_tvedb_rows(cls):
+        return [
+            *cls.sird_college_grand_tvedb_source_headers(),
+            ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "", "理學博士學位", "Doctor of Philosophy", "Ph. D.", "3", "2", "1", ""],
+            ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "碩士在職專班", "(空白)", "理學碩士學位", "Master of Science", "M. S.", "10", "3", "7", ""],
+            [],
+            ["註", "測試說明"],
         ]
 
     @staticmethod

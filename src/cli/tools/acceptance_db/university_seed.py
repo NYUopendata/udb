@@ -62,9 +62,9 @@ def read_workbook_sheets(archive: ZipFile) -> list[tuple[str, str]]:
     sheets: list[tuple[str, str]] = []
     for sheet in workbook.findall("main:sheets/main:sheet", NS):
         rel_id = sheet.attrib.get(f"{{{NS['rel']}}}id")
-        target = rel_map.get(rel_id or "", "")
+        target = rel_map.get(rel_id or "", "").lstrip("/")
         if not target.startswith("xl/"):
-            target = "xl/" + target.lstrip("/")
+            target = "xl/" + target
         sheets.append((sheet.attrib["name"], target))
     return sheets
 

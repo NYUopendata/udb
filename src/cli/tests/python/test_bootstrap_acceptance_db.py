@@ -1,7 +1,9 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
+from openpyxl import Workbook
 import yaml
 
 
@@ -89,6 +91,22 @@ class BootstrapAcceptanceDbTests(unittest.TestCase):
         self.assertIn("RPTMST1132", seed_sql)
         self.assertIn("INSERT INTO dbo.SYS_RPT_MST", seed_sql)
         self.assertIn("DELETE FROM dbo.SYS_RPT_MST", seed_sql)
+
+    def test_gwt_parse_school_list_supports_openpyxl_generated_workbook(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "school-list.xlsx"
+            workbook = Workbook()
+            worksheet = workbook.active
+            worksheet.title = "學校清單"
+            worksheet.append(["序號", "設立別", "學校類別", "學校代碼", "學校名稱"])
+            worksheet.append([1, "私立", "技專校院", "1148", "大漢技術學院"])
+            workbook.save(path)
+
+            rows = bootstrap_acceptance_db.university_seed.parse_school_list(path)
+
+        self.assertEqual(1, len(rows))
+        self.assertEqual("1148", rows[0].university_id)
+        self.assertEqual("大漢技術學院", rows[0].university_name)
 
 
 if __name__ == "__main__":

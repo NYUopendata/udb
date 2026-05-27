@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.2.0 / 2026-05-27: Added the `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` implementation, dual-source acceptance evidence, minimal extra-school-list bootstrap note, and the next-slice handoff to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.1.0 / 2026-05-27: Added the `SirdParticipationStatisticscs` implementation, `SYS_RPT_MST` bootstrap extension, dual-source acceptance evidence, and the next-slice handoff to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Added the `學19 / MoePartTimeStudentAssistantAvgSalary` implementation, acceptance evidence, normalization config fix, and assistant-family closeout notes.
   - 0.9.0 / 2026-05-27: Added the `學18 / MoePartTimeStudentAssistantImplementation` implementation, acceptance evidence, and assistant-family normalization edge notes.
@@ -235,6 +236,33 @@ ERD DDL coverage:
   - `RPT_SEQ max=3435`, `SEQ_RPT.NOW_VALUE=3436`, `RPT_MST_KEY=RPTMST1132`
   - `expectedGroupedSums == dbGroupedSums`
 
+## 2026-05-27 SIRD Slice `學2-3` / `學20-2`
+
+- 新增 `student-sird-college-grand-people-statistics-and-degree-info import`，對應 legacy `FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學2-3(大漢也要匯)` 是 flat-header workbook；
+  - HEDB `學20-2(含停辦)` 是 note + title + 3-row grouped-header workbook。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-sird-college-grand-people-statistics-and-degree-info-hedb` / `student-sird-college-grand-people-statistics-and-degree-info-tvedb`：
+  - HEDB mapping 對齊 Python materialized merged-cell shape；
+  - TVEDB mapping canonicalize `學校代碼(統計處)` / `單位代碼(統計處)` / `畢業生數-*` headers。
+- 明確處理五個高風險邊界：
+  - `學制代碼` 有值時先走 `SCHOOL_SYSTEM`，否則 fallback `SYSTEM_NAME`；
+  - `DEPARTMENT_GROUP` / degree 欄位 blank fallback 必須收斂成 `"-"`；
+  - `DEGREE_ENGLISH_SHORT_NAME` 必須移除所有空白；
+  - HEDB normalized workbook 保留 `備註` / `單位類別`，但 persistence 不寫入 target；
+  - 真實來源含停辦與宗教研修學院 school ids `1148` / `1R04`，acceptance `SYS_B_UNIVERSITY` seed 需補最小 extra school list。
+- `src/cli/tools/acceptance_db/university_seed.py` 修補 openpyxl 生成 workbook 的 `/xl/...` worksheet target parsing bug，避免 bootstrap parser 把 target path 組成 `xl/xl/...`。
+- 真實 normalization 結果：
+  - HEDB `5720` rows，data checksum `e040b4b05ba8a086909b6d6ce53319d11ba73bb65ef29890ea47bd96dab121f7`
+  - TVEDB `3381` rows，data checksum `fe7effe66ee271a4224ad128daaebe579eadbe11c6026ff65959e92324aa3337`
+- 真實 acceptance 結果：
+  - HEDB JSON `5720 -> 5720`
+  - TVEDB JSON `3381 -> 3381`
+  - combined MSSQL `9101` target rows
+  - HEDB `RPT_SEQ=0..5719`、TVEDB `RPT_SEQ=5720..9100`
+  - DB `short_name_with_space=0`
+  - combined sums `male=124182`, `female=134498`, `male+female=258680`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -244,6 +272,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`。
-2. 先鎖定雙來源 raw workbook：TVEDB `學生類.xlsx / 學2-3(大漢也要匯)` 與 HEDB `114【校庫】學生類.xlsx / 學20-2(含停辦)`。
-3. 先確認 115 static report naming parity 與大漢特殊來源備註是否影響 business rules，再進入 contract / reverse analysis。
+1. 直接接 `SirdGraudatedMasterAndDoctorateThesis`。
+2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學2-4` 與 HEDB `114【校庫】學生類.xlsx / 學20-3`。
+3. 先確認 master/detail target schema、legacy misspelling `Graudated`、以及 thesis family 的 source-to-target expansion 規則，再進入 contract / reverse analysis。

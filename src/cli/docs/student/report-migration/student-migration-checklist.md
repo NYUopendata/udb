@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.2.0 / 2026-05-27: Closed `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` and advanced the next recommendation to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.1.0 / 2026-05-27: Closed `SirdParticipationStatisticscs` and advanced the next recommendation to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Closed `學19 / MoePartTimeStudentAssistantAvgSalary` and advanced the next recommendation to `SirdParticipationStatisticscs`.
   - 0.9.0 / 2026-05-27: Closed `學18 / MoePartTimeStudentAssistantImplementation` and advanced the next recommendation to `學19 / MoePartTimeStudentAssistantAvgSalary`.
@@ -87,7 +88,7 @@ Document metadata:
 | `SirdParticipationStatisticscs` / [`FrmSirdParticipation`](../../../../../ImportExcel/OpenData/Student/FrmSirdParticipation.cs) | [SIRD_PARTICIPATION_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_PARTICIPATION_STATISTICS.md) | `SRC-TVEDB-STUDENT-1141201` / `學15`; `SRC-HEDB-STUDENT-1141201` / `學19` | `CLI_DONE`; slice packet [`student-sird-participation-statistics/`](student-sird-participation-statistics/) 已完成 dual-source normalization、four-row JSON replay、container MSSQL acceptance、grouped-sum parity 與 legacy equivalence review。 |
 | `SirdStudentOutSideSchoolTraining` / [`FrmSirdStudentOutSideSchoolTraining`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentOutSideSchoolTraining.cs) | [SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; distinguish from newer `學20/學21` internship source. |
 | `SirdStudentCounselingAndGuidance` / [`FrmSirdStudentCounselingAndGuidance`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentCounselingAndGuidance.cs) | [SIRD_STUDENT_COUNSELING_AND_GUIDANCE](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_COUNSELING_AND_GUIDANCE.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; note legacy table assignment has trailing tab. |
-| `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` / [`FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo`](../../../../../ImportExcel/OpenData/Student/FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs) | [SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-3(大漢也要匯)`; `SRC-HEDB-STUDENT-1141201` / `學20-2(含停辦)` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; preserve 115 static report naming parity if reused. |
+| `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` / [`FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo`](../../../../../ImportExcel/OpenData/Student/FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs) | [SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-3(大漢也要匯)`; `SRC-HEDB-STUDENT-1141201` / `學20-2(含停辦)` | `CLI_DONE`; slice packet [`student-sird-college-grand-people-statistics-and-degree-info/`](student-sird-college-grand-people-statistics-and-degree-info/) 已完成 dual-source normalization、single-table JSON replay、container MSSQL acceptance、male/female parity 與 short-name space removal verification。 |
 | `SirdGraudatedMasterAndDoctorateThesis` / [`FrmSirdGraudatedMasterAndDoctorateThesis`](../../../../../ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs) | [GraudatedMasterAndDoctorateThesisMaster](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md), [GraudatedMasterAndDoctorateThesisDetail](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-4`; `SRC-HEDB-STUDENT-1141201` / `學20-3` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; keep legacy misspelling `Graudated` in DB contract. |
 | `SirdStudyProgramingSituation` / [`FrmSirdStudyProgramingSituation`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudyProgramingSituation.cs), [`BatchInsertStudyProgramingSituationCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/SirdStudyPrograming/Command/BatchInsertStudyProgramingSituationCommand.cs) | [SIRD_STUDY_PROGRAMING_SITUATION_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDY_PROGRAMING_SITUATION_STATISTICS.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; keep legacy spelling `PROGRAMING`. |
 
@@ -113,8 +114,8 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-slice Recommendation
 
-Start with `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` next because:
+Start with `SirdGraudatedMasterAndDoctorateThesis` next because:
 
-- `SRC-TVEDB-STUDENT-1141201 / 學2-3(大漢也要匯)` 與 `SRC-HEDB-STUDENT-1141201 / 學20-2(含停辦)` 的雙來源候選已明確；
-- 它仍屬 single-table student workbook slice，能延續 participation 的雙方校庫工作脈絡，不必立刻跳到雙表 `GraudatedMasterAndDoctorateThesis`；
-- checklist 已經記錄需要保留 115 static report naming parity，下一位接手者可直接從既有 source candidate / ERD path 開始 reverse analysis。
+- 使用者已明示 `學2-4` 與 `學20-3` 必須視為同一張非統計處 student slice，兩邊要一起 acceptance / verification；
+- `SRC-TVEDB-STUDENT-1141201 / 學2-4` 與 `SRC-HEDB-STUDENT-1141201 / 學20-3` 的雙來源候選已明確；
+- college-grand 已重新驗證 dual-source `SYS_B_UNIVERSITY` / `SYS_SYSTEM_DET` acceptance 路徑，下一張可直接進雙表 thesis slice 的 reverse analysis。

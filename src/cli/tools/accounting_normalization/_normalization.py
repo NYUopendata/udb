@@ -79,7 +79,8 @@ def find_header_block(matrix: list[list[str]], source_headers: list[list[str]]) 
         matched = True
         for offset, expected in enumerate(source_headers):
             row = normalize_header_row(matrix[start_index + offset])
-            if row != expected:
+            expected_row = normalize_header_row(expected)
+            if row != expected_row:
                 matched = False
                 break
         if matched:

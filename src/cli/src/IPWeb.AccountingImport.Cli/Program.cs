@@ -12,6 +12,8 @@ return args.Length > 0 && args[0] == "related-ratio"
         ? MoePartTimeStudentAssistantAvgSalaryCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-participation-statistics"
         ? SirdParticipationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-college-grand-people-statistics-and-degree-info"
+        ? SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-internship-institution"
         ? StudentInternshipInstitutionCommand.Run(args, Console.Out, Console.Error)
         : args.Length > 0 && args[0] == "student-internship-situation"
