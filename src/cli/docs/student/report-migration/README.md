@@ -1,12 +1,13 @@
 # Student Report Migration
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.2.0 / 2026-05-27: Closed the seventh student slice `SirdParticipationStatisticscs`, added its packet, and advanced the next recommendation to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.1.0 / 2026-05-27: Closed the sixth student slice `學19 / MoePartTimeStudentAssistantAvgSalary`, added its packet, and advanced the next recommendation to `SirdParticipationStatisticscs`.
   - 1.0.0 / 2026-05-27: Closed the fifth student slice `學18 / MoePartTimeStudentAssistantImplementation` and advanced the next recommendation to `學19 / MoePartTimeStudentAssistantAvgSalary`.
   - 0.9.0 / 2026-05-26: Closed the fourth student slice `學17 / MoePartTimeStudentAssistant` and advanced the next recommendation to `學18 / MoePartTimeStudentAssistantImplementation`.
@@ -23,7 +24,7 @@ Document metadata:
 
 本資料夾記錄 student 系列表冊由既有 `ImportExcel` WinForms 匯入流程收斂到 CLI / pipeline 的盤點、決策、驗證與交接紀錄。
 
-目前已完成六張 student CLI slices：
+目前已完成七張 student CLI slices：
 
 1. `STAT_STUDENT_STATISTICS` / `學1-1`
 2. `StudentInternshipInstitution` / `學21`
@@ -31,21 +32,24 @@ Document metadata:
 4. `MoePartTimeStudentAssistant` / `學17`
 5. `MoePartTimeStudentAssistantImplementation` / `學18`
 6. `MoePartTimeStudentAssistantAvgSalary` / `學19`
+7. `SirdParticipationStatisticscs` / `TVEDB 學15` + `HEDB 學19`
 
-六張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
+七張 slices 都已完成 contract、Python normalization、JSON/MSSQL acceptance 與 legacy equivalence review；最終 gate 均以 production-equivalent acceptance DB sign-off 關閉。
 
 ## Reading Order
 
 1. `../../shared-workbook-normalization/migration-sop.md`
    - 先讀共用 workbook normalization / CLI migration SOP。
-2. `student-migration-checklist.md`
+2. `handoff.md`
+   - 先接手最新 closeout、目前 acceptance DB 狀態與下一張建議表冊。
+3. `student-migration-checklist.md`
    - 讀取 student 表冊、legacy entry point、target ERD DDL、156/OpenInfo source candidate 與 migration gate。
-3. `stat-implementation-gates.md`
+4. 確認下一個 migration
+   - 以 `handoff.md` 的 next-slice recommendation 與 checklist status 交叉確認，鎖定當前要做的 slice。
+5. `stat-implementation-gates.md`
    - 讀取統計處第一張 slice 的 implementation steps 與 gate checklist。
-4. `worklog.md`
+6. `worklog.md`
    - 讀取 student 初始盤點、候選表冊與未決事項。
-5. `handoff.md`
-   - 讀取下一位接手者應使用的工作目錄、分支、檢查點與風險。
 
 ## Current Artifacts
 
@@ -59,5 +63,6 @@ Document metadata:
 | `student-moe-part-time-student-assistant/` | 第四張 assistant slice (`學17`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-moe-part-time-student-assistant-implementation/` | 第五張 assistant slice (`學18`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `student-moe-part-time-student-assistant-avg-salary/` | 第六張 assistant slice (`學19`) 的 reverse analysis、test design 與 acceptance evidence packet。 |
+| `student-sird-participation-statistics/` | 第七張 SIRD slice（TVEDB `學15` / HEDB `學19`）的 reverse analysis、test design 與 acceptance evidence packet。 |
 | `worklog.md` | Student migration kickoff 與盤點紀錄。 |
 | `handoff.md` | Student migration 分支交接、下一步與 gate。 |

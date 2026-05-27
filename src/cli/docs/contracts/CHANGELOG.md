@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.62.0
+- Version: 1.63.0
 - Status: implemented
 - Last updated: 2026-05-27
 - Changelog:
+  - 1.63.0 / 2026-05-27: Added the student `SirdParticipationStatisticscs` slice contract and extended the shared acceptance bootstrap contract with `SYS_RPT_MST` seed / verify support for `RPT_MST_KEY`-backed slices.
   - 1.62.0 / 2026-05-27: Added the student `學19` moe part-time assistant avg-salary slice contract with dual-source normalization, twelve-row expansion, exact `SEQ_RPT` allocation, and single-table persistence.
   - 1.61.0 / 2026-05-27: Added the student `學18` moe part-time assistant implementation slice contract with grouped-header normalization, NULL-to-zero coercion, and single-table persistence.
   - 1.60.0 / 2026-05-26: Added the student `學17` moe part-time assistant slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
@@ -81,6 +82,14 @@ change set, and binding reference. Human-readable details live here and in the
 narrative binding documents.
 
 ## shared.acceptance_db.bootstrap
+
+### 1.3.0 - 2026-05-27
+
+Change type: minor, `RPT_MST` bootstrap extension.
+
+- Added `SYS_RPT_MST` to the shared baseline reference tables so generated acceptance DBs can satisfy `RPT_MST_KEY` lookup dependencies without hand-edited SQL.
+- Extended renderer seed / verify / lookup-smoke generation to cover `SYS_RPT_MST`, alongside the existing `SYS_B_PERIOD`, `SYS_SEQ`, `SYS_B_UNIVERSITY`, `SYS_SYSTEM_DET`, and view baseline.
+- Recorded the first consuming slice as student participation (`SIRD_PARTICIPATION_STATISTICS`), which replays `113/2` source data through a seeded `RPTMST1132` acceptance row.
 
 ### 1.2.0 - 2026-05-26
 
@@ -215,6 +224,16 @@ Change type: initial contract baseline.
 - Added the student moe part-time assistant implementation CLI import contract for `SRC-HEDB-MOE-ASSISTANT-18-19` and `SRC-TVEDB-MOE-ASSISTANT-17-19` `學18 -> MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`.
 - Bound 4-row grouped-header normalization, blank-year carry-forward, aggregate-row skipping, `NULL` / blank numeric coercion, five-row expansion, `SYS_B_UNIVERSITY` lookup, and `SEQ_RPT` / `rpt_seq` persistence behavior.
 - Bound semantic details to `narratives/student-moe-part-time-student-assistant-implementation.md`.
+
+## student.sird_participation_statistics.import
+
+### 1.0.0 - 2026-05-27
+
+Change type: initial contract baseline.
+
+- Added the student participation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學19/學15 -> SIRD_PARTICIPATION_STATISTICS`.
+- Bound dual-source normalization, `SYS_RPT_MST` + dual-path `SYS_SYSTEM_DET` lookup dependencies, fixed `1 -> 4` participation row expansion, and exact `SEQ_RPT` / monotonic `rpt_seq` persistence behavior.
+- Bound semantic details to `narratives/student-sird-participation-statistics.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

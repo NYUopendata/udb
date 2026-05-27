@@ -32,6 +32,63 @@ class BootstrapAcceptanceDbTests(unittest.TestCase):
         smoke = bootstrap_acceptance_db.render_lookup_smoke(contract, [])
         self.assertIn("SYS_SYSTEM_DET", smoke)
         self.assertIn("學士班", smoke)
+        self.assertIn("S210013", smoke)
+
+    def test_gwt_lookup_smoke_and_seed_sql_support_sys_rpt_mst(self):
+        contract = {
+            "acceptance_db": {
+                "actual_callsite_dependencies": [
+                    {
+                        "object_name": "SYS_RPT_MST",
+                        "required_by_callsite": True,
+                    },
+                    {
+                        "object_name": "SYS_SYSTEM_DET",
+                        "required_by_callsite": True,
+                    },
+                ],
+                "reference_seed_overrides": {
+                    "system_det_rows": [
+                        {
+                            "system_det_key": "SYSDET150001",
+                            "system_det_serial_key": "150001",
+                            "school_system": "RD1",
+                            "system_name": "博士班",
+                            "system_type": "STUDENT15",
+                            "data_id": "RD1",
+                        }
+                    ]
+                },
+            }
+        }
+        periods = [bootstrap_acceptance_db.PeriodSeed(year=113, semester=2, period_key="RPTMST1132")]
+
+        smoke = bootstrap_acceptance_db.render_lookup_smoke(contract, periods)
+        seed_sql = bootstrap_acceptance_db.render_reference_seed_sql(
+            periods=periods,
+            university_rows=[
+                bootstrap_acceptance_db.university_seed.SchoolRow(
+                    source_file="school-list.xlsx",
+                    source_mtime_ns=0,
+                    row_number=2,
+                    build_type="公立",
+                    university_type="一般大學",
+                    university_id="0001",
+                    university_name="國立政治大學",
+                )
+            ],
+            combobox_rows=[
+                {"data_type": "build_type", "data_id": "公立", "data_name": "公立"},
+                {"data_type": "university_type", "data_id": "一般大學", "data_name": "一般大學"},
+            ],
+            system_det_rows=bootstrap_acceptance_db.slice_system_det_seed_rows(contract),
+            university_key_prefix="UNI-",
+        )
+
+        self.assertIn("SYS_RPT_MST", smoke)
+        self.assertIn("RPTMST1132", seed_sql)
+        self.assertIn("INSERT INTO dbo.SYS_RPT_MST", seed_sql)
+        self.assertIn("DELETE FROM dbo.SYS_RPT_MST", seed_sql)
 
 
 if __name__ == "__main__":

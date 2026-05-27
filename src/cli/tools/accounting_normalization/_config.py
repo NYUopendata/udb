@@ -96,7 +96,12 @@ def find_matching_rules(config: list[NormalizationRule], source_file_name: str) 
 
 
 def is_valid_header_row(row: object) -> bool:
-    return isinstance(row, list) and bool(row) and all(isinstance(header, str) and header.strip() for header in row)
+    return (
+        isinstance(row, list)
+        and bool(row)
+        and all(isinstance(header, str) for header in row)
+        and any(header.strip() for header in row)
+    )
 
 
 def default_file_name_prefix(year_type: str, data_source: str) -> str:

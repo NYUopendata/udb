@@ -1,15 +1,22 @@
 # Contract Narrative: SHARED_ACCEPTANCE_DB_BOOTSTRAP
 
 Document metadata:
-- Version: 1.2.0
+- Version: 1.3.0
 - Status: implemented
-- Last updated: 2026-05-26
+- Last updated: 2026-05-27
 - Contract binding: `../shared-acceptance-db-bootstrap.contract.yaml`
 - Changelog:
+  - 1.3.0 / 2026-05-27: Added shared `SYS_RPT_MST` baseline support so acceptance DB bootstrap can satisfy `RPT_MST_KEY` lookups without hand-edited seed SQL.
   - 1.2.0 / 2026-05-26: Added slice-level `SYS_SYSTEM_DET` seed overrides and created databases with Traditional Chinese collation for zh-TW `varchar` lookup parity.
   - 1.1.1 / 2026-05-21: Added slice-level university key prefix override support after the school17 renderer rerun.
   - 1.1.0 / 2026-05-21: Implemented the shared MSSQL bootstrap renderer and standardized generated artifact outputs.
   - 1.0.0 / 2026-05-20: Established shared acceptance DB bootstrap governance from the school17 pilot findings.
+
+## Version 1.3.0
+
+The shared bootstrap baseline now includes `SYS_RPT_MST`. This is required for slices such as student participation where the active CLI path resolves `RPT_MST_KEY` directly from `YEAR` + `SEMESTER`; without a seeded report-master row, local acceptance DBs would fail before the business pipeline could be verified.
+
+The renderer now generates deterministic `SYS_RPT_MST` seed rows from the same `--period YEAR/SEMESTER=PERIOD_KEY` arguments already used for `SYS_B_PERIOD`, and extends verify / lookup-smoke generation to assert that the active `YEAR`/`SEMESTER` pair is queryable through `SYS_RPT_MST`. Student `SIRD_PARTICIPATION_STATISTICS` is the first consuming slice bound to this extension.
 
 ## Version 1.2.0
 
@@ -43,12 +50,13 @@ Shared baseline required tables：
 | --- | --- | --- | --- |
 | `SYS_B_UNIVERSITY` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md` | university lookup | deterministic school-list seed |
 | `SYS_B_PERIOD` | `Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md` | period lookup | deterministic period seed from slice source |
+| `SYS_RPT_MST` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md` | report master lookup | deterministic report-master seed from slice period arguments |
 | `SYS_SEQ` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md` | report key sequence | seed `SEQ_RPT = 0` |
 | `SSYS_COMBOBOX_LIST` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md` | legacy combobox reference | deterministic minimum rows |
 | `OPENDATA_B_SBRD_UNIVERSITY_MTL` | `Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md` | university view projection | local projection table derived from `SYS_B_UNIVERSITY` |
 | `SYS_SYSTEM_DET` | `Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md` | legacy system detail reference | deterministic minimum rows |
 
-`SYS_SYSTEM_DET` is included as baseline required because the pilot review identified it as a common legacy reference dependency that should not be discovered ad hoc during future acceptance runs.
+`SYS_SYSTEM_DET` and `SYS_RPT_MST` are included as baseline required because the pilot / student follow-up reviews identified them as common legacy reference dependencies that should not be rediscovered ad hoc during future acceptance runs.
 
 ## Slice Inventory Bindings
 
@@ -76,7 +84,7 @@ Implemented components:
 - report-family target table renderer
 - deterministic seed generator
 - reset SQL renderer
-- bootstrap verification SQL renderer
+- bootstrap verification SQL renderer, including shared lookup smoke for `SYS_RPT_MST`
 - local appsettings writer
 
 Example for 校17:

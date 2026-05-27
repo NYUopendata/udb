@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.1.0 / 2026-05-27: Closed `SirdParticipationStatisticscs` and advanced the next recommendation to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Closed `學19 / MoePartTimeStudentAssistantAvgSalary` and advanced the next recommendation to `SirdParticipationStatisticscs`.
   - 0.9.0 / 2026-05-27: Closed `學18 / MoePartTimeStudentAssistantImplementation` and advanced the next recommendation to `學19 / MoePartTimeStudentAssistantAvgSalary`.
   - 0.8.0 / 2026-05-26: Closed `學17 / MoePartTimeStudentAssistant` and advanced the next recommendation to `學18 / MoePartTimeStudentAssistantImplementation`.
@@ -33,6 +34,7 @@ Document metadata:
 | `SOURCE_NEEDS_CONFIRMATION` | 尚未在第一輪來源掃描中明確對上 sheet。 |
 | `ERD_READY` | repo ERD 已有 target table 的 `CREATE TABLE` DDL，可作為 acceptance DB schema source。 |
 | `CLI_PENDING` | 尚未建立 student CLI slice。 |
+| `CLI_DONE` | 已完成 contract、normalization、JSON/MSSQL acceptance、closeout docs 與 next-slice handoff。 |
 
 ## 156/OpenInfo Source Catalog
 
@@ -82,7 +84,7 @@ Document metadata:
 | `SIRD_ACCOMMODATION_STATUS` / [`FrmSirdAccommodationStatus`](../../../../../ImportExcel/OpenData/School/FrmSirdAccommodationStatus.cs) | [SIRD_ACCOMMODATION_STATUS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ACCOMMODATION_STATUS.md) | `SRC-STAT-P3` / `校8`, `校9` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; legacy form lives under `OpenData/School` but procedure is student. |
 | `SIRD_ASSISTANCES_FOR_STUDENT` / [`FrmSirdAssistancesForStudent`](../../../../../ImportExcel/OpenData/School/FrmSirdAssistancesForStudent.cs) | [SIRD_ASSISTANCES_FOR_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_ASSISTANCES_FOR_STUDENT.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; find authoritative 114 source workbook before slice. |
 | `SirdFreshmanSourceStatistics` / [`FrmSirdFreshmanSource`](../../../../../ImportExcel/OpenData/Student/FrmSirdFreshmanSource.cs) | [SIRD_FRESHMAN_SOURCE_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_FRESHMAN_SOURCE_STATISTICS.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; locate 114 source and static report definition. |
-| `SirdParticipationStatisticscs` / [`FrmSirdParticipation`](../../../../../ImportExcel/OpenData/Student/FrmSirdParticipation.cs) | [SIRD_PARTICIPATION_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_PARTICIPATION_STATISTICS.md) | `SRC-TVEDB-STUDENT-1141201` / `學15`; `SRC-HEDB-STUDENT-1141201` / `學19` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; note legacy table assignment has trailing tab. |
+| `SirdParticipationStatisticscs` / [`FrmSirdParticipation`](../../../../../ImportExcel/OpenData/Student/FrmSirdParticipation.cs) | [SIRD_PARTICIPATION_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_PARTICIPATION_STATISTICS.md) | `SRC-TVEDB-STUDENT-1141201` / `學15`; `SRC-HEDB-STUDENT-1141201` / `學19` | `CLI_DONE`; slice packet [`student-sird-participation-statistics/`](student-sird-participation-statistics/) 已完成 dual-source normalization、four-row JSON replay、container MSSQL acceptance、grouped-sum parity 與 legacy equivalence review。 |
 | `SirdStudentOutSideSchoolTraining` / [`FrmSirdStudentOutSideSchoolTraining`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentOutSideSchoolTraining.cs) | [SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_OUTSIDE_SCHOOL_TRAINING.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; distinguish from newer `學20/學21` internship source. |
 | `SirdStudentCounselingAndGuidance` / [`FrmSirdStudentCounselingAndGuidance`](../../../../../ImportExcel/OpenData/Student/FrmSirdStudentCounselingAndGuidance.cs) | [SIRD_STUDENT_COUNSELING_AND_GUIDANCE](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDENT_COUNSELING_AND_GUIDANCE.md) | not yet matched in first-pass 156 scan | `INVENTORIED`, `SOURCE_NEEDS_CONFIRMATION`, `ERD_READY`, `CLI_PENDING`; note legacy table assignment has trailing tab. |
 | `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` / [`FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo`](../../../../../ImportExcel/OpenData/Student/FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs) | [SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO.md) | `SRC-TVEDB-STUDENT-1141201` / `學2-3(大漢也要匯)`; `SRC-HEDB-STUDENT-1141201` / `學20-2(含停辦)` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; preserve 115 static report naming parity if reused. |
@@ -111,8 +113,8 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-slice Recommendation
 
-Start with `SirdParticipationStatisticscs` next because:
+Start with `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` next because:
 
-- assistant family 三張 slices 已全部完成，下一張可回到尚未實作的雙方校庫 student family；
-- checklist 已有雙來源候選：TVEDB `學生類.xlsx / 學15` 與 HEDB `114【校庫】學生類.xlsx / 學19`；
-- 這張 slice 可以順手消化掉另一個 HEDB `學19` 命名碰撞，避免後續 handoff 把它和 assistant family 混用。
+- `SRC-TVEDB-STUDENT-1141201 / 學2-3(大漢也要匯)` 與 `SRC-HEDB-STUDENT-1141201 / 學20-2(含停辦)` 的雙來源候選已明確；
+- 它仍屬 single-table student workbook slice，能延續 participation 的雙方校庫工作脈絡，不必立刻跳到雙表 `GraudatedMasterAndDoctorateThesis`；
+- checklist 已經記錄需要保留 115 static report naming parity，下一位接手者可直接從既有 source candidate / ERD path 開始 reverse analysis。

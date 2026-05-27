@@ -470,6 +470,7 @@ def render_reference_seed_sql(
         "BEGIN TRANSACTION;\n\n"
         "DELETE FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL;\n"
         "DELETE FROM dbo.SYS_B_UNIVERSITY;\n"
+        "DELETE FROM dbo.SYS_RPT_MST;\n"
         "DELETE FROM dbo.SYS_B_PERIOD;\n"
         "DELETE FROM dbo.SYS_SYSTEM_DET;\n"
         "DELETE FROM dbo.SSYS_COMBOBOX_LIST;\n"
@@ -477,6 +478,7 @@ def render_reference_seed_sql(
         f"{render_sys_seq_seed()}\n\n"
         f"{render_combobox_seed(combobox_rows)}\n\n"
         f"{render_system_det_seed(system_det_rows)}\n\n"
+        f"{render_rpt_mst_seed(periods)}\n\n"
         f"{render_period_seed(periods)}\n\n"
         f"{university_seed.render_insert_rows(university_rows, university_key_prefix=university_key_prefix)}\n"
         "INSERT INTO dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL\n"
@@ -581,6 +583,34 @@ def render_period_seed(periods: list[PeriodSeed]) -> str:
     )
 
 
+def render_rpt_mst_seed(periods: list[PeriodSeed]) -> str:
+    values = []
+    for index, period in enumerate(periods, start=1):
+        values.append(
+            "    ("
+            + ", ".join(
+                [
+                    sql_literal(period.period_key),
+                    str(index),
+                    str(period.year),
+                    str(period.semester),
+                    "'Y'",
+                    "CONVERT(varchar(19), sysdatetime(), 120)",
+                    "'Robot'",
+                    "1",
+                ]
+            )
+            + ")"
+        )
+    return (
+        "INSERT INTO dbo.SYS_RPT_MST\n"
+        "    (RPT_MST_KEY, RPT_MST_SERIAL_KEY, YEAR, SEMESTER, ACTIVE, TRX_DATE, TRX_USER_KEY, TRX_USER_SERIAL_KEY)\n"
+        "VALUES\n"
+        + ",\n".join(values)
+        + ";"
+    )
+
+
 def render_reset_sql(target_table_names: list[str]) -> str:
     deletes = "\n".join(f"DELETE FROM dbo.[{table_name}];" for table_name in reversed(target_table_names))
     return (
@@ -615,6 +645,12 @@ def render_verify_sql(
         f"THROW 51120, 'SYS_B_PERIOD missing {period.year}/{period.semester}.', 1;"
         for period in periods
     )
+    rpt_mst_checks = "\n".join(
+        "IF NOT EXISTS (SELECT 1 FROM dbo.SYS_RPT_MST "
+        f"WHERE YEAR = {period.year} AND SEMESTER = {period.semester} AND RPT_MST_KEY = '{period.period_key}') "
+        f"THROW 51121, 'SYS_RPT_MST missing {period.year}/{period.semester}.', 1;"
+        for period in periods
+    )
     lookup_smoke = render_lookup_smoke(slice_contract, periods)
     return (
         "USE [$(DB_NAME)];\n"
@@ -639,7 +675,9 @@ def render_verify_sql(
         "IF NOT EXISTS (SELECT 1 FROM dbo.SYS_SYSTEM_DET WHERE ACTIVE = 'Y') THROW 51103, 'SYS_SYSTEM_DET baseline seed is missing.', 1;\n"
         "IF NOT EXISTS (SELECT 1 FROM dbo.SYS_B_UNIVERSITY WHERE ACTIVE = 'Y') THROW 51104, 'SYS_B_UNIVERSITY active seed is missing.', 1;\n"
         "IF NOT EXISTS (SELECT 1 FROM dbo.OPENDATA_B_SBRD_UNIVERSITY_MTL WHERE ACTIVE = 'Y') THROW 51105, 'OPENDATA_B_SBRD_UNIVERSITY_MTL projection seed is missing.', 1;\n"
-        f"{period_checks}\n\n"
+        "IF NOT EXISTS (SELECT 1 FROM dbo.SYS_RPT_MST WHERE ACTIVE = 'Y') THROW 51106, 'SYS_RPT_MST active seed is missing.', 1;\n"
+        f"{period_checks}\n"
+        f"{rpt_mst_checks}\n\n"
         f"{lookup_smoke}\n"
         f"{target_empty_checks}\n\n"
         "SELECT\n"
@@ -686,11 +724,42 @@ def render_lookup_smoke(slice_contract: dict[str, Any], periods: list[PeriodSeed
             "    THROW 51111, 'DapperPeriodKeyResolver support query returns no rows.', 1;\n"
             "END;\n"
         )
+    if "SYS_RPT_MST" in names and periods:
+        first = periods[0]
+        checks.append(
+            "IF NOT EXISTS\n"
+            "(\n"
+            "    SELECT 1\n"
+            "    FROM dbo.SYS_RPT_MST\n"
+            f"    WHERE YEAR = {first.year} AND SEMESTER = {first.semester}\n"
+            ")\n"
+            "BEGIN\n"
+            "    THROW 51112, 'DapperSirdParticipationRptMstKeyResolver support query returns no rows.', 1;\n"
+            "END;\n"
+        )
     if "SYS_SYSTEM_DET" in names and system_det_rows:
         system_names = [
             require_string(row, "system_name")
             for row in system_det_rows
         ]
+        system_codes = [
+            require_string(row, "school_system")
+            for row in system_det_rows
+        ]
+        for index, system_code in enumerate(dict.fromkeys(system_codes), start=1):
+            checks.append(
+                "IF NOT EXISTS\n"
+                "(\n"
+                "    SELECT 1\n"
+                "    FROM dbo.SYS_SYSTEM_DET\n"
+                f"    WHERE LTRIM(RTRIM(SCHOOL_SYSTEM)) = {sql_literal(system_code)}\n"
+                "      AND ACTIVE = 'Y'\n"
+                ")\n"
+                "BEGIN\n"
+                f"    THROW {51112 + index}, 'SYS_SYSTEM_DET support query returns no rows for school_system {system_code}.', 1;\n"
+                "END;\n"
+            )
+        base_error = 51112 + len(dict.fromkeys(system_codes))
         for index, system_name in enumerate(dict.fromkeys(system_names), start=1):
             checks.append(
                 "IF NOT EXISTS\n"
@@ -701,7 +770,7 @@ def render_lookup_smoke(slice_contract: dict[str, Any], periods: list[PeriodSeed
                 "      AND ACTIVE = 'Y'\n"
                 ")\n"
                 "BEGIN\n"
-                f"    THROW {51111 + index}, 'SYS_SYSTEM_DET support query returns no rows for {system_name}.', 1;\n"
+                f"    THROW {base_error + index}, 'SYS_SYSTEM_DET support query returns no rows for {system_name}.', 1;\n"
                 "END;\n"
             )
     return "\n".join(checks)
@@ -739,6 +808,16 @@ def validate_seed_coverage(
             "TRX_USER_KEY",
             "TRX_USER_SERIAL_KEY",
             "RPT_SEQ",
+        },
+        "SYS_RPT_MST": {
+            "RPT_MST_KEY",
+            "RPT_MST_SERIAL_KEY",
+            "YEAR",
+            "SEMESTER",
+            "ACTIVE",
+            "TRX_DATE",
+            "TRX_USER_KEY",
+            "TRX_USER_SERIAL_KEY",
         },
         "SYS_B_UNIVERSITY": {
             "UNIVERSITY_KEY",

@@ -4,11 +4,16 @@ kind: docker_database_bootstrap_contract
 display_key: shared_acceptance_db_bootstrap
 metadata:
   created_date: "2026-05-20"
-  version: "1.2.0"
+  version: "1.3.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#sharedacceptance_dbbootstrap
   changelog:
+    - version: "1.3.0"
+      date: "2026-05-27"
+      category: minor
+      change_set: sys_rpt_mst_shared_seed_support
+      binding_ref: narratives/shared-acceptance-db-bootstrap.md#version-130
     - version: "1.2.0"
       date: "2026-05-26"
       category: minor
@@ -72,6 +77,21 @@ shared_reference_baseline:
           - TRX_USER_KEY
           - TRX_USER_SERIAL_KEY
           - RPT_SEQ
+    - table: SYS_RPT_MST
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      role: report_master_lookup
+      seed_policy:
+        source: deterministic_period_seed_from_slice_source
+        renderer_argument: "--period YEAR/SEMESTER=PERIOD_KEY"
+        required_columns:
+          - RPT_MST_KEY
+          - RPT_MST_SERIAL_KEY
+          - YEAR
+          - SEMESTER
+          - ACTIVE
+          - TRX_DATE
+          - TRX_USER_KEY
+          - TRX_USER_SERIAL_KEY
     - table: SYS_SEQ
       ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
       role: report_key_sequence

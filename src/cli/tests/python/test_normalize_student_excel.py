@@ -307,6 +307,68 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "1 個月", "17", "104", "47", "75", "41", "6", "245", "88", "47", "24", "30", "4"], matrix[1])
             self.assertEqual(["113", "公立", "技專校院", "0023", "國立雲林科技大學", "12 個月", "16", "133", "70", "75", "23", "3", "10", "27", "76", "10", "15", "6"], matrix[2])
 
+    def test_gwt_sird_participation_hedb_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學19", self.sird_participation_hedb_rows())
+            self.write_config(config, [self.sird_participation_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學19")
+
+            self.assertEqual("student-sird-participation-statistics-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_participation_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_participation_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "0001", "國立政治大學", "RD1", "博士班", "INSTUDY", "6", "80", "42", "0"], matrix[1])
+            self.assertEqual(["113", "0001", "國立政治大學", "RM1", "碩士班", "GRADUATE", "54", "21", "16", "11"], matrix[2])
+
+    def test_gwt_sird_participation_tvedb_sheet_canonicalizes_flat_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學15", self.sird_participation_tvedb_rows())
+            self.write_config(config, [self.sird_participation_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學15")
+
+            self.assertEqual("student-sird-participation-statistics-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_participation_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_participation_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "四技(日)", "在學學生", "71", "2", "3", "4"], matrix[1])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "博士班", "當學年度畢業生", "21", "46", "32", "34"], matrix[2])
+
     def test_gwt_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -762,6 +824,122 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             ["113", "公立", "技專校院", "0022", "國立臺灣科技大學", "1 個月", "17", "104", "47", "75", "41", "6", "245", "88", "47", "24", "30", "4"],
             [],
             ["113", "公立", "技專校院", "0023", "國立雲林科技大學", "12 個月", "16", "133", "70", "75", "23", "3", "10", "27", "76", "10", "15", "6"],
+            ["統計說明", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_participation_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-participation-statistics-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學19" if is_hedb else "學15",
+            "target": {
+                "titleZh": "在學學生參與競賽、論文出版等成效-以「校、學制」統計",
+                "legacyForm": "FrmSirdParticipation.cs",
+                "table": "SIRD_PARTICIPATION_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學15-在學學生參與競賽、論文出版等成效-校學制統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_participation_hedb_source_headers() if is_hedb else NormalizeStudentExcelTests.sird_participation_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_participation_hedb_headers() if is_hedb else NormalizeStudentExcelTests.sird_participation_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_participation_hedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學制代碼",
+            "學制名稱",
+            "學生在學情況",
+            "參與競賽獲獎人次",
+            "學生論文出版及展演活動-篇數(場數)",
+            "學生論文出版及展演活動-人次",
+            "在學學生出席國際會議人次",
+        ]
+
+    @staticmethod
+    def sird_participation_hedb_source_headers():
+        return [
+            ["學15.在學學生參與競賽、論文出版等成效-以「校、學制」統計(10月)\n因避免資料遺漏，本表蒐集全部學生在學情況資料，但網站只呈現【在學學生】"] * 10,
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學制代碼",
+                "學制班別",
+                "學生在學情況",
+                "參與競賽獲獎人次",
+                "學生論文出版及展演活動",
+                "學生論文出版及展演活動",
+                "在學學生出席國際會議人次",
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學制代碼",
+                "學制班別",
+                "學生在學情況",
+                "參與競賽獲獎人次",
+                "篇數\n(場數)",
+                "人次",
+                "在學學生出席國際會議人次",
+            ],
+        ]
+
+    @classmethod
+    def sird_participation_hedb_rows(cls):
+        return [
+            *cls.sird_participation_hedb_source_headers(),
+            ["113", "0001", "國立政治大學", "RD1", "博士班", "INSTUDY", "6", "80", "42", "0"],
+            ["113", "0001", "國立政治大學", "RM1", "碩士班", "GRADUATE", "54", "21", "16", "11"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_participation_tvedb_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "學制名稱",
+            "學生在學情況",
+            "參與競賽獲獎人次",
+            "學生論文出版及展演活動-篇數(場數)",
+            "學生論文出版及展演活動-人次",
+            "在學學生出席國際會議人次",
+        ]
+
+    @staticmethod
+    def sird_participation_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學制班別",
+                "學生在學情況",
+                "參與競賽獲獎人次",
+                "學生論文出版及展演活動-篇數(場數)",
+                "學生論文出版及展演活動-人次",
+                "在學學生出席國際會議人次",
+            ]
+        ]
+
+    @classmethod
+    def sird_participation_tvedb_rows(cls):
+        return [
+            *cls.sird_participation_tvedb_source_headers(),
+            ["113", "0022", "國立臺灣科技大學", "四技(日)", "在學學生", "71", "2", "3", "4"],
+            ["113", "0022", "國立臺灣科技大學", "博士班", "當學年度畢業生", "21", "46", "32", "34"],
+            [],
             ["統計說明", "測試說明"],
         ]
 

@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: active
 - Last updated: 2026-05-27
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.1.0 / 2026-05-27: Added the `SirdParticipationStatisticscs` implementation, `SYS_RPT_MST` bootstrap extension, dual-source acceptance evidence, and the next-slice handoff to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
   - 1.0.0 / 2026-05-27: Added the `學19 / MoePartTimeStudentAssistantAvgSalary` implementation, acceptance evidence, normalization config fix, and assistant-family closeout notes.
   - 0.9.0 / 2026-05-27: Added the `學18 / MoePartTimeStudentAssistantImplementation` implementation, acceptance evidence, and assistant-family normalization edge notes.
   - 0.8.0 / 2026-05-26: Added the `學17 / MoePartTimeStudentAssistant` implementation, acceptance evidence, and assistant-family sequencing notes.
@@ -204,6 +205,36 @@ ERD DDL coverage:
   - `RPT_SEQ max=20303`, `SEQ_RPT.NOW_VALUE=20304`
   - `expectedByType == dbByType`、`expectedByMonth == dbByMonth`
 
+## 2026-05-27 SIRD Slice `學15` / `學19`
+
+- 新增 `student-sird-participation-statistics import`，對應 legacy `FrmSirdParticipation`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學15` 是 flat-header workbook；
+  - HEDB `學19` 是 title + grouped-header workbook，但 title row 仍標 `學15-在學學生參與競賽、論文出版等成效-校學制統計`。
+- shared bootstrap renderer 補強 `SYS_RPT_MST`：
+  - `render_reference_seed_sql()`、`render_verify_sql()`、`render_lookup_smoke()` 都納入 `SYS_RPT_MST`
+  - `shared-acceptance-db-bootstrap.contract.yaml` 升版到 `1.3.0`
+  - 後續需要 `RPT_MST_KEY` 的 student/school slices 可直接重用同一條 acceptance DB 路徑。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-sird-participation-statistics-hedb` / `student-sird-participation-statistics-tvedb`：
+  - HEDB mapping 明確對齊 Python materialized merged-cell shape；
+  - `_config.py` 放寬 `sourceHeaders` 驗證，允許 grouped-header 來源列含 blank cells。
+- 明確處理五個高風險邊界：
+  - `RPT_MST_KEY` 必須從 `SYS_RPT_MST` 取 `113/2` active row；
+  - `學制代碼` 有值時先走 `SCHOOL_SYSTEM`，否則 fallback `SYSTEM_NAME`；
+  - 每筆來源列固定展開 4 筆 target rows；
+  - `ISCED_ID` / `DEPARTMENT_NAME` 缺 source 欄位時固定寫 `"-"`；
+  - legacy `DataTable.TableName` trailing tab 不複製到 CLI persistence。
+- 真實 normalization 結果：
+  - HEDB `451` rows，data checksum `817199322e9f05437881f6f7eaab861401dd8ad0887b8ffea997d9953f582a2b`
+  - TVEDB `408` rows，data checksum `79e21fc08623c9036ae5633b231ce0505089e3d668c23542df07235d8b5cb851`
+- 真實 acceptance 結果：
+  - HEDB JSON `451 -> 1804`
+  - TVEDB JSON `408 -> 1632`
+  - combined MSSQL `3436` target rows
+  - combined `COUNT` sum `132544`
+  - `RPT_SEQ max=3435`, `SEQ_RPT.NOW_VALUE=3436`, `RPT_MST_KEY=RPTMST1132`
+  - `expectedGroupedSums == dbGroupedSums`
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -213,6 +244,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `SirdParticipationStatisticscs` / `FrmSirdParticipation`。
-2. 先鎖定雙來源 raw workbook：TVEDB `學生類.xlsx / 學15` 與 HEDB `114【校庫】學生類.xlsx / 學19`。
-3. 一開始就把這個 HEDB `學19` 和 assistant family `學19` 明確分開，避免 workbook provenance 混用。
+1. 直接接 `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`。
+2. 先鎖定雙來源 raw workbook：TVEDB `學生類.xlsx / 學2-3(大漢也要匯)` 與 HEDB `114【校庫】學生類.xlsx / 學20-2(含停辦)`。
+3. 先確認 115 static report naming parity 與大漢特殊來源備註是否影響 business rules，再進入 contract / reverse analysis。
