@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_sird_delay_graduation_statistics_import
 metadata:
   created_date: "2026-05-30"
-  version: "0.1.0"
-  status: acceptance-pending
+  version: "0.2.0"
+  status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_delay_graduation_statisticsimport
   changelog:
+    - version: "0.2.0"
+      date: "2026-05-30"
+      category: acceptance_closeout
+      change_set: close_delay_graduation_with_dual_source_acceptance_db_evidence
+      binding_ref: narratives/student-sird-delay-graduation-statistics.md#version-020
     - version: "0.1.0"
       date: "2026-05-30"
       category: initial
@@ -22,6 +27,7 @@ bindings:
     normalization: narratives/student-sird-delay-graduation-statistics.md#normalization-bindings
     pipeline: narratives/student-sird-delay-graduation-statistics.md#pipeline-bindings
     persistence: narratives/student-sird-delay-graduation-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-sird-delay-graduation-statistics.md#acceptance-db-bindings
 context:
   report:
     code: 學4 / 學26
@@ -117,9 +123,138 @@ persistence:
     TRX_USER_KEY: Robot
     TRX_USER_SERIAL_KEY: 1
   column_note: COLLEGE_NAME (not legacy typo COLLAGE_NAME)
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  reference_seed_overrides:
+    note: Acceptance DB seeds one `SYS_SYSTEM_DET` row per unique delay-graduation system token. HEDB keeps real `SCHOOL_SYSTEM` codes; TVEDB-only system names use deterministic local codes so code lookup and name lookup converge to the same `SYSTEM_DET_KEY`.
+    system_det_rows:
+      - system_det_key: SYSDET040001
+        system_det_serial_key: "40001"
+        school_system: RB1
+        system_name: 學士班
+        system_type: STUDENT04
+        data_id: RB1
+      - system_det_key: SYSDET040002
+        system_det_serial_key: "40002"
+        school_system: RB6
+        system_name: 學士後第二專長學位學程(日間)
+        system_type: STUDENT04
+        data_id: RB6
+      - system_det_key: SYSDET040003
+        system_det_serial_key: "40003"
+        school_system: TB2
+        system_name: 五年制專科班
+        system_type: STUDENT04
+        data_id: TB2
+      - system_det_key: SYSDET040004
+        system_det_serial_key: "40004"
+        school_system: S040004
+        system_name: 二專(日)
+        system_type: STUDENT04
+        data_id: S040004
+      - system_det_key: SYSDET040005
+        system_det_serial_key: "40005"
+        school_system: TNB2
+        system_name: 二專在職專班
+        system_type: STUDENT04
+        data_id: TNB2
+      - system_det_key: SYSDET040006
+        system_det_serial_key: "40006"
+        school_system: S040006
+        system_name: 二專進修部
+        system_type: STUDENT04
+        data_id: S040006
+      - system_det_key: SYSDET040007
+        system_det_serial_key: "40007"
+        school_system: S040007
+        system_name: 二技(日)
+        system_type: STUDENT04
+        data_id: S040007
+      - system_det_key: SYSDET040008
+        system_det_serial_key: "40008"
+        school_system: S040008
+        system_name: 二技進修部
+        system_type: STUDENT04
+        data_id: S040008
+      - system_det_key: SYSDET040009
+        system_det_serial_key: "40009"
+        school_system: S040009
+        system_name: 五專(日)
+        system_type: STUDENT04
+        data_id: S040009
+      - system_det_key: SYSDET040010
+        system_det_serial_key: "40010"
+        school_system: S040010
+        system_name: 四技(日)
+        system_type: STUDENT04
+        data_id: S040010
+      - system_det_key: SYSDET040011
+        system_det_serial_key: "40011"
+        school_system: S040011
+        system_name: 四技在職專班
+        system_type: STUDENT04
+        data_id: S040011
+      - system_det_key: SYSDET040012
+        system_det_serial_key: "40012"
+        school_system: S040012
+        system_name: 四技進修部
+        system_type: STUDENT04
+        data_id: S040012
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SYSTEM_DET
+      object_role: education_system_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names_and_codes
+      reset_policy: recreate_database_or_upsert_slice_specific_system_rows
+      verification_query_or_assertion: lookup by SCHOOL_SYSTEM first, then SYSTEM_NAME, returns SYSTEM_DET_KEY
+    - object_name: SYS_RPT_MST
+      object_role: report_master_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      seed_source: period rows passed by bootstrap renderer
+      reset_policy: recreate_database_or_reset seeded rows
+      verification_query_or_assertion: active YEAR/SEMESTER row exists for 114/1
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdDelayGraduationStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: SIRD_DELAY_GRADUATION_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdDelayGraduationStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_DELAY_GRADUATION_STATISTICS.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
 quality:
   unit_tests: 14
   functional_tests_command: 3
   functional_tests_importer: 3
   python_normalization_tests: 2
-  acceptance_status: pending
+  acceptance_status: passed

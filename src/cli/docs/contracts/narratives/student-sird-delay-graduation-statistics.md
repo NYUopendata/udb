@@ -1,8 +1,13 @@
 # Narrative: student-sird-delay-graduation-statistics
 
-Version: 0.1.0  
-Status: acceptance-pending  
+Version: 0.2.0
+Status: implemented
 Date: 2026-05-30
+
+## Version 0.2.0
+
+- Closed the slice with real dual-source normalization artifacts, `114/1 -> RPTMST1141` acceptance DB evidence, and sequential MSSQL replay into `IPWEB_STUDENT_DELAY_GRADUATION_IT`.
+- Locked the HEDB `學26` OpenXML merged-cell materialization shape and the TVEDB `修件` -> `條件` alias into both the packet evidence and `acceptance_db` bindings.
 
 ## Context Bindings
 
@@ -48,3 +53,15 @@ SQL persistence uses `DapperSysSequenceService.GetsysKey("SEQ_RPT", count)` to a
 `COLLEGE_NAME` column name is correct (legacy codebase has typo `COLLAGE_NAME` which is NOT used here).
 
 `ISCED_ID` maps to the same value as `DEPARTMENT_ID` (the ISCED-mapped department code).
+
+## Acceptance DB Bindings
+
+Acceptance DB uses the shared bootstrap renderer with `UNI-` university keys, one active `SYS_RPT_MST` row for `114/1 -> RPTMST1141`, and 12 deterministic `SYS_SYSTEM_DET` rows covering all HEDB/TVEDB delay-graduation system tokens.
+
+Real acceptance evidence is:
+
+- HEDB normalized rows: `6730`, JSON replay rows: `67300`
+- TVEDB normalized rows: `6051`, JSON replay rows: `60510`
+- Combined MSSQL rows: `127810`
+- `RPT_SEQ=0..127809`, `SEQ_RPT.NOW_VALUE=127810`
+- DB `(DATA_SOURCE, FACTOR)` grouped `SUM(COUNT)` exactly matches the JSON write plan

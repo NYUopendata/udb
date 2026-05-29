@@ -1,14 +1,19 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.3.0
+- Version: 1.8.0
 - Status: active
-- Last updated: 2026-05-27
+- Last updated: 2026-05-30
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.8.0 / 2026-05-30: Added the `SirdDelayGraduationStatistics` implementation, HEDB header materialization fix, dual-source acceptance evidence, and the next-slice handoff to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.7.0 / 2026-05-29: Added the `SirdStudySituationStatistics` implementation, dual-source acceptance evidence, tail-column normalization closeout, and the next-slice handoff to `SIRD_DELAY_GRADUATION_STATISTICS`.
+  - 1.6.0 / 2026-05-28: Added the `SirdInternationalUniversityCooperation` implementation, dual-source acceptance evidence, minimal bootstrap closeout, and the next-slice handoff to `SIRD_STUDY_SITUATION_STATISTICS`.
+  - 1.5.0 / 2026-05-28: Added the `SirdJointDualDegreeStudentsStatistics` implementation, dual-source acceptance evidence, legacy blank-field fallback closeout, and the next-slice handoff to `SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION`.
+  - 1.4.0 / 2026-05-28: Added the `SirdContinuingEducationAndExchangeStudentsStatistics` implementation, dual-source single-table acceptance evidence, and the next-slice handoff to `SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS`.
   - 1.3.0 / 2026-05-27: Added the `SirdGraudatedMasterAndDoctorateThesis` implementation, dual-source master/detail acceptance evidence, scientific-notation parser fix, and the next-slice handoff to `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
   - 1.2.0 / 2026-05-27: Added the `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` implementation, dual-source acceptance evidence, minimal extra-school-list bootstrap note, and the next-slice handoff to `SirdGraudatedMasterAndDoctorateThesis`.
   - 1.1.0 / 2026-05-27: Added the `SirdParticipationStatisticscs` implementation, `SYS_RPT_MST` bootstrap extension, dual-source acceptance evidence, and the next-slice handoff to `SirdCollegeGrandPeopleStatisticsAndDegreeInfo`.
@@ -22,6 +27,31 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-05-30 SIRD Slice `學4` / `學26`
+
+- 新增 `student-sird-delay-graduation-statistics import`，對應 legacy `FrmSirdDelayGraduation`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學4` 是 flat-header workbook；
+  - HEDB `學26` 是 5-row grouped-header workbook，row 2 真實 title 為 `學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計` 換行補充。
+- 在 `src/cli/config/student-normalization.headers.json` 新增並修正 `student-sird-delay-graduation-statistics-hedb` / `student-sird-delay-graduation-statistics-tvedb`：
+  - 對齊 OpenXML `fill_merged_cells` 後的 HEDB materialized header block；
+  - 修補 TVEDB `因未通過畢業門檻(修件)因素` 與 HEDB `條件` spelling alias；
+  - 保留 TVEDB synthetic blank `學制代碼` / `單位類別` 尾端欄位。
+- 明確處理四個高風險邊界：
+  - `STATUS`：TVEDB 中文 / HEDB `Y/N` 都要 canonicalize 成 DB `Y/N`；
+  - `DELAY_TIME` 必填，不可 blank -> `0`；
+  - `COLLEGE_NAME` 必須用 ERD 正名，不可沿用 legacy typo `COLLAGE_NAME`；
+  - 每筆 source row 展開 `10` 筆 target rows，`SubTotal` 只讀不寫。
+- 真實 normalization 結果：
+  - HEDB `6730` rows，data checksum `38033fe969f8e674b48b491fc54c5903d39a55e6e89d879b686789f03de4d9be`
+  - TVEDB `6051` rows，data checksum `cfe050120c6cf76caec8c315ff605e6b764885b3b1b9773689bb82dc0ddef3c8`
+- 真實 acceptance 結果：
+  - HEDB JSON `6730 -> 67300`
+  - TVEDB JSON `6051 -> 60510`
+  - combined MSSQL `127810` target rows
+  - `RPT_SEQ=0..127809`，`SEQ_RPT.NOW_VALUE=127810`
+  - `(DATA_SOURCE, FACTOR)` grouped `SUM(COUNT)` 與 JSON write plan 完全一致
 
 ## 2026-05-19 Kickoff
 
@@ -293,6 +323,113 @@ ERD DDL coverage:
   - `SEQ_RPT.NOW_VALUE = 64624`
   - ordered spot checks：HEDB blank `B/D/H` -> DB `0.000/0.000/0.000`；TVEDB `100% / 33.33% / 0%` -> DB `100.000 / 33.330 / 0.000`
 
+## 2026-05-28 SIRD Slice `學5` / `學8(上下)`
+
+- 新增 `student-sird-continuing-education-and-exchange-students-statistics import`，對應 legacy `FrmSirdContinuingEducationAndExchangeStudentStatistics`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學5` 是 flat-header workbook；
+  - HEDB `學8(上下)` 是 note + merged title + grouped-header workbook。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-sird-continuing-education-and-exchange-students-statistics-hedb` / `student-sird-continuing-education-and-exchange-students-statistics-tvedb`，將 raw workbook canonicalize 成 shared 17 欄 normalized workbook。
+- 補上 CLI command、JSON/MSSQL persistence、unit tests、functional tests 與 command tests。
+- 這張 slice 額外鎖住兩個高風險邊界：
+  - `ExchangeCategory` 必須同時接受 HEDB code `001..010` 與 TVEDB 中文名稱；
+  - TVEDB raw 沒有 `學制代碼` / `單位類別`，normalized workbook 必須把這兩個 blank synthetic columns append 在尾端，不能插在中間，否則 normalized workbook re-read 會把 `女` 欄 left-shift。
+- shared bootstrap acceptance DB 延續 `SYS_RPT_MST` 路徑，`IPWEB_STUDENT_CONTEDU_IT` 已驗證：
+  - `SYS_B_UNIVERSITY ACTIVE=118`
+  - `SYS_RPT_MST ACTIVE=2`
+  - bootstrap `SEQ_RPT=0`
+- 真實 acceptance 結果：
+  - HEDB JSON `9878 -> 19756`
+  - TVEDB JSON `1826 -> 3652`
+  - combined MSSQL `23408` target rows
+  - `RPT_SEQ=0..23407`
+  - `SEQ_RPT.NOW_VALUE=23408`
+  - grouped gender sums `HEDB Male=4969/Female=10163`、`TVEDB Male=1215/Female=2507`
+- 下一張 handoff 改為 `SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS`，沿用同一條雙方校庫 SIRD acceptance SOP。
+
+## 2026-05-28 SIRD Slice `學9、10` / `學6(上下)`
+
+- 新增 `student-sird-joint-dual-degree-students-statistics import`，對應 legacy `FrmSirdJointDualDegreeStudentsStatistics`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學9、10` 是 flat-header workbook；
+  - HEDB `學6(上下)` 是 note + merged title + 3-row grouped-header workbook，且 row 2 真實 title 仍是 `學9、學10.雙聯學制學生人數、合作案件數統計`。
+- 在 `src/cli/config/student-normalization.headers.json` 新增並修正 `student-sird-joint-dual-degree-students-statistics-hedb` / `student-sird-joint-dual-degree-students-statistics-tvedb`：
+  - HEDB mapping 對齊 Python/OpenXML merged-cell materialization 後的 `1 / 22 / 23 / 23 / 23` header block；
+  - TVEDB mapping 保留 raw `國別名稱 -> 國別代碼` 順序，並把 blank `學制代碼` / `單位類別` 固定留在 normalized workbook 尾端。
+- 補上 Python normalization tests、unit tests、functional tests、command tests、contract、narrative 與 packet docs。
+- 這張 slice 額外鎖住三個高風險邊界：
+  - base table 不能先把 cooperation rows 摺成案件數，因為 `學9` 案件 view 會在下游再 distinct/group；
+  - HEDB blank `DepartmentId` 必須沿 legacy `AcademicDepartment` 寫成 `N/A`；
+  - HEDB blank `CooperationName` 必須沿 legacy `CooperationUnit` 寫成 `無`。
+- shared bootstrap acceptance DB `IPWEB_STUDENT_JOINT_DUAL_IT` 已驗證：
+  - `SYS_B_UNIVERSITY ACTIVE=149`
+  - `SYS_RPT_MST ACTIVE=2`
+  - bootstrap `SEQ_RPT=0`
+- 真實 acceptance 結果：
+  - HEDB JSON `3535 -> 7070`
+  - TVEDB JSON `912 -> 1824`
+  - combined MSSQL `8894` target rows
+  - `RPT_SEQ=0..8893`
+  - `SEQ_RPT.NOW_VALUE=8894`
+  - by source/gender counts `HEDB Male=3535/Female=3535`、`TVEDB Male=912/Female=912`
+  - `DEPARTMENT_ID='N/A'` rows `636`
+  - `COOPERATION_NAME='無'` rows `90`
+- 下一張 handoff 改為 `SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION`，延續同一條雙方校庫 SIRD acceptance SOP。
+
+## 2026-05-28 SIRD Slice `學11` / `研8`
+
+- 新增 `student-sird-international-university-cooperation import`，對應 legacy `FrmSirdInterNationalUniversityCooperation`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學11` 是 flat-header workbook；
+  - HEDB `研8` 是 title + 2-row grouped-header workbook，且 raw/OpenXML materialization 後 row 2 的 `與國外及兩岸學校進行學術合作交流計畫` merged header 只會出現一次。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-sird-international-university-cooperation-hedb` / `student-sird-international-university-cooperation-tvedb`，將兩邊來源 canonicalize 成同一組 9 欄 normalized workbook。
+- 補上 Python normalization tests、unit tests、functional tests、command tests、contract、narrative 與 packet docs。
+- 這張 slice 額外鎖住四個高風險邊界：
+  - target table 不寫 `RPT_MST_KEY` / `SYSTEM_ID` / `SEMESTER`；
+  - 每筆來源列必須固定展開 `Partner` / `DualDegree` / `ExchangeProgrammeAmount` / `ExchangeProgrammeCount` 四筆；
+  - TVEDB `交流計畫金額` 必須接受 decimal-like string 並向零截斷成整數；
+  - legacy `GetsysKey(dataList.Count())` 明顯少配；CLI 改成 `prepared_row_count` exact allocation。
+- shared bootstrap acceptance DB `IPWEB_STUDENT_INTLCOOP_IT` 已驗證：
+  - `SYS_B_UNIVERSITY ACTIVE=149`
+  - `SYS_B_PERIOD ACTIVE=1`
+  - bootstrap `SEQ_RPT=0`
+- 真實 acceptance 結果：
+  - HEDB JSON `1858 -> 7432`
+  - TVEDB JSON `348 -> 1392`
+  - combined MSSQL `8824` target rows
+  - `RPT_SEQ=0..8823`
+  - `SEQ_RPT.NOW_VALUE=8824`
+  - by-item row counts `Partner=2206`、`DualDegree=2206`、`ExchangeProgrammeCount=2206`、`ExchangeProgrammeAmount=2206`
+- 下一張 handoff 改為 `SIRD_STUDY_SITUATION_STATISTICS`，延續同一條雙方校庫 SIRD acceptance SOP，優先反查三個 public reports 匯入單一 target table 的 flattening 規則。
+
+## 2026-05-29 SIRD Slice `學6、7、8` / `學9(上下)`
+
+- 新增 `student-sird-study-situation-statistics import`，對應 legacy `FrmSirdStudySituationStatistics`。
+- 完成 dual-source reverse analysis：
+  - TVEDB `學6、7、8` 是 flat-header workbook；
+  - HEDB `學9(上下)` 是 note + merged title + flat-header workbook，且 row 2 真實 title 仍是 `學6、7 、8.校際選課、輔系、雙主修、學分學程人次`。
+- 在 `src/cli/config/student-normalization.headers.json` 新增並修正 `student-sird-study-situation-statistics-hedb` / `student-sird-study-situation-statistics-tvedb`：
+  - HEDB mapping 對齊 Python/OpenXML merged-cell materialization 後的 `1 / 13 / 13` header block；
+  - TVEDB mapping 讓 blank `學制代碼` / `單位類別` 固定留在 normalized workbook 尾端，避免 re-read left-shift。
+- 補上 Python normalization tests、unit tests、functional tests、command tests、contract、narrative 與 packet docs。
+- 這張 slice 額外鎖住四個高風險邊界：
+  - 每筆來源列固定展開 `Interscholastic` / `Minor` / `DoubleMajor` / `Coures` 四筆 target rows；
+  - target column `STUDEY_KIND` 與 token `Coures` 都必須保留 legacy typo；
+  - HEDB code-first 與 TVEDB name-only `SYS_SYSTEM_DET` lookup 都要在 acceptance DB 命中；
+  - deterministic university seed 需額外補 `1195 / 馬偕學校財團法人馬偕醫學院`。
+- 真實 normalization 結果：
+  - HEDB `11538` rows，data checksum `65d4bc22e6abda5f3443a7a0e117e475180af93b7e105859c087f68d94963e5a`
+  - TVEDB `4473` rows，data checksum `006fd2f21c7844e9515f7197bde1a23cbe5927a9b8b74f9d205f62d6939b5209`
+- 真實 acceptance 結果：
+  - HEDB JSON `11538 -> 46152`
+  - TVEDB JSON `4473 -> 17892`
+  - combined MSSQL `64044` target rows
+  - `RPT_SEQ=0..64043`
+  - `SEQ_RPT.NOW_VALUE=64044`
+  - by-study-kind row counts `Interscholastic=16011`、`Minor=16011`、`DoubleMajor=16011`、`Coures=16011`
+  - `(DATA_SOURCE, STUDEY_KIND, GENDER)` grouped `SUM(COUNT)` 與 JSON write plan 完全一致
+- 下一張 handoff 改為 `SIRD_DELAY_GRADUATION_STATISTICS`，延續同一條雙方校庫 SIRD acceptance SOP。
+
 ## Open Decisions
 
 尚未收斂的決策：
@@ -302,6 +439,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`。
-2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學5` 與 HEDB `114【校庫】學生類.xlsx / 學8(上下)`。
-3. 先確認 continuing-education slice 的 male/female row split、學制/交換類別展開規則與 target schema，再進入 contract / reverse analysis。
+1. 直接接 `SIRD_DELAY_GRADUATION_STATISTICS`。
+2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學4` 與 HEDB `114【校庫】學生類.xlsx / 學26`。
+3. 先確認 delay-graduation slice 的身分別與延畢原因 mapping，再進入 contract / reverse analysis。

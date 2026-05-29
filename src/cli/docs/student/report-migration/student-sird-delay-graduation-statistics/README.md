@@ -1,8 +1,8 @@
 # SirdDelayGraduationStatistics Migration Slice
 
 Document metadata:
-- Version: 1.0.0
-- Status: acceptance-pending
+- Version: 1.1.0
+- Status: production-equivalent acceptance DB sign-off completed
 - Last updated: 2026-05-30
 
 ## Scope
@@ -22,7 +22,7 @@ Document metadata:
 | --- | --- |
 | `reverse-analysis.md` | Legacy form behavior、5-row HEDB grouped header flattening、10-row `FACTOR` expansion、STATUS 中文對映。 |
 | `test-design.md` | Python normalization、CLI pipeline unit/functional 測試設計、STATUS/DELAY_TIME 邊界、10-factor 展開驗證。 |
-| `acceptance-evidence.md` | 驗收依據 (pending)。 |
+| `acceptance-evidence.md` | 真實雙來源 normalization、JSON replay、sequential MSSQL acceptance 與 `(DATA_SOURCE, FACTOR)` grouped parity 證據。 |
 
 ## Current implementation
 
@@ -54,3 +54,10 @@ SOP 主路徑是雙方校庫 raw workbook -> Python normalization -> CLI import�
 3. `STATUS` 欄位：TVEDB 為「原住民族學生/非原住民族學生」，HEDB 為「Y/N」，均需在 pipeline 轉換為 DB varchar(1) Y/N 值。
 4. `DELAY_TIME` 必填，空白即為錯誤（不可 fallback 為 0）。
 5. `COLLEGE_NAME` 為正確欄位名稱（非 legacy 拼寫錯誤 COLLAGE_NAME）。
+
+## Acceptance summary
+
+- HEDB normalized workbook：`6730` rows，JSON replay `67300` rows，MSSQL committed `67300` rows。
+- TVEDB normalized workbook：`6051` rows，JSON replay `60510` rows，MSSQL committed `60510` rows。
+- combined MSSQL acceptance：`127810` rows，`RPT_SEQ=0..127809`，`SEQ_RPT.NOW_VALUE=127810`。
+- grouped parity：DB `(DATA_SOURCE, FACTOR)` grouped `SUM(COUNT)` 與 JSON write plan 完全一致。

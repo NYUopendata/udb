@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.69.0
+- Version: 1.70.0
 - Status: implemented
 - Last updated: 2026-05-30
 - Changelog:
+  - 1.70.0 / 2026-05-30: Closed the student `SirdDelayGraduationStatistics` slice contract with acceptance DB bindings, HEDB merged-cell materialization evidence, `UNI-` bootstrap alignment, and dual-source JSON/MSSQL acceptance facts.
   - 1.69.0 / 2026-05-30: Added the student `SirdDelayGraduationStatistics` slice contract with dual-source normalization, 5-row HEDB grouped header flattening, Chinese STATUS → Y/N conversion, 10-factor expansion, COLLEGE_NAME correctness guard, and `SEQ_RPT` allocation bindings.
   - 1.68.0 / 2026-05-29: Added the student `SirdStudySituationStatistics` slice contract with dual-source normalization, merged-title matching, tail synthetic columns, 4-row study-kind expansion, and exact `SEQ_RPT` allocation bindings.
   - 1.67.0 / 2026-05-28: Added the student `SirdInternationalUniversityCooperation` slice contract with dual-source normalization, 4-row item expansion, decimal-string amount parsing, and exact `SEQ_RPT` allocation bindings.
