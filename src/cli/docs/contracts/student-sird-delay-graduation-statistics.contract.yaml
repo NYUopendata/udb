@@ -31,11 +31,11 @@ context:
       - SRC-HEDB-STUDENT-1141201
       - SRC-TVEDB-STUDENT-1141201
   legacy:
-    winforms_entry: ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs
-    form: ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs
-    factor_enum: ImportExcel/OpenData/Student/DelayFactor.cs
-    create_command: ImportExcel/OpenData/Student/CreateDelayGraduationCommand.cs
-    domain_model: ImportExcel/OpenData/Student/DelayGraduation.cs
+    winforms_entry: ImportExcel/OpenData/Student/FrmSirdDelayGraduation.cs
+    form: ImportExcel/OpenData/Student/FrmSirdDelayGraduation.cs
+    factor_enum: ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayFactor.cs
+    create_command: ImportExcel/OpenDataInputModel/Student/DelayGraduation/Command/CreateDelayGraduationCommand.cs
+    domain_model: ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayGraduation.cs
   target:
     primary_table: SIRD_DELAY_GRADUATION_STATISTICS
 command:

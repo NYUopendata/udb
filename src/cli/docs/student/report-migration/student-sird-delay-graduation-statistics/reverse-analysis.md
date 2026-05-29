@@ -8,10 +8,10 @@ Document metadata:
 
 | File | Role |
 | --- | --- |
-| `ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs` | Windows Forms import entry point |
-| `ImportExcel/OpenData/Student/DelayFactor.cs` | Factor code constants and Excel column order |
-| `ImportExcel/OpenData/Student/CreateDelayGraduationCommand.cs` | DB insert command construction |
-| `ImportExcel/OpenData/Student/DelayGraduation.cs` | Domain model for a single delay graduation row |
+| `ImportExcel/OpenData/Student/FrmSirdDelayGraduation.cs` | Windows Forms import entry point |
+| `ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayFactor.cs` | Factor code constants and Excel column order |
+| `ImportExcel/OpenDataInputModel/Student/DelayGraduation/Command/CreateDelayGraduationCommand.cs` | DB insert command construction |
+| `ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayGraduation.cs` | Domain model for a single delay graduation row |
 
 ## Target Table
 
@@ -43,15 +43,15 @@ Key columns:
 
 ### HEDB 學26
 
-5-row header structure:
+5-row header structure after OpenXML `fill_merged_cells` materialization:
 - Row 1: 1 cell (note about 研究學院)
-- Row 2: 23 cells (merged title, repeated)
+- Row 2: 23 repeated title cells (`學4.日間學士班以下申請延長修業年限之延修生數-以「系(所)」統計` + 換行補充)
 - Row 3: 7 cells (mostly blank, note about 班別名稱)
-- Row 4: 24 cells (main headers; cols 12–22 have merged `申請延長修業年限因素`, col 23 is `單位類別`)
-- Row 5: 24 cells (vertical merge fills cols 0–11 from row 4; cols 12–22 are factor sub-headers)
+- Row 4: 24 cells (main headers; cols 13–23 all become `申請延長修業年限因素`, col 24 is `單位類別`)
+- Row 5: 24 cells (cols 1–12 are filled from row 4 vertical merge; cols 13–23 are factor sub-headers; col 24 is `單位類別`)
 
-After `fill_merged_cells`, row 5 reads:
-`["學年度","學期","學校代碼","學校名稱","學院","單位代碼","單位名稱","學制代碼","學制名稱","性別","身份類別","延長修業學期數","小計","因畢業學分未修滿因素","因未通過畢業門檻(條件)因素","因修讀雙主修因素","因修讀輔系因素","因修讀跨校學位因素","因出國學習因素","因修讀教育學程(學分學程)因素","因病因素","因個人因素","其他因素","單位類別"]`
+Normalized output headers are canonicalized to:
+`["學年度","學期","學校代碼","學校名稱","學院","單位代碼","單位名稱","學制代碼","學制名稱","性別","身份類別","延長修業學期數","小計","因畢業學分未修滿因素","因未通過畢業門檻因素","因修讀雙主修因素","因修讀輔系因素","因修讀跨校學位因素","因出國學習因素","因修讀教育學程(學分學程)因素","因病因素","因個人因素","其他因素","單位類別"]`
 
 **身份類別** in HEDB: `Y` / `N` (pass-through).
 

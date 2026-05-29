@@ -11,7 +11,7 @@ This slice imports **申請延長修業年限學生數** (Delay Graduation Stati
 - HEDB: `114【校庫】學生類.xlsx`, worksheet `學26`
 - TVEDB: `學生類.xlsx`, worksheet `學4`
 
-Legacy entry: `ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs`
+Legacy entry: `ImportExcel/OpenData/Student/FrmSirdDelayGraduation.cs`
 
 ## Source Bindings
 
@@ -29,7 +29,7 @@ Both sources share the same 24-column normalized schema. The key source differen
 
 Config key: `student-sird-delay-graduation-statistics-hedb` and `student-sird-delay-graduation-statistics-tvedb`.
 
-TVEDB normalization appends synthetic `學制代碼` and `單位類別` columns at the end of each output row (empty values) to align with the HEDB schema.
+TVEDB normalization appends synthetic `學制代碼` and `單位類別` columns at the end of each output row (empty values) to align with the HEDB schema. HEDB normalization must match the real 5-row header block after OpenXML merged-cell materialization, including the row 2 multiline title repeated across 23 cells and the row 4/row 5 merged-fill expansion under `申請延長修業年限因素`.
 
 ## Pipeline Bindings
 
