@@ -16,6 +16,16 @@ return args.Length > 0 && args[0] == "related-ratio"
         ? SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-graudated-master-and-doctorate-thesis"
         ? SirdGraudatedMasterAndDoctorateThesisCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-continuing-education-and-exchange-students-statistics"
+        ? SirdContinuingEducationAndExchangeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-joint-dual-degree-students-statistics"
+        ? SirdJointDualDegreeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-study-situation-statistics"
+        ? SirdStudySituationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-delay-graduation-statistics"
+        ? SirdDelayGraduationStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-sird-international-university-cooperation"
+        ? SirdInternationalUniversityCooperationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-internship-institution"
         ? StudentInternshipInstitutionCommand.Run(args, Console.Out, Console.Error)
         : args.Length > 0 && args[0] == "student-internship-situation"

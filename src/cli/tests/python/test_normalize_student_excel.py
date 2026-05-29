@@ -493,6 +493,322 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "3", "3", "0", "0", "100%", "2", "1", "0", "33.33%", "15", "0", "0", "0%"], matrix[1])
             self.assertEqual(["113", "0022", "國立臺灣科技大學", "工程學院", "07111026", "化學工程系碩士班", "碩士班", "134", "120", "10", "4", "97.01%", "100", "20", "14", "25.37%", "409", "16", "3", "0.7%"], matrix[2])
 
+    def test_gwt_sird_continuing_education_hedb_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學8(上下)", self.sird_continuing_education_hedb_rows())
+            self.write_config(config, [self.sird_continuing_education_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學8(上下)")
+
+            self.assertEqual("student-sird-continuing-education-and-exchange-students-statistics-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3, 4], manifest["sourceHeaderRows"])
+            self.assertEqual(5, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_continuing_education_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_continuing_education_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "1", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "425", "美國", "加州州立大學溪口分校", "CALIFORNIA STATE UNIVERSITY, CHICO", "003", "1", "0", "一般系所"], matrix[1])
+            self.assertEqual(["113", "2", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "392", "日本", "九州大學", "KYUSHU UNIVERSITY", "001", "0", "2", "研究學院"], matrix[2])
+
+    def test_gwt_sird_continuing_education_tvedb_sheet_canonicalizes_alias_headers_and_synthetic_blanks(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學5", self.sird_continuing_education_tvedb_rows())
+            self.write_config(config, [self.sird_continuing_education_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學5")
+
+            self.assertEqual("student-sird-continuing-education-and-exchange-students-statistics-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_continuing_education_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_continuing_education_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "上", "0022", "國立臺灣科技大學", "人文社會學院", "02311003", "應用外語系", "四技(日)", "013", "日本", "九州大學", "Kyushu University", "就讀一學期(含)以上未滿一學年(修讀學分者)", "0", "1"], matrix[1])
+            self.assertEqual(["113", "下", "1058", "朝陽科技大學", "管理學院", "12111001", "企業管理系", "碩士班", "554", "紐西蘭", "奧克蘭大學", "University of Auckland", "個人身份選讀生", "3", "4"], matrix[2])
+
+    def test_gwt_sird_joint_dual_hedb_sheet_flattens_three_row_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學6(上下)", self.sird_joint_dual_hedb_rows())
+            self.write_config(config, [self.sird_joint_dual_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學6(上下)")
+
+            self.assertEqual("student-sird-joint-dual-degree-students-statistics-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3, 4, 5], manifest["sourceHeaderRows"])
+            self.assertEqual(6, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_joint_dual_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_joint_dual_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "1", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "425", "美國", "加州州立大學溪口分校", "CALIFORNIA STATE UNIVERSITY, CHICO", "4", "1", "2", "3", "4", "5", "6", "7", "8", "一般系所"], matrix[1])
+            self.assertEqual(["113", "2", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "392", "日本", "九州大學", "KYUSHU UNIVERSITY", "2", "0", "1", "2", "3", "4", "5", "6", "7", "研究學院"], matrix[2])
+
+    def test_gwt_sird_joint_dual_tvedb_sheet_canonicalizes_alias_headers_and_trailing_blanks(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學9、10", self.sird_joint_dual_tvedb_rows())
+            self.write_config(config, [self.sird_joint_dual_mapping("tvedb")])
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學9、10")
+
+            self.assertEqual("student-sird-joint-dual-degree-students-statistics-tvedb", item["id"])
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_joint_dual_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_joint_dual_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "上", "0022", "國立臺灣科技大學", "人文社會學院", "02311003", "應用外語系", "四技(日)", "日本", "013", "九州大學", "Kyushu University", "學士及碩士", "1", "2", "3", "4", "5", "6", "7", "8"], matrix[1])
+            self.assertEqual(["113", "下", "1058", "朝陽科技大學", "管理學院", "12111001", "企業管理系", "碩士班", "紐西蘭", "554", "奧克蘭大學", "University of Auckland", "碩士", "9", "10", "11", "12", "13", "14", "15", "16"], matrix[2])
+
+    def test_gwt_sird_international_university_cooperation_hedb_sheet_is_flattened_from_title_and_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "研8", self.sird_international_university_cooperation_hedb_rows())
+            self.write_config(config, [self.sird_international_university_cooperation_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "研8")
+
+            self.assertEqual("student-sird-international-university-cooperation-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_international_university_cooperation_headers(), manifest["headers"])
+            self.assertEqual(self.sird_international_university_cooperation_headers(), matrix[0])
+            self.assertEqual(["113", "0001", "國立政治大學", "101", "澳大利亞", "11", "2", "0", "0"], matrix[1])
+            self.assertEqual(["113", "0001", "國立政治大學", "12", "以色列", "2", "0", "1", "80000"], matrix[2])
+
+    def test_gwt_sird_international_university_cooperation_tvedb_sheet_canonicalizes_flat_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學11", self.sird_international_university_cooperation_tvedb_rows())
+            self.write_config(config, [self.sird_international_university_cooperation_mapping("tvedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學11")
+
+            self.assertEqual("student-sird-international-university-cooperation-tvedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_international_university_cooperation_headers(), manifest["headers"])
+            self.assertEqual(self.sird_international_university_cooperation_headers(), matrix[0])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "008", "印度共和國", "2", "0", "2", "2940000.000"], matrix[1])
+            self.assertEqual(["113", "0022", "國立臺灣科技大學", "009", "印度尼西亞共和國", "7", "6", "17", "12503226.000"], matrix[2])
+
+    def test_gwt_sird_study_situation_hedb_sheet_is_flattened_from_title_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學9(上下)", self.sird_study_situation_hedb_rows())
+            self.write_config(config, [self.sird_study_situation_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學9(上下)")
+
+            self.assertEqual("student-sird-study-situation-statistics-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_study_situation_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_study_situation_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "1", "0001", "國立政治大學", "02322008", "中國文學系", "RB1", "學士班", "Male", "11", "2", "3", "4", "一般系所"], matrix[1])
+            self.assertEqual(["113", "2", "0001", "國立政治大學", "", "教育學系", "RM1", "碩士班", "Female", "0", "1", "0", "2", "研究學院"], matrix[2])
+
+    def test_gwt_sird_study_situation_tvedb_sheet_adds_synthetic_optional_columns(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學6、7、8", self.sird_study_situation_tvedb_rows())
+            self.write_config(config, [self.sird_study_situation_mapping("tvedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學6、7、8")
+
+            self.assertEqual("student-sird-study-situation-statistics-tvedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_study_situation_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_study_situation_tvedb_headers(), matrix[0])
+            self.assertEqual(["113", "上", "0022", "國立臺灣科技大學", "02311003", "應用外語系", "四技(日)", "男", "1", "2", "3", "4"], matrix[1])
+            self.assertEqual(["113", "下", "0022", "國立臺灣科技大學", "", "資訊工程系", "四技進修部", "女", "0", "0", "1"], matrix[2])
+
+    def test_gwt_sird_delay_graduation_hedb_sheet_is_flattened_from_grouped_headers(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "114【校庫】學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學26", self.sird_delay_graduation_hedb_rows())
+            self.write_config(config, [self.sird_delay_graduation_mapping("hedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學26")
+
+            self.assertEqual("student-sird-delay-graduation-statistics-hedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("高教司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1, 2, 3, 4, 5], manifest["sourceHeaderRows"])
+            self.assertEqual(6, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_delay_graduation_hedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_delay_graduation_hedb_headers(), matrix[0])
+            self.assertEqual(["113", "上", "0001", "國立臺灣大學", "理學院", "02322008", "數學系", "RB1", "學士班", "男", "Y", "2", "3", "0", "1", "0", "0", "0", "0", "0", "0", "2", "0", "一般"], matrix[1])
+            self.assertEqual(["113", "下", "0001", "國立臺灣大學", "", "外文系", "RM1", "碩士班", "女", "N", "4", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "一般"], matrix[2])
+
+    def test_gwt_sird_delay_graduation_tvedb_sheet_canonicalizes_flat_headers_and_adds_synthetic_columns(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "學生類.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學4", self.sird_delay_graduation_tvedb_rows())
+            self.write_config(config, [self.sird_delay_graduation_mapping("tvedb")])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertTrue(batch["success"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學4")
+
+            self.assertEqual("student-sird-delay-graduation-statistics-tvedb", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertIn("技職司-學生類", Path(item["outputPath"]).name)
+            self.assertEqual([1], manifest["sourceHeaderRows"])
+            self.assertEqual(2, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.sird_delay_graduation_tvedb_headers(), manifest["headers"])
+            self.assertEqual(self.sird_delay_graduation_tvedb_headers(), matrix[0])
+            self.assertEqual(["114", "上", "0022", "國立臺灣科技大學", "人文社會學院", "", "應用外語系", "二技(日)", "女", "非原住民族學生", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0"], matrix[1])
+            self.assertEqual(["114", "下", "0022", "國立臺灣科技大學", "", "資訊工程系", "四技進修部", "男", "原住民族學生", "2", "1", "0", "0", "0", "0", "0", "0", "0", "0", "1"], matrix[2])
+
     def test_gwt_repo_config_tvedb_avg_salary_filename_matches_only_tvedb_mapping(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -1415,6 +1731,634 @@ class NormalizeStudentExcelTests(unittest.TestCase):
         ]
 
     @staticmethod
+    def sird_continuing_education_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-continuing-education-and-exchange-students-statistics-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學8(上下)" if is_hedb else "學5",
+            "target": {
+                "titleZh": "本國學生出國進修、交流人數-以「系(所)」統計",
+                "legacyForm": "FrmSirdContinuingEducationAndExchangeStudentStatistics.cs",
+                "table": "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學5-本國學生出國進修交流人數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_continuing_education_hedb_source_headers() if is_hedb else NormalizeStudentExcelTests.sird_continuing_education_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_continuing_education_hedb_headers() if is_hedb else NormalizeStudentExcelTests.sird_continuing_education_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_continuing_education_hedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制代碼",
+            "學制名稱",
+            "國別代碼",
+            "國別名稱",
+            "中文名稱",
+            "英文名稱",
+            "出國進修、交流期間",
+            "男",
+            "女",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_continuing_education_hedb_source_headers():
+        return [
+            ["本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料"],
+            [
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+                "學5.日間學制本國學生出國進修交流人數\n因避免資料遺漏，本表蒐集全部學制，但網站只呈現日間學制",
+            ],
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別(日間)",
+                "對方學校(機構)國別(地區)代碼",
+                "對方學校(機構)國別(地區)",
+                "對方學校(機構)名稱",
+                "對方學校(機構)名稱",
+                "出國進修、交流期間",
+                "本國學生出國\n進修、交流人數",
+                "本國學生出國\n進修、交流人數",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別(日間)",
+                "對方學校(機構)國別(地區)代碼",
+                "對方學校(機構)國別(地區)",
+                "中文名稱",
+                "英文名稱",
+                "出國進修、交流期間",
+                "男",
+                "女",
+                "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_continuing_education_hedb_rows(cls):
+        return [
+            *cls.sird_continuing_education_hedb_source_headers(),
+            ["113", "1", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "425", "美國", "加州州立大學溪口分校", "CALIFORNIA STATE UNIVERSITY, CHICO", "003", "1", "0", "一般系所"],
+            ["113", "2", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "392", "日本", "九州大學", "KYUSHU UNIVERSITY", "001", "0", "2", "研究學院"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_continuing_education_tvedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制名稱",
+            "國別代碼",
+            "國別名稱",
+            "中文名稱",
+            "英文名稱",
+            "出國進修、交流期間",
+            "男",
+            "女",
+            "學制代碼",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_continuing_education_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制班別",
+                "對方學校(機構)國別(地區)代碼",
+                "對方學校(機構)國別(地區)",
+                "對方學校(機構)名稱-中文名稱",
+                "對方學校(機構)名稱-英文名稱",
+                "出國進修、交流期間",
+                "本國學生-男",
+                "本國學生-女",
+            ]
+        ]
+
+    @classmethod
+    def sird_continuing_education_tvedb_rows(cls):
+        return [
+            *cls.sird_continuing_education_tvedb_source_headers(),
+            ["113", "上", "0022", "國立臺灣科技大學", "人文社會學院", "02311003", "應用外語系", "四技(日)", "013", "日本", "九州大學", "Kyushu University", "就讀一學期(含)以上未滿一學年(修讀學分者)", "0", "1"],
+            ["113", "下", "1058", "朝陽科技大學", "管理學院", "12111001", "企業管理系", "碩士班", "554", "紐西蘭", "奧克蘭大學", "University of Auckland", "個人身份選讀生", "3", "4"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_joint_dual_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-joint-dual-degree-students-statistics-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學6(上下)" if is_hedb else "學9、10",
+            "target": {
+                "titleZh": "日間學制修讀雙聯學制學生數、合作案件數統計",
+                "legacyForm": "FrmSirdJointDualDegreeStudentsStatistics.cs",
+                "table": "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學9-10-雙聯學制學生數及合作案件數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_joint_dual_hedb_source_headers() if is_hedb else NormalizeStudentExcelTests.sird_joint_dual_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_joint_dual_hedb_headers() if is_hedb else NormalizeStudentExcelTests.sird_joint_dual_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_joint_dual_hedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制代碼",
+            "學制名稱",
+            "國別代碼",
+            "國別名稱",
+            "中文名稱",
+            "英文名稱",
+            "授予學位",
+            "修讀本國男",
+            "修讀本國女",
+            "修讀對方男",
+            "修讀對方女",
+            "累計本國男",
+            "累計本國女",
+            "累計對方男",
+            "累計對方女",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_joint_dual_hedb_source_headers():
+        return [
+            ["本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料"],
+            [
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+                "學9、學10.雙聯學制學生人數、合作案件數統計",
+            ],
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "合作學校國別代碼",
+                "合作學校國別(地區)",
+                "合作學校中文名稱",
+                "合作學校英文名稱",
+                "授予學位",
+                "修讀學生數",
+                "修讀學生數",
+                "修讀學生數",
+                "修讀學生數",
+                "已取得學位之累計學生數",
+                "已取得學位之累計學生數",
+                "已取得學位之累計學生數",
+                "已取得學位之累計學生數",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "合作學校國別代碼",
+                "合作學校國別(地區)",
+                "合作學校中文名稱",
+                "合作學校英文名稱",
+                "授予學位",
+                "本國學生",
+                "本國學生",
+                "對方學校學生",
+                "對方學校學生",
+                "本國學生",
+                "本國學生",
+                "對方學校學生",
+                "對方學校學生",
+                "單位類別",
+            ],
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "合作學校國別代碼",
+                "合作學校國別(地區)",
+                "合作學校中文名稱",
+                "合作學校英文名稱",
+                "授予學位",
+                "男",
+                "女",
+                "男",
+                "女",
+                "男",
+                "女",
+                "男",
+                "女",
+                "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_joint_dual_hedb_rows(cls):
+        return [
+            *cls.sird_joint_dual_hedb_source_headers(),
+            ["113", "1", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RB1", "學士班", "425", "美國", "加州州立大學溪口分校", "CALIFORNIA STATE UNIVERSITY, CHICO", "4", "1", "2", "3", "4", "5", "6", "7", "8", "一般系所"],
+            ["113", "2", "0001", "國立政治大學", "文學院", "02322008", "中國文學系", "RM1", "碩士班", "392", "日本", "九州大學", "KYUSHU UNIVERSITY", "2", "0", "1", "2", "3", "4", "5", "6", "7", "研究學院"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_joint_dual_tvedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "學院名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制名稱",
+            "國別名稱",
+            "國別代碼",
+            "中文名稱",
+            "英文名稱",
+            "授予學位",
+            "修讀本國男",
+            "修讀本國女",
+            "修讀對方男",
+            "修讀對方女",
+            "累計本國男",
+            "累計本國女",
+            "累計對方男",
+            "累計對方女",
+            "學制代碼",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_joint_dual_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學院",
+                "單位代碼(統計處代碼)",
+                "單位名稱",
+                "學制班別",
+                "合作學校國別(地區)",
+                "合作學校國別代碼",
+                "合作學校中文名稱",
+                "合作學校英文名稱",
+                "授予學位",
+                "修讀本國男",
+                "修讀本國女",
+                "修讀對方男",
+                "修讀對方女",
+                "累計本國男",
+                "累計本國女",
+                "累計對方男",
+                "累計對方女",
+            ]
+        ]
+
+    @classmethod
+    def sird_joint_dual_tvedb_rows(cls):
+        return [
+            *cls.sird_joint_dual_tvedb_source_headers(),
+            ["113", "上", "0022", "國立臺灣科技大學", "人文社會學院", "02311003", "應用外語系", "四技(日)", "日本", "013", "九州大學", "Kyushu University", "學士及碩士", "1", "2", "3", "4", "5", "6", "7", "8"],
+            ["113", "下", "1058", "朝陽科技大學", "管理學院", "12111001", "企業管理系", "碩士班", "紐西蘭", "554", "奧克蘭大學", "University of Auckland", "碩士", "9", "10", "11", "12", "13", "14", "15", "16"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_international_university_cooperation_mapping(source):
+        return {
+            "id": f"student-sird-international-university-cooperation-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if source == "hedb" else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "研8" if source == "hedb" else "學11",
+            "target": {
+                "titleZh": "學校辦理國際合作與交流資料表-以「校」統計",
+                "legacyForm": "FrmSirdInterNationalUniversityCooperation.cs",
+                "table": "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if source == "hedb" else "技職司-學生類",
+                "reportName": "學11-學校辦理國際合作與交流資料表-校統計",
+            },
+            "sourceHeaders": (
+                NormalizeStudentExcelTests.sird_international_university_cooperation_hedb_source_headers()
+                if source == "hedb"
+                else NormalizeStudentExcelTests.sird_international_university_cooperation_tvedb_source_headers()
+            ),
+            "headers": NormalizeStudentExcelTests.sird_international_university_cooperation_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_international_university_cooperation_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "國別代碼",
+            "國別名稱",
+            "姊妹校數",
+            "雙聯學制學校數",
+            "交流計畫件數",
+            "交流計畫金額",
+        ]
+
+    @staticmethod
+    def sird_international_university_cooperation_hedb_source_headers():
+        return [
+            ["學11.學校辦理國際合作與交流資料表-以「校」統計"],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "合作國別(地區)代碼",
+                "合作國別(地區)",
+                "與國外及兩岸大學建立姊妹校數",
+                "建立跨國學位合作(雙聯學制)學校數",
+                "與國外及兩岸學校進行學術合作交流計畫",
+                "與國外及兩岸學校進行學術合作交流計畫",
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "合作國別(地區)代碼",
+                "合作國別(地區)",
+                "與國外及兩岸大學建立姊妹校數",
+                "建立跨國學位合作(雙聯學制)學校數",
+                "件數",
+                "金額",
+            ],
+        ]
+
+    @classmethod
+    def sird_international_university_cooperation_hedb_rows(cls):
+        return [
+            *cls.sird_international_university_cooperation_hedb_source_headers(),
+            ["113", "0001", "國立政治大學", "101", "澳大利亞", "11", "2", "0", "0"],
+            ["113", "0001", "國立政治大學", "12", "以色列", "2", "0", "1", "80000"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_international_university_cooperation_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "合作國別(地區)代碼",
+                "合作國別(地區)",
+                "與國外及兩岸大學建立姊妹校數",
+                "建立跨國學位合作(雙聯學制)學校數",
+                "交流計畫件數",
+                "交流計畫金額",
+            ]
+        ]
+
+    @classmethod
+    def sird_international_university_cooperation_tvedb_rows(cls):
+        return [
+            *cls.sird_international_university_cooperation_tvedb_source_headers(),
+            ["113", "0022", "國立臺灣科技大學", "008", "印度共和國", "2", "0", "2", "2940000.000"],
+            ["113", "0022", "國立臺灣科技大學", "009", "印度尼西亞共和國", "7", "6", "17", "12503226.000"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_study_situation_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-study-situation-statistics-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學9(上下)" if is_hedb else "學6、7、8",
+            "target": {
+                "titleZh": "在學學生修讀校際選課、輔系、雙主修、學分學程人次統計",
+                "legacyForm": "FrmSirdStudySituationStatistics.cs",
+                "table": "SIRD_STUDY_SITUATION_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學9-在學學生修讀校際選課、輔系、雙主修、學分學程人次統計"
+                if is_hedb
+                else "學6-8-在學學生修讀校際選課、輔系、雙主修、學分學程人次統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_study_situation_hedb_source_headers()
+            if is_hedb
+            else NormalizeStudentExcelTests.sird_study_situation_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_study_situation_hedb_headers()
+            if is_hedb
+            else NormalizeStudentExcelTests.sird_study_situation_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_study_situation_hedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制代碼",
+            "學制名稱",
+            "性別",
+            "校際選課人次",
+            "輔系人次",
+            "雙主修人次",
+            "學分學程人次",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_study_situation_tvedb_headers():
+        return [
+            "學年度",
+            "學期",
+            "學校代碼",
+            "學校名稱",
+            "單位代碼",
+            "單位名稱",
+            "學制名稱",
+            "性別",
+            "校際選課人次",
+            "輔系人次",
+            "雙主修人次",
+            "學分學程人次",
+            "學制代碼",
+            "單位類別",
+        ]
+
+    @staticmethod
+    def sird_study_situation_hedb_source_headers():
+        return [
+            ["本表含研究學院相關資料，已增加單位類別欄位提供區分，若單位類別無研究學院，表示該表無填報研究學院相關資料"],
+            ["學6、7 、8.校際選課、輔系、雙主修、學分學程人次"] * 13,
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "單位代碼(統計處)",
+                "單位名稱",
+                "學制代碼",
+                "學制班別",
+                "性別",
+                "校際選課人次",
+                "輔系人次",
+                "雙主修人次",
+                "學分學程人次\n(含教育學程及一般學程)",
+                "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_study_situation_hedb_rows(cls):
+        return [
+            *cls.sird_study_situation_hedb_source_headers(),
+            ["113", "1", "0001", "國立政治大學", "02322008", "中國文學系", "RB1", "學士班", "Male", "11", "2", "3", "4", "一般系所"],
+            ["113", "2", "0001", "國立政治大學", "", "教育學系", "RM1", "碩士班", "Female", "0", "1", "0", "2", "研究學院"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_study_situation_tvedb_source_headers():
+        return [
+            [
+                "學年度",
+                "學期",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "單位代碼(統計處代碼)",
+                "單位名稱",
+                "學制班別",
+                "性別",
+                "校際選課人次",
+                "輔系人次",
+                "雙主修人次",
+                "學分學程人次",
+            ]
+        ]
+
+    @classmethod
+    def sird_study_situation_tvedb_rows(cls):
+        return [
+            *cls.sird_study_situation_tvedb_source_headers(),
+            ["113", "上", "0022", "國立臺灣科技大學", "02311003", "應用外語系", "四技(日)", "男", "1", "2", "3", "4"],
+            ["113", "下", "0022", "國立臺灣科技大學", "", "資訊工程系", "四技進修部", "女", "0", "0", "1", ""],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
     def student_internship_institution_headers():
         return [
             "學年度",
@@ -1628,6 +2572,113 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             *cls.student_internship_situation_source_headers(),
             ["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "0", "0", "0", "3", "2", "1600", "0", "1", "720", "0", "2", "800", "1", "12", "1660"],
             ["113", "公立", "一般大學", "0001", "國立政治大學", "02222031", "民族學系", "學士班", "1", "0", "120", "0", "0", "0", "0", "0", "0", "2", "3", "456.5", "4", "5", "789"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_delay_graduation_mapping(source):
+        is_hedb = source == "hedb"
+        return {
+            "id": f"student-sird-delay-graduation-statistics-{source}",
+            "fileNamePattern": ".*【校庫】學生類.*\\.xlsx$" if is_hedb else "^(?!.*【校庫】).*學生類\\.xlsx$",
+            "sheetName": "學26" if is_hedb else "學4",
+            "target": {
+                "titleZh": "申請延長修業年限學生數",
+                "legacyForm": "FrmDelayGraduationReport.cs",
+                "table": "SIRD_DELAY_GRADUATION_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "高教司-學生類" if is_hedb else "技職司-學生類",
+                "reportName": "學26-申請延長修業年限學生數" if is_hedb else "學4-申請延長修業年限學生數",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.sird_delay_graduation_hedb_source_headers()
+            if is_hedb
+            else NormalizeStudentExcelTests.sird_delay_graduation_tvedb_source_headers(),
+            "headers": NormalizeStudentExcelTests.sird_delay_graduation_hedb_headers()
+            if is_hedb
+            else NormalizeStudentExcelTests.sird_delay_graduation_tvedb_headers(),
+            "stopBefore": ["統計說明", "註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def sird_delay_graduation_hedb_headers():
+        return [
+            "學年度", "學期", "學校代碼", "學校名稱", "學院",
+            "單位代碼", "單位名稱", "學制代碼", "學制名稱", "性別", "身份類別",
+            "延長修業學期數", "小計",
+            "因畢業學分未修滿因素", "因未通過畢業門檻因素", "因修讀雙主修因素",
+            "因修讀輔系因素", "因修讀跨校學位因素", "因出國學習因素",
+            "因修讀教育學程(學分學程)因素", "因病因素", "因個人因素", "其他因素", "單位類別",
+        ]
+
+    @staticmethod
+    def sird_delay_graduation_tvedb_headers():
+        return [
+            "學年度", "學期", "學校代碼", "學校名稱", "學院",
+            "單位代碼", "單位名稱", "學制名稱", "性別", "身份類別",
+            "延長修業學期數", "小計",
+            "因畢業學分未修滿因素", "因未通過畢業門檻因素", "因修讀雙主修因素",
+            "因修讀輔系因素", "因修讀跨校學位因素", "因出國學習因素",
+            "因修讀教育學程(學分學程)因素", "因病因素", "因個人因素", "其他因素",
+            "學制代碼", "單位類別",
+        ]
+
+    @staticmethod
+    def sird_delay_graduation_hedb_source_headers():
+        title = "學26.申請延長修業年限學生數"
+        return [
+            [title],
+            [title] * 23,
+            ["", "", "", "", "", "", "單位名稱已加「班別名稱」"],
+            [
+                "學年度", "學期", "學校代碼", "學校名稱", "學院",
+                "單位代碼", "單位名稱", "學制代碼", "學制名稱", "性別", "身份類別",
+                "延長修業學期數",
+                "申請延長修業年限因素", "申請延長修業年限因素", "申請延長修業年限因素",
+                "申請延長修業年限因素", "申請延長修業年限因素", "申請延長修業年限因素",
+                "申請延長修業年限因素", "申請延長修業年限因素", "申請延長修業年限因素",
+                "申請延長修業年限因素", "申請延長修業年限因素", "單位類別",
+            ],
+            [
+                "學年度", "學期", "學校代碼", "學校名稱", "學院",
+                "單位代碼", "單位名稱", "學制代碼", "學制名稱", "性別", "身份類別",
+                "延長修業學期數",
+                "小計", "因畢業學分未修滿因素", "因未通過畢業門檻(條件)因素",
+                "因修讀雙主修因素", "因修讀輔系因素", "因修讀跨校學位因素", "因出國學習因素",
+                "因修讀教育學程(學分學程)因素", "因病因素", "因個人因素", "其他因素", "單位類別",
+            ],
+        ]
+
+    @classmethod
+    def sird_delay_graduation_hedb_rows(cls):
+        return [
+            *cls.sird_delay_graduation_hedb_source_headers(),
+            ["113", "上", "0001", "國立臺灣大學", "理學院", "02322008", "數學系", "RB1", "學士班", "男", "Y", "2", "3", "0", "1", "0", "0", "0", "0", "0", "0", "2", "0", "一般"],
+            ["113", "下", "0001", "國立臺灣大學", "", "外文系", "RM1", "碩士班", "女", "N", "4", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "一般"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def sird_delay_graduation_tvedb_source_headers():
+        return [
+            [
+                "學年度", "學期", "學校統計處代碼", "學校名稱", "學院",
+                "單位代碼(統計處代碼)", "單位名稱", "學制班別", "性別", "身份類別",
+                "延長修業學期數", "小計",
+                "因畢業學分未修滿因素", "因未通過畢業門檻(修件)因素", "因修讀雙主修因素",
+                "因修讀輔系因素", "因修讀跨校學位因素", "因出國學習因素",
+                "因修讀教育學程(學分學程)因素", "因病因素", "因個人因素", "其他因素",
+            ]
+        ]
+
+    @classmethod
+    def sird_delay_graduation_tvedb_rows(cls):
+        return [
+            *cls.sird_delay_graduation_tvedb_source_headers(),
+            ["114", "上", "0022", "國立臺灣科技大學", "人文社會學院", "", "應用外語系", "二技(日)", "女", "非原住民族學生", "1", "1", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0"],
+            ["114", "下", "0022", "國立臺灣科技大學", "", "資訊工程系", "四技進修部", "男", "原住民族學生", "2", "1", "0", "0", "0", "0", "0", "0", "0", "0", "1", ""],
             [],
             ["註", "測試說明"],
         ]

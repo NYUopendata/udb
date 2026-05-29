@@ -1,0 +1,125 @@
+schema: ipweb.contract.v1
+id: student.sird_delay_graduation_statistics.import
+kind: cli_import_contract
+display_key: student_sird_delay_graduation_statistics_import
+metadata:
+  created_date: "2026-05-30"
+  version: "0.1.0"
+  status: acceptance-pending
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentsird_delay_graduation_statisticsimport
+  changelog:
+    - version: "0.1.0"
+      date: "2026-05-30"
+      category: initial
+      change_set: initial_student_sird_delay_graduation_statistics_import_contract
+      binding_ref: narratives/student-sird-delay-graduation-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-sird-delay-graduation-statistics.md
+  sections:
+    context: narratives/student-sird-delay-graduation-statistics.md#context-bindings
+    source: narratives/student-sird-delay-graduation-statistics.md#source-bindings
+    normalization: narratives/student-sird-delay-graduation-statistics.md#normalization-bindings
+    pipeline: narratives/student-sird-delay-graduation-statistics.md#pipeline-bindings
+    persistence: narratives/student-sird-delay-graduation-statistics.md#persistence-bindings
+context:
+  report:
+    code: 學4 / 學26
+    report_id: SirdDelayGraduationStatistics
+    title_zh: 申請延長修業年限學生數
+    source_catalog_ids:
+      - SRC-HEDB-STUDENT-1141201
+      - SRC-TVEDB-STUDENT-1141201
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs
+    form: ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs
+    factor_enum: ImportExcel/OpenData/Student/DelayFactor.cs
+    create_command: ImportExcel/OpenData/Student/CreateDelayGraduationCommand.cs
+    domain_model: ImportExcel/OpenData/Student/DelayGraduation.cs
+  target:
+    primary_table: SIRD_DELAY_GRADUATION_STATISTICS
+command:
+  executable: ipweb-import
+  verbs:
+    - student-sird-delay-graduation-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required: when_target_json
+      value_type: path
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed: [legacy, dapper]
+      default: legacy
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      constraint: cannot combine with --target mssql
+source:
+  hedb:
+    file_pattern: ".*【校庫】學生類.*\\.xlsx$"
+    sheet: 學26
+    header_rows: [1, 2, 3, 4, 5]
+    data_start_row: 6
+    column_count: 24
+  tvedb:
+    file_pattern: "^(?!.*【校庫】).*學生類\\.xlsx$"
+    sheet: 學4
+    header_rows: [1]
+    data_start_row: 2
+    column_count: 22
+pipeline:
+  stages:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  expansion:
+    ratio: "1:10"
+    key: FACTOR
+    values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    note: SubTotal column read but discarded; Other=7 appears at col 22 but output before 8,9,10
+persistence:
+  table: SIRD_DELAY_GRADUATION_STATISTICS
+  key_service: SEQ_RPT
+  fixed_values:
+    DELAY_GRADUATION_SERIAL_KEY: 1
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+  column_note: COLLEGE_NAME (not legacy typo COLLAGE_NAME)
+quality:
+  unit_tests: 14
+  functional_tests_command: 3
+  functional_tests_importer: 3
+  python_normalization_tests: 2
+  acceptance_status: pending

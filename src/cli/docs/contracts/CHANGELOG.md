@@ -1,10 +1,14 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.65.0
+- Version: 1.69.0
 - Status: implemented
-- Last updated: 2026-05-27
+- Last updated: 2026-05-30
 - Changelog:
+  - 1.69.0 / 2026-05-30: Added the student `SirdDelayGraduationStatistics` slice contract with dual-source normalization, 5-row HEDB grouped header flattening, Chinese STATUS → Y/N conversion, 10-factor expansion, COLLEGE_NAME correctness guard, and `SEQ_RPT` allocation bindings.
+  - 1.68.0 / 2026-05-29: Added the student `SirdStudySituationStatistics` slice contract with dual-source normalization, merged-title matching, tail synthetic columns, 4-row study-kind expansion, and exact `SEQ_RPT` allocation bindings.
+  - 1.67.0 / 2026-05-28: Added the student `SirdInternationalUniversityCooperation` slice contract with dual-source normalization, 4-row item expansion, decimal-string amount parsing, and exact `SEQ_RPT` allocation bindings.
+  - 1.66.0 / 2026-05-28: Added the student `SirdJointDualDegreeStudentsStatistics` slice contract with dual-source normalization, exact single-table persistence, and legacy blank-field fallback bindings.
   - 1.65.0 / 2026-05-27: Added the student `SirdGraudatedMasterAndDoctorateThesis` slice contract with dual-source normalization, master/detail persistence, scientific-notation percentage parsing, and acceptance DB bindings.
   - 1.64.0 / 2026-05-27: Added the student `SirdCollegeGrandPeopleStatisticsAndDegreeInfo` slice contract with dual-source normalization, single-table persistence, and acceptance DB bindings.
   - 1.63.0 / 2026-05-27: Added the student `SirdParticipationStatisticscs` slice contract and extended the shared acceptance bootstrap contract with `SYS_RPT_MST` seed / verify support for `RPT_MST_KEY`-backed slices.
@@ -207,6 +211,16 @@ Change type: initial contract baseline.
 - Bound 4-row grouped-header normalization, `暑期` to `暑假` aliasing, `全學年實習` headcount semantics, three-table persistence, and deterministic identifier policy.
 - Bound semantic details to `narratives/student-internship-situation.md`.
 
+## student.sird_international_university_cooperation.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student international university cooperation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `研8` / `學11 -> SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION`.
+- Bound title-plus-grouped-header normalization, 4-row item expansion, decimal-like amount parsing, exact `SEQ_RPT` allocation, and minimal acceptance DB dependencies.
+- Bound semantic details to `narratives/student-sird-international-university-cooperation.md`.
+
 ## student.moe_part_time_student_assistant.import
 
 ### 1.0.0 - 2026-05-26
@@ -256,6 +270,36 @@ Change type: initial contract baseline.
 - Added the student graudated-master-and-doctorate-thesis CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學20-3/學2-4 -> GraudatedMasterAndDoctorateThesisMaster/Detail`.
 - Bound dual-source normalization, TVEDB synthetic blank `學籍分組`, name-first `SYS_SYSTEM_DET` lookup with code fallback, scientific-notation percentage parsing, and exact master/detail `RptSeq` offset persistence behavior.
 - Bound semantic details to `narratives/student-sird-graudated-master-and-doctorate-thesis.md`.
+
+## student.sird_continuing_education_and_exchange_students_statistics.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student continuing-education-and-exchange CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學8(上下)/學5 -> SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS`.
+- Bound dual-source normalization, HEDB code-first and TVEDB name-only `SYS_SYSTEM_DET` lookup, TVEDB trailing synthetic blank `學制代碼` / `單位類別`, two-row gender expansion, and exact `SEQ_RPT` / `RPT_SEQ` persistence behavior.
+- Bound semantic details to `narratives/student-sird-continuing-education-and-exchange-students-statistics.md`.
+
+## student.sird_joint_dual_degree_students_statistics.import
+
+### 1.0.0 - 2026-05-28
+
+Change type: initial contract baseline.
+
+- Added the student joint-dual-degree CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學6(上下)/學9、10 -> SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS`.
+- Bound dual-source normalization, HEDB materialized grouped-header matching, TVEDB country-column order preservation, code-first / name-fallback `SYS_SYSTEM_DET` lookup, exact `SEQ_RPT` / `RPT_SEQ` persistence behavior, and legacy blank `DepartmentId` / `CooperationName` fallback parity.
+- Bound semantic details to `narratives/student-sird-joint-dual-degree-students-statistics.md`.
+
+## student.sird_study_situation_statistics.import
+
+### 1.0.0 - 2026-05-29
+
+Change type: initial contract baseline.
+
+- Added the student study-situation CLI import contract for `SRC-HEDB-STUDENT-1141201` and `SRC-TVEDB-STUDENT-1141201` `學9(上下)/學6、7、8 -> SIRD_STUDY_SITUATION_STATISTICS`.
+- Bound dual-source normalization, HEDB merged-title materialization matching, TVEDB tail synthetic `學制代碼` / `單位類別`, 4-row `STUDEY_KIND` expansion, exact `SEQ_RPT` / `RPT_SEQ` persistence behavior, and slice-specific acceptance DB seed overrides.
+- Bound semantic details to `narratives/student-sird-study-situation-statistics.md`.
 
 ## school.teacher_teaching_ratio.persistence
 

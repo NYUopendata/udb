@@ -1,0 +1,50 @@
+# Narrative: student-sird-delay-graduation-statistics
+
+Version: 0.1.0  
+Status: acceptance-pending  
+Date: 2026-05-30
+
+## Context Bindings
+
+This slice imports **申請延長修業年限學生數** (Delay Graduation Statistics) into `SIRD_DELAY_GRADUATION_STATISTICS`. Data originates from two annual workbooks:
+
+- HEDB: `114【校庫】學生類.xlsx`, worksheet `學26`
+- TVEDB: `學生類.xlsx`, worksheet `學4`
+
+Legacy entry: `ImportExcel/OpenData/Student/FrmDelayGraduationReport.cs`
+
+## Source Bindings
+
+Both sources share the same 24-column normalized schema. The key source differences:
+
+| Aspect | HEDB 學26 | TVEDB 學4 |
+| --- | --- | --- |
+| Header rows | 5 (complex grouped) | 1 (flat) |
+| Column count | 24 | 22 (no 學制代碼/單位類別) |
+| STATUS values | `Y` / `N` | `原住民族學生` / `非原住民族學生` |
+| DoNotPass alias | `因未通過畢業門檻(條件)因素` | `因未通過畢業門檻(修件)因素` |
+| DataSource | `HEDB` | `TVEDB` |
+
+## Normalization Bindings
+
+Config key: `student-sird-delay-graduation-statistics-hedb` and `student-sird-delay-graduation-statistics-tvedb`.
+
+TVEDB normalization appends synthetic `學制代碼` and `單位類別` columns at the end of each output row (empty values) to align with the HEDB schema.
+
+## Pipeline Bindings
+
+1. **ReadSource** → `SirdDelayGraduationStatisticsWorksheetReader` reads the flat-normalized workbook
+2. **Validate** → header map construction, required field validation, MissingRequiredHeader error collection
+3. **ApplyBusinessRules** → university key resolution, education system resolution, report master key resolution, STATUS/DELAY_TIME/gender parsing
+4. **ShapeTarget** → 1:10 expansion; each source row → 10 rows with FACTOR codes `1`–`10`; SubTotal discarded
+5. **PrepareWrite** → fixed defaults (SERIAL_KEY=1, HAVE_DATA=Y, ACTIVE=N, Robot)
+6. **Commit** → JSON persistence or SQL bulk insert via `SEQ_RPT` key allocation
+7. **ProjectResult** → `SirdDelayGraduationStatisticsImportOutcome`
+
+## Persistence Bindings
+
+SQL persistence uses `DapperSysSequenceService.GetsysKey("SEQ_RPT", count)` to allocate `DELAY_GRADUATION_KEY` values for all rows.
+
+`COLLEGE_NAME` column name is correct (legacy codebase has typo `COLLAGE_NAME` which is NOT used here).
+
+`ISCED_ID` maps to the same value as `DEPARTMENT_ID` (the ISCED-mapped department code).
