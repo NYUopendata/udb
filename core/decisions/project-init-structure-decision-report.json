@@ -1,0 +1,523 @@
+{
+  "action": "execute",
+  "repo_root": "/home/cys/core/projects/程式碼/udb",
+  "dry_run": false,
+  "scaffold_summary": {
+    "created": [
+      "external/",
+      "external/README.md",
+      "external/issues/",
+      "external/issues/README.md",
+      "external/issues/archived/",
+      "external/issues/archived/README.md",
+      "external/obverses/",
+      "external/obverses/README.md",
+      "external/obverses/archived/",
+      "external/obverses/archived/README.md",
+      "external/handoffs/",
+      "external/handoffs/README.md",
+      "external/handoffs/archived/",
+      "external/handoffs/archived/README.md",
+      "core/",
+      "core/README.md",
+      "core/boundaries/",
+      "core/boundaries/README.md",
+      "core/decisions/",
+      "core/decisions/README.md",
+      "core/decisions/adr/",
+      "core/decisions/adr/records/",
+      "core/decisions/adr/records/README.md",
+      "core/evidence/",
+      "core/evidence/README.md",
+      "core/knowledge/",
+      "core/knowledge/README.md",
+      "core/lessons-learned/",
+      "core/lessons-learned/README.md",
+      "core/operations/",
+      "core/operations/README.md",
+      "core/plans/",
+      "core/plans/README.md",
+      "core/plans/archived/",
+      "core/plans/archived/README.md",
+      "core/progress/",
+      "core/progress/README.md",
+      "core/progress/archived/",
+      "core/progress/archived/README.md",
+      "core/specs/",
+      "core/specs/README.md",
+      "core/specs/prds/",
+      "core/specs/prds/README.md",
+      "core/specs/contracts/",
+      "core/specs/contracts/README.md",
+      "core/specs/testplans/",
+      "core/specs/testplans/README.md",
+      "core/specs/tasks/",
+      "core/specs/tasks/README.md",
+      "core/specs/tasks/archived/",
+      "core/specs/tasks/archived/README.md",
+      "view/",
+      "view/README.md",
+      "view/po/",
+      "view/po/README.md",
+      "view/sre/",
+      "view/sre/README.md",
+      "view/dev/",
+      "view/dev/README.md",
+      "view/reviewer/",
+      "view/reviewer/README.md"
+    ],
+    "skipped": [],
+    "updated": [],
+    "created_count": 61,
+    "skipped_count": 0,
+    "updated_count": 0
+  },
+  "project_structure": {
+    "structure": [
+      {
+        "id": "PS-01",
+        "path": "external/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-02",
+        "path": "external/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-03",
+        "path": "external/issues/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-04",
+        "path": "external/issues/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-05",
+        "path": "external/issues/archived/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-06",
+        "path": "external/issues/archived/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-07",
+        "path": "external/obverses/",
+        "type": "directory",
+        "source": "agent-derived",
+        "governance_status": "pending"
+      },
+      {
+        "id": "PS-08",
+        "path": "external/obverses/README.md",
+        "type": "file",
+        "source": "agent-derived",
+        "governance_status": "pending"
+      },
+      {
+        "id": "PS-09",
+        "path": "external/obverses/archived/",
+        "type": "directory",
+        "source": "agent-derived",
+        "governance_status": "pending"
+      },
+      {
+        "id": "PS-10",
+        "path": "external/obverses/archived/README.md",
+        "type": "file",
+        "source": "agent-derived",
+        "governance_status": "pending"
+      },
+      {
+        "id": "PS-11",
+        "path": "external/handoffs/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-12",
+        "path": "external/handoffs/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-13",
+        "path": "external/handoffs/archived/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-14",
+        "path": "external/handoffs/archived/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-15",
+        "path": "core/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-16",
+        "path": "core/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-17",
+        "path": "core/boundaries/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-18",
+        "path": "core/boundaries/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-19",
+        "path": "core/decisions/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-20",
+        "path": "core/decisions/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-21",
+        "path": "core/decisions/adr/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-23",
+        "path": "core/decisions/adr/records/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-24",
+        "path": "core/decisions/adr/records/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-25",
+        "path": "core/evidence/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-26",
+        "path": "core/evidence/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-27",
+        "path": "core/knowledge/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-28",
+        "path": "core/knowledge/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-29",
+        "path": "core/lessons-learned/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-30",
+        "path": "core/lessons-learned/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-31",
+        "path": "core/operations/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-32",
+        "path": "core/operations/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-33",
+        "path": "core/plans/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-34",
+        "path": "core/plans/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-35",
+        "path": "core/plans/archived/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-36",
+        "path": "core/plans/archived/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-37",
+        "path": "core/progress/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-38",
+        "path": "core/progress/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-39",
+        "path": "core/progress/archived/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-40",
+        "path": "core/progress/archived/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-41",
+        "path": "core/specs/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-42",
+        "path": "core/specs/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-43",
+        "path": "core/specs/prds/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-44",
+        "path": "core/specs/prds/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-45",
+        "path": "core/specs/contracts/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-46",
+        "path": "core/specs/contracts/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-47",
+        "path": "core/specs/testplans/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-48",
+        "path": "core/specs/testplans/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-49",
+        "path": "core/specs/tasks/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-50",
+        "path": "core/specs/tasks/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-51",
+        "path": "core/specs/tasks/archived/",
+        "type": "directory",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-52",
+        "path": "core/specs/tasks/archived/README.md",
+        "type": "file",
+        "source": "agent-derived"
+      },
+      {
+        "id": "PS-53",
+        "path": "view/",
+        "type": "directory",
+        "source": "agent"
+      },
+      {
+        "id": "PS-54",
+        "path": "view/README.md",
+        "type": "file",
+        "source": "agent"
+      },
+      {
+        "id": "PS-55",
+        "path": "view/po/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-56",
+        "path": "view/po/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-57",
+        "path": "view/sre/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-58",
+        "path": "view/sre/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-59",
+        "path": "view/dev/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-60",
+        "path": "view/dev/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-61",
+        "path": "view/reviewer/",
+        "type": "directory",
+        "source": "ulist-integrated"
+      },
+      {
+        "id": "PS-62",
+        "path": "view/reviewer/README.md",
+        "type": "file",
+        "source": "ulist-integrated"
+      }
+    ]
+  },
+  "conflict_report": {
+    "entries": [
+      {
+        "id": "CF-01",
+        "category": "scaffold structure",
+        "subject": "external family scaffold",
+        "status": "materialized",
+        "canonical_path": "external/issues/",
+        "handling_strategy": "Materialize the formal external family with README and archived subtree."
+      },
+      {
+        "id": "CF-02",
+        "category": "scaffold structure",
+        "subject": "core progress scaffold",
+        "status": "materialized",
+        "canonical_path": "core/progress/",
+        "handling_strategy": "Materialize the formal progress subtree with archived lifecycle."
+      },
+      {
+        "id": "CF-03",
+        "category": "scaffold structure",
+        "subject": "role-based view scaffold",
+        "status": "materialized",
+        "canonical_path": "view/po/",
+        "handling_strategy": "Materialize the formal role-based view subtree with deterministic README files."
+      },
+      {
+        "id": "CF-04",
+        "category": "excluded alias",
+        "subject": "legacy external issue alias",
+        "status": "excluded",
+        "canonical_path": "external/issues/",
+        "handling_strategy": "Do not create legacy singular aliases when the formal plural path exists."
+      },
+      {
+        "id": "CF-05",
+        "category": "excluded alias",
+        "subject": "legacy core task alias",
+        "status": "excluded",
+        "canonical_path": "core/specs/tasks/",
+        "handling_strategy": "Route task artifacts only to the formal task directory."
+      },
+      {
+        "id": "CF-06",
+        "category": "governance notice",
+        "subject": "obverses governance state",
+        "status": "pending-review",
+        "canonical_path": "external/obverses/",
+        "handling_strategy": "Materialize the path and mark the family as pending review in report and README."
+      },
+      {
+        "id": "CF-07",
+        "category": "README policy",
+        "subject": "scaffold-managed README refresh",
+        "status": "policy",
+        "canonical_path": "README.md",
+        "handling_strategy": "Refresh only scaffold-managed README templates and preserve non-README user files."
+      },
+      {
+        "id": "CF-08",
+        "category": "task location",
+        "subject": "task artifact location",
+        "status": "policy",
+        "canonical_path": "core/specs/tasks/",
+        "handling_strategy": "Store task artifacts only in the formal task directory and report legacy aliases as excluded."
+      }
+    ],
+    "summary": {
+      "materialized": 3,
+      "policy": 2,
+      "excluded": 2,
+      "pending-review": 1
+    }
+  }
+}
