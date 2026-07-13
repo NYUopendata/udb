@@ -1,0 +1,83 @@
+schema: ipweb.contract.v1
+id: evaluation.institutional_evaluation.import
+kind: cli_import_contract
+display_key: institutional_evaluation_import
+metadata:
+  created_date: "2026-07-13"
+  version: "0.1.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#evaluationinstitutional_evaluationimport
+bindings:
+  narrative_ref: narratives/institutional-evaluation.md
+context:
+  report:
+    code: 評1-3
+    report_id: InstitutionalEvaluation
+    title_zh: 114年度下半年第三週期大學校院校務評鑑認可結果
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+    dto: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Dto/InstituionalEvaluationDto.cs
+    handler: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Commands/ImportInstituionalEvaluationsHandler.cs
+  target:
+    primary_table: SIRD_INSTITUTIONAL_EVALUATION
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_institutional_evaluation.md
+command:
+  executable: ipweb-import
+  verbs: [institutional-evaluation, import]
+  options:
+    file: { token: --file, required: true, value_type: path }
+    sheet: { token: --sheet, required: false, value_type: worksheet_name, default: first worksheet }
+    format: { token: --format, required: false, value_type: enum, allowed_values: [json], default: json }
+    target: { token: --target, required: false, value_type: enum, allowed_values: [json, mssql], default: json }
+    output: { token: --output, required_when: { target: json }, value_type: path }
+    dry_run: { token: --dry-run, required: false, alias_for: target_json, conflict: { target: mssql, issue_code: DryRunTargetConflict } }
+source:
+  layout:
+    header_row: first_row
+    required_headers: [週期, 起, 迄, 學校代碼, 學校名稱, 項目, 值]
+  expected_batch:
+    source_rows: 20
+    schools: 10
+    categories_per_school: [評鑑認可結果, 備註]
+  fixed_cycle: { sequence: 3, start: 112, end: 114 }
+pipeline:
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
+  rules:
+    university_key:
+      source: active university lookup by legacy padded university id
+      not_found: validation_failure
+    data_source:
+      expected: HEDB
+      legacy_source: file_path_classification
+    categories: [評鑑認可結果, 備註]
+    evaluation_results: [通過-效期六年, 通過-效期三年]
+persistence:
+  table: SIRD_INSTITUTIONAL_EVALUATION
+  sequence:
+    id: SEQ_RPT
+    allocation: exact_prepared_row_count
+  defaults:
+    version: 1
+    have_data: Y
+    active: N
+    trx_user_key: Robot
+    trx_user_serial_key: 1
+  rpt_seq:
+    source: database_max_plus_zero_based_source_row_order
+    continuity: required
+acceptance:
+  evidence_tier: A
+  json:
+    expected_rows: 20
+    database_side_effects: false
+  mssql:
+    expected_rows: 20
+    outcome_counts:
+      通過-效期六年: 9
+      通過-效期三年: 1
+      備註: 10
+    required_values:
+      data_source: HEDB
+      active: N
