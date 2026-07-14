@@ -5,8 +5,7 @@ display_key: institutional_evaluation_import
 metadata:
   created_date: "2026-07-13"
   version: "0.2.0"
-  status: implemented
-  reviewers: []
+  status: draft
   changelog_ref: CHANGELOG.md#evaluationinstitutional_evaluationimport
 bindings:
   narrative_ref: narratives/institutional-evaluation.md
@@ -15,13 +14,8 @@ context:
     code: 評1-3
     report_id: InstitutionalEvaluation
     title_zh: 114年度下半年第三週期大學校院校務評鑑認可結果
-  legacy:
-    winforms_entry: ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
-    dto: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Dto/InstituionalEvaluationDto.cs
-    handler: ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Commands/ImportInstituionalEvaluationsHandler.cs
   target:
     primary_table: SIRD_INSTITUTIONAL_EVALUATION
-    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_institutional_evaluation.md
 command:
   executable: ipweb-import
   verbs: [institutional-evaluation, import]
@@ -42,16 +36,14 @@ source:
     categories_per_school: [評鑑認可結果, 備註]
   fixed_cycle: { sequence: 3, start: 112, end: 114 }
 pipeline:
-  runtime_mode: infrastructure_seed_data_pipeline_direct
   stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
   rules:
     university_key:
-      source: UniversityQueryService exact lookup by normalized university id
-      normalization: trim source text; left-pad numeric values to four characters; require exactly four characters before lookup
-      not_found: validation_failure
+      source: 學校查詢服務
+      normalization: 去除來源文字前後空白；數字型值左補零至四碼；查詢前必須為四碼
+      not_found: 驗證失敗
     data_source:
       expected: HEDB
-      legacy_source: file_path_classification
     categories: [評鑑認可結果, 備註]
     evaluation_results: [通過-效期六年, 通過-效期三年]
 persistence:
@@ -66,10 +58,9 @@ persistence:
     trx_user_key: Robot
     trx_user_serial_key: 1
   rpt_seq:
-    source: database_max_plus_zero_based_source_row_order
-    continuity: required
+    source: 既有最大值後依來源列順序連續配置
+    continuity: 必要
 acceptance:
-  evidence_tier: A
   json:
     expected_rows: 20
     database_side_effects: false
@@ -82,3 +73,19 @@ acceptance:
     required_values:
       data_source: HEDB
       active: N
+references:
+  - id: legacy_import_trace
+    description: 既有 ImportExcel 功能追溯來源
+    paths:
+      - ImportExcel/OpenData/Evaluation/FrmInstituionalEvaluation.cs
+      - ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Dto/InstituionalEvaluationDto.cs
+      - ImportExcel/OpenDataInputModel/Evaluation/InstituionalEvaluation/Commands/ImportInstituionalEvaluationsHandler.cs
+  - id: target_schema
+    description: 目標資料表結構來源
+    path: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_institutional_evaluation.md
+  - id: source_workbook
+    description: 20 筆來源活頁簿的受控位置、版本與雜湊
+    status: 尚待確認
+  - id: acceptance_evidence
+    description: JSON 與 MSSQL 驗收執行紀錄
+    status: 尚待確認

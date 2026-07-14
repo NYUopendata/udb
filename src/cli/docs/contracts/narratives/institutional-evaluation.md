@@ -1,21 +1,28 @@
-# Institutional Evaluation CLI Import
+# 校務評鑑 CLI 匯入
 
-## Context bindings
+## 情境連結
 
-This slice migrates the legacy institutional-evaluation Excel import into the CLI without changing the persisted business grain. The supported batch is the higher-education third-cycle recognition result for 112 through 114.
+本功能將既有校務評鑑 Excel 匯入流程移轉至 CLI，目標是維持既有資料的業務粒度。適用批次為高等教育第三週期、112 至 114 年度的認可結果；既有功能等價性尚待以受控來源資料驗證。
 
-## Source bindings
+## 來源連結
 
-The source is a first-row-header workbook. Each source row carries one category/value pair. A complete school contributes exactly two rows: recognition result and remark. School code is an identifier, not a number, and must preserve leading zeroes.
+來源為首列含標題的活頁簿。每一來源列代表一組分類與值；每所學校應有兩列，分別為認可結果與備註。學校代碼是識別碼而非數值，必須保留前導零。
 
-## Pipeline bindings
+## 處理流程連結
 
-The pipeline reads the normalized workbook, validates the required header and row invariants, normalizes each university code to exactly four characters, resolves the university identity through `UniversityQueryService`, shapes one target row for each source row, prepares a write plan, commits through the selected provider, and projects a structured outcome. A validation failure prevents all later write stages.
+流程讀取正規化後的活頁簿，驗證必要標題與資料列不變條件，將每個學校代碼正規化為四碼，透過 `UniversityQueryService` 解析學校身分，並為每個來源列建立一筆目標資料列、準備寫入計畫、經選定的提供者提交，再投影為結構化結果。驗證失敗時不得進入後續寫入階段。
 
-## Persistence bindings
+## 持久化連結
 
-The target is the institutional-evaluation raw table. The write plan allocates one report sequence key per prepared row and preserves source row order. For MSSQL, the physical `RPT_SEQ` begins at the locked current table maximum plus one, preventing collisions with existing report rows; JSON keeps its deterministic zero-based plan sequence. The importer records the high-education source and creates inactive records for the established publication workflow. JSON is a no-side-effect provider; MSSQL uses one transaction for sequence allocation and bulk insert.
+目標為校務評鑑原始資料表。寫入計畫為每筆準備完成的資料配置一個報表序號，並保留來源列順序。MSSQL 的實體 `RPT_SEQ` 必須由受鎖定的現有最大值加一開始，以避免與既有報表資料列衝突；JSON 使用可重現的零起始計畫序號。匯入資料標示為高等教育資料來源，並依既定發布流程建立未啟用資料。JSON 提供者不得產生資料庫副作用；MSSQL 必須在單一交易內完成序號配置與批次新增。
 
-## Acceptance bindings
+## 驗收連結
 
-Acceptance uses the 20-row source workbook directly. It proves ordered source-to-target equivalence, the ten university identities, two category rows per university, the nine/single recognition-result split, audit defaults, inactive status, and sequence continuity.
+驗收預定直接使用 20 筆來源活頁簿，驗證來源至目標的順序等價性、十所學校身分、每校兩筆分類資料、九筆六年效期與一筆三年效期的認可結果、稽核預設值、未啟用狀態及序號連續性。來源活頁簿的受控位置、版本與實際驗收紀錄尚待確認；在取得佐證前，不得將上述驗收視為已完成。
+
+## 參考來源
+
+- [校務評鑑匯入契約](../institutional-evaluation.contract.yaml)：本文件的正式契約來源。
+- [學校查詢服務](../../../src/IPWeb.AccountingImport.Cli/Queries/IUniversityQueryService.cs)：學校身分解析邊界。
+- [校務評鑑持久化作業](../../../src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlInstitutionalEvaluationPersistence.cs)：交易與序號配置實作佐證。
+- 20 筆來源活頁簿與 JSON／MSSQL 驗收紀錄：尚待確認。

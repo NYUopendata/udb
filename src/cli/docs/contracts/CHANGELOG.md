@@ -5,8 +5,8 @@ Document metadata:
 - Status: implemented
 - Last updated: 2026-07-14
 - Changelog:
-  - 1.52.1 / 2026-07-14: Clarified institutional-evaluation university lookup as normalized, exact `UniversityQueryService` resolution and removed the false lookup-strategy option.
-  - 1.52.0 / 2026-07-13: Added the implemented institutional-evaluation CLI import contract, narrative binding, legacy parity rules, and acceptance criteria.
+  - 1.52.1 / 2026-07-14：釐清校務評鑑的學校查詢應先正規化，再由 `UniversityQueryService` 精確解析，並移除錯誤的查詢策略選項。
+  - 1.52.0 / 2026-07-13：新增校務評鑑 CLI 匯入契約、敘事連結、既有功能等價規則與驗收條件；驗收完成狀態尚待確認。
   - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
   - 1.51.0 / 2026-04-30: Added ERD-backed QueryService support schema generation for the accounting MSSQL test database.
@@ -72,18 +72,18 @@ narrative binding documents.
 
 ### 0.2.0 - 2026-07-14
 
-Change type: contract correction.
+變更類型：契約修正。
 
-- Replaced the false `legacy|dapper` lookup choice with one `UniversityQueryService` boundary.
-- Bound four-character university-id normalization before an exact parameterized lookup; removed the unsupported active-school claim.
+- 以單一 `UniversityQueryService` 邊界取代錯誤的 `legacy|dapper` 查詢選項。
+- 明定學校代碼須先正規化為四碼，再執行精確的參數化查詢；移除無佐證的啟用學校敘述。
 
 ### 0.1.0 - 2026-07-13
 
-Change type: initial implemented migration contract.
+變更類型：初始遷移契約。
 
-- Added the CLI contract for the higher-education third-cycle institutional-evaluation import.
-- Bound the legacy seven-column source layout, two category rows per university, university lookup, `HEDB` data-source invariant, target defaults, and `SEQ_RPT` allocation.
-- Bound JSON no-side-effect acceptance and the 20-row MSSQL parity gate to `narratives/institutional-evaluation.md`.
+- 新增高等教育第三週期校務評鑑 CLI 匯入契約。
+- 定義既有七欄來源配置、每校兩筆分類資料、學校查詢、`HEDB` 資料來源不變條件、目標預設值及 `SEQ_RPT` 配置。
+- 將 JSON 無資料庫副作用的驗收條件與 20 筆 MSSQL 等價性驗收條件連結至 `narratives/institutional-evaluation.md`；來源活頁簿與驗收證據尚待確認。
 
 ## accounting.cli_runtime.environment
 
@@ -803,3 +803,10 @@ Change type: initial contract baseline.
 - `../accounting-normalization/acceptance-report.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/worklog.md` - 1.0.0, implemented, 2026-04-23.
 - `../accounting-normalization/handoff.md` - 1.0.0, implemented, 2026-04-23.
+
+## 參考來源
+
+- [校務評鑑匯入契約](institutional-evaluation.contract.yaml)：版本 0.1.0 與 0.2.0 的契約來源。
+- [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
+- [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
+- 20 筆來源活頁簿及 JSON／MSSQL 驗收執行紀錄：尚待確認。
