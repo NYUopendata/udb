@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: institutional_evaluation_import
 metadata:
   created_date: "2026-07-13"
-  version: "0.1.0"
+  version: "0.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#evaluationinstitutional_evaluationimport
@@ -46,7 +46,8 @@ pipeline:
   stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
   rules:
     university_key:
-      source: active university lookup by legacy padded university id
+      source: UniversityQueryService exact lookup by normalized university id
+      normalization: trim source text; left-pad numeric values to four characters; require exactly four characters before lookup
       not_found: validation_failure
     data_source:
       expected: HEDB

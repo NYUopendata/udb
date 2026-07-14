@@ -12,6 +12,10 @@ namespace IPWeb.AccountingImport.Cli.CommandLine;
 public static class InstitutionalEvaluationCommand
 {
     private const string TableName = "SIRD_INSTITUTIONAL_EVALUATION";
+    private static readonly HashSet<string> SupportedOptions = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "--file", "--sheet", "--target", "--output", "--format", "--dry-run",
+    };
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
         WriteIndented = true,
@@ -22,7 +26,7 @@ public static class InstitutionalEvaluationCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import institutional-evaluation import --file <ImportExcel.xlsx> [--sheet 校務評鑑] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import institutional-evaluation import --file <ImportExcel.xlsx> [--sheet 校務評鑑] [--target json|mssql] [--output <artifact.json>] [--format json]");
             output.WriteLine("       Expected headers: 週期, 起, 迄, 學校代碼, 學校名稱, 項目, 值. This command imports the fixed 114 下半年第三週期 dataset.");
             return 0;
         }
@@ -33,6 +37,11 @@ public static class InstitutionalEvaluationCommand
         }
 
         var values = ParseOptions(args.Skip(2).ToArray());
+        if (values.Keys.FirstOrDefault(option => !SupportedOptions.Contains(option)) is { } unsupportedOption)
+        {
+            error.WriteLine($"Unsupported option: {unsupportedOption}.");
+            return 64;
+        }
         if (!values.TryGetValue("--file", out var filePath) || string.IsNullOrWhiteSpace(filePath))
         {
             error.WriteLine("Missing required option: --file <ImportExcel.xlsx>");
@@ -55,7 +64,7 @@ public static class InstitutionalEvaluationCommand
                 "MissingOutputPath", "--output is required when --target json is used.", null, null)), JsonOptions));
             return 2;
         }
-        if (!TryCreateUniversityResolver(values.GetValueOrDefault("--university-lookup", "legacy"), out var resolver, out var resolverIssue))
+        if (!TryCreateUniversityResolver(out var resolver, out var resolverIssue))
         {
             output.WriteLine(JsonSerializer.Serialize(FailedOutcome(resolverIssue!), JsonOptions));
             return 2;
@@ -137,15 +146,8 @@ public static class InstitutionalEvaluationCommand
         return true;
     }
 
-    private static bool TryCreateUniversityResolver(string? lookupMode, out IInstitutionalEvaluationUniversityKeyResolver resolver, out InstitutionalEvaluationValidationIssue? issue)
+    private static bool TryCreateUniversityResolver(out IInstitutionalEvaluationUniversityKeyResolver resolver, out InstitutionalEvaluationValidationIssue? issue)
     {
-        var mode = lookupMode ?? "legacy";
-        if (!string.Equals(mode, "legacy", StringComparison.OrdinalIgnoreCase) && !string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase))
-        {
-            resolver = default!;
-            issue = new("InvalidUniversityLookupMode", $"Unsupported university lookup mode '{mode}'.", null, null);
-            return false;
-        }
         var connectionString = CliSettings.LoadDefault().GetConnectionString("Opendata");
         if (string.IsNullOrWhiteSpace(connectionString))
         {
@@ -156,8 +158,7 @@ public static class InstitutionalEvaluationCommand
         try
         {
             resolver = new InstitutionalEvaluationUniversityKeyResolver(
-                new DapperUniversityQueryService(new SqlConnectionFactory(connectionString)),
-                string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
+                new DapperUniversityQueryService(new SqlConnectionFactory(connectionString)));
             issue = null;
             return true;
         }

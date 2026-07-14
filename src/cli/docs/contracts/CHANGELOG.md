@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.52.0
+- Version: 1.52.1
 - Status: implemented
-- Last updated: 2026-07-13
+- Last updated: 2026-07-14
 - Changelog:
+  - 1.52.1 / 2026-07-14: Clarified institutional-evaluation university lookup as normalized, exact `UniversityQueryService` resolution and removed the false lookup-strategy option.
   - 1.52.0 / 2026-07-13: Added the implemented institutional-evaluation CLI import contract, narrative binding, legacy parity rules, and acceptance criteria.
   - 1.51.2 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_SITUATION_LOG` as an ERD SSOT entry in the financial situation table document.
   - 1.51.1 / 2026-04-30: Added `ACCOUNTING_FINANCIAL_RATIO` to the ERD-backed accounting MSSQL test database schema list.
@@ -69,12 +70,19 @@ narrative binding documents.
 
 ## evaluation.institutional_evaluation.import
 
+### 0.2.0 - 2026-07-14
+
+Change type: contract correction.
+
+- Replaced the false `legacy|dapper` lookup choice with one `UniversityQueryService` boundary.
+- Bound four-character university-id normalization before an exact parameterized lookup; removed the unsupported active-school claim.
+
 ### 0.1.0 - 2026-07-13
 
 Change type: initial implemented migration contract.
 
 - Added the CLI contract for the higher-education third-cycle institutional-evaluation import.
-- Bound the legacy seven-column source layout, two category rows per university, active-university lookup, `HEDB` data-source invariant, target defaults, and `SEQ_RPT` allocation.
+- Bound the legacy seven-column source layout, two category rows per university, university lookup, `HEDB` data-source invariant, target defaults, and `SEQ_RPT` allocation.
 - Bound JSON no-side-effect acceptance and the 20-row MSSQL parity gate to `narratives/institutional-evaluation.md`.
 
 ## accounting.cli_runtime.environment

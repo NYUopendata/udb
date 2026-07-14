@@ -5,7 +5,7 @@
 1. Required headers map in the declared order and preserve the school code as text.
 2. A row is rejected when cycle values differ from the third-cycle contract.
 3. A row is rejected when category or recognition-result value is outside the declared value set.
-4. A missing or unresolved active university stops before write planning.
+4. A university id is normalized to exactly four characters before `UniversityQueryService` lookup; missing or unresolved schools stop before write planning.
 5. The write plan preserves source order, creates one target row per source row, and applies all audit defaults.
 6. The persistence data model and DataTable match the target DDL in column name, type, order, and nullability intent.
 
@@ -25,7 +25,7 @@
 
 ## Operator verification commands
 
-The JSON dry-run performs an active-university lookup but makes no database writes. Configure a local, untracked `appsettings.local.json` with an `Opendata` connection mapping before running it.
+The JSON dry-run performs a normalized university-id lookup through `UniversityQueryService` but makes no database writes. Configure a local, untracked `appsettings.local.json` with an `Opendata` connection mapping before running it.
 
 ```bash
 dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -- \

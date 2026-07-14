@@ -24,7 +24,13 @@ public static class InstitutionalEvaluationValueParser
             throw Invalid("MissingUniversityId", "University id is required.", rowNumber, InstitutionalEvaluationField.UniversityId);
         }
 
-        return UniversityCode.FromText(normalized);
+        var universityId = UniversityCode.FromText(normalized).Value;
+        if (universityId.Length != 4)
+        {
+            throw Invalid("InvalidUniversityId", "University id must normalize to exactly four characters.", rowNumber, InstitutionalEvaluationField.UniversityId);
+        }
+
+        return universityId;
     }
 
     public static string Required(string? rawValue, int rowNumber, InstitutionalEvaluationField field)

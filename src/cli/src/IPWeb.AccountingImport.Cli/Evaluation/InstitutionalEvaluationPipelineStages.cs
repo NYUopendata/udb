@@ -129,7 +129,7 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
             throw new InstitutionalEvaluationImportException(issues);
         }
 
-        return new InstitutionalEvaluationBusinessRulesResult(rows, universityKeyResolver.Mode);
+        return new InstitutionalEvaluationBusinessRulesResult(rows);
     }
 
     private static InstitutionalEvaluationRawRow ReadRawRow(
@@ -196,7 +196,7 @@ public sealed class InstitutionalEvaluationShapeTargetStage(InstitutionalEvaluat
     : IShapeTargetStage<InstitutionalEvaluationBusinessRulesResult, InstitutionalEvaluationShapedBatch>
 {
     public InstitutionalEvaluationShapedBatch Execute(InstitutionalEvaluationBusinessRulesResult input)
-        => new(new InstitutionalEvaluationBatch(input.Rows), input.UniversityResolutionMode);
+        => new(new InstitutionalEvaluationBatch(input.Rows));
 
     ErrorCollection<InstitutionalEvaluationShapedBatch> IStage<InstitutionalEvaluationBusinessRulesResult, ErrorCollection<InstitutionalEvaluationShapedBatch>>.Execute(InstitutionalEvaluationBusinessRulesResult input)
         => InstitutionalEvaluationSeedStageExecution.Execute(
@@ -214,7 +214,6 @@ public sealed class InstitutionalEvaluationPrepareWriteStage(InstitutionalEvalua
         => new(
             "SIRD_INSTITUTIONAL_EVALUATION",
             input.DryRun,
-            input.ShapedBatch.UniversityResolutionMode,
             input.ShapedBatch.Batch.Rows.Select((row, index) => new InstitutionalEvaluationWritePlanRow(
                 index,
                 $"DRYRUN-INSTITUTIONAL-EVALUATION-{index + 1:000000}",
@@ -293,7 +292,7 @@ public sealed class InstitutionalEvaluationProjectResultStage(InstitutionalEvalu
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-public sealed record InstitutionalEvaluationBusinessRulesResult(IReadOnlyList<InstitutionalEvaluationRow> Rows, string UniversityResolutionMode);
-public sealed record InstitutionalEvaluationShapedBatch(InstitutionalEvaluationBatch Batch, string UniversityResolutionMode);
+public sealed record InstitutionalEvaluationBusinessRulesResult(IReadOnlyList<InstitutionalEvaluationRow> Rows);
+public sealed record InstitutionalEvaluationShapedBatch(InstitutionalEvaluationBatch Batch);
 public sealed record InstitutionalEvaluationPrepareWriteInput(InstitutionalEvaluationShapedBatch ShapedBatch, bool DryRun);
 public sealed record InstitutionalEvaluationProjectResultInput(int SourceRowCount, IReadOnlyList<InstitutionalEvaluationStageTrace> StageTraces, InstitutionalEvaluationCommitResult CommitResult);

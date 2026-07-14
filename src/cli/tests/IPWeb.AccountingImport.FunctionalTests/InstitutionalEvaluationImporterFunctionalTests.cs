@@ -1,4 +1,5 @@
 using IPWeb.AccountingImport.Cli.Evaluation;
+using IPWeb.AccountingImport.Cli.CommandLine;
 using IPWeb.AccountingImport.Contracts.Evaluation;
 
 namespace IPWeb.AccountingImport.FunctionalTests;
@@ -59,9 +60,23 @@ public sealed class InstitutionalEvaluationImporterFunctionalTests
         Assert.Null(outcome.Persistence);
     }
 
+    [Fact]
+    public void Command_rejects_removed_university_lookup_option()
+    {
+        using var output = new StringWriter();
+        using var error = new StringWriter();
+
+        var exitCode = InstitutionalEvaluationCommand.Run(
+            ["institutional-evaluation", "import", "--file", "ignored.xlsx", "--university-lookup", "legacy"],
+            output,
+            error);
+
+        Assert.Equal(64, exitCode);
+        Assert.Contains("Unsupported option: --university-lookup.", error.ToString(), StringComparison.Ordinal);
+    }
+
     private sealed class Resolver(IReadOnlyDictionary<string, string> keys) : IInstitutionalEvaluationUniversityKeyResolver
     {
-        public string Mode => "Test";
         public string Resolve(string universityId, int sourceRowNumber) => keys.GetValueOrDefault(universityId, string.Empty);
     }
 

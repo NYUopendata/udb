@@ -10,7 +10,7 @@ The source is a first-row-header workbook. Each source row carries one category/
 
 ## Pipeline bindings
 
-The pipeline reads the normalized workbook, validates the required header and row invariants, resolves the active university identity, shapes one target row for each source row, prepares a write plan, commits through the selected provider, and projects a structured outcome. A validation failure prevents all later write stages.
+The pipeline reads the normalized workbook, validates the required header and row invariants, normalizes each university code to exactly four characters, resolves the university identity through `UniversityQueryService`, shapes one target row for each source row, prepares a write plan, commits through the selected provider, and projects a structured outcome. A validation failure prevents all later write stages.
 
 ## Persistence bindings
 

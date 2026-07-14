@@ -64,7 +64,6 @@ public sealed record InstitutionalEvaluationBatch(IReadOnlyList<InstitutionalEva
 public sealed record InstitutionalEvaluationWritePlan(
     string TableName,
     bool DryRun,
-    string UniversityResolutionMode,
     IReadOnlyList<InstitutionalEvaluationWritePlanRow> Rows);
 
 [DataContract("evaluation.institutional_evaluation.write_plan_row")]
