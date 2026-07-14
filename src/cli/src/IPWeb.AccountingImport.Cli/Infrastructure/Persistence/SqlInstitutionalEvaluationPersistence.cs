@@ -18,7 +18,7 @@ public sealed class SqlInstitutionalEvaluationPersistence(
         using var context = contextFactory.Create();
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var firstRptSeq = context.Connection.ExecuteScalar<int>(
-            "SELECT ISNULL(MAX(RPT_SEQ), -1) + 1 FROM dbo.SIRD_INSTITUTIONAL_EVALUATION WITH (UPDLOCK, HOLDLOCK)",
+            "SELECT ISNULL(MAX(rpt_seq), -1) + 1 FROM dbo.sird_institutional_evaluation WITH (UPDLOCK, HOLDLOCK)",
             transaction: context.Transaction);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rows = writePlan.Rows.Select((row, index) => new InstitutionalEvaluationDataModel(
