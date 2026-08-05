@@ -31,14 +31,14 @@
 
 
 .btn-bs3 {
-    display: inline-block; /* ���������e�� */
-    font-size: 14px; /* BS3 �w�]�r��j�p */
-    padding: 6px 12px; /* BS3 �w�]����Z */
-    border-radius: 4px; /* BS3 �w�]�ꨤ */
+    display: inline-block; 
+    font-size: 0.875em;
+    padding: 6px 12px; 
+    border-radius: 4px;
     color: #333;
     background-color: #fff;
     border: 1px solid #ccc;
-    width: 80px; /* �۾A�����e�e�� */
+    width: 80px;
 }
 
 .btn-bs3:hover {
@@ -121,7 +121,7 @@ a {
 .card-title {
     margin-top: 0;
     margin-bottom: 0;
-    font-size: 16px;
+    font-size: 1em;
     color: inherit;
 }
 .card-info {
@@ -444,11 +444,11 @@ b, strong {
 }
 
 .card-body .card-title strong {
-    font-size: 30px;
+    font-size: 1.875em;
     font-weight: 700; /* 粗體 */
 }
 
-.fs-3 { font-size: 1.5rem !important; }
+.fs-3 { font-size: 1.5em !important; }
 
 
 /* 導覽列間距調整：縮小 navbar-nav 與 nav-item 的 padding/margin，適用於小螢幕 */

@@ -33,7 +33,7 @@ namespace OpenData
             ///OpenData資訊公開Css樣式
             bundles.Add(new StyleBundle("~/Static/udata/css/OpenDataCss").Include(
                   "~/Static/udata/css/OpenInfoStyle.css",
-                  "~/Static/udata/css/CustomizeBootstrap.css",
+                  "~/Static/public/css/CustomizeBootstrap.css",
                   "~/Static/udata/css/Query.css"
                 ));
             
