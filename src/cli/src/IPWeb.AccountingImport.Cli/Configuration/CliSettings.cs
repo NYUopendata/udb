@@ -70,6 +70,13 @@ public sealed class CliSettings
 
     public string? GetConnectionString(string name)
     {
+        var environmentOverride = Environment.GetEnvironmentVariable(
+            $"IPWEB_ACCOUNTING_IMPORT_{name.ToUpperInvariant()}_CONNECTION_STRING");
+        if (!string.IsNullOrWhiteSpace(environmentOverride))
+        {
+            return environmentOverride.Trim();
+        }
+
         _connectionStrings.TryGetValue(name, out var directValue);
         var directVersion = _connectionStringVersions.GetValueOrDefault(name, int.MinValue);
 
@@ -89,7 +96,10 @@ public sealed class CliSettings
     }
 
     public bool IsTargetAllowed(ReportPersistenceTarget target)
-        => _allowedTargets.Contains(target.ToString().ToLowerInvariant());
+        => IsTargetAllowed(target.ToString());
+
+    public bool IsTargetAllowed(string target)
+        => _allowedTargets.Contains(target.ToLowerInvariant());
 
     private static IEnumerable<string> CandidateDirectories()
         => new[]

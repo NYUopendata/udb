@@ -1,4 +1,5 @@
 using IPWeb.AccountingImport.Cli.Accounting;
+using IPWeb.AccountingImport.Cli.Evaluation;
 using IPWeb.AccountingImport.Cli.Queries;
 
 namespace IPWeb.AccountingImport.UnitTests;
@@ -45,6 +46,29 @@ public sealed class UniversityLookupTests
         Assert.DoesNotContain("UNIVERSITY_STATE", sql, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void Institutional_evaluation_resolver_uses_normalized_university_id_query()
+    {
+        var query = new RecordingUniversityQueryService(new UniversityKeyDto("UNI-KEY-1", "測試大學"));
+        var resolver = new InstitutionalEvaluationUniversityKeyResolver(query);
+
+        var key = resolver.Resolve("0007", sourceRowNumber: 2);
+
+        Assert.Equal("UNI-KEY-1", key);
+        Assert.Equal("0007", query.LastNormalizedUniversityId);
+        Assert.Null(query.LastUniversityId);
+    }
+
+    [Fact]
+    public void Dapper_normalized_university_query_sql_uses_exact_parameterized_id()
+    {
+        var sql = DapperUniversityQueryService.GetUniversityKeyByNormalizedIdSql;
+
+        Assert.Contains("WHERE UNIVERSITY_ID = @UniversityId", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("RIGHT", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("CAST", sql, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static string NormalizeSql(string sql)
         => sql.Replace(" ", string.Empty, StringComparison.Ordinal)
             .Replace("\r", string.Empty, StringComparison.Ordinal)
@@ -54,10 +78,17 @@ public sealed class UniversityLookupTests
     private sealed class RecordingUniversityQueryService(UniversityKeyDto? result) : IUniversityQueryService
     {
         public string? LastUniversityId { get; private set; }
+        public string? LastNormalizedUniversityId { get; private set; }
 
         public UniversityKeyDto? GetUniversityKey(string universityId)
         {
             LastUniversityId = universityId;
+            return result;
+        }
+
+        public UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId)
+        {
+            LastNormalizedUniversityId = universityId;
             return result;
         }
     }
