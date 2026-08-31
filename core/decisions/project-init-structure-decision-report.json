@@ -1,6 +1,6 @@
 {
   "action": "execute",
-  "repo_root": "/home/cys/core/projects/程式碼/udb",
+  "repo_root": ".",
   "dry_run": false,
   "scaffold_summary": {
     "created": [

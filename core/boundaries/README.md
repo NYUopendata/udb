@@ -4,5 +4,4 @@
 
 ## Current Artifacts
 
-- `knowledge-layer-expression-boundaries.md`
-  - 定義 `PRD`、`spec`、`task`、`contract` 在表達形式上的禁止越界規則
+目前尚無已建立並納入版控的正式邊界文件。只有實際存在、完成審查且可供追溯的文件，才能列入本節。

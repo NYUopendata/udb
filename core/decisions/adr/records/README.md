@@ -2,7 +2,7 @@
 
 `core/decisions/adr/records/` 保存每一份 ADR 的正式 markdown 檔案。
 
-每一份 ADR 都必須是單獨檔案，並具備最小核心 metadata。這些 metadata 是 `../index.md` 的唯一事實來源。
+每一份 ADR 都必須是單獨檔案，並具備最小核心 metadata。若後續建立 `../index.md`，其內容必須由各 ADR record 的 metadata 彙整產生；索引不是唯一事實來源，且在尚未產生前可以不存在。
 
 ## Required Minimum Metadata
 

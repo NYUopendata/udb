@@ -4,5 +4,4 @@
 
 ## Current Artifacts
 
-- `knowledge-governance-dual-architect-roles.md`
-  - 記錄 agent-first / spec-first repo 中，technical architect 與 content architect 兩種架構角色同時存在的教訓
+目前尚無已建立並納入版控的正式經驗文件。只有實際存在、完成審查且可供追溯的文件，才能列入本節。
