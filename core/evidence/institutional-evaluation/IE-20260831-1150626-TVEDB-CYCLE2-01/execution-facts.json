@@ -56,7 +56,7 @@
       "view_candidate_sha256": "6b8445ba0ba0a647d1500561cfe08555aa1d66a77e7a177a380ddde3d7be88bf",
       "governed_view_ddl_sha256": "56616102b2251beb298c37f8eb676443a9d34397ee301d93bb2b783087ed129f",
       "production_cli_binary_sha256": "bd5dcf5f69d734bf6b396bb9468587079da7c19db4863c577e3bd60e5909184f",
-      "workflow_sha256": "be7bcacd04f37a4e3ac0d12c7ff19d5f37c9565e6db68222ab3271c163020a8a",
+      "workflow_sha256": "398293deaac05d7bd15be5b8f599d9ed520515d2ea4bcefd098126c4f7e80af9",
       "test_design_sha256": "5e6f66191c4235344edd2c92354a8f6397bd3f7fc047b739c5e65a9ead9d6ea3",
       "lessons_learned_sha256": "815356d9b0fb964694c2c507622f0633eef3138664d5f3563f0161770d6549ae",
       "database_operations_readme_sha256": "1c5ddba691afe4ebd8620943dc9bf1138323fd65e4cb1744afd5aaa2655475ff",

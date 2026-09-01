@@ -75,6 +75,391 @@ G1 只能在可拋棄的 Docker `Test` 資料庫執行 MSSQL 實寫驗收；未�
 G1 只允許異動可拋棄的本機測試容器；G2 至 G5 才涉及正式資料狀態。
 AI／Agent 不得以「前一步通過」推定下一個 gate 已核准。
 
+## 每一步操作工具與語法索引
+
+本節是操作介面索引，不取代後續各步驟的判斷條件。分類方式如下：
+
+- **專案工具**：repo 內受版本控制的 CLI、Python runner、shell script 或 SQL asset；應優先使用。
+- **標準工具**：作業系統或既有 runtime 提供的 `mount.cifs`、`sha256sum`、`dotnet`、`docker`、`sqlcmd`、`jq`、`git`、`gh`。
+- **僅有語法**：目前沒有受治理 wrapper；必須把下列 SQL 或 shell 語法、輸出及人工判斷保存成 evidence。
+- **人工 gate**：不是工具，也不能由前一個成功結果自動推導；以 gate request／authorization evidence 保存核准範圍。
+
+所有 `<...>` 都必須由本次 manifest 或人工核准提供。credential、connection string、token 不得直接填入命令、receipt 或 Git；只能由 repo 外的 credentials file、secret store、未追蹤設定或環境變數注入。
+
+### 前置：修復 OpenInfo 掛載與保存來源
+
+- 工具：標準工具 `mount.cifs`、`findmnt`、`test`、`cp`、`cmp`、`stat`、`sha256sum`。
+- 寫入邊界：只建立掛載點及保存外部來源；不連線資料庫。
+- 本批使用 CIFS 3.1.1；若現有掛載仍可讀，不得為了重掛而先卸載。
+
+```bash
+mkdir -p /home/cys/mnt/openinfo
+findmnt --target /home/cys/mnt/openinfo
+
+# 只有 findmnt／讀取檢查證明掛載失效時，才卸載精確目標後重掛。
+sudo umount /home/cys/mnt/openinfo
+sudo mount -t cifs //140.125.180.162/OpenInfo /home/cys/mnt/openinfo \
+  -o credentials=<repo外credentials檔>,vers=3.1.1,iocharset=utf8,uid="$(id -u)",gid="$(id -g)"
+
+mounted_source='/home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx'
+local_source='external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx'
+
+test -r "$mounted_source"
+mkdir -p 'external/import/校務評鑑/115.08.28提供'
+cp --no-clobber --preserve=timestamps -- "$mounted_source" "$local_source"
+cmp --silent -- "$mounted_source" "$local_source"
+stat -c '%s %n' -- "$local_source"
+sha256sum -- "$local_source"
+```
+
+### 步驟 0／G0：建立 evidence ID、manifest 與來源核准
+
+- 專案工具：`evidence-manifest.template.json`。
+- 標準工具：`mkdir`、`cp`、`git`、`sha256sum`。
+- 人工 gate：G0；必須保存來源 owner 對精確檔名、大小、SHA-256、提供單位／日期的決定。
+
+```bash
+evidence_id='<IE-YYYYMMDD-batch-id>'
+evidence_dir="core/evidence/institutional-evaluation/$evidence_id"
+
+mkdir -p "$evidence_dir"
+cp --no-clobber \
+  core/operations/institutional-evaluation-import/evidence-manifest.template.json \
+  "$evidence_dir/execution-facts.json"
+
+git branch --show-current
+git rev-parse HEAD
+git status --short
+sha256sum -- "$local_source"
+```
+
+沒有自動核准工具。G0 evidence 至少必須具備下列語意欄位；`approved_by` 不得由 Agent 自填推定值：
+
+```json
+{
+  "gate": "G0",
+  "decision_status": "approved-for-preflight",
+  "approved_by": "<資料 owner>",
+  "source_path": "<精確路徑>",
+  "source_sha256": "<64 位 SHA-256>",
+  "database_mutation_authorized": false
+}
+```
+
+### 步驟 1：來源與契約預檢、寬表轉七欄長表
+
+- 專案工具：`prepare_tvedb_cycle2_1150626.py`。
+- 標準工具：Python 3、`openpyxl`、`sha256sum`。
+- 寫入邊界：只新增衍生 Excel 與 transformation receipt；不得覆寫外部原檔。
+
+```bash
+python3 core/operations/institutional-evaluation-import/scripts/prepare_tvedb_cycle2_1150626.py \
+  --source 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx' \
+  --baseline 'external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx' \
+  --output 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
+  --receipt "core/evidence/institutional-evaluation/$evidence_id/transformation-receipt.json" \
+  --force
+
+sha256sum \
+  'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx' \
+  'external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx' \
+  'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx'
+```
+
+### 步驟 2：程式、測試與 build 預檢
+
+- 標準工具：.NET SDK `dotnet`；本 repo 的正式 receipt 可由 `test`／`build` skill 產生。
+- 寫入邊界：只產生 build/test artifact；不寫資料庫。
+
+```bash
+set -o pipefail
+
+dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj \
+  --filter FullyQualifiedName~InstitutionalEvaluation \
+  2>&1 | tee "$evidence_dir/institutional-evaluation-focused-test.log"
+
+dotnet test src/cli/IPWeb.AccountingImport.slnx \
+  2>&1 | tee "$evidence_dir/dotnet-test.log"
+
+dotnet build src/cli/IPWeb.AccountingImport.slnx -c Release --no-restore \
+  2>&1 | tee "$evidence_dir/release-build.log"
+
+python3 -m unittest discover -s src/cli/tests/python -p 'test_*.py' \
+  2>&1 | tee "$evidence_dir/python-test.log"
+```
+
+### 步驟 3：正式資料庫唯讀預檢
+
+- 專案工具：目前沒有涵蓋初始 G2 schema／重覆／View 全項目的單一 wrapper。
+- 標準工具：使用唯讀 credential 的 `sqlcmd` 或 `pymssql` 新連線。
+- 僅有語法：至少執行下列 T-SQL 並將 result sets 保存到 evidence；不得把 credential 寫在命令列。
+
+```sql
+SET NOCOUNT ON;
+
+SELECT ORDINAL_POSITION, COLUMN_NAME, DATA_TYPE,
+       CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'dbo'
+  AND TABLE_NAME = 'SIRD_INSTITUTIONAL_EVALUATION'
+ORDER BY ORDINAL_POSITION;
+
+SELECT
+  OBJECT_ID('dbo.SIRD_INSTITUTIONAL_EVALUATION', 'U') AS main_table_id,
+  OBJECT_ID('dbo.sird_institutional_evaluation_log', 'U') AS log_table_id,
+  OBJECT_ID('dbo.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW', 'V') AS view_id;
+```
+
+序號狀態只能用下列唯讀語法查核；不得呼叫配置序號的程式或執行 `UPDATE`：
+
+```sql
+SELECT ID, NOW_VALUE
+FROM dbo.SYS_SEQ
+WHERE ID = 'SEQ_RPT';
+
+SELECT MAX(rpt_seq) AS max_rpt_seq
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION;
+
+SELECT cycle_seq, cycle_start, cycle_end, data_source, active, COUNT(*) AS rows
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION
+WHERE cycle_seq = 2 AND cycle_start = 113 AND cycle_end = 117 AND data_source = 'TVEDB'
+GROUP BY cycle_seq, cycle_start, cycle_end, data_source, active;
+
+SELECT cycle_seq, cycle_start, cycle_end, data_source,
+       university_key, category, COUNT(*) AS duplicate_rows
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION
+WHERE active = 'Y'
+GROUP BY cycle_seq, cycle_start, cycle_end, data_source, university_key, category
+HAVING COUNT(*) > 1;
+
+SELECT OBJECT_DEFINITION(
+  OBJECT_ID('dbo.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW')
+) AS view_definition;
+```
+
+### 步驟 4：JSON 預寫入
+
+- 專案工具：`IPWeb.AccountingImport.Cli institutional-evaluation import`。
+- 寫入邊界：`--target json` 只輸出 JSON，但會用正式環境的 `UniversityQueryService` 做唯讀查詢。
+
+```bash
+IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT=Production \
+dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -- \
+  institutional-evaluation import \
+  --profile tvedb-cycle2-1150626 \
+  --file 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
+  --sheet 校務評鑑 \
+  --target json \
+  --output "$evidence_dir/json-prewrite.json"
+```
+
+### 步驟 5／G1：Docker Test MSSQL 兩輪實寫驗收
+
+- 專案工具：
+  - `generate_tvedb_cycle2_container_baseline.py`
+  - `docker/accounting-import-mssql/run.sh`、`down.sh`
+  - `IPWeb.AccountingImport.Cli --target mssql`
+  - `verify_institutional_evaluation_mssql_acceptance.py`
+  - `run_tvedb_cycle2_container_replacement_preview.py`
+  - `sql/04-clear-report-tables.sql`、`sql/90-verify.sql`
+- 標準工具：Docker Compose、`docker exec`、容器內 `sqlcmd`。
+- 寫入邊界：只准異動 `accounting-import-mssql/IPWEB_ACCOUNTING_IT` 專用容器與 volume。
+
+```bash
+python3 core/operations/institutional-evaluation-import/scripts/generate_tvedb_cycle2_container_baseline.py \
+  --source "$local_source" \
+  --baseline 'external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx' \
+  --output docker/accounting-import-mssql/.local/generated/05-institutional-evaluation-baseline.sql \
+  --report "$evidence_dir/container-baseline-seed.json" \
+  --force
+
+bash docker/accounting-import-mssql/down.sh -v
+bash docker/accounting-import-mssql/run.sh
+
+docker exec -i accounting-import-mssql /bin/bash -lc \
+  'exec /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -b -v DB_NAME=IPWEB_ACCOUNTING_IT -i /dev/stdin' \
+  < docker/accounting-import-mssql/.local/generated/05-institutional-evaluation-baseline.sql
+
+IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT=Test \
+IPWEB_ACCOUNTING_IMPORT_OPENDATA_CONNECTION_STRING='<由未追蹤設定注入的 Test 連線字串>' \
+dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -- \
+  institutional-evaluation import \
+  --profile tvedb-cycle2-1150626 \
+  --file 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
+  --sheet 校務評鑑 \
+  --target mssql
+
+python3 src/cli/tools/verify_institutional_evaluation_mssql_acceptance.py \
+  --xlsx 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
+  --baseline-xlsx 'external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx' \
+  --expected-xlsx-sha256 f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae \
+  --output "$evidence_dir/container-run-<n>-mssql-verification.json"
+
+python3 core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_container_replacement_preview.py \
+  --procedure core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql \
+  --receipt "$evidence_dir/container-run-<n>-replacement-rollback.json" \
+  --raw-output "$evidence_dir/container-run-<n>-replacement-rollback.txt" \
+  --run-label "run-<n>"
+```
+
+`<n>` 必須依序為 1、2；兩輪之間使用 `04-clear-report-tables.sql` 清到主表 0、log 0、sequence 0。第二輪與 `90-verify.sql` 通過後才執行：
+
+```bash
+bash docker/accounting-import-mssql/down.sh -v
+```
+
+G1 是人工 gate；工具只產生 receipt，不會自動授權 G2。
+
+### 步驟 6／G2：正式候選寫入
+
+- 專案工具：`IPWeb.AccountingImport.Cli --target mssql`。
+- 人工 gate：G2 gate request 必須精確核准 profile、來源 SHA-256、資料庫 identity、預期 100 筆及 `ACTIVE=N`。
+- 寫入邊界：只新增候選列；不啟用、不停用舊列、不部署 View／SP、不做 Backfill。
+
+```bash
+IPWEB_ACCOUNTING_IMPORT_ENVIRONMENT=Production \
+dotnet run --project src/cli/src/IPWeb.AccountingImport.Cli -c Release --no-build -- \
+  institutional-evaluation import \
+  --profile tvedb-cycle2-1150626 \
+  --file 'external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx' \
+  --sheet 校務評鑑 \
+  --target mssql
+```
+
+### 步驟 7：G2 提交後獨立新連線驗證
+
+- 專案工具：目前沒有獨立的 G2 production verifier wrapper。
+- 標準工具：另一個 process 的 `sqlcmd` 或 `pymssql` 唯讀新連線。
+- 僅有語法：以 G2 receipt 的 `RPT_SEQ` 範圍代入，保存 result set；不得沿用 CLI 寫入連線。
+
+```sql
+SELECT @@TRANCOUNT AS transaction_count;
+
+SELECT active, COUNT(*) AS rows, MIN(rpt_seq) AS min_rpt_seq, MAX(rpt_seq) AS max_rpt_seq
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION
+WHERE rpt_seq BETWEEN <first_rpt_seq> AND <last_rpt_seq>
+GROUP BY active;
+
+SELECT category, value, COUNT(*) AS rows
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION
+WHERE rpt_seq BETWEEN <first_rpt_seq> AND <last_rpt_seq>
+GROUP BY category, value
+ORDER BY category, value;
+
+SELECT rpt_seq,
+       CONVERT(nvarchar(100), name) AS name_as_nvarchar,
+       CONVERT(varbinary(200), name) AS name_as_cp950_bytes
+FROM dbo.SIRD_INSTITUTIONAL_EVALUATION
+WHERE rpt_seq BETWEEN <first_rpt_seq> AND <last_rpt_seq>
+ORDER BY rpt_seq;
+
+SELECT COUNT(*) AS live_view_rows
+FROM dbo.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW;
+```
+
+### 步驟 8／G3＋G4：替換預演、正式切換與提交後驗證
+
+- 專案工具：`run_tvedb_cycle2_production_replacement.py`。
+- SQL asset：`20260831_sird_institutional_evaluation_replace_active_batch.sql`。
+- 人工 gate：preview 與正式 commit 是兩次不同核准；`commit` 只接受 `approved-for-execution`、PatchId 相符且 authorization phrase 為「正式切換」的 request。
+- 寫入邊界：`preflight`、`verify` 唯讀；`commit` 在單一明示交易持久化 SP、100 筆 `N→Y`、100 筆 `Y→N` 與 200 筆 audit。
+
+```bash
+python3 core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py \
+  --mode preflight
+
+# 僅在取得精確的「正式切換」核准後：
+python3 core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py \
+  --mode commit
+
+# 必須由另一個 process 開新連線：
+python3 core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py \
+  --mode verify
+```
+
+### 步驟 9：重覆資料、修正與 View
+
+- 專案工具：受治理 View DDL `20260831_opendata_moe_institutional_evaluation_tvedb_cycle2_report_view_active_filter.sql`。
+- 專案工具現況：沒有獨立 View deployment wrapper；本批以 `pymssql` autocommit connection 搭配明示 SQL transaction 執行。
+- 人工 gate：View DDL 授權獨立於 G2；部署前先 rollback preview，輸出不變後才可另行 commit。
+- 僅有語法：
+
+```python
+connection.autocommit(True)
+cursor.execute("SET XACT_ABORT ON; BEGIN TRANSACTION;")
+cursor.execute("SELECT @@TRANCOUNT")
+assert cursor.fetchone()[0] == 1
+cursor.execute(governed_view_ddl_without_sqlcmd_go)
+# 在同一交易核對 73 列及 semantic hash；任何差異都先 ROLLBACK。
+cursor.execute("ROLLBACK TRANSACTION")
+```
+
+正式部署重開新連線並重做相同 precheck；只把最後一行改成 `COMMIT TRANSACTION`。提交後再開第三個新連線查 `@@TRANCOUNT=0`、definition hash、73 列與 semantic hash。不得使用 autocommit 關閉的 driver 連線再手動 `BEGIN`。
+
+### 步驟 10／G5：歷史 audit Backfill
+
+- 專案工具：`20260714_sird_institutional_evaluation_deactivation_audit_backfill.sql`。
+- 人工 gate：G5；本次 TVEDB 第二週期不需要 Backfill，因正式替換已同步建立 200 筆 audit。
+- 語法：首次只能執行檔案內預設的 `ROLLBACK TRANSACTION`；確認 result sets 後另行核准，才建立一份明示 `COMMIT` 的受治理執行版本。
+
+```bash
+sqlcmd -S <server> -d <database> <repo外安全驗證參數> -b \
+  -v PatchId='<唯一PatchId>' \
+  -i core/operations/database/institutional-evaluation/20260714_sird_institutional_evaluation_deactivation_audit_backfill.sql
+```
+
+### 步驟 11／G6：證據完整性審查與封存
+
+- 自動工具：目前沒有可自動核准 G6 的工具；`aagp-audit governance status` 在本 repo 的已知限制另見本批 evidence。
+- 標準工具：`jq`、`sha256sum`、`git diff --check`、Markdown link checker（若環境有安裝）。
+- 人工 gate：reviewer 必須核對來源、授權、receipts、限制與外部檔案保存決策，才能將 status 由 `in-progress` 改成 `complete`。
+
+```bash
+find "$evidence_dir" -type f -name '*.json' -print0 \
+  | xargs -0 -n1 jq -e . >/dev/null
+
+sha256sum -- "$local_source"
+git diff --check
+git status --short
+```
+
+G6 沒有「成功命令」可以取代人工審查；若 evidence 有缺漏，只能維持 `in-progress` 或標示 reconstructed 狀態。
+
+### 版本控制與 PR 交付（不屬資料庫 gate）
+
+- 專案／Agent 工具：若環境已安裝 `coding` skill，使用 `coding commit collect/plan/stage/batch-commit` 與 `coding pr collect/validate-draft/submit-github`。
+- 標準工具 fallback：`git`、GitHub CLI `gh`。
+- 權限邊界：commit／push／PR 必須由使用者明確要求；dirty worktree 使用 temporary `GIT_INDEX_FILE`，不得納入無關路徑。
+
+```bash
+git fetch -p origin
+git switch -c <branch>
+
+python3 <coding.py> commit collect --repo "$PWD"
+python3 <coding.py> commit plan --repo "$PWD" --input <collect-facts.json>
+python3 <coding.py> commit batch-commit --repo "$PWD" --input <batch-workflow.json> --dry-run
+GIT_INDEX_FILE=<temporary-index> \
+  python3 <coding.py> commit batch-commit --repo "$PWD" --input <batch-workflow.json> --auto-stage
+
+git diff --check origin/master...HEAD
+git push -u origin <branch>
+
+python3 <coding.py> pr collect --repo "$PWD" --base master --change-scope committed-only
+python3 <coding.py> pr validate-draft --repo "$PWD" --base master \
+  --title-file <title.txt> --body-file <body.md> --mode strict
+python3 <coding.py> pr submit-github --repo "$PWD" --base master \
+  --title-file <title.txt> --body-file <body.md> --mode strict
+```
+
+沒有 `coding` skill 時的最小 fallback 語法如下；仍須自行完成 scoped staging、測試、PR template 與 secret 檢查：
+
+```bash
+git add -- <本批精確路徑>
+git commit -m '<type: zh-TW subject>'
+git push -u origin <branch>
+gh pr create --base master --head <branch> --title '<已驗證標題>' --body-file <body.md>
+```
+
 ## Workflow
 
 ### 0. 建立作業識別與證據目錄
