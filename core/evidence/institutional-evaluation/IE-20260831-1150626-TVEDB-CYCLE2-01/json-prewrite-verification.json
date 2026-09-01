@@ -1,0 +1,89 @@
+{
+  "schema_version": "udb.institutional-evaluation.json-prewrite-verification.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-08-31T12:27:52+08:00",
+  "verified_at": "2026-08-31T12:27:52+08:00",
+  "environment": "Production",
+  "command": {
+    "target": "json",
+    "profile": "tvedb-cycle2-1150626",
+    "sheet": "校務評鑑",
+    "input": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "output": "core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/json-prewrite.json",
+    "exit_code": 0,
+    "success": true,
+    "issues": [],
+    "stage_order": [
+      "ReadSource",
+      "Validate",
+      "ApplyBusinessRules",
+      "ShapeTarget",
+      "PrepareWrite",
+      "Commit",
+      "ProjectResult"
+    ]
+  },
+  "input": {
+    "size_bytes": 9217,
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae",
+    "deterministic_rerun_byte_parity": true
+  },
+  "artifact": {
+    "size_bytes": 60680,
+    "sha256": "048691c8823d8dc59f216067e9635ce2c894c34ff1cbf8f4472f7bb0303b94b5",
+    "schema": "ipweb.evaluation.institutional-evaluation.persistence-artifact.v1",
+    "source_rows": 100,
+    "prepared_rows": 100,
+    "committed_plan_rows": 100,
+    "provider": "json",
+    "has_database_side_effects": false,
+    "ordered_values_equal_input": true,
+    "unique_university_keys": 20,
+    "each_key_has_five_categories": true,
+    "rpt_seq_range": [0, 99],
+    "rpt_seq_contiguous": true,
+    "temporary_keys_unique": true,
+    "cycle": { "sequence": 2, "start": 113, "end": 117 },
+    "data_source_counts": { "TVEDB": 100 },
+    "active_counts": { "N": 100 },
+    "have_data_counts": { "Y": 100 },
+    "evaluation_value_counts": { "通過": 69, "有條件通過": 11 },
+    "note_value_counts": { "-": 20 }
+  },
+  "database_side_effect_probe": {
+    "mode": "select-only tight before-and-after identical JSON rerun",
+    "before": {
+      "sequence_now_value": 321699462,
+      "max_rpt_seq": 3886,
+      "log_total_rows": 20,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 0
+    },
+    "after": {
+      "sequence_now_value": 321699462,
+      "max_rpt_seq": 3886,
+      "log_total_rows": 20,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 0
+    },
+    "target_main_table_changed": false,
+    "target_log_changed": false,
+    "sequence_changed_during_tight_probe": false
+  },
+  "concurrency_observation": {
+    "preflight_sequence_now_value": 321699457,
+    "first_post_prewrite_observation": 321699458,
+    "earlier_tight_probe_value": 321699459,
+    "final_tight_probe_value": 321699462,
+    "interpretation": "SEQ_RPT is shared and advanced between non-adjacent observations, but stayed unchanged across the tightly bounded JSON rerun while the target main-table maximum and log count also stayed unchanged. The drift is not attributed to this JSON provider."
+  },
+  "failed_read_only_attempts": [
+    {
+      "operation": "post-prewrite aggregate query",
+      "error": "Invalid column name seq_id",
+      "correction": "used the ERD-backed SYS_SEQ.ID column",
+      "database_side_effects": false
+    }
+  ],
+  "decision": "pass-for-G1-review-only"
+}

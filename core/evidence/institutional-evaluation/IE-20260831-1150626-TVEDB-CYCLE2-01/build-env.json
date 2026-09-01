@@ -1,0 +1,31 @@
+{
+  "disk": {
+    "available_bytes": 199802122240,
+    "total_bytes": 368766496768,
+    "free_percent": 54,
+    "threshold_percent": 10,
+    "ready": true
+  },
+  "network": {
+    "ready": true,
+    "probes": [
+      {
+        "id": "nuget",
+        "host": "api.nuget.org",
+        "port": 443,
+        "status": "ok",
+        "error": null
+      }
+    ]
+  },
+  "services": {
+    "gate_status": "not_applicable",
+    "probes": []
+  },
+  "toolchain": {
+    "ready": true,
+    "dotnet_path": "/usr/bin/dotnet",
+    "dotnet_version": "10.0.203"
+  },
+  "env_ready": true
+}

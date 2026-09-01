@@ -1,0 +1,79 @@
+{
+  "schema_version": "udb.institutional-evaluation.gate-request.v2",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "gate": "G2",
+  "decision_status": "approved-and-executed-pass",
+  "approved_by": "requesting-user",
+  "approved_at": "2026-08-31",
+  "execution_status": "committed-and-new-connection-verified",
+  "initial_pre_execution_receipt": "g2-pre-execution-read-only.json",
+  "initial_blocker": "The live cycle-2 View would expand from 73 to 93 rows immediately after inserting 100 ACTIVE=N candidates because it grouped by ACTIVE without filtering ACTIVE='Y'.",
+  "blocker_resolution": {
+    "authorization": "requesting-user separately approved the production View safety fix and successful-follow-up G2",
+    "rollback_preview": "production-view-rollback-preview.json",
+    "deployment": "production-view-deployment.json",
+    "post_view_pre_execution_receipt": "g2-pre-execution-after-view.json"
+  },
+  "execution_receipt": "production-g2-mssql-receipt.json",
+  "post_execution_new_connection_receipt": "production-g2-new-connection-verification.json",
+  "requested_action": "Run the institutional-evaluation CLI with --target mssql against db-100/HEIP_114_PRODUCTION.",
+  "prerequisite": {
+    "gate": "G1",
+    "status": "passed",
+    "receipt": "container-g1-acceptance.json"
+  },
+  "scope": {
+    "profile": "tvedb-cycle2-1150626",
+    "input_path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "input_sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae",
+    "target_database": "db-100/HEIP_114_PRODUCTION",
+    "target_table": "dbo.SIRD_INSTITUTIONAL_EVALUATION",
+    "expected_insert_rows": 100,
+    "inserted_active": "N",
+    "transaction": "single CLI transaction",
+    "rpt_seq": "re-read and allocate from the locked current maximum at execution time"
+  },
+  "explicitly_excluded": [
+    "activate new rows",
+    "deactivate old rows",
+    "deploy or modify a View",
+    "deploy or execute the replacement stored procedure in production",
+    "audit Backfill",
+    "commit or push repository changes"
+  ],
+  "separate_view_authorization_note": "The View DDL remained excluded from G2 itself and was performed under the user's later explicit, independent View-safety authorization.",
+  "minimum_evidence": {
+    "source_and_transformation": "transformation-receipt.json",
+    "json_prewrite": "json-prewrite-verification.json",
+    "docker_mssql_acceptance": "container-g1-acceptance.json",
+    "production_read_only_preflight": "db-preflight.json",
+    "production_schema_addendum": "production-read-only-schema-addendum.json",
+    "tests": "g1-container-test-receipt.json",
+    "build": "g1-container-build-receipt.json"
+  },
+  "pre_execution_rechecks": [
+    "input SHA-256 still matches",
+    "database identity still equals db-100/HEIP_114_PRODUCTION",
+    "schema fingerprint and database collation still match",
+    "the 100 business keys still each have exactly one active old row and no pending new duplicate batch",
+    "current MAX(RPT_SEQ) and SEQ_RPT are freshly observed before the CLI transaction"
+  ],
+  "post_execution_required": [
+    "open a new database connection",
+    "verify exactly 100 newly inserted ACTIVE=N rows and their contiguous RPT_SEQ range",
+    "verify source-to-database ordered values and 20 unique university keys",
+    "verify existing 365 ACTIVE=Y cycle rows and log rows are unchanged",
+    "save the MSSQL receipt and new-connection verification before requesting G3 or G4"
+  ],
+  "execution_result": {
+    "inserted_rows": 100,
+    "inserted_active": "N",
+    "rpt_seq_start": 3887,
+    "rpt_seq_end": 3986,
+    "existing_active_rows_unchanged": 365,
+    "log_rows_unchanged": 20,
+    "live_view_rows": 73,
+    "activation_performed": false,
+    "deactivation_performed": false
+  }
+}

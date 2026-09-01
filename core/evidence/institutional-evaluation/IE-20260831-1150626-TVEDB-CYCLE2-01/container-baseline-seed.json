@@ -1,0 +1,53 @@
+{
+  "schema": "udb.institutional-evaluation.container-baseline.v1",
+  "profile": "tvedb-cycle2-1150626",
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx",
+    "sha256": "16edcf1b48afad0066c2a78738fb14d89bce0603e560d6bd3bfd1b3e85ab4fc1"
+  },
+  "baseline": {
+    "path": "external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx",
+    "sha256": "1b1a2418cc77ee0fe534371669a48b21d34eee19301836c5631707fc871b6220"
+  },
+  "output": {
+    "path": "docker/accounting-import-mssql/.local/generated/05-institutional-evaluation-baseline.sql",
+    "sha256": "0d00317471394fd6154a3b58e7fcfb7fc33e108b3c9b43ee32b90a26dbfe2a54"
+  },
+  "database_seed": {
+    "universities": 73,
+    "main_rows": 365,
+    "active_rows": 365,
+    "inactive_rows": 0,
+    "log_rows": 0,
+    "rpt_seq_start": 0,
+    "rpt_seq_end": 364,
+    "seq_rpt_now_value": 0,
+    "name_normalization": "Unicode NFKC, verified equal to the 73 current production evaluation-name groups"
+  },
+  "replacement_scope": {
+    "changed_universities": 20,
+    "changed_business_keys": 100,
+    "university_ids": [
+      "0022",
+      "0033",
+      "0053",
+      "0221",
+      "0222",
+      "1025",
+      "1030",
+      "1031",
+      "1032",
+      "1036",
+      "1037",
+      "1038",
+      "1055",
+      "1060",
+      "1072",
+      "1075",
+      "1282",
+      "1283",
+      "1284",
+      "1285"
+    ]
+  }
+}

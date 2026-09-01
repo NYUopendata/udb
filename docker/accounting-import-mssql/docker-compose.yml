@@ -30,6 +30,7 @@ services:
       SCHEMA_ROOT: docker/accounting-import-mssql/sql
       QUERYSERVICE_SCHEMA_PATH: docker/accounting-import-mssql/.local/generated/01-queryservice-schema.sql
       ACCOUNTING_SCHEMA_PATH: docker/accounting-import-mssql/.local/generated/02-accounting-schema.sql
+      INSTITUTIONAL_EVALUATION_SCHEMA_PATH: docker/accounting-import-mssql/.local/generated/02-institutional-evaluation-schema.sql
       UNIVERSITY_SEED_PATH: docker/accounting-import-mssql/.local/generated/03-seed-universities.sql
     volumes:
       - ../../:/workspace

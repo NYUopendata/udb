@@ -1,0 +1,114 @@
+{
+  "after_rollback_new_connection": {
+    "contains_active_y_filter": false,
+    "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "before": {
+    "contains_active_y_filter": false,
+    "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "credential_recorded": false,
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "database": "HEIP_114_PRODUCTION",
+    "product_version": "15.0.4455.2",
+    "server": "db-100"
+  },
+  "ddl": {
+    "only_intended_semantic_change": "filter IE.active='Y'",
+    "path": "core/operations/database/institutional-evaluation/20260831_opendata_moe_institutional_evaluation_tvedb_cycle2_report_view_active_filter.sql",
+    "sha256": "56616102b2251beb298c37f8eb676443a9d34397ee301d93bb2b783087ed129f"
+  },
+  "during_preview": {
+    "contains_active_y_filter": true,
+    "definition_sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-08-31T17:08:05+08:00",
+  "production_data_row_mutations": 0,
+  "schema_version": "udb.institutional-evaluation.production-view-rollback-preview.v1",
+  "success": true,
+  "transaction_outcome": "rollback"
+}

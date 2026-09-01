@@ -1,0 +1,68 @@
+{
+  "schema": "udb.institutional-evaluation.container-replacement-rollback.v1",
+  "success": true,
+  "run_label": "run-1",
+  "environment": "Test",
+  "container": "accounting-import-mssql",
+  "database": "IPWEB_ACCOUNTING_IT",
+  "procedure": {
+    "path": "core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql",
+    "sha256": "ec933065713ba00bb57751b3482f88c301541ce3a2c2bee63a11e683ef835d9d",
+    "deployed_to_container_only": true
+  },
+  "transaction": "explicit BEGIN TRANSACTION and ROLLBACK TRANSACTION",
+  "before": {
+    "total": 465,
+    "active": 365,
+    "inactive": 100,
+    "new_active": 0,
+    "new_inactive": 100,
+    "old_active": 365,
+    "old_inactive": 0,
+    "log": 0,
+    "version_sum": 465,
+    "serial_sum": 465
+  },
+  "inside_transaction": {
+    "total": 465,
+    "active": 365,
+    "inactive": 100,
+    "new_active": 100,
+    "new_inactive": 0,
+    "old_active": 265,
+    "old_inactive": 100,
+    "log": 200,
+    "version_sum": 665,
+    "serial_sum": 665
+  },
+  "after_rollback": {
+    "total": 465,
+    "active": 365,
+    "inactive": 100,
+    "new_active": 0,
+    "new_inactive": 100,
+    "old_active": 365,
+    "old_inactive": 0,
+    "log": 0,
+    "version_sum": 465,
+    "serial_sum": 465
+  },
+  "expected_inside_transaction": {
+    "total": 465,
+    "active": 365,
+    "inactive": 100,
+    "new_active": 100,
+    "new_inactive": 0,
+    "old_active": 265,
+    "old_inactive": 100,
+    "log": 200,
+    "version_sum": 665,
+    "serial_sum": 665
+  },
+  "state_after_rollback_equals_before": true,
+  "raw_output": {
+    "path": "core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/container-run-1-replacement-rollback.txt",
+    "size_bytes": 72700,
+    "sha256": "f9145c82127cf1bb5bb501e9eb8ce8391340a67a4450ff8401e234a042211b70"
+  }
+}

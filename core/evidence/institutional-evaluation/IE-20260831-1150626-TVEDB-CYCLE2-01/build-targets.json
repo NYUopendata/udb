@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "default_target": "institutional-evaluation-cli",
+  "env": {
+    "disk_min_free_percent": 10,
+    "network_probes": [],
+    "service_probes": []
+  },
+  "targets": [
+    {
+      "id": "institutional-evaluation-cli",
+      "name": "IPWeb.AccountingImport.Cli",
+      "project": "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+      "solution": "src/cli/IPWeb.AccountingImport.slnx",
+      "default_configuration": "Release",
+      "service_probes": []
+    }
+  ]
+}

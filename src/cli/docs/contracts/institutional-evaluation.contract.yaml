@@ -4,9 +4,45 @@ kind: cli_import_contract
 display_key: institutional_evaluation_import
 metadata:
   created_date: "2026-07-13"
-  version: "0.2.0"
-  status: draft
+  version: "0.7.0"
+  status: implemented
   changelog_ref: CHANGELOG.md#evaluationinstitutional_evaluationimport
+  changelog:
+    - version: "0.7.0"
+      date: "2026-09-01"
+      category: minor
+      change_set: production_replacement_rollback_preview_and_definition_canonicalization
+      binding_ref: narratives/institutional-evaluation.md#版本-070
+    - version: "0.6.0"
+      date: "2026-08-31"
+      category: minor
+      change_set: production_view_transaction_and_codepage_verification
+      binding_ref: narratives/institutional-evaluation.md#版本-060
+    - version: "0.5.0"
+      date: "2026-08-31"
+      category: minor
+      change_set: production_candidate_view_isolation_precondition
+      binding_ref: narratives/institutional-evaluation.md#版本-050
+    - version: "0.4.0"
+      date: "2026-08-31"
+      category: minor
+      change_set: docker_mssql_acceptance_before_production_gate
+      binding_ref: narratives/institutional-evaluation.md#版本-040
+    - version: "0.3.0"
+      date: "2026-08-31"
+      category: minor
+      change_set: tvedb_cycle2_1150626_profile_added
+      binding_ref: narratives/institutional-evaluation.md#版本-030
+    - version: "0.2.0"
+      date: "2026-07-14"
+      category: patch
+      change_set: normalized_university_lookup
+      binding_ref: narratives/institutional-evaluation.md#版本-020
+    - version: "0.1.0"
+      date: "2026-07-13"
+      category: initial
+      change_set: initial_institutional_evaluation_import_contract
+      binding_ref: narratives/institutional-evaluation.md#版本-010
 bindings:
   narrative_ref: narratives/institutional-evaluation.md
 context:
@@ -22,6 +58,12 @@ command:
   options:
     file: { token: --file, required: true, value_type: path }
     sheet: { token: --sheet, required: false, value_type: worksheet_name, default: first worksheet }
+    profile:
+      token: --profile
+      required: false
+      value_type: enum
+      allowed_values: [hedb-cycle3-114h2, tvedb-cycle2-1150626]
+      default: hedb-cycle3-114h2
     format: { token: --format, required: false, value_type: enum, allowed_values: [json], default: json }
     target: { token: --target, required: false, value_type: enum, allowed_values: [json, mssql], default: json }
     output: { token: --output, required_when: { target: json }, value_type: path }
@@ -30,11 +72,43 @@ source:
   layout:
     header_row: first_row
     required_headers: [週期, 起, 迄, 學校代碼, 學校名稱, 項目, 值]
-  expected_batch:
-    source_rows: 20
-    schools: 10
-    categories_per_school: [評鑑認可結果, 備註]
-  fixed_cycle: { sequence: 3, start: 112, end: 114 }
+  profiles:
+    hedb-cycle3-114h2:
+      purpose: preserve_2026_07_legacy_equivalent_batch
+      expected_batch:
+        source_rows: 20
+        schools: 10
+        categories_per_school: [評鑑認可結果, 備註]
+      fixed_cycle: { sequence: 3, start: 112, end: 114 }
+      data_source: HEDB
+      category_values:
+        評鑑認可結果: [通過-效期六年, 通過-效期三年]
+        備註: free_trimmed_text
+    tvedb-cycle2-1150626:
+      purpose: replace_only_changed_business_keys_from_1150626_source
+      evidence_id: IE-20260831-1150626-TVEDB-CYCLE2-01
+      expected_batch:
+        source_rows: 100
+        schools: 20
+        categories_per_school:
+          - 校務治理與發展策略
+          - 教師教學品質之確保與支援
+          - 學生學習品質之確保與成效提升
+          - 自我改善與精進
+          - 備註
+      fixed_cycle: { sequence: 2, start: 113, end: 117 }
+      data_source: TVEDB
+      category_values:
+        evaluation_categories: [通過, 有條件通過]
+        備註: ["-"]
+      expected_value_counts:
+        通過: 69
+        有條件通過: 11
+        備註值為連字號: 20
+      transformation:
+        selected_source_rows: only_business_keys_different_from_current_active_snapshot
+        wide_to_long: source_school_order_then_declared_category_order
+        blank_note_normalization: "-"
 pipeline:
   stage_order: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
   rules:
@@ -42,10 +116,9 @@ pipeline:
       source: 學校查詢服務
       normalization: 去除來源文字前後空白；數字型值左補零至四碼；查詢前必須為四碼
       not_found: 驗證失敗
-    data_source:
-      expected: HEDB
-    categories: [評鑑認可結果, 備註]
-    evaluation_results: [通過-效期六年, 通過-效期三年]
+      current_row_predicate: UNIVERSITY_ID 精確相等且 ACTIVE=Y 且 IS_OLD 不為 Y
+      cardinality: 必須恰為一筆；零筆或多筆均不得建立寫入計畫
+    profile_dispatch: 週期、資料來源、筆數、學校數、分類集合與允許值均由明示 profile 決定
 persistence:
   table: SIRD_INSTITUTIONAL_EVALUATION
   sequence:
@@ -62,17 +135,140 @@ persistence:
     continuity: 必要
 acceptance:
   json:
-    expected_rows: 20
     database_side_effects: false
+    profiles:
+      hedb-cycle3-114h2: { expected_rows: 20 }
+      tvedb-cycle2-1150626:
+        expected_rows: 100
+        required_values: { data_source: TVEDB, active: N }
+        replacement_scope: exactly_20_changed_schools_x_5_categories
   mssql:
-    expected_rows: 20
-    outcome_counts:
-      通過-效期六年: 9
-      通過-效期三年: 1
-      備註: 10
-    required_values:
-      data_source: HEDB
-      active: N
+    container_acceptance:
+      gate: G1
+      environment: Test
+      database_identity: docker:accounting-import-mssql/IPWEB_ACCOUNTING_IT
+      isolation: disposable_local_container_only
+      command_target: mssql
+      initial_snapshot:
+        active_rows: 365
+        universities: 73
+        categories_per_university: 5
+        cycle: { sequence: 2, start: 113, end: 117 }
+        data_source: TVEDB
+        name_normalization: Unicode_NFKC_verified_against_73_current_production_name_groups
+      import_expectation:
+        inserted_rows: 100
+        inserted_active: N
+        inserted_universities: 20
+        categories_per_university: 5
+        rpt_seq: contiguous_after_seeded_max
+        source_to_database_ordered_values: exact
+        non_target_rows_unchanged: true
+      replacement_preview:
+        transaction_outcome: rollback
+        changed_new_rows: 100
+        changed_old_rows: 100
+        audit_preimages_inside_transaction: 200
+        state_after_rollback_equals_pre_preview: true
+      cleanup:
+        target_and_log_rows: 0
+        sequence_now_value: 0
+        second_run_required: true
+        second_run_equal_business_result: true
+    production_import:
+      requires_explicit_gate: G2
+      initial_state: active_N
+      preconditions:
+        source_hash_reverified: true
+        database_identity_reverified: true
+        duplicate_candidate_rows: 0
+        live_view_candidate_isolation:
+          required: true
+          rule: inserting_active_N_candidates_must_not_change_live_view_output
+          on_failure: stop_before_write_and_request_independent_view_ddl_decision
+        governed_view_safety_deployment:
+          required_when_live_view_isolation_fails: true
+          independent_authorization: required
+          ddl_path: core/operations/database/institutional-evaluation/20260831_opendata_moe_institutional_evaluation_tvedb_cycle2_report_view_active_filter.sql
+          rollback_preview_before_commit: required
+          transaction_count_before_commit: 1
+          transaction_count_after_commit_and_on_new_connection: 0
+          current_output_semantic_parity: required
+      profiles:
+        hedb-cycle3-114h2:
+          expected_rows: 20
+          outcome_counts:
+            通過-效期六年: 9
+            通過-效期三年: 1
+            備註: 10
+          required_values: { data_source: HEDB, active: N }
+        tvedb-cycle2-1150626:
+          expected_rows: 100
+          outcome_counts:
+            通過: 69
+            有條件通過: 11
+            備註: 20
+          required_values: { data_source: TVEDB, active: N }
+          activation_and_replacement: separate_explicitly_approved_atomic_operation
+      post_commit_new_connection:
+        required: true
+        source_to_database_ordered_values: exact
+        rpt_seq_contiguous: true
+        active_rows_unchanged: true
+        log_rows_unchanged: true
+        live_view_output_unchanged: true
+        varchar_text_verification:
+          direct_client_decode_is_sufficient: false
+          server_side_nvarchar_conversion: required
+          raw_bytes_match_source_using_database_collation_code_page: required
+    production_replacement:
+      gates: [G3, G4]
+      independent_commit_authorization: required_after_successful_preview
+      procedure_asset: core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql
+      operation_runner:
+        path: core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py
+        modes: [preflight, commit, verify]
+        connection_secret_recording: prohibited
+        commit_requires_matching_approved_gate_request: true
+      preconditions:
+        candidate_rows: { count: 100, active: N, rpt_seq_start: 3887, rpt_seq_end: 3986 }
+        paired_old_rows: { count: 100, active: Y, business_key_match: exact }
+        paired_values_different: 100
+        live_view_active_filter_present: true
+        shared_sequence_role: informational_only_because_no_key_is_allocated
+      rollback_preview:
+        production_required_before_commit: true
+        ddl_and_execution_in_same_explicit_transaction: true
+        transaction_outcome: rollback
+        changed_new_rows: 100
+        changed_old_rows: 100
+        audit_preimages_inside_transaction: 200
+        live_view_rows_inside_transaction: 73
+        changed_target_view_schools_matching_source: 20
+        unchanged_non_target_view_schools: 53
+        state_after_rollback_equals_before: true
+        new_connection_state_equals_before: true
+        procedure_persisted_after_rollback: false
+      procedure_definition_verification:
+        raw_hashes_preserved: true
+        canonical_comparison_required: true
+        allowed_server_normalization: CREATE_OR_ALTER_PROCEDURE_header_to_CREATE_PROCEDURE_header_only
+        any_other_difference: reject
+      formal_commit:
+        requires_fresh_read_only_preflight: true
+        transaction_count_before_commit: 1
+        rollback_on_any_mismatch: true
+        changed_new_rows: 100
+        changed_old_rows: 100
+        audit_preimages_added: 200
+        cycle_active_rows_after_commit: 365
+        cycle_inactive_rows_after_commit: 100
+        live_view_rows_after_commit: 73
+        commit_receipt_after_commit_acknowledgement: pending_verification
+        post_commit_verification_states: [pending, verified, failed]
+        failed_post_commit_verification_preserves_transaction_outcome: commit
+        post_commit_new_connection_verification: required
+        independent_process_verification_against_pending_failed_or_verified_commit_receipt: required
 references:
   - id: legacy_import_trace
     description: 既有 ImportExcel 功能追溯來源
@@ -85,7 +281,29 @@ references:
     path: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_institutional_evaluation.md
   - id: source_workbook
     description: 20 筆來源活頁簿的受控位置、版本與雜湊
+    path: external/import/高教_114年度下半年第三週期大學校院校務評鑑認可結果_ImportExcel.xlsx
+    sha256_observed_on_2026_08_31: a7b3e34481a470374a85173d6dca8bbdecf9f32b1c44bf7ac7e47b69ef4260af
+    tracking_state: untracked
     status: 尚待確認
+    limitation: 執行時只保存同一路徑與大小，未保存當時雜湊，無法確認目前檔案與執行時位元組完全相同
   - id: acceptance_evidence
     description: JSON 與 MSSQL 驗收執行紀錄
-    status: 尚待確認
+    path: core/evidence/institutional-evaluation/2026-07-13-14-institutional-evaluation-operation/execution-facts.json
+    status: reconstructed-partial
+    limitation: 目前資料庫狀態未重查，當時的暫存 JSON 與 build log 已遺失，不能視為完整或目前驗收證明
+  - id: operation_workflow
+    description: 人員與 AI／Agent 共用的 gate、操作順序與證據封存規則
+    path: core/operations/institutional-evaluation-import/README.md
+  - id: docker_test_database_contract
+    description: G1 隔離 MSSQL 驗收的容器、schema、seed、驗證與清除契約
+    path: src/cli/docs/contracts/accounting-test-db.contract.yaml
+  - id: tvedb_cycle2_1150626_source
+    description: 115.08.28 提供之技專第二週期來源快照與差異分析
+    path: core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/execution-facts.json
+    source_path: external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx
+    sha256: 16edcf1b48afad0066c2a78738fb14d89bce0603e560d6bd3bfd1b3e85ab4fc1
+    derived_import_path: external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx
+    derived_import_sha256: f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae
+    json_prewrite_path: core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/json-prewrite.json
+    json_prewrite_sha256: 048691c8823d8dc59f216067e9635ce2c894c34ff1cbf8f4472f7bb0303b94b5
+    status: production-replacement-committed-new-connection-verified

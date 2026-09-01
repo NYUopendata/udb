@@ -1,0 +1,30 @@
+{
+  "schema_version": "udb.institutional-evaluation.build-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "runtime": "/home/cys/.codex/skills/build/scripts/build.py",
+  "collect": {
+    "status": "ACCEPTABLE",
+    "correlation_id": "f243b18c-97ea-4efa-94e9-a75affdb3636",
+    "invocation_id": "48f3fde5-c86c-4bfa-904c-336df5a59682",
+    "bundle_fingerprint": "265f494143c573e07743439c4a84f6eeedb2cb12c5c0888bf5271264b6a03b03",
+    "environment_ready": true,
+    "dotnet_version": "10.0.203"
+  },
+  "execute": {
+    "status": "SUCCESS",
+    "correlation_id": "249f5d6b-750f-47d7-a930-fa1502a4b116",
+    "invocation_id": "1e79c2e3-6e4b-453e-8d15-b30a8625394d",
+    "target_id": "institutional-evaluation-cli",
+    "project": "src/cli/src/IPWeb.AccountingImport.Cli/IPWeb.AccountingImport.Cli.csproj",
+    "configuration": "Release",
+    "strategy": "targeted",
+    "diagnostics_count": 0,
+    "warnings": 0,
+    "errors": 0,
+    "stdout_summary": "Build succeeded. 0 Warning(s), 0 Error(s).",
+    "log": "build-log.json",
+    "diagnostics": "build-diagnostics.json",
+    "environment": "build-env.json"
+  },
+  "decision": "pass"
+}

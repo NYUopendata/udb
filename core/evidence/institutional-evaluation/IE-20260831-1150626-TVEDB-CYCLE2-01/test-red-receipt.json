@@ -1,0 +1,18 @@
+{
+  "schema_version": "udb.institutional-evaluation.test-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "phase": "test-first-red",
+  "recorded_at": "2026-08-31T12:16:04.743168+08:00",
+  "runtime": "/home/cys/.codex/skills/test/scripts/test.py run",
+  "correlation_id": "f2f5b8f2-7534-4d3d-9f47-2166cb7ef17d",
+  "target": "src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj",
+  "filter": "FullyQualifiedName~InstitutionalEvaluation",
+  "event_status": "FAILED",
+  "runner_exit_code": 1,
+  "classification": "expected-test-first-failure",
+  "failures": [
+    "CS0103: InstitutionalEvaluationImportProfile does not exist",
+    "CS1739: InstitutionalEvaluationImportRequest has no Profile parameter"
+  ],
+  "interpretation": "The new contract tests failed only at the not-yet-implemented profile contract boundary; implementation had not been changed when this receipt was captured."
+}

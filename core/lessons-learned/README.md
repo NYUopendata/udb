@@ -4,4 +4,5 @@
 
 ## Current Artifacts
 
-目前尚無已建立並納入版控的正式經驗文件。只有實際存在、完成審查且可供追溯的文件，才能列入本節。
+- [2026-07 校務評鑑匯入作業經驗](institutional-evaluation-import-2026-07.md)：由作業證據重建的失敗模式、控制點與後續待決事項；目前狀態為 `draft`。
+- [2026-08 技專第二週期校務評鑑作業經驗](institutional-evaluation-import-2026-08.md)：寬表差異轉換、決定性學校解析、Docker MSSQL 兩輪驗收、Unicode／server-side parse 失敗修復、View、production rollback preview 與原子替換控制；目前狀態為 `confirmed`。

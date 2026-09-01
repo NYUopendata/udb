@@ -60,11 +60,13 @@ public sealed class UniversityLookupTests
     }
 
     [Fact]
-    public void Dapper_normalized_university_query_sql_uses_exact_parameterized_id()
+    public void Dapper_normalized_university_query_sql_requires_one_current_non_old_row()
     {
         var sql = DapperUniversityQueryService.GetUniversityKeyByNormalizedIdSql;
 
         Assert.Contains("WHERE UNIVERSITY_ID = @UniversityId", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ACTIVE = 'Y'", sql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("IS_OLD", sql, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("RIGHT", sql, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("CAST", sql, StringComparison.OrdinalIgnoreCase);
     }
