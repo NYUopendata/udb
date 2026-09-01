@@ -14,7 +14,7 @@ public static class InstitutionalEvaluationCommand
     private const string TableName = "SIRD_INSTITUTIONAL_EVALUATION";
     private static readonly HashSet<string> SupportedOptions = new(StringComparer.OrdinalIgnoreCase)
     {
-        "--file", "--sheet", "--target", "--output", "--format", "--dry-run",
+        "--file", "--sheet", "--profile", "--target", "--output", "--format", "--dry-run",
     };
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {
@@ -26,8 +26,8 @@ public static class InstitutionalEvaluationCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import institutional-evaluation import --file <ImportExcel.xlsx> [--sheet 校務評鑑] [--target json|mssql] [--output <artifact.json>] [--format json]");
-            output.WriteLine("       Expected headers: 週期, 起, 迄, 學校代碼, 學校名稱, 項目, 值. This command imports the fixed 114 下半年第三週期 dataset.");
+            output.WriteLine("Usage: ipweb-import institutional-evaluation import --file <ImportExcel.xlsx> [--sheet 校務評鑑] [--profile hedb-cycle3-114h2|tvedb-cycle2-1150626] [--target json|mssql] [--output <artifact.json>] [--format json]");
+            output.WriteLine("       Expected headers: 週期, 起, 迄, 學校代碼, 學校名稱, 項目, 值. Default profile: hedb-cycle3-114h2.");
             return 0;
         }
         if (args.Length < 2 || args[0] != "institutional-evaluation" || args[1] != "import")
@@ -51,6 +51,15 @@ public static class InstitutionalEvaluationCommand
         {
             error.WriteLine("Only --format json is supported.");
             return 64;
+        }
+        if (!TryParseProfile(
+                values.GetValueOrDefault("--profile"),
+                values.ContainsKey("--profile"),
+                out var profile,
+                out var profileIssue))
+        {
+            output.WriteLine(JsonSerializer.Serialize(FailedOutcome(profileIssue), JsonOptions));
+            return 2;
         }
         if (!TryParseTarget(values, out var target, out var targetIssue) ||
             !TryValidateTarget(target, out targetIssue))
@@ -77,9 +86,45 @@ public static class InstitutionalEvaluationCommand
 
         var outcome = InstitutionalEvaluationImporter.CreateDefault(persistence, resolver).Import(
             new InstitutionalEvaluationImportRequest(filePath, values.GetValueOrDefault("--sheet"),
-                target == InstitutionalEvaluationPersistenceTarget.Json, "json", target, values.GetValueOrDefault("--output")));
+                target == InstitutionalEvaluationPersistenceTarget.Json, "json", target, values.GetValueOrDefault("--output"), profile));
         output.WriteLine(JsonSerializer.Serialize(outcome, JsonOptions));
         return outcome.Success ? 0 : 2;
+    }
+
+    private static bool TryParseProfile(
+        string? rawProfile,
+        bool wasSpecified,
+        out InstitutionalEvaluationImportProfile profile,
+        out InstitutionalEvaluationValidationIssue issue)
+    {
+        if (!wasSpecified)
+        {
+            profile = InstitutionalEvaluationImportProfile.HedbCycle3_114H2;
+            issue = default!;
+            return true;
+        }
+        if (string.Equals(rawProfile, "hedb-cycle3-114h2", StringComparison.OrdinalIgnoreCase))
+        {
+            profile = InstitutionalEvaluationImportProfile.HedbCycle3_114H2;
+            issue = default!;
+            return true;
+        }
+        if (string.Equals(rawProfile, "tvedb-cycle2-1150626", StringComparison.OrdinalIgnoreCase))
+        {
+            profile = InstitutionalEvaluationImportProfile.TvedbCycle2_1150626;
+            issue = default!;
+            return true;
+        }
+
+        profile = InstitutionalEvaluationImportProfile.HedbCycle3_114H2;
+        issue = new(
+            "InvalidInstitutionalEvaluationProfile",
+            string.IsNullOrWhiteSpace(rawProfile)
+                ? "--profile requires a value."
+                : $"Unsupported institutional evaluation profile '{rawProfile}'.",
+            null,
+            null);
+        return false;
     }
 
     private static bool TryParseTarget(IReadOnlyDictionary<string, string?> values, out InstitutionalEvaluationPersistenceTarget target, out InstitutionalEvaluationValidationIssue issue)

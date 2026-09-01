@@ -14,6 +14,8 @@ public sealed class DapperUniversityQueryService(IDbConnectionFactory connection
         SELECT UNIVERSITY_KEY,UNIVERSITY_NAME
         FROM SYS_B_UNIVERSITY
         WHERE UNIVERSITY_ID = @UniversityId
+          AND ACTIVE = 'Y'
+          AND ISNULL(IS_OLD, 'N') <> 'Y'
         """;
 
     public UniversityKeyDto? GetUniversityKey(string universityId)
@@ -27,7 +29,7 @@ public sealed class DapperUniversityQueryService(IDbConnectionFactory connection
     public UniversityKeyDto? GetUniversityKeyByNormalizedId(string universityId)
     {
         using var connection = connectionFactory.CreateConnection();
-        return connection.QueryFirstOrDefault<UniversityKeyDto>(
+        return connection.QuerySingleOrDefault<UniversityKeyDto>(
             GetUniversityKeyByNormalizedIdSql,
             new { UniversityId = universityId });
     }

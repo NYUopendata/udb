@@ -9,7 +9,15 @@ public sealed record InstitutionalEvaluationImportRequest(
     bool DryRun,
     string OutputFormat,
     InstitutionalEvaluationPersistenceTarget Target = InstitutionalEvaluationPersistenceTarget.Json,
-    string? OutputPath = null);
+    string? OutputPath = null,
+    InstitutionalEvaluationImportProfile Profile = InstitutionalEvaluationImportProfile.HedbCycle3_114H2);
+
+[DataContract("evaluation.institutional_evaluation.import_profile")]
+public enum InstitutionalEvaluationImportProfile
+{
+    HedbCycle3_114H2,
+    TvedbCycle2_1150626,
+}
 
 [DataContract("evaluation.institutional_evaluation.persistence_target")]
 public enum InstitutionalEvaluationPersistenceTarget

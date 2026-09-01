@@ -60,11 +60,10 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
     InstitutionalEvaluationSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<InstitutionalEvaluationValidatedSourceWorkbook, InstitutionalEvaluationBusinessRulesResult>
 {
-    private static readonly HashSet<string> RequiredCategories = ["評鑑認可結果", "備註"];
-    private static readonly HashSet<string> AllowedRecognitionResults = ["通過-效期六年", "通過-效期三年"];
-
     public InstitutionalEvaluationBusinessRulesResult Execute(InstitutionalEvaluationValidatedSourceWorkbook input)
     {
+        var profile = InstitutionalEvaluationImportProfiles.Get(
+            context?.Request.Profile ?? InstitutionalEvaluationImportProfile.HedbCycle3_114H2);
         var rows = new List<InstitutionalEvaluationRow>();
         var issues = new List<InstitutionalEvaluationValidationIssue>();
         foreach (var sourceRow in input.Source.Rows)
@@ -75,12 +74,12 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
                 var cycleSequence = InstitutionalEvaluationValueParser.ParseInteger(raw.CycleSequence, raw.SourceRowNumber, InstitutionalEvaluationField.CycleSequence);
                 var cycleStart = InstitutionalEvaluationValueParser.ParseInteger(raw.CycleStart, raw.SourceRowNumber, InstitutionalEvaluationField.CycleStart);
                 var cycleEnd = InstitutionalEvaluationValueParser.ParseInteger(raw.CycleEnd, raw.SourceRowNumber, InstitutionalEvaluationField.CycleEnd);
-                InstitutionalEvaluationValueParser.RequireExpected(cycleSequence, 3, raw.SourceRowNumber, InstitutionalEvaluationField.CycleSequence);
-                InstitutionalEvaluationValueParser.RequireExpected(cycleStart, 112, raw.SourceRowNumber, InstitutionalEvaluationField.CycleStart);
-                InstitutionalEvaluationValueParser.RequireExpected(cycleEnd, 114, raw.SourceRowNumber, InstitutionalEvaluationField.CycleEnd);
+                InstitutionalEvaluationValueParser.RequireExpected(cycleSequence, profile.CycleSequence, raw.SourceRowNumber, InstitutionalEvaluationField.CycleSequence);
+                InstitutionalEvaluationValueParser.RequireExpected(cycleStart, profile.CycleStart, raw.SourceRowNumber, InstitutionalEvaluationField.CycleStart);
+                InstitutionalEvaluationValueParser.RequireExpected(cycleEnd, profile.CycleEnd, raw.SourceRowNumber, InstitutionalEvaluationField.CycleEnd);
                 var universityId = InstitutionalEvaluationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var category = InstitutionalEvaluationValueParser.Required(raw.Category, raw.SourceRowNumber, InstitutionalEvaluationField.Category);
-                if (!RequiredCategories.Contains(category))
+                if (!profile.Categories.Contains(category))
                 {
                     throw new InstitutionalEvaluationImportException(
                     [
@@ -97,19 +96,28 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
                     ]);
                 }
 
-                var value = category == "評鑑認可結果"
+                var value = profile.EvaluationCategories.Contains(category)
                     ? InstitutionalEvaluationValueParser.Required(raw.Value, raw.SourceRowNumber, InstitutionalEvaluationField.Value)
                     : raw.Value.Trim();
-                if (category == "評鑑認可結果" && !AllowedRecognitionResults.Contains(value))
+                if (profile.EvaluationCategories.Contains(category) && !profile.AllowedEvaluationValues.Contains(value))
                 {
                     throw new InstitutionalEvaluationImportException(
                     [
                         new InstitutionalEvaluationValidationIssue("InvalidRecognitionResult", $"Unsupported recognition result '{value}'.", raw.SourceRowNumber, InstitutionalEvaluationField.Value.ToString()),
                     ]);
                 }
+                if (!profile.EvaluationCategories.Contains(category) &&
+                    profile.AllowedNoteValues is not null &&
+                    !profile.AllowedNoteValues.Contains(value))
+                {
+                    throw new InstitutionalEvaluationImportException(
+                    [
+                        new InstitutionalEvaluationValidationIssue("InvalidCategoryValue", $"Unsupported value '{value}' for category '{category}'.", raw.SourceRowNumber, InstitutionalEvaluationField.Value.ToString()),
+                    ]);
+                }
 
                 rows.Add(new InstitutionalEvaluationRow(
-                    raw.SourceRowNumber, cycleSequence, cycleStart, cycleEnd, "HEDB", universityId, universityKey,
+                    raw.SourceRowNumber, cycleSequence, cycleStart, cycleEnd, profile.DataSource, universityId, universityKey,
                     InstitutionalEvaluationValueParser.Required(raw.UniversityName, raw.SourceRowNumber, InstitutionalEvaluationField.UniversityName),
                     category,
                     value));
@@ -122,7 +130,7 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
 
         if (issues.Count == 0)
         {
-            ValidateBatch(rows, issues);
+            ValidateBatch(rows, profile, issues);
         }
         if (issues.Count > 0)
         {
@@ -156,29 +164,50 @@ public sealed class InstitutionalEvaluationApplyBusinessRulesStage(
 
     private static void ValidateBatch(
         IReadOnlyList<InstitutionalEvaluationRow> rows,
+        InstitutionalEvaluationImportProfileDefinition profile,
         ICollection<InstitutionalEvaluationValidationIssue> issues)
     {
-        if (rows.Count != 20)
+        if (rows.Count != profile.ExpectedRows)
         {
-            issues.Add(new("UnexpectedRowCount", $"Expected 20 rows, but got {rows.Count}.", null, null));
+            issues.Add(new("UnexpectedRowCount", $"Expected {profile.ExpectedRows} rows, but got {rows.Count}.", null, null));
         }
 
         var schools = rows.GroupBy(row => row.UniversityId).ToArray();
-        if (schools.Length != 10)
+        if (schools.Length != profile.ExpectedUniversities)
         {
-            issues.Add(new("UnexpectedUniversityCount", $"Expected 10 universities, but got {schools.Length}.", null, null));
+            issues.Add(new("UnexpectedUniversityCount", $"Expected {profile.ExpectedUniversities} universities, but got {schools.Length}.", null, null));
         }
 
         foreach (var school in schools)
         {
             var categories = school.Select(row => row.Category).ToArray();
-            if (school.Count() != 2 || !RequiredCategories.SetEquals(categories))
+            if (school.Count() != profile.Categories.Count || !profile.Categories.SetEquals(categories))
             {
-                issues.Add(new("InvalidUniversityCategoryPair", "Each university must have exactly one 評鑑認可結果 and one 備註 row.", school.First().SourceRowNumber, InstitutionalEvaluationField.Category.ToString()));
+                issues.Add(new("InvalidUniversityCategorySet", "Each university must have exactly one row for every category declared by the selected profile.", school.First().SourceRowNumber, InstitutionalEvaluationField.Category.ToString()));
             }
             if (school.Select(row => row.UniversityName).Distinct(StringComparer.Ordinal).Count() != 1)
             {
                 issues.Add(new("InconsistentUniversityName", "Rows for the same university id must use the same university name.", school.First().SourceRowNumber, InstitutionalEvaluationField.UniversityName.ToString()));
+            }
+        }
+
+        if (rows.Select(row => row.UniversityKey).Distinct(StringComparer.Ordinal).Count() != schools.Length)
+        {
+            issues.Add(new("DuplicateUniversityKey", "Distinct university ids must resolve to distinct current university keys.", null, InstitutionalEvaluationField.UniversityId.ToString()));
+        }
+
+        if (profile.EnforceTvedb1150626Distribution)
+        {
+            var passed = rows.Count(row => profile.EvaluationCategories.Contains(row.Category) && row.Value == "通過");
+            var conditionallyPassed = rows.Count(row => profile.EvaluationCategories.Contains(row.Category) && row.Value == "有條件通過");
+            var notes = rows.Count(row => row.Category == "備註" && row.Value == "-");
+            if (passed != 69 || conditionallyPassed != 11 || notes != 20)
+            {
+                issues.Add(new(
+                    "UnexpectedValueDistribution",
+                    $"Expected 69 通過, 11 有條件通過, and 20 '-' 備註 rows, but got {passed}, {conditionallyPassed}, and {notes}.",
+                    null,
+                    InstitutionalEvaluationField.Value.ToString()));
             }
         }
     }
