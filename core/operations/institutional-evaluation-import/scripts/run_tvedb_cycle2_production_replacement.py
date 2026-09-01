@@ -48,6 +48,17 @@ EXPECTED_BEFORE = {
 }
 
 
+class PostCommitVerificationError(RuntimeError):
+    """The database commit was acknowledged, but its follow-up verification failed."""
+
+    def __init__(self, receipt: dict[str, Any], cause: Exception):
+        super().__init__(
+            "formal replacement committed, but post-commit verification did not complete"
+        )
+        self.receipt = receipt
+        self.cause = cause
+
+
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -93,6 +104,59 @@ def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 def now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def committed_reference_hashes(receipt: dict[str, Any]) -> dict[str, str]:
+    if receipt.get("transaction_outcome") != "commit":
+        raise RuntimeError("the formal commit receipt is not a committed operation")
+
+    verification_status = receipt.get("post_commit_verification_status")
+    use_new_connection = verification_status == "verified" or (
+        verification_status is None and receipt.get("success") is True
+    )
+    source = receipt.get("after_commit_new_connection") if use_new_connection else None
+    if not isinstance(source, dict):
+        source = receipt.get("inside_transaction")
+    if not isinstance(source, dict):
+        raise RuntimeError("the committed receipt does not contain reference hashes")
+
+    keys = ("target_rows_sha256", "patch_logs_sha256", "view_sha256")
+    if any(not isinstance(source.get(key), str) or not source[key] for key in keys):
+        raise RuntimeError("the committed receipt contains incomplete reference hashes")
+    return {key: source[key] for key in keys}
+
+
+def mark_post_commit_verification_failed(
+    receipt: dict[str, Any], error: Exception
+) -> dict[str, Any]:
+    committed_reference_hashes(receipt)
+    failed = dict(receipt)
+    failed.update(
+        {
+            "post_commit_verification_status": "failed",
+            "post_commit_verification_failed_at": now_iso(),
+            "post_commit_verification_error": {
+                "type": type(error).__name__,
+                "message": str(error),
+            },
+            "requires_new_connection_state_audit": True,
+            "persistent_production_side_effects": True,
+            "success": False,
+        }
+    )
+    return failed
+
+
+def persist_commit_acknowledgement(
+    receipt_path: Path, pending_receipt: dict[str, Any]
+) -> dict[str, Any]:
+    committed_reference_hashes(pending_receipt)
+    if pending_receipt.get("post_commit_verification_status") != "pending":
+        raise RuntimeError("commit acknowledgement receipt must be pending verification")
+    acknowledged = dict(pending_receipt)
+    acknowledged["committed_at"] = now_iso()
+    atomic_write_json(receipt_path, acknowledged)
+    return acknowledged
 
 
 def parse_connection_string(value: str) -> dict[str, Any]:
@@ -837,6 +901,83 @@ def preflight(
     return result, candidates, targets, current_view
 
 
+def build_pending_commit_receipt(
+    args: argparse.Namespace,
+    preflight_result: dict[str, Any],
+    before_state: dict[str, Any],
+    before_targets: list[dict[str, Any]],
+    before_logs: list[dict[str, Any]],
+    before_view: list[dict[str, Any]],
+    inside: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "schema_version": "udb.institutional-evaluation.production-replacement-commit.v2",
+        "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+        "executed_at": now_iso(),
+        "environment": "Production",
+        "authorization": {
+            "phrase": "正式切換",
+            "request": args.approval.as_posix(),
+            "request_sha256": file_sha256(args.approval),
+        },
+        "parameters": {
+            "count": 100,
+            "new_rpt_seq": 3887,
+            "cycle_sequence": 2,
+            "cycle_start": 113,
+            "cycle_end": 117,
+            "data_source": "TVEDB",
+            "patch_id": args.patch_id,
+            "trx_user_key": "Robot",
+        },
+        "preflight": {
+            "receipt": args.preflight_receipt.as_posix(),
+            "sha256": file_sha256(args.preflight_receipt),
+            "success": preflight_result["success"],
+        },
+        "procedure_asset": {
+            "path": args.procedure.as_posix(),
+            "sha256": file_sha256(args.procedure),
+        },
+        "before": {
+            "state": before_state,
+            "target_rows": {
+                "rows": len(before_targets),
+                "semantic_sha256": semantic_sha256(before_targets),
+            },
+            "logs": {
+                "rows": len(before_logs),
+                "semantic_sha256": semantic_sha256(before_logs),
+            },
+            "view": {
+                "rows": len(before_view),
+                "semantic_sha256": semantic_sha256(before_view),
+            },
+        },
+        "inside_transaction": inside,
+        "transaction_outcome": "commit",
+        "post_commit_verification_status": "pending",
+        "requires_new_connection_state_audit": True,
+        "persistent_production_side_effects": True,
+        "connection_secret_recorded": False,
+        "success": False,
+    }
+
+
+def post_commit_verification_error(
+    receipt_path: Path, pending_receipt: dict[str, Any], error: Exception
+) -> PostCommitVerificationError:
+    failed = mark_post_commit_verification_failed(pending_receipt, error)
+    try:
+        atomic_write_json(receipt_path, failed)
+    except Exception as write_error:
+        failed["receipt_persistence_error"] = {
+            "type": type(write_error).__name__,
+            "message": str(write_error),
+        }
+    return PostCommitVerificationError(failed, error)
+
+
 def commit_replacement(args: argparse.Namespace, settings: dict[str, Any]) -> dict[str, Any]:
     preflight_connection = connect(settings)
     try:
@@ -860,6 +1001,7 @@ def commit_replacement(args: argparse.Namespace, settings: dict[str, Any]) -> di
     before_logs: list[dict[str, Any]] = []
     before_view: list[dict[str, Any]] = []
     inside: dict[str, Any] = {}
+    pending_receipt: dict[str, Any] | None = None
     try:
         with connection.cursor(as_dict=True) as cursor:
             database_identity(cursor)
@@ -930,15 +1072,29 @@ def commit_replacement(args: argparse.Namespace, settings: dict[str, Any]) -> di
                 "view_sha256": semantic_sha256(after_view),
                 "transaction_count_before_commit": transaction_before_commit,
             }
+            if before_state is None:
+                raise RuntimeError("before state was not captured before formal commit")
+            pending_receipt = build_pending_commit_receipt(
+                args,
+                preflight_result,
+                before_state,
+                before_targets,
+                before_logs,
+                before_view,
+                inside,
+            )
             cursor.execute("COMMIT TRANSACTION;")
             committed = True
+            pending_receipt = persist_commit_acknowledgement(
+                args.commit_receipt, pending_receipt
+            )
             after_commit_transaction_count = fetch_one(
                 cursor, "SELECT @@TRANCOUNT AS transaction_count;"
             )["transaction_count"]
             if after_commit_transaction_count != 0:
                 raise RuntimeError("transaction count is not zero after commit")
             inside["transaction_count_after_commit"] = after_commit_transaction_count
-    except Exception:
+    except Exception as error:
         if not committed:
             try:
                 with connection.cursor(as_dict=True) as rollback_cursor:
@@ -948,24 +1104,48 @@ def commit_replacement(args: argparse.Namespace, settings: dict[str, Any]) -> di
                     rollback_cursor.fetchone()
             except Exception:
                 pass
-        raise
+            raise
+        if pending_receipt is None:
+            raise RuntimeError(
+                "formal replacement committed without an in-memory commit receipt"
+            ) from error
+        raise post_commit_verification_error(
+            args.commit_receipt, pending_receipt, error
+        ) from error
     finally:
-        connection.close()
+        try:
+            connection.close()
+        except Exception as close_error:
+            if committed and pending_receipt is not None:
+                raise post_commit_verification_error(
+                    args.commit_receipt, pending_receipt, close_error
+                ) from close_error
+            raise
 
-    verification_connection = connect(settings)
+    if pending_receipt is None:
+        raise RuntimeError("formal replacement did not create a pending commit receipt")
+
+    verification_connection = None
     try:
-        with verification_connection.cursor(as_dict=True) as cursor:
-            identity = database_identity(cursor)
-            after_state = state(cursor, args.patch_id)
-            after_targets = target_rows(cursor)
-            after_patch_logs = patch_logs(cursor, args.patch_id)
-            after_view = view_rows(cursor)
-            after_procedure = deployed_procedure(cursor, procedure_sql)
-            new_connection_view_validation = validate_view_transition(
-                before_view, after_view, candidate_rows(cursor)
-            )
-    finally:
-        verification_connection.close()
+        try:
+            verification_connection = connect(settings)
+            with verification_connection.cursor(as_dict=True) as cursor:
+                identity = database_identity(cursor)
+                after_state = state(cursor, args.patch_id)
+                after_targets = target_rows(cursor)
+                after_patch_logs = patch_logs(cursor, args.patch_id)
+                after_view = view_rows(cursor)
+                after_procedure = deployed_procedure(cursor, procedure_sql)
+                new_connection_view_validation = validate_view_transition(
+                    before_view, after_view, candidate_rows(cursor)
+                )
+        finally:
+            if verification_connection is not None:
+                verification_connection.close()
+    except Exception as error:
+        raise post_commit_verification_error(
+            args.commit_receipt, pending_receipt, error
+        ) from error
 
     new_connection = {
         "database_identity": identity,
@@ -1002,54 +1182,22 @@ def commit_replacement(args: argparse.Namespace, settings: dict[str, Any]) -> di
         and all(new_connection["matches_inside_transaction"].values())
         and identity["transaction_count"] == 0
     )
-    return {
-        "schema_version": "udb.institutional-evaluation.production-replacement-commit.v1",
-        "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
-        "executed_at": now_iso(),
-        "environment": "Production",
-        "authorization": {
-            "phrase": "正式切換",
-            "request": args.approval.as_posix(),
-            "request_sha256": file_sha256(args.approval),
-        },
-        "parameters": {
-            "count": 100,
-            "new_rpt_seq": 3887,
-            "cycle_sequence": 2,
-            "cycle_start": 113,
-            "cycle_end": 117,
-            "data_source": "TVEDB",
-            "patch_id": args.patch_id,
-            "trx_user_key": "Robot",
-        },
-        "preflight": {
-            "receipt": args.preflight_receipt.as_posix(),
-            "sha256": file_sha256(args.preflight_receipt),
-            "success": preflight_result["success"],
-        },
-        "procedure_asset": {
-            "path": args.procedure.as_posix(),
-            "sha256": file_sha256(args.procedure),
-        },
-        "before": {
-            "state": before_state,
-            "target_rows": {"rows": len(before_targets), "semantic_sha256": semantic_sha256(before_targets)},
-            "logs": {"rows": len(before_logs), "semantic_sha256": semantic_sha256(before_logs)},
-            "view": {"rows": len(before_view), "semantic_sha256": semantic_sha256(before_view)},
-        },
-        "inside_transaction": inside,
-        "after_commit_new_connection": new_connection,
-        "transaction_outcome": "commit",
-        "persistent_production_side_effects": True,
-        "connection_secret_recorded": False,
-        "success": success,
-    }
+    result = dict(pending_receipt)
+    result.update(
+        {
+            "after_commit_new_connection": new_connection,
+            "post_commit_verification_status": "verified" if success else "failed",
+            "post_commit_verification_completed_at": now_iso(),
+            "requires_new_connection_state_audit": not success,
+            "success": success,
+        }
+    )
+    return result
 
 
 def verify_committed(args: argparse.Namespace, settings: dict[str, Any]) -> dict[str, Any]:
     committed = json.loads(args.commit_receipt.read_text(encoding="utf-8"))
-    if committed.get("success") is not True or committed.get("transaction_outcome") != "commit":
-        raise RuntimeError("the formal commit receipt is not a successful committed operation")
+    committed_hashes = committed_reference_hashes(committed)
 
     procedure_sql = procedure_body(args.procedure)
     connection = connect(settings)
@@ -1087,7 +1235,6 @@ def verify_committed(args: argparse.Namespace, settings: dict[str, Any]) -> dict
         "patch_logs": semantic_sha256(logs),
         "view": semantic_sha256(current_view_rows),
     }
-    committed_hashes = committed["after_commit_new_connection"]
     matches_commit_receipt = {
         "target_rows": current_hashes["target_rows"] == committed_hashes["target_rows_sha256"],
         "patch_logs": current_hashes["patch_logs"] == committed_hashes["patch_logs_sha256"],
@@ -1227,6 +1374,9 @@ def main() -> int:
 
     try:
         result = commit_replacement(args, settings)
+    except PostCommitVerificationError as error:
+        atomic_write_json(args.commit_receipt, error.receipt)
+        raise
     except Exception as error:
         failure = {
             "schema_version": "udb.institutional-evaluation.production-replacement-commit-failure.v1",
@@ -1236,6 +1386,9 @@ def main() -> int:
             "patch_id": args.patch_id,
             "error_type": type(error).__name__,
             "error": str(error),
+            "transaction_outcome": "not_confirmed",
+            "post_commit_verification_status": "not_started",
+            "persistent_production_side_effects": "unknown",
             "connection_secret_recorded": False,
             "requires_new_connection_state_audit": True,
             "success": False,

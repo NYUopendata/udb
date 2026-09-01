@@ -1,6 +1,8 @@
 import argparse
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -143,6 +145,100 @@ class InstitutionalEvaluationProductionReplacementRunnerTests(unittest.TestCase)
         self.assertEqual("HEIP_114_PRODUCTION", parsed["database"])
         self.assertEqual("operator", parsed["user"])
         self.assertEqual("secret=value", parsed["password"])
+
+    def test_gwt_failed_post_commit_verification_keeps_commit_recoverable(self):
+        pending = {
+            "transaction_outcome": "commit",
+            "post_commit_verification_status": "pending",
+            "inside_transaction": {
+                "target_rows_sha256": "target-inside",
+                "patch_logs_sha256": "logs-inside",
+                "view_sha256": "view-inside",
+            },
+            "persistent_production_side_effects": True,
+            "success": False,
+        }
+
+        failed = self.runner.mark_post_commit_verification_failed(
+            pending, RuntimeError("new connection unavailable")
+        )
+
+        self.assertEqual("commit", failed["transaction_outcome"])
+        self.assertEqual("failed", failed["post_commit_verification_status"])
+        self.assertTrue(failed["persistent_production_side_effects"])
+        self.assertTrue(failed["requires_new_connection_state_audit"])
+        self.assertFalse(failed["success"])
+        self.assertEqual(
+            {
+                "target_rows_sha256": "target-inside",
+                "patch_logs_sha256": "logs-inside",
+                "view_sha256": "view-inside",
+            },
+            self.runner.committed_reference_hashes(failed),
+        )
+
+    def test_gwt_non_committed_receipt_cannot_drive_independent_verification(self):
+        with self.assertRaisesRegex(RuntimeError, "not a committed operation"):
+            self.runner.committed_reference_hashes(
+                {"transaction_outcome": "not_confirmed"}
+            )
+
+    def test_gwt_failed_post_commit_verification_uses_inside_transaction_hashes(self):
+        receipt = {
+            "transaction_outcome": "commit",
+            "post_commit_verification_status": "failed",
+            "inside_transaction": {
+                "target_rows_sha256": "target-inside",
+                "patch_logs_sha256": "logs-inside",
+                "view_sha256": "view-inside",
+            },
+            "after_commit_new_connection": {
+                "target_rows_sha256": "target-observed-during-failure",
+                "patch_logs_sha256": "logs-observed-during-failure",
+                "view_sha256": "view-observed-during-failure",
+            },
+        }
+
+        self.assertEqual(
+            {
+                "target_rows_sha256": "target-inside",
+                "patch_logs_sha256": "logs-inside",
+                "view_sha256": "view-inside",
+            },
+            self.runner.committed_reference_hashes(receipt),
+        )
+
+    def test_gwt_commit_acknowledgement_is_persisted_before_verification_and_failure_keeps_it(self):
+        pending = {
+            "transaction_outcome": "commit",
+            "post_commit_verification_status": "pending",
+            "inside_transaction": {
+                "target_rows_sha256": "target-inside",
+                "patch_logs_sha256": "logs-inside",
+                "view_sha256": "view-inside",
+            },
+            "success": False,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "commit.json"
+
+            acknowledged = self.runner.persist_commit_acknowledgement(path, pending)
+
+            persisted = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual("pending", persisted["post_commit_verification_status"])
+            self.assertEqual("commit", persisted["transaction_outcome"])
+            self.assertIn("committed_at", acknowledged)
+
+            post_commit_error = self.runner.post_commit_verification_error(
+                path, acknowledged, RuntimeError("new connection unavailable")
+            )
+
+            persisted = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIsInstance(
+                post_commit_error, self.runner.PostCommitVerificationError
+            )
+            self.assertEqual("failed", persisted["post_commit_verification_status"])
+            self.assertEqual("commit", persisted["transaction_outcome"])
 
 
 if __name__ == "__main__":

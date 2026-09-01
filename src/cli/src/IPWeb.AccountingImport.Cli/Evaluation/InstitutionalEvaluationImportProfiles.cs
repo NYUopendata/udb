@@ -35,7 +35,7 @@ internal static class InstitutionalEvaluationImportProfiles
             "教師教學品質之確保與支援",
             "學生學習品質之確保與成效提升",
             "自我改善與精進"),
-        AllowedEvaluationValues: SetOf("通過", "有條件通過", "未通過", "-"),
+        AllowedEvaluationValues: SetOf("通過", "有條件通過"),
         AllowedNoteValues: SetOf("-"),
         EnforceTvedb1150626Distribution: true);
 

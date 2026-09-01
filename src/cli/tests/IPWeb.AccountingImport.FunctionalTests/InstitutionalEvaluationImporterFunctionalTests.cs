@@ -121,6 +121,31 @@ public sealed class InstitutionalEvaluationImporterFunctionalTests
         Assert.Null(outcome.Persistence);
     }
 
+    [Theory]
+    [InlineData("未通過")]
+    [InlineData("-")]
+    public void Import_tvedb_cycle2_profile_rejects_values_outside_the_governed_changed_batch(string value)
+    {
+        var rows = CreateTvedbCycle2Rows();
+        rows[1] = new[] { "2", "113", "117", "0001", "測試科大1", "校務治理與發展策略", value };
+        var keys = Enumerable.Range(1, 20)
+            .ToDictionary(index => index.ToString("0000"), index => $"TV-{index:0000}");
+        var path = TestWorkbookFactory.CreateWorkbook("技專-out-of-batch-value_ImportExcel.xlsx", "校務評鑑", rows);
+
+        var outcome = InstitutionalEvaluationImporter.CreateDefault(new RecordingPersistence(), new Resolver(keys)).Import(
+            new InstitutionalEvaluationImportRequest(
+                path,
+                "校務評鑑",
+                true,
+                "json",
+                Profile: InstitutionalEvaluationImportProfile.TvedbCycle2_1150626));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, issue => issue.Code == "InvalidRecognitionResult");
+        Assert.DoesNotContain(outcome.Issues, issue => issue.Code == "UnexpectedValueDistribution");
+        Assert.Null(outcome.Persistence);
+    }
+
     [Fact]
     public void Import_requires_the_complete_ten_university_pair_set()
     {

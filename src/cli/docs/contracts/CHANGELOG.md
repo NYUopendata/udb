@@ -5,7 +5,7 @@ Document metadata:
 - Status: implemented
 - Last updated: 2026-09-01
 - Changelog:
-  - 1.57.0 / 2026-09-01：新增 production 原子替換的全交易 rollback preview、新連線回復驗證、共享 sequence 判讀及 SQL Server stored procedure definition canonical 比對規則。
+  - 1.57.0 / 2026-09-01：新增 production 原子替換的全交易 rollback preview、新連線回復驗證、可恢復的 commit receipt、共享 sequence 判讀及 SQL Server stored procedure definition canonical 比對規則。
   - 1.56.0 / 2026-08-31：新增 production View 明示單一交易、rollback／commit 新連線 parity，以及 code page 950 `VARCHAR` 的 Unicode＋raw bytes 雙重驗證規則。
   - 1.55.0 / 2026-08-31：新增 G2 production candidate 的 live View 隔離前置條件；`ACTIVE=N` 寫入若仍會改變查詢輸出，必須在寫入前停止。
   - 1.54.0 / 2026-08-31：將校務評鑑正式寫入前置條件收斂為 Docker Test MSSQL 兩輪實寫、替換 rollback、清場與 teardown，並把 production 寫入移至獨立 G2。
@@ -83,6 +83,7 @@ narrative binding documents.
 - preview 交易內須證明 View 維持 73 列、20 個目標校符合新來源、53 個非目標校不變；回滾後同連線與新連線均須完全回復，且 SP 不得持久化。
 - SQL Server stored definition 驗證保留 raw hash，canonical 比對只容許 `CREATE OR ALTER PROCEDURE` header 的伺服器正規化；其他差異一律停止。
 - replacement 不配置新序號，共用 `SEQ_RPT` 漂移只作環境觀察，不得取代目標列、業務鍵、audit、View 與 transaction count 驗收。
+- SQL `COMMIT` 成功後須立即保存「已提交、待驗證」receipt；後續新連線驗證失敗必須保留 `transaction_outcome=commit` 與交易內 hash，讓獨立 `verify` 可接續確認，不得改寫為未區分交易結果的一般失敗。
 - `IE-20260831-1150626-TVEDB-CYCLE2-01` 已依「正式切換」核准完成 G3／G4 commit；操作器固定分離 preflight／commit／verify，正式結果為 100／100／200、View 73 列，並由獨立 process 新連線驗證。
 
 ### 0.6.0 - 2026-08-31
@@ -864,7 +865,7 @@ Change type: initial contract baseline.
 
 ## 參考來源
 
-- [校務評鑑匯入契約](institutional-evaluation.contract.yaml)：版本 0.1.0 至 0.6.0 的契約來源。
+- [校務評鑑匯入契約](institutional-evaluation.contract.yaml)：版本 0.1.0 至 0.7.0 的契約來源。
 - [校務評鑑匯入敘事](narratives/institutional-evaluation.md)：驗收條件連結。
 - [校務評鑑測試設計](../evaluation-institutional-evaluation/test-design.md)：驗證範圍與操作程序。
 - [本次技專第二週期 evidence](../../../../core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/README.md)：來源、差異、G1 Docker MSSQL、第一次 G2 安全停止、View 部署及其後 G2 新連線驗收的完整紀錄。

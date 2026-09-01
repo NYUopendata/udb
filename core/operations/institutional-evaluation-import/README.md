@@ -659,7 +659,7 @@ python3 core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2
   --mode verify
 ```
 
-三個 mode 的 receipt 分別為 `production-replacement-commit-preflight.json`、`production-replacement-commit.json` 與 `production-replacement-post-commit-verification.json`。`verify` 必須證明目前 200 筆目標列、200 筆 Patch log、73 列 View 與 SP canonical definition hash 都等於 commit receipt；任何不一致不得宣稱正式切換完成。
+三個 mode 的 receipt 分別為 `production-replacement-commit-preflight.json`、`production-replacement-commit.json` 與 `production-replacement-post-commit-verification.json`。SQL `COMMIT` 回傳成功後，操作器必須先原子寫入 `post_commit_verification_status=pending` 的 commit receipt，再進行同程序新連線驗證；若後驗失敗，receipt 改記 `failed`，但仍保留 `transaction_outcome=commit`、交易內 semantic hash 與 `persistent_production_side_effects=true`，不得覆寫成無法判斷是否已提交的一般錯誤。`verify` 可從 `pending`、`failed` 或 `verified` 的 committed receipt 接手，並須證明目前 200 筆目標列、200 筆 Patch log、73 列 View 與 SP canonical definition hash 都等於 receipt；任何不一致不得宣稱正式切換完成。
 
 若 driver 會建立隱含交易，必須改用可明確控制交易的連線模式；不得根據 driver 的 `commit()` 回傳自行判定持久化成功。使用 pymssql 執行明示 SQL 交易時，connection 應先設為 autocommit，再以 SQL `BEGIN TRANSACTION`／`COMMIT TRANSACTION`／`ROLLBACK TRANSACTION` 控制邊界；寫入或 DDL 前 `@@TRANCOUNT` 必須為 1，提交及新連線必須為 0。若發現 2 或其他非預期值，必須在 commit 前停止並回滾。
 

@@ -99,7 +99,7 @@ source:
       fixed_cycle: { sequence: 2, start: 113, end: 117 }
       data_source: TVEDB
       category_values:
-        evaluation_categories: [通過, 有條件通過, 未通過, "-"]
+        evaluation_categories: [通過, 有條件通過]
         備註: ["-"]
       expected_value_counts:
         通過: 69
@@ -264,8 +264,11 @@ acceptance:
         cycle_active_rows_after_commit: 365
         cycle_inactive_rows_after_commit: 100
         live_view_rows_after_commit: 73
+        commit_receipt_after_commit_acknowledgement: pending_verification
+        post_commit_verification_states: [pending, verified, failed]
+        failed_post_commit_verification_preserves_transaction_outcome: commit
         post_commit_new_connection_verification: required
-        independent_process_verification_against_commit_receipt: required
+        independent_process_verification_against_pending_failed_or_verified_commit_receipt: required
 references:
   - id: legacy_import_trace
     description: 既有 ImportExcel 功能追溯來源
