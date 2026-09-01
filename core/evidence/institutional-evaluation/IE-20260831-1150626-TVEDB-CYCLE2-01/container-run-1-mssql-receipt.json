@@ -1,0 +1,27 @@
+{
+  "schema_version": "udb.institutional-evaluation.container-cli-mssql-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "run_label": "run-1",
+  "success": true,
+  "environment": "Test",
+  "target": "mssql",
+  "container": "accounting-import-mssql",
+  "database": "IPWEB_ACCOUNTING_IT",
+  "profile": "tvedb-cycle2-1150626",
+  "input": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae"
+  },
+  "cli_result": {
+    "source_row_count": 100,
+    "prepared_row_count": 100,
+    "stage_order": ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+    "issues": [],
+    "provider": "mssql",
+    "committed_row_count": 100,
+    "has_database_side_effects": true
+  },
+  "independent_new_connection_verification": "container-run-1-mssql-verification.json",
+  "production_database_side_effects": false,
+  "credential_recorded": false
+}

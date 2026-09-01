@@ -1,0 +1,76 @@
+{
+  "commit_receipt": {
+    "path": "core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/production-replacement-commit.json",
+    "sha256": "f6d84891d813fc03d9a8eb604265f3e1c492b38d0506dd33b1355c9aecf43f17"
+  },
+  "connection_secret_recorded": false,
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "collation_code_page": 950,
+    "database": "HEIP_114_PRODUCTION",
+    "product_version": "15.0.4455.2",
+    "server": "db-100",
+    "transaction_count": 0
+  },
+  "database_mutation_caused": false,
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "matches_commit_receipt": {
+    "patch_logs": true,
+    "procedure": true,
+    "target_rows": true,
+    "view": true
+  },
+  "patch_logs": {
+    "distinct_rpt_seq": 200,
+    "rows": 200,
+    "semantic_sha256": "a83428150e7f9555b67b6827e7133eab1650e57ce2b4866c856114f7bb278666"
+  },
+  "procedure": {
+    "asset_executable_body_sha256": "7a84a87c5f7b59e80f53a556e076b15f1b5a9905e072a387328981e58b4c7570",
+    "canonical_definition_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb",
+    "canonical_matches_asset": true,
+    "database_definition_sha256": "25ccdd3e45ff6525bb2bab509dcda33cb5bd7b934814faa6a3f4b08a08b2917d",
+    "expected_canonical_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb"
+  },
+  "schema_version": "udb.institutional-evaluation.production-replacement-post-commit-verification.v1",
+  "source_comparison": {
+    "candidate_semantic_sha256": "f3902d71577910662708b7d0ab13496b9e91184c280112401d1b8436d999500f",
+    "database_rows": 100,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "ordered_values_exact": true,
+    "source_rows": 100
+  },
+  "state": {
+    "candidate_active_n": 0,
+    "candidate_active_y": 100,
+    "cycle_active_rows": 365,
+    "cycle_inactive_rows": 100,
+    "log_rows": 220,
+    "main_total_rows": 1848,
+    "max_rpt_seq": 3986,
+    "old_target_active_n": 100,
+    "old_target_active_y": 0,
+    "old_target_rows": 100,
+    "patch_log_rows": 200,
+    "replacement_procedure_exists": true,
+    "seq_rpt_now_value": 321699626
+  },
+  "success": true,
+  "target_rows": {
+    "rows": 200,
+    "semantic_sha256": "49dedd3c944fff9fdff7e37d5f8cc783cd31c6c108b864f5c0831c1df79078a2"
+  },
+  "verified_at": "2026-09-01T09:21:51+08:00",
+  "view": {
+    "active_y_rows": 73,
+    "contains_active_y_filter": true,
+    "rows": 73,
+    "semantic_sha256": "c6a3ad51a83e68b9fd70c421e5654d221f42d9ba2e62bcecfe30069b9314f5fd",
+    "sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+    "target_schools": 20,
+    "target_schools_matching_candidates": 20,
+    "unique_universities": 73
+  }
+}

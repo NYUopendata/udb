@@ -61,3 +61,6 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Preserve byte-for-byte fixed-width SQL receipts referenced by evidence SHA-256.
+core/evidence/institutional-evaluation/*/container-run-*-replacement-rollback.txt binary

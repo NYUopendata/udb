@@ -1,0 +1,21 @@
+{
+  "schema_version": "udb.institutional-evaluation.g1-build-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "decision": "pass",
+  "runtime": "/home/cys/.codex/skills/build/scripts/build.py",
+  "collect": {
+    "status": "ACCEPTABLE",
+    "correlation_id": "33361173-d0ed-4e45-aade-e54474a58ee3",
+    "bundle_fingerprint": "ef2069d3f1ff7aec79fe71a8ea92acb6afaa2685fa90402d49f1bb21dc7c9a9b",
+    "dotnet_version": "10.0.203"
+  },
+  "execute": {
+    "status": "SUCCESS",
+    "correlation_id": "d1706096-bbc5-4bfe-bd53-a17ac10367c5",
+    "invocation_id": "89f4878c-924e-41dc-9631-fe9acd78d9db",
+    "target": "institutional-evaluation-cli",
+    "configuration": "Release",
+    "strategy": "targeted",
+    "diagnostics_count": 0
+  }
+}

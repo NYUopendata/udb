@@ -1,0 +1,153 @@
+{
+  "authorization": "requesting-user approved production View safety fix and subsequent G2",
+  "before": {
+    "contains_active_y_filter": false,
+    "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+    "table": {
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 0,
+      "log_rows": 20,
+      "main_total_rows": 1748,
+      "max_rpt_seq": 3886,
+      "seq_rpt_now_value": 321699498
+    },
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "credential_recorded": false,
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "database": "HEIP_114_PRODUCTION",
+    "product_version": "15.0.4455.2",
+    "server": "db-100"
+  },
+  "ddl": {
+    "only_semantic_change": "filter IE.active='Y'",
+    "path": "core/operations/database/institutional-evaluation/20260831_opendata_moe_institutional_evaluation_tvedb_cycle2_report_view_active_filter.sql",
+    "sha256": "56616102b2251beb298c37f8eb676443a9d34397ee301d93bb2b783087ed129f"
+  },
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-08-31T17:11:01+08:00",
+  "inside_commit_transaction": {
+    "contains_active_y_filter": true,
+    "definition_sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+    "table": {
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 0,
+      "log_rows": 20,
+      "main_total_rows": 1748,
+      "max_rpt_seq": 3886,
+      "seq_rpt_now_value": 321699498
+    },
+    "transaction_count_before_commit": 1,
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "post_commit_new_connection": {
+    "contains_active_y_filter": true,
+    "definition_sha256": "e523949bd88a74f375ba9a7b3cf792b2affbd94c90a60ba99920bbff5a6435d0",
+    "table": {
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 0,
+      "log_rows": 20,
+      "main_total_rows": 1748,
+      "max_rpt_seq": 3886,
+      "seq_rpt_now_value": 321699498
+    },
+    "transaction_count": 0,
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "columns": [
+        "YEAR",
+        "UNIVERSITY_ID",
+        "BUILD_TYPE_ID",
+        "UNIVERSITY_TYPE_ID",
+        "BUILD_TYPE_NAME",
+        "UNIVERSITY_TYPE_NAME",
+        "UNIVERSITY_NAME",
+        "CYCLE_START",
+        "CYCLE_END",
+        "CYCLE_SEQ",
+        "GOVERNANCE_STRATEGY",
+        "TEACHING_QUALITY",
+        "LEARNING_QUALITY",
+        "SELF_IMPROVEMENT",
+        "REMARK",
+        "ACTIVE",
+        "SORTING_CODE",
+        "UNIVERSITY_KEY"
+      ],
+      "rows": 73,
+      "semantic_sha256": "17469583991b0f368a286702c093d740cab6f72c8fb24ad747b9980a30f02a30"
+    }
+  },
+  "prior_attempt": {
+    "new_connection_recovery_check": {
+      "contains_active_y_filter": false,
+      "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+      "transaction_count": 0,
+      "view_rows": 73
+    },
+    "reason": "pymssql autocommit-disabled implicit transaction plus explicit BEGIN produced @@TRANCOUNT=2",
+    "result": "rolled-back-before-commit"
+  },
+  "production_data_row_mutations": 0,
+  "rollback_preview": "production-view-rollback-preview.json",
+  "schema_version": "udb.institutional-evaluation.production-view-deployment.v1",
+  "success": true,
+  "transaction_count_after_commit": 0,
+  "transaction_outcome": "commit"
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "udb.institutional-evaluation.db-preflight.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "observed_at": "2026-08-31T12:09:39+08:00",
+  "mode": "select-only",
+  "database_identity": {
+    "server": "db-100",
+    "database": "HEIP_114_PRODUCTION"
+  },
+  "schema": {
+    "table": "dbo.SIRD_INSTITUTIONAL_EVALUATION",
+    "column_count": 16,
+    "fingerprint_sha256": "ba2adfb5edd8ea83eea2257f15f1b5e2f83891d350e2ab9fa5212e12602e8f0f",
+    "matches_cli_physical_mapping": true,
+    "max_rpt_seq": 3886,
+    "sequence": {
+      "id": "SEQ_RPT",
+      "now_value": 321699457
+    }
+  },
+  "audit": {
+    "log_table_exists": true,
+    "main_table_trigger_count": 0,
+    "log_total_rows": 20,
+    "required_control": "every activation or deactivation must write the preimage to the log table in the same explicit transaction"
+  },
+  "current_cycle_snapshot": {
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "cycle_end": 117,
+    "data_source": "TVEDB",
+    "active_rows": 365,
+    "inactive_rows": 0,
+    "universities": 73,
+    "categories": {
+      "校務治理與發展策略": 73,
+      "教師教學品質之確保與支援": 73,
+      "學生學習品質之確保與成效提升": 73,
+      "自我改善與精進": 73,
+      "備註": 73
+    },
+    "duplicate_active_business_keys": 0,
+    "missing_source_business_keys": 0,
+    "extra_database_business_keys": 0
+  },
+  "source_comparison": {
+    "blank_remark_normalization": "-",
+    "reason": "all 17 unchanged evaluated schools with blank source remarks currently use '-' in the database; the same representation was used by the prior institutional-evaluation batch",
+    "source_business_keys": 365,
+    "value_mismatches_after_normalization": 100,
+    "mismatch_universities": 20,
+    "mismatch_categories_per_university": 5,
+    "target_strategy": "replace-only-changed-business-keys",
+    "target_rows": 100,
+    "university_ids": [
+      "0022", "0033", "0053", "0221", "0222",
+      "1025", "1030", "1031", "1032", "1036",
+      "1037", "1038", "1055", "1060", "1072",
+      "1075", "1282", "1283", "1284", "1285"
+    ]
+  },
+  "university_resolution": {
+    "source_universities": 73,
+    "exact_current_non_old_matches": 73,
+    "missing": 0,
+    "ambiguous_after_current_non_old_filter": 0,
+    "unfiltered_duplicate_ids": ["1036"],
+    "existing_cycle_rows_using_current_key": 365
+  },
+  "view": {
+    "name": "dbo.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW",
+    "exists": true,
+    "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+    "contains_active_y_filter": false,
+    "current_output_rows": 73,
+    "current_output_active_distribution": {"Y": 73},
+    "publication_blocker": "after replacing rows, the view would also project inactive historical groups unless its governed DDL adds ACTIVE='Y'"
+  },
+  "database_side_effects": false
+}

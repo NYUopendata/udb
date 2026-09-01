@@ -1,0 +1,68 @@
+{
+  "schema_version": "udb.institutional-evaluation.gate-request.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "gate": "G3-G4-production-replacement-preview",
+  "decision_status": "approved-executed-pass-rolled-back",
+  "approved_by": "requesting-user",
+  "approved_at": "2026-09-01",
+  "authorization_phrase": "開始",
+  "authorization_interpretation": "Authorize only the already-proposed production rollback preview; do not commit the replacement.",
+  "executed_at": "2026-09-01T09:04:17+08:00",
+  "execution_result": {
+    "success": true,
+    "transaction_outcome": "rollback",
+    "new_rows_n_to_y_inside_transaction": 100,
+    "old_rows_y_to_n_inside_transaction": 100,
+    "audit_preimages_inside_transaction": 200,
+    "view_target_schools_changed_inside_transaction": 20,
+    "view_non_target_schools_unchanged_inside_transaction": 53,
+    "state_after_rollback_equals_before": true,
+    "new_connection_state_equals_before": true,
+    "replacement_procedure_persisted": false,
+    "persistent_production_side_effects": false,
+    "receipt": "production-replacement-rollback-preview.json"
+  },
+  "requested_action": "In one explicit production transaction, create or alter the governed replacement procedure, execute it for the 100 G2 candidates, verify the 100 new activations, 100 old deactivations and 200 audit preimages, then ROLLBACK the whole transaction.",
+  "target": {
+    "database": "db-100/HEIP_114_PRODUCTION",
+    "procedure_asset": "core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql",
+    "candidate_rpt_seq_start": 3887,
+    "candidate_rpt_seq_end": 3986,
+    "count": 100,
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "cycle_end": 117,
+    "data_source": "TVEDB",
+    "preview_patch_id": "IE-20260831-1150626-C2-PREVIEW-001",
+    "trx_user_key": "Robot"
+  },
+  "required_transaction_behavior": {
+    "driver_autocommit": true,
+    "sql_transaction_count_before_execute": 1,
+    "outcome": "rollback",
+    "transaction_count_after_rollback": 0,
+    "new_connection_state_equals_pre_preview": true
+  },
+  "expected_inside_transaction": {
+    "new_rows_n_to_y": 100,
+    "old_rows_y_to_n": 100,
+    "main_rows_changed": 200,
+    "audit_preimages": 200,
+    "live_view_rows": 73,
+    "each_business_key_has_exactly_one_active_row": true
+  },
+  "explicitly_excluded": [
+    "commit the 100-new and 100-old replacement",
+    "persist the replacement procedure definition",
+    "leave any preview audit rows in production",
+    "audit backfill",
+    "commit or push repository changes"
+  ],
+  "prerequisites": {
+    "view_deployment": "production-view-deployment.json",
+    "g2_import": "production-g2-mssql-receipt.json",
+    "g2_new_connection_verification": "production-g2-new-connection-verification.json",
+    "container_replacement_acceptance": "container-g1-acceptance.json"
+  },
+  "next_decision_after_success": "A separate explicit G3-G4 decision is still required before committing the production replacement."
+}

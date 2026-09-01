@@ -1,0 +1,19 @@
+{
+  "schema_version": "udb.institutional-evaluation.container-teardown.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "observed_at": "2026-08-31T14:05:39+08:00",
+  "success": true,
+  "removed": {
+    "container": "accounting-import-mssql",
+    "volume": "accounting-import-mssql_accounting-mssql-data",
+    "network": "accounting-import-mssql_default"
+  },
+  "post_condition": {
+    "target_container_absent": true,
+    "target_volume_absent": true,
+    "other_running_container_count": 3,
+    "other_running_containers_unchanged": true
+  },
+  "recovery": "test-only disposable data was deleted with the dedicated volume and is not recoverable",
+  "production_database_side_effects": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "udb.institutional-evaluation.container-cleanup.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "success": true,
+  "environment": "Test",
+  "container": "accounting-import-mssql",
+  "database": "IPWEB_ACCOUNTING_IT",
+  "between_runs": {
+    "after_clear": {"main_rows": 0, "log_rows": 0, "sequence_now_value": 0},
+    "after_reseed": {"main_rows": 365, "active_rows": 365, "inactive_rows": 0, "log_rows": 0, "sequence_now_value": 0}
+  },
+  "final": {
+    "main_rows": 0,
+    "log_rows": 0,
+    "sequence_now_value": 0,
+    "active_university_rows": 73,
+    "query_service_rows": 73,
+    "sql_90_verify_passed": true
+  },
+  "production_database_side_effects": false
+}

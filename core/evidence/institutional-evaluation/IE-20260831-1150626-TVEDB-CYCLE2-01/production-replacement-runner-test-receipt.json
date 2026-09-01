@@ -1,0 +1,31 @@
+{
+  "schema_version": "udb.institutional-evaluation.production-replacement-runner-test.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-09-01T09:25:06+08:00",
+  "runner": {
+    "path": "core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py",
+    "sha256": "49d570851648a8364c2876ec8d52a89fff4ceaceae503bb38d2e1fbd105b0163"
+  },
+  "test_file": {
+    "path": "src/cli/tests/python/test_institutional_evaluation_container_acceptance.py",
+    "sha256": "d7d760f05301d9c07f666a172ed0b6c2282a4b65c7bc6db5d83ea6ef7b9ce7b2"
+  },
+  "runs": [
+    {
+      "command": "python3 -m unittest src/cli/tests/python/test_institutional_evaluation_container_acceptance.py",
+      "tests_run": 7,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m unittest discover -s src/cli/tests/python -p test_*.py",
+      "tests_run": 35,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    }
+  ],
+  "database_side_effects": false,
+  "success": true
+}

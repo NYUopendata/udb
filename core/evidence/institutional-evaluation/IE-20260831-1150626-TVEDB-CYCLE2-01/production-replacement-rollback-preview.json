@@ -1,0 +1,225 @@
+{
+  "after_rollback_new_connection": {
+    "logs": {
+      "rows": 20,
+      "semantic_sha256": "0d9dc945eecb3eaee66e410076aae1f4bf311ca93f87b079238ef1a9d2fa1138"
+    },
+    "procedure_exists": false,
+    "state": {
+      "candidate_active_n": 100,
+      "candidate_active_y": 0,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 20,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 0,
+      "old_target_active_y": 100,
+      "old_target_rows": 100,
+      "preview_patch_log_rows": 0,
+      "replacement_procedure_exists": false,
+      "seq_rpt_now_value": 321699624
+    },
+    "target_rows": {
+      "rows": 200,
+      "semantic_sha256": "167aa0a556e1ae5b946dd081bcb2cb6cf60529828c6b27eec7b29c38101934eb"
+    },
+    "transaction_count": 0,
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "rows": 73,
+      "semantic_sha256": "73930f424e8189167c2454b6e1bd208c772ddbf3b2907eb295c6e2e221e4ace6"
+    }
+  },
+  "after_rollback_same_connection": {
+    "logs": {
+      "rows": 20,
+      "semantic_sha256": "0d9dc945eecb3eaee66e410076aae1f4bf311ca93f87b079238ef1a9d2fa1138"
+    },
+    "state": {
+      "candidate_active_n": 100,
+      "candidate_active_y": 0,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 20,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 0,
+      "old_target_active_y": 100,
+      "old_target_rows": 100,
+      "preview_patch_log_rows": 0,
+      "replacement_procedure_exists": false,
+      "seq_rpt_now_value": 321699624
+    },
+    "target_rows": {
+      "rows": 200,
+      "semantic_sha256": "167aa0a556e1ae5b946dd081bcb2cb6cf60529828c6b27eec7b29c38101934eb"
+    },
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "rows": 73,
+      "semantic_sha256": "73930f424e8189167c2454b6e1bd208c772ddbf3b2907eb295c6e2e221e4ace6"
+    }
+  },
+  "authorization": "requesting-user authorized rollback preview only via 開始",
+  "before": {
+    "logs": {
+      "rows": 20,
+      "semantic_sha256": "0d9dc945eecb3eaee66e410076aae1f4bf311ca93f87b079238ef1a9d2fa1138"
+    },
+    "state": {
+      "candidate_active_n": 100,
+      "candidate_active_y": 0,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 20,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 0,
+      "old_target_active_y": 100,
+      "old_target_rows": 100,
+      "preview_patch_log_rows": 0,
+      "replacement_procedure_exists": false,
+      "seq_rpt_now_value": 321699624
+    },
+    "target_rows": {
+      "rows": 200,
+      "semantic_sha256": "167aa0a556e1ae5b946dd081bcb2cb6cf60529828c6b27eec7b29c38101934eb"
+    },
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "rows": 73,
+      "semantic_sha256": "73930f424e8189167c2454b6e1bd208c772ddbf3b2907eb295c6e2e221e4ace6"
+    }
+  },
+  "credential_recorded": false,
+  "database_identity": {
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "collation_code_page": 950,
+    "database": "HEIP_114_PRODUCTION",
+    "product_version": "15.0.4455.2",
+    "server": "db-100",
+    "transaction_count": 0
+  },
+  "environment": "Production",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "executed_at": "2026-09-01T09:04:17+08:00",
+  "inside_transaction": {
+    "logs": {
+      "rows": 220,
+      "semantic_sha256": "0b3f634f09f0193170449a83c0ddf14216a356191441f50a5d38a9900396743a"
+    },
+    "state": {
+      "candidate_active_n": 0,
+      "candidate_active_y": 100,
+      "cycle_active_rows": 365,
+      "cycle_inactive_rows": 100,
+      "log_rows": 220,
+      "main_total_rows": 1848,
+      "max_rpt_seq": 3986,
+      "old_target_active_n": 100,
+      "old_target_active_y": 0,
+      "old_target_rows": 100,
+      "preview_patch_log_rows": 200,
+      "replacement_procedure_exists": true,
+      "seq_rpt_now_value": 321699624
+    },
+    "target_rows": {
+      "rows": 200,
+      "semantic_sha256": "aa8a4ae342e7c0d2e46181abce87571209f214c9296f4c0a9a9cfb578293114b"
+    },
+    "view": {
+      "active_distribution": {
+        "Y": 73
+      },
+      "rows": 73,
+      "semantic_sha256": "4d90388a0c95a54b4383f6d2775246bd79786b9dbdb23c93de4d6b3cd7d3fbe9"
+    }
+  },
+  "inside_validation": {
+    "audit_preimages_exact": 200,
+    "new_rows_n_to_y": 100,
+    "non_target_view_rows_unchanged": 53,
+    "old_rows_y_to_n": 100,
+    "target_view_rows_changed": 20,
+    "transaction_count_before_rollback": 1,
+    "view_matches_source_schools": 20
+  },
+  "parameters": {
+    "count": 100,
+    "cycle_end": 117,
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "data_source": "TVEDB",
+    "new_rpt_seq": 3887,
+    "patch_id": "IE-20260831-1150626-C2-PREVIEW-001",
+    "trx_user_key": "Robot"
+  },
+  "persistent_production_side_effects": false,
+  "preflight": "production-replacement-preview-preflight.json",
+  "prior_attempt": {
+    "canonical_definition_equal": true,
+    "persistent_side_effects": false,
+    "reason": "exact definition hash differed because SQL Server stores CREATE OR ALTER PROCEDURE as CREATE   PROCEDURE",
+    "result": "rolled-back-before-procedure-execution"
+  },
+  "procedure_asset": {
+    "canonical_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb",
+    "local_executable_body_sha256": "7a84a87c5f7b59e80f53a556e076b15f1b5a9905e072a387328981e58b4c7570",
+    "path": "core/operations/database/institutional-evaluation/20260831_sird_institutional_evaluation_replace_active_batch.sql",
+    "sha256": "133fabd918f6b81f5c3d545cc5546d473166fecf42157f97e566090a6243a2f3"
+  },
+  "procedure_deployed_inside_transaction": {
+    "canonical_definition_sha256": "f41637ff41a77f5f74056e3736bb5bb852a1e1033dfecd8accfbf45936ebf4eb",
+    "canonical_matches_asset": true,
+    "database_definition_sha256": "25ccdd3e45ff6525bb2bab509dcda33cb5bd7b934814faa6a3f4b08a08b2917d"
+  },
+  "procedure_resultsets": {
+    "detail_rows": 100,
+    "detail_semantic_sha256": "a14d445123eaaa279e5f3691fa104908df7d3141e5883965da656d30ac68272e",
+    "summaries": [
+      {
+        "active_n_rows": 100,
+        "actual_rows": 100,
+        "check_stage": "new-precheck",
+        "expected_rows": 100,
+        "max_rpt_seq": 3986,
+        "min_rpt_seq": 3887
+      },
+      {
+        "active_y_rows": 100,
+        "actual_rows": 100,
+        "changed_value_rows": 100,
+        "check_stage": "old-precheck",
+        "expected_rows": 100
+      },
+      {
+        "audit_rows": 200,
+        "check_stage": "audit",
+        "distinct_audit_rpt_seq": 200,
+        "expected_rows": 200,
+        "patch_id": "IE-20260831-1150626-C2-PREVIEW-001"
+      },
+      {
+        "activated_new_rows": 100,
+        "changed_rows": 200,
+        "check_stage": "postcheck",
+        "deactivated_old_rows": 100,
+        "expected_changed_rows": 200,
+        "serial_key_incremented_rows": 200,
+        "version_incremented_rows": 200
+      }
+    ]
+  },
+  "schema_version": "udb.institutional-evaluation.production-replacement-rollback-preview.v1",
+  "state_after_rollback_equals_before": true,
+  "success": true,
+  "transaction_count_after_rollback": 0,
+  "transaction_outcome": "rollback"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "udb.institutional-evaluation.g1-test-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "decision": "pass",
+  "python_unittest": {"passed": 33, "failed": 0, "skipped": 0},
+  "dotnet_solution": {
+    "runtime": "/home/cys/.codex/skills/test/scripts/test.py run",
+    "event_id": "9e4f2916-5196-4cdb-bb13-aade2720c4ea",
+    "correlation_id": "f2f5b8f2-7534-4d3d-9f47-2166cb7ef17d",
+    "timestamp": "2026-08-31T14:04:36.030414+08:00",
+    "target": "src/cli/IPWeb.AccountingImport.slnx",
+    "passed": 188,
+    "failed": 0,
+    "skipped": 0
+  },
+  "toolchain_limitation": "the official pytest adapter could not run because pytest is not installed; the repository Python suite was executed with unittest and passed 33/33"
+}

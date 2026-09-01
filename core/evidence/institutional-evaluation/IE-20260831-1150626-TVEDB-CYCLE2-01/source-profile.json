@@ -1,0 +1,95 @@
+{
+  "schema_version": "udb.institutional-evaluation.source-profile.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "source_workbook": {
+    "sheet": "第二週期校務評鑑-公開",
+    "dimension": "A1:J75",
+    "school_rows": 73,
+    "columns": 10,
+    "formula_count": 0,
+    "hidden_rows": 0,
+    "hidden_columns": 0,
+    "external_links": 0,
+    "equals_original_public_sheet_values": true
+  },
+  "domain_profile": {
+    "report_code": "評2-2",
+    "institution_group": "技專校院",
+    "data_source": "TVEDB",
+    "cycle_sequence": 2,
+    "cycle_start": 113,
+    "cycle_end": 117,
+    "categories": [
+      "校務治理與發展策略",
+      "教師教學品質之確保與支援",
+      "學生學習品質之確保與成效提升",
+      "自我改善與精進",
+      "備註"
+    ]
+  },
+  "value_distribution": {
+    "four_evaluation_columns": {
+      "-": 144,
+      "通過": 129,
+      "有條件通過": 17,
+      "未通過": 2
+    },
+    "remarks": {
+      "blank": 37,
+      "預計115學年度受評": 17,
+      "預計116學年度受評": 13,
+      "預計117學年度受評": 5,
+      "112學年度停招、預計116學年度停辦": 1
+    }
+  },
+  "baseline_comparison": {
+    "path": "external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx",
+    "sha256": "1b1a2418cc77ee0fe534371669a48b21d34eee19301836c5631707fc871b6220",
+    "roster_equal": true,
+    "baseline_school_rows": 73,
+    "new_school_rows": 73,
+    "changed_schools": 20,
+    "unchanged_schools": 53,
+    "change_pattern": "20 schools changed from 114學年度受評中 and four '-' values to published results and a blank remark"
+  },
+  "derived_import": {
+    "profile": "tvedb-cycle2-1150626",
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "sheet": "校務評鑑",
+    "size_bytes": 9217,
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae",
+    "transformation_script": "core/operations/institutional-evaluation-import/scripts/prepare_tvedb_cycle2_1150626.py",
+    "transformation_receipt": "transformation-receipt.json",
+    "school_count": 20,
+    "rows": 100,
+    "categories_per_school": 5,
+    "value_counts": {
+      "通過": 69,
+      "有條件通過": 11,
+      "備註:-": 20
+    },
+    "deterministic_rerun_byte_parity": true
+  },
+  "changed_school_results": [
+    {"university_id":"0022","name":"國立臺灣科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"0033","name":"國立虎尾科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"0053","name":"國立高雄科技大學","values":["有條件通過","通過","通過","通過"],"remark":""},
+    {"university_id":"0221","name":"國立臺南護理專科學校","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"0222","name":"國立臺東專科學校","values":["有條件通過","通過","通過","有條件通過"],"remark":""},
+    {"university_id":"1025","name":"嘉南藥理大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1030","name":"龍華科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1031","name":"輔英科技大學","values":["有條件通過","有條件通過","有條件通過","有條件通過"],"remark":""},
+    {"university_id":"1032","name":"明新科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1036","name":"健行科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1037","name":"正修科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1038","name":"萬能科技大學","values":["有條件通過","有條件通過","通過","通過"],"remark":""},
+    {"university_id":"1055","name":"中華醫事科技大學","values":["有條件通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1060","name":"南開科技大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1072","name":"敏實科技大學","values":["有條件通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1075","name":"文藻外語大學","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1282","name":"馬偕醫護管理專科學校","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1283","name":"仁德醫護管理專科學校","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1284","name":"樹人醫護管理專科學校","values":["通過","通過","通過","通過"],"remark":""},
+    {"university_id":"1285","name":"慈惠醫護管理專科學校","values":["通過","通過","通過","通過"],"remark":""}
+  ]
+}

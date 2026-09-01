@@ -1,0 +1,53 @@
+{
+  "schema_version": "udb.institutional-evaluation.g2-pre-execution-read-only.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "observed_at": "2026-08-31",
+  "mode": "select-only",
+  "success": false,
+  "decision": "stop-before-production-write",
+  "database_identity": {
+    "server": "db-100",
+    "database": "HEIP_114_PRODUCTION",
+    "collation": "Chinese_Taiwan_Stroke_CI_AS",
+    "product_version": "15.0.4455.2"
+  },
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae",
+    "rows": 100,
+    "universities": 20
+  },
+  "schema": {
+    "main_table_columns": 16,
+    "select_snapshot_fingerprint_sha256": "f8855377e5a419ea599eda8a50797ee9fd86a7e21df60b3c119fd80bc7babb01"
+  },
+  "before_snapshot": {
+    "main_total_rows": 1748,
+    "cycle_active_rows": 365,
+    "cycle_inactive_rows": 0,
+    "max_rpt_seq": 3886,
+    "seq_rpt_now_value": 321699497,
+    "log_rows": 20
+  },
+  "target_business_keys": {
+    "expected": 100,
+    "active_old_rows": 100,
+    "inactive_candidate_rows": 0,
+    "new_values_different_from_active_old": 100,
+    "resolved_current_universities": 20
+  },
+  "view_impact": {
+    "name": "dbo.OPENDATA_MOE_INSTITUTIONAL_EVALUATION_TVEDB_CYCLE2_REPORT_VIEW",
+    "definition_sha256": "5ce942bdcb9558e9f9da7cf2866121240e74aef536623124a4828963a0b523ba",
+    "contains_active_y_filter": false,
+    "groups_by_active": true,
+    "current_rows": 73,
+    "current_active_distribution": {"Y": 73},
+    "predicted_inactive_candidate_groups_added": 20,
+    "predicted_rows_after_g2_insert": 93,
+    "reason": "ACTIVE is selected and grouped, but the source query does not filter IE.active='Y'."
+  },
+  "failed_precondition": "A production candidate insert must not change the live report projection before the independent publication gate.",
+  "required_resolution": "Apply and verify the governed ACTIVE='Y' View filter before retrying G2, or obtain an explicit expanded authorization that acknowledges immediate 73-to-93 live View output.",
+  "production_database_side_effects": false
+}

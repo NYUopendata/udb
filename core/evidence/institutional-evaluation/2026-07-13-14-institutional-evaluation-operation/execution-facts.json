@@ -1,0 +1,252 @@
+{
+  "schema_version": "udb.institutional-evaluation.execution-evidence.v1",
+  "evidence_id": "IE-20260713-14-OPERATION",
+  "status": "reconstructed-partial",
+  "review_state": "尚待人工確認",
+  "reconstructed_on": "2026-08-31",
+  "scope": {
+    "report_code": "評1-3",
+    "table": "dbo.sird_institutional_evaluation",
+    "operation_started_at": "2026-07-13T15:59:38+08:00",
+    "operation_last_observed_at": "2026-07-14T09:44:19+08:00"
+  },
+  "provenance": {
+    "codex_session": {
+      "session_id": "019f5a24-b77f-7143-bb94-14cbc9c94b34",
+      "logical_path": ".codex/sessions/2026/07/13/rollout-2026-07-13T14-23-03-019f5a24-b77f-7143-bb94-14cbc9c94b34.jsonl",
+      "sha256_at_reconstruction": "795cfbaf1c88869b16ef5cf1d9c61bbe80ce98ec157f4fb47957fd098053ab37",
+      "size_bytes_at_reconstruction": 5368635
+    },
+    "repository": {
+      "pull_request": "https://github.com/NYUopendata/udb/pull/312",
+      "implementation_commit": "0f6f2e74757101519a1504406ef178bd30f733ec",
+      "merge_commit": "ab022d227d3343f18eb6d928cacd80e7dce6658e"
+    },
+    "inputs": [
+      {
+        "role": "cli-source-workbook",
+        "path": "external/import/高教_114年度下半年第三週期大學校院校務評鑑認可結果_ImportExcel.xlsx",
+        "size_bytes": 6194,
+        "sha256_observed_on_2026_08_31": "a7b3e34481a470374a85173d6dca8bbdecf9f32b1c44bf7ac7e47b69ef4260af",
+        "git_tracking": "untracked",
+        "same_bytes_as_execution_time": "尚待確認"
+      },
+      {
+        "role": "original-pdf",
+        "path": "external/import/附件一、114年度下半年第三週期大學校院校務評鑑認可結果.pdf",
+        "size_bytes": 293519,
+        "sha256": "80385648bc9cc8e001e1c1aea55a063e13d910ca080a75518650fe28c4e5cd0b",
+        "git_tracking": "untracked",
+        "hash_observed_at_execution_and_reconstruction": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "json-preflight-missing-connection",
+      "time": "2026-07-13T15:59:41+08:00",
+      "result": "failed-securely",
+      "facts": {
+        "issue_code": "UniversityLookupUnavailable",
+        "reason": "Opendata connection mapping was not available",
+        "database_write": false
+      },
+      "session_lines": [558, 559]
+    },
+    {
+      "id": "json-preflight-tls-failure",
+      "time": "2026-07-13T16:04:13+08:00",
+      "result": "failed-securely",
+      "facts": {
+        "source_rows": 20,
+        "last_completed_stage": "Validate",
+        "reason": "pre-login handshake failure",
+        "database_write": false
+      },
+      "session_lines": [658, 659]
+    },
+    {
+      "id": "json-prewrite",
+      "time": "2026-07-13T16:04:26+08:00",
+      "result": "success",
+      "facts": {
+        "source_rows": 20,
+        "prepared_rows": 20,
+        "committed_rows": 20,
+        "stage_count": 7,
+        "issues": 0,
+        "database_side_effects": false,
+        "artifact_path_at_execution": "/tmp/institutional-evaluation-prewrite.json",
+        "artifact_present_on_2026_08_31": false
+      },
+      "session_lines": [663, 664]
+    },
+    {
+      "id": "mssql-column-mapping-failure",
+      "time": "2026-07-13T16:05:40+08:00",
+      "result": "rolled-back",
+      "facts": {
+        "source_rows": 20,
+        "reason": "SqlBulkCopy column mapping did not match the case-sensitive physical schema",
+        "database_write": false
+      },
+      "session_lines": [683, 684]
+    },
+    {
+      "id": "mssql-import",
+      "time": "2026-07-13T16:06:22+08:00",
+      "result": "success",
+      "facts": {
+        "source_rows": 20,
+        "prepared_rows": 20,
+        "committed_rows": 20,
+        "stage_count": 7,
+        "issues": 0,
+        "database_side_effects": true
+      },
+      "session_lines": [698, 699]
+    },
+    {
+      "id": "post-import-query",
+      "time": "2026-07-13T16:06:38+08:00",
+      "result": "success",
+      "facts": {
+        "rpt_seq_start": 3867,
+        "rpt_seq_end": 3886,
+        "rows": 20,
+        "universities": 10,
+        "active_n_rows": 20,
+        "hedb_rows": 20,
+        "cycle_3_112_114_rows": 20,
+        "six_year_results": 9,
+        "three_year_results": 1,
+        "remark_rows": 10
+      },
+      "session_lines": [704, 705]
+    },
+    {
+      "id": "cli-solution-tests",
+      "time": "2026-07-13T16:06:51+08:00",
+      "result": "success",
+      "facts": {
+        "total": 175,
+        "failed": 0,
+        "unit": 107,
+        "functional": 47,
+        "integration": 4,
+        "analyzer": 9,
+        "architecture": 8
+      },
+      "session_lines": [708, 709]
+    },
+    {
+      "id": "activation-final-commit",
+      "time": "2026-07-14T09:07:50+08:00",
+      "result": "success-after-two-rolled-back-attempts",
+      "facts": {
+        "rows": 20,
+        "rpt_seq_start": 3867,
+        "rpt_seq_end": 3886,
+        "active_transition": "N-to-Y",
+        "serial_transition": "1-to-2",
+        "same_connection_verified": true,
+        "new_connection_verified": true
+      },
+      "session_lines": [886, 893, 900, 901, 907, 908]
+    },
+    {
+      "id": "duplicate-discovery",
+      "time": "2026-07-14T09:18:36+08:00",
+      "result": "duplicates-found",
+      "facts": {
+        "new_batch_internal_duplicates": 0,
+        "overlapping_old_active_rows": 18,
+        "comparison_key": ["cycle", "data_source", "university", "category"]
+      },
+      "session_lines": [958, 959]
+    },
+    {
+      "id": "duplicate-old-row-deactivation",
+      "time": "2026-07-14T09:28:47+08:00",
+      "result": "success",
+      "facts": {
+        "rows": 18,
+        "active_transition": "Y-to-N",
+        "serial_transition": "1-to-2",
+        "keep_batch_rows": 20,
+        "keep_batch_active_y_rows": 20,
+        "new_connection_verified": true
+      },
+      "session_lines": [1072, 1073]
+    },
+    {
+      "id": "report-view-filter",
+      "time": "2026-07-14T09:36:39+08:00",
+      "result": "success",
+      "facts": {
+        "filter_added": "IE.active = 'Y'",
+        "post_change_active_distribution": {
+          "Y": 76
+        },
+        "tracked_ddl_artifact_created": false
+      },
+      "session_lines": [1094, 1095]
+    },
+    {
+      "id": "yangming-old-row-deactivation",
+      "time": "2026-07-14T09:39:45+08:00",
+      "result": "success",
+      "facts": {
+        "rpt_seq": [3721, 3797],
+        "rows": 2,
+        "active_transition": "Y-to-N",
+        "serial_transition": "1-to-2",
+        "view_evaluation_result": "通過-效期六年",
+        "view_remark": "-"
+      },
+      "session_lines": [1135, 1136]
+    },
+    {
+      "id": "audit-gap-discovery",
+      "time": "2026-07-14T09:44:19+08:00",
+      "result": "gap-found",
+      "facts": {
+        "log_table_exists": true,
+        "main_table_trigger_count": 0,
+        "log_total_rows_observed": 20,
+        "log_rows_for_recently_deactivated_20_rows": 0
+      },
+      "session_lines": [1150, 1151, 1154, 1155]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "CURRENT-DATABASE-STATE",
+      "status": "尚待確認",
+      "reason": "No database query was executed during the 2026-08-31 reconstruction."
+    },
+    {
+      "id": "SOURCE-WORKBOOK-CONTROL",
+      "status": "尚待確認",
+      "reason": "The workbook is present locally but remains untracked; no contemporaneous workbook hash was recorded."
+    },
+    {
+      "id": "AUDIT-BACKFILL",
+      "status": "not-executed",
+      "path": "core/operations/database/institutional-evaluation/20260714_sird_institutional_evaluation_deactivation_audit_backfill.sql"
+    },
+    {
+      "id": "REPORT-VIEW-DDL-ASSET",
+      "status": "尚待確認",
+      "reason": "The live view was changed, but a governed DDL artifact was not created in the operation session."
+    },
+    {
+      "id": "ORIGINAL-TEMP-ARTIFACTS",
+      "status": "missing",
+      "paths": [
+        "/tmp/institutional-evaluation-prewrite.json",
+        "/tmp/institutional-evaluation-build.log"
+      ]
+    }
+  ]
+}

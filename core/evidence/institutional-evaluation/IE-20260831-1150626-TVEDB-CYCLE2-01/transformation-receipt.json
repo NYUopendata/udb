@@ -1,0 +1,55 @@
+{
+  "schema_version": "udb.institutional-evaluation.transformation-receipt.v1",
+  "evidence_id": "IE-20260831-1150626-TVEDB-CYCLE2-01",
+  "profile": "tvedb-cycle2-1150626",
+  "source": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626.xlsx",
+    "sha256": "16edcf1b48afad0066c2a78738fb14d89bce0603e560d6bd3bfd1b3e85ab4fc1",
+    "school_count": 73
+  },
+  "baseline": {
+    "path": "external/import/校務評鑑/114.11.05提供/技專-校務評鑑二週期結果(台評會提供)_奉核.xlsx",
+    "sha256": "1b1a2418cc77ee0fe534371669a48b21d34eee19301836c5631707fc871b6220",
+    "school_count": 73
+  },
+  "transformation": {
+    "strategy": "replace-only-changed-business-keys",
+    "changed_school_count": 20,
+    "changed_codes": [
+      "0022",
+      "0033",
+      "0053",
+      "0221",
+      "0222",
+      "1025",
+      "1030",
+      "1031",
+      "1032",
+      "1036",
+      "1037",
+      "1038",
+      "1055",
+      "1060",
+      "1072",
+      "1075",
+      "1282",
+      "1283",
+      "1284",
+      "1285"
+    ],
+    "category_count_per_school": 5,
+    "output_row_count": 100,
+    "blank_note_normalization": "-",
+    "value_counts": {
+      "通過": 69,
+      "有條件通過": 11,
+      "備註:-": 20
+    }
+  },
+  "output": {
+    "path": "external/import/校務評鑑/115.08.28提供/技專-校務評鑑二週期結果(台評會提供)-1150626_ImportExcel.xlsx",
+    "sheet": "校務評鑑",
+    "size_bytes": 9217,
+    "sha256": "f3ecdedc35f0942b667d2ade6b02b607e7b75a8bf43908e23e31ec226dc755ae"
+  }
+}
