@@ -4,11 +4,16 @@ kind: docker_database_bootstrap_contract
 display_key: accounting_test_db_bootstrap
 metadata:
   created_date: "2026-04-23"
-  version: "1.4.2"
+  version: "1.5.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#accountingtest_dbbootstrap
   changelog:
+    - version: "1.5.0"
+      date: "2026-08-31"
+      category: minor
+      change_set: institutional_evaluation_schema_and_acceptance
+      binding_ref: narratives/accounting-test-db.md#version-150
     - version: "1.4.2"
       date: "2026-04-30"
       category: patch
@@ -78,15 +83,19 @@ runtime:
       environment:
         QUERYSERVICE_SCHEMA_PATH: env:QUERYSERVICE_SCHEMA_PATH
         ACCOUNTING_SCHEMA_PATH: env:ACCOUNTING_SCHEMA_PATH
+        INSTITUTIONAL_EVALUATION_SCHEMA_PATH: env:INSTITUTIONAL_EVALUATION_SCHEMA_PATH
         UNIVERSITY_SEED_PATH: env:UNIVERSITY_SEED_PATH
 database:
   name_env: DB_NAME
   default_name: IPWEB_ACCOUNTING_IT
   recovery_model: SIMPLE
+  collation: Chinese_Taiwan_Stroke_CI_AS
+  collation_authority: read_only_HEIP_114_PRODUCTION_observation_2026_08_31
 init_order:
   - docker/accounting-import-mssql/sql/00-create-database.sql
   - docker/accounting-import-mssql/.local/generated/01-queryservice-schema.sql
   - docker/accounting-import-mssql/.local/generated/02-accounting-schema.sql
+  - docker/accounting-import-mssql/.local/generated/02-institutional-evaluation-schema.sql
   - docker/accounting-import-mssql/sql/03-reference-seed.sql
   - docker/accounting-import-mssql/.local/generated/03-seed-universities.sql
   - docker/accounting-import-mssql/sql/04-clear-report-tables.sql
@@ -173,6 +182,31 @@ accounting_schema:
     - ACCOUNTING_BALANCE_OF_PAYMENTS
     - ACCOUNTING_FINANCIAL_RATIO
     - ACCOUNTING_FINANCIAL_MONITORING_INDICATOR
+institutional_evaluation_schema:
+  ddl_source:
+    type: governed_create_table_sql
+    generator: docker/accounting-import-mssql/scripts/render-institutional-evaluation-schema-from-authority.py
+    generated_sql: docker/accounting-import-mssql/.local/generated/02-institutional-evaluation-schema.sql
+    tracked_sql_policy: generated_only
+    main_table:
+      table: SIRD_INSTITUTIONAL_EVALUATION
+      source_document: Docs/ERD/HEIP_114_PRODUCTION/tables/sird_institutional_evaluation.md
+    log_table:
+      table: sird_institutional_evaluation_log
+      source_document: Docs/DatabasePatches/20260113_sird_institutional_evaluation_cycle3_fix.sql
+      required_columns:
+        - institutional_evaluation_log_key
+        - trx_mode
+        - patch_id
+        - log_trx_date
+  empty_after_init: true
+  acceptance_profile:
+    id: tvedb-cycle2-1150626
+    baseline_rows: 365
+    import_rows: 100
+    replacement_preview: rollback_only
+    cleanup_rows: 0
+    rerun_count: 2
 verification:
   import_not_null:
     script: docker/accounting-import-mssql/sql/91-verify-imported-not-null.sql
@@ -191,6 +225,8 @@ verification:
       left_ref:
         - queryservice_schema.tables
         - accounting_schema.tables
+        - institutional_evaluation_schema.ddl_source.main_table.table
+        - institutional_evaluation_schema.ddl_source.log_table.table
     queryservice_rows:
       operator: greater_than
       right_value: 0
@@ -216,3 +252,19 @@ verification:
     options:
       university_lookup: dapper
       format: json
+  institutional_evaluation_acceptance:
+    environment: Test
+    provider: mssql
+    verifier: src/cli/tools/verify_institutional_evaluation_mssql_acceptance.py
+    evidence_path: core/evidence/institutional-evaluation/IE-20260831-1150626-TVEDB-CYCLE2-01/container-g1-acceptance.json
+    observed_status: passed_on_2026_08_31
+    checks:
+      - baseline_365_active_rows
+      - inserted_100_inactive_rows
+      - exact_source_to_database_values
+      - contiguous_rpt_seq
+      - sequence_increment_100
+      - non_target_rows_unchanged
+      - replacement_transaction_rollback
+      - cleanup_to_empty
+      - second_run_same_business_result
