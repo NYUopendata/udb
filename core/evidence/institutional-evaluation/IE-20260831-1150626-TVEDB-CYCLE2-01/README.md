@@ -47,6 +47,7 @@
 - 正式切換後 cycle active／inactive 仍為 365／100；候選 `RPT_SEQ=3887–3986` 已全部有效，配對舊列全部失效。log 由 20 增至 220，正式 PatchId `IE-20260831-1150626-C2-REPLACE-001` 恰有 200 筆且逐筆為正確異動前快照。
 - View 仍為 73 列且皆為 `ACTIVE=Y`；20 個目標校均符合新版候選值，交易中驗證 53 個非目標校完全不變。受治理 replacement SP 已持久部署，stored definition canonical hash 與資產一致。
 - 交易內驗證後的第一個新連線與獨立程序第二次唯讀驗證皆通過；200 筆目標列、200 筆 Patch log、73 列 View 與 SP definition hash 均與 commit receipt 完全一致，transaction count 為 0。
+- PR #316 的三項 GitHub review 意見已逐項仲裁為成立並由 commit `d65814d7a` 修正、回覆及 resolve；完整回歸為 .NET 190/190、Python 39/39、Release build 0 diagnostics。本次是 production 完成後的程式強化，未開啟 production 連線，也未改寫正式 commit／verification receipts。
 
 ## 核心產物
 
@@ -78,6 +79,7 @@
 | [`production-replacement-commit.json`](production-replacement-commit.json) | G3／G4 單一交易 commit、200 筆 audit 與第一個新連線驗證 | pass-committed |
 | [`production-replacement-post-commit-verification.json`](production-replacement-post-commit-verification.json) | 獨立程序第二次新連線唯讀驗證 | pass-no-additional-write |
 | [`production-replacement-runner-test-receipt.json`](production-replacement-runner-test-receipt.json) | production 操作器聚焦 7/7 與完整 Python 35/35 測試 | pass-no-database-write |
+| [`github-code-review-arbitration.json`](github-code-review-arbitration.json) | PR #316 三項 review 的證據比對、仲裁、修正 commit、紅綠測試與 thread resolution | accepted-3-resolved-3; no-database-write |
 | [`test-receipt.json`](test-receipt.json) | test-first、聚焦與完整回歸結果 | pass |
 | [`build-receipt.json`](build-receipt.json) | 正式 build runtime 結果 | pass |
 | [`g1-container-test-receipt.json`](g1-container-test-receipt.json)／[`g1-container-build-receipt.json`](g1-container-build-receipt.json) | G1 完成後的完整回歸與 Release build | pass |

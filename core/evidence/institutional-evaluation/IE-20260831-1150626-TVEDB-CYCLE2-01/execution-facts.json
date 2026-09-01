@@ -227,6 +227,7 @@
     "replacement_commit": "production-replacement-commit.json",
     "replacement_post_commit_verification": "production-replacement-post-commit-verification.json",
     "replacement_runner_tests": "production-replacement-runner-test-receipt.json",
+    "github_code_review_arbitration": "github-code-review-arbitration.json",
     "replacement_operation_runner": "core/operations/institutional-evaluation-import/scripts/run_tvedb_cycle2_production_replacement.py",
     "next_gate_request": null,
     "next_gate": "G6-evidence-review-required",
@@ -367,6 +368,7 @@
     "SQL Server normalizes the stored CREATE OR ALTER PROCEDURE header; deployment verification must preserve raw definition hashes but use a governed canonical comparison for this header-only transformation.",
     "The rows identified by RPT_SEQ 3887 through 3986 are now the active published replacement; the paired former active rows are retained as inactive history.",
     "Raw pymssql reads of the VARCHAR NAME column are not authoritative text verification under code page 950; use server-side NVARCHAR conversion plus CP950 byte comparison.",
+    "The production runner was hardened after formal execution by PR 316 review commit d65814d7a. The executed runner hash remains 49d570851648a8364c2876ec8d52a89fff4ceaceae503bb38d2e1fbd105b0163; github-code-review-arbitration.json records the reviewed hash and proves the formal production receipts were not rewritten.",
     "aagp-audit governance status could not run because 治理/state.json is absent and its failure path uses datetime.UTC unavailable in the installed Python.",
     "G6 human evidence review and the repository tracking decision for external source files remain pending; database publication itself is complete."
   ],
