@@ -1,5 +1,9 @@
 # UDB 爬蟲專案結構說明
 
+## 格式驗證流程
+
+`main.py` 的選項 1、3、4 在 CSV/Excel 匯出完成後，會呼叫 `check_export_format.py` 驗證固定格式。`core/ExportFormat.py` 提供匯出器與驗證器共用的欄位、總計、學校名稱與排序規則。輸出會放在 `yyyyMMddHHmm` 日期資料夾下，例如 `2026090416`。
+
 ## 📁 目錄結構總覽
 
 ```

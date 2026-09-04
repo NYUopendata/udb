@@ -1,4 +1,34 @@
-# 教育部 UDB 資訊公開表冊數據異動檢測工具 - 架構文件 (v2026.2.9)
+# 教育部 UDB 資訊公開表冊數據異動檢測工具 - 架構文件 (v2026.9.4)
+
+## 2026.9.4 格式驗證架構補充
+
+本工具的匯出流程新增固定格式契約與驗證器：
+
+```mermaid
+sequenceDiagram
+    participant User as 使用者
+    participant Main as main.py
+    participant Crawler as UdbCrawler
+    participant Export as ExcelExport
+    participant Checker as check_export_format.py
+    participant Compare as Validation
+
+    User->>Main: 選項 1、3 或 4
+    Main->>Crawler: 執行全部或單表檢測
+    Crawler->>Export: 產生 CSV/Excel
+    Export->>Checker: 驗證欄位、總計、學校名稱與頁籤
+    alt 格式合規
+        Checker-->>Main: 驗證成功並回報輸出目的地
+        Main->>Compare: 選項 3 才繼續數據比對
+    else 格式不合規
+        Checker-->>Main: 驗證失敗與錯誤明細
+        Main-->>User: 選項 3 停止後續比對
+    end
+```
+
+新增模組：`core/ExportFormat.py` 集中五欄格式、總計、學校數與排序規則；`check_export_format.py` 檢查 CSV/XLSX 是否符合規範。選項 1、3、4 都會在輸出後執行檢查。
+
+輸出根目錄固定為 `表冊數據異動檢測工具`，每次執行在其下建立 `yyyyMMddHHmm` 資料夾，例如 `2026090416`。
 
 ### 🔄 重大變更：網站改版後的完整重構
 

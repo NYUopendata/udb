@@ -3,7 +3,9 @@
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-基於 `ARCHITECTURE.md` 架構文件重寫的 UDB 資訊公開表冊數據異動檢測工具，支援靈活的篩選器配置、單表查詢、網路共享輸出等功能。
+基於 `ARCHITECTURE.md` 架構文件重寫的 UDB 資訊公開表冊數據異動檢測工具，支援靈活的篩選器配置、單表查詢、網路共享輸出與匯出格式自動驗證。
+
+輸出流程固定為：檢測 → CSV/Excel 匯出 → 格式驗證。選項 3 在格式驗證通過後才會進行數據比對；選項 4 也會執行相同驗證。輸出資料夾格式為 `yyyyMMddHHmm`，例如 `2026090416`。
 
 ## 📦 執行檔下載
 
