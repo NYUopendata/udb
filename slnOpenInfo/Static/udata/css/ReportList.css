@@ -18,3 +18,21 @@
 	padding: 0.2rem 0.45rem;
 	line-height: 1.2;
 }
+
+.finance-report-list-table th:nth-child(n+2),
+.finance-report-list-table td:nth-child(n+2),
+.evaluation-report-list-table th:nth-child(n+2),
+.evaluation-report-list-table td:nth-child(n+2),
+.research-report-list-table th:nth-child(n+2),
+.research-report-list-table td:nth-child(n+2),
+.school-report-list-table th:nth-child(n+2),
+.school-report-list-table td:nth-child(n+2),
+.student-report-list-table th:nth-child(n+2),
+.student-report-list-table td:nth-child(n+2),
+.teacher-report-list-table th:nth-child(n+2),
+.teacher-report-list-table td:nth-child(n+2) {
+	width: 6.5rem;
+	min-width: 6.5rem;
+	max-width: 6.5rem;
+	white-space: nowrap;
+}
