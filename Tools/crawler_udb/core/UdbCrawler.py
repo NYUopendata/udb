@@ -9,6 +9,7 @@ from entities import Result, TableData
 from parsers import LegacyFilterParser, APIFilterParser
 from core.Logger import Logger
 from core.Request import RequestHandler
+from core.ExportFormat import DETAIL_HEADERS, detail_rows
 import core.FileReader as FR
 import csv
 
@@ -198,18 +199,17 @@ class UdbCrawler:
                     # 取得所有學校選項（排除空值）
                     all_schools = [opt for opt in filter_obj.options if opt != '']
                     school_count = len(all_schools)
+                    unfiltered_count = self._query_data_count(table.filterUrl, filter_obj.name, '')
+                    result.addDetail('不篩選', '-', unfiltered_count)
+                    self.logger.print(f'[篩選] 不篩選 = -，共 {unfiltered_count} 筆')
+                    detail_count += 1
                     
                     # 查詢選取全部學校的筆數
                     all_schools_count = self._query_data_count_with_all_values(
                         table.filterUrl, filter_obj.name, all_schools)
-                    result.addDetail(filter_obj.chtName, str(school_count), all_schools_count)
-                    self.logger.print(f'[篩選] {filter_obj.chtName} = {school_count}，共 {all_schools_count} 筆')
-                    detail_count += 1
-                    
-                    # 添加「不篩選」記錄（查詢不加學校篩選的總筆數）
-                    unfiltered_count = self._query_data_count(table.filterUrl, filter_obj.name, '')
-                    result.addDetail('不篩選', '-', unfiltered_count)
-                    self.logger.print(f'[篩選] 不篩選 = -，共 {unfiltered_count} 筆')
+                    school_display = f'共{school_count}間'
+                    result.addDetail(filter_obj.chtName, school_display, all_schools_count)
+                    self.logger.print(f'[篩選] {filter_obj.chtName} = {school_display}，共 {all_schools_count} 筆')
                     detail_count += 1
                     continue  # 學校篩選器不逐一查詢每個學校
                 
@@ -348,16 +348,10 @@ class UdbCrawler:
         
         with open(filename, 'w', newline='', encoding='utf-8-sig') as f:
             writer = csv.writer(f)
-            writer.writerow(['表冊名稱', '篩選條件', '篩選值', '筆數'])
+            writer.writerow(DETAIL_HEADERS)
             
             for result in results:
-                for detail in result.details:
-                    writer.writerow([
-                        result.tableName,
-                        detail.filterName,
-                        detail.filterValue,
-                        detail.dataCount
-                    ])
+                writer.writerows(detail_rows(result))
         
         self.logger.print(f'[儲存] CSV 已儲存: {filename}')
     
@@ -386,7 +380,7 @@ class UdbCrawler:
         
         return []
     
-    def run(self):
+    def run(self, csv_filename: str = None):
         self.logger.print('='*60)
         self.logger.print('   UDB 資訊公開表冊數據異動檢測')
         self.logger.print('='*60)
@@ -417,7 +411,7 @@ class UdbCrawler:
                     table_status[table.name] = {'status': 'error', 'details_count': 0, 'category': '未知', 'error': str(e)}
         
         if results:
-            self.save_csv(results)
+            self.save_csv(results, filename=csv_filename)
         
         self.logger.print(f'\n[完成] 共處理 {len(results)} 張表冊')
         return results, table_status
