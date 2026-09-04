@@ -8,6 +8,17 @@
     bool StaticFile = Convert.ToBoolean(ConfigurationSettings.AppSettings["StaticFile"]);
     string CurrentAcademicYear = ConfigurationSettings.AppSettings["CurrentAcademicYear"];
 }
+<style>
+    .finance-report-list-table > :not(caption) > * > * {
+        padding: 0.45rem 0.6rem;
+        vertical-align: middle;
+    }
+
+    .finance-report-list-table .btn {
+        padding: 0.2rem 0.45rem;
+        line-height: 1.2;
+    }
+</style>
 <div class="bordered-tab-contents ">
     <div class="CustomizePanel-Heading">
         <ul id="Query_Tab" class="nav nav-pills" role="tablist">
@@ -27,7 +38,7 @@
         <div id="Private_List" class="tab-pane fade ">
 
             <div class="table-responsive">
-                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline finance-report-list-table">
                     <thead>
                         <tr>
                             <th class="text-center">表冊名稱</th>
@@ -157,7 +168,7 @@
 
         <div id="Public_List" class="tab-pane fade show active">
             <div class="table-responsive">
-                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline">
+                <table class="table table-striped table-bordered table-hover dataTable no-footer dtr-inline finance-report-list-table">
                     <thead>
                         <tr>
                             <th class="text-center">表冊名稱</th>
