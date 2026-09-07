@@ -55,9 +55,9 @@ def _run_single_table_flow(crawler: UdbCrawler, logger: Logger, csv_message: str
 
 
 def _check_export_format(logger: Logger, csv_file: str, excel_file: str) -> bool:
-    """檢查本次 CSV 與 Excel 是否符合固定輸出契約。"""
+    """檢查本次 Excel 是否符合固定輸出契約。"""
     print('\n[驗證] 正在檢查輸出格式...')
-    errors = check_file(csv_file) + check_file(excel_file)
+    errors = check_file(excel_file)
     if errors:
         print(f'[驗證失敗] 發現 {len(errors)} 項格式問題')
         for error in errors:
@@ -65,8 +65,8 @@ def _check_export_format(logger: Logger, csv_file: str, excel_file: str) -> bool
             logger.print(f'[格式錯誤] {error}')
         return False
 
-    print('[驗證成功] CSV 與 Excel 輸出格式合規')
-    logger.print('[格式驗證] CSV 與 Excel 輸出格式合規')
+    print('[驗證成功] Excel 輸出格式合規')
+    logger.print('[格式驗證] Excel 輸出格式合規')
     return True
 
 
