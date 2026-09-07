@@ -8,7 +8,7 @@ import sys
 
 import openpyxl
 
-from core.ExportFormat import CATEGORY_ORDER, DETAIL_HEADERS, SUMMARY_HEADERS
+from core.ExportFormat import CATEGORY_ORDER, DETAIL_HEADERS, SUMMARY_HEADERS, natural_sort_key
 
 
 def _error(errors, message):
@@ -17,11 +17,26 @@ def _error(errors, message):
 
 def _check_detail_rows(rows, source, errors):
     table_rows = {}
+    previous_table = None
+    previous_filter = None
+    closed_filters = set()
     for row_number, row in enumerate(rows[1:], start=2):
         if len(row) != len(DETAIL_HEADERS):
             _error(errors, f'{source} 第 {row_number} 列欄位數不是 5')
             continue
         table_name, filter_name, filter_value, count, total = row
+        if previous_table is not None and table_name != previous_table:
+            if natural_sort_key(table_name) < natural_sort_key(previous_table):
+                _error(errors, f'{source} 第 {row_number} 列表冊排序錯誤：{table_name} 排在 {previous_table} 後')
+            closed_filters = set()
+            previous_filter = None
+        if table_name == previous_table and filter_name != previous_filter:
+            if filter_name in closed_filters:
+                _error(errors, f'{source} 第 {row_number} 列篩選器排序錯誤：{filter_name} 群組重新出現')
+            if previous_filter is not None:
+                closed_filters.add(previous_filter)
+        previous_table = table_name
+        previous_filter = filter_name
         if not str(table_name).strip() or not str(filter_name).strip():
             _error(errors, f'{source} 第 {row_number} 列缺少表冊名稱或篩選條件')
         if not isinstance(count, int) or count < 0:
@@ -33,13 +48,13 @@ def _check_detail_rows(rows, source, errors):
         table_rows.setdefault(table_name, []).append((row_number, filter_name, filter_value, count, total))
 
     for table_name, rows_for_table in table_rows.items():
-        if rows_for_table[0][1] != '不篩選':
+        if rows_for_table[0][1] not in ('不篩選', '無篩選條件'):
             _error(errors, f'{source} {table_name} 第一筆明細必須是「不篩選」')
         groups = {}
         for row in rows_for_table:
             groups.setdefault(row[1], []).append(row)
         for filter_name, group in groups.items():
-            if filter_name == '不篩選':
+            if filter_name in ('不篩選', '無篩選條件'):
                 continue
             last_row = group[-1]
             if filter_name == '學校名稱' and not re.fullmatch(r'共\d+間', str(last_row[2])):
@@ -106,11 +121,40 @@ def check_file(path):
     return check_csv(path) if path.lower().endswith('.csv') else check_excel(path)
 
 
+def _read_csv_rows(path):
+    with open(path, 'r', encoding='utf-8-sig', newline='') as file:
+        return [[str(value) for value in row] for row in csv.reader(file)][1:]
+
+
+def _read_excel_detail_rows(path):
+    workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    rows = []
+    for sheet_name in workbook.sheetnames:
+        if sheet_name == '匯出清單':
+            continue
+        sheet = workbook[sheet_name]
+        rows.extend(list(sheet.iter_rows(min_row=2, values_only=True)))
+    return [[str(value) if value is not None else '' for value in row] for row in rows]
+
+
+def check_pair(csv_path, excel_path):
+    """確認 CSV 與 Excel 的明細欄位及排序完全一致。"""
+    csv_rows = _read_csv_rows(csv_path)
+    excel_rows = _read_excel_detail_rows(excel_path)
+    if csv_rows != excel_rows:
+        return [f'CSV 與 Excel 明細內容或排序不一致：{csv_path} / {excel_path}']
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(description='檢查 UDB CSV/Excel 匯出格式')
     parser.add_argument('files', nargs='+', help='要檢查的 CSV 或 XLSX 檔案')
     args = parser.parse_args()
     errors = [error for path in args.files for error in check_file(path)]
+    csv_files = [path for path in args.files if path.lower().endswith('.csv')]
+    excel_files = [path for path in args.files if path.lower().endswith(('.xlsx', '.xlsm'))]
+    if len(csv_files) == 1 and len(excel_files) == 1:
+        errors.extend(check_pair(csv_files[0], excel_files[0]))
     if errors:
         print('[不合規]')
         print('\n'.join(f'- {error}' for error in errors))

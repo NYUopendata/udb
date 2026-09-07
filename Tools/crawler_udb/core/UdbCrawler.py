@@ -9,7 +9,7 @@ from entities import Result, TableData
 from parsers import LegacyFilterParser, APIFilterParser
 from core.Logger import Logger
 from core.Request import RequestHandler
-from core.ExportFormat import DETAIL_HEADERS, detail_rows
+from core.ExportFormat import DETAIL_HEADERS, detail_rows, sort_results
 import core.FileReader as FR
 import csv
 
@@ -350,7 +350,7 @@ class UdbCrawler:
             writer = csv.writer(f)
             writer.writerow(DETAIL_HEADERS)
             
-            for result in results:
+            for result in sort_results(results):
                 writer.writerows(detail_rows(result))
         
         self.logger.print(f'[儲存] CSV 已儲存: {filename}')

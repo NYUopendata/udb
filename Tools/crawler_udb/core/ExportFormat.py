@@ -13,6 +13,15 @@ def natural_sort_key(text):
     return [int(part) if part.isdigit() else part for part in re.split(r'(\d+)', text)]
 
 
+def sort_results(results):
+    """依類別與表冊編號固定輸出順序。"""
+    category_index = {category: index for index, category in enumerate(CATEGORY_ORDER)}
+    return sorted(results, key=lambda result: (
+        category_index.get(result.category, len(CATEGORY_ORDER)),
+        natural_sort_key(result.tableName),
+    ))
+
+
 def detail_rows(result):
     """將 Result 明細轉成右側舊版的五欄輸出格式。"""
     unfiltered = [detail for detail in result.details if detail.filterName == '不篩選']
