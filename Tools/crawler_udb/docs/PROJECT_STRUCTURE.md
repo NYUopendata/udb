@@ -2,7 +2,9 @@
 
 ## 格式驗證流程
 
-`main.py` 的選項 1、3、4 在 CSV/Excel 匯出完成後，會呼叫 `check_export_format.py` 驗證固定格式。`core/ExportFormat.py` 提供匯出器與驗證器共用的欄位、總計、學校名稱與排序規則。輸出會放在 `yyyyMMddHHmm` 日期資料夾下，例如 `2026090416`。
+`main.py` 的選項 1、3、4 在 CSV/Excel 匯出完成後，會呼叫 `check_export_format.py` 驗證 Excel 固定格式；CSV 不作為主流程阻擋條件。`core/ExportFormat.py` 提供匯出器與驗證器共用的欄位、總計、學校名稱與排序規則。輸出會放在 `yyyyMMddHHmm` 日期資料夾下，例如 `2026090416`。
+
+匯出格式、排序或驗證流程有變更時，必須同步更新 `docs/EXPORT_FORMAT_SPEC.md`、`docs/ARCHITECTURE.md`、本文件與 `README.md`。
 
 ## 📁 目錄結構總覽
 
@@ -15,6 +17,8 @@ crawler_udb/                           # 專案根目錄
 │   ├── 📄 UdbCrawler.py               # 爬蟲引擎核心（414 行）
 │   ├── 📄 Validation.py               # 資料驗證引擎（CSV diff）
 │   ├── 📄 ExcelExport.py              # Excel 匯出引擎（186 行）
+│   ├── 📄 ExportFormat.py             # 固定欄位、排序與列轉換規則
+│   ├── 📄 check_export_format.py      # Excel/CSV 格式檢查器
 │   ├── 📄 Logger.py                   # 日誌系統（終端+檔案）
 │   ├── 📄 FileReader.py               # .env 設定檔讀取器
 │   └── 📄 Request.py                  # HTTP 請求封裝（延遲機制）

@@ -16,7 +16,7 @@ sequenceDiagram
     User->>Main: 選項 1、3 或 4
     Main->>Crawler: 執行全部或單表檢測
     Crawler->>Export: 產生 CSV/Excel
-    Export->>Checker: 驗證欄位、總計、學校名稱與頁籤
+    Export->>Checker: 驗證 Excel 欄位、排序、總計、學校名稱與頁籤
     alt 格式合規
         Checker-->>Main: 驗證成功並回報輸出目的地
         Main->>Compare: 選項 3 才繼續數據比對
@@ -26,9 +26,18 @@ sequenceDiagram
     end
 ```
 
-新增模組：`core/ExportFormat.py` 集中五欄格式、總計、學校數與排序規則；`check_export_format.py` 檢查 CSV/XLSX 是否符合規範。選項 1、3、4 都會在輸出後執行檢查。
+新增模組：`core/ExportFormat.py` 集中五欄格式、總計、學校數與排序規則；`check_export_format.py` 可檢查 CSV/XLSX，但主流程只以 Excel 驗證結果作為阻擋條件。選項 1、3、4 都會在輸出後執行 Excel 檢查。
 
 輸出根目錄固定為 `表冊數據異動檢測工具`，每次執行在其下建立 `yyyyMMddHHmm` 資料夾，例如 `2026090416`。
+
+### 文件同步治理
+
+匯出欄位、排序、驗證流程或模組結構變更時，必須同一變更同步更新：
+
+- `docs/EXPORT_FORMAT_SPEC.md`：可交付格式與禁止變更規則。
+- `docs/ARCHITECTURE.md`：流程、模組責任與架構圖。
+- `docs/PROJECT_STRUCTURE.md`：檔案結構與模組清單。
+- `README.md` / `PR_DESCRIPTION.md`：使用流程與 PR 變更摘要。
 
 ### 🔄 重大變更：網站改版後的完整重構
 
