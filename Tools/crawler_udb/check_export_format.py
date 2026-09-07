@@ -16,8 +16,7 @@ def _error(errors, message):
 
 
 def _check_detail_rows(rows, source, errors):
-    table_totals = {}
-    school_totals = {}
+    table_rows = {}
     for row_number, row in enumerate(rows[1:], start=2):
         if len(row) != len(DETAIL_HEADERS):
             _error(errors, f'{source} 第 {row_number} 列欄位數不是 5')
@@ -29,20 +28,27 @@ def _check_detail_rows(rows, source, errors):
             _error(errors, f'{source} 第 {row_number} 列筆數不是非負整數')
         if total not in ('', None) and (not isinstance(total, int) or total < 0):
             _error(errors, f'{source} 第 {row_number} 列總計不是非負整數')
-        if table_name not in table_totals and total not in ('', None):
-            table_totals[table_name] = total
         if filter_name == '學校名稱' and not re.fullmatch(r'共\d+間', str(filter_value)):
             _error(errors, f'{source} 第 {row_number} 列學校數格式必須為「共N間」')
-        if filter_name == '學校名稱' and total not in ('', None):
-            school_totals.setdefault(table_name, set()).add(total)
+        table_rows.setdefault(table_name, []).append((row_number, filter_name, filter_value, count, total))
 
-    if not table_totals:
-        data_counts = [row[3] for row in rows[1:] if len(row) == len(DETAIL_HEADERS)]
-        if any(count != 0 for count in data_counts):
-            _error(errors, f'{source} 缺少表冊總計')
-    for table_name, totals in school_totals.items():
-        if len(totals) != 1:
-            _error(errors, f'{source} {table_name} 的學校數總計不一致')
+    for table_name, rows_for_table in table_rows.items():
+        if rows_for_table[0][1] != '不篩選':
+            _error(errors, f'{source} {table_name} 第一筆明細必須是「不篩選」')
+        groups = {}
+        for row in rows_for_table:
+            groups.setdefault(row[1], []).append(row)
+        for filter_name, group in groups.items():
+            if filter_name == '不篩選':
+                continue
+            last_row = group[-1]
+            if filter_name == '學校名稱' and not re.fullmatch(r'共\d+間', str(last_row[2])):
+                _error(errors, f'{source} {table_name} 學校名稱必須是最後一列且格式為「共N間」')
+            if last_row[4] in ('', None):
+                _error(errors, f'{source} {table_name} / {filter_name} 最後一列必須填寫總計')
+            for row in group[:-1]:
+                if row[4] not in ('', None):
+                    _error(errors, f'{source} 第 {row[0]} 列總計欄必須留白')
 
 
 def check_csv(path):

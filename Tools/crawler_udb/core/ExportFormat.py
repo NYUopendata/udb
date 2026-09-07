@@ -14,23 +14,35 @@ def natural_sort_key(text):
 
 
 def detail_rows(result):
-    """將 Result 明細轉成舊版五欄輸出格式。"""
-    rows = []
-    table_total = result.details[0].dataCount if result.details else 0
+    """將 Result 明細轉成右側舊版的五欄輸出格式。"""
+    unfiltered = [detail for detail in result.details if detail.filterName == '不篩選']
+    grouped = []
+    group_map = {}
 
     for detail in result.details:
-        total = table_total
-        if detail.filterName == '學校名稱':
-            total = detail.dataCount
-        elif rows:
-            total = ''
+        if detail.filterName == '不篩選':
+            continue
+        if detail.filterName not in group_map:
+            group_map[detail.filterName] = []
+            grouped.append(group_map[detail.filterName])
+        group_map[detail.filterName].append(detail)
 
-        rows.append([
-            result.tableName,
-            detail.filterName,
-            detail.filterValue,
-            detail.dataCount,
-            total,
-        ])
+    ordered_details = unfiltered[:]
+    for group in grouped:
+        totals = [detail for detail in group if detail.filterValue == '總計']
+        values = [detail for detail in group if detail.filterValue != '總計']
+        ordered_details.extend(values)
+
+    rows = []
+    group_totals = {group[0].filterName: next(
+        (detail.dataCount for detail in group if detail.filterValue == '總計'),
+        group[-1].dataCount,
+    ) for group in grouped if group}
+    for index, detail in enumerate(ordered_details):
+        is_group_end = index == len(ordered_details) - 1 or (
+            ordered_details[index + 1].filterName != detail.filterName
+        )
+        total = group_totals.get(detail.filterName, detail.dataCount) if is_group_end else ''
+        rows.append([result.tableName, detail.filterName, detail.filterValue, detail.dataCount, total])
 
     return rows
