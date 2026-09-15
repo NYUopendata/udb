@@ -66,7 +66,8 @@ namespace OpenData
                       "~/Static/udata/css/fontawesome.min.css",
                       "~/Static/udata/css/regular.min.css",
                       "~/Static/udata/css/brands.min.css",
-                      "~/Static/udata/css/solid.min.css"
+                      "~/Static/udata/css/solid.min.css",
+                      "~/Static/udata/css/ReportList.css"
                       ));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(

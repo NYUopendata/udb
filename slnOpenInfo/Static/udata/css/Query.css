@@ -610,3 +610,23 @@ ul.list-group:after {
 	margin-top: 0px !important;
     margin-bottom: 0px !important;
 }
+
+.finance-report-list-table > :not(caption) > * > *,
+.evaluation-report-list-table > :not(caption) > * > *,
+.research-report-list-table > :not(caption) > * > *,
+.school-report-list-table > :not(caption) > * > *,
+.student-report-list-table > :not(caption) > * > *,
+.teacher-report-list-table > :not(caption) > * > * {
+	padding: 0.45rem 0.6rem;
+	vertical-align: middle;
+}
+
+.finance-report-list-table .btn,
+.evaluation-report-list-table .btn,
+.research-report-list-table .btn,
+.school-report-list-table .btn,
+.student-report-list-table .btn,
+.teacher-report-list-table .btn {
+	padding: 0.2rem 0.45rem;
+	line-height: 1.2;
+}

@@ -3,10 +3,10 @@ Excel 報表生成模組
 """
 
 import xlsxwriter
-import re
 from datetime import datetime
 from entities import Result, ValidateResult
 import core.FileReader as FR
+from core.ExportFormat import CATEGORY_ORDER, DETAIL_HEADERS, SUMMARY_HEADERS, detail_rows, natural_sort_key
 import os
 
 # 讀取輸出路徑設定
@@ -15,22 +15,6 @@ setting_path = os.path.join(script_dir, '.env')
 setting = FR.GetSetting(setting_path) or {}
 OUTPUT_EXCEL_PATH = setting.get('OUTPUT_EXCEL_PATH', '.\\crawler_result_excel')
 OUTPUT_VALIDATION_PATH = setting.get('OUTPUT_VALIDATION_PATH', '.\\validation_result')
-
-
-def natural_sort_key(text):
-    """自然排序鍵函數，讓數字部分以數值方式排序
-    
-    範例：
-        學1-1 → (學, 1, -, 1)
-        學2-1 → (學, 2, -, 1)
-        學10 → (學, 10)
-    
-    這樣可以避免字串排序的問題（'10' < '2'）
-    """
-    def atoi(text):
-        return int(text) if text.isdigit() else text
-    
-    return [atoi(c) for c in re.split(r'(\d+)', text)]
 
 
 def exportCrawerResult(resultList, fileName: str = None, table_status: dict = None):
@@ -57,10 +41,8 @@ def exportCrawerResult(resultList, fileName: str = None, table_status: dict = No
         summary_sheet.set_column('D:D', 15)
         
         # 表頭
-        summary_sheet.write(0, 0, '表冊名稱', titleFormat)
-        summary_sheet.write(0, 1, '類別', titleFormat)
-        summary_sheet.write(0, 2, '狀態', titleFormat)
-        summary_sheet.write(0, 3, '明細筆數', titleFormat)
+        for col, header in enumerate(SUMMARY_HEADERS):
+            summary_sheet.write(0, col, header, titleFormat)
         
         # 按表冊名稱排序（使用自然排序）
         sorted_tables = sorted(table_status.items(), key=lambda x: natural_sort_key(x[0]))
@@ -99,7 +81,7 @@ def exportCrawerResult(resultList, fileName: str = None, table_status: dict = No
     
     # ===== 各類別頁籤 =====
     # 按類別分組並建立頁籤
-    for category in ['學生類', '教職類', '研究類', '校務類', '財務類', '校務評鑑', '未分類']:
+    for category in CATEGORY_ORDER:
         category_results = [r for r in resultList if r.category == category]
         if not category_results:
             continue
@@ -114,23 +96,19 @@ def exportCrawerResult(resultList, fileName: str = None, table_status: dict = No
         worksheet.set_column('A:A', 46.5)
         worksheet.set_column('B:B', 10)
         worksheet.set_column('C:C', 14)
-        worksheet.set_column('D:D', 9)
+        worksheet.set_column('D:E', 9)
         
         # 寫入表頭（只寫一次）
         row = 0
-        worksheet.write(row, 0, '表冊名稱', titleFormat)
-        worksheet.write(row, 1, '篩選條件', titleFormat)
-        worksheet.write(row, 2, '篩選值', titleFormat)
-        worksheet.write(row, 3, '筆數', titleFormat)
+        for col, header in enumerate(DETAIL_HEADERS):
+            worksheet.write(row, col, header, titleFormat)
         row += 1
         
         # 寫入資料
         for result in category_results:
-            for detail in result.details:
-                worksheet.write(row, 0, result.tableName, cellFormat)
-                worksheet.write(row, 1, detail.filterName, cellFormat)
-                worksheet.write(row, 2, detail.filterValue, cellFormat)
-                worksheet.write(row, 3, detail.dataCount, cellFormat)
+            for export_row in detail_rows(result):
+                for col, value in enumerate(export_row):
+                    worksheet.write(row, col, value, cellFormat)
                 row += 1
     
     workbook.close()
