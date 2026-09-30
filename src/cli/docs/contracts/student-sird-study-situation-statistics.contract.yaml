@@ -1,0 +1,482 @@
+schema: ipweb.contract.v1
+id: student.sird_study_situation_statistics.import
+kind: cli_import_contract
+display_key: student_sird_study_situation_statistics_import
+metadata:
+  created_date: "2026-05-29"
+  version: "0.1.0"
+  status: acceptance-complete
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentsird_study_situation_statisticsimport
+  changelog:
+    - version: "0.1.0"
+      date: "2026-05-29"
+      category: initial
+      change_set: initial_student_sird_study_situation_statistics_import_contract
+      binding_ref: narratives/student-sird-study-situation-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-sird-study-situation-statistics.md
+  sections:
+    context: narratives/student-sird-study-situation-statistics.md#context-bindings
+    source: narratives/student-sird-study-situation-statistics.md#source-bindings
+    normalization: narratives/student-sird-study-situation-statistics.md#normalization-bindings
+    pipeline: narratives/student-sird-study-situation-statistics.md#pipeline-bindings
+    persistence: narratives/student-sird-study-situation-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-sird-study-situation-statistics.md#acceptance-db-bindings
+    quality: narratives/student-sird-study-situation-statistics.md#quality-bindings
+context:
+  report:
+    code: 學6、7、8 / 學9(上下)
+    report_id: SirdStudySituationStatistics
+    title_zh: 在學學生修讀校際選課、輔系、雙主修、學分學程人次統計
+    source_catalog_ids:
+      - SRC-HEDB-STUDENT-1141201
+      - SRC-TVEDB-STUDENT-1141201
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmSirdStudySituationStatistics.cs
+    form: ImportExcel/OpenData/Student/FrmSirdStudySituationStatistics.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/SirdStudySituation/AggregateModel/StudySituationReport.cs
+    entity: ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Entity/StudySituation.cs
+    app_service: ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Service/StudySituationAppService.cs
+    create_command: ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Command/CreateStudySituationCommand.cs
+    batch_command: ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Command/BatchInsertStudySituationCommand.cs
+  target:
+    primary_table: SIRD_STUDY_SITUATION_STATISTICS
+command:
+  executable: ipweb-import
+  verbs:
+    - student-sird-study-situation-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/校庫/114【校庫】學生類.xlsx
+      sha256: 07ec7a0c0cba902812dd1e959b02874f606ca4ad7c229c76385cc66ce0119a29
+      worksheet: 學9(上下)
+      observed_data_rows: 11538
+      note: worksheet carries row 1 note, row 2 merged title, row 3 flat headers, and row 4+ data rows; row 2 true title is `學6、7 、8.校際選課、輔系、雙主修、學分學程人次`.
+    - source_id: SRC-TVEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/技專/學生類.xlsx
+      sha256: 0eee1831652639480ed9cfe57beb218639e4b38a8b12a419f6e0a154938ae519
+      worksheet: 學6、7、8
+      observed_data_rows: 4473
+      note: worksheet is a flat-header workbook and does not expose `學制代碼` / `單位類別`.
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor_and_tvedb_raw_compatibility
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學期
+        - 學校代碼
+        - 單位代碼
+        - 單位名稱
+        - 學制名稱
+        - 性別
+        - 校際選課人次
+        - 輔系人次
+        - 雙主修人次
+        - 學分學程人次
+      optional_headers:
+        - 學校名稱
+        - 學制代碼
+        - 單位類別
+    - shape: study_situation_grouped_headers
+      workflow_role: preprocessor_input_and_compatibility_only
+      note_row: 1
+      title_row: 2
+      header_row: 3
+      data_start_row: 4
+normalization:
+  policy: python_preprocessor_header_canonicalization_then_cli_reference_resolution
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        config_id: student-sird-study-situation-statistics-hedb
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        config_id: student-sird-study-situation-statistics-tvedb
+    output_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學期
+          - 學校代碼
+          - 學校名稱
+          - 單位代碼
+          - 單位名稱
+          - 學制代碼
+          - 學制名稱
+          - 性別
+          - 校際選課人次
+          - 輔系人次
+          - 雙主修人次
+          - 學分學程人次
+          - 單位類別
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學期
+          - 學校代碼
+          - 學校名稱
+          - 單位代碼
+          - 單位名稱
+          - 學制名稱
+          - 性別
+          - 校際選課人次
+          - 輔系人次
+          - 雙主修人次
+          - 學分學程人次
+          - 學制代碼
+          - 單位類別
+  synthetic_blank_columns:
+    - source_id: SRC-TVEDB-STUDENT-1141201
+      columns:
+        - 學制代碼
+        - 單位類別
+      rationale: raw TVEDB `學6、7、8` does not expose these headers, and the normalizer only tail-pads blank data cells. The blank provenance-only columns therefore stay at the end of the normalized workbook so CLI/OpenXML re-read does not left-shift `學制名稱` / `性別` / count columns.
+  compatibility_path:
+    policy: in_reader_grouped_header_flattening_without_source_mutation
+    note: raw HEDB note/title/header ingestion remains available for fixture review and emergency fallback, but the SOP primary path is Python normalization followed by CLI import.
+  header_aliases:
+    學校代碼(統計處): 學校代碼
+    學校代號: 學校代碼
+    單位代碼(統計處): 單位代碼
+    單位代碼(統計處代碼): 單位代碼
+    科系代碼: 單位代碼
+    學系名稱: 單位名稱
+    科系名稱: 單位名稱
+    學制班別: 學制名稱
+    學制班別(日間): 學制名稱
+    學分學程人次(含教育學程及一般學程): 學分學程人次
+  non_persisted_source_columns:
+    - column: 學校名稱
+      rationale: normalized workbook keeps school name for provenance only; target rows persist the resolved UNIVERSITY_KEY.
+    - column: 學制代碼
+      rationale: HEDB normalized workbook preserves the raw code for code-first lookup diagnostics, but target rows persist only the resolved SYSTEM_ID.
+    - column: 單位類別
+      rationale: source retains the research-institute discriminator for provenance, but the target table does not store this column.
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    university_key:
+      source: legacy university lookup by padded university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: validation_failure
+    report_master_key:
+      source: SYS_RPT_MST
+      query: YEAR + SEMESTER + ACTIVE='Y'
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: validation_failure
+    education_system_id:
+      source: SYS_SYSTEM_DET dual lookup
+      order:
+        - when_nonblank: 學制代碼
+          query_column: SCHOOL_SYSTEM
+        - fallback: 學制名稱
+          query_column: SYSTEM_NAME
+      persisted_value: SYSTEM_DET_KEY
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+    data_source:
+      source: complete_file_path_and_normalized_artifact_prefix
+      values:
+        - HEDB
+        - TVEDB
+    gender:
+      accepted_forms:
+        - 男
+        - 女
+        - M
+        - F
+        - Male
+        - Female
+      persisted_values:
+        - Male
+        - Female
+      note: nonblank unknown token is preserved verbatim, but acceptance evidence only observed `Male` / `Female`.
+    count_parser:
+      accepted_formats:
+        - nonnegative_integer
+        - blank_as_zero
+      reject:
+        - negative
+        - noninteger_literal
+    row_expansion:
+      source_row_to_target_rows: 4
+      tokens:
+        - Interscholastic
+        - Minor
+        - DoubleMajor
+        - Coures
+      note: `Coures` is the required legacy typo persisted into `STUDEY_KIND`.
+    legacy_blank_fallbacks:
+      department_id:
+        when_blank_and_department_name_present: N/A
+        persisted_columns:
+          - ISCED_ID
+          - DEPARTMENT_ID
+        legacy_ref: ImportExcel/OpenDataInputModel/Shared/AcademicDepartment.cs
+        observed_in_real_acceptance_rows: 0
+  target_defaults:
+    STUDY_SITUATION_SERIAL_KEY: 1
+    ISCED_ID: DEPARTMENT_ID
+    EXTERNAL_DEPARTMENT_ID: "-"
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  primary_table: SIRD_STUDY_SITUATION_STATISTICS
+  rules:
+    study_situation_key:
+      source: SYS_SEQ.SEQ_RPT
+      allocation: exact_prepared_row_count
+    rpt_seq:
+      source: target_table_max_plus_one
+      continuity: required
+    defaults:
+      study_situation_serial_key: 1
+      external_department_id: "-"
+      have_data: Y
+      active: N
+      trx_user_key: Robot
+      trx_user_serial_key: 1
+  legacy_parity_tokens:
+    study_kind_column: STUDEY_KIND
+    misspelled_study_kind: Coures
+  table_columns:
+    primary_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDY_SITUATION_STATISTICS.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  reference_seed_overrides:
+    note: Acceptance DB preserves the real HEDB SCHOOL_SYSTEM codes plus TVEDB-only name rows so code-first HEDB lookup and name-only TVEDB lookup converge to deterministic SYSTEM_DET_KEY values.
+    system_det_rows:
+      - system_det_key: SYSDET090001
+        system_det_serial_key: "90001"
+        school_system: RB1
+        system_name: 學士班
+        system_type: STUDENT09
+        data_id: RB1
+      - system_det_key: SYSDET090002
+        system_det_serial_key: "90002"
+        school_system: RD1
+        system_name: 博士班
+        system_type: STUDENT09
+        data_id: RD1
+      - system_det_key: SYSDET090003
+        system_det_serial_key: "90003"
+        school_system: RM1
+        system_name: 碩士班
+        system_type: STUDENT09
+        data_id: RM1
+      - system_det_key: SYSDET090004
+        system_det_serial_key: "90004"
+        school_system: RNB2
+        system_name: 進修學士班
+        system_type: STUDENT09
+        data_id: RNB2
+      - system_det_key: SYSDET090005
+        system_det_serial_key: "90005"
+        school_system: RNM2
+        system_name: 碩士在職專班
+        system_type: STUDENT09
+        data_id: RNM2
+      - system_det_key: SYSDET090006
+        system_det_serial_key: "90006"
+        school_system: TB8
+        system_name: 不分學制
+        system_type: STUDENT09
+        data_id: TB8
+      - system_det_key: SYSDET090011
+        system_det_serial_key: "90011"
+        school_system: RNB1
+        system_name: 二年制在職專班
+        system_type: STUDENT09
+        data_id: RNB1
+      - system_det_key: SYSDET090012
+        system_det_serial_key: "90012"
+        school_system: RB6
+        system_name: 學士後第二專長學位學程(日間)
+        system_type: STUDENT09
+        data_id: RB6
+      - system_det_key: SYSDET090013
+        system_det_serial_key: "90013"
+        school_system: TB2
+        system_name: 五年制專科班
+        system_type: STUDENT09
+        data_id: TB2
+      - system_det_key: SYSDET090007
+        system_det_serial_key: "90007"
+        school_system: S090007
+        system_name: 二技(日)
+        system_type: STUDENT09
+        data_id: S090007
+      - system_det_key: SYSDET090008
+        system_det_serial_key: "90008"
+        school_system: S090008
+        system_name: 五專(日)
+        system_type: STUDENT09
+        data_id: S090008
+      - system_det_key: SYSDET090009
+        system_det_serial_key: "90009"
+        school_system: S090009
+        system_name: 四技(日)
+        system_type: STUDENT09
+        data_id: S090009
+      - system_det_key: SYSDET090010
+        system_det_serial_key: "90010"
+        school_system: S090010
+        system_name: 四技進修部
+        system_type: STUDENT09
+        data_id: S090010
+      - system_det_key: SYSDET090014
+        system_det_serial_key: "90014"
+        school_system: S090014
+        system_name: 二專(日)
+        system_type: STUDENT09
+        data_id: S090014
+      - system_det_key: SYSDET090015
+        system_det_serial_key: "90015"
+        school_system: S090015
+        system_name: 二專進修部
+        system_type: STUDENT09
+        data_id: S090015
+      - system_det_key: SYSDET090016
+        system_det_serial_key: "90016"
+        school_system: S090016
+        system_name: 二技進修部
+        system_type: STUDENT09
+        data_id: S090016
+      - system_det_key: SYSDET090017
+        system_det_serial_key: "90017"
+        school_system: S090017
+        system_name: 進修學院(二技)
+        system_type: STUDENT09
+        data_id: S090017
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      note: When the deterministic school-list seed omits `1195 / 馬偕學校財團法人馬偕醫學院`, add it via an acceptance-only `extra-school-list.xlsx` workbook before bootstrap.
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SYSTEM_DET
+      object_role: education_system_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
+      seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names_and_codes
+      reset_policy: recreate_database_or_upsert_slice_specific_system_rows
+      verification_query_or_assertion: lookup by SCHOOL_SYSTEM first, then SYSTEM_NAME, returns SYSTEM_DET_KEY
+    - object_name: SYS_RPT_MST
+      object_role: report_master_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
+      seed_source: period rows passed by bootstrap renderer
+      reset_policy: recreate_database_or_reset seeded rows
+      verification_query_or_assertion: active YEAR/SEMESTER row exists for 113/1 and 113/2
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdStudySituationStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: SIRD_STUDY_SITUATION_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdStudySituationStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_STUDY_SITUATION_STATISTICS.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+quality:
+  required_tests:
+    - python3 -m pytest -q src/cli/tests/python/test_normalize_student_excel.py -k study_situation
+    - python3 -m pytest -q src/cli/tests/python/test_bootstrap_acceptance_db.py
+    - dotnet test src/cli/tests/IPWeb.AccountingImport.UnitTests/IPWeb.AccountingImport.UnitTests.csproj --no-restore --filter SirdStudySituationStatisticsTests --verbosity quiet
+    - dotnet test src/cli/tests/IPWeb.AccountingImport.FunctionalTests/IPWeb.AccountingImport.FunctionalTests.csproj --no-restore --filter SirdStudySituationStatistics --verbosity quiet
+  acceptance_targets:
+    - dual_source_normalization
+    - json_replay
+    - shared_bootstrap_acceptance_db
+    - sequential_mssql_import
+    - grouped_sums_and_rpt_seq_verification
+    - tail_synthetic_columns_regression_verification
+    - legacy_department_id_fallback_verification

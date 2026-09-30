@@ -1,0 +1,350 @@
+schema: ipweb.contract.v1
+id: student.stat_drop_out_student_statistics.import
+kind: cli_import_contract
+display_key: student_stat_drop_out_student_statistics_import
+metadata:
+  created_date: "2026-06-03"
+  version: "0.1.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentstat_drop_out_student_statisticsimport
+  changelog:
+    - version: "0.1.0"
+      date: "2026-06-03"
+      category: initial
+      change_set: initial_stat_drop_out_student_statistics_import_contract
+      binding_ref: narratives/student-stat-drop-out-student-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-stat-drop-out-student-statistics.md
+  sections:
+    context: narratives/student-stat-drop-out-student-statistics.md#context-bindings
+    source: narratives/student-stat-drop-out-student-statistics.md#source-bindings
+    normalization: narratives/student-stat-drop-out-student-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-drop-out-student-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-drop-out-student-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-drop-out-student-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-drop-out-student-statistics.md#quality-bindings
+context:
+  report:
+    code: 學14
+    report_id: StatDropOutStudentStatistics
+    title_zh: 退學人數-以「系(所)」統計
+    source_catalog_id: SRC-STAT-P2
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatDropOutStudentStatistics.cs
+    summary_form_reference: ImportExcel/OpenData/Student/FrmStatUniversityDropOutStudentStatistics.cs
+    target_insert_shape: detail_rows_then_grouped_university_summary
+    verification_only_workbook: SRC-STUDB-1141205/退學(全)
+  target:
+    table: STAT_DROP_OUT_STUDENT_STATISTICS
+    companion_summary_table: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_DROP_OUT_STUDENT_STATISTICS.md
+    companion_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS.md
+    downstream_summary_view_source: Docs/ERD/HEIP_114_PRODUCTION/views/_SQLVIEW_OPENDATA_STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS_REPORT_VIEW_NEW.md
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-drop-out-student-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: 學14
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/統計處/TO平台PART2_114學年公開指標資料_(休退學).xlsx
+    sha256: dba076b899d3eaa804422297b7c3ee144555064de3d9fbe06b0db6ecac6466c5
+    size_bytes: 6821675
+    worksheet: 學14
+  verification_only_context:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/學基庫/114.12.01第2次/【學基庫】學生類_學16_1141205.xlsx
+    worksheet: 退學(全)
+    usage: coarse_grained_summary_verification_only_not_runtime_import_source
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學期
+        - 設立別
+        - 學校類別
+        - 學校名稱
+        - 科系名稱
+        - 班次
+        - 日夜別
+        - 等級別
+        - 性別
+        - 學生總人數
+        - 學期間退學人數總計
+        - 學生自請退學小計
+        - 學生自請退學原因就讀學校、科系不符期待
+        - 學生自請退學原因懷孕
+        - 學生自請退學原因育嬰
+        - 學生自請退學原因傷病
+        - 學生自請退學原因經濟困難
+        - 學生自請退學原因工作
+        - 學生自請退學原因其他(不含死亡)
+        - 學校勒令退學小計
+        - 學校勒令退學原因成績不佳或曠課時數過多
+        - 學校勒令退學原因操行成績低於標準
+        - 學校勒令退學原因逾期未註冊
+        - 學校勒令退學原因休學逾期未復學
+        - 學校勒令退學原因其他(不含開除學籍及死亡)
+        - 學校代碼
+        - 科系代碼
+    - shape: stat_p2_drop_out_student_grouped_header_block
+      workflow_role: preprocessor_input_and_reader_compatibility_only
+      title_row: 1
+      unit_row: 2
+      grouped_header_rows: [3, 4, 5]
+      data_start_row: 6
+      materialized_row1_width: 23
+      materialized_row2_width: 26
+      grouped_header_width: 28
+      observed_data_rows: 38989
+normalization:
+  policy: python_preprocessor_flattened_grouped_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shape: stat_p2_drop_out_student_grouped_header_block
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 學期
+      - 設立別
+      - 學校類別
+      - 學校名稱
+      - 科系名稱
+      - 班次
+      - 日夜別
+      - 等級別
+      - 性別
+      - 學生總人數
+      - 學期間退學人數總計
+      - 學生自請退學小計
+      - 學生自請退學原因就讀學校、科系不符期待
+      - 學生自請退學原因懷孕
+      - 學生自請退學原因育嬰
+      - 學生自請退學原因傷病
+      - 學生自請退學原因經濟困難
+      - 學生自請退學原因工作
+      - 學生自請退學原因其他(不含死亡)
+      - 學校勒令退學小計
+      - 學校勒令退學原因成績不佳或曠課時數過多
+      - 學校勒令退學原因操行成績低於標準
+      - 學校勒令退學原因逾期未註冊
+      - 學校勒令退學原因休學逾期未復學
+      - 學校勒令退學原因其他(不含開除學籍及死亡)
+      - 學校代碼
+      - 科系代碼
+  compatibility_path:
+    policy: in_reader_grouped_header_materialization_without_source_mutation
+    note: "raw `學14` grouped-header ingestion remains implemented for fixture and regression use; SOP primary path is Python normalization followed by CLI import."
+  data_row_policy: preserve_all_rows_and_verify_drop_out_total_and_subtotals_before_expansion
+  derived_defaults:
+    data_source:
+      value: STAT
+      reason: "source workbook belongs to 統計處 `SRC-STAT-P2`."
+  header_aliases:
+    系所名稱: 科系名稱
+    學制名稱: 班次
+    日間/進修: 日夜別
+    學制: 等級別
+    學校代號: 學校代碼
+    科系代號(113版): 科系代碼
+  source_invariants:
+    - id: drop_out_total_matches_subtotals
+      expression: "every source row must satisfy `學期間退學人數總計 == 學生自請退學小計 + 學校勒令退學小計`"
+      failure_issue_code: DropOutTotalMismatch
+    - id: student_initiated_subtotal_matches_reason_sum
+      expression: "every source row must satisfy `學生自請退學小計 == L001..L007 合計`"
+      failure_issue_code: StudentInitiatedSubtotalMismatch
+    - id: university_ordered_subtotal_matches_reason_sum
+      expression: "every source row must satisfy `學校勒令退學小計 == L008..L012 合計`"
+      failure_issue_code: UniversityOrderedSubtotalMismatch
+    - id: aggregated_workbook_is_verification_only
+      expression: "`退學(全)` workbook and `FrmStatUniversityDropOutStudentStatistics` only provide verification context; runtime import must derive university summary from detail rows instead of introducing a second importer"
+      failure_issue_code: none
+    - id: alphanumeric_university_ids_are_preserved
+      expression: "university ids normalize through `UniversityCode.FromText`, so codes such as `1R04` stay alphanumeric instead of collapsing to digits-only ids"
+      failure_issue_code: InvalidUniversityId
+    - id: department_name_uses_nfkc
+      expression: "persisted `DEPARTMENT_NAME` is normalized to Unicode NFKC so JSON artifacts match SQL `varchar(100)` storage"
+      failure_issue_code: FieldTooLong
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    period_key:
+      source: SYS_B_PERIOD lookup by year and semester
+      connection_role: ulist
+      production_database: IP_114_PRODUCTION
+    university_key:
+      source: legacy university lookup by UniversityCode-normalized university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: skip_row_as_non_current_school
+    row_expansion:
+      detail_rows_per_source_row: 13
+      persisted_measures: student_total_plus_12_drop_out_reason_rows
+      verification_only_measures:
+        - 學期間退學人數總計
+        - 學生自請退學小計
+        - 學校勒令退學小計
+    factor_mapping:
+      L001: 就讀學校、科系不符期待
+      L002: 懷孕
+      L003: 育嬰
+      L004: 傷病
+      L005: 經濟困難
+      L006: 工作
+      L007: 其他(不含死亡)
+      L008: 成績不佳或曠課時數過多
+      L009: 操行成績低於標準
+      L010: 逾期未註冊
+      L011: 休學逾期未復學
+      L012: 其他(不含開除學籍及死亡)
+    summary_derivation:
+      target_table: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+      source: group_detail_rows_by_rpt_mst_key_data_source_university_level_dns_factor_identity_status_gender_dropout_status
+      standalone_importer: false
+    text_normalization:
+      department_name: unicode_nfkc
+    target_defaults:
+      DATA_SOURCE: STAT
+      HAVE_DATA: Y
+      ACTIVE: N
+      TRX_USER_KEY: Robot
+      TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  tables:
+    detail: STAT_DROP_OUT_STUDENT_STATISTICS
+    university_summary: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+  key_generation:
+    DROP_OUT_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      format: uppercase_hex_12
+    RPT_SEQ:
+      source: write_plan_zero_based_placeholder_or_database_identity_if_mssql_acceptance_is_enabled
+      verification_status: production_equivalent_acceptance_db_parity_verified
+  fixed_values:
+    DROP_OUT_SERIAL_KEY: 1
+    DATA_SOURCE: STAT
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: production_equivalent_signoff_completed
+  production_equivalent_database: IPWEB_STAT_DROP_OUT_STUDENT_IT
+  university_key_prefix: UNI-
+  university_key_format_in_target_table: UNI-<UNIVERSITY_ID>
+  period_seed:
+    - 113/1=PERIOD-113-1
+    - 113/2=PERIOD-113-2
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed_with_uni_prefix_plus_minimal_extra_school_list
+      verification_query_or_assertion: "shared bootstrap school-list seed selects `150` active rows and covers all `148` source university ids after keeping minimal `extra-school-list.xlsx` rows for `1148`, `1195`, and `1R04`"
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDropOutStudentStatisticsPeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      seed_source: bootstrap renderer period rows 113/1 -> PERIOD-113-1 and 113/2 -> PERIOD-113-2
+      verification_query_or_assertion: "period lookup succeeds for every persisted row and converges to `PERIOD-113-1` / `PERIOD-113-2` with detail row counts `254046` / `252811`"
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      verification_query_or_assertion: "post-import `SEQ_RPT.NOW_VALUE=545896` after allocating `506857` detail keys plus `39039` university-summary keys"
+    - object_name: STAT_DROP_OUT_STUDENT_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatDropOutStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_DROP_OUT_STUDENT_STATISTICS.md
+      seed_source: empty target table
+      verification_query_or_assertion: "row count starts at `0` and ends at `506857` with `RPT_SEQ=0..506856`, `148` distinct `UNIVERSITY_KEY`, `2913` distinct `DEPARTMENT_ID`, `DROPOUT_STATUS=-/StudentInitiatedSuspend/UniversityOrderedSuspend`, `L001..L012` full coverage, and ordered write-plan / DB parity"
+    - object_name: STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatDropOutStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS.md
+      seed_source: empty target table
+      verification_query_or_assertion: "row count starts at `0` and ends at `39039` with `RPT_SEQ=0..39038`, `148` distinct `UNIVERSITY_KEY`, `summary_parity=0`, and no standalone summary importer"
+quality:
+  unit_tests: 9
+  integration_tests_reader: 2
+  functional_tests: 5
+  python_normalization_tests: 1
+  build: solution_passed
+  acceptance_status: production_equivalent_passed

@@ -54,6 +54,455 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             self.assertEqual(["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "216", "58", "158", "0001", "01111001"], matrix[1])
             self.assertEqual(["114", "公立", "一般", "國立政治大學", "教育學系", "D", "D", "103", "47", "56", "0001", "01111001"], matrix[2])
 
+    def test_gwt_stat_graduate_student_sheet_is_flattened_from_raw_grouped_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學2-1", self.stat_graduate_student_rows())
+            self.write_config(config, [self.stat_graduate_student_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            report = json.loads(Path(item["validationReportPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學2-1")
+
+            self.assertEqual("student-stat-graduate-student-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual("ipweb.student.normalized-sheet.v1", manifest["schema"])
+            self.assertEqual("ipweb.student.normalization-validation.v1", report["schema"])
+            self.assertEqual([1, 2, 3, 4], manifest["sourceHeaderRows"])
+            self.assertEqual(5, manifest["sourceDataStartRow"])
+            self.assertEqual(1, manifest["dataRowCount"])
+            self.assertEqual(self.stat_graduate_student_headers(), manifest["headers"])
+            self.assertEqual(self.stat_graduate_student_headers(), matrix[0])
+            self.assertEqual(
+                ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "108", "48", "60", "12", "5", "7", "8", "3", "5", "0001", "01111001"],
+                matrix[1],
+            )
+
+    def test_gwt_stat_foreign_workbook_emits_three_normalized_outputs(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_workbook(
+                source,
+                {
+                    "學3-1~4": self.stat_foreign_current_rows(),
+                    "學3-5": self.stat_foreign_graduate_rows(),
+                    "學3-7": self.stat_foreign_by_grade_rows(),
+                },
+            )
+            self.write_config(
+                config,
+                [
+                    self.stat_foreign_current_mapping(),
+                    self.stat_foreign_graduate_mapping(),
+                    self.stat_foreign_by_grade_mapping(),
+                ],
+            )
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(3, len(batch["succeeded"]))
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+
+            items = {item["id"]: item for item in batch["succeeded"]}
+
+            current_item = items["student-stat-foreign-student-statistics-current"]
+            current_manifest = json.loads(Path(current_item["manifestPath"]).read_text(encoding="utf-8"))
+            current_matrix = self.read_output_matrix(current_item["outputPath"], "學3-1~4")
+            self.assertEqual([1, 2, 3], current_manifest["sourceHeaderRows"])
+            self.assertEqual(4, current_manifest["sourceDataStartRow"])
+            self.assertEqual(1, current_manifest["dataRowCount"])
+            self.assertEqual(self.stat_foreign_current_headers(), current_manifest["headers"])
+            self.assertEqual(self.stat_foreign_current_headers(), current_matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B",
+                    "20", "8", "12", "10.50", "0001", "01111001", "200",
+                    "10", "4", "6", "5", "2", "3",
+                    "3", "1", "2",
+                    "2", "1", "1",
+                ],
+                current_matrix[1],
+            )
+
+            graduate_item = items["student-stat-foreign-student-statistics-graduate"]
+            graduate_manifest = json.loads(Path(graduate_item["manifestPath"]).read_text(encoding="utf-8"))
+            graduate_matrix = self.read_output_matrix(graduate_item["outputPath"], "學3-5")
+            self.assertEqual([1, 2, 3, 4], graduate_manifest["sourceHeaderRows"])
+            self.assertEqual(5, graduate_manifest["sourceDataStartRow"])
+            self.assertEqual(1, graduate_manifest["dataRowCount"])
+            self.assertEqual(self.stat_foreign_graduate_headers(), graduate_manifest["headers"])
+            self.assertEqual(self.stat_foreign_graduate_headers(), graduate_matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "392",
+                    "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2",
+                    "0001", "01111001",
+                ],
+                graduate_matrix[1],
+            )
+
+            by_grade_item = items["student-stat-foreign-student-statistics-by-grade"]
+            by_grade_manifest = json.loads(Path(by_grade_item["manifestPath"]).read_text(encoding="utf-8"))
+            by_grade_matrix = self.read_output_matrix(by_grade_item["outputPath"], "學3-7")
+            self.assertEqual([1, 2, 3, 4], by_grade_manifest["sourceHeaderRows"])
+            self.assertEqual(5, by_grade_manifest["sourceDataStartRow"])
+            self.assertEqual(1, by_grade_manifest["dataRowCount"])
+            self.assertEqual(self.stat_foreign_by_grade_headers(), by_grade_manifest["headers"])
+            self.assertEqual(self.stat_foreign_by_grade_headers(), by_grade_matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "392", "191",
+                    "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2",
+                    "0001", "01111001",
+                ],
+                by_grade_matrix[1],
+            )
+
+    def test_gwt_stat_department_registration_rate_sheet_is_flattened_from_raw_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學12-1", self.stat_department_registration_rate_rows())
+            self.write_config(config, [self.stat_department_registration_rate_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學12-1")
+
+            self.assertEqual("student-stat-department-registration-rate-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_department_registration_rate_headers(), manifest["headers"])
+            self.assertEqual(self.stat_department_registration_rate_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "D", "B", "教育學系",
+                    "83.333333333333", "CFP&reg; O'Brien", "https://example.test/one", "",
+                    "0001", "01111001", "24", "0", "20", "1", "1", "0",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "D", "B", "教育學系",
+                    "0", "skip", "https://example.test/two", "",
+                    "0001", "01111001", "0", "0", "0", "2", "", "0",
+                ],
+                matrix[2],
+            )
+
+    def test_gwt_stat_system_registration_rate_sheet_is_flattened_from_raw_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學12-2", self.stat_system_registration_rate_rows())
+            self.write_config(config, [self.stat_system_registration_rate_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學12-2")
+
+            self.assertEqual("student-stat-system-registration-rate-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_system_registration_rate_headers(), manifest["headers"])
+            self.assertEqual(self.stat_system_registration_rate_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "D", "B",
+                    "83.333333333333", "學士班特色 O'Brien", "0001", "24", "0", "20", "1", "0",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "N", "M",
+                    "96.812080536912", "在職專班特色", "0001", "48", "0", "46", "0", "1",
+                ],
+                matrix[2],
+            )
+
+    def test_gwt_stat_university_registration_rate_sheet_is_flattened_from_raw_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學12-3", self.stat_university_registration_rate_rows())
+            self.write_config(config, [self.stat_university_registration_rate_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學12-3")
+
+            self.assertEqual("student-stat-university-registration-rate-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3], manifest["sourceHeaderRows"])
+            self.assertEqual(4, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_university_registration_rate_headers(), manifest["headers"])
+            self.assertEqual(self.stat_university_registration_rate_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "114",
+                    "公立",
+                    "一般大學",
+                    "國立政治大學",
+                    "83.333333333333",
+                    "學校特色 O'Brien",
+                    "0001",
+                    "24",
+                    "0",
+                    "20",
+                    "1",
+                    "0",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "114",
+                    "公立",
+                    "一般大學",
+                    "國立政治大學",
+                    "96.812080536912",
+                    "",
+                    "0001",
+                    "48",
+                    "0",
+                    "46",
+                    "",
+                    "1",
+                ],
+                matrix[2],
+            )
+
+    def test_gwt_stat_student_retention_rate_sheet_is_flattened_from_raw_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "【學基庫】學生類_學16_1141205.xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學16.學士班以下就學穩定率", self.stat_student_retention_rate_rows())
+            self.write_config(config, [self.stat_student_retention_rate_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學16.學士班以下就學穩定率")
+
+            self.assertEqual("student-stat-student-retention-rate-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3, 4], manifest["sourceHeaderRows"])
+            self.assertEqual(5, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_student_retention_rate_headers(), manifest["headers"])
+            self.assertEqual(self.stat_student_retention_rate_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "114",
+                    "1R04",
+                    "一貫道天皇學院",
+                    "0.87555",
+                    "",
+                    "63.454",
+                    "",
+                    "",
+                    "16",
+                    "",
+                    "8",
+                    "",
+                    "",
+                    "14",
+                    "",
+                    "5",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "114",
+                    "0001",
+                    "國立政治大學",
+                    "0.991",
+                    "0.876",
+                    "",
+                    "",
+                    "0.7123",
+                    "100",
+                    "20",
+                    "",
+                    "",
+                    "30",
+                    "99",
+                    "18",
+                    "",
+                    "",
+                    "21",
+                ],
+                matrix[2],
+            )
+
+    def test_gwt_stat_suspend_student_sheet_is_flattened_from_raw_grouped_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART2_114學年公開指標資料_(休退學).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學13", self.stat_suspend_student_rows())
+            self.write_config(config, [self.stat_suspend_student_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學13")
+
+            self.assertEqual("student-stat-suspend-student-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3, 4, 5], manifest["sourceHeaderRows"])
+            self.assertEqual(6, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_suspend_student_headers(), manifest["headers"])
+            self.assertEqual(self.stat_suspend_student_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "教育學系", "D", "D", "女", "49", "8",
+                    "0", "0", "0", "0", "6", "0", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0001", "01111001",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "114", "公立", "一般大學", "國立政治大學", "外文學系", "N", "M", "男", "32", "3",
+                    "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0", "1", "0001", "01111002",
+                ],
+                matrix[2],
+            )
+
+    def test_gwt_stat_drop_out_student_sheet_is_flattened_from_raw_grouped_header_block(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            source = temp / "TO平台PART2_114學年公開指標資料_(休退學).xlsx"
+            config = temp / "student-headers.json"
+            out_dir = temp / "artifacts"
+            normalization_openxml.write_single_sheet_xlsx(source, "學14", self.stat_drop_out_student_rows())
+            self.write_config(config, [self.stat_drop_out_student_mapping()])
+            source_hash_before = normalization_text.sha256_file(source)
+
+            exit_code, stdout, stderr = self.run_main("--source", str(source), "--config", str(config), "--out", str(out_dir))
+
+            self.assertEqual(0, exit_code, stderr)
+            batch = json.loads(stdout)
+            self.assertEqual("ipweb.student.normalization-batch-result.v1", batch["schema"])
+            self.assertTrue(batch["success"])
+            self.assertEqual([], batch["failed"])
+            self.assertEqual(1, len(batch["succeeded"]))
+
+            item = batch["succeeded"][0]
+            manifest = json.loads(Path(item["manifestPath"]).read_text(encoding="utf-8"))
+            matrix = self.read_output_matrix(item["outputPath"], "學14")
+
+            self.assertEqual("student-stat-drop-out-student-statistics", item["id"])
+            self.assertEqual(source_hash_before, normalization_text.sha256_file(source))
+            self.assertEqual([1, 2, 3, 4, 5], manifest["sourceHeaderRows"])
+            self.assertEqual(6, manifest["sourceDataStartRow"])
+            self.assertEqual(2, manifest["dataRowCount"])
+            self.assertEqual(self.stat_drop_out_student_headers(), manifest["headers"])
+            self.assertEqual(self.stat_drop_out_student_headers(), matrix[0])
+            self.assertEqual(
+                [
+                    "113", "2", "公立", "一般大學", "國立政治大學", "教育學系", "學士班", "D", "B", "女",
+                    "49", "8", "7", "0", "0", "1", "0", "0", "6", "0", "1", "1", "0", "0", "0", "0", "0001", "01111001",
+                ],
+                matrix[1],
+            )
+            self.assertEqual(
+                [
+                    "113", "1", "公立", "一般大學", "國立政治大學", "外文學系", "碩士班", "N", "M", "男",
+                    "32", "3", "2", "0", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "0", "1", "0001", "01111002",
+                ],
+                matrix[2],
+            )
+
     def test_gwt_student_internship_institution_sheet_is_flattened_from_grouped_headers(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp = Path(temp_dir)
@@ -878,6 +1327,719 @@ class NormalizeStudentExcelTests(unittest.TestCase):
         }
 
     @staticmethod
+    def stat_graduate_student_mapping():
+        return {
+            "id": "student-stat-graduate-student-statistics",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學2-1",
+            "target": {
+                "titleZh": "畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計",
+                "legacyForm": "FrmStatStudentStatistics.cs",
+                "table": "STAT_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學2-1-畢業生數及取得輔系雙主修資格人數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_graduate_student_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_graduate_student_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_department_registration_rate_mapping():
+        return {
+            "id": "student-stat-department-registration-rate-statistics",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學12-1",
+            "target": {
+                "titleZh": "新生(含境外生)註冊率-以「系(所)」統計",
+                "legacyForm": "FrmStatDepartmentRegistrationRateStatistics.cs",
+                "table": "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學12-1-新生含境外生註冊率-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_department_registration_rate_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_department_registration_rate_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_system_registration_rate_mapping():
+        return {
+            "id": "student-stat-system-registration-rate-statistics",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學12-2",
+            "target": {
+                "titleZh": "新生(含境外生)註冊率-以「校、學制」統計",
+                "legacyForm": "FrmStatSystemRegistrationRateStatistics.cs",
+                "table": "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學12-2-新生含境外生註冊率-校學制統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_system_registration_rate_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_system_registration_rate_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_university_registration_rate_mapping():
+        return {
+            "id": "student-stat-university-registration-rate-statistics",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學12-3",
+            "target": {
+                "titleZh": "新生(含境外生)註冊率-以「校」統計",
+                "legacyForm": "FrmStatUniversityRegistrationRateStatistics.cs",
+                "table": "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學12-3-新生含境外生註冊率-校統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_university_registration_rate_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_university_registration_rate_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_suspend_student_mapping():
+        return {
+            "id": "student-stat-suspend-student-statistics",
+            "fileNamePattern": ".*TO平台PART2.*\\.xlsx$",
+            "sheetName": "學13",
+            "target": {
+                "titleZh": "休學人數-以「系(所)」統計",
+                "legacyForm": "FrmStatSuspendStudentStatistics.cs",
+                "table": "STAT_SUSPEND_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學13-休學人數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_suspend_student_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_suspend_student_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_drop_out_student_mapping():
+        return {
+            "id": "student-stat-drop-out-student-statistics",
+            "fileNamePattern": ".*TO平台PART2.*\\.xlsx$",
+            "sheetName": "學14",
+            "target": {
+                "titleZh": "退學人數-以「系(所)」統計",
+                "legacyForm": "FrmStatDropOutStudentStatistics.cs",
+                "table": "STAT_DROP_OUT_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學14-退學人數-系所統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_drop_out_student_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_drop_out_student_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_department_registration_rate_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "日夜別",
+            "等級別",
+            "科系名稱",
+            "新生註冊率(含境外生)",
+            "系所招生特色說明",
+            "招生特色說明資訊網",
+            "備註",
+            "學校代碼",
+            "科系代碼",
+            "核定總量招生名額",
+            "新生保留入學資格人數",
+            "實際註冊人數",
+            "是否公布註冊率(1:公布2:不公布)",
+            "境外新生實際註冊人數",
+            "核定擴充新生招生名額",
+        ]
+
+    @staticmethod
+    def stat_department_registration_rate_source_headers():
+        title = "大專校院(含附設進修學校學制，不含附設空中進修學校)及宗教研修學院各學系(所、學位學程)新生註冊率"
+        unit = "單位：%"
+        return [
+            [title] * 11,
+            [unit] * 11,
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "日間/進修",
+                "學制",
+                "系所名稱",
+                "新生註冊率\n(含境外生)",
+                "系所招生特色說明",
+                "招生特色說明資訊網",
+                "備註",
+                "學校代號",
+                "科系代號",
+                "核定總量招生名額",
+                "新生保留入學資格人數",
+                "實際註冊人數",
+                "是否公布註冊率(1:公布 2:不公布)",
+                "境外新生實\n際註冊人數",
+                "核定擴充新生招生名額",
+            ],
+        ]
+
+    @classmethod
+    def stat_system_registration_rate_rows(cls):
+        return [
+            *cls.stat_system_registration_rate_source_headers(),
+            [
+                "114", "公立", "一般大學", "國立政治大學", "D", "B",
+                "83.333333333333", "學士班特色 O'Brien", "0001", "24", "0", "20", "1", "0",
+            ],
+            [
+                "114", "公立", "一般大學", "國立政治大學", "N", "M",
+                "96.812080536912", "在職專班特色", "0001", "48", "0", "46", "0", "1",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_system_registration_rate_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "日夜別",
+            "等級別",
+            "新生註冊率(含境外生)",
+            "各學制招生特色說明",
+            "學校代碼",
+            "核定總量招生名額",
+            "新生保留入學資格人數",
+            "實際註冊人數",
+            "境外新生實際註冊人數",
+            "核定擴充新生招生名額",
+        ]
+
+    @staticmethod
+    def stat_system_registration_rate_source_headers():
+        title = "大專校院(含附設進修學校學制，不含附設空中進修學校)及宗教研修學院各學制新生註冊率 (含境外生)"
+        unit = "單位：%"
+        return [
+            [title] * 8,
+            [unit] * 8,
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "日間/進修",
+                "學制",
+                "新生註冊率\n(含境外生)",
+                "各學制招生特色說明",
+                "學校代號",
+                "核定總量招生名額",
+                "新生保留入學資格人數",
+                "實際註冊人數",
+                "境外新生實\n際註冊人數",
+                "核定擴充新生招生名額",
+            ],
+        ]
+
+    @classmethod
+    def stat_university_registration_rate_rows(cls):
+        return [
+            *cls.stat_university_registration_rate_source_headers(),
+            [
+                "114",
+                "公立",
+                "一般大學",
+                "國立政治大學",
+                "83.333333333333",
+                "學校特色 O'Brien",
+                "0001",
+                "24",
+                "0",
+                "20",
+                "1",
+                "0",
+            ],
+            [
+                "114",
+                "公立",
+                "一般大學",
+                "國立政治大學",
+                "96.812080536912",
+                "",
+                "0001",
+                "48",
+                "0",
+                "46",
+                "",
+                "1",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_university_registration_rate_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "新生註冊率(含境外生)",
+            "各校招生特色說明",
+            "學校代碼",
+            "核定總量招生名額",
+            "新生保留入學資格人數",
+            "實際註冊人數",
+            "境外新生實際註冊人數",
+            "核定擴充新生招生名額",
+        ]
+
+    @staticmethod
+    def stat_university_registration_rate_source_headers():
+        title = "大專校院(含附設進修學校學制，不含附設空中進修學校)及宗教研修學院全校性新生註冊率"
+        unit = "單位：%"
+        return [
+            [title] * 6,
+            [unit] * 6,
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "新生註冊率\n(含境外生)",
+                "各學制招生特色說明",
+                "學校代號",
+                "核定總量招生名額",
+                "新生保留入學資格人數",
+                "實際註冊人數",
+                "境外新生實\n際註冊人數",
+                "核定擴充新生招生名額",
+            ],
+        ]
+
+    @classmethod
+    def stat_student_retention_rate_rows(cls):
+        return [
+            *cls.stat_student_retention_rate_source_headers(),
+            [
+                "114",
+                "1R04",
+                "一貫道天皇學院",
+                "0.87555",
+                "",
+                "63.454",
+                "",
+                "",
+                "16",
+                "",
+                "8",
+                "",
+                "",
+                "14",
+                "",
+                "5",
+                "",
+                "",
+            ],
+            [
+                "114",
+                "0001",
+                "國立政治大學",
+                "0.991",
+                "0.876",
+                "",
+                "",
+                "0.7123",
+                "100",
+                "20",
+                "",
+                "",
+                "30",
+                "99",
+                "18",
+                "",
+                "",
+                "21",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_student_retention_rate_headers():
+        return [
+            "學年度",
+            "學校代碼",
+            "學校名稱",
+            "前一學年度就學穩定率學士班(日間)",
+            "前一學年度就學穩定率學士班(進修)",
+            "前一學年度就學穩定率二專(日間)",
+            "前一學年度就學穩定率二專(進修)",
+            "前一學年度就學穩定率五專(含7)",
+            "前一學年度1年級學生人數學士班(日間)",
+            "前一學年度1年級學生人數學士班(進修)",
+            "前一學年度1年級學生人數二專(日間)",
+            "前一學年度1年級學生人數二專(進修)",
+            "前一學年度1年級學生人數五專(含7)",
+            "當學年度2年級學生人數學士班(日間)",
+            "當學年度2年級學生人數學士班(進修)",
+            "當學年度2年級學生人數二專(日間)",
+            "當學年度2年級學生人數二專(進修)",
+            "當學年度2年級學生人數五專(含7)",
+        ]
+
+    @staticmethod
+    def stat_student_retention_rate_source_headers():
+        title = "學16.學士班以下就學穩定率-以「校(含學制班別)」統計(每年10月)"
+        current = "114學年度在學2年級學生人數(B)\n=113學年度1年級學生仍為114學年度2年級學生人數"
+        previous = "113學年度在學1年級學生人數(A)"
+        retention = "前一學年度就學穩定率(C)(C=B/A)"
+        return [
+            [title] * 18,
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                retention,
+                retention,
+                retention,
+                retention,
+                retention,
+                previous,
+                previous,
+                previous,
+                previous,
+                previous,
+                current,
+                current,
+                current,
+                current,
+                current,
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                retention,
+                retention,
+                retention,
+                retention,
+                retention,
+                previous,
+                previous,
+                previous,
+                previous,
+                previous,
+                current,
+                current,
+                current,
+                current,
+                current,
+            ],
+            [
+                "學年度",
+                "學校代碼(統計處)",
+                "學校名稱",
+                "學士班(日間)",
+                "學士班(進修)",
+                "二專(日間)",
+                "二專(進修)",
+                "五專(含7)",
+                "學士班(日間)",
+                "學士班(進修)",
+                "二專(日間)",
+                "二專(進修)",
+                "五專(含7)",
+                "學士班(日間)",
+                "學士班(進修)",
+                "二專(日間)",
+                "二專(進修)",
+                "五專(含7)",
+            ],
+        ]
+
+    @staticmethod
+    def stat_student_retention_rate_mapping():
+        return {
+            "id": "student-stat-student-retention-rate-statistics",
+            "fileNamePattern": ".*學生類_學16_.*\\.xlsx$",
+            "sheetName": "學16.學士班以下就學穩定率",
+            "target": {
+                "titleZh": "學士班以下就學穩定率-以「校(含學制班別)」統計",
+                "legacyForm": "FrmStatStudentRetentionRateStatistics.cs",
+                "table": "STAT_STUDENT_RETENTION_RATE_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "學基庫-學生類",
+                "reportName": "學16-學士班以下就學穩定率-校含學制班別統計",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_student_retention_rate_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_student_retention_rate_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @classmethod
+    def stat_suspend_student_rows(cls):
+        return [
+            *cls.stat_suspend_student_source_headers(),
+            [
+                "114", "公立", "一般大學", "國立政治大學", "教育學系", "D", "D", "女",
+                "49", "8", "0", "0", "0", "0", "6", "0", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0001", "01111001",
+            ],
+            [
+                "114", "公立", "一般大學", "國立政治大學", "外文學系", "N", "M", "男",
+                "32", "3", "0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "0", "0", "1", "0001", "01111002",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_suspend_student_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "科系名稱",
+            "日間/進修",
+            "等級別",
+            "性別",
+            "學生總人數",
+            "於學期底處於休學狀態之人數總計",
+            "學生自請休學原因傷病",
+            "學生自請休學原因經濟困難",
+            "學生自請休學原因就讀學校、科系不符期待",
+            "學生自請休學原因學業成績不佳",
+            "學生自請休學原因工作",
+            "學生自請休學原因懷孕",
+            "學生自請休學原因育嬰",
+            "學生自請休學原因兵役",
+            "學生自請休學原因出國",
+            "學生自請休學原因論文撰寫",
+            "學生自請休學原因就學環境",
+            "學生自請休學原因家務或家人照顧",
+            "學生自請休學原因考試訓練",
+            "學生自請休學原因其他",
+            "學校勒令休學原因違反校規",
+            "學校勒令休學原因其他",
+            "學校代碼",
+            "科系代碼",
+        ]
+
+    @staticmethod
+    def stat_suspend_student_source_headers():
+        title = "大專校院及宗教研修學院學生休學人數"
+        unit = "單位：人"
+        return [
+            [title] * 25,
+            [unit] * 25,
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間/進修",
+                "等級別",
+                "性別",
+                "學生總人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "於學期底處於休學狀態之人數",
+                "學校代號",
+                "科系代號\n(113版)",
+            ],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間/進修",
+                "等級別",
+                "性別",
+                "學生總人數",
+                "總計",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學生自請休學原因",
+                "學校勒令休學原因",
+                "學校勒令休學原因",
+                "學校代號",
+                "科系代號\n(113版)",
+            ],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間/進修",
+                "等級別",
+                "性別",
+                "學生總人數",
+                "總計",
+                "傷病",
+                "經濟困難",
+                "就讀學校、科系不符期待",
+                "學業成績不佳",
+                "工作",
+                "懷孕",
+                "育嬰",
+                "兵役",
+                "出國",
+                "論文撰寫",
+                "就學環境",
+                "家務或家人照顧",
+                "考試訓練",
+                "其他",
+                "違反校規",
+                "其他",
+                "學校代號",
+                "科系代號\n(113版)",
+            ],
+        ]
+
+    @classmethod
+    def stat_drop_out_student_rows(cls):
+        return [
+            *cls.stat_drop_out_student_source_headers(),
+            [
+                "113", "2", "公立", "一般大學", "國立政治大學", "教育學系", "學士班", "D", "B", "女",
+                "49", "8", "7", "0", "0", "1", "0", "0", "6", "0", "1", "1", "0", "0", "0", "0", "0001", "01111001",
+            ],
+            [
+                "113", "1", "公立", "一般大學", "國立政治大學", "外文學系", "碩士班", "N", "M", "男",
+                "32", "3", "2", "0", "0", "0", "0", "1", "0", "1", "1", "0", "0", "0", "0", "1", "0001", "01111002",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_drop_out_student_headers():
+        return [
+            "學年度",
+            "學期",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "科系名稱",
+            "班次",
+            "日夜別",
+            "等級別",
+            "性別",
+            "學生總人數",
+            "學期間退學人數總計",
+            "學生自請退學小計",
+            "學生自請退學原因就讀學校、科系不符期待",
+            "學生自請退學原因懷孕",
+            "學生自請退學原因育嬰",
+            "學生自請退學原因傷病",
+            "學生自請退學原因經濟困難",
+            "學生自請退學原因工作",
+            "學生自請退學原因其他(不含死亡)",
+            "學校勒令退學小計",
+            "學校勒令退學原因成績不佳或曠課時數過多",
+            "學校勒令退學原因操行成績低於標準",
+            "學校勒令退學原因逾期未註冊",
+            "學校勒令退學原因休學逾期未復學",
+            "學校勒令退學原因其他(不含開除學籍及死亡)",
+            "學校代碼",
+            "科系代碼",
+        ]
+
+    @staticmethod
+    def stat_drop_out_student_source_headers():
+        title = "大專校院及宗教研修學院學生退學人數"
+        unit = "單位：人"
+        return [
+            [title] * 23,
+            [unit] * 26,
+            [
+                "學年度", "學期", "設立別", "學校類別", "學校名稱", "系所名稱", "學制名稱", "日間/進修", "學制", "性別",
+                "學生總人數", "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數",
+                "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數",
+                "學期間退學人數", "學期間退學人數", "學期間退學人數", "學期間退學人數", "學校代號", "科系代號\n(113版)",
+            ],
+            [
+                "學年度", "學期", "設立別", "學校類別", "學校名稱", "系所名稱", "學制名稱", "日間/進修", "學制", "性別",
+                "學生總人數", "總計", "學生自請退學", "學生自請退學", "學生自請退學", "學生自請退學", "學生自請退學",
+                "學生自請退學", "學生自請退學", "學生自請退學", "學校勒令退學", "學校勒令退學", "學校勒令退學", "學校勒令退學",
+                "學校勒令退學", "學校勒令退學", "學校代號", "科系代號\n(113版)",
+            ],
+            [
+                "學年度", "學期", "設立別", "學校類別", "學校名稱", "系所名稱", "學制名稱", "日間/進修", "學制", "性別",
+                "學生總人數", "總計", "小計", "因就讀學校、科系不符期待", "因懷孕", "因育嬰", "因傷病", "因經濟困難",
+                "因工作", "其他(不含死亡)", "小計", "因成績不佳或曠課時數過多", "因操行成績低於標準",
+                "因逾期未註冊", "因休學逾期未復學", "其他(不含開除學籍及死亡)", "學校代號", "科系代號\n(113版)",
+            ],
+        ]
+
+    @classmethod
+    def stat_department_registration_rate_rows(cls):
+        return [
+            *cls.stat_department_registration_rate_source_headers(),
+            [
+                "114", "公立", "一般大學", "國立政治大學", "D", "B", "教育學系",
+                "83.333333333333", "CFP&reg; O'Brien", "https://example.test/one", "",
+                "0001", "01111001", "24", "0", "20", "1", "1", "0",
+            ],
+            [
+                "114", "公立", "一般大學", "國立政治大學", "D", "B", "教育學系",
+                "0", "skip", "https://example.test/two", "",
+                "0001", "01111001", "0", "0", "0", "2", "", "0",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
     def stat_student_headers():
         return [
             "學年度",
@@ -923,6 +2085,296 @@ class NormalizeStudentExcelTests(unittest.TestCase):
             *cls.stat_student_source_headers(),
             ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "216", "58", "158", "0001", "01111001"],
             ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "D", "103", "47", "56", "0001", "01111001"],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_graduate_student_headers():
+        return [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "科系名稱",
+            "日夜別",
+            "等級別",
+            "畢業生數-小計",
+            "畢業生數-男",
+            "畢業生數-女",
+            "畢業生取得輔系資格人數-小計",
+            "畢業生取得輔系資格人數-男",
+            "畢業生取得輔系資格人數-女",
+            "畢業生取得雙主修資格人數-小計",
+            "畢業生取得雙主修資格人數-男",
+            "畢業生取得雙主修資格人數-女",
+            "學校代碼",
+            "科系代碼",
+        ]
+
+    @staticmethod
+    def stat_graduate_student_source_headers():
+        title = "大專校院(含附設進修學校學制，不含附設空中進修學校)及宗教研修學院畢業生"
+        unit = "單位：人"
+        return [
+            [title] * 10,
+            [unit] * 10,
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間∕\n進修別",
+                "等級別",
+                "總畢業生",
+                "總畢業生",
+                "總畢業生",
+                "畢業生取得輔系資格人數",
+                "畢業生取得輔系資格人數",
+                "畢業生取得輔系資格人數",
+                "畢業生取得雙主修資格人數",
+                "畢業生取得雙主修資格人數",
+                "畢業生取得雙主修資格人數",
+                "學校代號",
+                "科系代號",
+            ],
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間∕\n進修別",
+                "等級別",
+                "計",
+                "男",
+                "女",
+                "計",
+                "男",
+                "女",
+                "計",
+                "男",
+                "女",
+            ],
+        ]
+
+    @classmethod
+    def stat_graduate_student_rows(cls):
+        return [
+            *cls.stat_graduate_student_source_headers(),
+            [
+                "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B",
+                "108", "48", "60", "12", "5", "7", "8", "3", "5", "0001", "01111001",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_foreign_current_mapping():
+        return {
+            "id": "student-stat-foreign-student-statistics-current",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學3-1~4",
+            "target": {
+                "titleZh": "境外學位生數",
+                "legacyForm": "FrmStatForeignStudentStatistics.cs",
+                "table": "STAT_FOREIGN_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學3-1~4-境外學位生數",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_foreign_current_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_foreign_current_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_foreign_current_headers():
+        return [
+            "學年度", "設立別", "學校類別", "學校名稱", "科系名稱", "日夜別", "等級別",
+            "合計", "合計男", "合計女", "日間學制境外學位生比例", "學校代碼", "科系代碼", "在學總學生",
+            "外籍生", "外籍生男", "外籍生女", "僑生", "僑生男", "僑生女",
+            "港澳生", "港澳生男", "港澳生女",
+            "大陸地區來臺學位生", "大陸地區來臺學位生男", "大陸地區來臺學位生女",
+            "備註",
+        ]
+
+    @staticmethod
+    def stat_foreign_current_source_headers():
+        title = "大專校院及宗教研修學院境外學位生數"
+        unit = "單位：人"
+        return [
+            [title] * 10,
+            [unit] * 10 + ["", "", "", "分母"] + ["分子：境外學位生"] * 12,
+            [
+                "學年度", "設立別", "學校類別", "學校名稱", "系所名稱", "日間∕\n進修別", "等級別",
+                "計", "男", "女", "日間學制\n境外學位\n生比例", "學校\n代號", "科系\n代號", "總學生數",
+                "外生-計", "外生-男", "外生-女", "僑生-計", "僑生-男", "僑生-女",
+                "港澳生-計", "港澳生-男", "港澳生-女",
+                "陸生-計", "陸生-男", "陸生-女",
+                "備註",
+            ],
+        ]
+
+    @classmethod
+    def stat_foreign_current_rows(cls):
+        return [
+            *cls.stat_foreign_current_source_headers(),
+            [
+                "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B",
+                "20", "8", "12", "10.50", "0001", "01111001", "200",
+                "10", "4", "6", "5", "2", "3",
+                "3", "1", "2",
+                "2", "1", "1",
+                "",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_foreign_graduate_mapping():
+        return {
+            "id": "student-stat-foreign-student-statistics-graduate",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學3-5",
+            "target": {
+                "titleZh": "畢業境外生數-按國別分",
+                "legacyForm": "FrmStatForeignStudentStatistics.cs",
+                "table": "STAT_FOREIGN_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學3-5-畢業境外生數-按國別分",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_foreign_graduate_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_foreign_graduate_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_foreign_graduate_headers():
+        return [
+            "學年度", "設立別", "學校類別", "學校名稱", "科系名稱", "日夜別", "等級別", "國別代碼",
+            "合計", "合計男", "合計女",
+            "畢業外國學生", "畢業外國學生男", "畢業外國學生女",
+            "畢業僑生", "畢業僑生男", "畢業僑生女",
+            "畢業港澳生", "畢業港澳生男", "畢業港澳生女",
+            "畢業大陸地區來臺學位生", "畢業大陸地區來臺學位生男", "畢業大陸地區來臺學位生女",
+            "學校代碼", "科系代碼",
+        ]
+
+    @staticmethod
+    def stat_foreign_graduate_source_headers():
+        title = "大專校院及宗教研修學院畢業境外生數-按國別分"
+        unit = "單位：人"
+        return [
+            [title] * 23,
+            [unit] * 23,
+            [
+                "學年度", "設立別", "學校類別", "學校名稱", "系所名稱", "日間∕\n進修別", "等級別", "國別代碼",
+                "合計", "合計", "合計",
+                "畢業外國學生", "畢業外國學生", "畢業外國學生",
+                "畢業僑生", "畢業僑生", "畢業僑生",
+                "畢業港澳生", "畢業港澳生", "畢業港澳生",
+                "畢業大陸地區來臺學位生", "畢業大陸地區來臺學位生", "畢業大陸地區來臺學位生",
+                "學校代號", "科系代號",
+            ],
+            [
+                "學年度", "設立別", "學校類別", "學校名稱", "系所名稱", "日間∕\n進修別", "等級別", "國別代碼",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "學校代號", "科系代號",
+            ],
+        ]
+
+    @classmethod
+    def stat_foreign_graduate_rows(cls):
+        return [
+            *cls.stat_foreign_graduate_source_headers(),
+            [
+                "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "392",
+                "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2",
+                "0001", "01111001",
+            ],
+            [],
+            ["註", "測試說明"],
+        ]
+
+    @staticmethod
+    def stat_foreign_by_grade_mapping():
+        return {
+            "id": "student-stat-foreign-student-statistics-by-grade",
+            "fileNamePattern": ".*TO平台PART3.*\\.xlsx$",
+            "sheetName": "學3-7",
+            "target": {
+                "titleZh": "境外學位生數-按國別及年級別分",
+                "legacyForm": "FrmStatForeignStudentStatistics.cs",
+                "table": "STAT_FOREIGN_STUDENT_STATISTICS",
+            },
+            "output": {
+                "fileNamePrefix": "統計處-學生類",
+                "reportName": "學3-7-境外學位生數-按國別及年級別分",
+            },
+            "sourceHeaders": NormalizeStudentExcelTests.stat_foreign_by_grade_source_headers(),
+            "headers": NormalizeStudentExcelTests.stat_foreign_by_grade_headers(),
+            "stopBefore": ["註", "備註", "資料來源"],
+        }
+
+    @staticmethod
+    def stat_foreign_by_grade_headers():
+        return [
+            "學年度", "設立別", "學校類別", "學校名稱", "科系名稱", "日夜別", "等級別", "國別代碼", "年級別",
+            "合計", "合計男", "合計女",
+            "外國學生", "外國學生男", "外國學生女",
+            "僑生", "僑生男", "僑生女",
+            "港澳生", "港澳生男", "港澳生女",
+            "大陸地區來臺學位生", "大陸地區來臺學位生男", "大陸地區來臺學位生女",
+            "學校代碼", "科系代碼",
+        ]
+
+    @staticmethod
+    def stat_foreign_by_grade_source_headers():
+        title = "大專校院及宗教研修學院境外學位生數-按國別及年級別分"
+        unit = "單位：人"
+        return [
+            [title] * 24,
+            [unit] * 24,
+            [
+                "學年度", "設立別", "學校類別", "學校名稱", "系所名稱", "日間∕\n進修別", "等級別", "國別代碼", "年級別",
+                "合計", "合計", "合計",
+                "外國學生", "外國學生", "外國學生",
+                "僑生", "僑生", "僑生",
+                "港澳生", "港澳生", "港澳生",
+                "大陸地區來臺學位生", "大陸地區來臺學位生", "大陸地區來臺學位生",
+                "學校代號", "科系代號",
+            ],
+            [
+                "學年度", "設立別", "學校類別", "學校名稱", "系所名稱", "日間∕\n進修別", "等級別", "國別代碼", "年級別",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "計", "男", "女",
+                "學校代號", "科系代號",
+            ],
+        ]
+
+    @classmethod
+    def stat_foreign_by_grade_rows(cls):
+        return [
+            *cls.stat_foreign_by_grade_source_headers(),
+            [
+                "114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "392", "191",
+                "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2",
+                "0001", "01111001",
+            ],
             [],
             ["註", "測試說明"],
         ]

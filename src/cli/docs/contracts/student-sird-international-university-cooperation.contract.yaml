@@ -1,0 +1,292 @@
+schema: ipweb.contract.v1
+id: student.sird_international_university_cooperation.import
+kind: cli_import_contract
+display_key: student_sird_international_university_cooperation_import
+metadata:
+  created_date: "2026-05-28"
+  version: "0.1.0"
+  status: acceptance-complete
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentsird_international_university_cooperationimport
+  changelog:
+    - version: "0.1.0"
+      date: "2026-05-28"
+      category: initial
+      change_set: initial_student_sird_international_university_cooperation_import_contract
+      binding_ref: narratives/student-sird-international-university-cooperation.md#version-010
+bindings:
+  narrative_ref: narratives/student-sird-international-university-cooperation.md
+  sections:
+    context: narratives/student-sird-international-university-cooperation.md#context-bindings
+    source: narratives/student-sird-international-university-cooperation.md#source-bindings
+    normalization: narratives/student-sird-international-university-cooperation.md#normalization-bindings
+    pipeline: narratives/student-sird-international-university-cooperation.md#pipeline-bindings
+    persistence: narratives/student-sird-international-university-cooperation.md#persistence-bindings
+    acceptance_db: narratives/student-sird-international-university-cooperation.md#acceptance-db-bindings
+    quality: narratives/student-sird-international-university-cooperation.md#quality-bindings
+context:
+  report:
+    code: 學11 / 研8
+    report_id: SirdInternationalUniversityCooperation
+    title_zh: 學校辦理國際合作與交流資料表-以「校」統計
+    source_catalog_ids:
+      - SRC-HEDB-STUDENT-1141201
+      - SRC-TVEDB-STUDENT-1141201
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmSirdInterNationalUniversityCooperation.cs
+    form: ImportExcel/OpenData/Student/FrmSirdInterNationalUniversityCooperation.cs
+    aggregate: ImportExcel/OpenDataInputModel/Student/SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs
+    processor: ImportExcel/ReportProcessing/Processors/SirdInternationalUniversityCooperationProcessor.cs
+  target:
+    primary_table: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+command:
+  executable: ipweb-import
+  verbs:
+    - student-sird-international-university-cooperation
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    - source_id: SRC-HEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/校庫/114【校庫】學生類.xlsx
+      sha256: 07ec7a0c0cba902812dd1e959b02874f606ca4ad7c229c76385cc66ce0119a29
+      worksheet: 研8
+      observed_data_rows: 1858
+      note: worksheet carries row 1 title, row 2 main headers, and row 3 grouped subheaders (`件數`/`金額`).
+    - source_id: SRC-TVEDB-STUDENT-1141201
+      file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/雙方校庫/114.12.01第3次提供/技專/學生類.xlsx
+      sha256: 0eee1831652639480ed9cfe57beb218639e4b38a8b12a419f6e0a154938ae519
+      worksheet: 學11
+      observed_data_rows: 348
+      note: worksheet is a flat-header workbook; `交流計畫金額` cells are string-typed decimal-like values such as `2940000.000`.
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor_and_tvedb_raw_compatibility
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 國別代碼
+        - 姊妹校數
+        - 雙聯學制學校數
+        - 交流計畫件數
+        - 交流計畫金額
+      optional_headers:
+        - 學校名稱
+        - 國別名稱
+    - shape: international_university_cooperation_grouped_headers
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      grouped_header_rows: [2, 3]
+      data_start_row: 4
+normalization:
+  policy: python_preprocessor_header_canonicalization_then_cli_reference_resolution
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        config_id: student-sird-international-university-cooperation-hedb
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        config_id: student-sird-international-university-cooperation-tvedb
+    output_shapes:
+      - source_id: SRC-HEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學校代碼
+          - 學校名稱
+          - 國別代碼
+          - 國別名稱
+          - 姊妹校數
+          - 雙聯學制學校數
+          - 交流計畫件數
+          - 交流計畫金額
+      - source_id: SRC-TVEDB-STUDENT-1141201
+        headers:
+          - 學年度
+          - 學校代碼
+          - 學校名稱
+          - 國別代碼
+          - 國別名稱
+          - 姊妹校數
+          - 雙聯學制學校數
+          - 交流計畫件數
+          - 交流計畫金額
+  compatibility_path:
+    policy: in_reader_grouped_header_flattening_without_source_mutation
+    note: raw HEDB grouped-header ingestion remains available for fixture review and emergency fallback, but the SOP primary path is Python normalization followed by CLI import.
+  header_aliases:
+    學校代碼(統計處): 學校代碼
+    合作國別(地區)代碼: 國別代碼
+    合作國別(地區): 國別名稱
+    與國外及兩岸大學建立姊妹校數: 姊妹校數
+    建立跨國學位合作(雙聯學制)學校數: 雙聯學制學校數
+    與國外及兩岸學校進行學術合作交流計畫-件數: 交流計畫件數
+    與國外及兩岸學校進行學術合作交流計畫-金額: 交流計畫金額
+  non_persisted_source_columns:
+    - column: 學校名稱
+      rationale: normalized workbook keeps school name for provenance only; target rows persist the resolved `UNIVERSITY_KEY`.
+    - column: 國別名稱
+      rationale: target rows persist `NATION_ID`; nation name remains provenance-only.
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    university_key:
+      source: legacy university lookup by padded university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: validation_failure
+    data_source:
+      source: file_path_inference
+      allowed_values: [HEDB, TVEDB]
+    count_parser:
+      accepted_formats:
+        - integer_string
+        - decimal_like_string
+      decimal_like_behavior: truncate_toward_zero_after_invariant_decimal_parse
+    item_expansion:
+      per_source_row: 4
+      tokens:
+        - Partner
+        - DualDegree
+        - ExchangeProgrammeAmount
+        - ExchangeProgrammeCount
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  primary_table: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+  rules:
+    cooperation_key:
+      source: SYS_SEQ.SEQ_RPT
+      allocation: exact_prepared_row_count
+      note: legacy WinForms allocates `GetsysKey(dataList.Count())` before writing `dataList.Count() * 4` rows; CLI intentionally fixes this under-allocation bug.
+    rpt_seq:
+      source: target_table_max_plus_one
+      continuity: required
+    defaults:
+      cooperation_serial_key: 1
+      have_data: Y
+      active: N
+      trx_user_key: Robot
+      trx_user_serial_key: 1
+  non_persisted_legacy_fields:
+    - UNIVERSITY_ID
+    - SEMESTER
+    - SYSTEM_ID
+    - RPT_MST_KEY
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed
+      reset_policy: recreate_database_or_delete_seed_rows
+      verification_query_or_assertion: lookup by padded UNIVERSITY_ID returns UNIVERSITY_KEY
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdInternationalUniversityCooperationPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      reset_policy: reset NOW_VALUE before acceptance
+      verification_query_or_assertion: SEQ_RPT exists before MSSQL import
+    - object_name: SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdInternationalUniversityCooperationPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.md
+      seed_source: empty target table
+      reset_policy: delete all rows before acceptance import
+      verification_query_or_assertion: row_count starts at 0 and post-import row count equals prepared rows
+  shared_baseline_not_used_by_current_callsite:
+    - SYS_B_PERIOD
+    - SYS_RPT_MST
+    - SYS_SYSTEM_DET
+  latest_json_replay:
+    hedb:
+      source_rows: 1858
+      prepared_rows: 7432
+    tvedb:
+      source_rows: 348
+      prepared_rows: 1392
+    total_prepared_rows: 8824
+quality:
+  required_tests:
+    - python_normalization_flattens_hedb_title_and_two_row_grouped_headers
+    - python_normalization_canonicalizes_tvedb_flat_headers
+    - unit_header_aliases_accept_school_code_stat_header
+    - unit_decimal_like_amount_string_parses_to_integer_count
+    - functional_flat_tvedb_import_expands_four_item_rows
+    - functional_grouped_hedb_import_reads_raw_grouped_headers
+    - command_invalid_lookup_mode_returns_structured_failure
+    - command_dry_run_target_conflict_returns_structured_failure
+    - python3 -m pytest -q src/cli/tests/python/test_bootstrap_acceptance_db.py
+  acceptance_targets:
+    - dual_source_normalization
+    - json_replay
+    - shared_bootstrap_acceptance_db
+    - sequential_mssql_import
+    - grouped_counts_and_rpt_seq_verification

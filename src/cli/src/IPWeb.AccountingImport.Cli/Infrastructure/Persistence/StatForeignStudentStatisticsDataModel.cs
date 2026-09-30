@@ -1,0 +1,28 @@
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
+public sealed record StatForeignStudentStatisticsDataModel(
+    int RPT_SEQ,
+    string FOREIGN_STUDENT_KEY,
+    int FOREIGN_STUDENT_SERIAL_KEY,
+    string RPT_MST_KEY,
+    string DATA_SOURCE,
+    string UNIVERSITY_KEY,
+    string DEPARTMENT_ID,
+    string DEPARTMENT_NAME,
+    string LEVEL,
+    string DNS,
+    string NATION,
+    string AREA_NAME,
+    string IDENTITY_STATUS,
+    string ADMISSION,
+    string? CLASS,
+    decimal FOREIGN_PERCENT,
+    string? GRADE,
+    string GENDER,
+    int? COUNT,
+    string HAVE_DATA,
+    string ACTIVE,
+    string TRX_DATE,
+    string TRX_USER_KEY,
+    int TRX_USER_SERIAL_KEY,
+    string? DATA_TYPE);

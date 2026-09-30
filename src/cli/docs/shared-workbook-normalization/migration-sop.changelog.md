@@ -1,0 +1,73 @@
+# 共用報表遷移 SOP 變更紀錄
+
+## 1.16.0 / 2026-06-05
+
+- 在 `必要工作流程` 收尾階段補上 review 作業過程整理。
+- 新增結束前重新確認 / 補充條件式高風險守則、注意事項與已知錯誤的要求。
+- 補上 closeout 階段若仍有異常時必須啟動或更新 COE 的明確步驟與連結。
+
+## 1.15.0 / 2026-06-05
+
+- 將 `migration-sop.md` 主文改為繁體中文。
+- 將原本內嵌於主文的 changelog 明細移出為獨立檔案。
+- 主文 metadata 僅保留 changelog 檔案連結，不再內嵌版本明細。
+
+## 1.14.0 / 2026-06-03
+
+- 將近期 student slice 萃取出的五類高風險條件式 guardrail 正式提升到共用 SOP，並要求每張 slice 必須逐條標記 `apply` 或 `skip`。
+
+## 1.13.0 / 2026-05-26
+
+- 將 handoff / checklist / next-migration 確認移入明確的 SOP session-start 順序。
+
+## 1.12.0 / 2026-05-26
+
+- 在正式 commit 與 handoff 之前，新增明確的 closeout 步驟，要求先更新 active migration checklist。
+
+## 1.11.0 / 2026-05-26
+
+- 將最後的 closeout 拆成明確的 commit 與 handoff 兩步，再進入下一張 sheet。
+
+## 1.10.0 / 2026-05-21
+
+- 文件目錄改名為 `shared-workbook-normalization/`，並將 accounting 保留為第一階段 rollout 的實證案例，而非唯一適用範圍。
+
+## 1.9.0 / 2026-05-21
+
+- 將已實作的 shared acceptance DB bootstrap renderer 定位為標準 MSSQL container bootstrap 路徑。
+
+## 1.8.0 / 2026-05-20
+
+- 納入 shared acceptance DB bootstrap 治理、dependency inventory、source fixture evidence tier，以及來自 school17 pilot 的 bootstrap completeness gate。
+
+## 1.7.0 / 2026-05-20
+
+- 釐清本文是適用於所有系列的 shared CLI report-migration SOP；accounting 只是第一個 reference rollout 與目前最具體的 board。
+
+## 1.6.0 / 2026-04-27
+
+- 新增 `Infrastructure.Seed.DataPipeline` adapter-mode policy，以及 legacy pipeline / test removal gate。
+
+## 1.5.0 / 2026-04-27
+
+- 補充 shared-table source profile 的治理：同一 importer command 可依 contract 宣告的 profile 切換 default 與 special row expansion，同時維持 shared persistence boundary。
+
+## 1.4.0 / 2026-04-27
+
+- 新增 Python preprocessor 的 normalized filename policy 與 data-row preservation / declared-transform gate。
+
+## 1.3.0 / 2026-04-27
+
+- 釐清 cross-repo primitive model governance 由 `kernal` 負責；同步強化 importer SOP 對 schema type / length 驗證與 checklist 同步的要求。
+
+## 1.2.0 / 2026-04-24
+
+- 補記 cash-flow baseline 已提升到完整 normalized-corpus MSSQL acceptance evidence，不再只是 smoke-level acceptance。
+
+## 1.1.0 / 2026-04-24
+
+- 釐清所有 CLI report import command 都必須消費 accounting Excel preprocessor 產生的 normalized workbook。
+
+## 1.0.0 / 2026-04-23
+
+- 首次整理 cash-flow migration session 中累積的 migration strategy、required workflow、caution 與 known mistake。

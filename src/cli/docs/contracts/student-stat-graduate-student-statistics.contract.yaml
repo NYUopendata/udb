@@ -1,0 +1,399 @@
+schema: ipweb.contract.v1
+id: student.stat_graduate_student_statistics.import
+kind: cli_import_contract
+display_key: student_stat_graduate_student_statistics_import
+metadata:
+  created_date: "2026-06-04"
+  version: "1.1.0"
+  status: implemented
+  changelog_ref: CHANGELOG.md#studentstat_graduate_student_statisticsimport
+  changelog:
+    - version: "1.1.0"
+      date: "2026-06-04"
+      category: closeout
+      change_set: graduate_shared_stat_student_statistics_acceptance_closeout
+      binding_ref: narratives/student-stat-graduate-student-statistics.md#version-110
+    - version: "1.0.0"
+      date: "2026-06-04"
+      category: initial
+      change_set: graduate_shared_stat_student_statistics_import
+      binding_ref: narratives/student-stat-graduate-student-statistics.md#version-100
+bindings:
+  narrative_ref: narratives/student-stat-graduate-student-statistics.md
+  sections:
+    context: narratives/student-stat-graduate-student-statistics.md#context-bindings
+    source: narratives/student-stat-graduate-student-statistics.md#source-bindings
+    normalization: narratives/student-stat-graduate-student-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-graduate-student-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-graduate-student-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-graduate-student-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-graduate-student-statistics.md#quality-bindings
+context:
+  report:
+    code: 學2-1
+    report_id: StatGraduateStudent
+    title_zh: 畢業生數及其取得輔系、雙主修資格人數-以「系(所)」統計
+    source_catalog_id: SRC-STAT-P3
+    derived_verification_only:
+      - code: 學2-2
+        report_id: StatUniversityGraduateStudent
+        view: Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW.md
+        note: university-level aggregate view over the same `STAT_STUDENT_STATISTICS` graduate rows; it does not have a standalone raw worksheet or importer.
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs
+    processor: ImportExcel/ReportProcessing/Processors/StatStudentStatisticsProcessor.cs
+    input_model: ImportExcel/OpenDataInputModel/Student/STAT_STUDENT_STATISTICS.cs
+    specification:
+      reviewed:
+        - ImportExcel/Specifications/ExcludeIntegratedSevenYearGraduateSpecification.cs
+      applicable_to_this_slice:
+        - ExcludeIntegratedSevenYearGraduateSpecification
+      note: Shared legacy importer branches by graduate-oriented headers and persists Graduate / MinorGraduate / DoubleMajorGraduate detail rows into the same raw table as 學1-1.
+  target:
+    table: STAT_STUDENT_STATISTICS
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-student-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: first worksheet
+      recommended: 學2-1
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx
+    sha256: bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1
+    size_bytes: 9103351
+    worksheet: 學2-1
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 科系代碼
+        - 科系名稱
+        - 日夜別
+        - 等級別
+        - 畢業生數-男
+        - 畢業生數-女
+        - 畢業生取得輔系資格人數-男
+        - 畢業生取得輔系資格人數-女
+        - 畢業生取得雙主修資格人數-男
+        - 畢業生取得雙主修資格人數-女
+      optional_headers:
+        - 學期
+        - 班次
+        - 縣市名稱
+        - 畢業生數-小計
+        - 畢業生取得輔系資格人數-小計
+        - 畢業生取得雙主修資格人數-小計
+    - shape: stat_p3_graduate_student_grouped_header_block
+      workflow_role: preprocessor_input_and_compatibility_only
+      title_row: 1
+      unit_row: 2
+      group_header_row: 3
+      sub_header_row: 4
+      data_start_row: 5
+      source_headers:
+        - 學年度
+        - 設立別
+        - 學校類別
+        - 學校名稱
+        - 系所名稱
+        - 日間∕進修別
+        - 等級別
+        - 總畢業生計
+        - 總畢業生男
+        - 總畢業生女
+        - 畢業生取得輔系資格人數計
+        - 畢業生取得輔系資格人數男
+        - 畢業生取得輔系資格人數女
+        - 畢業生取得雙主修資格人數計
+        - 畢業生取得雙主修資格人數男
+        - 畢業生取得雙主修資格人數女
+        - 學校代號
+        - 科系代號
+      observed_data_rows: 8606
+      observed_sums:
+        graduate_total: 258680
+        graduate_male: 124182
+        graduate_female: 134498
+        minor_graduate_total: 2990
+        minor_graduate_male: 985
+        minor_graduate_female: 2005
+        double_major_graduate_total: 2271
+        double_major_graduate_male: 841
+        double_major_graduate_female: 1430
+normalization:
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shape: stat_p3_graduate_student_grouped_header_block
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 設立別
+      - 學校類別
+      - 學校名稱
+      - 科系名稱
+      - 日夜別
+      - 等級別
+      - 畢業生數-小計
+      - 畢業生數-男
+      - 畢業生數-女
+      - 畢業生取得輔系資格人數-小計
+      - 畢業生取得輔系資格人數-男
+      - 畢業生取得輔系資格人數-女
+      - 畢業生取得雙主修資格人數-小計
+      - 畢業生取得雙主修資格人數-男
+      - 畢業生取得雙主修資格人數-女
+      - 學校代碼
+      - 科系代碼
+  compatibility_path:
+    policy: in_reader_header_alias_normalization_without_source_mutation
+    note: raw grouped-header ingestion remains implemented for parity review and fixtures, but the SOP primary path is Python normalization followed by CLI import.
+  derived_defaults:
+    semester:
+      value: "2"
+      reason: 學2-1 annual graduate workbook omits `學期`; production graduate views read `STAT_STUDENT_STATISTICS` with `SEMESTER = 2`.
+    data_source:
+      value: STAT
+      reason: SRC-STAT-P3 is the 統計處 package and this shared importer writes the same raw table as 學1-1.
+    county_id:
+      value: "-"
+      reason: Source shape does not include `縣市名稱`; legacy writes `-` when COUNTY_ID is null.
+  header_aliases:
+    學校代號: 學校代碼
+    科系代號: 科系代碼
+    系所名稱: 科系名稱
+    日間∕進修別: 日夜別
+    總畢業生計: 畢業生數-小計
+    總畢業生男: 畢業生數-男
+    總畢業生女: 畢業生數-女
+    畢業生取得輔系資格人數計: 畢業生取得輔系資格人數-小計
+    畢業生取得輔系資格人數男: 畢業生取得輔系資格人數-男
+    畢業生取得輔系資格人數女: 畢業生取得輔系資格人數-女
+    畢業生取得雙主修資格人數計: 畢業生取得雙主修資格人數-小計
+    畢業生取得雙主修資格人數男: 畢業生取得雙主修資格人數-男
+    畢業生取得雙主修資格人數女: 畢業生取得雙主修資格人數-女
+  non_persisted_source_columns:
+    - column: 設立別
+      rationale: Preserved for provenance only; the target raw table persists `UNIVERSITY_KEY`.
+    - column: 學校類別
+      rationale: Preserved for provenance only; the target raw table persists `UNIVERSITY_KEY`.
+    - column: 學校名稱
+      rationale: Preserved for provenance only; school name is not written to the target raw table.
+    - column: 畢業生數-小計
+      rationale: Preserved so CLI can enforce `小計 = 男 + 女`; only detail rows are persisted.
+    - column: 畢業生取得輔系資格人數-小計
+      rationale: Preserved so CLI can enforce `小計 = 男 + 女`; only detail rows are persisted.
+    - column: 畢業生取得雙主修資格人數-小計
+      rationale: Preserved so CLI can enforce `小計 = 男 + 女`; only detail rows are persisted.
+  source_invariants:
+    - id: graduate_sum_equals_total
+      expression: 畢業生數-小計 == 畢業生數-男 + 畢業生數-女
+      failure_issue_code: TotalMismatch
+    - id: minor_graduate_sum_equals_total
+      expression: 畢業生取得輔系資格人數-小計 == 畢業生取得輔系資格人數-男 + 畢業生取得輔系資格人數-女
+      failure_issue_code: TotalMismatch
+    - id: double_major_graduate_sum_equals_total
+      expression: 畢業生取得雙主修資格人數-小計 == 畢業生取得雙主修資格人數-男 + 畢業生取得雙主修資格人數-女
+      failure_issue_code: TotalMismatch
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    period_key:
+      source: SYS_B_PERIOD lookup by year and semester
+      default_semester: "2"
+      connection_role: ulist
+      production_database: IP_114_PRODUCTION
+    university_key:
+      source: legacy university lookup by padded university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: skip_row_as_non_current_school
+    row_expansion:
+      rows_per_source_row: 6
+      order:
+        - status: Graduate
+          gender: Male
+          source_header: 畢業生數-男
+        - status: Graduate
+          gender: Female
+          source_header: 畢業生數-女
+        - status: MinorGraduate
+          gender: Male
+          source_header: 畢業生取得輔系資格人數-男
+        - status: MinorGraduate
+          gender: Female
+          source_header: 畢業生取得輔系資格人數-女
+        - status: DoubleMajorGraduate
+          gender: Male
+          source_header: 畢業生取得雙主修資格人數-男
+        - status: DoubleMajorGraduate
+          gender: Female
+          source_header: 畢業生取得雙主修資格人數-女
+    exclusion_rules:
+      - id: exclude_integrated_seven_year_graduate
+        source: ImportExcel/Specifications/ExcludeIntegratedSevenYearGraduateSpecification.cs
+        expression: LEVEL == "7"
+        action: skip_source_row_before_write_plan
+        observed_source_rows: 0
+    target_defaults:
+      DATA_SOURCE: STAT
+      GRADE: 0
+      COUNTY_ID: "-"
+      HAVE_DATA: Y
+      ACTIVE: N
+      TRX_USER_KEY: Robot
+      TRX_USER_SERIAL_KEY: 1
+    canonical_order:
+      - source_row_number
+      - status_order
+      - gender_order
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  table: STAT_STUDENT_STATISTICS
+  key_generation:
+    STAT_STUDENT_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      format: uppercase_hex_12
+    RPT_SEQ:
+      source: write_plan_placeholder_or_database_identity_if_production_schema_has_identity
+      verification_status: production_equivalent_acceptance_db_parity_verified
+  transport:
+    json:
+      artifact_schema: ipweb.student.stat-student-statistics.persistence-artifact.v1
+      file_suffix: .json
+    mssql:
+      bulk_table: dbo.STAT_STUDENT_STATISTICS
+      transaction: single_batch_commit
+  table_columns:
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: production_equivalent_signoff_completed
+  production_equivalent_database: IPWEB_STAT_GRADUATE_STUDENT_IT
+  university_key_prefix: UNI-
+  university_key_format_in_target_table: UNI-<UNIVERSITY_ID>
+  period_seed: 113/2=PERIOD-113-2
+  status: production_equivalent_signoff_completed
+  current_evidence:
+    source_row_count: 8606
+    prepared_row_count_before_current_school_filter: 51636
+    committed_detail_row_count: 51636
+    period_key: PERIOD-113-2
+    distinct_university_key_count: 148
+    distinct_university_department_count: 3757
+    seq_rpt_now_value: 51636
+    derived_university_view_parity: exact_match
+    observed_level7_rows: 0
+  actual_callsite_dependencies:
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      seed_source: deterministic_school_list_seed_with_uni_prefix
+      verification_query_or_assertion: shared bootstrap school-list seed selects `150` active rows and covers all `148` source university ids with `UNI-<UNIVERSITY_ID>` keys.
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsPeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      seed_source: bootstrap renderer period row 113/2 -> PERIOD-113-2
+      verification_query_or_assertion: period lookup succeeds for every persisted graduate row and converges to `PERIOD-113-2`.
+    - object_name: SYS_SEQ
+      object_role: report_key_sequence
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/ISysSequenceService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+      seed_source: SEQ_RPT NOW_VALUE=0
+      verification_query_or_assertion: post-import `SEQ_RPT.NOW_VALUE=51636` after allocating `51636` graduate detail keys; generated keys remain unique 12-char uppercase hex strings.
+    - object_name: STAT_STUDENT_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md
+      seed_source: empty target table
+      verification_query_or_assertion: row count starts at `0` and ends at `51636` with `RPT_SEQ=0..51635`, `148` distinct `UNIVERSITY_KEY`, `3757` distinct `(UNIVERSITY_KEY, DEPARTMENT_ID)`, exact `(STATUS, GENDER)` totals parity, and ordered write-plan / DB parity.
+  verification_scope:
+    - target raw table parity for Graduate / MinorGraduate / DoubleMajorGraduate detail rows.
+    - derived university view parity for `學2-2` over the same committed raw rows.
+quality:
+  minimum_tests:
+    - Python normalization of `學2-1` grouped-header source into canonical graduate flat headers.
+    - Reader compatibility for raw grouped headers and normalized flat graduate headers.
+    - Header-map mode selection between `學1-1` Normal and `學2-1` Graduate shapes.
+    - Default `SEMESTER = 2` for graduate mode when the source omits `學期`.
+    - Six-row Graduate / MinorGraduate / DoubleMajorGraduate expansion.
+    - "`小計 = 男 + 女` fail-stop for all three graduate groups."
+    - Legacy seven-year integrated exclusion behavior.
+    - JSON / MSSQL persistence reuse of the shared `STAT_STUDENT_STATISTICS` write plan.
+  acceptance_status: production_equivalent_passed

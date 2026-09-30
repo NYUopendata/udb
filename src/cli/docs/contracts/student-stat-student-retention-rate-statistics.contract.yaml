@@ -1,0 +1,300 @@
+schema: ipweb.contract.v1
+id: student.stat_student_retention_rate_statistics.import
+kind: cli_import_contract
+display_key: student_stat_student_retention_rate_statistics_import
+metadata:
+  created_date: "2026-06-05"
+  version: "0.2.0"
+  status: implemented
+  reviewers: []
+  changelog_ref: CHANGELOG.md#studentstat_student_retention_rate_statisticsimport
+  changelog:
+    - version: "0.2.0"
+      date: "2026-06-05"
+      category: acceptance_closeout
+      change_set: close_stat_student_retention_rate_statistics_with_shared_bootstrap_acceptance
+      binding_ref: narratives/student-stat-student-retention-rate-statistics.md#version-020
+    - version: "0.1.0"
+      date: "2026-06-05"
+      category: initial
+      change_set: initial_stat_student_retention_rate_statistics_import_contract
+      binding_ref: narratives/student-stat-student-retention-rate-statistics.md#version-010
+bindings:
+  narrative_ref: narratives/student-stat-student-retention-rate-statistics.md
+  sections:
+    context: narratives/student-stat-student-retention-rate-statistics.md#context-bindings
+    source: narratives/student-stat-student-retention-rate-statistics.md#source-bindings
+    normalization: narratives/student-stat-student-retention-rate-statistics.md#normalization-bindings
+    pipeline: narratives/student-stat-student-retention-rate-statistics.md#pipeline-bindings
+    persistence: narratives/student-stat-student-retention-rate-statistics.md#persistence-bindings
+    acceptance_db: narratives/student-stat-student-retention-rate-statistics.md#acceptance-db-bindings
+    quality: narratives/student-stat-student-retention-rate-statistics.md#quality-bindings
+context:
+  report:
+    code: 學16
+    report_id: StatStudentRetentionRateStatistics
+    title_zh: 學士班以下就學穩定率-以「校(含學制班別)」統計
+    source_catalog_id: SRC-STUDB-1141205
+  legacy:
+    winforms_entry: ImportExcel/OpenData/Student/FrmStatStudentRetentionRateStatistics.cs
+    legacy_input_model: ImportExcel/OpenDataInputModel/Student/StatStudentRetentionRate.cs
+    procedure_constants:
+      - ImportExcel/Procedure.cs#OpenData.Student.Stat.StatStudentRetentionRateStatistics
+      - ImportExcel/Procedure.cs#OpenData.Student.StuDB.StatStudentRetentionRate
+    datasource_bug: legacy Initial() checks for "學生資料庫" in the filename, but the authoritative 114 workbook filename uses "學基庫"
+  target:
+    table: STAT_STUDENT_RETENTION_RATE_STATISTICS
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_RETENTION_RATE_STATISTICS.md
+command:
+  executable: ipweb-import
+  verbs:
+    - student-stat-student-retention-rate-statistics
+    - import
+  options:
+    file:
+      token: --file
+      required: true
+      value_type: path
+    sheet:
+      token: --sheet
+      required: false
+      value_type: worksheet_name
+      default: 學16.學士班以下就學穩定率
+    format:
+      token: --format
+      required: false
+      value_type: enum
+      allowed_values: [json]
+      default: json
+    target:
+      token: --target
+      required: false
+      value_type: enum
+      allowed_values: [json, mssql]
+      default: json
+    output:
+      token: --output
+      required_when:
+        target: json
+      value_type: path
+    dry_run:
+      token: --dry-run
+      required: false
+      value_type: flag
+      alias_for:
+        target: json
+      conflict:
+        target: mssql
+        issue_code: DryRunTargetConflict
+    university_lookup:
+      token: --university-lookup
+      required: false
+      value_type: enum
+      allowed_values: [legacy, dapper]
+      default: legacy
+source:
+  provenance:
+    file: /home/cys/mnt/openinfo/整合平台暨一覽表/★整合平台行政相關資料/資訊公開/114年度/原始資料來源/學基庫/114.12.01第2次/【學基庫】學生類_學16_1141205.xlsx
+    sha256: cbeed7631030c83ead385f47c5c0b0529ed117753ab0bec0d0e372832740469f
+    size_bytes: 123295
+    worksheet: 學16.學士班以下就學穩定率
+  accepted_shapes:
+    - shape: importexcel_flat_headers
+      workflow_role: cli_primary_input_from_preprocessor
+      header_row: first_row
+      required_headers:
+        - 學年度
+        - 學校代碼
+        - 前一學年度就學穩定率學士班(日間)
+        - 前一學年度就學穩定率學士班(進修)
+        - 前一學年度就學穩定率二專(日間)
+        - 前一學年度就學穩定率二專(進修)
+        - 前一學年度就學穩定率五專(含7)
+        - 前一學年度1年級學生人數學士班(日間)
+        - 前一學年度1年級學生人數學士班(進修)
+        - 前一學年度1年級學生人數二專(日間)
+        - 前一學年度1年級學生人數二專(進修)
+        - 前一學年度1年級學生人數五專(含7)
+        - 當學年度2年級學生人數學士班(日間)
+        - 當學年度2年級學生人數學士班(進修)
+        - 當學年度2年級學生人數二專(日間)
+        - 當學年度2年級學生人數二專(進修)
+        - 當學年度2年級學生人數五專(含7)
+      optional_headers:
+        - 學校名稱
+    - shape: studb_student_retention_rate_grouped_header_block
+      workflow_role: preprocessor_input_only
+      title_row: 1
+      grouped_header_rows: [2, 3, 4]
+      data_start_row: 5
+      materialized_title_width: 18
+      source_headers:
+        - 學年度
+        - 學校代碼(統計處)
+        - 學校名稱
+        - 前一學年度就學穩定率(C)(C=B/A)
+        - 113學年度在學1年級學生人數(A)
+        - 114學年度在學2年級學生人數(B)=113學年度1年級學生仍為114學年度2年級學生人數
+      observed_data_rows: 147
+      observed_distinct_universities: 147
+      observed_candidate_system_rows: 301
+normalization:
+  policy: python_preprocessor_flattened_headers_without_source_mutation
+  preprocessor:
+    script_path: src/cli/tools/normalize_student_excel.py
+    config_path: src/cli/config/student-normalization.headers.json
+    config_schema_ref: schemas/student-normalization-config.schema.json
+    batch_result_schema_ref: schemas/student-normalization-batch-result.schema.json
+    manifest_schema_ref: schemas/student-normalized-sheet-manifest.schema.json
+    validation_schema_ref: schemas/student-normalization-validation-report.schema.json
+    source_shape: studb_student_retention_rate_grouped_header_block
+    output_shape: importexcel_flat_headers
+    output_header_row:
+      - 學年度
+      - 學校代碼
+      - 學校名稱
+      - 前一學年度就學穩定率學士班(日間)
+      - 前一學年度就學穩定率學士班(進修)
+      - 前一學年度就學穩定率二專(日間)
+      - 前一學年度就學穩定率二專(進修)
+      - 前一學年度就學穩定率五專(含7)
+      - 前一學年度1年級學生人數學士班(日間)
+      - 前一學年度1年級學生人數學士班(進修)
+      - 前一學年度1年級學生人數二專(日間)
+      - 前一學年度1年級學生人數二專(進修)
+      - 前一學年度1年級學生人數五專(含7)
+      - 當學年度2年級學生人數學士班(日間)
+      - 當學年度2年級學生人數學士班(進修)
+      - 當學年度2年級學生人數二專(日間)
+      - 當學年度2年級學生人數二專(進修)
+      - 當學年度2年級學生人數五專(含7)
+  compatibility_path:
+    policy: not_implemented_by_design
+    note: raw grouped `學16` workbook must be normalized first because the CLI reader intentionally accepts only canonical flat headers for this slice.
+  data_row_policy: one_source_row_expands_to_zero_to_five_system_rows_based_on_non_blank_retention_cells
+  derived_defaults:
+    semester:
+      value: "1"
+      reason: 學16 annual source has no 學期 column; legacy resolves `RPT_MST_KEY` using year plus fixed semester.
+    data_source:
+      value: STUDB
+      reason: authoritative source workbook is 學基庫; CLI fixes the legacy filename-inference bug that would otherwise miss `DATA_SOURCE=STUDB`.
+  header_aliases:
+    學校代碼(統計處): 學校代碼
+  non_persisted_source_columns:
+    - column: 學校名稱
+      rationale: normalized workbook keeps provenance, but target table persists UNIVERSITY_KEY instead.
+  source_invariants:
+    - id: retention_presence_controls_expansion
+      expression: only systems with non-blank retention-rate cells produce persisted rows
+      failure_issue_code: none_skip_row
+    - id: fraction_scale_retention_rate
+      expression: observed raw C values are fractions between 0.3552 and 1.0; importer scales by 100 and rounds away from zero to 2 decimals
+      failure_issue_code: InvalidPercent
+pipeline:
+  runtime_contract_ref: accounting.cli_runtime.environment
+  runtime_mode: infrastructure_seed_data_pipeline_direct
+  stage_order:
+    - ReadSource
+    - Validate
+    - ApplyBusinessRules
+    - ShapeTarget
+    - PrepareWrite
+    - Commit
+    - ProjectResult
+  rules:
+    period_key:
+      source: SYS_B_PERIOD lookup by year and semester
+      default_semester: "1"
+      connection_role: ulist
+      production_database: IP_114_PRODUCTION
+    university_key:
+      source: legacy university lookup by normalized university id
+      connection_role: opendata
+      production_database: HEIP_114_PRODUCTION
+      not_found: skip_row_as_non_current_school
+    row_expansion:
+      - retention_header: 前一學年度就學穩定率學士班(日間)
+        dns: D
+        level: B
+        system_id: 4R
+      - retention_header: 前一學年度就學穩定率學士班(進修)
+        dns: N
+        level: B
+        system_id: 4T
+      - retention_header: 前一學年度就學穩定率二專(日間)
+        dns: D
+        level: "2"
+        system_id: 2R
+      - retention_header: 前一學年度就學穩定率二專(進修)
+        dns: N
+        level: "2"
+        system_id: 2T
+      - retention_header: 前一學年度就學穩定率五專(含7)
+        dns: D
+        level: "5"
+        system_id: "5"
+    target_defaults:
+      DATA_SOURCE: STUDB
+      STUDENT_RETENTION_RATE_SERIAL_KEY: 1
+      HAVE_DATA: Y
+      ACTIVE: N
+      TRX_USER_KEY: Robot
+      TRX_USER_SERIAL_KEY: 1
+persistence:
+  production_database: HEIP_114_PRODUCTION
+  table: STAT_STUDENT_RETENTION_RATE_STATISTICS
+  key_generation:
+    STUDENT_RETENTION_RATE_KEY:
+      source: SYS_SEQ
+      sequence_id: SEQ_RPT
+      format: uppercase_hex_12
+    RPT_SEQ:
+      source: write_plan_zero_based_placeholder_or_database_identity_if_mssql_acceptance_is_enabled
+      verification_status: production_equivalent_acceptance_db_parity_verified
+  fixed_values:
+    STUDENT_RETENTION_RATE_SERIAL_KEY: 1
+    DATA_SOURCE: STUDB
+    HAVE_DATA: Y
+    ACTIVE: N
+    TRX_USER_KEY: Robot
+    TRX_USER_SERIAL_KEY: 1
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  current_mode: shared_bootstrap_acceptance_db
+  closeout_state: production_equivalent_signoff_completed
+  production_equivalent_database: IPWEB_STAT_STUDENT_RETENTION_RATE_IT
+  university_key_prefix: UNI-
+  actual_callsite_dependencies:
+    - object_name: STAT_STUDENT_RETENTION_RATE_STATISTICS
+      object_role: target_report_raw_table
+      required_by_callsite: true
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_RETENTION_RATE_STATISTICS.md
+    - object_name: SYS_B_UNIVERSITY
+      object_role: university_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/DapperUniversityQueryService.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Accounting/UniversityKeyResolvers.cs
+      ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+      verification_query_or_assertion: shared bootstrap school-list seed resolved `139` persisted university keys with `UNI-` prefix
+    - object_name: SYS_B_PERIOD
+      object_role: period_lookup
+      required_by_callsite: true
+      callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPeriodKeyResolvers.cs
+      ddl_source: Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md
+      verification_query_or_assertion: shared bootstrap period seed `114/1 -> PERIOD-114-1`
+quality:
+  automated_coverage:
+    unit_tests: 8
+    integration_tests: 2
+    functional_tests: 5
+    python_normalization_tests: 1
+  validation_state:
+    cli_solution_build: passed
+    targeted_dotnet_tests: passed
+    real_workbook_normalization: passed
+    real_workbook_json_replay: passed
+    shared_bootstrap_mssql_replay: passed

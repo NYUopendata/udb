@@ -8,7 +8,11 @@ public static class StatStudentStatisticsValueParser
 {
     public const string DefaultDataSource = "STAT";
     public const string DefaultStudentStatus = "Normal";
-    public const string DefaultSemester = "1";
+    public const string GraduateStudentStatus = "Graduate";
+    public const string MinorGraduateStudentStatus = "MinorGraduate";
+    public const string DoubleMajorGraduateStudentStatus = "DoubleMajorGraduate";
+    public const string DefaultNormalSemester = "1";
+    public const string DefaultGraduateSemester = "2";
     public const string DefaultCountyId = "-";
     public const int LegacyStoredGrade = 0;
 
@@ -26,12 +30,14 @@ public static class StatStudentStatisticsValueParser
         ]);
     }
 
-    public static string ParseSemester(string? rawValue, int rowNumber)
+    public static string ParseSemester(string? rawValue, int rowNumber, StatStudentStatisticsSliceMode sliceMode)
     {
         var normalized = rawValue?.Trim();
         if (string.IsNullOrWhiteSpace(normalized))
         {
-            return DefaultSemester;
+            return sliceMode == StatStudentStatisticsSliceMode.Graduate
+                ? DefaultGraduateSemester
+                : DefaultNormalSemester;
         }
 
         return normalized switch
@@ -94,7 +100,7 @@ public static class StatStudentStatisticsValueParser
         ]);
     }
 
-    public static void EnsureTotalMatches(int? total, int male, int female, int rowNumber)
+    public static void EnsureTotalMatches(int? total, int male, int female, int rowNumber, StatStudentStatisticsField field)
     {
         if (total is null || total.Value == male + female)
         {
@@ -103,7 +109,7 @@ public static class StatStudentStatisticsValueParser
 
         throw new StatStudentStatisticsImportException(
         [
-            new("TotalMismatch", $"Total {total.Value} does not equal male + female {male + female}.", rowNumber, StatStudentStatisticsField.Total.ToString()),
+            new("TotalMismatch", $"Total {total.Value} does not equal male + female {male + female}.", rowNumber, field.ToString()),
         ]);
     }
 }

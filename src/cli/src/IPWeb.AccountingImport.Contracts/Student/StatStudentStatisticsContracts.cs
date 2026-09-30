@@ -34,7 +34,8 @@ public sealed record StatStudentStatisticsWorksheetRow(
 [DataContract("student.stat_student_statistics.validated_source")]
 public sealed record StatStudentStatisticsValidatedSourceWorkbook(
     StatStudentStatisticsSourceWorkbook Source,
-    IReadOnlyDictionary<StatStudentStatisticsField, int> HeaderMap);
+    IReadOnlyDictionary<StatStudentStatisticsField, int> HeaderMap,
+    StatStudentStatisticsSliceMode SliceMode);
 
 [DataContract("student.stat_student_statistics.raw_row")]
 public sealed record StatStudentStatisticsRawRow(
@@ -51,6 +52,28 @@ public sealed record StatStudentStatisticsRawRow(
     string? Total,
     string Male,
     string Female);
+
+[DataContract("student.stat_student_statistics.graduate_raw_row")]
+public sealed record StatStudentStatisticsGraduateRawRow(
+    int SourceRowNumber,
+    string Year,
+    string Semester,
+    string UniversityId,
+    string DepartmentId,
+    string DepartmentName,
+    string Dns,
+    string Level,
+    string? Class,
+    string? CountyName,
+    string? GraduateTotal,
+    string GraduateMale,
+    string GraduateFemale,
+    string? MinorGraduateTotal,
+    string MinorGraduateMale,
+    string MinorGraduateFemale,
+    string? DoubleMajorGraduateTotal,
+    string DoubleMajorGraduateMale,
+    string DoubleMajorGraduateFemale);
 
 [DataContract("student.stat_student_statistics.normalized_row")]
 public sealed record StatStudentStatisticsRow(
@@ -177,4 +200,20 @@ public enum StatStudentStatisticsField
     Total,
     Male,
     Female,
+    GraduateTotal,
+    GraduateMale,
+    GraduateFemale,
+    MinorGraduateTotal,
+    MinorGraduateMale,
+    MinorGraduateFemale,
+    DoubleMajorGraduateTotal,
+    DoubleMajorGraduateMale,
+    DoubleMajorGraduateFemale,
+}
+
+[DataContract("student.stat_student_statistics.slice_mode")]
+public enum StatStudentStatisticsSliceMode
+{
+    Normal,
+    Graduate,
 }

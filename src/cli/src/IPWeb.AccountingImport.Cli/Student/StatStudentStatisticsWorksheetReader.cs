@@ -6,6 +6,10 @@ namespace IPWeb.AccountingImport.Cli.Student;
 
 public sealed class StatStudentStatisticsWorksheetReader
 {
+    private const string FlatSourceShape = "importexcel_flat_headers";
+    private const string RawNormalSourceShape = "stat_p3_student_count_header_block";
+    private const string RawGraduateSourceShape = "stat_p3_graduate_student_grouped_header_block";
+
     public StatStudentStatisticsSourceWorkbook Read(StatStudentStatisticsImportRequest request)
     {
         if (!File.Exists(request.FilePath))
@@ -34,20 +38,14 @@ public sealed class StatStudentStatisticsWorksheetReader
         }
 
         var sheetName = sheet.Name?.Value ?? request.SheetName ?? "Sheet1";
-        for (var index = 0; index < rows.Length; index++)
+        if (TryReadFlatOrSingleHeaderWorkbook(request.FilePath, sheetName, rows, out var flatWorkbook))
         {
-            var headers = TrimTrailingEmpty(rows[index].Cells).ToArray();
-            if (!StatStudentStatisticsHeaderMapBuilder.ContainsAllRequiredHeaders(headers))
-            {
-                continue;
-            }
+            return flatWorkbook;
+        }
 
-            return new StatStudentStatisticsSourceWorkbook(
-                request.FilePath,
-                sheetName,
-                headers,
-                ReadDataRows(rows, index + 1, headers.Length).ToArray(),
-                index == 0 ? "importexcel_flat_headers" : "stat_p3_student_count_header_block");
+        if (TryReadGroupedWorkbook(request.FilePath, sheetName, rows, out var groupedWorkbook))
+        {
+            return groupedWorkbook;
         }
 
         var fallbackIndex = Array.FindIndex(rows, row => CountNonBlankCells(row.Cells) >= 2);
@@ -101,9 +99,14 @@ public sealed class StatStudentStatisticsWorksheetReader
         for (var index = startIndex; index < rows.Count; index++)
         {
             var row = PadOrTrim(rows[index], columnCount);
-            if (IsBlank(row.Cells) || IsMetadataRow(row.Cells))
+            if (IsMetadataRow(row.Cells))
             {
                 break;
+            }
+
+            if (IsBlank(row.Cells))
+            {
+                continue;
             }
 
             yield return row;
@@ -223,4 +226,93 @@ public sealed class StatStudentStatisticsWorksheetReader
 
     private static int CountNonBlankCells(IReadOnlyList<string> cells)
         => cells.Count(static cell => !string.IsNullOrWhiteSpace(cell));
+
+    private static bool TryReadFlatOrSingleHeaderWorkbook(
+        string filePath,
+        string sheetName,
+        IReadOnlyList<StatStudentStatisticsWorksheetRow> rows,
+        out StatStudentStatisticsSourceWorkbook workbook)
+    {
+        for (var index = 0; index < Math.Min(rows.Count, 8); index++)
+        {
+            var headers = TrimTrailingEmpty(rows[index].Cells).ToArray();
+            if (!StatStudentStatisticsHeaderMapBuilder.TryBuild(headers, out _, out _, out _))
+            {
+                continue;
+            }
+
+            workbook = new StatStudentStatisticsSourceWorkbook(
+                filePath,
+                sheetName,
+                headers,
+                ReadDataRows(rows, index + 1, headers.Length).ToArray(),
+                index == 0 ? FlatSourceShape : RawNormalSourceShape);
+            return true;
+        }
+
+        workbook = default!;
+        return false;
+    }
+
+    private static bool TryReadGroupedWorkbook(
+        string filePath,
+        string sheetName,
+        IReadOnlyList<StatStudentStatisticsWorksheetRow> rows,
+        out StatStudentStatisticsSourceWorkbook workbook)
+    {
+        for (var index = 0; index < Math.Min(rows.Count - 1, 8); index++)
+        {
+            var groupHeaders = TrimTrailingEmpty(rows[index].Cells).ToArray();
+            var subHeaders = TrimTrailingEmpty(rows[index + 1].Cells).ToArray();
+            var headers = CombineGroupedHeaders(groupHeaders, subHeaders).ToArray();
+            if (!StatStudentStatisticsHeaderMapBuilder.TryBuild(headers, out _, out var sliceMode, out _) ||
+                sliceMode != StatStudentStatisticsSliceMode.Graduate)
+            {
+                continue;
+            }
+
+            workbook = new StatStudentStatisticsSourceWorkbook(
+                filePath,
+                sheetName,
+                headers,
+                ReadDataRows(rows, index + 2, headers.Length).ToArray(),
+                RawGraduateSourceShape);
+            return true;
+        }
+
+        workbook = default!;
+        return false;
+    }
+
+    private static IEnumerable<string> CombineGroupedHeaders(
+        IReadOnlyList<string> groupHeaders,
+        IReadOnlyList<string> subHeaders)
+    {
+        var currentGroup = string.Empty;
+        var currentGroupCarries = false;
+        var width = Math.Max(groupHeaders.Count, subHeaders.Count);
+        for (var index = 0; index < width; index++)
+        {
+            var hasGroupHeader = index < groupHeaders.Count && !string.IsNullOrWhiteSpace(groupHeaders[index]);
+            var subHeader = index < subHeaders.Count ? subHeaders[index] : string.Empty;
+
+            if (hasGroupHeader)
+            {
+                currentGroup = groupHeaders[index];
+                currentGroupCarries = !string.IsNullOrWhiteSpace(subHeader);
+            }
+
+            var groupHeader = hasGroupHeader
+                ? groupHeaders[index]
+                : currentGroupCarries
+                    ? currentGroup
+                    : string.Empty;
+
+            yield return string.IsNullOrWhiteSpace(groupHeader)
+                ? subHeader.Trim()
+                : string.IsNullOrWhiteSpace(subHeader)
+                    ? groupHeader.Trim()
+                    : $"{groupHeader.Trim()}{subHeader.Trim()}";
+        }
+    }
 }

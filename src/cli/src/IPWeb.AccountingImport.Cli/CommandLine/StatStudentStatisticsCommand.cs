@@ -23,7 +23,7 @@ public static class StatStudentStatisticsCommand
     {
         if (args.Length == 0 || args.Contains("--help", StringComparer.OrdinalIgnoreCase))
         {
-            output.WriteLine("Usage: ipweb-import student-stat-student-statistics import --file <xlsx> [--sheet 學1-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
+            output.WriteLine("Usage: ipweb-import student-stat-student-statistics import --file <xlsx> [--sheet 學1-1|學2-1] [--target json|mssql] [--output <artifact.json>] [--format json] [--university-lookup legacy|dapper]");
             return 0;
         }
 

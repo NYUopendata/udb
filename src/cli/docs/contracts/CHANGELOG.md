@@ -1,10 +1,20 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.70.0
+- Version: 1.80.0
 - Status: implemented
-- Last updated: 2026-05-30
+- Last updated: 2026-06-05
 - Changelog:
+  - 1.80.0 / 2026-06-05: Closed the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with shared bootstrap acceptance, container run-dir override, and exact write-plan / DB parity.
+  - 1.79.0 / 2026-06-05: Added the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with grouped-header normalization, five-system row expansion, fixed `DATA_SOURCE=STUDB`, and the current lookup-auth acceptance blocker.
+  - 1.78.0 / 2026-06-04: Closed the student graduate shared-slice contract with shared bootstrap acceptance, `113/2` period convergence, and derived `學2-2` university parity.
+  - 1.77.0 / 2026-06-03: Added the student `STAT_DROP_OUT_STUDENT_STATISTICS` slice contract with normalized-workbook SOP, same-slice derived university summary, dual-period subtotal parity, and shared bootstrap acceptance facts.
+  - 1.76.0 / 2026-06-03: Added the student `STAT_SUSPEND_STUDENT_STATISTICS` slice contract with normalized-workbook SOP, same-slice derived university summary, alphanumeric university-id preservation, and shared bootstrap acceptance facts.
+  - 1.75.0 / 2026-06-02: Added the student `STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS` slice contract with normalized-workbook SOP, school-level no-website parity, feature-header aliasing, and shared bootstrap acceptance facts.
+  - 1.74.0 / 2026-06-02: Added the student `STAT_SYSTEM_REGISTRATION_RATE_STATISTICS` slice contract with normalized-workbook SOP, legacy `WEB_SITE='-'` parity, 4-decimal rounding, and shared bootstrap acceptance facts.
+  - 1.73.0 / 2026-06-02: Closed the student `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` slice contract with shared bootstrap acceptance, `UNI-1085` lookup restoration, and full write-plan / DB parity.
+  - 1.72.0 / 2026-06-02: Added the student `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` slice contract with `學12-1` normalization, legacy published-row filtering, real-workbook JSON replay, and local scratch MSSQL acceptance bindings.
+  - 1.71.0 / 2026-05-30: Added the student `STAT_FOREIGN_STUDENT_STATISTICS` slice contract with three-sheet aggregation, HEIP target bindings, scientific-notation percent parsing, and local scratch acceptance evidence.
   - 1.70.0 / 2026-05-30: Closed the student `SirdDelayGraduationStatistics` slice contract with acceptance DB bindings, HEDB merged-cell materialization evidence, `UNI-` bootstrap alignment, and dual-source JSON/MSSQL acceptance facts.
   - 1.69.0 / 2026-05-30: Added the student `SirdDelayGraduationStatistics` slice contract with dual-source normalization, 5-row HEDB grouped header flattening, Chinese STATUS → Y/N conversion, 10-factor expansion, COLLEGE_NAME correctness guard, and `SEQ_RPT` allocation bindings.
   - 1.68.0 / 2026-05-29: Added the student `SirdStudySituationStatistics` slice contract with dual-source normalization, merged-title matching, tail synthetic columns, 4-row study-kind expansion, and exact `SEQ_RPT` allocation bindings.
@@ -164,6 +174,107 @@ Change type: initial contract baseline.
 - Bound accepted source shapes for both legacy single-row headers and 156 course-network multi-row header blocks.
 - Bound semantic details to `narratives/school-teacher-teaching-ratio.md`.
 
+## student.stat_foreign_student_statistics.import
+
+### 0.3.0 - 2026-06-10
+
+Change type: behavior fix with contract/test refresh.
+
+- Restored legacy-equivalent `ForeignTotal` male/female persistence for `學3-7` (`StudentsByNationAndGrade`) instead of validating `合計` then dropping it.
+- Updated sheet expansion binding to `學3-7: 1:10` and refreshed sequential acceptance projections to total `488766` (`RPT_SEQ=0..488765`, `SEQ_RPT.NOW_VALUE=488766`).
+- Added acceptance bootstrap SQL renderer coverage for the foreign-student slice contract and SQL/Excel alignment assertions for by-grade rows.
+
+### 0.2.0 - 2026-05-30
+
+Change type: patch, acceptance closeout and normalization binding.
+
+- Rebound the slice to use `normalize_student_excel.py` plus `student-normalization.headers.json` as the SOP primary path.
+- Recorded the three-workbook sequential acceptance facts: `9642 -> 144630`, `6612 -> 52896`, `29124 -> 232992`, total `430518`.
+- Bound shared bootstrap acceptance DB facts for `IPWEB_STAT_FOREIGN_STUDENT_IT`, including `UNI-` university keys, `RPTMST1141`, `RPT_SEQ=0..430517`, and `SEQ_RPT.NOW_VALUE=430518`.
+- Recorded the production-DDL fix where MSSQL persistence must derive persisted `RPT_SEQ` from the allocated `SEQ_RPT` key range during sequential imports.
+
+### 0.1.0 - 2026-05-30
+
+Change type: initial contract baseline.
+
+- Added the student foreign-student-statistics CLI import contract for `SRC-STAT-P3 / 學3-1~4, 學3-5, 學3-7 -> STAT_FOREIGN_STUDENT_STATISTICS`.
+- Bound three-sheet aggregation, direct raw-workbook ingestion, HEIP target-table persistence, raw `GRADE` preservation, and scientific-notation percentage parsing.
+- Recorded the current local scratch acceptance dependency set: `SYS_B_UNIVERSITY`, `SYS_RPT_MST`, `SYS_SEQ`, and `STAT_FOREIGN_STUDENT_STATISTICS`.
+- Bound semantic details to `narratives/student-stat-foreign-student-statistics.md`.
+
+## student.stat_department_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student department-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-1 -> STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, legacy `Published == 1` filter, 2-decimal percent rounding parity, and named-entity preservation.
+- Recorded current real-workbook JSON replay facts: `8023` source rows, `7991` prepared rows, `0` issues, with `18` unpublished rows and `14` active-university lookup misses for `UNIVERSITY_ID = 1085`.
+- Bound the current acceptance state as `JSON_ACCEPTED` with local MSSQL still pending; the replay currently uses a temporary lookup DB with `UNI-<UNIVERSITY_ID>` plus `114/1 -> PERIOD-114-1`.
+
+## student.stat_system_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student system-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-2 -> STAT_SYSTEM_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, absence of Published filtering, fixed `WEB_SITE='-'`, and legacy 4-decimal percent rounding.
+- Recorded shared bootstrap acceptance facts: `720` source rows, `720` prepared / committed rows, `IPWEB_STAT_SYSTEM_REG_RATE_IT`, `RPT_SEQ=0..719`, `SEQ_RPT.NOW_VALUE=720`, `146` distinct `UNIVERSITY_KEY`, `UNI-1085` rows=`5`, and ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-system-registration-rate-statistics.md`.
+
+## student.stat_student_retention_rate_statistics.import
+
+### 0.2.0 - 2026-06-05
+
+Change type: acceptance closeout.
+
+- Closed `學16 -> STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance DB `IPWEB_STAT_STUDENT_RETENTION_RATE_IT`.
+- Recorded the accepted container-database path via generated bootstrap run-dir `appsettings.local.json`, replacing the earlier local lookup-auth failure.
+- Bound final replay facts: `147 -> 301`, `139` distinct `UNIVERSITY_KEY`, `RPT_SEQ=0..300`, `SEQ_RPT.NOW_VALUE=301`, and ordered write-plan / DB parity.
+
+### 0.1.0 - 2026-06-05
+
+Change type: initial contract baseline.
+
+- Added the student retention-rate CLI import contract for `SRC-STUDB-1141205 / 學16 -> STAT_STUDENT_RETENTION_RATE_STATISTICS`.
+- Bound the grouped-header normalization path, five-system `(DNS, LEVEL, SYSTEM_ID)` expansion, and fixed `DATA_SOURCE = STUDB` to cover the legacy filename-inference bug.
+- Recorded current real-workbook normalization facts: `147` data rows, `301` candidate system rows, and blocked local JSON replay due to lookup auth failure (`UniversityLookupUnavailable` / `Login failed for user 'sa'`).
+
+## student.stat_university_registration_rate_statistics.import
+
+### 0.1.0 - 2026-06-02
+
+Change type: initial contract baseline.
+
+- Added the student university-registration-rate CLI import contract for `SRC-STAT-P3 / 學12-3 -> STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS`.
+- Bound the normalized-workbook SOP, raw compatibility path, absence of Published filtering, absence of `WEB_SITE` / `DNS` / `LEVEL`, and legacy-compatible 4-decimal percent persistence parity.
+- Recorded shared bootstrap acceptance facts: `146` source rows, `146` prepared / committed rows, `IPWEB_STAT_UNIVERSITY_REG_RATE_IT`, `RPT_SEQ=0..145`, `SEQ_RPT.NOW_VALUE=146`, `146` distinct `UNIVERSITY_KEY`, `UNI-1085` rows=`1`, and ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-university-registration-rate-statistics.md`.
+
+## student.stat_suspend_student_statistics.import
+
+### 0.1.0 - 2026-06-03
+
+Change type: initial contract baseline.
+
+- Added the student suspend-student-statistics CLI import contract for `SRC-STAT-P2 / 學13 -> STAT_SUSPEND_STUDENT_STATISTICS`.
+- Bound the normalized-workbook SOP, raw grouped-header compatibility path, same-slice derived `STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS`, and the rule that 學基庫 `休學(全)` remains verification-only context.
+- Recorded shared bootstrap acceptance facts: `18986` source rows, `348092` prepared rows, `IPWEB_STAT_SUSPEND_STUDENT_IT`, detail `322762` rows, summary `25330` rows, `RPT_SEQ=0..322761 / 0..25329`, `SEQ_RPT.NOW_VALUE=348092`, `148` distinct `UNIVERSITY_KEY`, `summary_parity=0`, and dual-table ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-suspend-student-statistics.md`.
+
+## student.stat_drop_out_student_statistics.import
+
+### 0.1.0 - 2026-06-03
+
+Change type: initial contract baseline.
+
+- Added the student drop-out-student-statistics CLI import contract for `SRC-STAT-P2 / 學14 -> STAT_DROP_OUT_STUDENT_STATISTICS`.
+- Bound the normalized-workbook SOP, raw grouped-header compatibility path, same-slice derived `STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS`, and the rule that `退學(全)` stays verification-only context.
+- Recorded shared bootstrap acceptance facts: `38989` source rows, `545896` prepared rows, `IPWEB_STAT_DROP_OUT_STUDENT_IT`, detail `506857` rows, summary `39039` rows, `RPT_SEQ=0..506856 / 0..39038`, `SEQ_RPT.NOW_VALUE=545896`, `148` distinct `UNIVERSITY_KEY`, `2913` distinct `DEPARTMENT_ID`, `summary_parity=0`, raw subtotal parity, and dual-table ordered write-plan / DB parity.
+- Bound semantic details to `narratives/student-stat-drop-out-student-statistics.md`.
+
 ## student.stat_student_statistics.import
 
 ### 1.1.0 - 2026-05-26
@@ -183,6 +294,17 @@ Change type: initial contract baseline.
 - Bound the STAT P3 raw header block aliases, `計=男+女` invariant, fixed `DATA_SOURCE=STAT`, fixed `STATUS=Normal`, and `學期=1` default.
 - Recorded actual acceptance DB call-site dependencies: `SYS_B_UNIVERSITY`, `SYS_B_PERIOD`, `SYS_SEQ`, and `STAT_STUDENT_STATISTICS`; `SYS_SYSTEM_DET` is shared-baseline only for this slice.
 - Bound semantic details to `narratives/student-stat-student-statistics.md`.
+
+## student.stat_graduate_student_statistics.import
+
+### 1.0.0 - 2026-06-04
+
+Change type: initial contract baseline.
+
+- Added the graduate shared-slice contract for `SRC-STAT-P3 / 學2-1 -> STAT_STUDENT_STATISTICS`.
+- Bound the Python normalization mapping for grouped graduate headers, the raw grouped-header compatibility path, fixed `學期=2`, and six-row `Graduate / MinorGraduate / DoubleMajorGraduate` expansion.
+- Recorded `學2-2` as a derived university-view verification context over the same committed raw rows instead of a second importer.
+- Bound semantic details to `narratives/student-stat-graduate-student-statistics.md`.
 
 ## student.student_internship_institution.import
 

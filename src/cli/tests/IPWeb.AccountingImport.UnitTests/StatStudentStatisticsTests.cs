@@ -29,13 +29,50 @@ public sealed class StatStudentStatisticsTests
             "科系代號",
         };
 
-        var map = StatStudentStatisticsHeaderMapBuilder.Build(headers);
+        var map = StatStudentStatisticsHeaderMapBuilder.Build(headers, out var sliceMode);
 
+        Assert.Equal(StatStudentStatisticsSliceMode.Normal, sliceMode);
         Assert.Equal(0, map[StatStudentStatisticsField.Year]);
         Assert.Equal(4, map[StatStudentStatisticsField.DepartmentName]);
         Assert.Equal(5, map[StatStudentStatisticsField.Dns]);
         Assert.Equal(10, map[StatStudentStatisticsField.UniversityId]);
         Assert.Equal(11, map[StatStudentStatisticsField.DepartmentId]);
+    }
+
+    [Fact]
+    public void Header_map_accepts_graduate_aliases_and_selects_graduate_mode()
+    {
+        var headers = new[]
+        {
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "系所名稱",
+            "日間∕進修別",
+            "等級別",
+            "總畢業生計",
+            "總畢業生男",
+            "總畢業生女",
+            "畢業生取得輔系資格人數計",
+            "畢業生取得輔系資格人數男",
+            "畢業生取得輔系資格人數女",
+            "畢業生取得雙主修資格人數計",
+            "畢業生取得雙主修資格人數男",
+            "畢業生取得雙主修資格人數女",
+            "學校代號",
+            "科系代號",
+        };
+
+        var map = StatStudentStatisticsHeaderMapBuilder.Build(headers, out var sliceMode);
+
+        Assert.Equal(StatStudentStatisticsSliceMode.Graduate, sliceMode);
+        Assert.Equal(7, map[StatStudentStatisticsField.GraduateTotal]);
+        Assert.Equal(8, map[StatStudentStatisticsField.GraduateMale]);
+        Assert.Equal(9, map[StatStudentStatisticsField.GraduateFemale]);
+        Assert.Equal(13, map[StatStudentStatisticsField.DoubleMajorGraduateTotal]);
+        Assert.Equal(16, map[StatStudentStatisticsField.UniversityId]);
+        Assert.Equal(17, map[StatStudentStatisticsField.DepartmentId]);
     }
 
     [Fact]
@@ -83,6 +120,160 @@ public sealed class StatStudentStatisticsTests
         Assert.Equal(58, business.Rows[0].Count);
         Assert.Equal("Female", business.Rows[1].Gender);
         Assert.Equal(158, business.Rows[1].Count);
+    }
+
+    [Fact]
+    public void Apply_business_rules_expands_graduate_sheet_and_defaults_semester_2()
+    {
+        var source = new StatStudentStatisticsSourceWorkbook(
+            "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
+            "學2-1",
+            [
+                "學年度",
+                "設立別",
+                "學校類別",
+                "學校名稱",
+                "系所名稱",
+                "日間∕進修別",
+                "等級別",
+                "畢業生數-小計",
+                "畢業生數-男",
+                "畢業生數-女",
+                "畢業生取得輔系資格人數-小計",
+                "畢業生取得輔系資格人數-男",
+                "畢業生取得輔系資格人數-女",
+                "畢業生取得雙主修資格人數-小計",
+                "畢業生取得雙主修資格人數-男",
+                "畢業生取得雙主修資格人數-女",
+                "學校代號",
+                "科系代號",
+            ],
+            [
+                new StatStudentStatisticsWorksheetRow(5, ["114", "公立", "一般", "國立政治大學", "教育學系", "D", "B", "108", "48", "60", "12", "5", "7", "8", "3", "5", "0001", "01111001"]),
+            ],
+            "importexcel_flat_headers");
+        var validated = new StatStudentStatisticsValidateStage().Execute(source);
+        var business = new StatStudentStatisticsApplyBusinessRulesStage(
+            new StubUniversityResolver(),
+            new StubPeriodResolver()).Execute(validated);
+
+        Assert.Equal(6, business.Rows.Count);
+        Assert.All(business.Rows, row =>
+        {
+            Assert.Equal("STAT", row.DataSource);
+            Assert.Equal("PERIOD-114-2", row.PeriodKey);
+            Assert.Equal("UNI-0001", row.UniversityKey);
+            Assert.Equal("D", row.Dns);
+            Assert.Equal("B", row.Level);
+            Assert.Equal(0, row.Grade);
+            Assert.Equal("-", row.CountyId);
+        });
+        Assert.Collection(
+            business.Rows,
+            row =>
+            {
+                Assert.Equal("Graduate", row.Status);
+                Assert.Equal("Male", row.Gender);
+                Assert.Equal(48, row.Count);
+            },
+            row =>
+            {
+                Assert.Equal("Graduate", row.Status);
+                Assert.Equal("Female", row.Gender);
+                Assert.Equal(60, row.Count);
+            },
+            row =>
+            {
+                Assert.Equal("MinorGraduate", row.Status);
+                Assert.Equal("Male", row.Gender);
+                Assert.Equal(5, row.Count);
+            },
+            row =>
+            {
+                Assert.Equal("MinorGraduate", row.Status);
+                Assert.Equal("Female", row.Gender);
+                Assert.Equal(7, row.Count);
+            },
+            row =>
+            {
+                Assert.Equal("DoubleMajorGraduate", row.Status);
+                Assert.Equal("Male", row.Gender);
+                Assert.Equal(3, row.Count);
+            },
+            row =>
+            {
+                Assert.Equal("DoubleMajorGraduate", row.Status);
+                Assert.Equal("Female", row.Gender);
+                Assert.Equal(5, row.Count);
+            });
+    }
+
+    [Fact]
+    public void Apply_business_rules_skips_seven_year_integrated_graduate_rows()
+    {
+        var source = new StatStudentStatisticsSourceWorkbook(
+            "source.xlsx",
+            "學2-1",
+            [
+                "學年度",
+                "系所名稱",
+                "日間∕進修別",
+                "等級別",
+                "畢業生數-男",
+                "畢業生數-女",
+                "畢業生取得輔系資格人數-男",
+                "畢業生取得輔系資格人數-女",
+                "畢業生取得雙主修資格人數-男",
+                "畢業生取得雙主修資格人數-女",
+                "學校代號",
+                "科系代號",
+            ],
+            [
+                new StatStudentStatisticsWorksheetRow(5, ["114", "教育學系", "D", "7", "48", "60", "5", "7", "3", "5", "0001", "01111001"]),
+            ],
+            "importexcel_flat_headers");
+        var validated = new StatStudentStatisticsValidateStage().Execute(source);
+
+        var business = new StatStudentStatisticsApplyBusinessRulesStage(
+            new StubUniversityResolver(),
+            new StubPeriodResolver()).Execute(validated);
+
+        Assert.Empty(business.Rows);
+    }
+
+    [Fact]
+    public void Apply_business_rules_rejects_graduate_rows_when_total_does_not_match_gender_sum()
+    {
+        var source = new StatStudentStatisticsSourceWorkbook(
+            "source.xlsx",
+            "學2-1",
+            [
+                "學年度",
+                "系所名稱",
+                "日間∕進修別",
+                "等級別",
+                "畢業生數-小計",
+                "畢業生數-男",
+                "畢業生數-女",
+                "畢業生取得輔系資格人數-男",
+                "畢業生取得輔系資格人數-女",
+                "畢業生取得雙主修資格人數-男",
+                "畢業生取得雙主修資格人數-女",
+                "學校代號",
+                "科系代號",
+            ],
+            [
+                new StatStudentStatisticsWorksheetRow(5, ["114", "教育學系", "D", "B", "109", "48", "60", "5", "7", "3", "5", "0001", "01111001"]),
+            ],
+            "importexcel_flat_headers");
+        var validated = new StatStudentStatisticsValidateStage().Execute(source);
+
+        var ex = Assert.Throws<StatStudentStatisticsImportException>(() => new StatStudentStatisticsApplyBusinessRulesStage(
+            new StubUniversityResolver(),
+            new StubPeriodResolver()).Execute(validated));
+
+        Assert.Equal("TotalMismatch", ex.Issues.Single().Code);
+        Assert.Equal(nameof(StatStudentStatisticsField.GraduateTotal), ex.Issues.Single().Field);
     }
 
     [Fact]

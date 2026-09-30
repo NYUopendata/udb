@@ -4,8 +4,22 @@ return args.Length > 0 && args[0] == "related-ratio"
     ? RelatedRatioCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-stat-student-statistics"
         ? StatStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-foreign-student-statistics"
+        ? StatForeignStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-department-registration-rate-statistics"
+       ? StatDepartmentRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-system-registration-rate-statistics"
+       ? StatSystemRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-university-registration-rate-statistics"
+       ? StatUniversityRegistrationRateStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-suspend-student-statistics"
+       ? StatSuspendStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-drop-out-student-statistics"
+       ? StatDropOutStudentStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-student-retention-rate-statistics"
+       ? StatStudentRetentionRateStatisticsCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant"
-        ? MoePartTimeStudentAssistantCommand.Run(args, Console.Out, Console.Error)
+       ? MoePartTimeStudentAssistantCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant-implementation"
         ? MoePartTimeStudentAssistantImplementationCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-moe-part-time-student-assistant-avg-salary"

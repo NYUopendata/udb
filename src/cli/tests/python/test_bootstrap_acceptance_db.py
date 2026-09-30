@@ -1,3 +1,4 @@
+import argparse
 import sys
 import tempfile
 import unittest
@@ -107,6 +108,47 @@ class BootstrapAcceptanceDbTests(unittest.TestCase):
         self.assertEqual(1, len(rows))
         self.assertEqual("1148", rows[0].university_id)
         self.assertEqual("大漢技術學院", rows[0].university_name)
+
+    def test_gwt_foreign_student_slice_bootstrap_sql_renders_target_schema(self):
+        repo_root = Path(__file__).resolve().parents[2]
+        shared_contract = repo_root / "docs" / "contracts" / "shared-acceptance-db-bootstrap.contract.yaml"
+        slice_contract = repo_root / "docs" / "contracts" / "student-stat-foreign-student-statistics.contract.yaml"
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+            source_dir = temp_path / "university-source"
+            source_dir.mkdir(parents=True, exist_ok=True)
+            workbook = Workbook()
+            worksheet = workbook.active
+            worksheet.title = "學校清單"
+            worksheet.append(["序號", "設立別", "學校類別", "學校代碼", "學校名稱"])
+            worksheet.append([1, "公立", "一般大學", "0001", "國立政治大學"])
+            workbook.save(source_dir / "school-list.xlsx")
+
+            output_dir = temp_path / "render-out"
+            args = argparse.Namespace(
+                shared_contract=shared_contract,
+                slice_contract=slice_contract,
+                output_dir=output_dir,
+                database="IPWEB_STAT_FOREIGN_STUDENT_IT",
+                university_source_dir=source_dir,
+                period=["114/1=RPTMST1141"],
+                target_table=[],
+                connection_string_output=None,
+                mssql_port="14334",
+                credential_env="IPWEB_MSSQL_CREDENTIAL",
+            )
+
+            result = bootstrap_acceptance_db.render_command(args)
+
+            self.assertTrue(result["success"])
+            target_schema_sql = (output_dir / "02-slice-target-schema.sql").read_text(encoding="utf-8")
+            verify_sql = (output_dir / "90-verify-bootstrap.sql").read_text(encoding="utf-8")
+
+            self.assertIn("CREATE TABLE [dbo].[STAT_FOREIGN_STUDENT_STATISTICS]", target_schema_sql)
+            self.assertIn("IF OBJECT_ID(N'dbo.STAT_FOREIGN_STUDENT_STATISTICS', N'U') IS NOT NULL", target_schema_sql)
+            self.assertIn("SYS_RPT_MST", verify_sql)
+            self.assertIn("THROW 51121", verify_sql)
 
 
 if __name__ == "__main__":

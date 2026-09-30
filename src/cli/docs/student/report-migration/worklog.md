@@ -1,14 +1,29 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.8.0
+- Version: 1.22.0
 - Status: active
-- Last updated: 2026-05-30
+- Last updated: 2026-06-05
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.22.0 / 2026-06-05: Closed `STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance, container run-dir override, and ordered write-plan / DB parity; returned the next work to accommodation source revalidation.
+  - 1.21.0 / 2026-06-05: Landed the in-flight `STAT_STUDENT_RETENTION_RATE_STATISTICS` implementation for `學16`, added normalization / tests / contract coverage, and changed the next work to lookup-auth repair plus acceptance closeout.
+  - 1.20.0 / 2026-06-04: Closed the graduate shared slice with shared bootstrap acceptance, corrected `113/2` period seeding, and exact `學2-2` derived parity.
+  - 1.19.0 / 2026-06-04: Landed the in-flight graduate shared-slice CLI implementation for `學2-1`, added normalization / unit / integration / functional coverage plus the graduate contract, and changed the next work from planning to acceptance closeout.
+  - 1.18.0 / 2026-06-04: Added graduate statistics `學2-1` / derived `學2-2` to the checklist, recorded the shared `FrmStatStudentStatistics` legacy importer analysis, and promoted the graduate shared slice to the next actionable work.
+  - 1.17.0 / 2026-06-03: Revalidated `SIRD_ACCOMMODATION_STATUS` source ownership, downgraded the first-pass `校8/校9` mapping, and changed the next work from direct implementation to source revalidation.
+  - 1.16.0 / 2026-06-03: Promoted five reusable STAT guardrails into the shared SOP and student STAT gates with explicit apply/skip conditions for future `/new` sessions.
+  - 1.15.0 / 2026-06-03: Closed `STAT_DROP_OUT_STUDENT_STATISTICS` with shared bootstrap acceptance, dual-period subtotal parity, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.14.0 / 2026-06-03: Closed `STAT_SUSPEND_STUDENT_STATISTICS` with shared bootstrap acceptance, extra-school-list coverage for `1148/1195/1R04`, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.13.0 / 2026-06-02: Closed `STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS` with shared bootstrap acceptance, school-level no-website parity, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.12.0 / 2026-06-02: Closed `STAT_SYSTEM_REGISTRATION_RATE_STATISTICS` with shared bootstrap acceptance, `WEB_SITE='-'` parity, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.11.0 / 2026-06-02: Closed `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` with shared bootstrap acceptance, `UNI-1085` row restoration, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.10.0 / 2026-06-02: Added the in-flight `STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS` implementation, real-workbook JSON replay, local scratch MSSQL acceptance, exact `學12-1` merged-width normalization fix, and next-step handoff to shared-bootstrap closeout.
+  - 1.9.0 / 2026-05-30: Closed `STAT_FOREIGN_STUDENT_STATISTICS` with normalized-workbook shared bootstrap acceptance, sequential `RPT_SEQ` continuity fix, and next-slice handoff back to `SIRD_ACCOMMODATION_STATUS`.
+  - 1.8.1 / 2026-05-30: Added the in-flight `STAT_FOREIGN_STUDENT_STATISTICS` implementation, scientific-notation parser fix, real-workbook JSON replay, and local scratch MSSQL acceptance evidence.
   - 1.8.0 / 2026-05-30: Added the `SirdDelayGraduationStatistics` implementation, HEDB header materialization fix, dual-source acceptance evidence, and the next-slice handoff to `SIRD_ACCOMMODATION_STATUS`.
   - 1.7.0 / 2026-05-29: Added the `SirdStudySituationStatistics` implementation, dual-source acceptance evidence, tail-column normalization closeout, and the next-slice handoff to `SIRD_DELAY_GRADUATION_STATISTICS`.
   - 1.6.0 / 2026-05-28: Added the `SirdInternationalUniversityCooperation` implementation, dual-source acceptance evidence, minimal bootstrap closeout, and the next-slice handoff to `SIRD_STUDY_SITUATION_STATISTICS`.
@@ -27,6 +42,359 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-06-05 STUDB Slice `學16`
+
+- 新增 `student-stat-student-retention-rate-statistics import`，對應 legacy `FrmStatStudentRetentionRateStatistics`。
+- 完成 `學16` reverse analysis 與 implementation 定案：
+  - authoritative source 是 `SRC-STUDB-1141205 / 【學基庫】學生類_學16_1141205.xlsx`，不是統計處多 sheet workbook；
+  - command family 保留 `student-stat-*` 以對齊 checklist / legacy form naming，但 persisted `DATA_SOURCE` 固定為 `STUDB`，明確修補 legacy `FileName.Contains("學生資料庫")` 推斷 bug；
+  - raw workbook 是 `row1 title + row2~4 grouped headers + row5 data` 的 4-row grouped-header shape，CLI reader 不直接吃 raw，而是要求先經 Python normalization canonicalize；
+  - 每筆來源列只對有 retention-rate 值的系統展開 row，對應：
+    - `4R = 學士班(日間)`
+    - `4T = 學士班(進修)`
+    - `2R = 二專(日間)`
+    - `2T = 二專(進修)`
+    - `5 = 五專(含7)`
+  - `SEMESTER` 固定 `"1"`，`UniversityCode.FromText` 保留 `1R04` 這類 alphanumeric school ids。
+- 補上的 coverage：
+  - unit tests：header map、fraction-scale percent scaling、system expansion、write-plan / persistence projection；
+  - integration tests：normalized workbook reader、footer stop row；
+  - functional tests：importer end-to-end 與 command structured failures；
+  - python normalization test：`學16` grouped-header flatten。
+- 真實 workbook normalization 已通過：
+  - data rows `147`
+  - distinct universities `147`
+  - candidate persisted system rows `301`
+  - data checksum `a4e465ae91b95f985c4ca69fe27283ee5d4430aa58e940bfb85c26b76717c51c`
+  - normalized workbook SHA-256 `7a737bf8ba64b401434471cab6619ba7e99b095ca5c8ec6c107bb02fff37a6c2`
+- shared bootstrap acceptance closeout：
+  - database `IPWEB_STAT_STUDENT_RETENTION_RATE_IT`
+  - bootstrap run dir `/tmp/ipweb-x16-bootstrap/run`
+  - school seed selected `150` active rows with `UNI-` prefix
+  - real-workbook JSON replay `147 -> 301`，`issues = 0`
+  - MSSQL committed rows `301`
+  - `139` distinct `UNIVERSITY_KEY`
+  - `RPT_SEQ = 0..300`
+  - `SEQ_RPT.NOW_VALUE = 301`
+  - ordered write-plan / DB parity：passed
+- 結論：
+  - `學16 / StatStudentRetentionRateStatistics` 已正式升為 `CLI_DONE`
+  - next work 回到 `SIRD_ACCOMMODATION_STATUS` source revalidation backlog
+
+## 2026-06-04 Graduate Statistics Checklist Inventory
+
+- 將統計處 graduate family 正式補回 `student-migration-checklist.md`：
+  - `StatGraduateStudent` / `學2-1`
+  - `StatUniversityGraduateStudent` / derived `學2-2`
+- reverse analysis 重點：
+  - legacy 沒有獨立 `FrmStatGraduateStudent` 或 `FrmStatUniversityGraduateStudent` importer；`學1-1` 與 `學2-1` 共用 `ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs`。
+  - `Procedure.OpenData.Student.Stat.STAT_STUDENT_STATISTICS` 與 AgentMain UI 都明示這個 WinForms 入口是「統計處大專校院學生人數資料(含畢業生)」。
+  - `FrmStatStudentStatistics.Initial()` 依檔名 `學生人數` / `畢業生` 決定 `StudentStatus=Normal/Graduate`；同一支 importer 也會在 header parsing 中額外展開 `MinorGraduate` / `DoubleMajorGraduate` rows，全部寫進 `STAT_STUDENT_STATISTICS`。
+  - 目前 CLI packet `stat-student-statistics/` 只關閉 `學1-1` 的 Normal path；contract 也明寫 `report.code=學1-1`，並註記七年一貫 graduate exclusion 不適用於這張 slice。這表示 graduate mode 還沒有被 CLI closeout。
+  - raw `SRC-STAT-P3` workbook 只有 `學2-1`，沒有 `學2-2` worksheet；`學2-2` 對應的是 `OPENDATA_STAT_S_UNIVERSITY_GRADUATE_STUDENT_STATISTICS_REPORT_VIEW`，由同一批 `STAT_STUDENT_STATISTICS` graduate rows 聚合而成，不是獨立 importer / raw source。
+- 因此後續實作策略應把 `學2-1` + derived `學2-2` 當成 shared-slice extension，不能因為 `STAT_STUDENT_STATISTICS / 學1-1` 已完成就把 graduate family 誤判為 done。
+
+## 2026-06-04 Graduate Shared-Slice Implementation
+
+- 已在 shared CLI `student-stat-student-statistics import` 補上 graduate mode：
+  - reader 新增 `學2-1` raw grouped-header compatibility path；
+  - normalization config 新增 `學2-1` mapping，輸出 graduate canonical flat headers；
+  - business rules 會預設 `SEMESTER=2`，並把每列展成 `Graduate` / `MinorGraduate` / `DoubleMajorGraduate` × `Male/Female` 六列；
+  - `學1-1` Normal 與 `學2-1` Graduate 現在靠 header-map mode selection 共用同一支 command。
+- 補上的 automated coverage：
+  - Python normalization test：`學2-1` grouped-header flatten；
+  - unit tests：graduate header selection、六列展開、`SEMESTER=2`、total mismatch、七年一貫 exclusion；
+  - integration tests：raw grouped 與 normalized flat graduate workbook reader；
+  - functional test：raw `學2-1` 透過 shared importer end-to-end 產生六筆 write-plan rows。
+- 真實 workbook revalidation：
+  - `學2-1` materialized header matrix 必須鎖成 `row1=10 / row2=10 / row3=18 / row4=16`；如果把 title/unit 視覺上想成全寬 18 欄，Python normalizer 會直接 `HeaderRowNotFound`。
+  - 修正 config 後，真實 `SRC-STAT-P3 / 學2-1` normalization 已成功，`dataRowCount = 8606`。
+  - implementation 當下，後續 JSON replay 曾卡在環境層 `UniversityLookupUnavailable`（local lookup connection `sa` login failure），失敗點發生在 `Validate` 之後、`ApplyBusinessRules` 之前，尚未形成 graduate semantic mismatch evidence。
+- 新增 contract / narrative：
+  - `../../contracts/student-stat-graduate-student-statistics.contract.yaml`
+  - `../../contracts/narratives/student-stat-graduate-student-statistics.md`
+- implementation 當下尚未做 closeout 的部分：
+  - 真實 workbook JSON replay；
+  - local / shared bootstrap MSSQL acceptance；
+  - `學2-2` derived university-view parity 驗證。
+
+## 2026-06-04 Graduate Shared-Slice Closeout
+
+- acceptance environment root cause 已釐清並關閉：
+  - earlier `UniversityLookupUnavailable` 來自 repo-root stale `appsettings.local.json`，不是 graduate importer logic；
+  - accepted path 改成 bootstrap run-dir `appsettings.local.json`；
+  - workbook 雖然位於 114 年度 source folder，下游 period lookup 仍必須依 sheet data seed `113/2=PERIOD-113-2`。
+- shared bootstrap acceptance DB `IPWEB_STAT_GRADUATE_STUDENT_IT` 已完成 smoke + replay：
+  - school-list seed `150` active rows；
+  - real-workbook JSON replay `8606 -> 51636`，`issues=0`；
+  - MSSQL committed detail rows `51636`，`RPT_SEQ=0..51635`，`SEQ_RPT.NOW_VALUE=51636`；
+  - `148` distinct `UNIVERSITY_KEY`；
+  - `3757` distinct `(UNIVERSITY_KEY, DEPARTMENT_ID)`。
+- exact `(STATUS, GENDER)` totals parity 已固定：
+  - `Graduate / Male = 124182`
+  - `Graduate / Female = 134498`
+  - `MinorGraduate / Male = 985`
+  - `MinorGraduate / Female = 2005`
+  - `DoubleMajorGraduate / Male = 841`
+  - `DoubleMajorGraduate / Female = 1430`
+- derived `學2-2` university aggregation 也已同 slice closeout：
+  - 以 committed `STAT_STUDENT_STATISTICS` raw rows 聚出 `D_6..D_14`
+  - write-plan / DB grouped parity `0` mismatches across `148` universities
+  - graduate family `學2-1` + derived `學2-2` 因此正式升為 `CLI_DONE`。
+
+## 2026-06-03 Accommodation Source Revalidation
+
+- 原本 student docs 把下一張直接排成 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+- 重新比對 legacy form、raw workbook、split derivative 與 ERD view 後，確認這個對位不能直接進 implementation：
+  - `FrmSirdAccommodationStatus` 需要 flat `學期`、`學生類別`、`申請學校宿舍人數(男/女)`，並把每筆來源列展開成 `DORMITORY_TYPE=A/B/C/D` × `GENDER=Male/Female` 的 8 筆 target rows。
+  - 統計處 `TO平台PART3` 的 `校8 ` / `校9` raw sheets，以及 `樞紐/第一階段/4.校務類` split `資訊公開彙整` 檔，都只有 school-level aggregate shape，沒有 `學期`、`學生類別`、`申請學校宿舍人數(男/女)`。
+  - accommodation 相關 derivative / QA workbook 目前也只找到 `校8` / `校9`；雙方校庫 `校務類.xlsx` 沒有 `校8` / `校9` sheets。
+  - 這些已知 shape 與 legacy `FrmStatAccommodationStatus` / `STAT_ACCOMMODATION_STATUS` 完全對齊；repo 內 `STAT` accommodation views 也直接以 `校8` / `校9` 做說明。
+- 因此本輪沒有直接實作 CLI slice，而是先把 `SIRD_ACCOMMODATION_STATUS` 在 student shared docs 中降回 `SOURCE_NEEDS_CONFIRMATION`，避免後續 session 照著錯誤來源開工。
+- 後續 follow-up：
+  - 繼續找真正符合 `FrmSirdAccommodationStatus` flat schema 的權威 source；
+  - 釐清 `STAT_ACCOMMODATION_STATUS` 是否需要在 school family rollout board 補追蹤。
+
+## 2026-06-03 SOP / Gate Hardening
+
+- 將近期 `學12-*`、`學13`、`學14` 反覆踩到的五類高風險規則，正式提升到：
+  - `src/cli/docs/shared-workbook-normalization/migration-sop.md`
+  - `src/cli/docs/student/report-migration/stat-implementation-gates.md`
+- 五類規則都改成 **conditional guardrails**，要求每張 slice 明確標記 `apply` 或 `skip`，不可直接複製前一張 slice 的 fix：
+  - materialized header matrix；
+  - verification-only totals / subtotals；
+  - same-pipeline derived summary；
+  - identifier / text parity（如 `UniversityCode.FromText`、Unicode NFKC）；
+  - bootstrap run-dir / config precedence。
+- 補強目的：讓 `/new` 後的新 session 可以靠 shared SOP + student gates 正常續跑下一張 migration，不必只依賴最近 packet / handoff 的短期記憶。
+
+## 2026-06-03 STAT Slice `學14`
+
+- 新增 `student-stat-drop-out-student-statistics import`，對應 legacy `FrmStatDropOutStudentStatistics`。
+- 完成 `學14` reverse analysis：
+  - `FrmStatDropOutStudentStatistics` 才是 SSOT，因為 legacy 先寫 detail table，再 group derive `STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS`。
+  - `FrmStatUniversityDropOutStudentStatistics` 缺 `DROPOUT_STATUS`，只保留 historical artifact / verification context。
+  - after-111 summary view 直接從 detail table 聚合，進一步證明 summary 不能獨立成第二支 importer。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-stat-drop-out-student-statistics`：
+  - 對齊 row 1 title / row 2 unit / row 3~5 grouped headers / row 6 data start 的 raw shape。
+  - canonicalize `系所名稱 -> 科系名稱`、`學制名稱 -> 班次`、`日間/進修 -> 日夜別`、`學制 -> 等級別`、`學校代號 -> 學校代碼`、`科系代號(113版) -> 科系代碼`。
+  - 保留 `學期間退學人數總計`、`學生自請退學小計`、`學校勒令退學小計` 供驗證使用，但不落表。
+- 補上 CLI command、unit / integration / functional tests、Python normalization test、contract、narrative 與 packet docs。
+- 這張 slice 額外鎖住六個高風險邊界：
+  - `學期間退學人數總計` 必須等於 `學生自請退學小計 + 學校勒令退學小計`；
+  - `學生自請退學小計` 必須等於 `L001..L007`，`學校勒令退學小計` 必須等於 `L008..L012`；
+  - university summary rows 必須由 detail rows 在同一 pipeline group derive；
+  - `DROPOUT_STATUS` 保留 legacy token `StudentInitiatedSuspend` / `UniversityOrderedSuspend`；
+  - `NormalizeUniversityId()` 必須沿用 `UniversityCode.FromText`，保留 `1R04` 這類 alphanumeric school ids；
+  - `DEPARTMENT_NAME` 必須做 Unicode NFKC，否則 JSON artifact 與 SQL `varchar(100)` persisted value 會失去 ordered parity。
+- 真實 normalization 結果：
+  - data rows `38989`
+  - periods `113/1=19542`, `113/2=19447`
+  - data checksum `0a2b4a6b8894b190fb5ef54fff86b92b838e34660853d83efe0959592be791a9`
+  - normalized workbook SHA-256 `ef77c90e554c4ab8a39025ca1c4b86cb8f5e90d03a9ae4591c24ba2cd2f7a5a6`
+- shared bootstrap acceptance 結果：
+  - database `IPWEB_STAT_DROP_OUT_STUDENT_IT`
+  - school seed selected `150` active rows
+  - JSON / MSSQL replay `38989 -> 545896`
+  - detail `506857` rows、summary `39039` rows
+  - detail `RPT_SEQ=0..506856`、summary `RPT_SEQ=0..39038`
+  - `148` distinct `UNIVERSITY_KEY`、`2913` distinct `DEPARTMENT_ID`
+  - `SEQ_RPT.NOW_VALUE=545896`
+  - `summary_parity=0`
+  - semantic parity：`student_total=2149724`、`StudentInitiatedSuspend=29608`、`UniversityOrderedSuspend=53791`、`dropout_total=83399`
+  - dual-table ordered parity hashes：detail `4a1a28de6263bc9ad1053f8dcea9350178443ee8479d08e0d8770d1e4db0d99d`、summary `dcbf0d906f783481a4288b9715eeea11ca6839dc7473f520da3a386c31102491`
+- 下一張 handoff 改回 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+
+## 2026-06-03 STAT Slice `學13`
+
+- 新增 `student-stat-suspend-student-statistics import`，對應 legacy `FrmStatSuspendStudentStatistics`。
+- 完成 `學13` reverse analysis：
+  - `FrmStatSuspendStudentStatistics` 才是 SSOT，因為 legacy 先寫 detail table，再 group derive `STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS`。
+  - `FrmStatUniversitySuspendStudentStatistics` 與學基庫 `休學(全)` 都只保留 verification context，不新增第二支 importer。
+  - raw workbook 路徑雖位於 `114年度`，但資料列實際全數落在 `113/2`。
+- 在 `src/cli/config/student-normalization.headers.json` 新增 `student-stat-suspend-student-statistics`：
+  - 對齊 row 1 title / row 2 unit / row 3~5 grouped headers / row 6 data start 的 raw shape。
+  - canonicalize `系所名稱 -> 科系名稱`、`學校代號 -> 學校代碼`、`科系代號(113版) -> 科系代碼`。
+- 補上 CLI command、unit / integration / functional tests、Python normalization test、contract、narrative 與 packet docs。
+- 這張 slice 額外鎖住五個高風險邊界：
+  - `SuspendTotal` 只能作 16 個原因欄位的 arithmetic verification，不能落成 pseudo-row；
+  - university summary rows 必須由 detail rows 在同一 pipeline group derive；
+  - `NormalizeUniversityId()` 必須沿用 `UniversityCode.FromText`，保留 `1R04` 這類 alphanumeric school ids；
+  - `DEPARTMENT_NAME` 必須做 Unicode NFKC，否則 JSON artifact 與 SQL `varchar(100)` persisted value 會失去 ordered parity；
+  - shared bootstrap school seed 需補最小 `extra-school-list.xlsx`，覆蓋 `1148` / `1195` / `1R04`。
+- 真實 normalization 結果：
+  - data rows `18986`
+  - data checksum `4f140f0c3c84cb9becee773750995d13a249ae4f45cba5f51f1a8f516f2eb70e`
+  - normalized workbook SHA-256 `85b022623c7c1dc13d79f32d419573ce63919b90e1a38a85f1bb021204aaf41f`
+- shared bootstrap acceptance 結果：
+  - database `IPWEB_STAT_SUSPEND_STUDENT_IT`
+  - school seed selected `150` active rows
+  - JSON / MSSQL replay `18986 -> 348092`
+  - detail `322762` rows、summary `25330` rows
+  - detail `RPT_SEQ=0..322761`、summary `RPT_SEQ=0..25329`
+  - `148` distinct `UNIVERSITY_KEY`、`2902` distinct `DEPARTMENT_ID`
+  - `SEQ_RPT.NOW_VALUE=348092`
+  - `summary_parity=0`
+  - `suspend_total_rows=0`
+  - dual-table ordered parity passed
+- 下一張 handoff 改回 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+
+## 2026-06-02 STAT Slice `學12-3`
+
+- 新增 `student-stat-university-registration-rate-statistics import`，對應 legacy `FrmStatUniversityRegistrationRateStatistics`。
+- 完成 `學12-3` reverse analysis：
+  - raw workbook 是 title row + unit row + flat header row；
+  - source 沒有 `學期` / `是否公布註冊率` / `招生特色說明資訊網` 欄；
+  - legacy 沒有 Published filter，且 target DDL 沒有 `WEB_SITE` / `DNS` / `LEVEL` 欄。
+- 完成 normalization closeout：
+  - `src/cli/config/student-normalization.headers.json` 新增 `student-stat-university-registration-rate-statistics` mapping；
+  - 真實 `學12-3` title / unit merged range materialize 後是 `6` 欄；
+  - raw header 第 6 欄真值是 `各學制招生特色說明`，normalized canonical header 為 `各校招生特色說明`。
+- 完成 focused tests：
+  - unit `8`
+  - integration `2`
+  - functional `5`
+  - python normalization `1`
+- 真實 normalization 結果：
+  - `146` rows
+  - data checksum `17dfacc4c97c6e97063e763c657f57ce534ea2074546c54b41ce6cdf0cb62425`
+  - normalized workbook SHA-256 `63b89163b1741c1bfd904129016a2f99a5bf35f17f48ec4b06e024df6b5fa2ff`
+- 真實 JSON replay 結果：
+  - shared bootstrap lookup appsettings
+  - `sourceRowCount=146`
+  - `preparedRowCount=146`
+  - `issues=0`
+  - `146` distinct `UNIVERSITY_KEY`
+- shared bootstrap closeout 結果：
+  - DB `IPWEB_STAT_UNIVERSITY_REG_RATE_IT`
+  - deterministic school seed `147` rows
+  - JSON / MSSQL replay `146 -> 146`
+  - `RPT_SEQ=0..145`
+  - `SEQ_RPT.NOW_VALUE=146`
+  - `146` distinct `UNIVERSITY_KEY`
+  - `UNI-1085` rows `1`
+  - `146` distinct `UNIVERSITY_REGISTRATION_KEY`，長度全為 `12`
+  - write-plan / DB ordered parity 通過
+- `學12-3` 已正式升為 `CLI_DONE`；student 線下一張新 slice 維持 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+
+## 2026-06-02 STAT Slice `學12-1`
+
+- 新增 `student-stat-department-registration-rate-statistics import`，對應 legacy `FrmStatDepartmentRegistrationRateStatistics`。
+- 完成 `學12-1` reverse analysis：
+  - raw workbook 是 title row + unit row + flat header row；
+  - `註冊率調整規則` 是 upstream rule evidence，不進 importer runtime；
+  - legacy 只在 `Published == "1"` 時寫 target table。
+- 完成 normalization remediation：
+  - `src/cli/config/student-normalization.headers.json` 新增 `student-stat-department-registration-rate-statistics` mapping；
+  - 真實 `學12-1` title / unit merged range materialize 後只有 `11` 欄，不是先前假設的 `19` 欄；
+  - canonical header `是否公布註冊率(1:公布2:不公布)` 需去掉中間空白，才能與 normalized output 對齊。
+- 完成 focused tests：
+  - unit `7`
+  - integration `2`
+  - functional `5`
+  - python normalization `1`
+- 真實 normalization 結果：
+  - `8023` rows
+  - data checksum `42e6c085184323452a85dd57d5050ab1a61bde61b979b62ca2c1679b574ca55e`
+  - normalized workbook SHA-256 `ecb830189a69b3043516ecd363f0bf3d6c3fac5d0cf7ee8f05033b5444ec9680`
+- 真實 JSON replay 結果：
+  - temporary lookup DB `IPWEB_STAT_DEPT_REG_RATE_LOOKUP_IT`
+  - `SYS_B_UNIVERSITY` 以 `UNI-<UNIVERSITY_ID>` 形式 seed
+  - `SYS_B_PERIOD` 補 `114/1 -> PERIOD-114-1`
+  - `sourceRowCount=8023`
+  - `preparedRowCount=7991`
+  - `issues=0`
+  - `145` distinct `UNIVERSITY_KEY`
+- row delta 說明：
+  - `18` unpublished rows 依 legacy skip
+  - `14` published rows 因 `UNIVERSITY_ID = 1085` 在 temp lookup DB 無 `ACTIVE='Y'` 對應而 skip
+- local scratch MSSQL acceptance 結果：
+  - DB `IPWEB_STAT_DEPT_REG_RATE_ACCEPTANCE_IT`
+  - `7991` target rows
+  - `RPT_SEQ=0..7990`
+  - `SEQ_RPT.NOW_VALUE=7991`
+  - `145` distinct `UNIVERSITY_KEY`
+- shared bootstrap closeout 結果：
+  - DB `IPWEB_STAT_DEPT_REG_RATE_IT`
+  - deterministic school seed `147` rows，`UNI-1085` 已回復為有效 lookup
+  - JSON / MSSQL replay `8023 -> 8005`
+  - `RPT_SEQ=0..8004`
+  - `SEQ_RPT.NOW_VALUE=8005`
+  - `146` distinct `UNIVERSITY_KEY`
+  - write-plan / DB ordered parity 通過
+- `學12-1` 已正式升為 `CLI_DONE`；student 線下一張新 slice 回到 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+
+## 2026-06-02 STAT Slice `學12-2`
+
+- 新增 `student-stat-system-registration-rate-statistics import`，對應 legacy `FrmStatSystemRegistrationRateStatistics`。
+- 完成 `學12-2` reverse analysis：
+  - raw workbook 是 title row + unit row + flat header row；
+  - source 沒有 `學期` / `是否公布註冊率` / `招生特色說明資訊網` 欄；
+  - legacy 直接寫死 `WEB_SITE = "-"`，且 `REGISTER_PERCENT` round 到 `4` decimals。
+- 完成 normalization closeout：
+  - `src/cli/config/student-normalization.headers.json` 新增 `student-stat-system-registration-rate-statistics` mapping；
+  - 真實 `學12-2` title / unit merged range materialize 後是 `8` 欄；
+  - title 文字必須對齊 `...各學制新生註冊率 (含境外生)`，且 raw header 要保留 `境外新生實\n際註冊人數` wrapped token。
+- 完成 focused tests：
+  - unit `7`
+  - integration `2`
+  - functional `5`
+  - python normalization `1`
+- 真實 normalization 結果：
+  - `720` rows
+  - data checksum `08c425c2aceefc68dc7e28cc69eb82358c94cf94297ebd24ae7c071291495a73`
+  - normalized workbook SHA-256 `198f5563710052b90d2a960baa06ea4d5b377a7767f05b4cf234c32d6ad509f6`
+- 真實 JSON replay 結果：
+  - shared bootstrap lookup appsettings
+  - `sourceRowCount=720`
+  - `preparedRowCount=720`
+  - `issues=0`
+  - `146` distinct `UNIVERSITY_KEY`
+  - `WEB_SITE='-'` on every row
+- shared bootstrap closeout 結果：
+  - DB `IPWEB_STAT_SYSTEM_REG_RATE_IT`
+  - deterministic school seed `147` rows
+  - JSON / MSSQL replay `720 -> 720`
+  - `RPT_SEQ=0..719`
+  - `SEQ_RPT.NOW_VALUE=720`
+  - `146` distinct `UNIVERSITY_KEY`
+  - `UNI-1085` rows `5`
+  - `720` distinct `SYSTEM_REGISTRATION_KEY`，長度全為 `12`
+  - write-plan / DB ordered parity 通過
+- `學12-2` 已正式升為 `CLI_DONE`；student 線下一張新 slice 維持 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
+
+## 2026-05-30 STAT Slice `學3-1~4` / `學3-5` / `學3-7` closeout
+
+- 完成 `STAT_FOREIGN_STUDENT_STATISTICS` 的 shared bootstrap closeout，正式升為 `CLI_DONE`。
+- 將 slice SOP 從 raw workbook compatibility path 收斂成 normalized-workbook primary path：
+  - `src/cli/tools/normalize_student_excel.py`
+  - `src/cli/config/student-normalization.headers.json`
+  - 三份 normalized workbooks：current / graduate / by-grade
+- 補齊真實 workbook shape 與 test coverage：
+  - `學3-1~4` 真實 current identity headers 使用 `外生-計/男/女` 等 hyphenated aliases
+  - `學3-5` / `學3-7` 真實為 4-row grouped-header sheets，資料自 row `5` 開始
+  - focused tests：unit `13`、integration `5`、python normalization `2`
+- 真實 normalization / JSON acceptance 結果：
+  - `學3-1~4 = 9642` source rows -> `144630` prepared rows
+  - `學3-5 = 6612` source rows -> `52896` prepared rows
+  - `學3-7 = 29124` source rows -> `232992` prepared rows
+  - total `45378 -> 430518`
+- shared bootstrap acceptance DB：
+  - DB `IPWEB_STAT_FOREIGN_STUDENT_IT`
+  - deterministic school seed `149` rows，實際使用 `147` 所學校
+  - `RPT_MST_KEY = RPTMST1141`
+  - `SEQ_RPT.NOW_VALUE = 430518`
+- 這次 closeout 揭露 production-only bug：
+  - HEIP `STAT_FOREIGN_STUDENT_STATISTICS` 的 PK 是 `RPT_SEQ`
+  - 三次 sequential imports 不能沿用每次 write plan 的零起點 `RptSeq`
+  - `SqlStatForeignStudentStatisticsPersistence` 已改為從 allocated `SEQ_RPT` key range 回推 persisted `RPT_SEQ`
+- 最終 acceptance：
+  - `430518` committed rows
+  - `RPT_SEQ=0..430517`
+  - `DATA_TYPE` split `PERCENTAGE=144630`, `NATION=285888`
+  - `(DATA_TYPE, IDENTITY_STATUS, GENDER, GRADE)` grouped parity `95/95` matched
+- foreign closeout 完成後，student 線下一張新 slice 回到 `SIRD_ACCOMMODATION_STATUS` / `校8`, `校9`。
 
 ## 2026-05-30 SIRD Slice `學4` / `學26`
 
@@ -439,6 +807,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 直接接 `SIRD_DELAY_GRADUATION_STATISTICS`。
-2. 以單一雙來源 slice 同時處理 TVEDB `學生類.xlsx / 學4` 與 HEDB `114【校庫】學生類.xlsx / 學26`。
-3. 先確認 delay-graduation slice 的身分別與延畢原因 mapping，再進入 contract / reverse analysis。
+1. 回到 `SIRD_ACCOMMODATION_STATUS` 的 source revalidation backlog；在真正 source ownership 釐清前，不進 implementation。
+2. 重新盤點目前仍是 `CLI_PENDING` / `SOURCE_NEEDS_CONFIRMATION` 的 STUDB / SIRD rows，確認 accommodation 後的下一張候選 slice。
+3. 延續 shared SOP / STAT gates 的 apply-or-skip discipline，不要把 graduate closeout 的 run-dir override 或 `113/2` period seed 盲目套到其他 slices。
