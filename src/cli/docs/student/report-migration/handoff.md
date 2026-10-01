@@ -50,7 +50,7 @@ Document metadata:
 - Query主檔新增排序P2已移除並重跑驗收，保留legacy無排序first key。HEDB未真实source驗收；不宣稱雙方校庫完整closeout。
 - 初次治理步驟未齐已空stage26red重跑；過程與guard記錄[助學金packet](student-sird-assistances-for-student/review-process.md)，[第二人review](../../../../../plan/reviews/migration-batch-closeout/2026-10-01-sird-assistances-for-student-second-agent-review.md)。Linux legacy hook限制在[COE](../../../../../Docs/COE/2026-10-01-cli-closeout-linux-legacy-hook-scope.md)，本批未變更legacy，無remoteCI聲稱。
 - 使用者決策：新生來源／校外實習／輔導／程式設計學程不用migration；原SIRD住宿退出，新增STAT_ACCOMMODATION_STATUS採統計處校8/校9。
-- commit reference：本批成功提交後回填。
+- commit reference：`2edd04f8985b53e5c9c0f48bf6e9695973357cd4`（助學金完整SOP實作與驗收、user scope decision）。
 - 下一批STAT住宿，然後STUDB休學→退學／alternative路徑→在學生；[序列](migration-sequence-2026-10-01.md)。剩5待辦legacy entries，逐一完整SOP，沒有同時開多批。
 - 本地驗收database IPWEB_ASSISTANCE_SOP_20261001與foreign DB保留，source/secrets/tmp不提交。以下舊closeout內容為歷史紀錄，最新建議以上述與activeboard為準。
 
