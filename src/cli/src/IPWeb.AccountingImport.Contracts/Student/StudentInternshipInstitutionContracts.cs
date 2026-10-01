@@ -57,9 +57,32 @@ public sealed record StudentInternshipInstitutionRawRow(
 
 [DataContract("student.student_internship_institution.equity_count")]
 public sealed record StudentInternshipInstitutionEquityCount(
+    int ParentIndex,
     string Equity,
     string Item,
     int Count);
+
+[DataContract("student.student_internship_institution.ruled_row")]
+public sealed record StudentInternshipInstitutionRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string DepartmentId,
+    string DepartmentName,
+    string SchoolSystemId,
+    string Industry,
+    int InstitutionCount,
+    string Id,
+    int LaborInsurance,
+    int InternshipInsurance,
+    int BothInsurances,
+    int NoInsurance,
+    int Salary,
+    int Scholarship,
+    int Allowance,
+    int None);
 
 [DataContract("student.student_internship_institution.normalized_row")]
 public sealed record StudentInternshipInstitutionRow(
@@ -73,12 +96,12 @@ public sealed record StudentInternshipInstitutionRow(
     string SchoolSystemId,
     string Industry,
     int InstitutionCount,
-    string Id,
-    IReadOnlyList<StudentInternshipInstitutionEquityCount> Equities);
+    string Id);
 
 [DataContract("student.student_internship_institution.batch")]
 public sealed record StudentInternshipInstitutionBatch(
     IReadOnlyList<StudentInternshipInstitutionRow> Rows,
+    IReadOnlyList<StudentInternshipInstitutionEquityCount> EquityRows,
     string UniversityResolutionMode);
 
 [DataContract("student.student_internship_institution.write_plan")]

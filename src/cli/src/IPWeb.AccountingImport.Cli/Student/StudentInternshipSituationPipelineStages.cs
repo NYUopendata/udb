@@ -1,3 +1,8 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using IP.Report.Domain.Shared;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -70,7 +75,7 @@ public sealed class StudentInternshipSituationValidateStage(StudentInternshipSit
 }
 
 [Stage("ApplyBusinessRules", StageBoundary.Effect)]
-public sealed class StudentInternshipSituationApplyBusinessRulesStage(
+public sealed partial class StudentInternshipSituationApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     IEduSystemResolver eduSystemResolver,
     StudentInternshipSituationSeedPipelineContext? context = null)
@@ -78,17 +83,17 @@ public sealed class StudentInternshipSituationApplyBusinessRulesStage(
 {
     public StudentInternshipSituationBusinessRulesResult Execute(StudentInternshipSituationValidatedSourceWorkbook input)
     {
-        var rows = new List<StudentInternshipSituationRow>();
+        var rows = new List<StudentInternshipSituationRuledRow>();
         var issues = new List<StudentInternshipSituationValidationIssue>();
-        var dataSource = StudentInternshipSituationValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = StudentInternshipSituationValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = StudentInternshipSituationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -98,13 +103,26 @@ public sealed class StudentInternshipSituationApplyBusinessRulesStage(
                     ]);
                 }
 
-                var departmentId = StudentInternshipSituationValueParser.NormalizeDepartmentId(raw.DepartmentId, raw.SourceRowNumber);
-                var departmentName = StudentInternshipSituationValueParser.NormalizeDepartmentName(raw.DepartmentName, raw.SourceRowNumber);
-                var educationSystemName = StudentInternshipSituationValueParser.NormalizeEducationSystemName(raw.EducationSystemName, raw.SourceRowNumber);
+                var departmentId = NormalizeDepartmentId(raw.DepartmentId, raw.SourceRowNumber);
+                var departmentName = NormalizeDepartmentName(raw.DepartmentName, raw.SourceRowNumber);
+                var educationSystemName = NormalizeEducationSystemName(raw.EducationSystemName, raw.SourceRowNumber);
                 var resolvedEduSystem = eduSystemResolver.Resolve(educationSystemName, raw.SourceRowNumber);
-                var periodStats = StudentInternshipSituationValueParser.ParsePeriodStats(raw, raw.SourceRowNumber);
-                var periodHours = StudentInternshipSituationValueParser.ParsePeriodHours(raw, raw.SourceRowNumber);
-                var id = StudentInternshipSituationValueParser.CreateDeterministicId(
+                var winterMaleCount = ParseCount(raw.WinterMaleCount, raw.SourceRowNumber, StudentInternshipSituationField.WinterMaleCount);
+                var winterFemaleCount = ParseCount(raw.WinterFemaleCount, raw.SourceRowNumber, StudentInternshipSituationField.WinterFemaleCount);
+                var summerMaleCount = ParseCount(raw.SummerMaleCount, raw.SourceRowNumber, StudentInternshipSituationField.SummerMaleCount);
+                var summerFemaleCount = ParseCount(raw.SummerFemaleCount, raw.SourceRowNumber, StudentInternshipSituationField.SummerFemaleCount);
+                var semesterMaleCount = ParseCount(raw.SemesterMaleCount, raw.SourceRowNumber, StudentInternshipSituationField.SemesterMaleCount);
+                var semesterFemaleCount = ParseCount(raw.SemesterFemaleCount, raw.SourceRowNumber, StudentInternshipSituationField.SemesterFemaleCount);
+                var inSemesterMaleCount = ParseCount(raw.InSemesterMaleCount, raw.SourceRowNumber, StudentInternshipSituationField.InSemesterMaleCount);
+                var inSemesterFemaleCount = ParseCount(raw.InSemesterFemaleCount, raw.SourceRowNumber, StudentInternshipSituationField.InSemesterFemaleCount);
+                var yearMaleCount = ParseCount(raw.YearMaleCount, raw.SourceRowNumber, StudentInternshipSituationField.YearMaleCount);
+                var yearFemaleCount = ParseCount(raw.YearFemaleCount, raw.SourceRowNumber, StudentInternshipSituationField.YearFemaleCount);
+                var winterTotalHours = ParseTotalHour(raw.WinterTotalHours, raw.SourceRowNumber, StudentInternshipSituationField.WinterTotalHours);
+                var summerTotalHours = ParseTotalHour(raw.SummerTotalHours, raw.SourceRowNumber, StudentInternshipSituationField.SummerTotalHours);
+                var semesterTotalHours = ParseTotalHour(raw.SemesterTotalHours, raw.SourceRowNumber, StudentInternshipSituationField.SemesterTotalHours);
+                var inSemesterTotalHours = ParseTotalHour(raw.InSemesterTotalHours, raw.SourceRowNumber, StudentInternshipSituationField.InSemesterTotalHours);
+                var yearTotalHours = ParseTotalHour(raw.YearTotalHours, raw.SourceRowNumber, StudentInternshipSituationField.YearTotalHours);
+                var id = CreateDeterministicId(
                     year,
                     universityId,
                     departmentId,
@@ -112,7 +130,7 @@ public sealed class StudentInternshipSituationApplyBusinessRulesStage(
                     educationSystemName,
                     raw.SourceRowNumber);
 
-                rows.Add(new StudentInternshipSituationRow(
+                rows.Add(new StudentInternshipSituationRuledRow(
                     raw.SourceRowNumber,
                     year,
                     dataSource,
@@ -122,12 +140,30 @@ public sealed class StudentInternshipSituationApplyBusinessRulesStage(
                     departmentName,
                     resolvedEduSystem.Key,
                     id,
-                    periodStats,
-                    periodHours));
+                    winterMaleCount,
+                    winterFemaleCount,
+                    summerMaleCount,
+                    summerFemaleCount,
+                    semesterMaleCount,
+                    semesterFemaleCount,
+                    inSemesterMaleCount,
+                    inSemesterFemaleCount,
+                    yearMaleCount,
+                    yearFemaleCount,
+                    winterTotalHours,
+                    summerTotalHours,
+                    semesterTotalHours,
+                    inSemesterTotalHours,
+                    yearTotalHours));
             }
             catch (StudentInternshipSituationImportException ex)
             {
                 issues.AddRange(ex.Issues);
+            }
+            catch (StudentInternshipInstitutionImportException ex)
+            {
+                issues.AddRange(ex.Issues.Select(static issue => new StudentInternshipSituationValidationIssue(
+                    issue.Code, issue.Message, issue.SourceRowNumber, issue.Field)));
             }
             catch (AccountingImportException ex)
             {
@@ -146,6 +182,166 @@ public sealed class StudentInternshipSituationApplyBusinessRulesStage(
 
         return new StudentInternshipSituationBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
+
+
+    private static string ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            return normalized;
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, StudentInternshipSituationField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StudentInternshipSituationImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, StudentInternshipSituationField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeDepartmentId(string rawValue, int rowNumber)
+        => NormalizeRequired(rawValue, rowNumber, StudentInternshipSituationField.DepartmentId, "Department id is required.");
+
+    private static string NormalizeDepartmentName(string rawValue, int rowNumber)
+        => NormalizeRequired(rawValue, rowNumber, StudentInternshipSituationField.DepartmentName, "Department name is required.");
+
+    private static string NormalizeEducationSystemName(string rawValue, int rowNumber)
+        => NormalizeRequired(rawValue, rowNumber, StudentInternshipSituationField.EducationSystemName, "Education system name is required.");
+
+    private static int ParseCount(string rawValue, int rowNumber, StudentInternshipSituationField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static decimal ParseTotalHour(string rawValue, int rowNumber, StudentInternshipSituationField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            var rounded = Math.Round(value, 2, MidpointRounding.AwayFromZero);
+            if (rounded <= 99999999.99m) return rounded;
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("InvalidTotalHour", $"Invalid total hour '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string CreateDeterministicId(
+        string year,
+        string universityId,
+        string departmentId,
+        string departmentName,
+        string educationSystemName,
+        int rowNumber)
+    {
+        var identifier = $"{year}-S20-{universityId}-{departmentId}-{StableToken(departmentName)}-{StableToken(educationSystemName)}";
+        if (identifier.Length <= 50)
+        {
+            return identifier;
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("IdentifierTooLong", $"Deterministic identifier exceeds 50 characters: '{identifier}'.", rowNumber, null),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var value = filePath;
+        if (HigherEducationPattern().IsMatch(value))
+        {
+            return "HEDB";
+        }
+
+        if (TechnicalCollegePattern().IsMatch(value))
+        {
+            return "TVEDB";
+        }
+
+        if (EducationMinistryPattern().IsMatch(value))
+        {
+            return "MOE";
+        }
+
+        if (StatisticsDepartmentPattern().IsMatch(value))
+        {
+            return "STAT";
+        }
+
+        if (AccountingDepartmentPattern().IsMatch(value))
+        {
+            return "ACCOUNTING";
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("InvalidDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
+    private static string NormalizeRequired(
+        string rawValue,
+        int rowNumber,
+        StudentInternshipSituationField field,
+        string message)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new StudentInternshipSituationImportException(
+        [
+            new("MissingCellValue", message, rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string StableToken(string rawValue)
+    {
+        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(rawValue.Trim()));
+        return Convert.ToHexString(bytes)[..12];
+    }
+
+    [GeneratedRegex("教.*育.*部")]
+    private static partial Regex EducationMinistryPattern();
+
+    [GeneratedRegex("高.*教")]
+    private static partial Regex HigherEducationPattern();
+
+    [GeneratedRegex("技.*專|技.*職")]
+    private static partial Regex TechnicalCollegePattern();
+
+    [GeneratedRegex("統.*計.*處")]
+    private static partial Regex StatisticsDepartmentPattern();
+
+    [GeneratedRegex("會.*計.*處")]
+    private static partial Regex AccountingDepartmentPattern();
 
     private static StudentInternshipSituationRawRow ReadRawRow(
         StudentInternshipSituationWorksheetRow row,
@@ -208,7 +404,31 @@ public sealed class StudentInternshipSituationShapeTargetStage(StudentInternship
     : IShapeTargetStage<StudentInternshipSituationBusinessRulesResult, StudentInternshipSituationBatch>
 {
     public StudentInternshipSituationBatch Execute(StudentInternshipSituationBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var parents = input.Rows.Select(row => new StudentInternshipSituationRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.DepartmentId, row.DepartmentName, row.SchoolSystemId, row.Id)).ToArray();
+        var stats = new List<StudentInternshipSituationPeriodStatCount>();
+        var hours = new List<StudentInternshipSituationPeriodHour>();
+        for (var parentIndex = 0; parentIndex < input.Rows.Count; parentIndex++)
+        {
+            var row = input.Rows[parentIndex];
+            stats.Add(new(parentIndex, "winter", "Male", row.WinterMaleCount));
+            stats.Add(new(parentIndex, "winter", "Female", row.WinterFemaleCount));
+            stats.Add(new(parentIndex, "summer", "Male", row.SummerMaleCount));
+            stats.Add(new(parentIndex, "summer", "Female", row.SummerFemaleCount));
+            stats.Add(new(parentIndex, "semester", "Male", row.SemesterMaleCount));
+            stats.Add(new(parentIndex, "semester", "Female", row.SemesterFemaleCount));
+            stats.Add(new(parentIndex, "in_semester", "Male", row.InSemesterMaleCount));
+            stats.Add(new(parentIndex, "in_semester", "Female", row.InSemesterFemaleCount));
+            stats.Add(new(parentIndex, "year", "Male", row.YearMaleCount));
+            stats.Add(new(parentIndex, "year", "Female", row.YearFemaleCount));
+            hours.Add(new(parentIndex, "winter", row.WinterTotalHours));
+            hours.Add(new(parentIndex, "summer", row.SummerTotalHours));
+            hours.Add(new(parentIndex, "semester", row.SemesterTotalHours));
+            hours.Add(new(parentIndex, "in_semester", row.InSemesterTotalHours));
+            hours.Add(new(parentIndex, "year", row.YearTotalHours));
+        }
+        return new(parents, stats, hours, input.UniversityResolutionMode);
+    }
 
     ErrorCollection<StudentInternshipSituationBatch> IStage<StudentInternshipSituationBusinessRulesResult, ErrorCollection<StudentInternshipSituationBatch>>.Execute(StudentInternshipSituationBusinessRulesResult input)
         => StudentInternshipSituationSeedStageExecution.Execute(
@@ -217,7 +437,7 @@ public sealed class StudentInternshipSituationShapeTargetStage(StudentInternship
             input,
             RequiredContext(),
             static source => source.Rows.Count,
-            static output => output.Rows.Count);
+            static output => output.Rows.Count + output.StatRows.Count + output.HourRows.Count);
 
     private StudentInternshipSituationSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
@@ -247,28 +467,26 @@ public sealed class StudentInternshipSituationPrepareWriteStage(StudentInternshi
             TransactionUser: "Robot",
             TransactionUserSerialKey: 1)).ToArray();
 
-        var statRows = input.Batch.Rows
-            .SelectMany(row => row.PeriodStats.Select(stat => (row.Id, stat)))
-            .Select((item, index) => new StudentInternshipSituationWritePlanStatRow(
+        var statRows = input.Batch.StatRows
+            .Select((stat, index) => new StudentInternshipSituationWritePlanStatRow(
                 RptSeq: index,
                 SerialNumber: 1,
-                SituationId: item.Id,
-                Internship: item.stat.Internship,
-                Gender: item.stat.Gender,
-                Count: item.stat.Count,
+                SituationId: input.Batch.Rows[stat.ParentIndex].Id,
+                Internship: stat.Internship,
+                Gender: stat.Gender,
+                Count: stat.Count,
                 Active: "N",
                 TransactionUser: "Robot",
                 TransactionUserSerialKey: 1))
             .ToArray();
 
-        var hourRows = input.Batch.Rows
-            .SelectMany(row => row.PeriodHours.Select(hour => (row.Id, hour)))
-            .Select((item, index) => new StudentInternshipSituationWritePlanHourRow(
+        var hourRows = input.Batch.HourRows
+            .Select((hour, index) => new StudentInternshipSituationWritePlanHourRow(
                 RptSeq: index,
                 SerialNumber: 1,
-                SituationId: item.Id,
-                Internship: item.hour.Internship,
-                TotalHour: item.hour.TotalHour,
+                SituationId: input.Batch.Rows[hour.ParentIndex].Id,
+                Internship: hour.Internship,
+                TotalHour: hour.TotalHour,
                 Active: "N",
                 TransactionUser: "Robot",
                 TransactionUserSerialKey: 1))
@@ -293,7 +511,7 @@ public sealed class StudentInternshipSituationPrepareWriteStage(StudentInternshi
             Execute,
             new StudentInternshipSituationPrepareWriteInput(input, pipelineContext.Request.Target == StudentInternshipSituationPersistenceTarget.Json),
             pipelineContext,
-            static source => source.Batch.Rows.Count,
+            static source => source.Batch.Rows.Count + source.Batch.StatRows.Count + source.Batch.HourRows.Count,
             static output => output.SituationRows.Count + output.StatRows.Count + output.HourRows.Count);
     }
 
@@ -362,7 +580,7 @@ public sealed class StudentInternshipSituationProjectResultStage(StudentInternsh
 }
 
 public sealed record StudentInternshipSituationBusinessRulesResult(
-    IReadOnlyList<StudentInternshipSituationRow> Rows,
+    IReadOnlyList<StudentInternshipSituationRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record StudentInternshipSituationPrepareWriteInput(

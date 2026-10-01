@@ -1,0 +1,1140 @@
+[
+  {
+    "target": "institution",
+    "actualSql": [
+      {
+        "name": "rpt_seq",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "serial_number",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "id",
+        "sql_type": "varchar",
+        "max_length": 70,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "year",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "data_source",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "university_key",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "isced_id",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "department_name",
+        "sql_type": "varchar",
+        "max_length": 100,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "school_system_id",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "industry",
+        "sql_type": "nvarchar",
+        "max_length": 200,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "count",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "active",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_date",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user_serial_key",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 70
+        },
+        {
+          "name": "year",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "data_source",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "university_key",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "isced_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "department_name",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "school_system_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "industry",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 100
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "university_key",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "isced_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "department_name",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "school_system_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "industry",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "target": "equity",
+    "actualSql": [
+      {
+        "name": "rpt_seq",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "serial_number",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "internship_id",
+        "sql_type": "varchar",
+        "max_length": 70,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "equity",
+        "sql_type": "varchar",
+        "max_length": 15,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "item",
+        "sql_type": "varchar",
+        "max_length": 15,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "count",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "active",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_date",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user_serial_key",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "internship_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 70
+        },
+        {
+          "name": "equity",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 15
+        },
+        {
+          "name": "item",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 15
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "internship_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "equity",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "item",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "target": "situation",
+    "actualSql": [
+      {
+        "name": "rpt_seq",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "serial_number",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "id",
+        "sql_type": "varchar",
+        "max_length": 50,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "year",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "data_source",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "university_key",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "isced_id",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "department_name",
+        "sql_type": "nvarchar",
+        "max_length": 300,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "school_system_id",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "active",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_date",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user_serial_key",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 50
+        },
+        {
+          "name": "year",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "data_source",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "university_key",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "isced_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "department_name",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 150
+        },
+        {
+          "name": "school_system_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "year",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "data_source",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "university_key",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "isced_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "department_name",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "school_system_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "target": "stats",
+    "actualSql": [
+      {
+        "name": "rpt_seq",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "serial_number",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "situation_id",
+        "sql_type": "varchar",
+        "max_length": 50,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "internship",
+        "sql_type": "varchar",
+        "max_length": 20,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "gender",
+        "sql_type": "varchar",
+        "max_length": 15,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "count",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "active",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_date",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user_serial_key",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "situation_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 50
+        },
+        {
+          "name": "internship",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 20
+        },
+        {
+          "name": "gender",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 15
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "situation_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "internship",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "gender",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "count",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  },
+  {
+    "target": "hours",
+    "actualSql": [
+      {
+        "name": "rpt_seq",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "serial_number",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      },
+      {
+        "name": "situation_id",
+        "sql_type": "varchar",
+        "max_length": 50,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "internship",
+        "sql_type": "varchar",
+        "max_length": 15,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "total_hour",
+        "sql_type": "decimal",
+        "max_length": 9,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 2
+      },
+      {
+        "name": "active",
+        "sql_type": "varchar",
+        "max_length": 1,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_date",
+        "sql_type": "varchar",
+        "max_length": 19,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user",
+        "sql_type": "varchar",
+        "max_length": 12,
+        "is_nullable": false,
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "trx_user_serial_key",
+        "sql_type": "int",
+        "max_length": 4,
+        "is_nullable": false,
+        "precision": 10,
+        "scale": 0
+      }
+    ],
+    "modelAndDataTable": {
+      "columns": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "situation_id",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 50
+        },
+        {
+          "name": "internship",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 15
+        },
+        {
+          "name": "total_hour",
+          "clrType": "Decimal",
+          "nullable": false,
+          "maxLength": -1
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 1
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 19
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false,
+          "maxLength": 12
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false,
+          "maxLength": -1
+        }
+      ],
+      "model": [
+        {
+          "name": "rpt_seq",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "serial_number",
+          "clrType": "Int32",
+          "nullable": false
+        },
+        {
+          "name": "situation_id",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "internship",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "total_hour",
+          "clrType": "Decimal",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_date",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user",
+          "clrType": "String",
+          "nullable": false
+        },
+        {
+          "name": "trx_user_serial_key",
+          "clrType": "Int32",
+          "nullable": false
+        }
+      ]
+    }
+  }
+]

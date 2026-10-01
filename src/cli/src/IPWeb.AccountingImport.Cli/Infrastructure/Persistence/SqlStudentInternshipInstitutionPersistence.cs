@@ -19,7 +19,7 @@ public sealed class SqlStudentInternshipInstitutionPersistence(
         var institutionRptSeqOffset = ReadNextRptSeq(context, writePlan.PrimaryTableName);
         var equityRptSeqOffset = ReadNextRptSeq(context, writePlan.DetailTableName);
         var institutionRows = writePlan.InstitutionRows.Select(row => new StudentInternshipInstitutionDataModel(
-            rpt_seq: row.RptSeq + institutionRptSeqOffset,
+            rpt_seq: checked(row.RptSeq + institutionRptSeqOffset),
             serial_number: row.SerialNumber,
             id: row.Id,
             year: int.Parse(row.Year),
@@ -35,7 +35,7 @@ public sealed class SqlStudentInternshipInstitutionPersistence(
             trx_user: row.TransactionUser,
             trx_user_serial_key: row.TransactionUserSerialKey));
         var equityRows = writePlan.EquityRows.Select(row => new StudentInternshipInstitutionEquityDataModel(
-            rpt_seq: row.RptSeq + equityRptSeqOffset,
+            rpt_seq: checked(row.RptSeq + equityRptSeqOffset),
             serial_number: row.SerialNumber,
             internship_id: row.InternshipId,
             equity: row.Equity,
@@ -46,8 +46,11 @@ public sealed class SqlStudentInternshipInstitutionPersistence(
             trx_user: row.TransactionUser,
             trx_user_serial_key: row.TransactionUserSerialKey));
 
-        context.BulkInsert(StudentInternshipInstitutionDataTables.CreateInstitution(institutionRows));
-        context.BulkInsert(StudentInternshipInstitutionDataTables.CreateEquity(equityRows));
+        var institutionRowsTable = StudentInternshipInstitutionDataTables.CreateInstitution(institutionRows);
+        var equityRowsTable = StudentInternshipInstitutionDataTables.CreateEquity(equityRows);
+
+        context.BulkInsert(institutionRowsTable);
+        context.BulkInsert(equityRowsTable);
         context.Commit();
 
         var preparedRowCount = writePlan.InstitutionRows.Count + writePlan.EquityRows.Count;

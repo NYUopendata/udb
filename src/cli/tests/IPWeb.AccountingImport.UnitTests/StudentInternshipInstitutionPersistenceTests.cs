@@ -70,15 +70,15 @@ public sealed class StudentInternshipInstitutionPersistenceTests
     [Fact]
     public void Data_source_inference_supports_tech_vocational_paths()
     {
-        Assert.Equal("HEDB", StudentInternshipInstitutionValueParser.InferDataSource("/tmp/(1階)學20、學21.學生實習(高教)(1141215).xlsx"));
-        Assert.Equal("TVEDB", StudentInternshipInstitutionValueParser.InferDataSource("/tmp/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx"));
+        Assert.Equal("HEDB", IdentityPlan(path:"/tmp/(1階)學20、學21.學生實習(高教)(1141215).xlsx").DataSource);
+        Assert.Equal("TVEDB", IdentityPlan(path:"/tmp/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx").DataSource);
     }
 
     [Fact]
     public void Deterministic_identifier_is_stable_and_within_ddl_limit()
     {
-        var first = StudentInternshipInstitutionValueParser.CreateDeterministicId("113", "0001", "02222031", "民族學系", "學士班", "教育業", 4);
-        var second = StudentInternshipInstitutionValueParser.CreateDeterministicId("113", "0001", "02222031", "民族學系", "學士班", "教育業", 4);
+        var first = IdentityPlan("113", "0001", "02222031", "民族學系", "學士班", "教育業").Id;
+        var second = IdentityPlan("113", "0001", "02222031", "民族學系", "學士班", "教育業").Id;
 
         Assert.Equal(first, second);
         Assert.StartsWith("113-S21-0001-02222031-", first);
@@ -513,4 +513,13 @@ public sealed class StudentInternshipInstitutionPersistenceTests
 
         public void RemoveAt(int index) => _items.RemoveAt(index);
     }
+
+    private static StudentInternshipInstitutionRow IdentityPlan(string year="113",string university="0001",string department="02222031",string name="民族學系",string system="學士班",string industry="教育業", string path="高教.xlsx") {
+        var fields=Enum.GetValues<StudentInternshipInstitutionField>();var cells=fields.Select(_=>"0").ToArray();void Set(StudentInternshipInstitutionField f,string v)=>cells[Array.IndexOf(fields,f)]=v;
+        Set(StudentInternshipInstitutionField.Year,year);Set(StudentInternshipInstitutionField.UniversityId,university);Set(StudentInternshipInstitutionField.DepartmentId,department);Set(StudentInternshipInstitutionField.DepartmentName,name);Set(StudentInternshipInstitutionField.EducationSystemName,system);Set(StudentInternshipInstitutionField.Industry,industry);
+        var source=new StudentInternshipInstitutionValidatedSourceWorkbook(new(path,"sheet",fields.Select(f=>f.ToString()).ToArray(),[new(4,cells)],"flat"),fields.Select((f,i)=>(f,i)).ToDictionary(x=>x.f,x=>x.i));
+        return new StudentInternshipInstitutionShapeTargetStage().Execute(new StudentInternshipInstitutionApplyBusinessRulesStage(new IdentitySchools(),new IdentitySystems()).Execute(source)).Rows[0];
+    }
+    private sealed class IdentitySchools:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver {public string Mode=>"Dapper";public string Resolve(string id,int row)=>"UNI-"+id;}
+    private sealed class IdentitySystems:IEduSystemResolver {public ResolvedEduSystem Resolve(string name,int row)=>new("KEY","ID",name);}
 }

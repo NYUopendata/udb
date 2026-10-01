@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.94.0
+- Version: 1.95.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.95.0 / 2026-10-02: Internship institution/situation contract1.2.0 role, query, capacity and materialization amendment.
   - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
   - 1.86.0 / 2026-10-01: Added in-student contract with faithful converter defaults, fixed eight legacy codes and zero-row preservation.
   - 1.85.0 / 2026-10-01: Added STUDB dropout contract after explicit source-header typo and broken alternate-entry supersession decisions; full eight-count canonical path reuses existing HEIP query port.

@@ -92,15 +92,15 @@ public sealed class StudentInternshipSituationPersistenceTests
     [Fact]
     public void Data_source_inference_supports_tech_vocational_paths()
     {
-        Assert.Equal("HEDB", StudentInternshipSituationValueParser.InferDataSource("/tmp/(1階)學20、學21.學生實習(高教)(1141215).xlsx"));
-        Assert.Equal("TVEDB", StudentInternshipSituationValueParser.InferDataSource("/tmp/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx"));
+        Assert.Equal("HEDB", IdentityPlan(path:"/tmp/(1階)學20、學21.學生實習(高教)(1141215).xlsx").DataSource);
+        Assert.Equal("TVEDB", IdentityPlan(path:"/tmp/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx").DataSource);
     }
 
     [Fact]
     public void Deterministic_identifier_is_stable_and_within_ddl_limit()
     {
-        var first = StudentInternshipSituationValueParser.CreateDeterministicId("113", "0001", "02222031", "民族學系", "學士班", 4);
-        var second = StudentInternshipSituationValueParser.CreateDeterministicId("113", "0001", "02222031", "民族學系", "學士班", 4);
+        var first = IdentityPlan("113", "0001", "02222031", "民族學系", "學士班").Id;
+        var second = IdentityPlan("113", "0001", "02222031", "民族學系", "學士班").Id;
 
         Assert.Equal(first, second);
         Assert.StartsWith("113-S20-0001-02222031-", first);
@@ -112,7 +112,7 @@ public sealed class StudentInternshipSituationPersistenceTests
     public void Deterministic_identifier_throws_when_exceeding_ddl_limit()
     {
         var ex = Assert.Throws<StudentInternshipSituationImportException>(() =>
-            StudentInternshipSituationValueParser.CreateDeterministicId("113", "ABCDE1", "ABCDEFGHIJKL", "民族學系", "學士班", 4));
+            IdentityPlan("113", "ABCDE1", "ABCDEFGHIJKL", "民族學系", "學士班").Id);
 
         Assert.Contains(ex.Issues, issue => issue.Code == "IdentifierTooLong");
     }
@@ -546,4 +546,13 @@ public sealed class StudentInternshipSituationPersistenceTests
 
         public void RemoveAt(int index) => _items.RemoveAt(index);
     }
+
+    private static StudentInternshipSituationRow IdentityPlan(string year="113",string university="0001",string department="02222031",string name="民族學系",string system="學士班", string path="高教.xlsx") {
+        var fields=Enum.GetValues<StudentInternshipSituationField>();var cells=fields.Select(_=>"0").ToArray();void Set(StudentInternshipSituationField f,string v)=>cells[Array.IndexOf(fields,f)]=v;
+        Set(StudentInternshipSituationField.Year,year);Set(StudentInternshipSituationField.UniversityId,university);Set(StudentInternshipSituationField.DepartmentId,department);Set(StudentInternshipSituationField.DepartmentName,name);Set(StudentInternshipSituationField.EducationSystemName,system);
+        var source=new StudentInternshipSituationValidatedSourceWorkbook(new(path,"sheet",fields.Select(f=>f.ToString()).ToArray(),[new(4,cells)],"flat"),fields.Select((f,i)=>(f,i)).ToDictionary(x=>x.f,x=>x.i));
+        return new StudentInternshipSituationShapeTargetStage().Execute(new StudentInternshipSituationApplyBusinessRulesStage(new IdentitySchools(),new IdentitySystems()).Execute(source)).Rows[0];
+    }
+    private sealed class IdentitySchools:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver {public string Mode=>"Dapper";public string Resolve(string id,int row)=>"UNI-"+id;}
+    private sealed class IdentitySystems:IEduSystemResolver {public ResolvedEduSystem Resolve(string name,int row)=>new("KEY","ID",name);}
 }

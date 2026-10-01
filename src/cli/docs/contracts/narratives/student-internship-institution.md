@@ -1,11 +1,12 @@
 # Student internship institution narrative
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: implemented
-- Last updated: 2026-05-26
+- Last updated: 2026-10-02
 - Contract binding: `../student-internship-institution.contract.yaml`
 - Changelog:
+  - 1.2.0 / 2026-10-02: Faithful source-grain Rules, flat children in Shape, private parser, readonly query boundary and capacity/materialization corrections.
   - 1.1.0 / 2026-05-26: Closed dual-source acceptance, decoupled deterministic ids from lookup seed codes, and documented local `SYS_SYSTEM_DET` acceptance seeds.
   - 1.0.0 / 2026-05-26: Added the first internship student CLI slice contract for `學21 -> SIRD_STUDENT_INTERNSHIP_INSTITUTION` and `SIRD_STUDENT_INTERNSHIP_EQUITY`.
 
@@ -75,7 +76,7 @@ Pipeline 仍使用 shared 七階段：
 
 Business rule 關鍵點：
 
-- `data_source` 由檔名或 normalized artifact prefix 推出，允許值只有 `HEDB` / `TVEDB`
+- `data_source` 由檔名或 normalized artifact prefix 推出，保留五種允許值 `HEDB` / `TVEDB` / `MOE` / `STAT` / `ACCOUNTING`
 - `university_key` 來自 `SYS_B_UNIVERSITY`
 - `school_system_id` 來自 `SYS_SYSTEM_DET`
 - 每筆 source row 產生：
@@ -121,3 +122,7 @@ CLI 不再複製 legacy `GetHashCode()` identifier；改以：
 ## 2026-10-01 Stage effect amendment 1.1.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 1.2.0
+
+角色與正確性修正採[逐項contract／QA](../../student/report-migration/stage-role-audit-2026-10-01/internship/contract-qa.md)，保留原source-intrinsic Id、原分類／zero／valid values／JSON與兩輪append。既有五來源mode保留。學20學制失敗保留structured原欄位，hours按DECIMAL(10,2)容量拒超界；Commit在任何Bulk前完成checked五offset及所有DataTables。Shared Seed不擴充。正式reference仍NOT_RUN。

@@ -4,12 +4,17 @@ kind: cli_import_contract
 display_key: student_student_internship_situation_import
 metadata:
   created_date: "2026-05-26"
-  version: "1.0.1"
+  version: "1.2.0"
   status: implemented
   reviewers:
     - rubber-duck/student-20-plan-review
   changelog_ref: CHANGELOG.md#studentstudent_internship_situationimport
   changelog:
+    - version: "1.2.0"
+      date: "2026-10-02"
+      category: minor
+      change_set: faithful_seven_roles_flat_children_readonly_query_capacity_and_atomic_materialization
+      binding_ref: narratives/student-internship-situation.md#version-120
     - version: "1.0.0"
       date: "2026-05-26"
       category: initial
@@ -224,6 +229,10 @@ normalization:
     - column: 學校名稱
       rationale: Python normalized workbook preserves this column for provenance, but the target raw tables resolve school metadata through SYS_B_UNIVERSITY.
 pipeline:
+  stage_responsibilities:
+    ApplyBusinessRules: source_grain_named_metrics_stable_business_id_and_readonly_reference_resolution
+    ShapeTarget: parent_and_flat_children_with_parent_index_in_original_order
+    PrepareWrite: technical_indices_audit_and_parent_id_link_projection_only
   runtime_contract_ref: accounting.cli_runtime.environment
   runtime_mode: infrastructure_seed_data_pipeline_direct
   stage_order:
@@ -251,7 +260,7 @@ rules:
     rationale: CLI replaces legacy GetHashCode-based identifiers with deterministic stable hash tokens derived from source-intrinsic values so parent and child rows remain stable across runs without depending on lookup seed ids.
   data_source:
     resolver: file_path_text_or_normalized_artifact_prefix
-    allowed_values: [HEDB, TVEDB]
+    allowed_values: [HEDB, TVEDB, MOE, STAT, ACCOUNTING]
     fallback: validation_failure
   row_expansion:
     primary_rows_per_source_row: 1
@@ -498,4 +507,16 @@ architecture_conformance:
   contract_ref: student.stage_role_conformance
   review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
-  value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+  value_policy: valid_values_query_order_and_original_transaction_preserved_except_explicit_role_review
+
+role_review_20261002:
+  contract_qa_ref: ../student/report-migration/stage-role-audit-2026-10-01/internship/contract-qa.md
+  parsers: stage_private_original_conversions_and_identity
+  query_port: internship_family_readonly_query_dto_exact_original_name_sql
+  data_source_compatibility: [HEDB, TVEDB, MOE, STAT, ACCOUNTING]
+  offset_addition: checked_before_any_bulk
+  materialization: all_data_tables_before_first_bulk
+  source_and_json_compatibility: exact_valid_values_and_original_order
+  formal_reference_acceptance: NOT_RUN
+  total_hour: nonnegative_number_round_2_away_from_zero_then_decimal_10_2_capacity
+  lookup_failures: preserve_shared_resolver_structured_issues_in_situation_result

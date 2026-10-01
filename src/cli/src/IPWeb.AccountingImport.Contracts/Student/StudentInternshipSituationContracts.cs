@@ -62,14 +62,43 @@ public sealed record StudentInternshipSituationRawRow(
 
 [DataContract("student.student_internship_situation.period_stat_count")]
 public sealed record StudentInternshipSituationPeriodStatCount(
+    int ParentIndex,
     string Internship,
     string Gender,
     int Count);
 
 [DataContract("student.student_internship_situation.period_hour")]
 public sealed record StudentInternshipSituationPeriodHour(
+    int ParentIndex,
     string Internship,
     decimal TotalHour);
+
+[DataContract("student.student_internship_situation.ruled_row")]
+public sealed record StudentInternshipSituationRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string DepartmentId,
+    string DepartmentName,
+    string SchoolSystemId,
+    string Id,
+    int WinterMaleCount,
+    int WinterFemaleCount,
+    int SummerMaleCount,
+    int SummerFemaleCount,
+    int SemesterMaleCount,
+    int SemesterFemaleCount,
+    int InSemesterMaleCount,
+    int InSemesterFemaleCount,
+    int YearMaleCount,
+    int YearFemaleCount,
+    decimal WinterTotalHours,
+    decimal SummerTotalHours,
+    decimal SemesterTotalHours,
+    decimal InSemesterTotalHours,
+    decimal YearTotalHours);
 
 [DataContract("student.student_internship_situation.normalized_row")]
 public sealed record StudentInternshipSituationRow(
@@ -81,13 +110,13 @@ public sealed record StudentInternshipSituationRow(
     string DepartmentId,
     string DepartmentName,
     string SchoolSystemId,
-    string Id,
-    IReadOnlyList<StudentInternshipSituationPeriodStatCount> PeriodStats,
-    IReadOnlyList<StudentInternshipSituationPeriodHour> PeriodHours);
+    string Id);
 
 [DataContract("student.student_internship_situation.batch")]
 public sealed record StudentInternshipSituationBatch(
     IReadOnlyList<StudentInternshipSituationRow> Rows,
+    IReadOnlyList<StudentInternshipSituationPeriodStatCount> StatRows,
+    IReadOnlyList<StudentInternshipSituationPeriodHour> HourRows,
     string UniversityResolutionMode);
 
 [DataContract("student.student_internship_situation.write_plan")]

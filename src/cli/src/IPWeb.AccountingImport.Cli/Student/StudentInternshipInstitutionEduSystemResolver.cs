@@ -1,4 +1,3 @@
-using Dapper;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -11,35 +10,28 @@ public interface IEduSystemResolver
     ResolvedEduSystem Resolve(string educationSystemName, int sourceRowNumber);
 }
 
-public sealed class DapperEduSystemResolver(IDbConnectionFactory connectionFactory) : IEduSystemResolver
+public sealed class DapperEduSystemResolver : IEduSystemResolver
 {
+    private readonly IStudentInternshipReferenceQueryService queryService;
+    public DapperEduSystemResolver(IDbConnectionFactory connectionFactory)
+        : this(new StudentInternshipReferenceQueryService(connectionFactory)) { }
+    public DapperEduSystemResolver(IStudentInternshipReferenceQueryService queryService)
+        => this.queryService = queryService;
+
     public ResolvedEduSystem Resolve(string educationSystemName, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-            var system = connection.QueryFirstOrDefault<ResolvedEduSystem>(
-                """
-                SELECT TOP 1
-                    SYSTEM_DET_KEY AS [Key],
-                    SCHOOL_SYSTEM AS [Id],
-                    SYSTEM_NAME AS [Name]
-                FROM SYS_SYSTEM_DET
-                WHERE LTRIM(RTRIM(SYSTEM_NAME)) = @Name
-                ORDER BY SYSTEM_DET_KEY
-                """,
-                new { Name = educationSystemName.Trim() });
+            var system = queryService.GetEducationSystem(educationSystemName);
 
             if (system is not null &&
                 !string.IsNullOrWhiteSpace(system.Key) &&
                 !string.IsNullOrWhiteSpace(system.Id))
             {
-                return system with
-                {
-                    Key = system.Key.Trim(),
-                    Id = system.Id.Trim(),
-                    Name = system.Name.Trim(),
-                };
+                return new ResolvedEduSystem(
+                    system.Key.Trim(),
+                    system.Id.Trim(),
+                    system.Name.Trim());
             }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)

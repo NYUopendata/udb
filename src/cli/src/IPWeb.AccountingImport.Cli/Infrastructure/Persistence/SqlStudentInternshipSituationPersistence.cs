@@ -21,7 +21,7 @@ public sealed class SqlStudentInternshipSituationPersistence(
         var hoursRptSeqOffset = ReadNextRptSeq(context, writePlan.HoursTableName);
 
         var situationRows = writePlan.SituationRows.Select(row => new StudentInternshipSituationDataModel(
-            rpt_seq: row.RptSeq + situationRptSeqOffset,
+            rpt_seq: checked(row.RptSeq + situationRptSeqOffset),
             serial_number: row.SerialNumber,
             id: row.Id,
             year: int.Parse(row.Year),
@@ -35,7 +35,7 @@ public sealed class SqlStudentInternshipSituationPersistence(
             trx_user: row.TransactionUser,
             trx_user_serial_key: row.TransactionUserSerialKey));
         var statRows = writePlan.StatRows.Select(row => new StudentInternshipSituationStatDataModel(
-            rpt_seq: row.RptSeq + statsRptSeqOffset,
+            rpt_seq: checked(row.RptSeq + statsRptSeqOffset),
             serial_number: row.SerialNumber,
             situation_id: row.SituationId,
             internship: row.Internship,
@@ -46,7 +46,7 @@ public sealed class SqlStudentInternshipSituationPersistence(
             trx_user: row.TransactionUser,
             trx_user_serial_key: row.TransactionUserSerialKey));
         var hourRows = writePlan.HourRows.Select(row => new StudentInternshipSituationHourDataModel(
-            rpt_seq: row.RptSeq + hoursRptSeqOffset,
+            rpt_seq: checked(row.RptSeq + hoursRptSeqOffset),
             serial_number: row.SerialNumber,
             situation_id: row.SituationId,
             internship: row.Internship,
@@ -56,9 +56,13 @@ public sealed class SqlStudentInternshipSituationPersistence(
             trx_user: row.TransactionUser,
             trx_user_serial_key: row.TransactionUserSerialKey));
 
-        context.BulkInsert(StudentInternshipSituationDataTables.CreateSituation(situationRows));
-        context.BulkInsert(StudentInternshipSituationDataTables.CreateStats(statRows));
-        context.BulkInsert(StudentInternshipSituationDataTables.CreateHours(hourRows));
+        var situationRowsTable = StudentInternshipSituationDataTables.CreateSituation(situationRows);
+        var statRowsTable = StudentInternshipSituationDataTables.CreateStats(statRows);
+        var hourRowsTable = StudentInternshipSituationDataTables.CreateHours(hourRows);
+
+        context.BulkInsert(situationRowsTable);
+        context.BulkInsert(statRowsTable);
+        context.BulkInsert(hourRowsTable);
         context.Commit();
 
         var preparedRowCount = writePlan.SituationRows.Count + writePlan.StatRows.Count + writePlan.HourRows.Count;

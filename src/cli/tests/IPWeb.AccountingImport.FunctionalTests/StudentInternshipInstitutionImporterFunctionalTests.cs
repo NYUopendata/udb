@@ -27,6 +27,9 @@ public sealed class StudentInternshipInstitutionImporterFunctionalTests
         Assert.True(outcome.Success);
         Assert.Equal(1, outcome.SourceRowCount);
         Assert.Equal(9, outcome.PreparedRowCount);
+        Assert.Equal((1,1),(outcome.StageTraces[2].InputCount,outcome.StageTraces[2].OutputCount));
+        Assert.Equal((1,9),(outcome.StageTraces[3].InputCount,outcome.StageTraces[3].OutputCount));
+        Assert.Equal((9,9),(outcome.StageTraces[4].InputCount,outcome.StageTraces[4].OutputCount));
         Assert.Equal(
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
@@ -46,7 +49,7 @@ public sealed class StudentInternshipInstitutionImporterFunctionalTests
         Assert.Equal("教育業", institution.Industry);
         Assert.Equal(4, institution.Count);
         Assert.Equal(
-            StudentInternshipInstitutionValueParser.CreateDeterministicId("113", "0001", "02222031", "民族學系", "學士班", "教育業", 2),
+            "113-S21-0001-02222031-ED38665117EA-3DFD801FEC55-9CF95E85A0FD",
             institution.Id);
 
         Assert.Equal(

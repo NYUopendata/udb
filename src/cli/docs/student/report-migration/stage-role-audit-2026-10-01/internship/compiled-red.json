@@ -1,0 +1,500 @@
+[
+  {
+    "scope": "unit",
+    "total": 84,
+    "failed": 23,
+    "passed": 61,
+    "compileErrors": 0,
+    "cases": [
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Sql_persistence_commits_institution_and_equity_tables",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Legal_maximum_offsets_keep_original_sql_and_links",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Sql_persistence_commits_situation_stats_and_hours_tables",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Invalid_count_keeps_original_field(raw: \"-1\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Student_internship_equity_data_table_uses_detail_table_column_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Deterministic_identifier_is_stable_and_within_ddl_limit",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Source_modes_preserve_regex_priority(path: \"統計處會計處\", expected: \"STAT\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Json_persistence_writes_artifact_without_database_side_effects",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Each_late_offset_overflow_halts_before_first_bulk(which: 0)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.INT_maximum_comma_count_is_preserved",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Shape_materializes_flat_children_and_keeps_zero_and_parent_order",
+        "outcome": "Failed",
+        "message": "Assert.NotNull() Failure: Value is null"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Every_hour_keeps_original_Number_rounding_and_rejects_SQL_overflow(field: SemesterTotalHours)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Source_modes_preserve_regex_priority(path: \"高教技職教育部統計處會計處\", expected: \"HEDB\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Json_persistence_writes_artifact_without_database_side_effects",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Shape_materializes_flat_children_and_keeps_zero_and_parent_order",
+        "outcome": "Failed",
+        "message": "Assert.NotNull() Failure: Value is null"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Legal_maximum_offsets_keep_original_sql_and_links",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_period_stats_data_table_uses_detail_table_column_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_period_stats_data_model_member_names_match_detail_table_columns",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.Missing_or_half_blank_TOP1_row_is_NotFound_and_not_retried(key: null, id: null)",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Source_modes_preserve_regex_priority(path: \"教育部\", expected: \"MOE\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Prepare_projects_original_tuple_order_and_each_parent_id",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Invalid_count_keeps_original_field(raw: \"-1\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Invalid_count_keeps_original_field(raw: \"1.0\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Different_industry_changes_only_business_identity_and_industry_context",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Deterministic_identifier_throws_when_exceeding_ddl_limit",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Deterministic_identifier_is_stable_and_within_ddl_limit",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Every_hour_keeps_original_Number_rounding_and_rejects_SQL_overflow(field: YearTotalHours)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Stable_identity_uses_original_trimmed_Unicode_inputs_and_not_reference_keys",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Later_DataTable_length_failure_halts_before_first_bulk(which: 2)",
+        "outcome": "Failed",
+        "message": "Assert.Empty() Failure: Collection was not empty\nCollection: [dbo.SIRD_STUDENT_INTERNSHIP_SITUATION, dbo.SIRD_STUDENT_INTERNSHIP_PERIOD_STATS]"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.OOM_remains_unhandled",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Invalid_count_keeps_original_field(raw: \"2147483648\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Data_source_inference_supports_tech_vocational_paths",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.INT_maximum_comma_count_is_preserved",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Source_modes_preserve_regex_priority(path: \"技职技職教育部\", expected: \"TVEDB\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.Missing_or_half_blank_TOP1_row_is_NotFound_and_not_retried(key: \" \", id: \"ID\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.Missing_or_half_blank_TOP1_row_is_NotFound_and_not_retried(key: \"KEY\", id: \" \")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_situation_data_table_uses_primary_table_column_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_period_hours_data_table_uses_detail_table_column_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Later_DataTable_length_failure_halts_before_first_bulk(which: 1)",
+        "outcome": "Failed",
+        "message": "Assert.Empty() Failure: Collection was not empty\nCollection: [dbo.SIRD_STUDENT_INTERNSHIP_SITUATION]"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Stable_identity_uses_original_trimmed_Unicode_inputs_and_not_reference_keys",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Identity_at_50_limit_is_legal_and_51_is_attributed",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Shared_resolver_structured_failures_remain_attributed_to_situation(code: \"EducationSystemLookupUnavailable\")",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException)\n---- IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException : original message"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Source_modes_preserve_regex_priority(path: \"會計處\", expected: \"ACCOUNTING\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Source_modes_preserve_regex_priority(path: \"教育部\", expected: \"MOE\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Every_hour_keeps_original_Number_rounding_and_rejects_SQL_overflow(field: InSemesterTotalHours)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Source_modes_preserve_regex_priority(path: \"會計處\", expected: \"ACCOUNTING\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Invalid_count_keeps_original_field(raw: \"2147483648\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Each_late_offset_overflow_halts_before_first_bulk(which: 1)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Identity_at_70_limit_is_legal_and_71_is_attributed",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Too_long_identity_is_still_original_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_situation_data_model_member_names_match_primary_table_columns",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Every_hour_keeps_original_Number_rounding_and_rejects_SQL_overflow(field: WinterTotalHours)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Rules_has_named_metrics_and_no_nested_target_collection",
+        "outcome": "Failed",
+        "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   System.Collections.Generic.IReadOnlyList`1[IPWeb.AccountingImport.Contracts.Student.StudentInternshipInstitutionEquityCount] Equities"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Shared_resolver_structured_failures_remain_attributed_to_situation(code: \"EducationSystemLookupNotFound\")",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException)\n---- IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionImportException : original message"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Counts_still_parse_before_late_hours",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Too_long_identity_is_still_original_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Later_DataTable_length_failure_halts_before_first_bulk(which: 1)",
+        "outcome": "Failed",
+        "message": "Assert.Empty() Failure: Collection was not empty\nCollection: [dbo.SIRD_STUDENT_INTERNSHIP_INSTITUTION]"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.Name_lookup_preserves_original_SQL_params_trim_and_single_connection",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.OOM_is_not_mapped_to_situation_issue",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Source_modes_preserve_regex_priority(path: \"高教技職教育部統計處會計處\", expected: \"HEDB\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Every_hour_keeps_original_Number_rounding_and_rejects_SQL_overflow(field: SummerTotalHours)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationImportException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Numeric_failure_still_precedes_oversized_identity",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Conversion_does_not_offer_a_public_alternate_parser",
+        "outcome": "Failed",
+        "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipInstitutionValueParser)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Each_late_offset_overflow_halts_before_first_bulk(which: 1)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Invalid_count_keeps_original_field(raw: \"1.0\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Student_internship_equity_data_model_member_names_match_detail_table_columns",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Student_internship_institution_data_model_member_names_match_primary_table_columns",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Source_modes_preserve_regex_priority(path: \"統計處會計處\", expected: \"STAT\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Student_internship_period_hours_data_model_member_names_match_detail_table_columns",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Each_late_offset_overflow_halts_before_first_bulk(which: 0)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Data_source_inference_supports_tech_vocational_paths",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Query_constructor_uses_readonly_family_owned_DTO_port",
+        "outcome": "Failed",
+        "message": "Assert.Single() Failure: The collection did not contain any matching items\nExpected:   (predicate expression)\nCollection: [Void .ctor(IPWeb.AccountingImport.Cli.Queries.IDbConnectionFactory)]"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Shape_normalizes_only_target_varchar_name_without_changing_hash_identity",
+        "outcome": "Failed",
+        "message": "Assert.Equal() Failure: Strings differ\n           ↓ (pos 0)\nExpected: \"領航A系\"\nActual:   \"領航Ａ系\"\n           ↑ (pos 0)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Numeric_failure_still_precedes_oversized_identity",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationPersistenceTests.Sql_persistence_offsets_rpt_seq_from_existing_rows",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionRoleTests.Prepare_projects_original_tuple_order_and_each_parent_id",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipReferenceQueryTests.Query_failure_is_Unavailable_and_original_message_row_field",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Conversion_does_not_offer_a_public_alternate_parser",
+        "outcome": "Failed",
+        "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StudentInternshipSituationValueParser)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Student_internship_institution_data_table_uses_primary_table_column_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Rules_has_named_metrics_and_no_nested_target_collection",
+        "outcome": "Failed",
+        "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   System.Collections.Generic.IReadOnlyList`1[IPWeb.AccountingImport.Contracts.Student.StudentInternshipSituationPeriodStatCount] PeriodStats"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Source_modes_preserve_regex_priority(path: \"技职技職教育部\", expected: \"TVEDB\")",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipSituationRoleTests.Each_late_offset_overflow_halts_before_first_bulk(which: 2)",
+        "outcome": "Failed",
+        "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Sql_persistence_does_not_commit_when_detail_bulk_insert_fails",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.UnitTests.StudentInternshipInstitutionPersistenceTests.Sql_persistence_offsets_rpt_seq_from_existing_rows",
+        "outcome": "Passed",
+        "message": ""
+      }
+    ]
+  },
+  {
+    "scope": "functional",
+    "total": 12,
+    "failed": 2,
+    "passed": 10,
+    "compileErrors": 0,
+    "cases": [
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionCommandTests.Invalid_university_lookup_mode_returns_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationImporterFunctionalTests.Import_raw_header_block_flattens_to_legacy_command_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionCommandTests.Dry_run_rejects_mssql_target_to_prevent_database_side_effects",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationImporterFunctionalTests.Import_flat_headers_creates_situation_stats_and_hours_write_plan",
+        "outcome": "Failed",
+        "message": "Assert.Equal() Failure: Values differ\nExpected: Tuple (1, 16)\nActual:   Tuple (1, 1)"
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationCommandTests.Invalid_university_lookup_mode_returns_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationCommandTests.Dry_run_rejects_mssql_target_to_prevent_database_side_effects",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionImporterFunctionalTests.Import_raw_header_block_flattens_to_legacy_command_shape",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionImporterFunctionalTests.Import_missing_required_header_halts_before_prepare_write",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationImporterFunctionalTests.Import_missing_required_header_halts_before_prepare_write",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionCommandTests.Json_target_without_output_returns_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipSituationCommandTests.Json_target_without_output_returns_structured_failure",
+        "outcome": "Passed",
+        "message": ""
+      },
+      {
+        "name": "IPWeb.AccountingImport.FunctionalTests.StudentInternshipInstitutionImporterFunctionalTests.Import_flat_headers_creates_institution_and_equity_write_plan",
+        "outcome": "Failed",
+        "message": "Assert.Equal() Failure: Values differ\nExpected: Tuple (1, 9)\nActual:   Tuple (1, 1)"
+      }
+    ]
+  }
+]
