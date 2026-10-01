@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。兩近期STUDB slice仍需完整review（助學、住宿、境外生與退學已完成本輪）。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。最後STUDB休學slice仍需完整review，其餘25pipeline已完成本輪。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -57,3 +57,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [境外生](foreign/)：private Rules原grain、Shape15/8/10及target映射/round2/caps、Prepare技術、原TOP1noORDER／checked序號；64compiled46Assertred18controls、freshRoslyn0err、CLI1447/Python162/build0、wholeJSON488766／兩輪977532全25欄／8actualnegative／獨立finalPASS。commitd4264e80c；23完成、3待審，下一STUDB退學。fixture三profile包裝非runtime擴充，formalreferences保持NOT_RUN。
 
 [學基庫退學](studb-dropout/)：Rules year、Shape真1:1八counts/caps、原sharedreadonlyHEIP、checked序號；22compiled11Assertred11controls、freshRoslyn0err、CLI1473/Python166/build0、wholeJSON633／兩輪1266全17欄／7actualnegative／獨立finalPASS。commita6377a653；24完成、2待審，下一在學生統計。正式reference保持NOT_RUN。
+
+[學基庫在學生](studb-student/)：Rules sourceheader counts、Shape fixedcodes/8列/caps、原readonlyschool與TypeDescriptor、checked序號；25compiled19Assertred6controls、freshRoslyn0err、CLI1501/Python170/build0、wholeJSON1176／兩輪2352全13欄／7actualnegative／獨立finalPASS。commit022ff3481；25完成、1待審，下一休學。Degreefixed不需lookup，正式Schoolreference保持NOT_RUN。

@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.42.0
+- Version: 1.43.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.43.0 / 2026-10-02: STUDB student statistics role closeout; twenty-five reviewed, one pending; implementation 022ff3481.
   - 1.42.0 / 2026-10-02: STUDB dropout role closeout; twenty-four reviewed, two pending; implementation a6377a653.
   - 1.41.0 / 2026-10-02: STAT foreign role closeout; twenty-three reviewed, three pending; implementation d4264e80c.
   - 1.40.0 / 2026-10-02: STAT accommodation role closeout; twenty-two reviewed, four pending; implementation 8ca4b59f6.
@@ -965,3 +966,9 @@ Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee
 實作commit `a6377a6531a33dee23284a29e0c51126cf7cfc3f`：contract0.3，兩檔最小修正typed Year invariant移Apply首private、原CLI positive input grammar保持；Shape真1:1flatten八counts、三keys12字capacity，原signed parser/sharedreadonlyHEIP/noACTIVE/noORDER/unknownempty政策不改；adapter widehex−1checked/nonnegative/preBulk原transaction，不擴Seed/helper/port/DTOcopy/engine。22compiled11Assertred11controls→必要build/freshRoslyn3compile0err/26student182bindings/11accounting77→獨立architecture/toolPASS→CLI1473/Python166/fullbuild0w0e→before/after633wholeJSON／two-run1266全17schema/probe/allfields/8numeric buckets/1899sourceonly小計/SEQ1266→7actualnegative完整三hash rollback/149schools8HEIP完整rows+DDL restore/CHECK0，另missingdegree633emptyID JSON成功零DB效果→獨立finalPASS。原Year113/使用者採認休學表頭誤植為退學/壞alternate由canonical取代保持；正式HEIPSQL NOT_RUN、Linuxlegacy沿既有COE。
 
 [本批證據](stage-role-audit-2026-10-01/studb-dropout/)；本輪24pipeline PASS、2PENDING：STUDB在學生／休學，下一在學生統計，逐項完整SOP再提交。正式CITY／HEIPSQL與助學HEDB來源待补，四排除／兩取代不變。
+
+## 2026-10-02 學基庫在學生角色驗收
+
+實作commit `022ff348197284f7e73f664530739ed2515e332e`：contract0.2，三既有檔最小修正Year invariant歸Apply首private、originalCLIpositiveinputgrammar保持；ProgramCount改SourceHeader保原school八count grain，由Shape原固定學制code對應/8列/zeros/12字capacity；原TypeDescriptor signed/hex/quotes/optionaldefault0/lookupfirst優先序與readonlySchool query不改；adapterwidehex−1checked/preBulk/noMAXrepair原交易，不新Seed/helper/port/DTOcopy/學位mock。25compiled19Assertred6controls→必要build/freshRoslyn3compile0err/student26-182/accounting11-77→獨立architecture/toolPASS→CLI1501/Python170/fullbuild0w0e→before/after147×12完整lexical/1176wholeJSON/two2352全13schema/probe/allfields/8buckets/1062zeros/SEQ2352→7actualnegative完整三hash rollback/149schools及nvarchar12DDL及原clustered雙欄PKrestore/CHECK0→獨立finalPASS。Year114保、degreelegacyfixed無查詢、不需HEIP／GIVE_GEGREE模擬；正式SchoolSQL NOT_RUN與LinuxlegacyCOE保持。
+
+[本批證據](stage-role-audit-2026-10-01/studb-student/)；本輪25pipeline PASS、1PENDING：STUDB休學，下一完整SOP逐項再提交。正式CITY／HEIPSQL與助學HEDB來源仍待補，四排除／兩取代不變。
