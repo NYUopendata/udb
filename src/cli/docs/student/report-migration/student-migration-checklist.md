@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.32.0
+- Version: 1.33.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.33.0 / 2026-10-02: Internship two-pipeline role closeout; thirteen reviewed, thirteen pending; implementation b79782099.
   - 1.32.0 / 2026-10-02: Thesis role closeout; eleven reviewed, fifteen pending; implementation 2efed104a.
   - 1.31.0 / 2026-10-02: SIRD three-pipeline role closeout; ten reviewed, sixteen pending; implementation 9c28cd398.
   - 1.30.0 / 2026-10-01: MOE assistant three-pipeline role closeout; seven reviewed, nineteen pending; implementation 97897847b.
@@ -47,6 +48,12 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added implemented first STAT slice packet link and status for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
   - 0.1.0 / 2026-05-21: Inventoried student ImportExcel entry points, 156/OpenInfo source candidates, and ERD `CREATE TABLE` DDL paths.
+
+## 2026-10-02 學20／21實習主明細職責修正驗收
+
+實作commit `b79782099d4141459a8578c4f13d90b1ae3c9135`：contract1.2.0、96 compiled red（25 assertionfails／71controls）、Rules來源具名metrics及原business Id／Shape主1+權益8或主1+人次10+工時5／Prepare純技術連結、privateparser／family readonly QueryDTO。學20共享structurederror正確轉型，工時decimal10,2容量、5checkedoffset及所有DataTables在Bulk前完成；學21僅target科系名17NFKC，保Rules原name/SHA/Id。FreshRoslyn26／182、3compilations0errors、wrapper6→4；獨立design／architecture／oracle／final review PASS。CLI1058／Python125／build0w0e；四source全lexical／JSON及兩輪五DB13362／106896／5922／59220／29610，全15／10／13／10／9欄、originalId／parent／numericbuckets／SEQunchanged，actual第二權益／第二人次／第三工時共同rollback與missing校／學制failstop、完整reference restore及live11snapshot bytes一致。
+
+[本批證據](stage-role-audit-2026-10-01/internship/)；本輪13 pipeline PASS、13 PENDING。wrapper4候選為College合法1:1已PASS＋registration3待審。下一其餘SIRD四份（進修交換／雙聯／就學／延畢），再STAT／STUDB與助學。四排除與兩取代維持，正式reference／CITY／HEIP建置SQL與助學HEDB来源仍deferred。
 
 ## 2026-10-02 碩博士論文主明細職責修正驗收
 

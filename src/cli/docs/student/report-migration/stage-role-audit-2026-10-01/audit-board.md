@@ -1,6 +1,6 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成11，尚待15。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成13，尚待13。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
@@ -28,5 +28,5 @@
 | StudbDropout | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudbStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudbSuspension | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StudentInternshipInstitution | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StudentInternshipSituation | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StudentInternshipInstitution | PASS | PASS：來源具名metrics／Shape flat ParentIndex／private parser／QueryDTO／完整驗收及finalreview | two-run五DB13362／106896／5922／59220／29610；actual第二第三Bulk共同rollback；commitb79782099 |
+| StudentInternshipSituation | PASS | PASS：來源具名metrics／Shape flat ParentIndex／private parser／QueryDTO／完整驗收及finalreview | two-run五DB13362／106896／5922／59220／29610；actual第二第三Bulk共同rollback；commitb79782099 |
