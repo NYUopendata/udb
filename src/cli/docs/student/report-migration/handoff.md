@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.37.0
+- Version: 1.38.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.38.0 / 2026-10-02: Registration three-pipeline role closeout; twenty reviewed, six pending; implementation 39b829983.
   - 1.37.0 / 2026-10-02: Four existing SIRD role closeout; seventeen reviewed, nine pending; implementation f10f9a836.
   - 1.36.0 / 2026-10-02: Internship two-pipeline role closeout; thirteen reviewed, thirteen pending; implementation b79782099.
   - 1.35.0 / 2026-10-02: Thesis role closeout; eleven reviewed, fifteen pending; implementation 2efed104a.
@@ -270,3 +271,9 @@ Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee
 真實休學18,986→每輪348,092、退學38,989→每輪545,896；raw／normalized28欄及修正前後完整 write plan exact。四表DDL／model／DataTables／actualDB逐欄一致；兩輪DB696,184／1,091,792、全部欄位／keys／SEQ通過。實際第二Bulk失敗共同回滾、duplicate period零寫入，負向前後完整表快照與SEQ hash相同。最終獨立review PASS、無未解 finding。150校來源衍生fixture，正式reference NOT_RUN。
 
 [packet](stage-role-audit-2026-10-01/stat-status/)；目前4個pipeline角色審查完成、其餘22待逐項；wrapper候選12待審，不以舊CLI_DONE升格全體PASS。下一批MOE兼任助理學17／18／19，兩來源依相同SOP。
+
+## 2026-10-02 註冊率三份角色驗收
+
+實作commit `39b829983feceedf250170bbc3d60c4095b11e28`。保留泛型Seed七階段與合法1:1 Shape；三private parser／readonly Period QueryDTO，原single-or-default SQL／publication／skip及fail政策不變。修正數值容量、numeric-only HTML與escaped UTF16容量、System nullable及原交易allocated key−1 checked序號。133 compiled正式red53assertfails／80controls→必要build/freshRoslyn學生26/182、會計11/77、3compilation0errors→獨立architecture→CLI1324/Python146/build0→同source全JSON及22/20/17欄schema、兩輪16010/1440/292（17742）與SEQ→九actualBulk/missing/duplicatePeriod failstop、七完整hash不變與fullperiod還原→獨立finalreview PASS。150校／3期間fixture；正式reference NOT_RUN，Linux完整legacy沿COE未跑。
+
+[本批證據](stage-role-audit-2026-10-01/registration/)；本輪20 pipeline PASS、6 PENDING：助學、住宿、境外生、STUDB休學／退學／在學生。四wrapper均合法College＋registration已核PASS，不以掃描數字造DTOcopy。下一助學逐SOP；CITY／HEIP正式SQL及助學HEDB deferred不變。

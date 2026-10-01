@@ -1,6 +1,6 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成17，尚待9。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成20，尚待6。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
@@ -17,14 +17,14 @@
 | SirdParticipationStatistics | PASS | PASS：來源粒度／Shape4／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
 | SirdStudySituationStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | StatAccommodationStatus | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StatDepartmentRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StatDepartmentRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
 | StatDropOutStudentStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | two-run DB 1091792／全欄／secondBulk rollback；commit 097a2ca1a；下一MOE三份 |
 | StatForeignStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatStudentRetentionRateStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | source147→301／DB602／17欄／rollback；commit 19881dafe；下一STAT休退學 |
 | StatStudentStatistics | PASS | PASS：contract1.2.2，Shape2／6／privateparser／QueryDTO／PK及schema修正 | 完整SOP與finalreview PASS；commit e0e051437 |
 | StatSuspendStudentStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | two-run DB 696184／全欄／secondBulk rollback；commit 097a2ca1a；下一MOE三份 |
-| StatSystemRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StatUniversityRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StatSystemRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
+| StatUniversityRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
 | StudbDropout | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudbStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudbSuspension | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
