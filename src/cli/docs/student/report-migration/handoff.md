@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.40.0
+- Version: 1.41.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.41.0 / 2026-10-02: STAT foreign role closeout; twenty-three reviewed, three pending; implementation d4264e80c.
   - 1.40.0 / 2026-10-02: STAT accommodation role closeout; twenty-two reviewed, four pending; implementation 8ca4b59f6.
   - 1.39.0 / 2026-10-02: Assistance role closeout; twenty-one reviewed, five pending; implementation 261525888.
   - 1.38.0 / 2026-10-02: Registration three-pipeline role closeout; twenty reviewed, six pending; implementation 39b829983.
@@ -291,3 +292,9 @@ Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee
 實作commit `8ca4b59f62d8e68acf56a681ea5e20797f2b0edd`：contract0.3.0，年度與跨profile原period業務pre-scan移Apply第一private方法，Validate保結構及profile metadata；structural-clean保原periodissues，混錯Validate-first明載。Rules保CurrentCulture/NumberStyles/fallback0/negative，Shape才round4/signeddecimal10,4容量、Prepare纯projection，adapter widekey−1 checked/nonnegative/allDataTable beforeBulk。原CITY查无空值／readonlyquery／TOP1noORDER/noCountyACTIVE／profileorder/campusduplicate/單plantransaction保持，無新Seedengine或publichelper。36compiled27Assertred9controls→必要build/freshRoslyn3compile0err/學生26/182/會計11/77→獨立architecture/toolPASS→CLI1380/Python157/build0w0e→校8/9同329源17lexical/wholeJSON329/before-after各2輪658全21schema/allfields/8sums/43buckets/SEQ658→8actualnegative完整3hash／全school150/master1/combo27CITY22restore/CHECK0→独立finalPASS。NumericoracleP2 actual.NET18tokens與6adversarial關閉，固定來源Invariant/en-USscope明載、runtime en/fr保持。FormalCITYNOT_RUN、Linux完整legacy沿COE未跑。
 
 [本批證據](stage-role-audit-2026-10-01/accommodation/)；本輪22 pipeline PASS、4 PENDING：境外生、STUDB退學／在學生／休學。下一境外生多profile逐SOP。正式CITY／HEIPSQL與助學HEDB真實來源仍待補；四排除／兩取代決策不變。
+
+## 2026-10-02 境外生角色驗收
+
+實作commit `d4264e80c3da12b6a23599b9d9974503a5fbaf7b`：contract0.5.0，public businessparser收Apply private、原兩sourcecaller HeaderMapBuilder保internal immutable grammar；六required positions在Validate，Reader原padding保留。Rules只source原grain／signedcounts/rawpercent/rawgrade，Shape15/8/10、optional省列、G/DataType與round2/容量，Prepare技術projection；原readonlymaster query去新增ORDER復原legacyTOP1/noORDER，adapter wide−1checked/noMAXrepair。不擴Seed／ports／DTOcopy／编排入口。64compiled46Assertred18controls→freshRoslyn3compile0err／26/182student／11/77accounting→獨立architecture/toolPASS→CLI1447／Python162／fullbuild0w0e→全45378source/488766wholeJSON/before-after各兩輪977532全25schema/allfields／113COUNT+PERCENT分組／SEQ977532→8actualnegative完整三hash／school150/master1restore/CHECK0→獨立finalPASS。三normalizedsheet的lexical-identicalbundle為明示驗收fixture，原ReadAll承接；production單profilerequest仍独立transaction，沒有捏造三命令atomic。現raw與歷史rawwholeSHA不同但三完整source矩陣直接EXACT，原hash雙版本保留。Oracle限pin來源tokenprofile，formalrefs NOT_RUN/Linuxlegacy沿COE。
+
+[本批證據](stage-role-audit-2026-10-01/foreign/)；本輪23pipeline PASS、3PENDING：STUDB退學／在學生／休學；逐項SOP下一退學。正式CITY／HEIPSQL與助學HEDB來源仍待補，四排除／兩取代不變。

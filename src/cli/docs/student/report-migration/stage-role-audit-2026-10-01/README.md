@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。四近期slice仍需完整review（助學與住宿已完成本輪）。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。三近期STUDB slice仍需完整review（助學、住宿與境外生已完成本輪）。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -53,3 +53,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [助學](assistance/)：原privateparser／readonlyquery／Shape男女已符合，period移Rules與checked序號修正；19compiled13Assertred6controls、freshRoslyn0errors、CLI1343/Python151/build0、兩輪1212全16欄／7actualnegative及formalreviewPASS。commit261525888；21完成、5待審，下一住宿。正式ref與HEDBdeferred不變。
 
 [住宿](accommodation/)：年度/跨profile期間移Rules、percent表示/容量收Shape、Prepare純projection及checked序號；36compiled27Assertred9controls、freshRoslyn0err、CLI1380/Python157/build0、兩輪658全21欄/8actualnegative/獨立finalPASS。commit8ca4b59f6；22完成、4待審，下一境外生。正式CITY／HEIP及助學HEDBdeferred不變。
+
+[境外生](foreign/)：private Rules原grain、Shape15/8/10及target映射/round2/caps、Prepare技術、原TOP1noORDER／checked序號；64compiled46Assertred18controls、freshRoslyn0err、CLI1447/Python162/build0、wholeJSON488766／兩輪977532全25欄／8actualnegative／獨立finalPASS。commitd4264e80c；23完成、3待審，下一STUDB退學。fixture三profile包裝非runtime擴充，formalreferences保持NOT_RUN。
