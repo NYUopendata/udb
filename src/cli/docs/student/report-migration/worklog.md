@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.30.0
+- Version: 1.31.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -880,3 +880,7 @@ artifact身份／lexical oracle修正commit `54c186f7118e58114a549cf0414948ddd3e
 contract1.2.2：Rules sourcegrain＋typed男女pairs、Shape2／6target、stageprivateparser、readonlyperiodQueryDTO且SQLexact；原先Normal後Graduate主鍵0撞錯已真實red，Commit沿SEQ_RPT keychecked−1修復，JSONlocalindex不變。DataModel STATUS/COUNT nullable與21schema一致，上游numeric不變。正式role5red、SEQ5red、schema2red後fill，每次freshRoslyn0err26/182／reviewPASS，再fullCLI756／Python84／build0error。149來源衍生reference覆盖147／148source校；真實9642→19284及8606→51636、independent完整source/JSONbeforeafter；DB两輪141840、21欄/6+2numeric桶／continuouskeysSEQ、实际failedBulkjointrollback与duplicateperiodfailstop无writePASS。正式reference／HEDBdeferred不升格。其他25pipeline本輪role/helper仍待核，勿以本批或舊CLI_DONE聲稱全體架構已完成。[packet](stage-role-audit-2026-10-01/stat-student/)／[auditboard](stage-role-audit-2026-10-01/audit-board.md)。
 
 StatStudent role／correctness完整SOP commit：`e0e051437a3435e9383ea4b5368e031dd3e578a1`；第二人finalreview PASS，下一Retention。
+
+## 2026-10-01 學16就學穩定率角色與實作修正
+
+contract0.3.0／QA先review、formal14red＋controls後fill；Rules accepted school＋typedmetrics，Shape擁有五system codes／STUDB targets，report-only parser private，period readonly QueryService exactSQL，Prepare technicalonly。修正重複匯入RPT_SEQ碰非identityPK（同transaction SEQ_RPT allocatedcheckedkey−1）與超Int32 count漏UnexpectedImportError。FreshRoslyn26/182 semantic0errors／architecturegate獨立PASS才fullCLI786／Python84／build0。真實147×18rawtokens保持、same before/after完整JSONexact301；149fixture覆盖147source，two-runDB602／17欄／5numeric桶／SEQcontinuous、actualBulkjointrollback、duplicateperiodfailstop零writePASS。formalreferenceNOT_RUN。Finalcloseout review PASS，scope外與historicalCLI_DONE不升格全體架構PASS。[packet](stage-role-audit-2026-10-01/retention/)；其餘24pipeline仍依SOP，下一STAT休學／退學family。

@@ -1,8 +1,8 @@
 # Narrative: student-stat-student-retention-rate-statistics
 
-Version: 0.2.0
+Version: 0.3.0
 Status: implemented
-Date: 2026-06-05
+Date: 2026-10-01
 
 ## Version 0.2.0
 
@@ -184,3 +184,19 @@ The earlier `UniversityLookupUnavailable / Login failed for user 'sa'` failure w
 ## 2026-10-01 Stage effect amendment 0.2.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 0.3.0
+
+本輪預期分工：Rules 每所已辨識來源學校保留一筆，內含按來源五學制順序的 typed 業務數值；空率不解析相應人數、unknown school 在 required cells／校碼處理後略過。Shape 負責五種學制的 DNS／LEVEL／SYSTEM_ID 與 STUDB 目標列投影，保留 source-major、零值與二位 AwayFromZero 百分比。Prepare 只配置 audit／JSON placeholder，Commit 沿既有單一 port。Apply 與 Shape input trace 改為接受學校粒度；最終完整 ordered writeplan 不變。
+
+Report-only public ValueParser 沒有其他 production 使用者，既有 stage private 能完整承接，不需擴充公共入口。HeaderMapBuilder 有 ReadSource 格式辨識及 Validate 欄位契約兩個使用者；共用單一 alias 規則有必要，不含 numeric、lookup 或 target projection，保留並審查。SeedStageExecution 為既有 Seed error／trace bridge，不自行編排。
+
+Period SQL 移至 Queries QueryService，先 materialize readonly DTO 再由 resolver 處理 notfound／unavailable；YEAR／SEMESTER、QuerySingleOrDefault、重複列失敗及 trim 不變。
+
+真實第二次匯入在 RPT_SEQ 非 identity PK 撞值，不能以 legacy 每批從零當正確行為。SQL adapter 使用同 transaction 已配置的 SEQ_RPT key，checked Int32 減一；零或 conversion overflow 在 Bulk 前失敗。既有 sequence 必須涵蓋 target 存量，這不是自動修復正式 DB 的 MAX engine。JSON 仍用 batch-local index。Counts 必須為 0..Int32.MaxValue，超界報 InvalidCount，防 decimal.ToInt32 overflow 漏出數值驗證。17 欄 DDL／DataModel／DataTable皆 nonnull，無 schema 變更。
+
+本輪真實來源 SHA 與早期來源不同：使用目前可取得的唯讀原檔及現有 mapping 重新證明 147 rows／18 cells 不變，不沿用早期 SHA 宣稱原檔相同。正式 reference 尚未提供，接受來源衍生 fixture，不能升格正式碼驗收。
+
+### 0.3.0 驗收
+
+147來源／18cells raw OpenXML tokens exact；same before/after CLI input SHA f8dcf38c6924c07be1526264d63512a18a2b8eaa89bd30b11463c71e71f4bdb5，重新normalizedbinary896862704a3296e949f110b0cca7c094f8616dae8622d9389f64b25d0b48226a，兩者完整tokens同源。149校fixture涵蓋147學校，8校allratesblank保留業務學校而無target；5桶127/92/5/35/42及所有17欄DB parity。兩次301→602，RPT_SEQ0..601／SEQ602、真實Bulk CHECK failure後共同rollback、duplicateperiod147issues零write。786CLI／84Python／build0，formalreferenceNOT_RUN。詳packet，不沿用歷史sourceSHA。

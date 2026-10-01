@@ -1,0 +1,153 @@
+{
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "diagnostics": [],
+  "rawGraphSha256": "4dcdb7309f2b26fcccf4af6ee5ddd19bda759207672ec4fdc1d422324ffebe7d",
+  "pipeline": {
+    "pipeline": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsSeedPipeline",
+    "roles": {
+      "ReadSource": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsReadSourceStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsImportRequest",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsSourceWorkbook",
+        "boundary": "Effect",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 13,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsImportException",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsSourceWorkbook",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidationIssue",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsWorksheetRow",
+          "System.Collections.Generic.Dictionary<TKey, TValue>"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": [
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsHeaderMapBuilder"
+        ]
+      },
+      "Validate": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsValidateStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsSourceWorkbook",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidatedSourceWorkbook",
+        "boundary": "Pure",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 36,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsImportException",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidatedSourceWorkbook",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidationIssue",
+          "System.Collections.Generic.Dictionary<TKey, TValue>",
+          "System.Collections.Generic.List<T>"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": [
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsHeaderMapBuilder"
+        ]
+      },
+      "ApplyBusinessRules": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsApplyBusinessRulesStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidatedSourceWorkbook",
+        "output": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsBusinessRulesResult",
+        "boundary": "Effect",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 77,
+        "constructedTypes": [
+          "IP.Report.Domain.Shared.UniversityCode",
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsBusinessRulesResult",
+          "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsImportException",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsRawRow",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsRuledRow",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsValidationIssue",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionSystemMetrics",
+          "System.Collections.Generic.List<T>"
+        ],
+        "queryCalls": [
+          {
+            "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+            "file": null,
+            "line": null
+          },
+          {
+            "symbol": "M:IPWeb.AccountingImport.Cli.Student.IStatStudentRetentionRateStatisticsPeriodKeyResolver.Resolve(System.String,System.String,System.Int32)",
+            "file": null,
+            "line": null
+          }
+        ],
+        "parserCalls": [],
+        "publicBusinessHelpers": []
+      },
+      "ShapeTarget": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsShapeTargetStage",
+        "input": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsBusinessRulesResult",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsBatch",
+        "boundary": "Pure",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 342,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsBatch",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsRow",
+          "System.Collections.Generic.List<T>",
+          "System.InvalidOperationException"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": []
+      },
+      "PrepareWrite": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsPrepareWriteStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsBatch",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsWritePlan",
+        "boundary": "Pure",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 384,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsWritePlan",
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsWritePlanRow"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": []
+      },
+      "Commit": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsCommitStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsWritePlan",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsCommitResult",
+        "boundary": "Effect",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 436,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsCommitResult"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": []
+      },
+      "ProjectResult": {
+        "stage": "IPWeb.AccountingImport.Cli.Student.StatStudentRetentionRateStatisticsProjectResultStage",
+        "input": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsCommitResult",
+        "output": "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsImportOutcome",
+        "boundary": "Pure",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+        "line": 461,
+        "constructedTypes": [
+          "IPWeb.AccountingImport.Contracts.Student.StatStudentRetentionRateStatisticsImportOutcome"
+        ],
+        "queryCalls": [],
+        "parserCalls": [],
+        "publicBusinessHelpers": []
+      }
+    },
+    "facts": {
+      "queryInPureRules": false,
+      "shapeWrapsRulesRows": false,
+      "shapeCallsValueParser": false
+    },
+    "sourceSha256": "cc9883432ad033dea53358710a23cbdb5717e709a41b1c835a14ed0553e881cf"
+  },
+  "periodSqlRuntimeLiteralExactBefore": true,
+  "sourceOnlyParserRemoved": true,
+  "remainingWrapperCandidates": 14,
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

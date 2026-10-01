@@ -53,19 +53,21 @@ public sealed class StatStudentRetentionRateStatisticsTests
     [Fact]
     public void Value_parser_scales_fractional_retention_rate_to_legacy_percent_rounding()
     {
-        var value = StatStudentRetentionRateStatisticsValueParser.ParseRetentionRate(
-            "0.87555",
-            4,
-            StatStudentRetentionRateStatisticsField.RetentionRateBachelorDay);
+        var source = new StatStudentRetentionRateStatisticsSourceWorkbook("input.xlsx", "學16.學士班以下就學穩定率", CreateHeaders(),
+            [new(2, ["114", "1R04", "學校", "0.87555", "", "", "", "", "16", "", "", "", "", "14", "", "", "", ""])],
+            "importexcel_flat_headers");
+        var rules = new StatStudentRetentionRateStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubPeriodResolver())
+            .Execute(new StatStudentRetentionRateStatisticsValidateStage().Execute(source));
+        var value = Assert.Single(rules.Rows).Systems.Single().RetentionPercent;
 
         Assert.Equal(87.56m, value);
     }
 
     /// <summary>
-    /// 測試目標：ApplyBusinessRules 僅展開有 retention rate 的系統列，並保留英數學校代碼。
+    /// 測試目標：ShapeTarget 僅展開有 retention rate 的系統列，並保留英數學校代碼。
     /// </summary>
     [Fact]
-    public void Apply_business_rules_expands_only_non_blank_retention_systems_and_preserves_alphanumeric_university_id()
+    public void Shape_expands_only_non_blank_retention_systems_and_preserves_alphanumeric_university_id()
     {
         var source = new StatStudentRetentionRateStatisticsSourceWorkbook(
             "統計處學生類學16.normalized.xlsx",
@@ -101,9 +103,11 @@ public sealed class StatStudentRetentionRateStatisticsTests
             new StubUniversityResolver(),
             new StubPeriodResolver()).Execute(validated);
 
-        Assert.Equal(2, business.Rows.Count);
+        Assert.Single(business.Rows);
+        var target = new StatStudentRetentionRateStatisticsShapeTargetStage().Execute(business);
+        Assert.Equal(2, target.Rows.Count);
 
-        var first = business.Rows[0];
+        var first = target.Rows[0];
         Assert.Equal("STUDB", first.DataSource);
         Assert.Equal("1R04", first.UniversityId);
         Assert.Equal("UNI-1R04", first.UniversityKey);
@@ -115,7 +119,7 @@ public sealed class StatStudentRetentionRateStatisticsTests
         Assert.Equal(14, first.CurrentSophomore);
         Assert.Equal(87.56m, first.ExRetentionRate);
 
-        var second = business.Rows[1];
+        var second = target.Rows[1];
         Assert.Equal("D", second.Dns);
         Assert.Equal("2", second.Level);
         Assert.Equal("2R", second.SystemId);
@@ -324,6 +328,45 @@ public sealed class StatStudentRetentionRateStatisticsTests
         Assert.Equal("2026/06/05 12:00:00", context.BulkTables[0].Rows[0]["TRX_DATE"]);
     }
 
+    [Theory]
+    [InlineData("000000000000", typeof(InvalidOperationException))]
+    [InlineData("000080000000", typeof(OverflowException))]
+    [InlineData("000080000001", typeof(OverflowException))]
+    public void Invalid_allocated_RptSeq_is_rejected_before_bulk_and_commit(string key, Type errorType)
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentRetentionRateStatisticsPersistence(
+            new RecordingDbContextFactory(context), new FixedSysSequenceService(key));
+        var error = Record.Exception(() => persistence.Commit(CreateWritePlan(),
+            new("input.xlsx", "學16.學士班以下就學穩定率", false, "json", StatStudentRetentionRateStatisticsPersistenceTarget.Mssql)));
+        Assert.NotNull(error);
+        Assert.Equal(errorType, error.GetType());
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    [Fact]
+    public void Highest_valid_allocated_key_is_preserved_without_integer_wrap()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentRetentionRateStatisticsPersistence(
+            new RecordingDbContextFactory(context), new FixedSysSequenceService("00007FFFFFFF"));
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", "學16.學士班以下就學穩定率", false, "json", StatStudentRetentionRateStatisticsPersistenceTarget.Mssql));
+        Assert.Equal(int.MaxValue - 1, Assert.Single(context.BulkTables).Rows[0]["RPT_SEQ"]);
+    }
+
+    [Fact]
+    public void Sql_persistence_uses_allocated_sequence_for_RptSeq_across_batches()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentRetentionRateStatisticsPersistence(
+            new RecordingDbContextFactory(context), new StubSysSequenceService(100));
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", "學16.學士班以下就學穩定率", false, "json", StatStudentRetentionRateStatisticsPersistenceTarget.Mssql));
+        var row = Assert.Single(context.BulkTables).Rows[0];
+        Assert.Equal(100, row["RPT_SEQ"]);
+        Assert.Equal("000000000065", row["STUDENT_RETENTION_RATE_KEY"]);
+    }
+
     private static IReadOnlyList<string> CreateHeaders()
         =>
         [
@@ -385,10 +428,16 @@ public sealed class StatStudentRetentionRateStatisticsTests
         public string Resolve(string year, string semester, int sourceRowNumber) => $"PERIOD-{year}-{semester}";
     }
 
-    private sealed class StubSysSequenceService : ISysSequenceService
+    private sealed class FixedSysSequenceService(string key) : ISysSequenceService
     {
         public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
-            => Enumerable.Range(1, count).Select(LegacySysSequenceKey.Format).ToArray();
+            => Enumerable.Repeat(key, count).ToArray();
+    }
+
+    private sealed class StubSysSequenceService(int start = 0) : ISysSequenceService
+    {
+        public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
+            => Enumerable.Range(start + 1, count).Select(LegacySysSequenceKey.Format).ToArray();
     }
 
     private sealed class RecordingDbContextFactory(RecordingDbContext context) : IAccountingDbContextFactory

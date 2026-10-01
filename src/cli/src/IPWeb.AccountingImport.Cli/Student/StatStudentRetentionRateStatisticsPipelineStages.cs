@@ -1,3 +1,5 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -81,7 +83,7 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
 {
     public StatStudentRetentionRateStatisticsBusinessRulesResult Execute(StatStudentRetentionRateStatisticsValidatedSourceWorkbook input)
     {
-        var rows = new List<StatStudentRetentionRateStatisticsRow>();
+        var rows = new List<StatStudentRetentionRateStatisticsRuledRow>();
         var issues = new List<StatStudentRetentionRateStatisticsValidationIssue>();
 
         foreach (var row in input.Source.Rows)
@@ -89,9 +91,9 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = StatStudentRetentionRateStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = StatStudentRetentionRateStatisticsValueParser.ParseSemester(null, raw.SourceRowNumber);
-                var universityId = StatStudentRetentionRateStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(null, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -99,46 +101,35 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
                 }
 
                 var periodKey = periodKeyResolver.Resolve(year, semester, raw.SourceRowNumber);
-                TryAddSystemRow(raw.RetentionRateBachelorDay, raw.ExFreshmanBachelorDay, raw.CurrentSophomoreBachelorDay, "D", "B", "4R", StatStudentRetentionRateStatisticsField.RetentionRateBachelorDay, StatStudentRetentionRateStatisticsField.ExFreshmanBachelorDay, StatStudentRetentionRateStatisticsField.CurrentSophomoreBachelorDay);
-                TryAddSystemRow(raw.RetentionRateBachelorNight, raw.ExFreshmanBachelorNight, raw.CurrentSophomoreBachelorNight, "N", "B", "4T", StatStudentRetentionRateStatisticsField.RetentionRateBachelorNight, StatStudentRetentionRateStatisticsField.ExFreshmanBachelorNight, StatStudentRetentionRateStatisticsField.CurrentSophomoreBachelorNight);
-                TryAddSystemRow(raw.RetentionRateAssociateDay, raw.ExFreshmanAssociateDay, raw.CurrentSophomoreAssociateDay, "D", "2", "2R", StatStudentRetentionRateStatisticsField.RetentionRateAssociateDay, StatStudentRetentionRateStatisticsField.ExFreshmanAssociateDay, StatStudentRetentionRateStatisticsField.CurrentSophomoreAssociateDay);
-                TryAddSystemRow(raw.RetentionRateAssociateNight, raw.ExFreshmanAssociateNight, raw.CurrentSophomoreAssociateNight, "N", "2", "2T", StatStudentRetentionRateStatisticsField.RetentionRateAssociateNight, StatStudentRetentionRateStatisticsField.ExFreshmanAssociateNight, StatStudentRetentionRateStatisticsField.CurrentSophomoreAssociateNight);
-                TryAddSystemRow(raw.RetentionRateFiveYear, raw.ExFreshmanFiveYear, raw.CurrentSophomoreFiveYear, "D", "5", "5", StatStudentRetentionRateStatisticsField.RetentionRateFiveYear, StatStudentRetentionRateStatisticsField.ExFreshmanFiveYear, StatStudentRetentionRateStatisticsField.CurrentSophomoreFiveYear);
+                var systems = new List<StatStudentRetentionSystemMetrics>();
+                TryAddSystemMetrics(raw.RetentionRateBachelorDay, raw.ExFreshmanBachelorDay, raw.CurrentSophomoreBachelorDay, StatStudentRetentionSystemKind.BachelorDay, StatStudentRetentionRateStatisticsField.RetentionRateBachelorDay, StatStudentRetentionRateStatisticsField.ExFreshmanBachelorDay, StatStudentRetentionRateStatisticsField.CurrentSophomoreBachelorDay);
+                TryAddSystemMetrics(raw.RetentionRateBachelorNight, raw.ExFreshmanBachelorNight, raw.CurrentSophomoreBachelorNight, StatStudentRetentionSystemKind.BachelorNight, StatStudentRetentionRateStatisticsField.RetentionRateBachelorNight, StatStudentRetentionRateStatisticsField.ExFreshmanBachelorNight, StatStudentRetentionRateStatisticsField.CurrentSophomoreBachelorNight);
+                TryAddSystemMetrics(raw.RetentionRateAssociateDay, raw.ExFreshmanAssociateDay, raw.CurrentSophomoreAssociateDay, StatStudentRetentionSystemKind.AssociateDay, StatStudentRetentionRateStatisticsField.RetentionRateAssociateDay, StatStudentRetentionRateStatisticsField.ExFreshmanAssociateDay, StatStudentRetentionRateStatisticsField.CurrentSophomoreAssociateDay);
+                TryAddSystemMetrics(raw.RetentionRateAssociateNight, raw.ExFreshmanAssociateNight, raw.CurrentSophomoreAssociateNight, StatStudentRetentionSystemKind.AssociateNight, StatStudentRetentionRateStatisticsField.RetentionRateAssociateNight, StatStudentRetentionRateStatisticsField.ExFreshmanAssociateNight, StatStudentRetentionRateStatisticsField.CurrentSophomoreAssociateNight);
+                TryAddSystemMetrics(raw.RetentionRateFiveYear, raw.ExFreshmanFiveYear, raw.CurrentSophomoreFiveYear, StatStudentRetentionSystemKind.FiveYear, StatStudentRetentionRateStatisticsField.RetentionRateFiveYear, StatStudentRetentionRateStatisticsField.ExFreshmanFiveYear, StatStudentRetentionRateStatisticsField.CurrentSophomoreFiveYear);
 
-                void TryAddSystemRow(
+                rows.Add(new StatStudentRetentionRateStatisticsRuledRow(raw.SourceRowNumber, year, semester,
+                    universityId, universityKey, periodKey, systems));
+
+                void TryAddSystemMetrics(
                     string? rawRetentionRate,
                     string? rawExFreshman,
                     string? rawCurrentSophomore,
-                    string dns,
-                    string level,
-                    string systemId,
+                    StatStudentRetentionSystemKind kind,
                     StatStudentRetentionRateStatisticsField retentionField,
                     StatStudentRetentionRateStatisticsField exFreshmanField,
                     StatStudentRetentionRateStatisticsField currentSophomoreField)
                 {
-                    if (!StatStudentRetentionRateStatisticsValueParser.HasMetric(rawRetentionRate))
+                    if (!HasMetric(rawRetentionRate))
                     {
                         return;
                     }
 
-                    var exFreshman = StatStudentRetentionRateStatisticsValueParser.ParseRequiredCount(rawExFreshman, raw.SourceRowNumber, exFreshmanField);
-                    var currentSophomore = StatStudentRetentionRateStatisticsValueParser.ParseRequiredCount(rawCurrentSophomore, raw.SourceRowNumber, currentSophomoreField);
-                    var retentionRate = StatStudentRetentionRateStatisticsValueParser.ParseRetentionRate(rawRetentionRate, raw.SourceRowNumber, retentionField);
+                    var exFreshman = ParseRequiredCount(rawExFreshman, raw.SourceRowNumber, exFreshmanField);
+                    var currentSophomore = ParseRequiredCount(rawCurrentSophomore, raw.SourceRowNumber, currentSophomoreField);
+                    var retentionRate = ParseRetentionRate(rawRetentionRate, raw.SourceRowNumber, retentionField);
 
-                    rows.Add(new StatStudentRetentionRateStatisticsRow(
-                        raw.SourceRowNumber,
-                        year,
-                        semester,
-                        StatStudentRetentionRateStatisticsValueParser.DefaultDataSource,
-                        universityId,
-                        universityKey,
-                        periodKey,
-                        dns,
-                        level,
-                        systemId,
-                        exFreshman,
-                        currentSophomore,
-                        retentionRate));
+                    systems.Add(new StatStudentRetentionSystemMetrics(kind, exFreshman, currentSophomore, retentionRate));
                 }
             }
             catch (StatStudentRetentionRateStatisticsImportException ex)
@@ -162,6 +153,132 @@ public sealed class StatStudentRetentionRateStatisticsApplyBusinessRulesStage(
 
         return new StatStudentRetentionRateStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
+
+    private const string DefaultSemester = "1";
+    private const int LegacyStoredRetentionPercentScale = 2;
+
+    private static string ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            return normalized;
+        }
+
+        throw new StatStudentRetentionRateStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, StatStudentRetentionRateStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static string ParseSemester(string? rawValue, int rowNumber)
+    {
+        var normalized = rawValue?.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return DefaultSemester;
+        }
+
+        return normalized switch
+        {
+            "上" => "1",
+            "下" => "2",
+            "1" => "1",
+            "2" => "2",
+            _ => throw new StatStudentRetentionRateStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, StatStudentRetentionRateStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StatStudentRetentionRateStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, StatStudentRetentionRateStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static bool HasMetric(string? rawValue)
+        => !string.IsNullOrWhiteSpace(NormalizeNumericText(rawValue));
+
+    private static int ParseRequiredCount(string? rawValue, int rowNumber, StatStudentRetentionRateStatisticsField field)
+    {
+        var normalized = NormalizeNumericText(rawValue);
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StatStudentRetentionRateStatisticsImportException(
+            [
+                new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        if (decimal.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out var decimalValue) &&
+            decimalValue >= 0 &&
+            decimalValue <= int.MaxValue &&
+            decimal.Truncate(decimalValue) == decimalValue)
+        {
+            return decimal.ToInt32(decimalValue);
+        }
+
+        throw new StatStudentRetentionRateStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static decimal ParseRetentionRate(string? rawValue, int rowNumber, StatStudentRetentionRateStatisticsField field)
+    {
+        var normalized = NormalizeNumericText(rawValue);
+        if (!decimal.TryParse(
+                normalized,
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture,
+                out var value) ||
+            value < 0)
+        {
+            throw new StatStudentRetentionRateStatisticsImportException(
+            [
+                new("InvalidPercent", $"Invalid retention rate '{rawValue}'.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        var scaled = rawValue is not null && rawValue.Contains('%', StringComparison.Ordinal)
+            ? value
+            : value <= 1m
+                ? value * 100m
+                : value;
+
+        return Math.Round(scaled, LegacyStoredRetentionPercentScale, MidpointRounding.AwayFromZero);
+    }
+
+    private static string NormalizeNumericText(string? rawValue)
+        => rawValue?
+               .Replace(",", string.Empty, StringComparison.Ordinal)
+               .Replace("%", string.Empty, StringComparison.Ordinal)
+               .Trim()
+            ?? string.Empty;
 
     private static StatStudentRetentionRateStatisticsRawRow ReadRawRow(
         StatStudentRetentionRateStatisticsWorksheetRow row,
@@ -228,7 +345,28 @@ public sealed class StatStudentRetentionRateStatisticsShapeTargetStage(
     : IShapeTargetStage<StatStudentRetentionRateStatisticsBusinessRulesResult, StatStudentRetentionRateStatisticsBatch>
 {
     public StatStudentRetentionRateStatisticsBatch Execute(StatStudentRetentionRateStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<StatStudentRetentionRateStatisticsRow>();
+        foreach (var source in input.Rows)
+        {
+            foreach (var metrics in source.Systems)
+            {
+                var (dns, level, systemId) = metrics.Kind switch
+                {
+                    StatStudentRetentionSystemKind.BachelorDay => ("D", "B", "4R"),
+                    StatStudentRetentionSystemKind.BachelorNight => ("N", "B", "4T"),
+                    StatStudentRetentionSystemKind.AssociateDay => ("D", "2", "2R"),
+                    StatStudentRetentionSystemKind.AssociateNight => ("N", "2", "2T"),
+                    StatStudentRetentionSystemKind.FiveYear => ("D", "5", "5"),
+                    _ => throw new InvalidOperationException("Unsupported retention system kind."),
+                };
+                rows.Add(new StatStudentRetentionRateStatisticsRow(source.SourceRowNumber, source.Year, source.Semester,
+                    "STUDB", source.UniversityId, source.UniversityKey, source.PeriodKey,
+                    dns, level, systemId, metrics.ExFreshman, metrics.CurrentSophomore, metrics.RetentionPercent));
+            }
+        }
+        return new(rows, input.UniversityResolutionMode);
+    }
 
     ErrorCollection<StatStudentRetentionRateStatisticsBatch> IStage<StatStudentRetentionRateStatisticsBusinessRulesResult, ErrorCollection<StatStudentRetentionRateStatisticsBatch>>.Execute(StatStudentRetentionRateStatisticsBusinessRulesResult input)
         => StatStudentRetentionRateStatisticsSeedStageExecution.Execute(
@@ -355,7 +493,7 @@ public sealed class StatStudentRetentionRateStatisticsProjectResultStage(
 }
 
 public sealed record StatStudentRetentionRateStatisticsBusinessRulesResult(
-    IReadOnlyList<StatStudentRetentionRateStatisticsRow> Rows,
+    IReadOnlyList<StatStudentRetentionRateStatisticsRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record StatStudentRetentionRateStatisticsPrepareWriteInput(

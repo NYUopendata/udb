@@ -17,8 +17,15 @@ public sealed class SqlStatStudentRetentionRateStatisticsPersistence(
         using var context = contextFactory.Create();
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
-        var rows = writePlan.Rows.Select((row, index) => new StatStudentRetentionRateStatisticsDataModel(
-            RPT_SEQ: row.RptSeq,
+        var rows = writePlan.Rows.Select((row, index) =>
+        {
+            var rptSeq = checked((int)Convert.ToInt64(keys[index], 16) - 1);
+            if (rptSeq < 0)
+            {
+                throw new InvalidOperationException("Allocated sequence must produce a nonnegative RPT_SEQ.");
+            }
+            return new StatStudentRetentionRateStatisticsDataModel(
+            RPT_SEQ: rptSeq,
             STUDENT_RETENTION_RATE_KEY: keys[index],
             STUDENT_RETENTION_RATE_SERIAL_KEY: row.StudentRetentionRateSerialKey,
             RPT_MST_KEY: row.RptMstKey,
@@ -34,7 +41,8 @@ public sealed class SqlStatStudentRetentionRateStatisticsPersistence(
             ACTIVE: row.Active,
             TRX_DATE: trxDate,
             TRX_USER_KEY: row.TransactionUserKey,
-            TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey));
+            TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey);
+        });
 
         context.BulkInsert(StatStudentRetentionRateStatisticsDataTable.Create(rows));
         context.Commit();

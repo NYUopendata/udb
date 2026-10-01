@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.89.0
+- Version: 1.90.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1194,3 +1194,7 @@ Change type: initial contract baseline.
 2026-10-01：Normal／Graduate共用Seed，Apply sourcegrain，Shape2/6targetrows，private parsing與QueryService periodDTO；資料政策／DDL不變，trace中間粒度正確化。
 
 StatStudent1.2.2：補同表連續RPT_SEQ correctness fix及STATUS/COUNT persistence model nullable alignment，JSON/sourcebusiness值政策保持。
+
+## 2026-10-01 學16角色重審 0.3.0
+
+Rules source-school typed metrics；Shape owns5system targets；stageprivate parser，QueryService readonly period DTO exact SQL；修正重複匯入RPT_SEQ碰PK與count超界驗證，schema17欄不變。Contract及QA須先review後red及fill。

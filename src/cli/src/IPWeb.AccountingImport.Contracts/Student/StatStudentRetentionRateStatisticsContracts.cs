@@ -57,6 +57,33 @@ public sealed record StatStudentRetentionRateStatisticsRawRow(
     string? CurrentSophomoreAssociateNight,
     string? CurrentSophomoreFiveYear);
 
+[DataContract("student.stat_student_retention_rate_statistics.system_kind")]
+public enum StatStudentRetentionSystemKind
+{
+    BachelorDay,
+    BachelorNight,
+    AssociateDay,
+    AssociateNight,
+    FiveYear,
+}
+
+[DataContract("student.stat_student_retention_rate_statistics.system_metrics")]
+public sealed record StatStudentRetentionSystemMetrics(
+    StatStudentRetentionSystemKind Kind,
+    int ExFreshman,
+    int CurrentSophomore,
+    decimal RetentionPercent);
+
+[DataContract("student.stat_student_retention_rate_statistics.ruled_row")]
+public sealed record StatStudentRetentionRateStatisticsRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string Semester,
+    string UniversityId,
+    string UniversityKey,
+    string PeriodKey,
+    IReadOnlyList<StatStudentRetentionSystemMetrics> Systems);
+
 [DataContract("student.stat_student_retention_rate_statistics.normalized_row")]
 public sealed record StatStudentRetentionRateStatisticsRow(
     int SourceRowNumber,

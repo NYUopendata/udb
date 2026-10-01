@@ -1,0 +1,49 @@
+{
+  "rawSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "rawPath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceRows": 147,
+  "columns": 18,
+  "rawNormalizedAllOpenXmlTokensExact": true,
+  "dataChecksum": "a4e465ae91b95f985c4ca69fe27283ee5d4430aa58e940bfb85c26b76717c51c",
+  "beforeJSON301": true,
+  "beforeFirstMssql301": true,
+  "beforeSecondMssqlPKFailure": {
+    "success": false,
+    "tableName": "STAT_STUDENT_RETENTION_RATE_STATISTICS",
+    "sourceRowCount": 147,
+    "preparedRowCount": 0,
+    "stageTraces": [
+      {
+        "stage": "ReadSource",
+        "inputCount": 1,
+        "outputCount": 147
+      },
+      {
+        "stage": "Validate",
+        "inputCount": 147,
+        "outputCount": 147
+      },
+      {
+        "stage": "ApplyBusinessRules",
+        "inputCount": 147,
+        "outputCount": 301
+      },
+      {
+        "stage": "ShapeTarget",
+        "inputCount": 301,
+        "outputCount": 301
+      },
+      {
+        "stage": "PrepareWrite",
+        "inputCount": 301,
+        "outputCount": 301
+      }
+    ],
+    "issues": [
+      {
+        "code": "UnexpectedImportError",
+        "message": "Violation of PRIMARY KEY constraint 'PK_STAT_STUDENT_RETENTION_RATE_STATISTICS'. Cannot insert duplicate key in object 'dbo.STAT_STUDENT_RETENTION_RATE_STATISTICS'. The duplicate key value is (0).\nThe statement has been terminated."
+      }
+    ]
+  }
+}

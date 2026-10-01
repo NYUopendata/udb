@@ -1,0 +1,87 @@
+{
+  "sourceRows": 147,
+  "sourceColumns": 18,
+  "rawNormalizedTokensExact": true,
+  "rawSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "dataChecksum": "a4e465ae91b95f985c4ca69fe27283ee5d4430aa58e940bfb85c26b76717c51c",
+  "normalizedSha256": "896862704a3296e949f110b0cca7c094f8616dae8622d9389f64b25d0b48226a",
+  "beforeAfterActualInputSha256": "f8dcf38c6924c07be1526264d63512a18a2b8eaa89bd30b11463c71e71f4bdb5",
+  "actualInputAndFreshNormalizationAllCellsExact": true,
+  "referenceSchoolCount": 149,
+  "sourceSchoolCoverage": 147,
+  "missingSchoolIds": [],
+  "blankSystemSchools": 8,
+  "orderedSourceJsonAllFieldsExact": true,
+  "beforeAfterWholeWritePlanExact": true,
+  "targetRows": 301,
+  "numericBuckets": {
+    "4R": {
+      "rows": 127,
+      "exFreshman": 149198,
+      "currentSophomore": 135340,
+      "rateSum": "11113.68"
+    },
+    "4T": {
+      "rows": 92,
+      "exFreshman": 32608,
+      "currentSophomore": 25135,
+      "rateSum": "7077.56"
+    },
+    "5": {
+      "rows": 42,
+      "exFreshman": 13764,
+      "currentSophomore": 12665,
+      "rateSum": "3843.43"
+    },
+    "2R": {
+      "rows": 5,
+      "exFreshman": 214,
+      "currentSophomore": 185,
+      "rateSum": "438.65"
+    },
+    "2T": {
+      "rows": 35,
+      "exFreshman": 2857,
+      "currentSophomore": 2228,
+      "rateSum": "2744.41"
+    }
+  },
+  "formalReferenceAcceptance": "NOT_RUN",
+  "database": "IPWEB_RETENTION_ROLES_20261001",
+  "databaseRows": 602,
+  "databaseAll17ColumnsExact": true,
+  "continuousRptSeq": true,
+  "continuousKeys": true,
+  "sequenceValue": 602,
+  "actualBulkRollback": {
+    "before": "602 602 601",
+    "after": "602 602 601",
+    "targetAndSeqRollback": true,
+    "actualSqlBulkFailure": true,
+    "errorCode": "UnexpectedImportError"
+  },
+  "duplicatePeriodFailStop": {
+    "success": false,
+    "issueCount": 147,
+    "firstIssue": {
+      "code": "PeriodLookupUnavailable",
+      "message": "Sequence contains more than one element",
+      "sourceRowNumber": 2,
+      "field": "Semester"
+    }
+  },
+  "duplicatePeriodTargetAndSeqUnchanged": true,
+  "schemaAll17ColumnsMatch": true,
+  "validation": {
+    "cliTests": 786,
+    "unit": 506,
+    "integration": 46,
+    "functional": 188,
+    "architecture": 37,
+    "analyzer": 9,
+    "python": 84,
+    "buildErrors": 0,
+    "legacyFullNet48": "NOT_RUN_LINUX_USER_APPROVED_SCOPE",
+    "remoteCI": "NOT_RUN"
+  }
+}

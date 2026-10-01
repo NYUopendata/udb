@@ -20,7 +20,7 @@
 | StatDepartmentRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatDropOutStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatForeignStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StatStudentRetentionRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StatStudentRetentionRateStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | source147→301／DB602／17欄／rollback；下一STAT休退學 |
 | StatStudentStatistics | PASS | PASS：contract1.2.2，Shape2／6／privateparser／QueryDTO／PK及schema修正 | 完整SOP與finalreview PASS；commit e0e051437 |
 | StatSuspendStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatSystemRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |

@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_stat_student_retention_rate_statistics_import
 metadata:
   created_date: "2026-06-05"
-  version: "0.2.1"
+  version: "0.3.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstat_student_retention_rate_statisticsimport
   changelog:
+    - version: "0.3.0"
+      date: "2026-10-01"
+      category: role_and_persistence_correction
+      change_set: source_grain_shape_query_boundary_and_repeat_import_sequence
+      binding_ref: narratives/student-stat-student-retention-rate-statistics.md#version-030
     - version: "0.2.0"
       date: "2026-06-05"
       category: acceptance_closeout
@@ -250,7 +255,7 @@ persistence:
       sequence_id: SEQ_RPT
       format: uppercase_hex_12
     RPT_SEQ:
-      source: write_plan_zero_based_placeholder_or_database_identity_if_mssql_acceptance_is_enabled
+      source: json_batch_local_placeholder_or_checked_allocated_SEQ_RPT_key_minus_one
       verification_status: production_equivalent_acceptance_db_parity_verified
   fixed_values:
     STUDENT_RETENTION_RATE_SERIAL_KEY: 1
@@ -288,9 +293,9 @@ acceptance_db:
       verification_query_or_assertion: shared bootstrap period seed `114/1 -> PERIOD-114-1`
 quality:
   automated_coverage:
-    unit_tests: 8
+    unit_tests: 37
     integration_tests: 2
-    functional_tests: 5
+    functional_tests: 6
     python_normalization_tests: 1
   validation_state:
     cli_solution_build: passed
@@ -304,3 +309,46 @@ architecture_conformance:
   review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
   value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+
+role_amendment:
+  authority: shared_workbook_migration_sop_and_student_stage_role_conformance
+  ruled_grain: one_accepted_source_school_with_zero_to_five_typed_system_metrics
+  ApplyBusinessRules: required_cells_then_year_school_period_lookup_then_present_metric_counts_and_percent
+  ShapeTarget: source_major_system_order_with_dns_level_system_id_and_STUDB_projection
+  PrepareWrite: audit_defaults_and_json_local_placeholders_only
+  Commit: existing_persistence_port_and_single_transaction
+  trace_change: Apply_output_and_Shape_input_count_accepted_schools_including_all_blank_metrics
+  helper_disposition: report_only_numeric_parser_becomes_stage_private_header_recognition_remains_shared
+  period_query: readonly_DTO_QueryService_exact_YEAR_SEMESTER_QuerySingleOrDefault_no_added_filter_or_sort
+  count_range: zero_to_Int32_max_out_of_range_is_InvalidCount
+  persistence_correction:
+    reason: nonidentity_RPT_SEQ_PK_collides_on_second_import_when_batch_local_index_is_persisted
+    strategy: existing_transaction_SEQ_RPT_allocated_key_checked_Int32_minus_one
+    precondition: sequence_current_value_covers_existing_target_keys
+    rejected_keys: zero_negative_or_checked_Int32_conversion_overflow_before_Bulk
+    unchanged: JSON_order_all_fields_percent_scale_defaults_and_schema
+    acceptance: two_full_replays_all_17_columns_continuous_keys_and_actual_failed_Bulk_joint_rollback
+
+current_role_reaudit_source:
+  raw_path: "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx"
+  raw_sha256: 6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17
+  normalized_sha256: 896862704a3296e949f110b0cca7c094f8616dae8622d9389f64b25d0b48226a
+  data_checksum: a4e465ae91b95f985c4ca69fe27283ee5d4430aa58e940bfb85c26b76717c51c
+  profile: studb_student_retention_rate_grouped_header_block
+  historical_provenance: source.provenance_is_prior_snapshot_not_current_raw
+  reference_tier: user_authorized_source_derived_fixture
+  reference_source: union_149_schools_from_actual_workbooks_and_existing_bootstrap_input
+  formal_reference_acceptance: NOT_RUN
+
+role_reaudit_acceptance:
+  evidence_ref: ../student/report-migration/stage-role-audit-2026-10-01/retention/acceptance-facts.json
+  source_rows: 147
+  target_rows_per_run: 301
+  two_run_database_rows: 602
+  all_columns: 17
+  ordered_json_full_plan_before_after: exact
+  numeric_buckets: five_systems
+  failed_bulk_target_and_sequence_rollback: passed
+  duplicate_period_fail_stop_no_write: passed
+  source_reference_school_coverage: complete_147_of_147
+  formal_reference_acceptance: NOT_RUN

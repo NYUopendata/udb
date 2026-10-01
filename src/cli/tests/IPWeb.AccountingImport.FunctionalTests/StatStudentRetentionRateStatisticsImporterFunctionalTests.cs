@@ -44,6 +44,11 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        var apply = Assert.Single(outcome.StageTraces, trace => trace.Stage == "ApplyBusinessRules");
+        var shape = Assert.Single(outcome.StageTraces, trace => trace.Stage == "ShapeTarget");
+        Assert.Equal(1, apply.OutputCount);
+        Assert.Equal(1, shape.InputCount);
+        Assert.Equal(2, shape.OutputCount);
         Assert.NotNull(persistence.LastWritePlan);
         Assert.Equal(2, persistence.LastWritePlan.Rows.Count);
 
@@ -96,6 +101,29 @@ public sealed class StatStudentRetentionRateStatisticsImporterFunctionalTests
                                                 issue.Field == StatStudentRetentionRateStatisticsField.UniversityId.ToString());
         Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
+    }
+
+    [Fact]
+    public void Late_row_count_overflow_stops_before_any_write()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook("學基庫學16-late-overflow.xlsx", "學16.學士班以下就學穩定率",
+        [
+            CreateHeaders(),
+            ["114", "0001", "學校", "0.5", "", "", "", "", "10", "", "", "", "", "5", "", "", "", ""],
+            ["114", "0001", "學校", "0.5", "", "", "", "", "2147483648.0", "", "", "", "", "1", "", "", "", ""],
+        ]);
+        var persistence = new RecordingPersistence();
+        var result = StatStudentRetentionRateStatisticsImporter.CreateDefault(persistence,
+            new ResolvedUniversityKeyResolver(new Dictionary<string,string> { ["0001"] = "UNI-0001" }),
+            new ResolvedPeriodKeyResolver("PERIOD-114-1")).Import(new(path, "學16.學士班以下就學穩定率", true, "json",
+                StatStudentRetentionRateStatisticsPersistenceTarget.Json, "output.json"));
+        Assert.False(result.Success);
+        var issue = Assert.Single(result.Issues);
+        Assert.Equal("InvalidCount", issue.Code);
+        Assert.Equal(3, issue.SourceRowNumber);
+        Assert.Equal("ExFreshmanBachelorDay", issue.Field);
+        Assert.DoesNotContain(result.StageTraces, trace => trace.Stage == "PrepareWrite" || trace.Stage == "Commit");
+        Assert.Null(persistence.LastWritePlan);
     }
 
     private static string[] CreateHeaders()
