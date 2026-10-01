@@ -1,0 +1,13 @@
+# StatStudent兩mode職責／correctness獨立closeout
+
+只審本批：StatStudent Normal/Graduate共用pipeline，contract1.2.2；Apply sourcegrain＋typed pairs、Shape2/6 target；report-only parser private；Periodquery移QueryService readonlyDTO、SQLexact。Commit RPT_SEQ由既有配號checkedkey−1修PK，每批JSONindex保持。persistence model STATUS/COUNT nullable。沒有新engine／sharedallocator／APIflags，會計及其他runtime未改。schema-probe加genericexistingtypes只readonly驗證工具，原flags保持。
+
+Exactselective stage請git diff --cached --name-only；temp/raw/normalized/config/secrets未stage。包版YAML/narrative/CHANGELOG、SOP1.19共通guard、auditboard/worklog/handoff同步，其他25pipeline本輪role/helpers仍PENDING。
+
+先contract/QA review→roles5red+2controls，SEQ5validassertionred、schema2reflectionred→fill各次freshRoslyn／架構gatePASS→fullCLI756=477unit+46integration+187functional+37arch+9analyzer、Python84／build0err。rawgraph /tmp/student-stat-role-schema-raw.json（26/1820err）、facts audit/stat-student/architecture-facts.json；QuerySQLexact、Shape無parse/query、Apply無targetconstruct。
+
+Before兩sourcefullJSON已在fill前完成，149schoolreference完整coverage147normal/148graduate；Normalization兩artifact為真實raw114來源，不改workbook／config。beforeDBNormal19284成功→GraduatePK0失敗，target/SEQ19284。after完整orderedJSON beforeexact＋獨立normalizedsource oracle：9642→19284、8606→51636，zero/6+2numeric桶全部欄位；Class省略僅遵既有WhenWritingNull，DB仍逐欄null。MSSQLNormal→Graduate→Normal→Graduate141840全21columnvalues/type/length/nullability/order、keys/SEQ連續；actualBulk CHECK失敗rows/SEQ共同rollback，實際duplicateperiod8606failstop無write。formalreference真實性不升格；TierA normalizedworkbook→DB actualsnapshot keys。
+
+過程失敗／修復明載review-process：sourcefixture漏校補149後重跑before；paramsfixturecompile不是red；oracleClassJSON省略修正；duplicateperiodINSERT缺必填只fixture失敗，後重跑actualcontrol；SQLCMD缺DB_NAME本輪空錯庫已create_date/0rows確認清理，正式庫使用-v並DB_NAME()/initialcount/SEQ驗證。沒有改runtime來掩蓋fixture錯誤。
+
+Logs/tmp/student-stat-role-*；oraclefacts已pin到packet；repoSQL/secretchecks與diffcheck、Linuxrootnet48限制沿既有SOP/COEprocess-only豁免，不宣稱rootlegacy/remoteCI。請獨立核scope、contract/review順序、實際角色分工、source全部orderedfields/數值/keys/schema、唯一DBRPTSEQ行為偏差和剩餘板，不修改runtime；寫finalPASS/FAIL及findings。

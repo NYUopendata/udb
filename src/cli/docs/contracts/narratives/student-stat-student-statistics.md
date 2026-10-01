@@ -76,3 +76,19 @@ Minimum tests cover the Python normalization of the raw STAT P3 header block, ra
 ## 2026-10-01 Stage effect amendment 1.1.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## 2026-10-01 職責修正 1.2.0
+
+現有Apply先造2／6個targetgenderrows，Shape只wrapper，違反source/business/target三結構分離。現有七階段泛型即可承接：Apply保留每來源系所一個typed ruled row與1／3組男女數值，負責numeric、lookup與verification；Shape將男女／status與STAT、grade0、county-投影成2／6targetrows，保留zero／原order。Prepare/Commit/DDL不改。Trace唯一變更為Apply output及Shape input回accepted sourcegrain，其它計數及finalwriteplan完全相同。
+
+report-only parser沒有跨slice必要性，收斂為Apply內private方法；targetconstants由Shape擁有，不新增helper／engine。Period resolver改依queryservice interface，materialized readonly DTO後處理lookup errors，原SQL/predicate/duplicate failure不變。新增queryport/DTO是落實既有SOP QueryService邊界，沒有擴充編排。
+
+先validred sourcegrain、parser入口、queryinterface guard；directShape測source2／6輸出及lookup-free、zero/order。freshRoslyn先review再fullgreen；真實兩profiles完整JSON beforeafter／DB逐欄numericSEQ第二輪rollback。
+
+## 2026-10-01 persistence correction 1.2.1
+
+真實beforeNormal19284寫成功，隨後Graduate在RPT_SEQ=0違反PK；原每批localindex無法同表承接两mode。依既有SEQ_RPT＋近期STUDB／foreign模式，Commit adapter以已配12位hexkey解析int−1為DBRPT_SEQ，不新增allocator/helper/查詢，key及transaction不變。JSON與Prepare仍localindex placeholder。這是明示修正既有錯誤，不宣稱legacy0每批等價；完整來源两profiles两輪應成功，failedBulk rows與SEQ回滾。
+
+## Version 1.2.2
+
+完整SOP收尾：Apply sourcegrain＋typed pairs／Shape2或6列／私有parser／QueryService readonly periodDTO；原school／period／required／level7／numeric先後不變。實際查詢duplicate全profile fail-stop且DB／SEQ不變。MSSQL RPT_SEQ配號keychecked−1修正每批0主鍵衝突，JSONlocalindex不變。Persistence model STATUS/COUNT/CLASS nullable對齊21欄DDL/DataTable，Business count仍strict required int。149來源衍生school reference覆盖Normal147／Graduate148，actual snapshot oracle，不能宣稱正式productionreference。兩來源有序全欄JSON前後與sourceoracle無容差，DB兩輪141840含numericbucket／keysSEQ／actualfailedBulk jointrollback。packet在stage-role-audit-2026-10-01/stat-student/。

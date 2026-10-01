@@ -10,6 +10,21 @@ var accommodation = args.Contains("--accommodation");
 var assistance = args.Contains("--assistance");
 var table = studentStatistics ? StudbStudentStatisticsDataTable.Create([]) : dropout ? StudbDropoutDataTable.Create([]) : suspension ? StudbSuspensionDataTable.Create([]) : accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
 var modelType = studentStatistics ? typeof(StudbStudentStatisticsDataModel) : dropout ? typeof(StudbDropoutDataModel) : suspension ? typeof(StudbSuspensionDataModel) : accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
+// Read-only probe for an existing slice; this never constructs an importer or persistence adapter.
+var modelOption = Array.IndexOf(args, "--model");
+if (modelOption >= 0)
+{
+    var tableOption = Array.IndexOf(args, "--table-type");
+    if (modelOption + 1 >= args.Length || tableOption < 0 || tableOption + 1 >= args.Length)
+        throw new ArgumentException("--model and --table-type both require an existing persistence type name.");
+    var assembly = typeof(StatForeignStudentStatisticsDataModel).Assembly;
+    const string prefix = "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.";
+    modelType = assembly.GetType(prefix + args[modelOption + 1], throwOnError: true)!;
+    var tableType = assembly.GetType(prefix + args[tableOption + 1], throwOnError: true)!;
+    var create = tableType.GetMethods(BindingFlags.Public | BindingFlags.Static)
+        .Single(method => method.Name == "Create" && method.GetParameters().Length == 1);
+    table = (DataTable)create.Invoke(null, [Array.CreateInstance(modelType, 0)])!;
+}
 var nullability = new NullabilityInfoContext();
 var columns = table.Columns.Cast<DataColumn>().Select(column => new
 {

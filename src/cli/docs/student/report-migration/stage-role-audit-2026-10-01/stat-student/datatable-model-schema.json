@@ -1,0 +1,237 @@
+{
+  "columns": [
+    {
+      "name": "RPT_SEQ",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "STAT_STUDENT_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "STAT_STUDENT_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "DATA_SOURCE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "DEPARTMENT_ID",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "DEPARTMENT_NAME",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 100
+    },
+    {
+      "name": "LEVEL",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "DNS",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "STATUS",
+      "clrType": "String",
+      "nullable": true,
+      "maxLength": 35
+    },
+    {
+      "name": "GRADE",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "GENDER",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 40
+    },
+    {
+      "name": "COUNTY_ID",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "COUNT",
+      "clrType": "Int32",
+      "nullable": true,
+      "maxLength": -1
+    },
+    {
+      "name": "HAVE_DATA",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 1
+    },
+    {
+      "name": "ACTIVE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 1
+    },
+    {
+      "name": "TRX_DATE",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 19
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "clrType": "String",
+      "nullable": false,
+      "maxLength": 12
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false,
+      "maxLength": -1
+    },
+    {
+      "name": "CLASS",
+      "clrType": "String",
+      "nullable": true,
+      "maxLength": 150
+    }
+  ],
+  "model": [
+    {
+      "name": "RPT_SEQ",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "STAT_STUDENT_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "STAT_STUDENT_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "DEPARTMENT_ID",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "DEPARTMENT_NAME",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "LEVEL",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "DNS",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "STATUS",
+      "clrType": "String",
+      "nullable": true
+    },
+    {
+      "name": "GRADE",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "GENDER",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "COUNTY_ID",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "COUNT",
+      "clrType": "Int32",
+      "nullable": true
+    },
+    {
+      "name": "HAVE_DATA",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "clrType": "String",
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "clrType": "Int32",
+      "nullable": false
+    },
+    {
+      "name": "CLASS",
+      "clrType": "String",
+      "nullable": true
+    }
+  ]
+}

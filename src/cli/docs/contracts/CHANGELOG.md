@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.88.0
+- Version: 1.89.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1188,3 +1188,9 @@ Change type: initial contract baseline.
 ## student.stage_role_conformance
 
 2026-10-01 0.1.0：26學生七階段逐角色審查；首批20pure-query效果宣告校正，各slicepatch版本/narrative先行，不等同Shape職責已通過。
+
+## student.stat_student_statistics role correction 1.2.2
+
+2026-10-01：Normal／Graduate共用Seed，Apply sourcegrain，Shape2/6targetrows，private parsing與QueryService periodDTO；資料政策／DDL不變，trace中間粒度正確化。
+
+StatStudent1.2.2：補同表連續RPT_SEQ correctness fix及STATUS/COUNT persistence model nullable alignment，JSON/sourcebusiness值政策保持。

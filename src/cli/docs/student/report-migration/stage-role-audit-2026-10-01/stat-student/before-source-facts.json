@@ -1,0 +1,23 @@
+{
+  "phase": "before",
+  "referenceSha256": "4a1d0139d7380de934c2e6da0563ed95f067c77407f2a11702c88416b854a62e",
+  "referenceSchoolRows": 149,
+  "profiles": [
+    {
+      "sheet": "學1-1",
+      "sourceSha256": "c001579eeba29ceabf53cee0757e0cdb1e8e9ece1bc4eaf67a96e8798453153e",
+      "sourceRowCount": 9642,
+      "targetRowCount": 19284,
+      "jsonNoDatabaseEffects": true,
+      "planSha256": "2a6e84c9f57d3d252c2edba4e1ff03201aa8ff59bcec76be2224ecb316e5de3c"
+    },
+    {
+      "sheet": "學2-1",
+      "sourceSha256": "3757ceed858f555388aa7f57468f50b8cc7f80ad1eefa8500b5e7c2d81b8852d",
+      "sourceRowCount": 8606,
+      "targetRowCount": 51636,
+      "jsonNoDatabaseEffects": true,
+      "planSha256": "d50d95ea22801a98c999cc08b1733225459c6898efe5a8d76971bf3bb195b0b3"
+    }
+  ]
+}

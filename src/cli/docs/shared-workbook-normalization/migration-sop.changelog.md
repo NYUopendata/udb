@@ -85,3 +85,7 @@
 - 首次整理 cash-flow migration session 中累積的 migration strategy、required workflow、caution 與 known mistake。
 
 2026-10-01 實際套用：境外生修正commit `392ab8e8b7debefb44f0cf9ba3912a56593f196f`，架構gate、561 CLI／39 Python／488766筆與113 buckets三方驗收通過；review、schema、checklist、worklog、handoff已補齊。root legacy hook Linux範圍限制保存COE，未宣稱legacy full-solution或remote CI green。
+
+## 1.19.0 / 2026-10-01
+
+學生role重審實證同表第二profile PK碰撞、部分school seed coverage、schema nullable model及SQLCMD錯庫風險；補同表兩輪/rollback、完整snapshotcoverage、三方nullable與DB_NAME gate。重申oracle nullable省略限定與先contract/red修correctness，不放寬business值政策。

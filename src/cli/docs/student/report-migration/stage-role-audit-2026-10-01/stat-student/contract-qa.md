@@ -1,0 +1,27 @@
+# StatStudent 兩 mode contract／QA
+
+Failure baseline：Roslyn Apply reachable StatStudentStatisticsRow construction，Shape只有input.Rows wrapper；period resolver直接Dapper且report-only公共parser無composition必要性。Legacy FrmStatStudentStatistics及原normal/graduate contracts核數值／filter／zero／default，target schema21col保持。
+
+RC SH01→contract1.2.0 sourcegrain＋Shape2/6→AAA正常／畢業accepted source保持一列；已有target projection assertions轉移到Shape，新增直接ruled input多校/zero/order測試。HP01→private parser→technical guard舊publicparser型別不可用；QR01→QueryService+readonlyDTO→technical guard resolver僅依interface且不callDapper。QA拒绝將編譯缺型別當red，red使用既有Apply輸出筆數、reflection舊入口與constructor參數，全部可編譯。
+
+GWT：合法男女數及畢業三組各count，then target依source-major/status-major/Male→Female共2／6且0保留；學制7/unknownschool依baseline skip，錯subtotal/numeric應fail-stop／無commit。trace在contract明載中間sourcegrain，不以舊targetcount冒充Rules完成度。
+
+條件guards：header/subtotal/identifier/run-dir APPLY沿用sourcechecksum/read-only；derived companion為既有view，無rawtarget，SKIP新增importer。所有schema／defaults／SQL保持，正式reference真實性不升格。新bootstrap應明示sqlcmd DB_NAME並驗證DB_NAME()/targetcount/SEQ，避免SQLCMD未定義變數仍exit0造成驗錯庫。
+
+Acceptance：保留before真實114Normal/113Graduate normalizedhash和fullwriteplan；after需JSON逐欄序等值且DB/SEQ無副作用，然後隔離DB正式provider兩輪全欄numeric/keys／強制BulkCHECK失敗回滾。QueryDTO改動需要DBerror/duplicate semantics。
+
+## QA補充相容性controls
+
+Ruled counts使用typed CountKind（Normal/Graduate/Minor/DoubleMajor），targetstatus字串只Shape映射；不是flat targetrow改名。保留lookup/parse次序：Graduate level7在school/period/requiredcontext後、numeric前skip；case：level7+missingperiod應PeriodLookupNotFound，validperiod+badnumeric仍skip。Unknownschool在ReadRawrequiredcell後lookup再skip，因此缺必填仍fail，numeric壞但schoolunknown則skip。periodquery輸出null/blank→NotFound，padding trim；duplicate QuerySingle與DBthrow→Unavailable，sourceRow/field/issuecode保持，SQL不加TOP/order/ACTIVE。這些為compatibility controls，既有可通過者不冒稱validred。
+
+Baseline第一輪graduate少90target：147seed不覆蓋原148schoolsource，不可將漏校baseline簽完整。本批改來源衍生完整schoolseed並重跑before，runtime保持unknownschool skip；referencecoverage單獨記錄，所有來源都coverage後才完整parity。
+
+## RC PK01／contract1.2.1 amendment（先review）
+
+真實DBbefore已證Normal19284後GraduatePK duplicate0失敗；DB及SEQ仍19284。Rootcause是Commit adapter拿Prepare placeholderRptSeq當persistentPK。沿用既有SEQ_RPT配號hexkey→int−1而非新增MAXquery/helper/allocator；Prepare/JSON保持，DB真正RPT_SEQ從配號來，不變其它欄。先technical validred stuballocatedkey101與batchRptSeq0應DBRPT_SEQ100；freshRoslyn再次核寫入能力僅Commit，再fullgreen与真實兩mode兩輪以及failedBulkrollback。這項behaviourfix獨立記錄legacy偏差，不套metadata-only豁免。
+
+SEQ方案scope：existing int allocator不擴充，adapter checked hex→int−1且拒負值；bootstrap驗SEQ覆盖target MAX，失配列gate不自動MAX修復。JSON序與完整writeplan仍exactbefore，DBRPT_SEQ是明示唯一intentional欄位偏差（keys／audit為provider既有轉換）。
+
+## SC01 schema alignment amendment1.2.2（先review）
+
+DDL／DataTable STATUS,COUNT nullable但DataModel非nullable，是既有schema gate缺口；只將persistence STATUS/COUNT改string?/int?以對齊schema，business／target嚴格count不變，Class已正確。technical guard兩欄reflectionnullable應true，before有效red2cases；DataTable nullable值應DBNull，既有型別／length／columnorder維持。新schema-probe支援任意具名DataModel/DataTable只作read-only驗證工具，不介入runtime。

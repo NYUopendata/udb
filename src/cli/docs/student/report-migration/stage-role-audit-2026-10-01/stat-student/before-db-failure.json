@@ -1,0 +1,10 @@
+{
+  "database": "IPWEB_STUDENT_ROLES_20261001",
+  "normalSourceRows": 9642,
+  "normalCommittedRows": 19284,
+  "graduateSourceRows": 8606,
+  "graduateFailed": "PK_STAT_STUDENT_STATISTICS duplicate RPT_SEQ=0",
+  "afterCountsAndSequence": "IPWEB_STUDENT_ROLES_20261001 19284 19284",
+  "stageRuntimeRevision": "3c9a54f20",
+  "fullSchoolReferenceRows": 149
+}

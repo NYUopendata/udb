@@ -1,7 +1,7 @@
 # 共用報表遷移 SOP
 
 文件中繼資料：
-- 版本：1.18.0
+- 版本：1.19.0
 - 狀態：active
 - 最後更新：2026-10-01
 - 變更紀錄：[`migration-sop.changelog.md`](migration-sop.changelog.md)
@@ -296,3 +296,11 @@ Bootstrap verification 必須在 import acceptance 前完成。最低要求包�
 - 排除 `.codex`、local cache、產生的 workbook、Docker `.local` artifact，以及與本次工作無關的使用者變更。
 - Commit message 採 zh-TW subject；若是 feature、refactor、SQL 或影響面較大的變更，必須補 body。
 - 建立 commit 後，必須在同一個 closeout 裡更新 worklog 與 handoff，讓下一個 session 能從已提交狀態接續，而不是重建 in-flight context。
+
+## 2026-10-01 複核補充：同表與驗收環境
+
+- Source coverage必須對actual reference snapshot逐碼核；runtime合法unknownschool-skip不表示缺school seed的驗收fixture完整。缺參照導致target不足時先列INCOMPLETE、補source-derived／授權reference再重跑before，不能改runtime去吞掉或硬塞keys。
+- 同表多sourceprofile與重複執行都要驗。Prepare的batchlocal RPT_SEQ只是JSON／writeplan placeholder，不能直接拿來當非identity PK；DBRPT_SEQ在adapter依核准策略保持唯一；本批沿用同transaction的SEQ_RPT已配keys。其他既有策略也須contract及兩輪／failedBulk全欄、keys與sequence驗證。需要行為修正先contract／QA／red，不以legacy每批0已壞的寫法作正確性保證。
+- Schema nullability三方核對包含persistence model；DDL／DataTable nullable時DataModel必須如實表達。這不放寬來源business counts要求；分別守住兩層contract。
+- SQLCMD執行renderer SQL必須明示`-v DB_NAME=<isolated-db>`，並先query `DB_NAME()`、target空表與SEQ。只看exitcode0或table存在不足；未定義macro可能建到字面名稱錯庫。
+- Source／JSON oracle只按writer明訂的nullable欄省略規則處理（例如Class），DB仍逐欄核null；不得省略必要欄位或使用一般容差。

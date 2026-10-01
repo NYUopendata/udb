@@ -43,6 +43,9 @@ public sealed class StatStudentStatisticsImporterFunctionalTests
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        Assert.Equal(1, outcome.StageTraces.Single(t => t.Stage == "ApplyBusinessRules").OutputCount);
+        Assert.Equal(1, outcome.StageTraces.Single(t => t.Stage == "ShapeTarget").InputCount);
+        Assert.Equal(6, outcome.StageTraces.Single(t => t.Stage == "ShapeTarget").OutputCount);
         Assert.NotNull(persistence.LastWritePlan);
         Assert.Collection(
             persistence.LastWritePlan!.Rows,

@@ -75,6 +75,18 @@ public sealed record StatStudentStatisticsGraduateRawRow(
     string DoubleMajorGraduateMale,
     string DoubleMajorGraduateFemale);
 
+[DataContract("student.stat_student_statistics.count_kind")]
+public enum StatStudentStatisticsCountKind { Normal, Graduate, Minor, DoubleMajor }
+
+[DataContract("student.stat_student_statistics.gender_counts")]
+public sealed record StatStudentStatisticsGenderCounts(StatStudentStatisticsCountKind Kind, int Male, int Female);
+
+[DataContract("student.stat_student_statistics.ruled_row")]
+public sealed record StatStudentStatisticsRuledRow(
+    int SourceRowNumber, string Year, string Semester, string UniversityId, string UniversityKey,
+    string PeriodKey, string DepartmentId, string DepartmentName, string Level, string Dns,
+    IReadOnlyList<StatStudentStatisticsGenderCounts> Counts, string? Class);
+
 [DataContract("student.stat_student_statistics.normalized_row")]
 public sealed record StatStudentStatisticsRow(
     int SourceRowNumber,

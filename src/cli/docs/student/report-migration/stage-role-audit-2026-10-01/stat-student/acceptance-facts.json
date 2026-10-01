@@ -1,0 +1,218 @@
+{
+  "profiles": [
+    {
+      "sheet": "學1-1",
+      "sourceRows": 9642,
+      "rows": 19284,
+      "beforeAfterFullPlanParity": true,
+      "independentSourceAllPlanFieldsParity": true,
+      "missingSchoolCodes": [],
+      "sourceSha256": "c001579eeba29ceabf53cee0757e0cdb1e8e9ece1bc4eaf67a96e8798453153e",
+      "zeroRows": 505,
+      "numericBuckets": {
+        "Normal:Male": 523821,
+        "Normal:Female": 533540
+      }
+    },
+    {
+      "sheet": "學2-1",
+      "sourceRows": 8606,
+      "rows": 51636,
+      "beforeAfterFullPlanParity": true,
+      "independentSourceAllPlanFieldsParity": true,
+      "missingSchoolCodes": [],
+      "sourceSha256": "3757ceed858f555388aa7f57468f50b8cc7f80ad1eefa8500b5e7c2d81b8852d",
+      "zeroRows": 33580,
+      "numericBuckets": {
+        "Graduate:Male": 124182,
+        "Graduate:Female": 134498,
+        "MinorGraduate:Male": 985,
+        "MinorGraduate:Female": 2005,
+        "DoubleMajorGraduate:Male": 841,
+        "DoubleMajorGraduate:Female": 1430
+      }
+    }
+  ],
+  "referenceSha256": "4a1d0139d7380de934c2e6da0563ed95f067c77407f2a11702c88416b854a62e",
+  "jsonNoDatabaseEffects": true,
+  "schema": [
+    {
+      "name": "RPT_SEQ",
+      "type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "STAT_STUDENT_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "STAT_STUDENT_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "DEPARTMENT_ID",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "DEPARTMENT_NAME",
+      "type": "nvarchar",
+      "max_length": 200,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "LEVEL",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "DNS",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "STATUS",
+      "type": "varchar",
+      "max_length": 35,
+      "is_nullable": true,
+      "is_identity": false
+    },
+    {
+      "name": "GRADE",
+      "type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "GENDER",
+      "type": "nvarchar",
+      "max_length": 80,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "COUNTY_ID",
+      "type": "nvarchar",
+      "max_length": 24,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "COUNT",
+      "type": "int",
+      "max_length": 4,
+      "is_nullable": true,
+      "is_identity": false
+    },
+    {
+      "name": "HAVE_DATA",
+      "type": "nvarchar",
+      "max_length": 2,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "ACTIVE",
+      "type": "varchar",
+      "max_length": 1,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "TRX_DATE",
+      "type": "varchar",
+      "max_length": 19,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "is_identity": false
+    },
+    {
+      "name": "CLASS",
+      "type": "nvarchar",
+      "max_length": 300,
+      "is_nullable": true,
+      "is_identity": false
+    }
+  ],
+  "database": "IPWEB_STUDENT_ROLES_20261001",
+  "databaseRows": 141840,
+  "sequenceValue": 141840,
+  "all21ColumnsParity": true,
+  "orderedKeysAndRptSeqContinuous": true,
+  "numericSumsParity": true,
+  "failedBulkRollback": {
+    "before": "141840 141840 141839",
+    "after": "141840 141840 141839",
+    "targetAndSeqRollback": true,
+    "actualSqlBulkFailure": true,
+    "errorCode": "UnexpectedImportError"
+  },
+  "schemaModelDataTableSqlAll21Aligned": true,
+  "nullableFields": [
+    "STATUS",
+    "COUNT",
+    "CLASS"
+  ],
+  "productionDdl": "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_STATISTICS.md",
+  "duplicatePeriodActualProvider": {
+    "success": false,
+    "issueCount": 8606,
+    "firstIssue": {
+      "code": "PeriodLookupUnavailable",
+      "message": "Sequence contains more than one element",
+      "sourceRowNumber": 2,
+      "field": "Semester"
+    }
+  },
+  "duplicatePeriodNoTargetOrSeqEffects": true
+}

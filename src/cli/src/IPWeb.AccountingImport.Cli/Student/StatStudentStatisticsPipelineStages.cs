@@ -1,3 +1,5 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -80,7 +82,7 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
 {
     public StatStudentStatisticsBusinessRulesResult Execute(StatStudentStatisticsValidatedSourceWorkbook input)
     {
-        var rows = new List<StatStudentStatisticsRow>();
+        var rows = new List<StatStudentStatisticsRuledRow>();
         var issues = new List<StatStudentStatisticsValidationIssue>();
 
         foreach (var row in input.Source.Rows)
@@ -94,9 +96,9 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
                 }
 
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = StatStudentStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = StatStudentStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber, input.SliceMode);
-                var universityId = StatStudentStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber, input.SliceMode);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -104,19 +106,21 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
                 }
 
                 var periodKey = periodKeyResolver.Resolve(year, semester, raw.SourceRowNumber);
-                var departmentId = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentId);
-                var departmentName = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentName);
-                var dns = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.Dns, raw.SourceRowNumber, StatStudentStatisticsField.Dns);
-                var level = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.Level, raw.SourceRowNumber, StatStudentStatisticsField.Level);
-                var male = StatStudentStatisticsValueParser.ParseCount(raw.Male, raw.SourceRowNumber, StatStudentStatisticsField.Male);
-                var female = StatStudentStatisticsValueParser.ParseCount(raw.Female, raw.SourceRowNumber, StatStudentStatisticsField.Female);
+                var departmentId = NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentId);
+                var departmentName = NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentName);
+                var dns = NormalizeRequiredText(raw.Dns, raw.SourceRowNumber, StatStudentStatisticsField.Dns);
+                var level = NormalizeRequiredText(raw.Level, raw.SourceRowNumber, StatStudentStatisticsField.Level);
+                var male = ParseCount(raw.Male, raw.SourceRowNumber, StatStudentStatisticsField.Male);
+                var female = ParseCount(raw.Female, raw.SourceRowNumber, StatStudentStatisticsField.Female);
                 var total = string.IsNullOrWhiteSpace(raw.Total)
                     ? (int?)null
-                    : StatStudentStatisticsValueParser.ParseCount(raw.Total, raw.SourceRowNumber, StatStudentStatisticsField.Total);
-                StatStudentStatisticsValueParser.EnsureTotalMatches(total, male, female, raw.SourceRowNumber, StatStudentStatisticsField.Total);
+                    : ParseCount(raw.Total, raw.SourceRowNumber, StatStudentStatisticsField.Total);
+                EnsureTotalMatches(total, male, female, raw.SourceRowNumber, StatStudentStatisticsField.Total);
 
-                rows.Add(CreateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, "Male", male));
-                rows.Add(CreateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, "Female", female));
+                rows.Add(new StatStudentStatisticsRuledRow(raw.SourceRowNumber, year, semester,
+                    universityId, universityKey, periodKey, departmentId, departmentName, level, dns,
+                    [new(StatStudentStatisticsCountKind.Normal, male, female)],
+                    string.IsNullOrWhiteSpace(raw.Class) ? null : raw.Class.Trim()));
             }
             catch (StatStudentStatisticsImportException ex)
             {
@@ -142,12 +146,12 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
         void ApplyGraduateRules(
             StatStudentStatisticsWorksheetRow row,
             StatStudentStatisticsValidatedSourceWorkbook validated,
-            ICollection<StatStudentStatisticsRow> outputRows)
+            ICollection<StatStudentStatisticsRuledRow> outputRows)
         {
             var raw = ReadGraduateRawRow(row, validated.HeaderMap);
-            var year = StatStudentStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-            var semester = StatStudentStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber, validated.SliceMode);
-            var universityId = StatStudentStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+            var year = ParseYear(raw.Year, raw.SourceRowNumber);
+            var semester = ParseSemester(raw.Semester, raw.SourceRowNumber, validated.SliceMode);
+            var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
             var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
             if (string.IsNullOrWhiteSpace(universityKey))
             {
@@ -155,70 +159,136 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
             }
 
             var periodKey = periodKeyResolver.Resolve(year, semester, raw.SourceRowNumber);
-            var departmentId = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentId);
-            var departmentName = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentName);
-            var dns = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.Dns, raw.SourceRowNumber, StatStudentStatisticsField.Dns);
-            var level = StatStudentStatisticsValueParser.NormalizeRequiredText(raw.Level, raw.SourceRowNumber, StatStudentStatisticsField.Level);
+            var departmentId = NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentId);
+            var departmentName = NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, StatStudentStatisticsField.DepartmentName);
+            var dns = NormalizeRequiredText(raw.Dns, raw.SourceRowNumber, StatStudentStatisticsField.Dns);
+            var level = NormalizeRequiredText(raw.Level, raw.SourceRowNumber, StatStudentStatisticsField.Level);
             if (ShouldExcludeIntegratedSevenYearGraduate(level))
             {
                 return;
             }
 
-            var graduateMale = StatStudentStatisticsValueParser.ParseCount(raw.GraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateMale);
-            var graduateFemale = StatStudentStatisticsValueParser.ParseCount(raw.GraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateFemale);
+            var graduateMale = ParseCount(raw.GraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateMale);
+            var graduateFemale = ParseCount(raw.GraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateFemale);
             var graduateTotal = ParseOptionalCount(raw.GraduateTotal, raw.SourceRowNumber, StatStudentStatisticsField.GraduateTotal);
-            StatStudentStatisticsValueParser.EnsureTotalMatches(graduateTotal, graduateMale, graduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateTotal);
+            EnsureTotalMatches(graduateTotal, graduateMale, graduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.GraduateTotal);
 
-            var minorMale = StatStudentStatisticsValueParser.ParseCount(raw.MinorGraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateMale);
-            var minorFemale = StatStudentStatisticsValueParser.ParseCount(raw.MinorGraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateFemale);
+            var minorMale = ParseCount(raw.MinorGraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateMale);
+            var minorFemale = ParseCount(raw.MinorGraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateFemale);
             var minorTotal = ParseOptionalCount(raw.MinorGraduateTotal, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateTotal);
-            StatStudentStatisticsValueParser.EnsureTotalMatches(minorTotal, minorMale, minorFemale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateTotal);
+            EnsureTotalMatches(minorTotal, minorMale, minorFemale, raw.SourceRowNumber, StatStudentStatisticsField.MinorGraduateTotal);
 
-            var doubleMajorMale = StatStudentStatisticsValueParser.ParseCount(raw.DoubleMajorGraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateMale);
-            var doubleMajorFemale = StatStudentStatisticsValueParser.ParseCount(raw.DoubleMajorGraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateFemale);
+            var doubleMajorMale = ParseCount(raw.DoubleMajorGraduateMale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateMale);
+            var doubleMajorFemale = ParseCount(raw.DoubleMajorGraduateFemale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateFemale);
             var doubleMajorTotal = ParseOptionalCount(raw.DoubleMajorGraduateTotal, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateTotal);
-            StatStudentStatisticsValueParser.EnsureTotalMatches(doubleMajorTotal, doubleMajorMale, doubleMajorFemale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateTotal);
+            EnsureTotalMatches(doubleMajorTotal, doubleMajorMale, doubleMajorFemale, raw.SourceRowNumber, StatStudentStatisticsField.DoubleMajorGraduateTotal);
 
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.GraduateStudentStatus, "Male", graduateMale));
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.GraduateStudentStatus, "Female", graduateFemale));
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.MinorGraduateStudentStatus, "Male", minorMale));
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.MinorGraduateStudentStatus, "Female", minorFemale));
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.DoubleMajorGraduateStudentStatus, "Male", doubleMajorMale));
-            outputRows.Add(CreateGraduateRow(raw, year, semester, universityId, universityKey, periodKey, departmentId, departmentName, level, dns, StatStudentStatisticsValueParser.DoubleMajorGraduateStudentStatus, "Female", doubleMajorFemale));
+            outputRows.Add(new StatStudentStatisticsRuledRow(raw.SourceRowNumber, year, semester,
+                universityId, universityKey, periodKey, departmentId, departmentName, level, dns,
+                [
+                    new(StatStudentStatisticsCountKind.Graduate, graduateMale, graduateFemale),
+                    new(StatStudentStatisticsCountKind.Minor, minorMale, minorFemale),
+                    new(StatStudentStatisticsCountKind.DoubleMajor, doubleMajorMale, doubleMajorFemale),
+                ], string.IsNullOrWhiteSpace(raw.Class) ? null : raw.Class.Trim()));
         }
     }
 
-    private static StatStudentStatisticsRow CreateRow(
-        StatStudentStatisticsRawRow raw,
-        string year,
-        string semester,
-        string universityId,
-        string universityKey,
-        string periodKey,
-        string departmentId,
-        string departmentName,
-        string level,
-        string dns,
-        string gender,
-        int count)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            semester,
-            StatStudentStatisticsValueParser.DefaultDataSource,
-            universityId,
-            universityKey,
-            periodKey,
-            departmentId,
-            departmentName,
-            level,
-            dns,
-            StatStudentStatisticsValueParser.DefaultStudentStatus,
-            StatStudentStatisticsValueParser.LegacyStoredGrade,
-            gender,
-            StatStudentStatisticsValueParser.DefaultCountyId,
-            count,
-            string.IsNullOrWhiteSpace(raw.Class) ? null : raw.Class.Trim());
+    private static string ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            return normalized;
+        }
+
+        throw new StatStudentStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, StatStudentStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static string ParseSemester(string? rawValue, int rowNumber, StatStudentStatisticsSliceMode sliceMode)
+    {
+        var normalized = rawValue?.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return sliceMode == StatStudentStatisticsSliceMode.Graduate
+                ? "2"
+                : "1";
+        }
+
+        return normalized switch
+        {
+            "上" => "1",
+            "下" => "2",
+            "1" => "1",
+            "2" => "2",
+            _ => throw new StatStudentStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, StatStudentStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StatStudentStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, StatStudentStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(string rawValue, int rowNumber, StatStudentStatisticsField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new StatStudentStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, StatStudentStatisticsField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new StatStudentStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static void EnsureTotalMatches(int? total, int male, int female, int rowNumber, StatStudentStatisticsField field)
+    {
+        if (total is null || total.Value == male + female)
+        {
+            return;
+        }
+
+        throw new StatStudentStatisticsImportException(
+        [
+            new("TotalMismatch", $"Total {total.Value} does not equal male + female {male + female}.", rowNumber, field.ToString()),
+        ]);
+    }
 
     private static StatStudentStatisticsRawRow ReadRawRow(
         StatStudentStatisticsWorksheetRow row,
@@ -288,43 +358,10 @@ public sealed class StatStudentStatisticsApplyBusinessRulesStage(
     private static int? ParseOptionalCount(string? rawValue, int rowNumber, StatStudentStatisticsField field)
         => string.IsNullOrWhiteSpace(rawValue)
             ? null
-            : StatStudentStatisticsValueParser.ParseCount(rawValue, rowNumber, field);
+            : ParseCount(rawValue, rowNumber, field);
 
     private static bool ShouldExcludeIntegratedSevenYearGraduate(string level)
         => string.Equals(level, "7", StringComparison.Ordinal);
-
-    private static StatStudentStatisticsRow CreateGraduateRow(
-        StatStudentStatisticsGraduateRawRow raw,
-        string year,
-        string semester,
-        string universityId,
-        string universityKey,
-        string periodKey,
-        string departmentId,
-        string departmentName,
-        string level,
-        string dns,
-        string status,
-        string gender,
-        int count)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            semester,
-            StatStudentStatisticsValueParser.DefaultDataSource,
-            universityId,
-            universityKey,
-            periodKey,
-            departmentId,
-            departmentName,
-            level,
-            dns,
-            status,
-            StatStudentStatisticsValueParser.LegacyStoredGrade,
-            gender,
-            StatStudentStatisticsValueParser.DefaultCountyId,
-            count,
-            string.IsNullOrWhiteSpace(raw.Class) ? null : raw.Class.Trim());
 
     ErrorCollection<StatStudentStatisticsBusinessRulesResult> IStage<StatStudentStatisticsValidatedSourceWorkbook, ErrorCollection<StatStudentStatisticsBusinessRulesResult>>.Execute(StatStudentStatisticsValidatedSourceWorkbook input)
         => StatStudentStatisticsSeedStageExecution.Execute(
@@ -344,7 +381,31 @@ public sealed class StatStudentStatisticsShapeTargetStage(StatStudentStatisticsS
     : IShapeTargetStage<StatStudentStatisticsBusinessRulesResult, StatStudentStatisticsBatch>
 {
     public StatStudentStatisticsBatch Execute(StatStudentStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<StatStudentStatisticsRow>();
+        foreach (var source in input.Rows)
+        {
+            foreach (var pair in source.Counts)
+            {
+                var status = pair.Kind switch
+                {
+                    StatStudentStatisticsCountKind.Normal => "Normal",
+                    StatStudentStatisticsCountKind.Graduate => "Graduate",
+                    StatStudentStatisticsCountKind.Minor => "MinorGraduate",
+                    StatStudentStatisticsCountKind.DoubleMajor => "DoubleMajorGraduate",
+                    _ => throw new ArgumentOutOfRangeException(nameof(input), pair.Kind, "Unknown student count kind."),
+                };
+                rows.Add(Target(source, status, "Male", pair.Male));
+                rows.Add(Target(source, status, "Female", pair.Female));
+            }
+        }
+        return new(rows, input.UniversityResolutionMode);
+    }
+
+    private static StatStudentStatisticsRow Target(StatStudentStatisticsRuledRow source, string status, string gender, int count)
+        => new(source.SourceRowNumber, source.Year, source.Semester, "STAT", source.UniversityId,
+            source.UniversityKey, source.PeriodKey, source.DepartmentId, source.DepartmentName,
+            source.Level, source.Dns, status, 0, gender, "-", count, source.Class);
 
     ErrorCollection<StatStudentStatisticsBatch> IStage<StatStudentStatisticsBusinessRulesResult, ErrorCollection<StatStudentStatisticsBatch>>.Execute(StatStudentStatisticsBusinessRulesResult input)
         => StatStudentStatisticsSeedStageExecution.Execute(
@@ -470,7 +531,7 @@ public sealed class StatStudentStatisticsProjectResultStage(StatStudentStatistic
 }
 
 public sealed record StatStudentStatisticsBusinessRulesResult(
-    IReadOnlyList<StatStudentStatisticsRow> Rows,
+    IReadOnlyList<StatStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record StatStudentStatisticsPrepareWriteInput(

@@ -25,3 +25,7 @@ in-scope importer待辦0；JSONartifact標識／oracle lexical修正已驗收；
 休退學artifact identity與oracle原空白保留收尾：[修正packet](studb-artifact-identity/)，完整CLI708／Python84／source重播PASS，正式reference NOT_RUN。
 
 artifact身份／lexical oracle修正commit `54c186f7118e58114a549cf0414948ddd3e7df37`，全review PASS；僅保留正式reference／SQL新庫重播與既有全域role補審follow-up。
+
+## 既有學生 report role 復核序列
+
+使用者第3項授權覆盖全部26pipeline；每family contract／QA→validred→fill→freshRoslyn gate→fullgreen→source/DB acceptance→review/commit才下一批。EF0120效果宣告已提交；StatStudent Normal／Graduate完整SOP/finalreview PASS。下一StatStudentRetentionRateStatistics，接STAT Suspend／Dropout（Shape展列＋derived summary／RPT_SEQ）；其後三Moe、其餘SIRD與Internship，最後四已Shape正確SIRD及六近期slice重審query/helper/所有角色。順序可因同來源/邊界風險調整，但不跳SOP。正式reference／HEDB source deferred保持獨立。

@@ -1,4 +1,5 @@
 using System.Data;
+using System.Reflection;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Cli.Infrastructure.Database;
@@ -76,7 +77,7 @@ public sealed class StatStudentStatisticsTests
     }
 
     [Fact]
-    public void Apply_business_rules_defaults_stat_slice_values_and_expands_gender_rows()
+    public void Shape_defaults_stat_slice_values_and_expands_gender_rows()
     {
         var source = new StatStudentStatisticsSourceWorkbook(
             "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
@@ -104,8 +105,11 @@ public sealed class StatStudentStatisticsTests
             new StubUniversityResolver(),
             new StubPeriodResolver()).Execute(validated);
 
-        Assert.Equal(2, business.Rows.Count);
-        Assert.All(business.Rows, row =>
+        Assert.Single(business.Rows);
+        var batch = new StatStudentStatisticsShapeTargetStage().Execute(business);
+
+        Assert.Equal(2, batch.Rows.Count);
+        Assert.All(batch.Rows, row =>
         {
             Assert.Equal("STAT", row.DataSource);
             Assert.Equal("Normal", row.Status);
@@ -116,14 +120,14 @@ public sealed class StatStudentStatisticsTests
             Assert.Equal(0, row.Grade);
             Assert.Equal("-", row.CountyId);
         });
-        Assert.Equal("Male", business.Rows[0].Gender);
-        Assert.Equal(58, business.Rows[0].Count);
-        Assert.Equal("Female", business.Rows[1].Gender);
-        Assert.Equal(158, business.Rows[1].Count);
+        Assert.Equal("Male", batch.Rows[0].Gender);
+        Assert.Equal(58, batch.Rows[0].Count);
+        Assert.Equal("Female", batch.Rows[1].Gender);
+        Assert.Equal(158, batch.Rows[1].Count);
     }
 
     [Fact]
-    public void Apply_business_rules_expands_graduate_sheet_and_defaults_semester_2()
+    public void Shape_expands_ruled_graduate_sheet_with_rules_semester_2()
     {
         var source = new StatStudentStatisticsSourceWorkbook(
             "TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx",
@@ -157,8 +161,11 @@ public sealed class StatStudentStatisticsTests
             new StubUniversityResolver(),
             new StubPeriodResolver()).Execute(validated);
 
-        Assert.Equal(6, business.Rows.Count);
-        Assert.All(business.Rows, row =>
+        Assert.Single(business.Rows);
+        var batch = new StatStudentStatisticsShapeTargetStage().Execute(business);
+
+        Assert.Equal(6, batch.Rows.Count);
+        Assert.All(batch.Rows, row =>
         {
             Assert.Equal("STAT", row.DataSource);
             Assert.Equal("PERIOD-114-2", row.PeriodKey);
@@ -169,7 +176,7 @@ public sealed class StatStudentStatisticsTests
             Assert.Equal("-", row.CountyId);
         });
         Assert.Collection(
-            business.Rows,
+            batch.Rows,
             row =>
             {
                 Assert.Equal("Graduate", row.Status);
@@ -331,6 +338,17 @@ public sealed class StatStudentStatisticsTests
         Assert.Equal("Robot", plan.Rows[0].TransactionUserKey);
     }
 
+    [Theory]
+    [InlineData("STATUS")]
+    [InlineData("COUNT")]
+    public void Persistence_model_nullability_matches_production_nullable_columns(string name)
+    {
+        var table = StatStudentStatisticsDataTable.Create([]);
+        Assert.True(table.Columns[name]!.AllowDBNull);
+        var property = typeof(StatStudentStatisticsDataModel).GetProperty(name)!;
+        Assert.Equal(NullabilityState.Nullable, new NullabilityInfoContext().Create(property).ReadState);
+    }
+
     [Fact]
     public void Stat_student_statistics_data_model_member_names_match_table_columns()
     {
@@ -365,6 +383,18 @@ public sealed class StatStudentStatisticsTests
             "TRX_USER_SERIAL_KEY",
             "CLASS",
         ], parameters);
+    }
+
+    [Fact]
+    public void Nullable_persistence_values_materialize_as_DBNull_without_changing_columns()
+    {
+        var model = new StatStudentStatisticsDataModel(
+            0, "000000000001", 1, "PERIOD-114-1", "STAT", "UNI-0001", "01111001", "教育學系",
+            "B", "D", null, 0, "Male", "-", null, "Y", "N", "2026/10/01 12:00:00", "Robot", 1, null);
+        var row = StatStudentStatisticsDataTable.Create([model]).Rows[0];
+        Assert.Equal(DBNull.Value, row["STATUS"]);
+        Assert.Equal(DBNull.Value, row["COUNT"]);
+        Assert.Equal(DBNull.Value, row["CLASS"]);
     }
 
     [Fact]
@@ -464,6 +494,45 @@ public sealed class StatStudentStatisticsTests
         }
     }
 
+    [Theory]
+    [InlineData("000000000000", typeof(InvalidOperationException))]
+    [InlineData("000080000000", typeof(OverflowException))]
+    [InlineData("000080000001", typeof(OverflowException))]
+    public void Invalid_allocated_RptSeq_is_rejected_before_bulk_and_commit(string key, Type errorType)
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentStatisticsPersistence(
+            new RecordingDbContextFactory(context), new FixedSysSequenceService(key));
+        var error = Record.Exception(() => persistence.Commit(CreateWritePlan(),
+            new("input.xlsx", "學1-1", false, "json", StatStudentStatisticsPersistenceTarget.Mssql)));
+        Assert.NotNull(error);
+        Assert.Equal(errorType, error.GetType());
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    [Fact]
+    public void Highest_valid_allocated_key_is_preserved_without_integer_wrap()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentStatisticsPersistence(
+            new RecordingDbContextFactory(context), new FixedSysSequenceService("00007FFFFFFF"));
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", "學1-1", false, "json", StatStudentStatisticsPersistenceTarget.Mssql));
+        Assert.Equal(int.MaxValue - 1, Assert.Single(context.BulkTables).Rows[0]["RPT_SEQ"]);
+    }
+
+    [Fact]
+    public void Sql_persistence_uses_allocated_sequence_for_RptSeq_across_batches()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatStudentStatisticsPersistence(
+            new RecordingDbContextFactory(context), new StubSysSequenceService(100));
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", "學1-1", false, "json", StatStudentStatisticsPersistenceTarget.Mssql));
+        var row = Assert.Single(context.BulkTables).Rows[0];
+        Assert.Equal(100, row["RPT_SEQ"]);
+        Assert.Equal("000000000065", row["STAT_STUDENT_KEY"]);
+    }
+
     [Fact]
     public void Sql_persistence_allocates_stat_student_keys_bulk_inserts_and_commits()
     {
@@ -532,10 +601,16 @@ public sealed class StatStudentStatisticsTests
         public string Resolve(string year, string semester, int sourceRowNumber) => $"PERIOD-{year}-{semester}";
     }
 
-    private sealed class StubSysSequenceService : ISysSequenceService
+    private sealed class FixedSysSequenceService(string key) : ISysSequenceService
     {
         public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
-            => Enumerable.Range(1, count).Select(LegacySysSequenceKey.Format).ToArray();
+            => Enumerable.Repeat(key, count).ToArray();
+    }
+
+    private sealed class StubSysSequenceService(int start = 0) : ISysSequenceService
+    {
+        public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
+            => Enumerable.Range(start + 1, count).Select(LegacySysSequenceKey.Format).ToArray();
     }
 
     private sealed class RecordingDbContextFactory(RecordingDbContext context) : IAccountingDbContextFactory

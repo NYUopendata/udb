@@ -4,10 +4,15 @@ kind: cli_import_contract
 display_key: student_stat_graduate_student_statistics_import
 metadata:
   created_date: "2026-06-04"
-  version: "1.1.0"
+  version: "1.2.2"
   status: implemented
   changelog_ref: CHANGELOG.md#studentstat_graduate_student_statisticsimport
   changelog:
+    - version: "1.2.2"
+      date: "2026-10-01"
+      category: refactor
+      change_set: source_grain_shape_query_boundary_continuous_RPT_SEQ_and_schema_alignment
+      binding_ref: narratives/student-stat-graduate-student-statistics.md#version-122
     - version: "1.1.0"
       date: "2026-06-04"
       category: closeout
@@ -317,8 +322,8 @@ persistence:
       sequence_id: SEQ_RPT
       format: uppercase_hex_12
     RPT_SEQ:
-      source: write_plan_placeholder_or_database_identity_if_production_schema_has_identity
-      verification_status: production_equivalent_acceptance_db_parity_verified
+      source: allocated_SEQ_RPT_hex_key_int_minus_one_nonidentity_primary_key
+      verification_status: prior_single_run_historical_new_repeated_run_gate_required
   transport:
     json:
       artifact_schema: ipweb.student.stat-student-statistics.persistence-artifact.v1
@@ -397,3 +402,62 @@ quality:
     - Legacy seven-year integrated exclusion behavior.
     - JSON / MSSQL persistence reuse of the shared `STAT_STUDENT_STATISTICS` write plan.
   acceptance_status: production_equivalent_passed
+
+stage_responsibilities_20261001:
+  ApplyBusinessRules:
+    boundary: Effect
+    output_grain: one_ruled_department_per_accepted_source_row
+    owns: [parse_numeric, verify_subtotals, normalize_identifiers, school_and_period_lookup, graduate_seven_year_filter]
+    business_values: one_gender_pair_for_normal_or_three_pairs_for_graduate
+    absent_from_output: [target_gender_row, persisted_status_tokens, grade_default, county_default, audit, sequence]
+    helper_policy: report_only_parser_methods_private_in_rules_stage_no_public_static_parser_entry
+  ShapeTarget:
+    boundary: Pure
+    owns: [normal_two_or_graduate_six_ordered_target_rows, status_tokens, gender_tokens, STAT_data_source, zero_rows, grade_zero, county_dash]
+    excluded: [value_parsing, external_lookup, sequence, persistence]
+  PrepareWrite:
+    owns: [single_writeplan, index, temporary_key, audit_defaults]
+    changes: none
+  PeriodLookup:
+    resolver_dependency: query_service_interface
+    query_output: materialized_readonly_period_key_DTO
+    SQL_and_parameters: exact_existing_SYS_B_PERIOD_YEAR_and_SEMESTER_QuerySingleOrDefault_semantics
+  trace_counts:
+    ApplyBusinessRules_output: accepted_source_row_count
+    ShapeTarget_input: accepted_source_row_count
+    ShapeTarget_output: target_row_count
+    other_roles: unchanged
+  compatibility:
+    writeplan_and_target_schema: byte_and_value_equivalent
+    only_intended_observable_changes: intermediate_role_counts_and_MSSQL_continuous_RPT_SEQ
+  guards:
+    materialized_header: preserve_existing_normalization_and_checksum
+    subtotal: verification_only_preserve_existing
+    derived_summary: existing_view_not_new_importer
+    identifier: preserve_UniversityCode
+    run_dir: isolated_generated_config_only
+  acceptance:
+    real_profiles: [stat_normal_114_1, stat_graduate_113_2]
+    before_after: entire_ordered_writeplan_all_fields_no_numeric_tolerance
+    database: affected_table_all_columns_numeric_sums_and_keys_SEQ_second_run_and_bulk_rollback
+
+persistence_correction_20261001:
+  issue: RPT_SEQ_batch_index_collides_with_table_primary_key_across_normal_and_graduate_imports
+  approved_design_basis: existing_shared_ISysSequenceService_and_recent_STUDB_adapters
+  JSON_writeplan: preserve_batch_local_RptSeq_as_placeholder
+  MSSQL_RPT_SEQ: allocated_SEQ_RPT_hex_key_checked_int_minus_one_reject_negative
+  MSSQL_key: same_allocated_key_unchanged
+  transaction: allocation_bulk_and_commit_same_context_rollback_both_on_failure
+  schema: unchanged
+  deviation_from_legacy_batch_index: explicit_fix_for_repeated_and_shared_table_imports
+  acceptance: real_before_normal_success_then_graduate_PK_failure_rollback_then_after_two_profiles_twice_fullvalue_parity
+  bootstrap_precondition: SYS_SEQ_SEQ_RPT_covers_existing_target_MAX_RPT_SEQ_before_replay_do_not_auto_MAX_repair
+  numeric_limits: existing_int_allocator_and_INT_RPT_SEQ_checked_conversion_no_shared_allocator_change
+
+schema_alignment_20261001:
+  authority: production_STAT_STUDENT_STATISTICS_DDL_and_existing_DataTable
+  nullable_persistence_fields: [STATUS, COUNT, CLASS]
+  correction: data_model_STATUS_string_nullable_and_COUNT_int_nullable
+  rule_and_target_count_policy: strict_required_nonnegative_int_unchanged
+  database_schema_and_bulk_column_order: unchanged
+  gate: reflection_model_vs_DataTable_vs_SQL_type_length_nullability_and_order
