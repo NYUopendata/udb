@@ -57,6 +57,22 @@ public sealed record MoePartTimeStudentAssistantImplementationRawRow(
     string LivingServiceObligationAmount,
     string LivingServiceObligationHour);
 
+[DataContract("student.moe_part_time_student_assistant_implementation.ruled_row")]
+public sealed record MoePartTimeStudentAssistantImplementationRuledRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    MoePartTimeStudentAssistantImplementationMetrics WorkStudyPureAssistance,
+    MoePartTimeStudentAssistantImplementationMetrics WorkStudyLaborEmployment,
+    MoePartTimeStudentAssistantImplementationMetrics WorkStudyServiceObligation,
+    MoePartTimeStudentAssistantImplementationMetrics LivingPureAssistance,
+    MoePartTimeStudentAssistantImplementationMetrics LivingServiceObligation);
+
+[DataContract("student.moe_part_time_student_assistant_implementation.metrics")]
+public sealed record MoePartTimeStudentAssistantImplementationMetrics(int Count, decimal NT, decimal Hour);
+
 [DataContract("student.moe_part_time_student_assistant_implementation.normalized_row")]
 public sealed record MoePartTimeStudentAssistantImplementationRow(
     int SourceRowNumber,

@@ -77,7 +77,9 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryTests
             "importexcel_flat_headers");
 
         var validated = new MoePartTimeStudentAssistantAvgSalaryValidateStage().Execute(source);
-        var business = new MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        var ruled = new MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        Assert.Single(ruled.Rows);
+        var business = new MoePartTimeStudentAssistantAvgSalaryShapeTargetStage().Execute(ruled);
 
         Assert.Equal(12, business.Rows.Count);
         Assert.Equal(
@@ -105,16 +107,16 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryTests
     [InlineData("12 個月", "12個月內")]
     [InlineData("12個月內", "12個月內")]
     public void Normalize_working_month_canonicalizes_raw_literals(string rawValue, string expected)
-        => Assert.Equal(expected, MoePartTimeStudentAssistantAvgSalaryValueParser.NormalizeWorkingMonth(rawValue, 5));
+        => Assert.Equal(expected, NormalizeWorkingMonth(rawValue, 5));
 
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", MoePartTimeStudentAssistantAvgSalaryValueParser.InferDataSource("/mnt/openinfo/114/高教司/(1階)【學18、學19】兼任助理-3.xlsx"));
-        Assert.Equal("TVEDB", MoePartTimeStudentAssistantAvgSalaryValueParser.InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
+        Assert.Equal("HEDB", InferDataSource("/mnt/openinfo/114/高教司/(1階)【學18、學19】兼任助理-3.xlsx"));
+        Assert.Equal("TVEDB", InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
 
         var ex = Assert.Throws<MoePartTimeStudentAssistantAvgSalaryImportException>(
-            () => MoePartTimeStudentAssistantAvgSalaryValueParser.InferDataSource("(1階)【學18、學19】兼任助理-3.xlsx"));
+            () => InferDataSource("(1階)【學18、學19】兼任助理-3.xlsx"));
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -279,6 +281,28 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryTests
         Assert.Equal(370, context.BulkTables[0].Rows[0]["RPT_SEQ"]);
     }
 
+    [Fact]
+    public void Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantAvgSalaryPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        var plan = CreateWritePlan();
+        plan = plan with { Rows = [plan.Rows[0], plan.Rows[0] with { RptSeq = 1 }] };
+        Assert.Throws<OverflowException>(() => persistence.Commit(plan, new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantAvgSalaryPersistenceTarget.Mssql)));
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    [Fact]
+    public void Legal_maximum_RPT_SEQ_remains_accepted()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantAvgSalaryPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantAvgSalaryPersistenceTarget.Mssql));
+        Assert.Equal(int.MaxValue, Assert.Single(context.BulkTables).Rows[0]["RPT_SEQ"]);
+        Assert.True(context.Committed);
+    }
+
     private static MoePartTimeStudentAssistantAvgSalaryWritePlan CreateWritePlan()
         => new(
             TableName: "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY",
@@ -302,6 +326,18 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryTests
                     TransactionUserKey: "Robot",
                     TransactionUserSerialKey: 1),
             ]);
+
+    private static MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult ParseSource(string filePath, string? workingMonth = null)
+    {
+        string[] cells = ["113", "公立", "一般大學", "0001", "A", "12個月", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+        if (workingMonth is not null) cells[5] = workingMonth;
+        var source = new MoePartTimeStudentAssistantAvgSalarySourceWorkbook(filePath, "Sheet1", MoePartTimeStudentAssistantAvgSalaryHeaderMapBuilder.LegacyHeaders, [new(5, cells)], "importexcel_flat_headers");
+        return new MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(new StubUniversityResolver()).Execute(new MoePartTimeStudentAssistantAvgSalaryValidateStage().Execute(source));
+    }
+
+    private static string InferDataSource(string path) => ParseSource(path).Rows[0].DataSource;
+
+    private static string NormalizeWorkingMonth(string raw, int row) => ParseSource("/tmp/高教司/input.xlsx", raw).Rows[0].WorkingMonth;
 
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {

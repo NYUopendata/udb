@@ -20,7 +20,7 @@ public sealed class SqlMoePartTimeStudentAssistantPersistence(
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select((row, index) => new MoePartTimeStudentAssistantDataModel(
-            RPT_SEQ: row.RptSeq + rptSeqOffset,
+            RPT_SEQ: checked(row.RptSeq + rptSeqOffset),
             STUDENT_ASSISTANT_KEY: keys[index],
             STUDENT_ASSISTANT_SERIAL_KEY: row.StudentAssistantSerialKey,
             YEAR: row.Year,

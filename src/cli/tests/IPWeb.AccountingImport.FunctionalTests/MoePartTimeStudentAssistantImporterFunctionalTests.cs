@@ -30,12 +30,17 @@ public sealed class MoePartTimeStudentAssistantImporterFunctionalTests
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ApplyBusinessRules")).OutputCount);
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).InputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).OutputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "PrepareWrite")).InputCount);
+
         var writePlan = persistence.LastWritePlan!;
         Assert.Equal("MOE_PART_TIME_STUDENT_ASSISTANT", writePlan.TableName);
         Assert.Equal(
             [
-                (0, MoePartTimeStudentAssistantValueParser.AwardAssistantType, 15, "HEDB", "UNI-0001"),
-                (1, MoePartTimeStudentAssistantValueParser.LaborAssistantType, 27, "HEDB", "UNI-0001"),
+                (0, "AWARD", 15, "HEDB", "UNI-0001"),
+                (1, "LABOR", 27, "HEDB", "UNI-0001"),
             ],
             writePlan.Rows.Select(static row => (row.RptSeq, row.AssistantType, row.Count, row.DataSource, row.UniversityKey)).ToArray());
     }
@@ -65,8 +70,8 @@ public sealed class MoePartTimeStudentAssistantImporterFunctionalTests
         Assert.Equal(2, outcome.PreparedRowCount);
         Assert.Equal(
             [
-                (MoePartTimeStudentAssistantValueParser.AwardAssistantType, 9, "TVEDB", "UNI-0022"),
-                (MoePartTimeStudentAssistantValueParser.LaborAssistantType, 12, "TVEDB", "UNI-0022"),
+                ("AWARD", 9, "TVEDB", "UNI-0022"),
+                ("LABOR", 12, "TVEDB", "UNI-0022"),
             ],
             persistence.LastWritePlan!.Rows.Select(static row => (row.AssistantType, row.Count, row.DataSource, row.UniversityKey)).ToArray());
     }

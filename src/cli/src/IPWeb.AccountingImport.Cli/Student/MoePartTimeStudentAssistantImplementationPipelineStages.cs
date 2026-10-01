@@ -1,9 +1,12 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -77,17 +80,17 @@ public sealed class MoePartTimeStudentAssistantImplementationApplyBusinessRulesS
 {
     public MoePartTimeStudentAssistantImplementationBusinessRulesResult Execute(MoePartTimeStudentAssistantImplementationValidatedSourceWorkbook input)
     {
-        var rows = new List<MoePartTimeStudentAssistantImplementationRow>();
+        var rows = new List<MoePartTimeStudentAssistantImplementationRuledRow>();
         var issues = new List<MoePartTimeStudentAssistantImplementationValidationIssue>();
-        var dataSource = MoePartTimeStudentAssistantImplementationValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = MoePartTimeStudentAssistantImplementationValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = MoePartTimeStudentAssistantImplementationValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -97,79 +100,12 @@ public sealed class MoePartTimeStudentAssistantImplementationApplyBusinessRulesS
                     ]);
                 }
 
-                rows.AddRange(
-                [
-                    CreateRow(
-                        raw,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory,
-                        MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType,
-                        raw.WorkStudyPureAssistanceCount,
-                        raw.WorkStudyPureAssistanceAmount,
-                        raw.WorkStudyPureAssistanceHour,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceCount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceAmount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceHour),
-                    CreateRow(
-                        raw,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory,
-                        MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType,
-                        raw.WorkStudyLaborEmploymentCount,
-                        raw.WorkStudyLaborEmploymentAmount,
-                        raw.WorkStudyLaborEmploymentHour,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentCount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentAmount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentHour),
-                    CreateRow(
-                        raw,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory,
-                        MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType,
-                        raw.WorkStudyServiceObligationCount,
-                        raw.WorkStudyServiceObligationAmount,
-                        raw.WorkStudyServiceObligationHour,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationCount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationAmount,
-                        MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationHour),
-                    CreateRow(
-                        raw,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        MoePartTimeStudentAssistantImplementationValueParser.LivingCategory,
-                        MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType,
-                        raw.LivingPureAssistanceCount,
-                        raw.LivingPureAssistanceAmount,
-                        raw.LivingPureAssistanceHour,
-                        MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceCount,
-                        MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceAmount,
-                        MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceHour),
-                    CreateRow(
-                        raw,
-                        year,
-                        dataSource,
-                        universityId,
-                        universityKey,
-                        MoePartTimeStudentAssistantImplementationValueParser.LivingCategory,
-                        MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType,
-                        raw.LivingServiceObligationCount,
-                        raw.LivingServiceObligationAmount,
-                        raw.LivingServiceObligationHour,
-                        MoePartTimeStudentAssistantImplementationField.LivingServiceObligationCount,
-                        MoePartTimeStudentAssistantImplementationField.LivingServiceObligationAmount,
-                        MoePartTimeStudentAssistantImplementationField.LivingServiceObligationHour),
-                ]);
+                rows.Add(new MoePartTimeStudentAssistantImplementationRuledRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey,
+                    new MoePartTimeStudentAssistantImplementationMetrics(ParseCountOrZero(raw.WorkStudyPureAssistanceCount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceCount), ParseAmountOrZero(raw.WorkStudyPureAssistanceAmount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceAmount), ParseHourOrZero(raw.WorkStudyPureAssistanceHour, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceHour)),
+                    new MoePartTimeStudentAssistantImplementationMetrics(ParseCountOrZero(raw.WorkStudyLaborEmploymentCount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentCount), ParseAmountOrZero(raw.WorkStudyLaborEmploymentAmount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentAmount), ParseHourOrZero(raw.WorkStudyLaborEmploymentHour, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyLaborEmploymentHour)),
+                    new MoePartTimeStudentAssistantImplementationMetrics(ParseCountOrZero(raw.WorkStudyServiceObligationCount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationCount), ParseAmountOrZero(raw.WorkStudyServiceObligationAmount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationAmount), ParseHourOrZero(raw.WorkStudyServiceObligationHour, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.WorkStudyServiceObligationHour)),
+                    new MoePartTimeStudentAssistantImplementationMetrics(ParseCountOrZero(raw.LivingPureAssistanceCount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceCount), ParseAmountOrZero(raw.LivingPureAssistanceAmount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceAmount), ParseHourOrZero(raw.LivingPureAssistanceHour, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingPureAssistanceHour)),
+                    new MoePartTimeStudentAssistantImplementationMetrics(ParseCountOrZero(raw.LivingServiceObligationCount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingServiceObligationCount), ParseAmountOrZero(raw.LivingServiceObligationAmount, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingServiceObligationAmount), ParseHourOrZero(raw.LivingServiceObligationHour, raw.SourceRowNumber, MoePartTimeStudentAssistantImplementationField.LivingServiceObligationHour))));
             }
             catch (MoePartTimeStudentAssistantImplementationImportException ex)
             {
@@ -193,31 +129,137 @@ public sealed class MoePartTimeStudentAssistantImplementationApplyBusinessRulesS
         return new MoePartTimeStudentAssistantImplementationBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
 
-    private static MoePartTimeStudentAssistantImplementationRow CreateRow(
-        MoePartTimeStudentAssistantImplementationRawRow raw,
-        int year,
-        string dataSource,
-        string universityId,
-        string universityKey,
-        string category,
-        string type,
-        string rawCount,
-        string rawAmount,
-        string rawHour,
-        MoePartTimeStudentAssistantImplementationField countField,
-        MoePartTimeStudentAssistantImplementationField amountField,
-        MoePartTimeStudentAssistantImplementationField hourField)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            dataSource,
-            universityId,
-            universityKey,
-            category,
-            type,
-            MoePartTimeStudentAssistantImplementationValueParser.ParseCountOrZero(rawCount, raw.SourceRowNumber, countField),
-            MoePartTimeStudentAssistantImplementationValueParser.ParseAmountOrZero(rawAmount, raw.SourceRowNumber, amountField),
-            MoePartTimeStudentAssistantImplementationValueParser.ParseHourOrZero(rawHour, raw.SourceRowNumber, hourField));
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantImplementationImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, MoePartTimeStudentAssistantImplementationField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new MoePartTimeStudentAssistantImplementationImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, MoePartTimeStudentAssistantImplementationField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static int ParseCountOrZero(string rawValue, int rowNumber, MoePartTimeStudentAssistantImplementationField field)
+    {
+        if (ShouldTreatAsZero(rawValue))
+        {
+            return 0;
+        }
+
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantImplementationImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static decimal ParseAmountOrZero(string rawValue, int rowNumber, MoePartTimeStudentAssistantImplementationField field)
+    {
+        if (ShouldTreatAsZero(rawValue))
+        {
+            return 0m;
+        }
+
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out var value) && value >= 0m)
+        {
+            var rounded = Math.Round(value, 0, MidpointRounding.AwayFromZero);
+            if (rounded <= 9999999999m)
+            {
+                return rounded;
+            }
+
+            throw new MoePartTimeStudentAssistantImplementationImportException(
+            [
+                new("AmountOutOfRange", $"Rounded amount '{rawValue}' exceeds target storage range.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        throw new MoePartTimeStudentAssistantImplementationImportException(
+        [
+            new("InvalidAmount", $"Invalid amount '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static decimal ParseHourOrZero(string rawValue, int rowNumber, MoePartTimeStudentAssistantImplementationField field)
+    {
+        if (ShouldTreatAsZero(rawValue))
+        {
+            return 0m;
+        }
+
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (decimal.TryParse(normalized, NumberStyles.Number, CultureInfo.InvariantCulture, out var value) && value >= 0m)
+        {
+            var rounded = Math.Round(value, 2, MidpointRounding.AwayFromZero);
+            if (rounded <= 99999999.99m)
+            {
+                return rounded;
+            }
+
+            throw new MoePartTimeStudentAssistantImplementationImportException(
+            [
+                new("HourOutOfRange", $"Rounded hour '{rawValue}' exceeds target storage range.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        throw new MoePartTimeStudentAssistantImplementationImportException(
+        [
+            new("InvalidHour", $"Invalid hour '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new MoePartTimeStudentAssistantImplementationImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
+    private static bool ShouldTreatAsZero(string rawValue)
+        => string.IsNullOrWhiteSpace(rawValue) ||
+           string.Equals(rawValue.Trim(), "NULL", StringComparison.OrdinalIgnoreCase);
 
     private static MoePartTimeStudentAssistantImplementationRawRow ReadRawRow(
         MoePartTimeStudentAssistantImplementationWorksheetRow row,
@@ -284,8 +326,31 @@ public sealed class MoePartTimeStudentAssistantImplementationApplyBusinessRulesS
 public sealed class MoePartTimeStudentAssistantImplementationShapeTargetStage(MoePartTimeStudentAssistantImplementationSeedPipelineContext? context = null)
     : IShapeTargetStage<MoePartTimeStudentAssistantImplementationBusinessRulesResult, MoePartTimeStudentAssistantImplementationBatch>
 {
+    private const string WorkStudyCategory = "工讀助學金";
+    private const string LivingCategory = "生活助學金";
+    private const string PureAssistanceType = "純助學型";
+    private const string LaborEmploymentType = "勞僱型";
+    private const string ServiceObligationType = "附服務負擔型";
+
     public MoePartTimeStudentAssistantImplementationBatch Execute(MoePartTimeStudentAssistantImplementationBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<MoePartTimeStudentAssistantImplementationRow>();
+        foreach (var row in input.Rows)
+        {
+            rows.Add(CreateTargetRow(row, WorkStudyCategory, PureAssistanceType, row.WorkStudyPureAssistance));
+            rows.Add(CreateTargetRow(row, WorkStudyCategory, LaborEmploymentType, row.WorkStudyLaborEmployment));
+            rows.Add(CreateTargetRow(row, WorkStudyCategory, ServiceObligationType, row.WorkStudyServiceObligation));
+            rows.Add(CreateTargetRow(row, LivingCategory, PureAssistanceType, row.LivingPureAssistance));
+            rows.Add(CreateTargetRow(row, LivingCategory, ServiceObligationType, row.LivingServiceObligation));
+        }
+
+        return new(rows, input.UniversityResolutionMode);
+    }
+
+    private static MoePartTimeStudentAssistantImplementationRow CreateTargetRow(MoePartTimeStudentAssistantImplementationRuledRow row, string category, string type, MoePartTimeStudentAssistantImplementationMetrics metrics)
+        => new(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, category, type, metrics.Count, metrics.NT, metrics.Hour);
+
+
 
     ErrorCollection<MoePartTimeStudentAssistantImplementationBatch> IStage<MoePartTimeStudentAssistantImplementationBusinessRulesResult, ErrorCollection<MoePartTimeStudentAssistantImplementationBatch>>.Execute(MoePartTimeStudentAssistantImplementationBusinessRulesResult input)
         => MoePartTimeStudentAssistantImplementationSeedStageExecution.Execute(
@@ -406,7 +471,7 @@ public sealed class MoePartTimeStudentAssistantImplementationProjectResultStage(
 }
 
 public sealed record MoePartTimeStudentAssistantImplementationBusinessRulesResult(
-    IReadOnlyList<MoePartTimeStudentAssistantImplementationRow> Rows,
+    IReadOnlyList<MoePartTimeStudentAssistantImplementationRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record MoePartTimeStudentAssistantImplementationPrepareWriteInput(

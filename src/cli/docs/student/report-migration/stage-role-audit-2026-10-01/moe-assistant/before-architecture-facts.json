@@ -1,0 +1,464 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "281af36a2ee7c724acfb112dd430c0bdfca66719",
+  "rawGraphSha256": "78300e94fd6a72c483f88cdf7f2e2ece82619607f0dc1a8ff500107c2554698b",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 471,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 12,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalarySeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalarySourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 10,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalarySourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalarySourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 32,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 72,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.InferDataSource(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.NormalizeUniversityId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.NormalizeWorkingMonth(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.ParseCountOrZero(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryField)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.ParseYear(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser.WorkingMonthPattern"
+          ],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryValueParser"
+          ]
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 220,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 240,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 287,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantAvgSalaryProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+          "line": 312,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantAvgSalaryImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "bd09c8ee43dcafa6356b04aebbd738bd758ad9f06a74518f6a0f06d48475b0c6"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 10,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 32,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 72,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.InferDataSource(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.NormalizeUniversityId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.ParseAmountOrZero(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationField)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.ParseCountOrZero(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationField)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.ParseHourOrZero(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationField)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.ParseYear(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser.ShouldTreatAsZero(System.String)"
+          ],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationValueParser"
+          ]
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 283,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 303,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 351,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImplementationProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+          "line": 376,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImplementationImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "ce53505510faa1d8c6adfcd26be872a001dad54b470904a4c9f80506c7ce466f"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 10,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 32,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 72,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantImportException",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantRow",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValueParser.InferDataSource(System.String)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValueParser.NormalizeUniversityId(System.String,System.Int32)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValueParser.ParseCount(System.String,System.Int32,IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantField)",
+            "M:IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValueParser.ParseYear(System.String,System.Int32)"
+          ],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantValueParser"
+          ]
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 182,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 202,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 247,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.MoePartTimeStudentAssistantProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+          "line": 272,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.MoePartTimeStudentAssistantImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "9450d0a3e6a8d7a60228722a627b1219ad6adc7bde56c46d8e161388863c1288"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

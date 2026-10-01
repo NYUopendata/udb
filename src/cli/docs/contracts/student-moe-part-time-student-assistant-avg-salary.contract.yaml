@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_moe_part_time_student_assistant_avg_salary_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.0.1"
+  version: "1.1.0"
   status: implemented
   reviewers:
     - rubber-duck/student19-duck
@@ -174,6 +174,17 @@ normalization:
 pipeline:
   runtime_contract_ref: accounting.cli_runtime.environment
   runtime_mode: infrastructure_seed_data_pipeline_direct
+  role_boundaries:
+    ReadSource: read_and_normalize_source_structure_only
+    Validate: validate_source_headers_and_structure_without_queries
+    ApplyBusinessRules: one_typed_ruled_row_per_accepted_source_with_business_normalization_and_existing_school_port
+    ShapeTarget: own_fixed_12_target_expansion_in_original_order_including_zeros
+    PrepareWrite: technical_projection_audit_defaults_and_placeholders_only
+    Commit: existing_persistence_port_single_transaction_and_one_commit
+    ProjectResult: pure_outcome_projection
+  trace_counts:
+    ApplyBusinessRules_output_and_ShapeTarget_input: accepted_source_rows
+    ShapeTarget_output_and_PrepareWrite_input: expanded_target_rows
   stage_order:
     - ReadSource
     - Validate
@@ -251,6 +262,7 @@ persistence:
       note: legacy form requests dataList.Count() * 12 * 2 * 6 keys, but only one key per prepared row is consumed in the insert loop; CLI allocates exact prepared-row count to avoid artificial sequence gaps.
     RPT_SEQ:
       source: write_plan_zero_based_placeholder
+      bounds: checked_Int32_placeholder_plus_existing_MAX_offset_before_any_Bulk
       sql_offset: select_max_rpt_seq_plus_one
   table_columns:
     ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY.md
@@ -310,4 +322,8 @@ architecture_conformance:
   contract_ref: student.stage_role_conformance
   review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
-  value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+  value_policy: preserve_query_predicates_error_order_valid_numeric_values_target_order_defaults_and_existing_MAX_offset
+  helper_policy: report_only_parser_is_stage_private_no_extra_public_business_entry
+  review_packet_family: ../student/report-migration/stage-role-audit-2026-10-01/moe-assistant/
+  acceptance: both_current_raw_sources_all_fields_whole_plan_before_after_two_rounds_actual_Bulk_rollback_and_schema
+  formal_reference_status: NOT_RUN_user_authorized_source_derived_fixture

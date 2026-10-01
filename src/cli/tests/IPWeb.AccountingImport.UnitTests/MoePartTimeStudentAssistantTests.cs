@@ -44,13 +44,15 @@ public sealed class MoePartTimeStudentAssistantTests
             ],
             "importexcel_flat_headers");
         var validated = new MoePartTimeStudentAssistantValidateStage().Execute(source);
-        var business = new MoePartTimeStudentAssistantApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        var ruled = new MoePartTimeStudentAssistantApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        Assert.Single(ruled.Rows);
+        var business = new MoePartTimeStudentAssistantShapeTargetStage().Execute(ruled);
 
         Assert.Equal(2, business.Rows.Count);
         Assert.Equal(
             [
-                (MoePartTimeStudentAssistantValueParser.AwardAssistantType, 15, "HEDB", "UNI-0001"),
-                (MoePartTimeStudentAssistantValueParser.LaborAssistantType, 27, "HEDB", "UNI-0001"),
+                ("AWARD", 15, "HEDB", "UNI-0001"),
+                ("LABOR", 27, "HEDB", "UNI-0001"),
             ],
             business.Rows.Select(static row => (row.AssistantType, row.Count, row.DataSource, row.UniversityKey)).ToArray());
     }
@@ -66,7 +68,7 @@ public sealed class MoePartTimeStudentAssistantTests
                 DataSource: "HEDB",
                 UniversityId: "0001",
                 UniversityKey: "UNI-0001",
-                AssistantType: MoePartTimeStudentAssistantValueParser.AwardAssistantType,
+                AssistantType: "AWARD",
                 Count: 15),
             new MoePartTimeStudentAssistantRow(
                 SourceRowNumber: 3,
@@ -74,7 +76,7 @@ public sealed class MoePartTimeStudentAssistantTests
                 DataSource: "HEDB",
                 UniversityId: "0001",
                 UniversityKey: "UNI-0001",
-                AssistantType: MoePartTimeStudentAssistantValueParser.LaborAssistantType,
+                AssistantType: "LABOR",
                 Count: 27),
         ], "Legacy");
 
@@ -91,11 +93,11 @@ public sealed class MoePartTimeStudentAssistantTests
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", MoePartTimeStudentAssistantValueParser.InferDataSource("/mnt/openinfo/114/高教司/(1階)【學17】兼任助理-4.xlsx"));
-        Assert.Equal("TVEDB", MoePartTimeStudentAssistantValueParser.InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
+        Assert.Equal("HEDB", InferDataSource("/mnt/openinfo/114/高教司/(1階)【學17】兼任助理-4.xlsx"));
+        Assert.Equal("TVEDB", InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
 
         var ex = Assert.Throws<MoePartTimeStudentAssistantImportException>(
-            () => MoePartTimeStudentAssistantValueParser.InferDataSource("(1階)【學17】兼任助理-4.xlsx"));
+            () => InferDataSource("(1階)【學17】兼任助理-4.xlsx"));
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -139,7 +141,7 @@ public sealed class MoePartTimeStudentAssistantTests
                 YEAR: 113,
                 DATA_SOURCE: "HEDB",
                 UNIVERSITY_KEY: "UNI-0001",
-                ASSISTANT_TYPE: MoePartTimeStudentAssistantValueParser.AwardAssistantType,
+                ASSISTANT_TYPE: "AWARD",
                 COUNT: 15,
                 HAVE_DATA: "Y",
                 ACTIVE: "N",
@@ -253,6 +255,28 @@ public sealed class MoePartTimeStudentAssistantTests
         Assert.Equal(148, context.BulkTables[0].Rows[0]["RPT_SEQ"]);
     }
 
+    [Fact]
+    public void Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        var plan = CreateWritePlan();
+        plan = plan with { Rows = [plan.Rows[0], plan.Rows[0] with { RptSeq = 1 }] };
+        Assert.Throws<OverflowException>(() => persistence.Commit(plan, new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantPersistenceTarget.Mssql)));
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    [Fact]
+    public void Legal_maximum_RPT_SEQ_remains_accepted()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantPersistenceTarget.Mssql));
+        Assert.Equal(int.MaxValue, Assert.Single(context.BulkTables).Rows[0]["RPT_SEQ"]);
+        Assert.True(context.Committed);
+    }
+
     private static MoePartTimeStudentAssistantWritePlan CreateWritePlan()
         => new(
             TableName: "MOE_PART_TIME_STUDENT_ASSISTANT",
@@ -267,13 +291,22 @@ public sealed class MoePartTimeStudentAssistantTests
                     Year: 113,
                     DataSource: "HEDB",
                     UniversityKey: "UNI-0001",
-                    AssistantType: MoePartTimeStudentAssistantValueParser.AwardAssistantType,
+                    AssistantType: "AWARD",
                     Count: 15,
                     HaveData: "Y",
                     Active: "N",
                     TransactionUserKey: "Robot",
                     TransactionUserSerialKey: 1),
             ]);
+
+    private static MoePartTimeStudentAssistantBusinessRulesResult ParseSource(string filePath, string? workingMonth = null)
+    {
+        string[] cells = ["113", "0001", "0", "17"];
+        var source = new MoePartTimeStudentAssistantSourceWorkbook(filePath, "Sheet1", ["學年度", "學校代碼", "獎助生人數", "勞僱型學生兼任助理人數"], [new(5, cells)], "importexcel_flat_headers");
+        return new MoePartTimeStudentAssistantApplyBusinessRulesStage(new StubUniversityResolver()).Execute(new MoePartTimeStudentAssistantValidateStage().Execute(source));
+    }
+
+    private static string InferDataSource(string path) => ParseSource(path).Rows[0].DataSource;
 
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {

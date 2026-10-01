@@ -19,7 +19,7 @@ public static class MoePartTimeStudentAssistantDataTable
                 row.DATA_SOURCE,
                 row.UNIVERSITY_KEY,
                 row.ASSISTANT_TYPE,
-                row.COUNT,
+                row.COUNT is null ? DBNull.Value : row.COUNT.Value,
                 row.HAVE_DATA,
                 row.ACTIVE,
                 row.TRX_DATE,

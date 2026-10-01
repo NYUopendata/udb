@@ -37,6 +37,11 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryImporterFunctionalTests
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ApplyBusinessRules")).OutputCount);
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).InputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).OutputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "PrepareWrite")).InputCount);
+
         var writePlan = persistence.LastWritePlan!;
         Assert.Equal("MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY", writePlan.TableName);
         Assert.Equal(24, writePlan.Rows.Count);

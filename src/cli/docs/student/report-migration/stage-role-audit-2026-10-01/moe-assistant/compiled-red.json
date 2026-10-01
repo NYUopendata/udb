@@ -1,0 +1,256 @@
+{
+  "total": 62,
+  "assertionFailures": 17,
+  "controlsPassed": 45,
+  "compilationErrors": 0,
+  "cases": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Header_map_accepts_school_statistics_alias_and_long_count_headers",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Sql_persistence_offsets_rpt_seq_when_target_table_already_has_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Source_provenance_failure_precedes_row_failures",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Prepare_write_projects_target_columns_and_legacy_audit_defaults",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Sql_persistence_allocates_student_assistant_keys_bulk_inserts_and_commits",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Ruled_data_has_no_target_discriminator",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Shape_owns_fixed_expansion_including_zeros",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Missing_school_precedes_invalid_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Moe_part_time_student_assistant_data_model_member_names_match_table_columns",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Json_persistence_writes_artifact_without_database_side_effects",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Sql_persistence_allocates_keys_bulk_inserts_and_commits",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Data_model_member_names_match_table_columns",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Shape_owns_fixed_expansion_including_zeros",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Normalize_working_month_canonicalizes_raw_literals(rawValue: \"12個月內\", expected: \"12個月內\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Data_table_uses_target_table_column_shape",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Missing_school_precedes_invalid_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Sql_persistence_offsets_rpt_seq_when_target_table_already_has_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Apply_business_rules_coerces_null_to_zero_and_expands_five_detail_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Data_model_member_names_match_table_columns",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Report_only_parser_has_no_extra_public_business_entry",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Sql_persistence_offsets_rpt_seq_when_target_table_already_has_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_storage_rounding_overflow_is_attributed_before_shape(field: WorkStudyPureAssistanceHour, raw: \"99999999.995\", code: \"HourOutOfRange\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_valid_boundaries_and_original_rounding_are_preserved(amount: \"9999999999.49\", hour: \"99999999.994\", expectedAmount: 9999999999, expectedHour: 99999999.989999995)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Legal_maximum_RPT_SEQ_remains_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Ruled_data_has_no_target_discriminator",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Json_persistence_writes_artifact_without_database_side_effects",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Report_only_parser_has_no_extra_public_business_entry",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Header_map_accepts_school_statistics_alias_and_flattened_headers",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Source_provenance_failure_precedes_row_failures",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Rules_preserve_one_source_grain",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Legal_maximum_RPT_SEQ_remains_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_valid_boundaries_and_original_rounding_are_preserved(amount: \"NULL\", hour: \"\", expectedAmount: 0, expectedHour: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Moe_part_time_student_assistant_data_table_uses_target_table_column_shape",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Header_map_accepts_school_statistics_alias_and_flattened_headers",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Legal_maximum_RPT_SEQ_remains_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Report_only_parser_has_no_extra_public_business_entry",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_valid_boundaries_and_original_rounding_are_preserved(amount: \"0.5\", hour: \"0.005\", expectedAmount: 1, expectedHour: 0.01)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Normalize_working_month_canonicalizes_raw_literals(rawValue: \"1個月\", expected: \"1個月\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Normalize_working_month_canonicalizes_raw_literals(rawValue: \"1 個月\", expected: \"1個月\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Source_provenance_failure_precedes_row_failures",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Infra_COUNT_matches_production_nullable_Int32",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Missing_school_precedes_invalid_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Apply_business_rules_coerces_null_to_zero_canonicalizes_month_and_expands_twelve_detail_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_storage_rounding_overflow_is_attributed_before_shape(field: LivingServiceObligationHour, raw: \"99999999.995\", code: \"HourOutOfRange\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Shape_owns_fixed_expansion_including_zeros",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantRoleTests.Rules_preserve_one_source_grain",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryRoleTests.Rules_preserve_one_source_grain",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_storage_rounding_overflow_is_attributed_before_shape(field: LivingServiceObligationAmount, raw: \"9999999999.5\", code: \"AmountOutOfRange\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Normalize_working_month_canonicalizes_raw_literals(rawValue: \"12個月\", expected: \"12個月內\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Apply_business_rules_defaults_data_source_and_expands_award_and_labor_rows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationTests.Sql_persistence_allocates_keys_bulk_inserts_and_commits",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Ruled_data_has_no_target_discriminator",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Normalize_working_month_canonicalizes_raw_literals(rawValue: \"12 個月\", expected: \"12個月內\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantAvgSalaryTests.Data_table_uses_target_table_column_shape",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantTests.Json_persistence_writes_moe_part_time_student_assistant_artifact_without_database_side_effects",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.MoePartTimeStudentAssistantImplementationRoleTests.Decimal_storage_rounding_overflow_is_attributed_before_shape(field: WorkStudyPureAssistanceAmount, raw: \"9999999999.5\", code: \"AmountOutOfRange\")",
+      "outcome": "Failed"
+    }
+  ]
+}

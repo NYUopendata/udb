@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.91.0
+- Version: 1.92.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1202,3 +1202,7 @@ Rules source-school typed metrics；Shape owns5system targets；stageprivate par
 ## 2026-10-01 STAT休退學職責複核0.2.0
 
 Rules sourcegrain→Shape detail與universitysummary→Prepare technicalplan；private numeric／readonlyperiodQueryDTO、repeatPK修正、subtotal與summaryoverflow guard及productionnullable對齊；原orderedJSON及legacy numeric/token保持。Contract/QA review後正式red，再fill。
+
+## 2026-10-01 MOE assistant family role amendment 1.92.0
+
+學17／18／19 contracts1.1.0：Rules source grain、Shape固定2／5／12、private parsing、Prepare technical projection；既有MAX offset保留且Int32 checked。學18明示decimal(10,0)/(10,2)round後上限診斷。兩source current full-field／two-round／actualrollback驗收；formal reference NOT_RUN。

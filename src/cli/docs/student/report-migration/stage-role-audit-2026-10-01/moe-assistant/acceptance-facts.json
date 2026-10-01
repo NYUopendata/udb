@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "headcount",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "f1db452d6c3d0a1147ddca39575c701926e127ae88647e2895058e36928d5ba4",
+        "normalizedSha256": "5f5a0c628c922df48dd57e287c312160d7179660f960fc2da07b7cf78c6ba6f1",
+        "dataChecksum": "3ba622068dacec1d6bdbdb1362b12783346be372d9e0d09a253780e5c9693e43",
+        "normalizedRows": 74,
+        "acceptedSourceRows": 74,
+        "targetRows": 148,
+        "columns": 7,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "0069c55f665f4d99b90db9f8c695158ddd376a9279ed98d2d76a9853a0ad6873",
+        "normalizedSha256": "668e87a91af253e838922b0b649dd405637f9b55acf1dd857afab41fc25f4d8e",
+        "dataChecksum": "97fb53843420b1acc30cdf516845f132733fca2e9dfdd58f59c95bbfa7f76261",
+        "normalizedRows": 73,
+        "acceptedSourceRows": 73,
+        "targetRows": 146,
+        "columns": 7,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 294,
+    "twoRunRows": 588,
+    "columns": 13,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "negative": {
+      "kind": "headcount",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "6ae8f088c072ccc8811a3b664a03b6d0390fdeab6a6bc32f32280bd1f3006e0c",
+        "metadata": "551e5b7d96448b4b01202802d1b20010ff182ab48bc1e28af3efcfb6bed4e0b2",
+        "db-schema": "013f97a479491974821fe61e40a6907aea9688b2896350e6ea8c3a548cfc66c8"
+      },
+      "schoolIssues": 1
+    }
+  },
+  {
+    "kind": "implementation",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "a4be8e80eba57e6d2849a4eb3ab685f7856b66b425caf5455e90b72f9e063f78",
+        "normalizedSha256": "9685aed91383629d37edb52a0347c1866deea5b68370347405344c017ba28a0b",
+        "dataChecksum": "67a4c733334f801fc28c4e389ce95b4d27a24ec3e498d43bf20ff6d74427e891",
+        "normalizedRows": 74,
+        "acceptedSourceRows": 74,
+        "targetRows": 370,
+        "columns": 20,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "0069c55f665f4d99b90db9f8c695158ddd376a9279ed98d2d76a9853a0ad6873",
+        "normalizedSha256": "f09f4f4f016e5f478041e70dee12866cb01e8e66166c7bc16534eb0b4529ab92",
+        "dataChecksum": "f42843e5a96cfe77645c1b3a1c3efeef959ff1f5efa0cb8ecc87c3823444a76a",
+        "normalizedRows": 74,
+        "acceptedSourceRows": 73,
+        "targetRows": 365,
+        "columns": 20,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 735,
+    "twoRunRows": 1470,
+    "columns": 16,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "negative": {
+      "kind": "implementation",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "fea2dfa4459d3c4658a4427cd7e314ac65e75438a9830907b2634ff1f433fdd7",
+        "metadata": "d41dbd9f9c2b3e87950af88e37921f60a8a0e5bd2060446a5a772607b02c6be0",
+        "db-schema": "0470911880a8bd79d4141c659968dd58005fc06c2492410f8e19986900471024"
+      },
+      "schoolIssues": 1
+    }
+  },
+  {
+    "kind": "salary",
+    "profiles": [
+      {
+        "mode": "hedb",
+        "rawSha256": "a4be8e80eba57e6d2849a4eb3ab685f7856b66b425caf5455e90b72f9e063f78",
+        "normalizedSha256": "41d4e1d01bb047d129dc9688df024c21db1807c825e4ffb90bf665956ba2b074",
+        "dataChecksum": "944ce9b6574cc90e7153c723738e6ef12d93ce9b5baf821b3e0c3b54fa671cdf",
+        "normalizedRows": 888,
+        "acceptedSourceRows": 888,
+        "targetRows": 10656,
+        "columns": 18,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      },
+      {
+        "mode": "tvedb",
+        "rawSha256": "0069c55f665f4d99b90db9f8c695158ddd376a9279ed98d2d76a9853a0ad6873",
+        "normalizedSha256": "75d2a0c7cf4445ecf829033912a5a4b8e39aa212c8573f1798ecd1ce0151058a",
+        "dataChecksum": "5cc8340bdc7cb85fcf7fb3f123968a5f69311b78c3c94629bb5d7d75be59b96e",
+        "normalizedRows": 804,
+        "acceptedSourceRows": 804,
+        "targetRows": 9648,
+        "columns": 18,
+        "lexicalMatrix": "PASS",
+        "wholePlan": "PASS"
+      }
+    ],
+    "beforeRows": 20304,
+    "twoRunRows": 40608,
+    "columns": 15,
+    "allSourcePlanDbFields": "PASS",
+    "schema": "PASS",
+    "formalReference": "NOT_RUN",
+    "negative": {
+      "kind": "salary",
+      "actualBulkFailureJointRollback": "PASS",
+      "missingSchoolFailStop": "PASS",
+      "allFieldAndSequenceUnchanged": "PASS",
+      "snapshotSha256": {
+        "db": "11423a6a8801fa1de45dcbf852fe35b227251a5ad162496bfb1729a55d4415c3",
+        "metadata": "120cbae46aa9cb9d15c7abb8a505475e1f7718c9530b8cae0d5c5ab54c588533",
+        "db-schema": "4144f8928fc23c453d1476d5005f214c9cca194d50b743421f0a4cd583147065"
+      },
+      "schoolIssues": 12
+    }
+  }
+]

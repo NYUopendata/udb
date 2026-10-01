@@ -1,9 +1,13 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -70,24 +74,24 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryValidateStage(MoePartTim
 }
 
 [Stage("ApplyBusinessRules", StageBoundary.Effect)]
-public sealed class MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(
+public sealed partial class MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     MoePartTimeStudentAssistantAvgSalarySeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<MoePartTimeStudentAssistantAvgSalaryValidatedSourceWorkbook, MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult>
 {
     public MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult Execute(MoePartTimeStudentAssistantAvgSalaryValidatedSourceWorkbook input)
     {
-        var rows = new List<MoePartTimeStudentAssistantAvgSalaryRow>();
+        var rows = new List<MoePartTimeStudentAssistantAvgSalaryRuledRow>();
         var issues = new List<MoePartTimeStudentAssistantAvgSalaryValidationIssue>();
-        var dataSource = MoePartTimeStudentAssistantAvgSalaryValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = MoePartTimeStudentAssistantAvgSalaryValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = MoePartTimeStudentAssistantAvgSalaryValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -97,22 +101,23 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(
                     ]);
                 }
 
-                var workingMonth = MoePartTimeStudentAssistantAvgSalaryValueParser.NormalizeWorkingMonth(raw.WorkingMonth, raw.SourceRowNumber);
-                rows.AddRange(
-                [
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Below3000SalaryType, raw.AwardBelow3000Count, MoePartTimeStudentAssistantAvgSalaryField.AwardBelow3000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary3001To6000Type, raw.Award3001To6000Count, MoePartTimeStudentAssistantAvgSalaryField.Award3001To6000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary6001To9000Type, raw.Award6001To9000Count, MoePartTimeStudentAssistantAvgSalaryField.Award6001To9000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary9001ToHalfBaseType, raw.Award9001ToHalfBaseCount, MoePartTimeStudentAssistantAvgSalaryField.Award9001ToHalfBaseCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.SalaryHalfBaseToBaseType, raw.AwardHalfBaseToBaseCount, MoePartTimeStudentAssistantAvgSalaryField.AwardHalfBaseToBaseCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.AwardAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.SalaryBaseAndAboveType, raw.AwardBaseAndAboveCount, MoePartTimeStudentAssistantAvgSalaryField.AwardBaseAndAboveCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Below3000SalaryType, raw.LaborBelow3000Count, MoePartTimeStudentAssistantAvgSalaryField.LaborBelow3000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary3001To6000Type, raw.Labor3001To6000Count, MoePartTimeStudentAssistantAvgSalaryField.Labor3001To6000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary6001To9000Type, raw.Labor6001To9000Count, MoePartTimeStudentAssistantAvgSalaryField.Labor6001To9000Count),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.Salary9001ToHalfBaseType, raw.Labor9001ToHalfBaseCount, MoePartTimeStudentAssistantAvgSalaryField.Labor9001ToHalfBaseCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.SalaryHalfBaseToBaseType, raw.LaborHalfBaseToBaseCount, MoePartTimeStudentAssistantAvgSalaryField.LaborHalfBaseToBaseCount),
-                    CreateRow(raw, year, dataSource, universityId, universityKey, workingMonth, MoePartTimeStudentAssistantAvgSalaryValueParser.LaborAssistantType, MoePartTimeStudentAssistantAvgSalaryValueParser.SalaryBaseAndAboveType, raw.LaborBaseAndAboveCount, MoePartTimeStudentAssistantAvgSalaryField.LaborBaseAndAboveCount),
-                ]);
+                var workingMonth = NormalizeWorkingMonth(raw.WorkingMonth, raw.SourceRowNumber);
+                var counts = new System.Collections.ObjectModel.ReadOnlyDictionary<MoePartTimeStudentAssistantAvgSalaryField, int>(new Dictionary<MoePartTimeStudentAssistantAvgSalaryField, int>
+                {
+                    [MoePartTimeStudentAssistantAvgSalaryField.AwardBelow3000Count] = ParseCountOrZero(raw.AwardBelow3000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.AwardBelow3000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Award3001To6000Count] = ParseCountOrZero(raw.Award3001To6000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Award3001To6000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Award6001To9000Count] = ParseCountOrZero(raw.Award6001To9000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Award6001To9000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Award9001ToHalfBaseCount] = ParseCountOrZero(raw.Award9001ToHalfBaseCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Award9001ToHalfBaseCount),
+                    [MoePartTimeStudentAssistantAvgSalaryField.AwardHalfBaseToBaseCount] = ParseCountOrZero(raw.AwardHalfBaseToBaseCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.AwardHalfBaseToBaseCount),
+                    [MoePartTimeStudentAssistantAvgSalaryField.AwardBaseAndAboveCount] = ParseCountOrZero(raw.AwardBaseAndAboveCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.AwardBaseAndAboveCount),
+                    [MoePartTimeStudentAssistantAvgSalaryField.LaborBelow3000Count] = ParseCountOrZero(raw.LaborBelow3000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.LaborBelow3000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Labor3001To6000Count] = ParseCountOrZero(raw.Labor3001To6000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Labor3001To6000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Labor6001To9000Count] = ParseCountOrZero(raw.Labor6001To9000Count, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Labor6001To9000Count),
+                    [MoePartTimeStudentAssistantAvgSalaryField.Labor9001ToHalfBaseCount] = ParseCountOrZero(raw.Labor9001ToHalfBaseCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.Labor9001ToHalfBaseCount),
+                    [MoePartTimeStudentAssistantAvgSalaryField.LaborHalfBaseToBaseCount] = ParseCountOrZero(raw.LaborHalfBaseToBaseCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.LaborHalfBaseToBaseCount),
+                    [MoePartTimeStudentAssistantAvgSalaryField.LaborBaseAndAboveCount] = ParseCountOrZero(raw.LaborBaseAndAboveCount, raw.SourceRowNumber, MoePartTimeStudentAssistantAvgSalaryField.LaborBaseAndAboveCount),
+                });
+                rows.Add(new MoePartTimeStudentAssistantAvgSalaryRuledRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, workingMonth, counts));
             }
             catch (MoePartTimeStudentAssistantAvgSalaryImportException ex)
             {
@@ -136,27 +141,107 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(
         return new MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult(rows, universityKeyResolver.Mode);
     }
 
-    private static MoePartTimeStudentAssistantAvgSalaryRow CreateRow(
-        MoePartTimeStudentAssistantAvgSalaryRawRow raw,
-        int year,
-        string dataSource,
-        string universityId,
-        string universityKey,
-        string workingMonth,
-        string assistantType,
-        string salaryType,
-        string rawCount,
-        MoePartTimeStudentAssistantAvgSalaryField countField)
-        => new(
-            raw.SourceRowNumber,
-            year,
-            dataSource,
-            universityId,
-            universityKey,
-            workingMonth,
-            assistantType,
-            salaryType,
-            MoePartTimeStudentAssistantAvgSalaryValueParser.ParseCountOrZero(rawCount, raw.SourceRowNumber, countField));
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, MoePartTimeStudentAssistantAvgSalaryField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, MoePartTimeStudentAssistantAvgSalaryField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeWorkingMonth(string rawValue, int rowNumber)
+    {
+        var normalized = Regex.Replace(rawValue.Trim(), @"\s+", string.Empty);
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+            [
+                new("MissingWorkingMonth", "Working month is required.", rowNumber, MoePartTimeStudentAssistantAvgSalaryField.WorkingMonth.ToString()),
+            ]);
+        }
+
+        var match = WorkingMonthPattern().Match(normalized);
+        if (!match.Success ||
+            !int.TryParse(match.Groups[1].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var month) ||
+            month < 1 ||
+            month > 12)
+        {
+            throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+            [
+                new("InvalidWorkingMonth", $"Invalid working month '{rawValue}'.", rowNumber, MoePartTimeStudentAssistantAvgSalaryField.WorkingMonth.ToString()),
+            ]);
+        }
+
+        return month == 12 ? "12個月內" : $"{month}個月";
+    }
+
+    private static int ParseCountOrZero(string rawValue, int rowNumber, MoePartTimeStudentAssistantAvgSalaryField field)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue) ||
+            string.Equals(rawValue.Trim(), "NULL", StringComparison.OrdinalIgnoreCase))
+        {
+            return 0;
+        }
+
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new MoePartTimeStudentAssistantAvgSalaryImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
+    [GeneratedRegex(@"^([0-9]{1,2})個月(?:內)?$", RegexOptions.CultureInvariant)]
+    private static partial Regex WorkingMonthPattern();
 
     private static MoePartTimeStudentAssistantAvgSalaryRawRow ReadRawRow(
         MoePartTimeStudentAssistantAvgSalaryWorksheetRow row,
@@ -221,8 +306,37 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryApplyBusinessRulesStage(
 public sealed class MoePartTimeStudentAssistantAvgSalaryShapeTargetStage(MoePartTimeStudentAssistantAvgSalarySeedPipelineContext? context = null)
     : IShapeTargetStage<MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult, MoePartTimeStudentAssistantAvgSalaryBatch>
 {
+    private const string AwardAssistantType = "獎助生";
+    private const string LaborAssistantType = "勞僱型學生兼任助理";
+    private const string Below3000SalaryType = "3000";
+    private const string Salary3001To6000Type = "6000";
+    private const string Salary6001To9000Type = "9000";
+    private const string Salary9001ToHalfBaseType = "9000-half";
+    private const string SalaryHalfBaseToBaseType = "half-base";
+    private const string SalaryBaseAndAboveType = "base";
+
     public MoePartTimeStudentAssistantAvgSalaryBatch Execute(MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<MoePartTimeStudentAssistantAvgSalaryRow>();
+        foreach (var row in input.Rows)
+        {
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, Below3000SalaryType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.AwardBelow3000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, Salary3001To6000Type, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Award3001To6000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, Salary6001To9000Type, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Award6001To9000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, Salary9001ToHalfBaseType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Award9001ToHalfBaseCount]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, SalaryHalfBaseToBaseType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.AwardHalfBaseToBaseCount]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, AwardAssistantType, SalaryBaseAndAboveType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.AwardBaseAndAboveCount]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, Below3000SalaryType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.LaborBelow3000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, Salary3001To6000Type, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Labor3001To6000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, Salary6001To9000Type, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Labor6001To9000Count]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, Salary9001ToHalfBaseType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.Labor9001ToHalfBaseCount]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, SalaryHalfBaseToBaseType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.LaborHalfBaseToBaseCount]));
+            rows.Add(new MoePartTimeStudentAssistantAvgSalaryRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, row.WorkingMonth, LaborAssistantType, SalaryBaseAndAboveType, row.Counts[MoePartTimeStudentAssistantAvgSalaryField.LaborBaseAndAboveCount]));
+        }
+
+        return new(rows, input.UniversityResolutionMode);
+    }
+
 
     ErrorCollection<MoePartTimeStudentAssistantAvgSalaryBatch> IStage<MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult, ErrorCollection<MoePartTimeStudentAssistantAvgSalaryBatch>>.Execute(MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult input)
         => MoePartTimeStudentAssistantAvgSalarySeedStageExecution.Execute(
@@ -342,7 +456,7 @@ public sealed class MoePartTimeStudentAssistantAvgSalaryProjectResultStage(MoePa
 }
 
 public sealed record MoePartTimeStudentAssistantAvgSalaryBusinessRulesResult(
-    IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryRow> Rows,
+    IReadOnlyList<MoePartTimeStudentAssistantAvgSalaryRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record MoePartTimeStudentAssistantAvgSalaryPrepareWriteInput(

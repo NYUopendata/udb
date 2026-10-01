@@ -80,16 +80,18 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
             "importexcel_flat_headers");
 
         var validated = new MoePartTimeStudentAssistantImplementationValidateStage().Execute(source);
-        var business = new MoePartTimeStudentAssistantImplementationApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        var ruled = new MoePartTimeStudentAssistantImplementationApplyBusinessRulesStage(new StubUniversityResolver()).Execute(validated);
+        Assert.Single(ruled.Rows);
+        var business = new MoePartTimeStudentAssistantImplementationShapeTargetStage().Execute(ruled);
 
         Assert.Equal(5, business.Rows.Count);
         Assert.Equal(
         [
-            (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType, 0, 0m, 0m, "HEDB", "UNI-0001"),
-            (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType, 4227, 9592m, 42m, "HEDB", "UNI-0001"),
-            (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType, 4272, 11673m, 51m, "HEDB", "UNI-0001"),
-            (MoePartTimeStudentAssistantImplementationValueParser.LivingCategory, MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType, 0, 0m, 0m, "HEDB", "UNI-0001"),
-            (MoePartTimeStudentAssistantImplementationValueParser.LivingCategory, MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType, 341, 7613m, 18m, "HEDB", "UNI-0001"),
+            ("工讀助學金", "純助學型", 0, 0m, 0m, "HEDB", "UNI-0001"),
+            ("工讀助學金", "勞僱型", 4227, 9592m, 42m, "HEDB", "UNI-0001"),
+            ("工讀助學金", "附服務負擔型", 4272, 11673m, 51m, "HEDB", "UNI-0001"),
+            ("生活助學金", "純助學型", 0, 0m, 0m, "HEDB", "UNI-0001"),
+            ("生活助學金", "附服務負擔型", 341, 7613m, 18m, "HEDB", "UNI-0001"),
         ],
         business.Rows.Select(static row => (row.Category, row.Type, row.Count, row.NT, row.Hour, row.DataSource, row.UniversityKey)).ToArray());
     }
@@ -97,11 +99,11 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", MoePartTimeStudentAssistantImplementationValueParser.InferDataSource("/mnt/openinfo/114/高教司/(1階)【學18、學19】兼任助理-3.xlsx"));
-        Assert.Equal("TVEDB", MoePartTimeStudentAssistantImplementationValueParser.InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
+        Assert.Equal("HEDB", InferDataSource("/mnt/openinfo/114/高教司/(1階)【學18、學19】兼任助理-3.xlsx"));
+        Assert.Equal("TVEDB", InferDataSource("/mnt/openinfo/114/技職司/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx"));
 
         var ex = Assert.Throws<MoePartTimeStudentAssistantImplementationImportException>(
-            () => MoePartTimeStudentAssistantImplementationValueParser.InferDataSource("(1階)【學18、學19】兼任助理-3.xlsx"));
+            () => InferDataSource("(1階)【學18、學19】兼任助理-3.xlsx"));
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -148,8 +150,8 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
                 YEAR: 113,
                 DATA_SOURCE: "HEDB",
                 UNIVERSITY_KEY: "UNI-0001",
-                CATEGORY: MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory,
-                TYPE: MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType,
+                CATEGORY: "工讀助學金",
+                TYPE: "勞僱型",
                 COUNT: 4227,
                 NT: 9592m,
                 HOUR: 42m,
@@ -269,6 +271,28 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
         Assert.Equal(370, context.BulkTables[0].Rows[0]["RPT_SEQ"]);
     }
 
+    [Fact]
+    public void Late_RPT_SEQ_overflow_fails_before_any_Bulk_or_Commit()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantImplementationPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        var plan = CreateWritePlan();
+        plan = plan with { Rows = [plan.Rows[0], plan.Rows[0] with { RptSeq = 1 }] };
+        Assert.Throws<OverflowException>(() => persistence.Commit(plan, new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantImplementationPersistenceTarget.Mssql)));
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    [Fact]
+    public void Legal_maximum_RPT_SEQ_remains_accepted()
+    {
+        var context = new RecordingDbContext { NextRptSeq = int.MaxValue };
+        var persistence = new SqlMoePartTimeStudentAssistantImplementationPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService());
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", null, false, "json", MoePartTimeStudentAssistantImplementationPersistenceTarget.Mssql));
+        Assert.Equal(int.MaxValue, Assert.Single(context.BulkTables).Rows[0]["RPT_SEQ"]);
+        Assert.True(context.Committed);
+    }
+
     private static MoePartTimeStudentAssistantImplementationWritePlan CreateWritePlan()
         => new(
             TableName: "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION",
@@ -283,8 +307,8 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
                     Year: 113,
                     DataSource: "HEDB",
                     UniversityKey: "UNI-0001",
-                    Category: MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory,
-                    Type: MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType,
+                    Category: "工讀助學金",
+                    Type: "勞僱型",
                     Count: 4227,
                     NT: 9592m,
                     Hour: 42m,
@@ -293,6 +317,15 @@ public sealed class MoePartTimeStudentAssistantImplementationTests
                     TransactionUserKey: "Robot",
                     TransactionUserSerialKey: 1),
             ]);
+
+    private static MoePartTimeStudentAssistantImplementationBusinessRulesResult ParseSource(string filePath, string? workingMonth = null)
+    {
+        string[] cells = ["113", "公立", "一般大學", "0001", "A", "0", "12.5", "1.235", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"];
+        var source = new MoePartTimeStudentAssistantImplementationSourceWorkbook(filePath, "Sheet1", MoePartTimeStudentAssistantImplementationHeaderMapBuilder.LegacyHeaders, [new(5, cells)], "importexcel_flat_headers");
+        return new MoePartTimeStudentAssistantImplementationApplyBusinessRulesStage(new StubUniversityResolver()).Execute(new MoePartTimeStudentAssistantImplementationValidateStage().Execute(source));
+    }
+
+    private static string InferDataSource(string path) => ParseSource(path).Rows[0].DataSource;
 
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {

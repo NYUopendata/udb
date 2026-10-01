@@ -8,7 +8,7 @@ public sealed record MoePartTimeStudentAssistantDataModel(
     string DATA_SOURCE,
     string UNIVERSITY_KEY,
     string ASSISTANT_TYPE,
-    int COUNT,
+    int? COUNT,
     string HAVE_DATA,
     string ACTIVE,
     string TRX_DATE,

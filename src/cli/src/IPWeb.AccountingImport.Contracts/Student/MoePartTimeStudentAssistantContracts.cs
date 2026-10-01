@@ -44,6 +44,16 @@ public sealed record MoePartTimeStudentAssistantRawRow(
     string AwardCount,
     string LaborCount);
 
+[DataContract("student.moe_part_time_student_assistant.ruled_row")]
+public sealed record MoePartTimeStudentAssistantRuledRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    int AwardCount,
+    int LaborCount);
+
 [DataContract("student.moe_part_time_student_assistant.normalized_row")]
 public sealed record MoePartTimeStudentAssistantRow(
     int SourceRowNumber,

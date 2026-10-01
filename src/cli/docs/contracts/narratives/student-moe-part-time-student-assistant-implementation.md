@@ -1,9 +1,9 @@
 # MoePartTimeStudentAssistantImplementation narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-05-27
+- Last updated: 2026-10-01
 - Contract binding: `../student-moe-part-time-student-assistant-implementation.contract.yaml`
 - Changelog:
   - 1.0.0 / 2026-05-27: Added the second assistant-family student CLI slice contract for `學18 -> MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`.
@@ -112,3 +112,11 @@ Target table 是 `MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION`。Legacy 寫�
 ## 2026-10-01 Stage effect amendment 1.0.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 1.1.0：七角色職責修正
+
+Rules 一筆 accepted source 對應一筆 typed ruled 資料，保留校碼／school lookup／來源判定與原 numeric 錯誤順序；Shape 擁有固定5筆目標展列、原 tokens、原順序與零值。Prepare 只處理既有 audit／temporary keys／local indexes。report-only parser 收回 stage-private，HeaderMapBuilder 維持 ReadSource／Validate 純結構共用。既有 Seed 介面／泛型足以完成，無新增 engine 或編排。
+
+MSSQL 仍使用原同 transaction 的 SEQ_RPT 與 MAX RPT_SEQ offset；offset 加法 checked Int32，晚列超界必須在任何 Bulk 前失敗且 SEQ 回滾。JSON local indexes 與完整 write plan 值不變。Trace Rules output 與 Shape input 改為 accepted source 數，Shape output 是 expanded target 數。驗收含兩個當前 raw 來源逐欄／完整 ordered plan 前後、兩輪同 DB 全欄／keys／SEQ／實際 Bulk rollback，以及 canonical DDL／model／DataTable／actual schema。正式 reference NOT_RUN；既有驗收與歷史 source SHA 保留。
+
+明示 correctness change：既有 rounding 後金額必須不超9999999999，時數不超99999999.99；分別在Rules以AmountOutOfRange／HourOutOfRange標示原source row／field，禁止 JSON接受而SQL於Bulk才溢位。既有blank／NULL零值、非負政策及合法數值rounding保留。

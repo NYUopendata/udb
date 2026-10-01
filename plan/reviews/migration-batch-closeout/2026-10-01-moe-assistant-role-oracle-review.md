@@ -1,0 +1,22 @@
+# MOE 學17／18／19：readonly oracle 審查
+
+日期：2026-10-01。範圍為moe-assistant/verify-acceptance.py、capture-db.py及六個Pythonregressions。審工具可信度，不修改runtime，不代替尚未staged的完整finalcloseout。
+
+## Verdict
+
+**Oracle設計審查 PASS。無必要修訂 finding。** 未發現前批columnset／UnicodeSQLtype／decimalprecision類shortcut。Reviewer獨立重跑六個regressions全部PASS，並用工具解析三份canonicalDDL，確實取得13／16／15欄；學18NT為decimal(10,0)、HOUR為decimal(10,2)、storage9bytes。
+
+## 核對內容
+
+- Source讀取OpenXML lexical cells，pinraw／normalizedSHA，逐manifest指定的原data區間和全部headers-width cells比較；只允許既有skipBlankSpacerRows變換。Row值未在lexical比較前Trim／float轉字串。這些實際manifest對應六profile／三currentraw，與舊provenance分開。
+- Independentexpectedrows不importruntime／parser／Shape；headcountstrictcount、implementation／salaryblank／NULL0、schoolkeys、sourceorigin、workingmonth、2／5／12tokens及source-majororder獨立組成。Readeraggregate／spacer判斷在year更新前完成，避免污染carry-forward；學18source148原rows不被直接當147acceptedcounts。Currentprofileoracle是指定來源驗收，不宣稱通用readerimplementation。
+- Decimal使用Decimal解析JSON與來源，非負域ROUND_HALF_UP與原AwayFromZero相符，NTround0／HOURround2之後再驗storagebound。兩個臨界進位反例有regression；比較不採float或容差。Validbusiness／auditdefaults和zeros每列驗證，不只total sum。
+- Before／afterartifact schema和wholewritePlan metadata、orderedrows與source-derivedexpectedexact；rows數及所有targetfields都由expected展開核對。DB兩輪全列依combinedsourcesorder驗原MAXoffset後RPT_SEQ／SEQbusinesshexkeys；exactSQLcolumnset再逐欄比值，nullable欄要求存在，不能以if-present跳过。
+- Schema直接比較actualsql字典與canonicalDDL字典，涵蓋names／order／exactvarchar-or-nvarchar／nullable／byte length／precision／scale；再比model／DataTableCLR、nullability及Stringcapacity。Decimalmodel只能提供CLR型別，真正precision／scale由DDL與actualDB比較，沒有用CLR Decimal替代SQLprecision。六regressions含同欄數換欄、missingnullcolumn、wrongdecimalvalue、Unicode swap及decimalscale swap。
+- capture-db使用validatedDB名稱、固定tableallowlist、sqlcmd-b／-d、環境憑證，僅SELECT全表／SEQ／schema；ORDER BY RPT_SEQ及INCLUDE_NULL_VALUES保留完整且可重現的row證據。它不呼叫importer、不resetDB、不變更reference。Localhostport為本次隔離驗收環境，finalreview仍須核實際DB與snapshot來源。
+
+## 驗收界線
+
+TRX_DATE由clock產生，actualDBoracle只驗format；固定clock值另由單元驗證，不能稱此欄是source-derivedtimestamp exact。FormalreferenceNOT_RUN，currentfixtures不等同正式production建置SQL。
+
+主agent已提供三profileactualtworuns588／1470／40608與negativefacts；這個review僅核工具設計與六regressions，不預簽final資料結果。後續finalstagedreview仍需對最終工具版本獨立重跑三profile全來源／schema／DBoracle、negative前後完整exports／SEQhash及必要liveDB核對。

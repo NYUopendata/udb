@@ -37,13 +37,18 @@ public sealed class MoePartTimeStudentAssistantImplementationImporterFunctionalT
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
 
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ApplyBusinessRules")).OutputCount);
+        Assert.Equal(outcome.SourceRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).InputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "ShapeTarget")).OutputCount);
+        Assert.Equal(outcome.PreparedRowCount, Assert.Single(outcome.StageTraces.Where(trace => trace.Stage == "PrepareWrite")).InputCount);
+
         var writePlan = persistence.LastWritePlan!;
         Assert.Equal("MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION", writePlan.TableName);
         Assert.Equal(10, writePlan.Rows.Count);
         Assert.Equal("UNI-0002", writePlan.Rows[5].UniversityKey);
         Assert.Equal(113, writePlan.Rows[5].Year);
-        Assert.Equal(MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, writePlan.Rows[5].Category);
-        Assert.Equal(MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType, writePlan.Rows[6].Type);
+        Assert.Equal("工讀助學金", writePlan.Rows[5].Category);
+        Assert.Equal("勞僱型", writePlan.Rows[6].Type);
         Assert.Equal(26, writePlan.Rows[9].Count);
         Assert.Equal(6000m, writePlan.Rows[9].NT);
         Assert.Equal(15m, writePlan.Rows[9].Hour);
@@ -111,11 +116,11 @@ public sealed class MoePartTimeStudentAssistantImplementationImporterFunctionalT
         Assert.Equal(5, outcome.PreparedRowCount);
         Assert.Equal(
             [
-                (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType, 0, 0m, 0m, "TVEDB", "UNI-0022"),
-                (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.LaborEmploymentType, 0, 0m, 0m, "TVEDB", "UNI-0022"),
-                (MoePartTimeStudentAssistantImplementationValueParser.WorkStudyCategory, MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType, 0, 0m, 0m, "TVEDB", "UNI-0022"),
-                (MoePartTimeStudentAssistantImplementationValueParser.LivingCategory, MoePartTimeStudentAssistantImplementationValueParser.PureAssistanceType, 63, 3000m, 0m, "TVEDB", "UNI-0022"),
-                (MoePartTimeStudentAssistantImplementationValueParser.LivingCategory, MoePartTimeStudentAssistantImplementationValueParser.ServiceObligationType, 0, 0m, 0m, "TVEDB", "UNI-0022"),
+                ("工讀助學金", "純助學型", 0, 0m, 0m, "TVEDB", "UNI-0022"),
+                ("工讀助學金", "勞僱型", 0, 0m, 0m, "TVEDB", "UNI-0022"),
+                ("工讀助學金", "附服務負擔型", 0, 0m, 0m, "TVEDB", "UNI-0022"),
+                ("生活助學金", "純助學型", 63, 3000m, 0m, "TVEDB", "UNI-0022"),
+                ("生活助學金", "附服務負擔型", 0, 0m, 0m, "TVEDB", "UNI-0022"),
             ],
             persistence.LastWritePlan!.Rows.Select(static row => (row.Category, row.Type, row.Count, row.NT, row.Hour, row.DataSource, row.UniversityKey)).ToArray());
     }
@@ -142,6 +147,27 @@ public sealed class MoePartTimeStudentAssistantImplementationImporterFunctionalT
         Assert.Contains(outcome.Issues, issue => issue.Code == "MissingRequiredHeader" && issue.Field == MoePartTimeStudentAssistantImplementationField.WorkStudyPureAssistanceAmount.ToString());
         Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
+    }
+
+    [Theory]
+    [InlineData(6, "9999999999.5", "AmountOutOfRange", "WorkStudyPureAssistanceAmount")]
+    [InlineData(7, "99999999.995", "HourOutOfRange", "WorkStudyPureAssistanceHour")]
+    public void Late_decimal_storage_failure_stops_before_shape_and_persistence(int index, string raw, string code, string field)
+    {
+        string[] first = ["113", "公立", "一般大學", "0001", "A", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1"];
+        var second = first.ToArray();
+        second[index] = raw;
+        var path = TestWorkbookFactory.CreateWorkbook("高教司-學18-late-overflow.xlsx", "學18", [MoePartTimeStudentAssistantImplementationHeaderMapBuilder.LegacyHeaders.ToArray(), first, second]);
+        var persistence = new RecordingMoePartTimeStudentAssistantImplementationPersistence();
+        var outcome = MoePartTimeStudentAssistantImplementationImporter.CreateDefault(persistence, new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["0001"] = "UNI-0001" }))
+            .Import(new(path, "學18", true, "json"));
+        Assert.False(outcome.Success);
+        var issue = Assert.Single(outcome.Issues);
+        Assert.Equal(code, issue.Code);
+        Assert.Equal(field, issue.Field);
+        Assert.Equal(3, issue.SourceRowNumber);
+        Assert.Null(persistence.LastWritePlan);
+        Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage is "ShapeTarget" or "PrepareWrite" or "Commit");
     }
 
     private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver

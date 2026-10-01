@@ -55,6 +55,16 @@ public sealed record MoePartTimeStudentAssistantAvgSalaryRawRow(
     string LaborHalfBaseToBaseCount,
     string LaborBaseAndAboveCount);
 
+[DataContract("student.moe_part_time_student_assistant_avg_salary.ruled_row")]
+public sealed record MoePartTimeStudentAssistantAvgSalaryRuledRow(
+    int SourceRowNumber,
+    int Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string WorkingMonth,
+    IReadOnlyDictionary<MoePartTimeStudentAssistantAvgSalaryField, int> Counts);
+
 [DataContract("student.moe_part_time_student_assistant_avg_salary.normalized_row")]
 public sealed record MoePartTimeStudentAssistantAvgSalaryRow(
     int SourceRowNumber,

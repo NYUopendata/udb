@@ -1,9 +1,12 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using IPWeb.AccountingImport.Contracts.Student;
+
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
-using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -77,17 +80,17 @@ public sealed class MoePartTimeStudentAssistantApplyBusinessRulesStage(
 {
     public MoePartTimeStudentAssistantBusinessRulesResult Execute(MoePartTimeStudentAssistantValidatedSourceWorkbook input)
     {
-        var rows = new List<MoePartTimeStudentAssistantRow>();
+        var rows = new List<MoePartTimeStudentAssistantRuledRow>();
         var issues = new List<MoePartTimeStudentAssistantValidationIssue>();
-        var dataSource = MoePartTimeStudentAssistantValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = MoePartTimeStudentAssistantValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = MoePartTimeStudentAssistantValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -97,25 +100,10 @@ public sealed class MoePartTimeStudentAssistantApplyBusinessRulesStage(
                     ]);
                 }
 
-                var awardCount = MoePartTimeStudentAssistantValueParser.ParseCount(raw.AwardCount, raw.SourceRowNumber, MoePartTimeStudentAssistantField.AwardCount);
-                var laborCount = MoePartTimeStudentAssistantValueParser.ParseCount(raw.LaborCount, raw.SourceRowNumber, MoePartTimeStudentAssistantField.LaborCount);
+                var awardCount = ParseCount(raw.AwardCount, raw.SourceRowNumber, MoePartTimeStudentAssistantField.AwardCount);
+                var laborCount = ParseCount(raw.LaborCount, raw.SourceRowNumber, MoePartTimeStudentAssistantField.LaborCount);
 
-                rows.Add(new MoePartTimeStudentAssistantRow(
-                    raw.SourceRowNumber,
-                    year,
-                    dataSource,
-                    universityId,
-                    universityKey,
-                    MoePartTimeStudentAssistantValueParser.AwardAssistantType,
-                    awardCount));
-                rows.Add(new MoePartTimeStudentAssistantRow(
-                    raw.SourceRowNumber,
-                    year,
-                    dataSource,
-                    universityId,
-                    universityKey,
-                    MoePartTimeStudentAssistantValueParser.LaborAssistantType,
-                    laborCount));
+                rows.Add(new MoePartTimeStudentAssistantRuledRow(raw.SourceRowNumber, year, dataSource, universityId, universityKey, awardCount, laborCount));
             }
             catch (MoePartTimeStudentAssistantImportException ex)
             {
@@ -137,6 +125,73 @@ public sealed class MoePartTimeStudentAssistantApplyBusinessRulesStage(
         }
 
         return new MoePartTimeStudentAssistantBusinessRulesResult(rows, universityKeyResolver.Mode);
+    }
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, MoePartTimeStudentAssistantField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new MoePartTimeStudentAssistantImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, MoePartTimeStudentAssistantField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, MoePartTimeStudentAssistantField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new MoePartTimeStudentAssistantImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new MoePartTimeStudentAssistantImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
     }
 
     private static MoePartTimeStudentAssistantRawRow ReadRawRow(
@@ -183,8 +238,21 @@ public sealed class MoePartTimeStudentAssistantApplyBusinessRulesStage(
 public sealed class MoePartTimeStudentAssistantShapeTargetStage(MoePartTimeStudentAssistantSeedPipelineContext? context = null)
     : IShapeTargetStage<MoePartTimeStudentAssistantBusinessRulesResult, MoePartTimeStudentAssistantBatch>
 {
+    private const string AwardAssistantType = "AWARD";
+    private const string LaborAssistantType = "LABOR";
+
     public MoePartTimeStudentAssistantBatch Execute(MoePartTimeStudentAssistantBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<MoePartTimeStudentAssistantRow>();
+        foreach (var row in input.Rows)
+        {
+            rows.Add(new MoePartTimeStudentAssistantRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, AwardAssistantType, row.AwardCount));
+            rows.Add(new MoePartTimeStudentAssistantRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityId, row.UniversityKey, LaborAssistantType, row.LaborCount));
+        }
+
+        return new(rows, input.UniversityResolutionMode);
+    }
+
 
     ErrorCollection<MoePartTimeStudentAssistantBatch> IStage<MoePartTimeStudentAssistantBusinessRulesResult, ErrorCollection<MoePartTimeStudentAssistantBatch>>.Execute(MoePartTimeStudentAssistantBusinessRulesResult input)
         => MoePartTimeStudentAssistantSeedStageExecution.Execute(
@@ -302,7 +370,7 @@ public sealed class MoePartTimeStudentAssistantProjectResultStage(MoePartTimeStu
 }
 
 public sealed record MoePartTimeStudentAssistantBusinessRulesResult(
-    IReadOnlyList<MoePartTimeStudentAssistantRow> Rows,
+    IReadOnlyList<MoePartTimeStudentAssistantRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record MoePartTimeStudentAssistantPrepareWriteInput(
