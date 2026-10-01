@@ -8,7 +8,7 @@ Version: 1.3.0；2026-10-01；使用者授權：釐清後逐一依 SOP 遷移。
 | --- | --- | --- |
 | 1 | SIRD_ASSISTANCES_FOR_STUDENT | 新找到正式114提供之113學年度技專明細，原始13欄、legacy10必需欄皆對上；學期113/1、TVEDB、303來源列。完整SOP／review PASS，先commit再下一批。 |
 | 2 | STAT_ACCOMMODATION_STATUS | 七stage與完整source329→兩輪658／schema21／43桶PASS；CITY使用者授權simulated，realNOT_RUN；finalreview PASS／commit `f36f38effa134d572fead830c4515945a8a73e36`，正式SQL到位另行重播。 |
-| 3 | STUDB 休學學生狀態追蹤 | 實體來源631、YEAR113、SYS_HEIP八學位模擬／正式NOT_RUN；七stage／schema17／两轮1262／failedBulk-SEQrollbackPASS，finalreview／commit後才下一批。 |
+| 3 | STUDB 休學學生狀態追蹤 | 實體來源631、YEAR113、SYS_HEIP八學位模擬／正式NOT_RUN；七stage／schema17／两轮1262／failedBulk-SEQrollbackPASS，finalreview PASS／commit `d04b43c3108469bdef91ca187e1b5786288dd703`，下一批退學雙入口。 |
 | 4 | STUDB 退學學生狀態追蹤／ChineseDegreeDropOutStatus | 同一正式source可讀，但兩legacy路徑的schema／mapping需核對後裁定共用或不同profile，不能只因同表就稱duplicate。 |
 | 5 | STUDB 在學生統計 | 1141205來源可讀；先還原degree寬表與row-grain、相關lookup。 |
 | excluded | SIRD新生來源、校外實習、輔導、程式設計學程 | 使用者2026-10-01明示不用migration；OUT_OF_SCOPE。 |

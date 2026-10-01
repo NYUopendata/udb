@@ -146,6 +146,6 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-step Recommendation
 
-住宿STAT114/1已完成七階段與完整source/DB parity，final review PASS，commit `f36f38effa134d572fead830c4515945a8a73e36` 已完成，STUDB休學本批驗收完成，正在review／commit。CITY使用授權模擬，正式reference仍NOT_RUN；不把模擬簽核等同正式代碼驗收。
+住宿STAT114/1已完成七階段與完整source/DB parity，final review PASS，commit `f36f38effa134d572fead830c4515945a8a73e36` 已完成，STUDB休學commit `d04b43c3108469bdef91ca187e1b5786288dd703` 已完成，下一批退學雙入口釐清。CITY使用授權模擬，正式reference仍NOT_RUN；不把模擬簽核等同正式代碼驗收。
 
-住宿本批commit後，依序STUDB休學、退學兩入口reverse、在學生。四項SIRD OUT_OF_SCOPE；SIRD住宿SUPERSEDED_BY_STAT。剩3個CLI_PENDING legacy entries（退學2／在學生1），退學兩路徑是否同slice須reverse裁定；每批完整SOP再下一批。既有已完成報表全域role補審另列follow-up。
+住宿與休學已commit；依序退學兩入口reverse、在學生。四項SIRD OUT_OF_SCOPE；SIRD住宿SUPERSEDED_BY_STAT。剩3個CLI_PENDING legacy entries（退學2／在學生1），退學兩路徑是否同slice須reverse裁定；每批完整SOP再下一批。既有已完成報表全域role補審另列follow-up。
