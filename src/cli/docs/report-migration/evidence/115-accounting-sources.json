@@ -1,0 +1,60 @@
+[
+  {
+    "alias": "W1",
+    "exists": true,
+    "worksheets": [
+      "學校清單",
+      "財2-1",
+      "財2-2",
+      "財2-3"
+    ],
+    "sha256": "0aef820ae385ff583c70996ec64703b439789f5942fd67a2435d4ae6c0a8621b",
+    "size": 51751,
+    "root_alias": "accounting-115",
+    "relative_path": "(1階)(會計私立-嘉芸)財2-1至財2-3.xlsx"
+  },
+  {
+    "alias": "W2",
+    "exists": true,
+    "worksheets": [
+      "學校清單",
+      "財1-4",
+      "財1-5",
+      "財1-6-113年度查核(已更新至115年3月) ",
+      "財1-6-114年度查核(已更新至115年3月) "
+    ],
+    "sha256": "838297b9046a6fdd6b10f18651b0204e45952ed187485829e9971f8e2d28dc6a",
+    "size": 42951,
+    "root_alias": "accounting-115",
+    "relative_path": "(2階)(會計國立-昱宏)財1-4至財1-6-給二科(115.04.20).xlsx"
+  },
+  {
+    "alias": "W3",
+    "exists": true,
+    "worksheets": [
+      "學校清單",
+      "財2-4(0130已提供)",
+      "財2-6",
+      "財2-7",
+      "財2-8",
+      "財2-10"
+    ],
+    "sha256": "4afde92c00242274c0fecb009f433f42ee45aed645855a77e5fa0bc14d831e63",
+    "size": 97540,
+    "root_alias": "accounting-115",
+    "relative_path": "(2階)(會計私立)財2-4、財2-6至財2-10_-_備查後資料0419.xlsx"
+  },
+  {
+    "alias": "W4",
+    "exists": true,
+    "worksheets": [
+      "114年全部畫面",
+      "尚需追蹤名單1",
+      "尚需追蹤名單"
+    ],
+    "sha256": "e58c77d50c5a4a99c33090f474aed11607fb6d0a0a37b21c703e96fd80129dd3",
+    "size": 861134,
+    "root_alias": "accounting-115",
+    "relative_path": "財2-9  114年委託會計師查核第1版公告(截至115.3.31改善情形).xlsx"
+  }
+]

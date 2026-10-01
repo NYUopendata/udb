@@ -1,0 +1,1534 @@
+[
+  {
+    "id": "accounting.balance_of_payments.import",
+    "file": "src/cli/docs/contracts/accounting-balance-of-payments.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-10"
+    ],
+    "report_id": "",
+    "command": "ipweb-import balance-of-payments import",
+    "verb": "balance-of-payments",
+    "command_class": "BalanceOfPaymentsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/BalanceOfPaymentsCommand.cs",
+    "importer": "BalanceOfPaymentsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceOfPaymentsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceOfPaymentsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonBalanceOfPaymentsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlBalanceOfPaymentsPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingBalanceOfPayments.cs",
+      "ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Dto/AccountBalanceOfPaymentDto.cs",
+      "ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Commands/ImportAccountingBalanceOfPaymentsHandler.cs",
+      "ImportExcel/OpenDataInputModel/Financial/BalanceOfPayments/Entity/AccountingBalanceOfPayments.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_BALANCE_OF_PAYMENTS"
+    ],
+    "normalization_ids": [
+      "accounting-balance-of-payments"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W3",
+        "sheet": "財2-10"
+      }
+    ]
+  },
+  {
+    "id": "accounting.balance_sheet.import",
+    "file": "src/cli/docs/contracts/accounting-balance-sheet.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-3"
+    ],
+    "report_id": "",
+    "command": "ipweb-import balance-sheet import",
+    "verb": "balance-sheet",
+    "command_class": "BalanceSheetCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/BalanceSheetCommand.cs",
+    "importer": "BalanceSheetImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceSheetImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/BalanceSheetSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonBalanceSheetPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlBalanceSheetPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingBalanceSheet.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_BALANCE_SHEET.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_BALANCE_SHEET"
+    ],
+    "normalization_ids": [
+      "accounting-balance-sheet"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W1",
+        "sheet": "財2-3"
+      }
+    ]
+  },
+  {
+    "id": "accounting.cash_flows_statement.import",
+    "file": "src/cli/docs/contracts/accounting-cash-flows.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-1"
+    ],
+    "report_id": "",
+    "command": "ipweb-import cash-flows import",
+    "verb": "cash-flows",
+    "command_class": "CashFlowsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/CashFlowsCommand.cs",
+    "importer": "CashFlowsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/CashFlowsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/CashFlowsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonCashFlowsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlCashFlowsPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingCashFlowsStatement.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_CASH_FLOWS_STATEMENT"
+    ],
+    "normalization_ids": [
+      "accounting-cash-flows-statement"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W1",
+        "sheet": "財2-1"
+      }
+    ]
+  },
+  {
+    "id": "accounting.financial_situation.import",
+    "file": "src/cli/docs/contracts/accounting-financial-situation.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財1-6",
+      "財2-9"
+    ],
+    "report_id": "",
+    "command": "ipweb-import financial-situation import",
+    "verb": "financial-situation",
+    "command_class": "FinancialSituationCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/FinancialSituationCommand.cs",
+    "importer": "FinancialSituationImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/FinancialSituationSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonFinancialSituationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlFinancialSituationPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingFinancialSituation.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_FINANCIAL_SITUATION.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_FINANCIAL_SITUATION"
+    ],
+    "normalization_ids": [
+      "accounting-public-financial-situation-113",
+      "accounting-public-financial-situation-114",
+      "accounting-private-cpa-audit-114"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W2",
+        "sheet": "財1-6-113年度查核(已更新至115年3月) "
+      },
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W2",
+        "sheet": "財1-6-114年度查核(已更新至115年3月) "
+      },
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W4",
+        "sheet": "114年全部畫面"
+      }
+    ]
+  },
+  {
+    "id": "accounting.private_all_incomes.import",
+    "file": "src/cli/docs/contracts/accounting-private-all-incomes.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-6"
+    ],
+    "report_id": "",
+    "command": "ipweb-import private-all-incomes import",
+    "verb": "private-all-incomes",
+    "command_class": "PrivateAllIncomesCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/PrivateAllIncomesCommand.cs",
+    "importer": "PrivateAllIncomesImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateAllIncomesImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateAllIncomesSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonPrivateAllIncomesPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlPrivateAllIncomesPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingPrivateAllIncomes.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_PRIVATE_ALL_INCOMES.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_PRIVATE_ALL_INCOMES"
+    ],
+    "normalization_ids": [
+      "accounting-private-all-incomes"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W3",
+        "sheet": "財2-6"
+      }
+    ]
+  },
+  {
+    "id": "accounting.private_capital_expenditure.import",
+    "file": "src/cli/docs/contracts/accounting-private-capital-expenditure.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-8"
+    ],
+    "report_id": "",
+    "command": "ipweb-import private-capital-expenditure import",
+    "verb": "private-capital-expenditure",
+    "command_class": "PrivateCapitalExpenditureCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/PrivateCapitalExpenditureCommand.cs",
+    "importer": "PrivateCapitalExpenditureImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCapitalExpenditureImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCapitalExpenditureSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonPrivateCapitalExpenditurePersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlPrivateCapitalExpenditurePersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingPrivateCapitalExpenditure.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_PRIVATE_CAPITAL_EXPENDITURE"
+    ],
+    "normalization_ids": [
+      "accounting-private-capital-expenditure"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W3",
+        "sheet": "財2-8"
+      }
+    ]
+  },
+  {
+    "id": "accounting.private_current_expenditure.import",
+    "file": "src/cli/docs/contracts/accounting-private-current-expenditure.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-7"
+    ],
+    "report_id": "",
+    "command": "ipweb-import private-current-expenditure import",
+    "verb": "private-current-expenditure",
+    "command_class": "PrivateCurrentExpenditureCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/PrivateCurrentExpenditureCommand.cs",
+    "importer": "PrivateCurrentExpenditureImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/PrivateCurrentExpenditureSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonPrivateCurrentExpenditurePersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlPrivateCurrentExpenditurePersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingPrivateCurrentExpenditure.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_PRIVATE_CURRENT_EXPENDITURE"
+    ],
+    "normalization_ids": [
+      "accounting-private-current-expenditure"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W3",
+        "sheet": "財2-7"
+      }
+    ]
+  },
+  {
+    "id": "accounting.related_ratio.import",
+    "file": "src/cli/docs/contracts/accounting-related-ratio.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財1-5"
+    ],
+    "report_id": "",
+    "command": "ipweb-import related-ratio import",
+    "verb": "related-ratio",
+    "command_class": "RelatedRatioCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/RelatedRatioCommand.cs",
+    "importer": "RelatedRatioImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/RelatedRatioSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonRelatedRatioPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlRelatedRatioPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingRelatedRatio.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_RELATED_RATIO.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_RELATED_RATIO"
+    ],
+    "normalization_ids": [
+      "accounting-public-related-ratio"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W2",
+        "sheet": "財1-5"
+      }
+    ]
+  },
+  {
+    "id": "accounting.tuitions_fees_income.import",
+    "file": "src/cli/docs/contracts/accounting-tuitions-fees-income.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財2-2"
+    ],
+    "report_id": "",
+    "command": "ipweb-import tuitions-fees-income import",
+    "verb": "tuitions-fees-income",
+    "command_class": "TuitionsFeesIncomeCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TuitionsFeesIncomeCommand.cs",
+    "importer": "TuitionsFeesIncomeImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TuitionsFeesIncomeImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/TuitionsFeesIncomeSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonTuitionsFeesIncomePersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTuitionsFeesIncomePersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingTuitionsFeesIncome.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_TUITIONS_FEES_INCOME.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_TUITIONS_FEES_INCOME"
+    ],
+    "normalization_ids": [
+      "accounting-tuitions-fees-income"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W1",
+        "sheet": "財2-2"
+      }
+    ]
+  },
+  {
+    "id": "accounting.web_address.import",
+    "file": "src/cli/docs/contracts/accounting-web-address.contract.yaml",
+    "family": "accounting",
+    "business_codes": [
+      "財1-4",
+      "財2-4"
+    ],
+    "report_id": "",
+    "command": "ipweb-import web-address import",
+    "verb": "web-address",
+    "command_class": "WebAddressCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/WebAddressCommand.cs",
+    "importer": "WebAddressImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/WebAddressImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/OpenXmlWorksheetReader.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Accounting/WebAddressSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonWebAddressPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlWebAddressPersistence.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Financial/FrmAccountingWebAddress.cs",
+      "ImportExcel/OpenDataInputModel/Financial/ACCOUNTING_WEB_ADDRESS.cs"
+    ],
+    "target_tables": [
+      "ACCOUNTING_WEB_ADDRESS"
+    ],
+    "normalization_ids": [
+      "accounting-public-web-address",
+      "accounting-private-web-address"
+    ],
+    "normalization_files": [
+      "src/cli/config/accounting-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W2",
+        "sheet": "財1-4"
+      },
+      {
+        "file": "src/cli/docs/shared-workbook-normalization/migration-checklist.yaml",
+        "source": "W3",
+        "sheet": "財2-4(0130已提供)"
+      }
+    ]
+  },
+  {
+    "id": "school.teacher_teaching_ratio.import",
+    "file": "src/cli/docs/contracts/school-teacher-teaching-ratio.contract.yaml",
+    "family": "school",
+    "business_codes": [
+      "校17"
+    ],
+    "report_id": "SirdRegularAdjunctTeacherRatio",
+    "command": "ipweb-import teacher-teaching-ratio import",
+    "verb": "teacher-teaching-ratio",
+    "command_class": "TeacherTeachingRatioCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/TeacherTeachingRatioCommand.cs",
+    "importer": "TeacherTeachingRatioImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonTeacherTeachingRatioPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlTeacherTeachingRatioPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/School/TeacherTeachingRatioWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/AgentMain.cs#button14_Click_1",
+      "ImportExcel/ReportProcessing/Processors/StatTeacherTeachingRatioProcessor.cs",
+      "ImportExcel/OpenData/School/FrmStatTeacherTeachingRatio.cs",
+      "ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios/Commands/CreateTeacherTeachingRatioCommand.cs",
+      "ImportExcel/OpenDataInputModel/School/StatTeacherCourseRatios/Commands/BatchInsertTeacherTeachingRatioCommand.cs"
+    ],
+    "target_tables": [
+      "SIRD_REGULAR_ADJUNCT_TEACHER_RATIO",
+      "SIRD_REGULAR_COURSE_TEACHING_ALLOCATION"
+    ],
+    "normalization_ids": [],
+    "normalization_files": [],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/school/report-migration/school-migration-checklist.md",
+        "item_key": "school_17"
+      }
+    ]
+  },
+  {
+    "id": "student.student_internship_institution.import",
+    "file": "src/cli/docs/contracts/student-internship-institution.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學21"
+    ],
+    "report_id": "StudentInternshipInstitution",
+    "command": "ipweb-import student-internship-institution import",
+    "verb": "student-internship-institution",
+    "command_class": "StudentInternshipInstitutionCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StudentInternshipInstitutionCommand.cs",
+    "importer": "StudentInternshipInstitutionImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStudentInternshipInstitutionPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipInstitutionPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStudentInternshipInstitution.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/Command/CreateStudentInternshipInstitutionCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/Command/BatchInsertStudentInternshipInstitutionCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentIntershipInstitution/AggregateModel/StudentInternshipInstitutionReport.cs"
+    ],
+    "target_tables": [
+      "SIRD_STUDENT_INTERNSHIP_INSTITUTION",
+      "SIRD_STUDENT_INTERNSHIP_EQUITY"
+    ],
+    "normalization_ids": [
+      "student-internship-institution-hedb",
+      "student-internship-institution-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部技職司",
+      "教育部高教司"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "StudentInternshipInstitution"
+      }
+    ]
+  },
+  {
+    "id": "student.student_internship_situation.import",
+    "file": "src/cli/docs/contracts/student-internship-situation.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學20"
+    ],
+    "report_id": "StudentInternshipSituation",
+    "command": "ipweb-import student-internship-situation import",
+    "verb": "student-internship-situation",
+    "command_class": "StudentInternshipSituationCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StudentInternshipSituationCommand.cs",
+    "importer": "StudentInternshipSituationImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStudentInternshipSituationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudentInternshipSituationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStudentInternshipSituation.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/CreateStudentInternshipSituationCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/Command/BatchInsertStudentInternshipSituationCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudentInternshipSituation/AggregateModel/StudentInternshipSituationReport.cs"
+    ],
+    "target_tables": [
+      "SIRD_STUDENT_INTERNSHIP_SITUATION",
+      "SIRD_STUDENT_INTERNSHIP_PERIOD_STATS",
+      "SIRD_STUDENT_INTERNSHIP_PERIOD_HOURS"
+    ],
+    "normalization_ids": [
+      "student-internship-situation-hedb",
+      "student-internship-situation-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部技職司",
+      "教育部高教司"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "StudentInternshipSituation"
+      }
+    ]
+  },
+  {
+    "id": "student.moe_part_time_student_assistant_avg_salary.import",
+    "file": "src/cli/docs/contracts/student-moe-part-time-student-assistant-avg-salary.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學19"
+    ],
+    "report_id": "MoePartTimeStudentAssistantAvgSalary",
+    "command": "ipweb-import student-moe-part-time-student-assistant-avg-salary import",
+    "verb": "student-moe-part-time-student-assistant-avg-salary",
+    "command_class": "MoePartTimeStudentAssistantAvgSalaryCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoePartTimeStudentAssistantAvgSalaryCommand.cs",
+    "importer": "MoePartTimeStudentAssistantAvgSalaryImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonMoePartTimeStudentAssistantAvgSalaryPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlMoePartTimeStudentAssistantAvgSalaryPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalarySeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantAvgSalary.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Entity/MoePartTimeStudentAssistant.cs"
+    ],
+    "target_tables": [
+      "MOE_PART_TIME_STUDENT_ASSISTANT_AVG_SALARY"
+    ],
+    "normalization_ids": [
+      "student-moe-part-time-student-assistant-avg-salary-hedb",
+      "student-moe-part-time-student-assistant-avg-salary-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "MoePartTimeStudentAssistantAvgSalary"
+      }
+    ]
+  },
+  {
+    "id": "student.moe_part_time_student_assistant_implementation.import",
+    "file": "src/cli/docs/contracts/student-moe-part-time-student-assistant-implementation.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學18"
+    ],
+    "report_id": "MoePartTimeStudentAssistantImplementation",
+    "command": "ipweb-import student-moe-part-time-student-assistant-implementation import",
+    "verb": "student-moe-part-time-student-assistant-implementation",
+    "command_class": "MoePartTimeStudentAssistantImplementationCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoePartTimeStudentAssistantImplementationCommand.cs",
+    "importer": "MoePartTimeStudentAssistantImplementationImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonMoePartTimeStudentAssistantImplementationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlMoePartTimeStudentAssistantImplementationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistantImplementation.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Command/CreateAssistantImplementationFlattenFormatCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Entity/MoePartTimeStudentAssistant.cs"
+    ],
+    "target_tables": [
+      "MOE_PART_TIME_STUDENT_ASSISTANT_IMPLEMENTATION"
+    ],
+    "normalization_ids": [
+      "student-moe-part-time-student-assistant-implementation-hedb",
+      "student-moe-part-time-student-assistant-implementation-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "MoePartTimeStudentAssistantImplementation"
+      }
+    ]
+  },
+  {
+    "id": "student.moe_part_time_student_assistant.import",
+    "file": "src/cli/docs/contracts/student-moe-part-time-student-assistant.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學17"
+    ],
+    "report_id": "MoePartTimeStudentAssistant",
+    "command": "ipweb-import student-moe-part-time-student-assistant import",
+    "verb": "student-moe-part-time-student-assistant",
+    "command_class": "MoePartTimeStudentAssistantCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/MoePartTimeStudentAssistantCommand.cs",
+    "importer": "MoePartTimeStudentAssistantImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonMoePartTimeStudentAssistantPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlMoePartTimeStudentAssistantPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmMoePartTimeStudentAssistant.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Command/CreateMoePartTimeStudentAssistantCommandHandler.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/Command/BatchMoePartTimeStudentAssistantCommandHandler.cs",
+      "ImportExcel/OpenDataInputModel/Student/MoePartTimeStudentAssistant/AggregateModel/MoePartTimeStudentAssistantReport.cs"
+    ],
+    "target_tables": [
+      "MOE_PART_TIME_STUDENT_ASSISTANT"
+    ],
+    "normalization_ids": [
+      "student-moe-part-time-student-assistant-hedb",
+      "student-moe-part-time-student-assistant-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "MoePartTimeStudentAssistant"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_college_grand_people_statistics_and_degree_info.import",
+    "file": "src/cli/docs/contracts/student-sird-college-grand-people-statistics-and-degree-info.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學2-3"
+    ],
+    "report_id": "SirdCollegeGrandPeopleStatisticsAndDegreeInfo",
+    "command": "ipweb-import student-sird-college-grand-people-statistics-and-degree-info import",
+    "verb": "student-sird-college-grand-people-statistics-and-degree-info",
+    "command_class": "SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdCollegeGrandPeopleStatisticsAndDegreeInfoCommand.cs",
+    "importer": "SirdCollegeGrandPeopleStatisticsAndDegreeInfoImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfoImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdCollegeGrandPeopleStatisticsAndDegreeInfoPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfoSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfoWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfo/SirdCollegeGrandPeopleStatisticsAndDegreeInfo.cs"
+    ],
+    "target_tables": [
+      "SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO"
+    ],
+    "normalization_ids": [
+      "student-sird-college-grand-people-statistics-and-degree-info-hedb",
+      "student-sird-college-grand-people-statistics-and-degree-info-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SirdCollegeGrandPeopleStatisticsAndDegreeInfo"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_continuing_education_and_exchange_students_statistics.import",
+    "file": "src/cli/docs/contracts/student-sird-continuing-education-and-exchange-students-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學5"
+    ],
+    "report_id": "SirdContinuingEducationAndExchangeStudentsStatistics",
+    "command": "ipweb-import student-sird-continuing-education-and-exchange-students-statistics import",
+    "verb": "student-sird-continuing-education-and-exchange-students-statistics",
+    "command_class": "SirdContinuingEducationAndExchangeStudentsStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdContinuingEducationAndExchangeStudentsStatisticsCommand.cs",
+    "importer": "SirdContinuingEducationAndExchangeStudentsStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdContinuingEducationAndExchangeStudentsStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdContinuingEducationAndExchangeStudentsStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdContinuingEducationAndExchangeStudentStatistics.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdContinuingEducationAndExchangeStudents/Entities/ContinuingEducationAndExchangeStudent.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdContinuingEducationAndExchangeStudents/AppService/ContinuingEducationAndExchangeStudentsAppService.cs"
+    ],
+    "target_tables": [
+      "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-sird-continuing-education-and-exchange-students-statistics-hedb",
+      "student-sird-continuing-education-and-exchange-students-statistics-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SIRD_CONTINUING_EDUCATION_AND_EXCHANGE_STUDENTS_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_delay_graduation_statistics.import",
+    "file": "src/cli/docs/contracts/student-sird-delay-graduation-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學4"
+    ],
+    "report_id": "SirdDelayGraduationStatistics",
+    "command": "ipweb-import student-sird-delay-graduation-statistics import",
+    "verb": "student-sird-delay-graduation-statistics",
+    "command_class": "SirdDelayGraduationStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdDelayGraduationStatisticsCommand.cs",
+    "importer": "SirdDelayGraduationStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdDelayGraduationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdDelayGraduationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdDelayGraduation.cs",
+      "ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayFactor.cs",
+      "ImportExcel/OpenDataInputModel/Student/DelayGraduation/Command/CreateDelayGraduationCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/DelayGraduation/Entity/DelayGraduation.cs"
+    ],
+    "target_tables": [
+      "SIRD_DELAY_GRADUATION_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-sird-delay-graduation-statistics-hedb",
+      "student-sird-delay-graduation-statistics-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SIRD_DELAY_GRADUATION_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_graudated_master_and_doctorate_thesis.import",
+    "file": "src/cli/docs/contracts/student-sird-graudated-master-and-doctorate-thesis.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學2-4"
+    ],
+    "report_id": "SirdGraudatedMasterAndDoctorateThesis",
+    "command": "ipweb-import student-sird-graudated-master-and-doctorate-thesis import",
+    "verb": "student-sird-graudated-master-and-doctorate-thesis",
+    "command_class": "SirdGraudatedMasterAndDoctorateThesisCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdGraudatedMasterAndDoctorateThesisCommand.cs",
+    "importer": "SirdGraudatedMasterAndDoctorateThesisImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdGraudatedMasterAndDoctorateThesisPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdGraudatedMasterAndDoctorateThesisPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdGraudatedMasterAndDoctorateThesis.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdGraudatedMasterAndDoctorateThesis.cs",
+      "ImportExcel/ReportProcessing/Processors/SirdGraudatedMasterAndDoctorateThesisProcessor.cs"
+    ],
+    "target_tables": [
+      "GRAUDATEDMASTERANDDOCTORATETHESISMASTER",
+      "GRAUDATEDMASTERANDDOCTORATETHESISDETAIL"
+    ],
+    "normalization_ids": [
+      "student-sird-graudated-master-and-doctorate-thesis-hedb",
+      "student-sird-graudated-master-and-doctorate-thesis-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SirdGraudatedMasterAndDoctorateThesis"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_international_university_cooperation.import",
+    "file": "src/cli/docs/contracts/student-sird-international-university-cooperation.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學11"
+    ],
+    "report_id": "SirdInternationalUniversityCooperation",
+    "command": "ipweb-import student-sird-international-university-cooperation import",
+    "verb": "student-sird-international-university-cooperation",
+    "command_class": "SirdInternationalUniversityCooperationCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdInternationalUniversityCooperationCommand.cs",
+    "importer": "SirdInternationalUniversityCooperationImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdInternationalUniversityCooperationImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdInternationalUniversityCooperationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdInternationalUniversityCooperationPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdInternationalUniversityCooperationSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdInternationalUniversityCooperationWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdInterNationalUniversityCooperation.cs",
+      "ImportExcel/OpenDataInputModel/Student/SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION.cs",
+      "ImportExcel/ReportProcessing/Processors/SirdInternationalUniversityCooperationProcessor.cs"
+    ],
+    "target_tables": [
+      "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION"
+    ],
+    "normalization_ids": [
+      "student-sird-international-university-cooperation-hedb",
+      "student-sird-international-university-cooperation-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SIRD_INTERNATIONAL_UNIVERSITY_COOPERATION"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_joint_dual_degree_students_statistics.import",
+    "file": "src/cli/docs/contracts/student-sird-joint-dual-degree-students-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學9",
+      "學10"
+    ],
+    "report_id": "SirdJointDualDegreeStudentsStatistics",
+    "command": "ipweb-import student-sird-joint-dual-degree-students-statistics import",
+    "verb": "student-sird-joint-dual-degree-students-statistics",
+    "command_class": "SirdJointDualDegreeStudentsStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdJointDualDegreeStudentsStatisticsCommand.cs",
+    "importer": "SirdJointDualDegreeStudentsStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdJointDualDegreeStudentsStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdJointDualDegreeStudentsStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdJointDualDegreeStudentsStatistics.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdJointDualDegreeStudentsStatistics/Entity/StudeyDetail.cs",
+      "ImportExcel/OpenDataInputModel/Shared/AcademicDepartment.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdJointDualDegreeStudentsStatistics/Entity/CooperationUnit.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdJointDualDegreeStudentsStatistics/Entity/AcademicDegree.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdJointDualDegreeStudentsStatistics/Command/CreateJointDualDegreeStudentCommandHandler.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdJointDualDegreeStudentsStatistics/Command/BatchInsertJointDualDegreeStudentCommand.cs"
+    ],
+    "target_tables": [
+      "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-sird-joint-dual-degree-students-statistics-hedb",
+      "student-sird-joint-dual-degree-students-statistics-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SIRD_JOINT_DUAL_DEGREE_STUDENTS_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_participation_statistics.import",
+    "file": "src/cli/docs/contracts/student-sird-participation-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學15"
+    ],
+    "report_id": "SirdParticipationStatisticscs",
+    "command": "ipweb-import student-sird-participation-statistics import",
+    "verb": "student-sird-participation-statistics",
+    "command_class": "SirdParticipationStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdParticipationStatisticsCommand.cs",
+    "importer": "SirdParticipationStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdParticipationStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdParticipationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdParticipationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdParticipationStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdParticipationStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdParticipation.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdParticipationStatisticscs.cs"
+    ],
+    "target_tables": [
+      "SIRD_PARTICIPATION_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-sird-participation-statistics-hedb",
+      "student-sird-participation-statistics-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SirdParticipationStatisticscs"
+      }
+    ]
+  },
+  {
+    "id": "student.sird_study_situation_statistics.import",
+    "file": "src/cli/docs/contracts/student-sird-study-situation-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學6",
+      "學7",
+      "學8"
+    ],
+    "report_id": "SirdStudySituationStatistics",
+    "command": "ipweb-import student-sird-study-situation-statistics import",
+    "verb": "student-sird-study-situation-statistics",
+    "command_class": "SirdStudySituationStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/SirdStudySituationStatisticsCommand.cs",
+    "importer": "SirdStudySituationStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonSirdStudySituationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlSirdStudySituationStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmSirdStudySituationStatistics.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudySituation/AggregateModel/StudySituationReport.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Entity/StudySituation.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Service/StudySituationAppService.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Command/CreateStudySituationCommand.cs",
+      "ImportExcel/OpenDataInputModel/Student/SirdStudySituation/Command/BatchInsertStudySituationCommand.cs"
+    ],
+    "target_tables": [
+      "SIRD_STUDY_SITUATION_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-sird-study-situation-statistics-hedb",
+      "student-sird-study-situation-statistics-tvedb"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "技專校庫",
+      "高教校庫"
+    ],
+    "yaml_parse_error": "ScannerError: line 270: found character '`' that cannot start any token",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "SIRD_STUDY_SITUATION_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_department_registration_rate_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-department-registration-rate-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學12-1"
+    ],
+    "report_id": "StatDepartmentRegistrationRateStatistics",
+    "command": "ipweb-import student-stat-department-registration-rate-statistics import",
+    "verb": "student-stat-department-registration-rate-statistics",
+    "command_class": "StatDepartmentRegistrationRateStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatDepartmentRegistrationRateStatisticsCommand.cs",
+    "importer": "StatDepartmentRegistrationRateStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatDepartmentRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatDepartmentRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatDepartmentRegistrationRateStatistics.cs",
+      "ImportExcel/OpenDataInputModel/Student/SataDepartmentRegistrationRate/Command/BatchInsertRowCommand.cs",
+      "ImportExcel/OpenDataInputModel/Shared/Percent.cs",
+      "Infrastructure/Helper/Extension/StringExtension.cs"
+    ],
+    "target_tables": [
+      "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-department-registration-rate-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_drop_out_student_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-drop-out-student-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學14-1",
+      "學14-2"
+    ],
+    "report_id": "StatDropOutStudentStatistics",
+    "command": "ipweb-import student-stat-drop-out-student-statistics import",
+    "verb": "student-stat-drop-out-student-statistics",
+    "command_class": "StatDropOutStudentStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatDropOutStudentStatisticsCommand.cs",
+    "importer": "StatDropOutStudentStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDropOutStudentStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatDropOutStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatDropOutStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDropOutStudentStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDropOutStudentStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatDropOutStudentStatistics.cs",
+      "ImportExcel/OpenData/Student/FrmStatUniversityDropOutStudentStatistics.cs"
+    ],
+    "target_tables": [
+      "STAT_DROP_OUT_STUDENT_STATISTICS",
+      "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-drop-out-student-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS"
+      },
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_DROP_OUT_STUDENT_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_foreign_student_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-foreign-student-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學3-1",
+      "學3-2",
+      "學3-3",
+      "學3-4",
+      "學3-5",
+      "學3-7"
+    ],
+    "report_id": "StatForeignStudentStatistics",
+    "command": "ipweb-import student-stat-foreign-student-statistics import",
+    "verb": "student-stat-foreign-student-statistics",
+    "command_class": "StatForeignStudentStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatForeignStudentStatisticsCommand.cs",
+    "importer": "StatForeignStudentStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatForeignStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatForeignStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatForeignStudentStatistics.cs",
+      "ImportExcel/ReportProcessing/Processors/StatForeignStudentStatisticsProcessor.cs",
+      "ImportExcel/OpenDataInputModel/Student/STAT_FOREIGN_STUDENT_STATISTICS.cs"
+    ],
+    "target_tables": [
+      "STAT_FOREIGN_STUDENT_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-foreign-student-statistics-current",
+      "student-stat-foreign-student-statistics-graduate",
+      "student-stat-foreign-student-statistics-by-grade"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_FOREIGN_STUDENT_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_graduate_student_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-graduate-student-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學2-1",
+      "學2-2"
+    ],
+    "report_id": "StatGraduateStudent",
+    "command": "ipweb-import student-stat-student-statistics import",
+    "verb": "student-stat-student-statistics",
+    "command_class": "StatStudentStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatStudentStatisticsCommand.cs",
+    "importer": "StatStudentStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs",
+      "ImportExcel/ReportProcessing/Processors/StatStudentStatisticsProcessor.cs",
+      "ImportExcel/OpenDataInputModel/Student/STAT_STUDENT_STATISTICS.cs",
+      "ImportExcel/Specifications/ExcludeIntegratedSevenYearGraduateSpecification.cs"
+    ],
+    "target_tables": [
+      "STAT_STUDENT_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-graduate-student-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "StatGraduateStudent"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_student_retention_rate_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-student-retention-rate-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學16"
+    ],
+    "report_id": "StatStudentRetentionRateStatistics",
+    "command": "ipweb-import student-stat-student-retention-rate-statistics import",
+    "verb": "student-stat-student-retention-rate-statistics",
+    "command_class": "StatStudentRetentionRateStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatStudentRetentionRateStatisticsCommand.cs",
+    "importer": "StatStudentRetentionRateStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatStudentRetentionRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentRetentionRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatStudentRetentionRateStatistics.cs",
+      "ImportExcel/OpenDataInputModel/Student/StatStudentRetentionRate.cs",
+      "ImportExcel/Procedure.cs#OpenData.Student.Stat.StatStudentRetentionRateStatistics",
+      "ImportExcel/Procedure.cs#OpenData.Student.StuDB.StatStudentRetentionRate"
+    ],
+    "target_tables": [
+      "STAT_STUDENT_RETENTION_RATE_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-student-retention-rate-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "學基庫"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "StatStudentRetentionRateStatistics"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_student_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-student-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學1-1"
+    ],
+    "report_id": "StatStudent",
+    "command": "ipweb-import student-stat-student-statistics import",
+    "verb": "student-stat-student-statistics",
+    "command_class": "StatStudentStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatStudentStatisticsCommand.cs",
+    "importer": "StatStudentStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatStudentStatistics.cs",
+      "ImportExcel/ReportProcessing/Processors/StatStudentStatisticsProcessor.cs",
+      "ImportExcel/OpenDataInputModel/Student/STAT_STUDENT_STATISTICS.cs",
+      "ImportExcel/Specifications/ExcludeIntegratedSevenYearGraduateSpecification.cs"
+    ],
+    "target_tables": [
+      "STAT_STUDENT_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-student-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_STUDENT_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_suspend_student_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-suspend-student-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學13-1",
+      "學13-2"
+    ],
+    "report_id": "StatSuspendStudentStatistics",
+    "command": "ipweb-import student-stat-suspend-student-statistics import",
+    "verb": "student-stat-suspend-student-statistics",
+    "command_class": "StatSuspendStudentStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatSuspendStudentStatisticsCommand.cs",
+    "importer": "StatSuspendStudentStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSuspendStudentStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatSuspendStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatSuspendStudentStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSuspendStudentStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSuspendStudentStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatSuspendStudentStatistics.cs",
+      "ImportExcel/OpenData/Student/FrmStatUniversitySuspendStudentStatistics.cs"
+    ],
+    "target_tables": [
+      "STAT_SUSPEND_STUDENT_STATISTICS",
+      "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-suspend-student-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS"
+      },
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_SUSPEND_STUDENT_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_system_registration_rate_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-system-registration-rate-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學12-2"
+    ],
+    "report_id": "StatSystemRegistrationRateStatistics",
+    "command": "ipweb-import student-stat-system-registration-rate-statistics import",
+    "verb": "student-stat-system-registration-rate-statistics",
+    "command_class": "StatSystemRegistrationRateStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatSystemRegistrationRateStatisticsCommand.cs",
+    "importer": "StatSystemRegistrationRateStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatSystemRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatSystemRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatSystemRegistrationRateStatistics.cs"
+    ],
+    "target_tables": [
+      "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-system-registration-rate-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "student.stat_university_registration_rate_statistics.import",
+    "file": "src/cli/docs/contracts/student-stat-university-registration-rate-statistics.contract.yaml",
+    "family": "student",
+    "business_codes": [
+      "學12-3"
+    ],
+    "report_id": "StatUniversityRegistrationRateStatistics",
+    "command": "ipweb-import student-stat-university-registration-rate-statistics import",
+    "verb": "student-stat-university-registration-rate-statistics",
+    "command_class": "StatUniversityRegistrationRateStatisticsCommand",
+    "command_file": "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatUniversityRegistrationRateStatisticsCommand.cs",
+    "importer": "StatUniversityRegistrationRateStatisticsImporter",
+    "importer_file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsImporter.cs",
+    "components": [
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStatUniversityRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStatUniversityRegistrationRateStatisticsPersistence.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsSeedPipeline.cs",
+      "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsWorksheetReader.cs"
+    ],
+    "legacy_paths": [
+      "ImportExcel/OpenData/Student/FrmStatUniversityRegistrationRateStatistics.cs"
+    ],
+    "target_tables": [
+      "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS"
+    ],
+    "normalization_ids": [
+      "student-stat-university-registration-rate-statistics"
+    ],
+    "normalization_files": [
+      "src/cli/config/student-normalization.headers.json"
+    ],
+    "source_units": [
+      "教育部統計處"
+    ],
+    "yaml_parse_error": "",
+    "migration_refs": [
+      {
+        "file": "src/cli/docs/student/report-migration/student-migration-checklist.md",
+        "item_key": "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS"
+      }
+    ]
+  }
+]

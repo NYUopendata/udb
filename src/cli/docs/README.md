@@ -1,12 +1,13 @@
 # CLI Docs Index
 
 Document metadata:
-- Version: 1.6.0
+- Version: 1.7.0
 - Status: active
-- Last updated: 2026-05-21
+- Last updated: 2026-10-01
 - Owner: CLI migration documentation
 - Scope: `src/cli/docs`
 - Changelog:
+  - 1.7.0 / 2026-10-01: Added the business inventory to migration and CLI integration delivery area; candidate mappings retain existing family board authority.
   - 1.6.0 / 2026-05-21: Split the school17 pilot packet out of `student/` into the dedicated `school/` report-family root.
   - 1.5.0 / 2026-05-21: Reorganized report-family documentation under semantic folders (`accounting/`, `student/`) and renamed shared normalization/runtime folders.
   - 1.4.0 / 2026-05-21: Added the implemented shared MSSQL acceptance DB bootstrap renderer to documentation routing.
@@ -26,6 +27,7 @@ Use this index before reading individual report folders. It defines where each t
 | Folder | Role | Source-of-truth status |
 | --- | --- | --- |
 | `contracts/` | Machine-readable contracts, human narrative bindings, schemas, and contract changelog. | Contract source of truth. |
+| [`report-migration/`](report-migration/README.md) | Cross-unit historic business inventory, candidate mappings to migration and CLI, and generated checklist / Excel. | Business inventory integration entry; family boards retain migration and acceptance authority. |
 | `shared-workbook-normalization/` | Shared workbook split/transpose, normalization, migration SOP, and first accounting rollout checklist/evidence. | Shared normalization/migration SOP source of truth. |
 | `shared-cli-runtime/` | Cross-report CLI runtime, Infrastructure.Seed migration, review gates, acceptance, worklog, and handoff. | Runtime and pipeline migration source of truth. |
 | `accounting/` | Accounting report-family migration evidence, grouped by report folder. | Accounting report-family evidence root. |
@@ -35,6 +37,8 @@ Use this index before reading individual report folders. It defines where each t
 | `handoff-to-kernal/` | Historical primitive-model handoff material for the separate kernal project. | Transition archive; do not add new CLI work here. |
 
 ## Required Reading Order
+
+For cross-unit business inventory and command lookup, start with [`report-migration/README.md`](report-migration/README.md) and its generated checklist. Candidate mappings do not establish source-version acceptance.
 
 1. `contracts/README.md`
    - Read when contract shape, YAML, narrative binding, schemas, or changelog authority is in scope.
@@ -52,6 +56,7 @@ Use this index before reading individual report folders. It defines where each t
 ## Document Placement Rules
 
 - Contract YAML belongs in `contracts/*.contract.yaml`.
+- Cross-unit business inventory and source-profile relationships belong in `report-migration/`; generated views reference existing family boards rather than copying their authoritative status.
 - Human-readable contract semantics belong in `contracts/narratives/*.md`.
 - JSON schemas belong in `contracts/schemas/*.json`.
 - Contract version history belongs in `contracts/CHANGELOG.md`.

@@ -1,0 +1,26 @@
+{
+  "commands": 32,
+  "import_contracts": 33,
+  "business_combinations": 261,
+  "unique_business_names": 126,
+  "business_mapping_states": {
+    "已列migration待辦": 3,
+    "已有業務表冊對應的command": 107,
+    "本CLI未找到已確認對應": 146,
+    "名稱候選待確認": 5
+  },
+  "yaml_errors": [
+    {
+      "file": "src/cli/docs/contracts/student-sird-study-situation-statistics.contract.yaml",
+      "error": "ScannerError: line 270: found character '`' that cannot start any token"
+    }
+  ],
+  "normalization_mappings": 51,
+  "normalization_by_family": {
+    "student": 37,
+    "accounting": 14
+  },
+  "active_board_pending_entries": 11,
+  "outside_inventory_115_sources": 4,
+  "contracts_missing_board_reference": []
+}
