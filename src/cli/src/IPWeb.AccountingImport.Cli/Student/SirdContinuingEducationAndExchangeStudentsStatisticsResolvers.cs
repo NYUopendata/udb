@@ -1,4 +1,3 @@
-using Dapper;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -11,63 +10,22 @@ public interface ISirdContinuingEducationAndExchangeStudentsStatisticsEduSystemR
     ResolvedEduSystem Resolve(string? educationSystemCode, string educationSystemName, int sourceRowNumber);
 }
 
-public sealed class DapperSirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver(IDbConnectionFactory connectionFactory)
-    : ISirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver
+public sealed class DapperSirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver : ISirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver
 {
+    private readonly ISirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService queryService;
+    public DapperSirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver(IDbConnectionFactory connectionFactory) : this(new DapperSirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService(connectionFactory)) { }
+    public DapperSirdContinuingEducationAndExchangeStudentsStatisticsEduSystemResolver(ISirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService queryService) => this.queryService = queryService;
+
     public string Mode => "Dapper";
 
     public ResolvedEduSystem Resolve(string? educationSystemCode, string educationSystemName, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-            if (!string.IsNullOrWhiteSpace(educationSystemCode))
+            var resolved = queryService.GetEducationSystem(educationSystemCode, educationSystemName);
+            if (resolved is not null && !string.IsNullOrWhiteSpace(resolved.Key))
             {
-                var byCode = connection.QueryFirstOrDefault<ResolvedEduSystem>(
-                    """
-                    SELECT TOP 1
-                        SYSTEM_DET_KEY AS [Key],
-                        SCHOOL_SYSTEM AS [Id],
-                        SYSTEM_NAME AS [Name]
-                    FROM SYS_SYSTEM_DET
-                    WHERE LTRIM(RTRIM(SCHOOL_SYSTEM)) = @Code
-                    ORDER BY SYSTEM_DET_KEY
-                    """,
-                    new { Code = educationSystemCode.Trim() });
-
-                if (byCode is not null &&
-                    !string.IsNullOrWhiteSpace(byCode.Key))
-                {
-                    return byCode with
-                    {
-                        Key = byCode.Key.Trim(),
-                        Id = byCode.Id.Trim(),
-                        Name = byCode.Name.Trim(),
-                    };
-                }
-            }
-
-            var byName = connection.QueryFirstOrDefault<ResolvedEduSystem>(
-                """
-                SELECT TOP 1
-                    SYSTEM_DET_KEY AS [Key],
-                    SCHOOL_SYSTEM AS [Id],
-                    SYSTEM_NAME AS [Name]
-                FROM SYS_SYSTEM_DET
-                WHERE LTRIM(RTRIM(SYSTEM_NAME)) = @Name
-                ORDER BY SYSTEM_DET_KEY
-                """,
-                new { Name = educationSystemName.Trim() });
-
-            if (byName is not null &&
-                !string.IsNullOrWhiteSpace(byName.Key))
-            {
-                return byName with
-                {
-                    Key = byName.Key.Trim(),
-                    Id = byName.Id.Trim(),
-                    Name = byName.Name.Trim(),
-                };
+                return new ResolvedEduSystem(resolved.Key.Trim(), resolved.Id.Trim(), resolved.Name.Trim());
             }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -78,12 +36,12 @@ public sealed class DapperSirdContinuingEducationAndExchangeStudentsStatisticsEd
             ]);
         }
 
-        var token = !string.IsNullOrWhiteSpace(educationSystemCode)
+        var lookupValue = !string.IsNullOrWhiteSpace(educationSystemCode)
             ? $"{educationSystemCode.Trim()} / {educationSystemName.Trim()}"
             : educationSystemName.Trim();
         throw new SirdContinuingEducationAndExchangeStudentsStatisticsImportException(
         [
-            new("EducationSystemLookupNotFound", $"Cannot resolve education system '{token}'.", sourceRowNumber, SirdContinuingEducationAndExchangeStudentsStatisticsField.EducationSystemName.ToString()),
+            new("EducationSystemLookupNotFound", $"Cannot resolve education system '{lookupValue}'.", sourceRowNumber, SirdContinuingEducationAndExchangeStudentsStatisticsField.EducationSystemName.ToString()),
         ]);
     }
 }
@@ -95,24 +53,19 @@ public interface ISirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyR
     string Resolve(int year, int semester, int sourceRowNumber);
 }
 
-public sealed class DapperSirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver(IDbConnectionFactory connectionFactory)
-    : ISirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver
+public sealed class DapperSirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver : ISirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver
 {
+    private readonly ISirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService queryService;
+    public DapperSirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver(IDbConnectionFactory connectionFactory) : this(new DapperSirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService(connectionFactory)) { }
+    public DapperSirdContinuingEducationAndExchangeStudentsStatisticsRptMstKeyResolver(ISirdContinuingEducationAndExchangeStudentsStatisticsReferenceQueryService queryService) => this.queryService = queryService;
+
     public string Mode => "Dapper";
 
     public string Resolve(int year, int semester, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-            var key = connection.QuerySingleOrDefault<string>(
-                """
-                SELECT TOP 1 RPT_MST_KEY
-                FROM SYS_RPT_MST
-                WHERE YEAR = @Year AND SEMESTER = @Semester AND ACTIVE = 'Y'
-                ORDER BY RPT_MST_KEY
-                """,
-                new { Year = year, Semester = semester });
+            var key = queryService.GetReportMasterKey(year, semester)?.Key;
 
             if (!string.IsNullOrWhiteSpace(key))
             {

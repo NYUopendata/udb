@@ -1,3 +1,6 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using System.Text;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -88,16 +91,16 @@ public sealed class SirdStudySituationStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<SirdStudySituationStatisticsRow>();
         var issues = new List<SirdStudySituationStatisticsValidationIssue>();
-        var dataSource = SirdStudySituationStatisticsValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdStudySituationStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = SirdStudySituationStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber);
-                var universityId = SirdStudySituationStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -118,14 +121,14 @@ public sealed class SirdStudySituationStatisticsApplyBusinessRulesStage(
                     dataSource,
                     universityId,
                     universityKey,
-                    SirdStudySituationStatisticsValueParser.NormalizeDepartmentId(raw.DepartmentId, raw.DepartmentName, raw.SourceRowNumber),
-                    SirdStudySituationStatisticsValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdStudySituationStatisticsField.DepartmentName),
+                    NormalizeDepartmentId(raw.DepartmentId, raw.DepartmentName, raw.SourceRowNumber),
+                    NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdStudySituationStatisticsField.DepartmentName),
                     resolvedSystem.Key,
-                    SirdStudySituationStatisticsValueParser.ParseGender(raw.Gender, raw.SourceRowNumber),
-                    SirdStudySituationStatisticsValueParser.ParseCount(raw.InterscholasticCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.InterscholasticCount),
-                    SirdStudySituationStatisticsValueParser.ParseCount(raw.MinorCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.MinorCount),
-                    SirdStudySituationStatisticsValueParser.ParseCount(raw.DoubleMajorCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.DoubleMajorCount),
-                    SirdStudySituationStatisticsValueParser.ParseCount(raw.CourseCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.CourseCount)));
+                    ParseGender(raw.Gender, raw.SourceRowNumber),
+                    ParseCount(raw.InterscholasticCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.InterscholasticCount),
+                    ParseCount(raw.MinorCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.MinorCount),
+                    ParseCount(raw.DoubleMajorCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.DoubleMajorCount),
+                    ParseCount(raw.CourseCount, raw.SourceRowNumber, SirdStudySituationStatisticsField.CourseCount)));
             }
             catch (SirdStudySituationStatisticsImportException ex)
             {
@@ -192,6 +195,163 @@ public sealed class SirdStudySituationStatisticsApplyBusinessRulesStage(
 
     private SirdStudySituationStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
+
+    private const string MaleGender = "Male";
+    private const string FemaleGender = "Female";
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdStudySituationStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdStudySituationStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static int ParseSemester(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        return normalized switch
+        {
+            "上" => 1,
+            "下" => 2,
+            "1" => 1,
+            "2" => 2,
+            _ => throw new SirdStudySituationStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, SirdStudySituationStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdStudySituationStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdStudySituationStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdStudySituationStatisticsField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdStudySituationStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeDepartmentId(string rawValue, string departmentName, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        if (!string.IsNullOrWhiteSpace(departmentName))
+        {
+            return "N/A";
+        }
+
+        throw new SirdStudySituationStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {SirdStudySituationStatisticsField.DepartmentId}.", rowNumber, SirdStudySituationStatisticsField.DepartmentId.ToString()),
+        ]);
+    }
+
+    private static string ParseGender(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdStudySituationStatisticsImportException(
+            [
+            new("MissingCellValue", $"Missing required value for {SirdStudySituationStatisticsField.Gender}.", rowNumber, SirdStudySituationStatisticsField.Gender.ToString()),
+            ]);
+        }
+
+        if (string.Equals(normalized, "男", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "M", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, MaleGender, StringComparison.OrdinalIgnoreCase))
+        {
+            return MaleGender;
+        }
+
+        if (string.Equals(normalized, "女", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "F", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, FemaleGender, StringComparison.OrdinalIgnoreCase))
+        {
+            return FemaleGender;
+        }
+
+        return normalized;
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, SirdStudySituationStatisticsField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return 0;
+        }
+
+        if (int.TryParse(
+            normalized,
+            NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdStudySituationStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdStudySituationStatisticsImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
 }
 
 [Stage("ShapeTarget")]
@@ -211,44 +371,44 @@ public sealed class SirdStudySituationStatisticsShapeTargetStage(
                 row.UniversityKey,
                 row.DepartmentId,
                 row.DepartmentId,
-                row.DepartmentName,
+                row.DepartmentName.Normalize(NormalizationForm.FormKC),
                 row.EducationSystemId,
-                SirdStudySituationStatisticsValueParser.InterscholasticStudyKind,
+                "Interscholastic",
                 row.Gender,
-                row.InterscholasticCount));
+                row.InterscholasticCount) { ExternalDepartmentId = "-" });
             rows.Add(new SirdStudySituationStatisticsBatchRow(
                 row.ReportMasterKey,
                 row.DataSource,
                 row.UniversityKey,
                 row.DepartmentId,
                 row.DepartmentId,
-                row.DepartmentName,
+                row.DepartmentName.Normalize(NormalizationForm.FormKC),
                 row.EducationSystemId,
-                SirdStudySituationStatisticsValueParser.MinorStudyKind,
+                "Minor",
                 row.Gender,
-                row.MinorCount));
+                row.MinorCount) { ExternalDepartmentId = "-" });
             rows.Add(new SirdStudySituationStatisticsBatchRow(
                 row.ReportMasterKey,
                 row.DataSource,
                 row.UniversityKey,
                 row.DepartmentId,
                 row.DepartmentId,
-                row.DepartmentName,
+                row.DepartmentName.Normalize(NormalizationForm.FormKC),
                 row.EducationSystemId,
-                SirdStudySituationStatisticsValueParser.DoubleMajorStudyKind,
+                "DoubleMajor",
                 row.Gender,
-                row.DoubleMajorCount));
+                row.DoubleMajorCount) { ExternalDepartmentId = "-" });
             rows.Add(new SirdStudySituationStatisticsBatchRow(
                 row.ReportMasterKey,
                 row.DataSource,
                 row.UniversityKey,
                 row.DepartmentId,
                 row.DepartmentId,
-                row.DepartmentName,
+                row.DepartmentName.Normalize(NormalizationForm.FormKC),
                 row.EducationSystemId,
-                SirdStudySituationStatisticsValueParser.CouresStudyKind,
+                "Coures",
                 row.Gender,
-                row.CourseCount));
+                row.CourseCount) { ExternalDepartmentId = "-" });
         }
 
         return new SirdStudySituationStatisticsBatch(
@@ -289,8 +449,8 @@ public sealed class SirdStudySituationStatisticsPrepareWriteStage(
             ReportMasterKey: row.ReportMasterKey,
             DataSource: row.DataSource,
             UniversityKey: row.UniversityKey,
-            IscedId: row.DepartmentId,
-            ExternalDepartmentId: "-",
+            IscedId: row.IscedId,
+            ExternalDepartmentId: row.ExternalDepartmentId,
             DepartmentId: row.DepartmentId,
             DepartmentName: row.DepartmentName,
             SystemId: row.SystemId,

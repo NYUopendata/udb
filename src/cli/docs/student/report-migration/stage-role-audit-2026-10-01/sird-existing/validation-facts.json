@@ -1,0 +1,31 @@
+{
+  "cli": {
+    "unit": 904,
+    "functional": 195,
+    "integration": 46,
+    "architecture": 37,
+    "analyzer": 9,
+    "total": 1191,
+    "result": "PASS"
+  },
+  "python": {
+    "total": 138,
+    "result": "PASS"
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "result": "PASS"
+  },
+  "focusedUnit": 190,
+  "oracleAdversarial": 13,
+  "legacyRepoWide": "NOT_RUN_LINUX_MS_WEB_APPLICATION_TARGETS",
+  "logsSha256": {
+    "full-cli": "6cfadca588cd82ff9659094ecfaa466732905af83721a1664b462e1e7a1d4ef3",
+    "full-python": "3f460bc06e2a2e411c2f01c841c1fff32848e91d78e67ed6ebd8da688fd00620",
+    "full-build": "cbb1ce721af4a6b964dbfd603b27acfd9bf0a63a2d77fc59b0108e40e2837a32",
+    "essential-build": "8686b26dab6c8cdcce4245b9134165df83957ddcc95de6081eb8072d78f5e1cd",
+    "focused-green": "088807da31881a879632f484c11f8b95244778bbf0ff509bc5942fe50fe990e1",
+    "focused-python": "01778c2ad6eca1e10a9e93be5d23bbe3c969b4448b3bfdc7fd70721587189adc"
+  }
+}

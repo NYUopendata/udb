@@ -14,7 +14,7 @@ public sealed record SirdStudySituationStatisticsDataModel(
     string SYSTEM_ID,
     string STUDEY_KIND,
     string GENDER,
-    int COUNT,
+    int? COUNT,
     string HAVE_DATA,
     string ACTIVE,
     string TRX_DATE,

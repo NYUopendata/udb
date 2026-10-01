@@ -1,3 +1,6 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using System.Text;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -88,16 +91,16 @@ public sealed class SirdJointDualDegreeStudentsStatisticsApplyBusinessRulesStage
     {
         var rows = new List<SirdJointDualDegreeStudentsStatisticsRow>();
         var issues = new List<SirdJointDualDegreeStudentsStatisticsValidationIssue>();
-        var dataSource = SirdJointDualDegreeStudentsStatisticsValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdJointDualDegreeStudentsStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = SirdJointDualDegreeStudentsStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber);
-                var universityId = SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -118,24 +121,24 @@ public sealed class SirdJointDualDegreeStudentsStatisticsApplyBusinessRulesStage
                     dataSource,
                     universityId,
                     universityKey,
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.CollegeName),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeDepartmentId(raw.DepartmentId, raw.DepartmentName, raw.SourceRowNumber),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.DepartmentName),
+                    NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.CollegeName),
+                    NormalizeDepartmentId(raw.DepartmentId, raw.DepartmentName, raw.SourceRowNumber),
+                    NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.DepartmentName),
                     resolvedSystem.Key,
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeRequiredText(raw.NationId, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NationId),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeCooperationName(raw.CooperationName),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeCooperationEnglishName(raw.CooperationEnglishName),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseDegree(raw.Degree, raw.SourceRowNumber),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.NativeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NativeMaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.NativeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NativeFemaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.OppositeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.OppositeMaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.OppositeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.OppositeFemaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.TotalNativeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalNativeMaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.TotalNativeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalNativeFemaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.TotalOppositeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalOppositeMaleCount),
-                    SirdJointDualDegreeStudentsStatisticsValueParser.ParseCount(raw.TotalOppositeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalOppositeFemaleCount)));
+                    NormalizeRequiredText(raw.NationId, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NationId),
+                    NormalizeCooperationName(raw.CooperationName),
+                    NormalizeCooperationEnglishName(raw.CooperationEnglishName),
+                    ParseDegree(raw.Degree, raw.SourceRowNumber),
+                    ParseCount(raw.NativeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NativeMaleCount),
+                    ParseCount(raw.NativeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.NativeFemaleCount),
+                    ParseCount(raw.OppositeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.OppositeMaleCount),
+                    ParseCount(raw.OppositeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.OppositeFemaleCount),
+                    ParseCount(raw.TotalNativeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalNativeMaleCount),
+                    ParseCount(raw.TotalNativeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalNativeFemaleCount),
+                    ParseCount(raw.TotalOppositeMaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalOppositeMaleCount),
+                    ParseCount(raw.TotalOppositeFemaleCount, raw.SourceRowNumber, SirdJointDualDegreeStudentsStatisticsField.TotalOppositeFemaleCount)));
 
-                _ = SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeRequiredText(
+                _ = NormalizeRequiredText(
                     raw.NationName,
                     raw.SourceRowNumber,
                     SirdJointDualDegreeStudentsStatisticsField.NationName);
@@ -231,6 +234,181 @@ public sealed class SirdJointDualDegreeStudentsStatisticsApplyBusinessRulesStage
 
     private SirdJointDualDegreeStudentsStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
+
+
+    private static readonly IReadOnlyDictionary<string, string> DegreeCodes =
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["學士"] = "1",
+            ["碩士"] = "2",
+            ["博士"] = "3",
+            ["學士及碩士"] = "4",
+            ["碩士及博士"] = "5",
+            ["學士及碩士及博士"] = "6",
+            ["副學士"] = "7",
+            ["副學士及學士"] = "8",
+        };
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static int ParseSemester(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        return normalized switch
+        {
+            "上" => 1,
+            "下" => 2,
+            "1" => 1,
+            "2" => 2,
+            _ => throw new SirdJointDualDegreeStudentsStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdJointDualDegreeStudentsStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdJointDualDegreeStudentsStatisticsField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeDepartmentId(string rawValue, string departmentName, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        if (!string.IsNullOrWhiteSpace(departmentName))
+        {
+            return "N/A";
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {SirdJointDualDegreeStudentsStatisticsField.DepartmentId}.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.DepartmentId.ToString()),
+        ]);
+    }
+
+    private static string NormalizeCooperationName(string rawValue)
+    {
+        var normalized = rawValue.Trim();
+        return string.IsNullOrWhiteSpace(normalized) ? "無" : normalized;
+    }
+
+    private static string NormalizeCooperationEnglishName(string rawValue)
+    {
+        var normalized = rawValue.Trim();
+        return string.IsNullOrWhiteSpace(normalized) ? "N/A" : normalized;
+    }
+
+    private static string ParseDegree(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdJointDualDegreeStudentsStatisticsImportException(
+            [
+                new("MissingDegree", "Degree is required.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.Degree.ToString()),
+            ]);
+        }
+
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var code) &&
+            code is >= 1 and <= 8)
+        {
+            return code.ToString(CultureInfo.InvariantCulture);
+        }
+
+        if (DegreeCodes.TryGetValue(normalized, out var mapped))
+        {
+            return mapped;
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("InvalidDegree", $"Invalid degree '{rawValue}'.", rowNumber, SirdJointDualDegreeStudentsStatisticsField.Degree.ToString()),
+        ]);
+    }
+
+    private static int ParseCount(string rawValue, int rowNumber, SirdJointDualDegreeStudentsStatisticsField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdJointDualDegreeStudentsStatisticsImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
 }
 
 [Stage("ShapeTarget")]
@@ -256,11 +434,11 @@ public sealed class SirdJointDualDegreeStudentsStatisticsShapeTargetStage(
                 row.CooperationName,
                 row.CooperationEnglishName,
                 row.Degree,
-                SirdJointDualDegreeStudentsStatisticsValueParser.MaleGender,
+                "Male",
                 row.NativeMaleCount,
                 row.OppositeMaleCount,
                 row.TotalNativeMaleCount,
-                row.TotalOppositeMaleCount));
+                row.TotalOppositeMaleCount) { IscedId = row.DepartmentId, ExternalDepartmentId = row.DepartmentId });
             rows.Add(new SirdJointDualDegreeStudentsStatisticsBatchRow(
                 row.ReportMasterKey,
                 row.DataSource,
@@ -273,11 +451,11 @@ public sealed class SirdJointDualDegreeStudentsStatisticsShapeTargetStage(
                 row.CooperationName,
                 row.CooperationEnglishName,
                 row.Degree,
-                SirdJointDualDegreeStudentsStatisticsValueParser.FemaleGender,
+                "Female",
                 row.NativeFemaleCount,
                 row.OppositeFemaleCount,
                 row.TotalNativeFemaleCount,
-                row.TotalOppositeFemaleCount));
+                row.TotalOppositeFemaleCount) { IscedId = row.DepartmentId, ExternalDepartmentId = row.DepartmentId });
         }
 
         return new SirdJointDualDegreeStudentsStatisticsBatch(
@@ -319,8 +497,8 @@ public sealed class SirdJointDualDegreeStudentsStatisticsPrepareWriteStage(
             DataSource: row.DataSource,
             UniversityKey: row.UniversityKey,
             CollegeName: row.CollegeName,
-            IscedId: row.DepartmentId,
-            ExternalDepartmentId: row.DepartmentId,
+            IscedId: row.IscedId,
+            ExternalDepartmentId: row.ExternalDepartmentId,
             DepartmentId: row.DepartmentId,
             DepartmentName: row.DepartmentName,
             SystemId: row.SystemId,

@@ -100,7 +100,11 @@ public sealed record SirdContinuingEducationAndExchangeStudentsStatisticsBatchRo
     string DateType,
     string LearnChinese,
     string Gender,
-    int Count);
+    int Count)
+{
+    public string IscedId { get; init; } = string.Empty;
+    public string ExternalDepartmentId { get; init; } = string.Empty;
+}
 
 [DataContract("student.sird_continuing_education_and_exchange_students_statistics.write_plan")]
 public sealed record SirdContinuingEducationAndExchangeStudentsStatisticsWritePlan(

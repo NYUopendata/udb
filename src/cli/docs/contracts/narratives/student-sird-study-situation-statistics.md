@@ -1,9 +1,9 @@
 # SirdStudySituationStatistics narrative
 
 Document metadata:
-- Version: 0.1.0
+- Version: 0.1.2
 - Status: acceptance-complete
-- Last updated: 2026-05-29
+- Last updated: 2026-10-02
 - Contract binding: `../student-sird-study-situation-statistics.contract.yaml`
 - Changelog:
   - 0.1.0 / 2026-05-29: Added the student study-situation dual-source CLI slice contract for TVEDB `學6、7、8` + HEDB `學9(上下)`, including 4-row `STUDEY_KIND` expansion, HEDB merged-title matching, TVEDB tail synthetic columns, and exact `SEQ_RPT` allocation.
@@ -120,3 +120,9 @@ acceptance DB `IPWEB_STUDENT_STUDY_SITUATION_IT` 已完成 dual-source bootstrap
 ## 2026-10-01 Stage effect amendment 0.1.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 0.1.2
+
+此輪不重造既有Shape；Rules來源粒度與原numeric/lookup優先序保持，報表數值helper改為Rules私有。Shape完成原展列及target欄映射，Prepare只投影既成值、序號與稽核。查詢沿既有readonly QueryService/DTO pattern，保留sameconn code-first TOP1排序與blankkey fallback。寫入加checked原MAX offset，Study COUNT只infra nullable對齊DDL。若before實測VARCHAR名稱相容字形損失，僅已確認target名稱於Shape NFKC，raw/normalized文字仍完全保留。完整QA與限定source/欄/值證據在[本輪packet](../../student/report-migration/stage-role-audit-2026-10-01/sird-existing/contract-qa.md)；正式references仍NOT_RUN。
+
+本輪實測44列名稱損失均為Study的DEPARTMENT_NAME，只有該slice於Shape修正；本slice為此限定修正。

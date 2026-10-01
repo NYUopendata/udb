@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.95.0
+- Version: 1.96.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.96.0 / 2026-10-02: Four existing SIRD contracts amend role/query boundaries, checked offsets and exact COUNT schema; only study department target text uses pinned NFKC.
   - 1.95.0 / 2026-10-02: Internship institution/situation contract1.2.0 role, query, capacity and materialization amendment.
   - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
   - 1.86.0 / 2026-10-01: Added in-student contract with faithful converter defaults, fixed eight legacy codes and zero-row preservation.
@@ -1215,3 +1216,10 @@ Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape
 ## student.sird_graudated_master_and_doctorate_thesis.import
 
 - 1.1.0 / 2026-10-02：Rules來源十三具名metrics、Shape主明細平坦集合與ParentIndex，privateparser／report-owned readonly QueryDTO，保留原百分比與name-first lookup，明示decimal／checked offset容量失敗修正。
+
+## 2026-10-02 四份既有 SIRD 職責修訂
+
+- 進修交換／雙聯／就學 contract 0.1.2、延畢 0.2.2：保留來源粒度與既有2／2／4／10 Shape、零列及批准排序。
+- public parser收回Apply private；resolver沿readonly QueryService／DTO保持原SQL、TOP1、同connection code/name fallback與key-only成功條件。前三target欄映射移Shape，Prepare僅projection。
+- 四RPT_SEQ offset checked；Study COUNT model nullable及Delay COUNT DataTable NOTNULL對齊DDL。只有Study DEPARTMENT_NAME限定44筆相容字形target NFKC；其他name不改，raw／normalized不變。
+- Contract／QA／獨立design在formal26 assertion red前完成；本aggregate changelog entry於closeout補登，不宣稱它先於implementation。正式reference NOT_RUN，source-derived fixtures與production reference驗收分列。

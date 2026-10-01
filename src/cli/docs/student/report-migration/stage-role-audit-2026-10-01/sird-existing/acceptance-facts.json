@@ -1,0 +1,365 @@
+{
+  "profiles": [
+    {
+      "id": "student-sird-continuing-education-and-exchange-students-statistics-hedb",
+      "sourceRows": 9878,
+      "targetRows": 19756,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-continuing-education-and-exchange-students-statistics-tvedb",
+      "sourceRows": 1826,
+      "targetRows": 3652,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-joint-dual-degree-students-statistics-hedb",
+      "sourceRows": 3535,
+      "targetRows": 7070,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-joint-dual-degree-students-statistics-tvedb",
+      "sourceRows": 912,
+      "targetRows": 1824,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-study-situation-statistics-hedb",
+      "sourceRows": 11538,
+      "targetRows": 46152,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-study-situation-statistics-tvedb",
+      "sourceRows": 4473,
+      "targetRows": 17892,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-delay-graduation-statistics-hedb",
+      "sourceRows": 6730,
+      "targetRows": 67300,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-sird-delay-graduation-statistics-tvedb",
+      "sourceRows": 6051,
+      "targetRows": 60510,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    }
+  ],
+  "allSourcePlanDbFields": "PASS",
+  "beforeLosses": 44,
+  "after": "PASS",
+  "formalReferences": "NOT_RUN",
+  "database": "IPWEB_SIRD_FOUR_ROLES_20261002",
+  "twoRoundRows": {
+    "exchange": 46816,
+    "joint": 17788,
+    "study": 128088,
+    "delay": 255620
+  },
+  "finalSnapshotsSha256": {
+    "after-exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389",
+    "after-exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+    "after-joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+    "after-joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+    "after-study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+    "after-study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+    "after-delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+    "after-delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+    "after-sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1"
+  },
+  "negative": [
+    {
+      "kind": "exchange",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "joint",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "study",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "delay",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "exchange",
+      "case": "school",
+      "error": "UniversityLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "joint",
+      "case": "school",
+      "error": "UniversityLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "study",
+      "case": "school",
+      "error": "UniversityLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "delay",
+      "case": "school",
+      "error": "UniversityLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "exchange",
+      "case": "system",
+      "error": "EducationSystemLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "joint",
+      "case": "system",
+      "error": "EducationSystemLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "study",
+      "case": "system",
+      "error": "EducationSystemLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "delay",
+      "case": "system",
+      "error": "EducationSystemLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "exchange",
+      "case": "master",
+      "error": "ReportMasterLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "joint",
+      "case": "master",
+      "error": "ReportMasterLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "study",
+      "case": "master",
+      "error": "ReportMasterLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "delay",
+      "case": "master",
+      "error": "ReportMasterLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "adca8a0bbfa06a7919d7a7cfd8aebfd816f744504b8076eac343ca3e3f90d2b1",
+        "delay-schema.json": "9b46805b4f6c849e435f229ecc5e79911d98e6948f8ad5241d61c50407b4ad8b",
+        "delay-db.json": "54d37a7125f6eddee0839e8002e7a977008f550665fbe69dd45d1520e6ff21bb",
+        "study-schema.json": "ad59511cc816d10a437637835cc7a3e2de0eec540a88eca6d32362140aca1ab9",
+        "study-db.json": "48c424171875507bdeab007ca7002fab201cb52cca82d0ae42e27819c884a017",
+        "joint-schema.json": "6c4736da5cd1de94ed9d86976267f5fbe0494b293f0103c5ef20c4191a3b5e7b",
+        "joint-db.json": "720f3177c8596d3a5b4cdbe519c60b2844e629f7f09c7db7a9bc36b1374aafee",
+        "exchange-schema.json": "7a04dd7905f9d0d9ffb2a67a19ffc6c864074f1a5cfc87b3630097809782f32c",
+        "exchange-db.json": "abb9104b635e5ae1b6dcde9d71e542d9de980a5920a6de5615dac7d4c2403389"
+      },
+      "result": "PASS"
+    }
+  ],
+  "sourceDerivedReferences": {
+    "universities": 150,
+    "systems": 45,
+    "reportMasters": 3,
+    "formal": "NOT_RUN",
+    "systemSeedUnionUnique": 44,
+    "sharedBaselineSystemRows": 1,
+    "systemsInventoryPolicy": "45 actual snapshot rows = 44 union + 1 shared bootstrap baseline"
+  }
+}

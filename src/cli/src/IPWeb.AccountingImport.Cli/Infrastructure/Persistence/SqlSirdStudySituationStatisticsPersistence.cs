@@ -20,7 +20,7 @@ public sealed class SqlSirdStudySituationStatisticsPersistence(
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select((row, index) => new SirdStudySituationStatisticsDataModel(
-            RPT_SEQ: row.RptSeq + rptSeqOffset,
+            RPT_SEQ: checked(row.RptSeq + rptSeqOffset),
             STUDY_SITUATION_KEY: keys[index],
             STUDY_SITUATION_SERIAL_KEY: row.StudySituationSerialKey,
             RPT_MST_KEY: row.ReportMasterKey,

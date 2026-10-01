@@ -132,7 +132,7 @@ public sealed class SirdContinuingEducationAndExchangeStudentsStatisticsTests
     [InlineData("個人身份選讀生", "009")]
     [InlineData("就讀一學年(含)以上(修讀學分者)", "001")]
     public void Normalize_date_type_accepts_code_and_name_variants(string rawValue, string expected)
-        => Assert.Equal(expected, SirdContinuingEducationAndExchangeStudentsStatisticsValueParser.NormalizeDateType(rawValue, 1));
+        => Assert.Equal(expected, Assert.Single(SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.RuleCell(SirdContinuingEducationAndExchangeStudentsStatisticsField.DateType, rawValue, 1).Rows).DateType);
 
     /// <summary>
     /// 測試目標：semester parser 可接受 `上/下/1/2`。
@@ -143,7 +143,7 @@ public sealed class SirdContinuingEducationAndExchangeStudentsStatisticsTests
     [InlineData("1", 1)]
     [InlineData("2", 2)]
     public void Parse_semester_accepts_legacy_and_numeric_tokens(string rawValue, int expected)
-        => Assert.Equal(expected, SirdContinuingEducationAndExchangeStudentsStatisticsValueParser.ParseSemester(rawValue, 1));
+        => Assert.Equal(expected, Assert.Single(SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.RuleCell(SirdContinuingEducationAndExchangeStudentsStatisticsField.Semester, rawValue, 1).Rows).Semester);
 
     /// <summary>
     /// 測試目標：learn-Chinese flag 在缺值時補 `-`，並支援 legacy 是/否。
@@ -155,7 +155,7 @@ public sealed class SirdContinuingEducationAndExchangeStudentsStatisticsTests
     [InlineData("否", "N")]
     [InlineData("-", "-")]
     public void Normalize_learn_chinese_defaults_or_maps_legacy_tokens(string rawValue, string expected)
-        => Assert.Equal(expected, SirdContinuingEducationAndExchangeStudentsStatisticsValueParser.NormalizeLearnChineseOrDash(rawValue, 1));
+        => Assert.Equal(expected, Assert.Single(SirdContinuingEducationAndExchangeStudentsStatisticsRoleTests.RuleCell(SirdContinuingEducationAndExchangeStudentsStatisticsField.LearnChinese, rawValue, 1).Rows).LearnChinese);
 
     /// <summary>
     /// 測試目標：data model ctor 參數名稱與 target raw table 欄位一致。

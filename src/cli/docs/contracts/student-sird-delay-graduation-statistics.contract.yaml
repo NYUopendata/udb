@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_sird_delay_graduation_statistics_import
 metadata:
   created_date: "2026-05-30"
-  version: "0.2.1"
+  version: "0.2.2"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_delay_graduation_statisticsimport
   changelog:
+    - version: "0.2.2"
+      date: "2026-10-02"
+      category: architecture_conformance
+      change_set: private_rules_parser_readonly_query_ports_target_mapping_checked_offset_and_schema_alignment
+      binding_ref: narratives/student-sird-delay-graduation-statistics.md#version-022
     - version: "0.2.0"
       date: "2026-05-30"
       category: acceptance_closeout
@@ -263,4 +268,14 @@ architecture_conformance:
   contract_ref: student.stage_role_conformance
   review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
-  value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+  value_policy: preserve_valid_numeric_query_predicates_priority_row_order_and_transaction_with_declared_target_name_checked_offset_nullable_amendments
+
+role_amendment:
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/sird-existing/
+  rules: source_grain_original_parse_and_lookup_with_private_helpers
+  shape: original_expansion_and_all_report_target_fields
+  prepare: established_target_projection_with_technical_sequence_key_and_audit
+  query: report_owned_readonly_ports_and_dtos_preserving_original_same_connection_code_first_sql
+  persistence: checked_original_max_offset_before_bulk_with_original_sequence_and_transaction
+  schema: delay_count_datatable_notnull_alignment_with_model_int_and_ddl_business_blank_zero_unchanged
+  target_names: all_current_name_values_unchanged_no_nfkc

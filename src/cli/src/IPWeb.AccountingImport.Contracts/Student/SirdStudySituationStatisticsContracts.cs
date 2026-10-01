@@ -89,7 +89,10 @@ public sealed record SirdStudySituationStatisticsBatchRow(
     string SystemId,
     string StudyKind,
     string Gender,
-    int Count);
+    int Count)
+{
+    public string ExternalDepartmentId { get; init; } = string.Empty;
+}
 
 [DataContract("student.sird_study_situation_statistics.write_plan")]
 public sealed record SirdStudySituationStatisticsWritePlan(

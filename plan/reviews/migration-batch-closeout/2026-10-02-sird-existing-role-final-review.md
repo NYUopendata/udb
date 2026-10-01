@@ -1,0 +1,35 @@
+# 四條既有 SIRD：獨立 staged final closeout review
+
+2026-10-02。依migration-batch-closeout／shared SOP，審四family最終staged runtime／contracts／evidence與live isolated DB；僅唯讀，未改runtime／tests／tool／DB、未import／reset／commit。
+
+## Findings／verdict
+
+**PASS：無未解阻擋finding，本批四pipeline可commit。** 原oracle P2已於工具gateclosed；本輪發現文件把44 source-derived union誤述為actualsystems44，已修正為44union＋1sharedbaseline＝45actualsnapshot並staged複核。不是runtime／數值錯誤。其餘9pipeline與正式reference驗收仍pending，不簽全學生DONE。
+
+## Stagedscope／架構與legacy
+
+65stagedpaths（61非刪除檔逐一index／worktreebyteexact、四刪除report-onlypublicparser）。Runtime限四family：sourcegrainRuleRows原型別不重造，Shape2／2／4／10與originalsource-major／zero／tokens保留，前三targetinitproperties由Shape建立、Preparehonor既成值。Reportprivateparser、report-ownedreadonlyQueryDTO／ports、resolvertrim／structuredissues、四checkedoffset、StudyinfraCOUNT nullable／DBNull及DelayDataTableCOUNT NOTNULL是已批准範圍。沒有新engine／publicbusinesshelper／Seed自行編排；HeaderMap跨ReadSource／Validate結構映射保留有必要性。
+
+沿獨立design／architecturePASS，37原parsermethodbodies保持、12SQL去indent後clausesexact、原sameconnectioncode-first／blankKeyfallback／TOP1order／Keyonly與MasterACTIVEpolicy保持，沒有套實習KeyANDId門檻。錯誤priority保持，Shape／Prepare無numericparse／query，Prepare僅technicalplan。Fresh3compilations0errors37／259（student26／182、accounting11／77），canonical4nodes與fullrawmetadataexact；wrapper4維持，accounting／Seed／reader未改。既有Continuinglegacygender-major對currentpaired及Jointunknown-degree-hardfail差異明載，沒有宣稱fullorderedlegacy等價。等待期间其他註冊率readonlybefore未改runtime，不混入本批PASS。
+
+## 獨立 source／artifact／schema／all-fields
+
+獨立重跑stagedbyteportable `verify-acceptance.py --workdir /tmp/student-sird-four-role-20261002` exit0，stdout `/tmp/sird-four-independent-final-oracle.json` 每欄與canonicalacceptance-facts核心結果一致。八pinnedraw／normalizedSHA與OpenXMLlexicalmatrix、before／after完整orderedJSONwriteplan（artifactschema／tablename／dryRun／三lookupmodes）及source-derivedSQL全欄／每值／keys／順序／SEQ均PASS，不以count或sum代替逐列比較。
+
+兩輪 Exchange46816／Joint17788／Study128088／Delay255620，合計448312／SEQ_RPT448312。Fourcanonicalactualschema與retainedafterexact，mandatorymodel／DataTableprobes逐欄exact，24／26／19／21 SQLtype／byte length／nullability／precision／scale／順序對productionDDL；after不沿用before兩infra例外。StudymodelCOUNT int?／DBNull與DelayDataTableCOUNT=false沒有放寬businessint／blank0。
+
+唯一44個beforeStudy.DEPARTMENT_NAME losspins為source≠actual且FormKCexact，unique索引／scope／count受validator限制；after唯一StudyShapeDepartmentName NFKC，source／normalizedlexical與其他names／College／NVARCHAR合作名保持，afterDB全欄exact無codepage容差。13adversarialtests獨立13／13PASS，涵蓋fieldset、wrongrowvalues／sourcepins、missingmandatoryprobes、TOP1與numericpolicies、lossduplicate／size／scope／conversion。
+
+## Actual negative／liveDB
+
+實讀16actualoutcomes：四CHECKBulkfailure各1個原CK_SIRD_ROLE_*issue，已Prepare且無成功result；4×missingSchool／system／master均originalstructuredcode／sourceRow、無Shape／Prepare／Commit。各kind HEDBsourceissue數9878／3535／11538／6730；未UnexpectedImportFailure。每scenario記錄九hash（四tableallrows、四sys.columnsschema、fullSYS_SEQ），獨立重算negative-baseline／negative-current／originalafter均相同，canonicalnegativefacts與retainedfacts完全一致。
+
+新capture-db.py固定四實際targettablename，SELECT*ORDER RPT_SEQ／INCLUDE_NULL、各sys.columns與fullSYS_SEQORDERID，僅readonlySQL；database／phaseguard與SQLCMDPASSWORDenv，沒有runtimeimport/reset。獨立livecapture `IPWEB_SIRD_FOUR_ROLES_20261002` 保留 `/tmp/sird-four-independent-final-live/`：九完整snapshotSHA逐一與canonicalfinalhash／originalafter exact，沒有以rowcount代替rollback／finalstate。所有CK_SIRD_ROLE_%殘留0。
+
+Readonlylivequery核150activeYschools ID／key、45SYSDET key／Id／name、3master YEAR／SEMESTER／KEY／ACTIVE與原snapshots exact。四contractsseedunion44unique內容對snapshotexact，額外一筆是 `SYSDET000001 / BASELINE / Acceptance Baseline`，故actual45。README／review-process／prompt與acceptance.sourceDerivedReferences已修正inventorypolicy，stagedbytes重新核exact；44不是實際DB總列數。Negativefinallyrestore的變動reference欄完整還原證據與live檢查一致。
+
+## Validation／限制
+
+實讀logs並對validation-facts六logsSHA exact：fullCLI904unit＋195functional＋46integration＋37architecture＋9analyzer＝1191PASS；Python138PASS、build0warnings／errors，focused190及正式133compiled26assertred107controls有記錄。首草稿blankcount錯expect依原MissingCellValue修正，不修改runtime迎合測試，compilefailure不當red。FresharchitecturePASS後才fullgreen與after，SOP順序有canonical紀錄。
+
+本review獨立13oracletests／fullsourceoracle／stagedbyteparity／whitespace及livefullcapture；1191suite與完整build以SHA核logs，未宣稱重跑全suite。SQL／secret subsetPASS按handoff治理證據，Linuxrepo-widelegacyWindowsbuild未跑，MSWebApplicationtargets限制保留。source-derivedfixture與原sharedbaseline為使用者授權能力，正式reference資料仍未提供，Formalreferences NOT_RUN；正式SQL到位須新isolatedDB／same來源／actualreference重播。僅本四familyfinalPASS，其餘9依SOP續審。

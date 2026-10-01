@@ -22,7 +22,7 @@ public static class SirdDelayGraduationStatisticsDataTable
         table.Columns.Add(new DataColumn("STATUS", typeof(string)) { MaxLength = 1, AllowDBNull = false });
         table.Columns.Add(new DataColumn("DELAY_TIME", typeof(int)) { AllowDBNull = false });
         table.Columns.Add(new DataColumn("FACTOR", typeof(string)) { MaxLength = 2, AllowDBNull = false });
-        table.Columns.Add(new DataColumn("COUNT", typeof(int)) { AllowDBNull = true });
+        table.Columns.Add(new DataColumn("COUNT", typeof(int)) { AllowDBNull = false });
         table.Columns.Add(new DataColumn("HAVE_DATA", typeof(string)) { MaxLength = 1, AllowDBNull = false });
         table.Columns.Add(new DataColumn("ACTIVE", typeof(string)) { MaxLength = 1, AllowDBNull = false });
         table.Columns.Add(new DataColumn("TRX_DATE", typeof(string)) { MaxLength = 19, AllowDBNull = false });

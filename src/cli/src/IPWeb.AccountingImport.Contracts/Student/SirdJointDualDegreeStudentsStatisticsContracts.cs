@@ -112,7 +112,11 @@ public sealed record SirdJointDualDegreeStudentsStatisticsBatchRow(
     int NativeCount,
     int OppositeCount,
     int TotalNativeCount,
-    int TotalOppositeCount);
+    int TotalOppositeCount)
+{
+    public string IscedId { get; init; } = string.Empty;
+    public string ExternalDepartmentId { get; init; } = string.Empty;
+}
 
 [DataContract("student.sird_joint_dual_degree_students_statistics.write_plan")]
 public sealed record SirdJointDualDegreeStudentsStatisticsWritePlan(

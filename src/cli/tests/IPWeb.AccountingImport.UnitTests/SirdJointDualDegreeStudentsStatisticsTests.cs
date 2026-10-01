@@ -155,7 +155,7 @@ public sealed class SirdJointDualDegreeStudentsStatisticsTests
     [InlineData("學士", "1")]
     [InlineData("副學士及學士", "8")]
     public void Parse_degree_accepts_code_and_name_variants(string rawValue, string expected)
-        => Assert.Equal(expected, SirdJointDualDegreeStudentsStatisticsValueParser.ParseDegree(rawValue, 1));
+        => Assert.Equal(expected, Assert.Single(SirdJointDualDegreeStudentsStatisticsRoleTests.RuleCell(SirdJointDualDegreeStudentsStatisticsField.Degree, rawValue, 1).Rows).Degree);
 
     /// <summary>
     /// 測試目標：semester parser 可接受 `上/下/1/2`。
@@ -166,28 +166,28 @@ public sealed class SirdJointDualDegreeStudentsStatisticsTests
     [InlineData("1", 1)]
     [InlineData("2", 2)]
     public void Parse_semester_accepts_legacy_and_numeric_tokens(string rawValue, int expected)
-        => Assert.Equal(expected, SirdJointDualDegreeStudentsStatisticsValueParser.ParseSemester(rawValue, 1));
+        => Assert.Equal(expected, Assert.Single(SirdJointDualDegreeStudentsStatisticsRoleTests.RuleCell(SirdJointDualDegreeStudentsStatisticsField.Semester, rawValue, 1).Rows).Semester);
 
     /// <summary>
     /// 測試目標：legacy `AcademicDepartment.FromString("", name)` 會把空白系所代碼轉成 `N/A`。
     /// </summary>
     [Fact]
     public void Normalize_department_id_uses_legacy_na_fallback_for_blank_value()
-        => Assert.Equal("N/A", SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeDepartmentId(string.Empty, "不分系所", 1));
+        => Assert.Equal("N/A", Assert.Single(SirdJointDualDegreeStudentsStatisticsRoleTests.RuleCell(SirdJointDualDegreeStudentsStatisticsField.DepartmentId, string.Empty, 1).Rows).DepartmentId);
 
     /// <summary>
     /// 測試目標：legacy `CooperationUnit.FromValue("", english)` 會把空白中文合作校名轉成 `無`。
     /// </summary>
     [Fact]
     public void Normalize_cooperation_name_uses_legacy_wu_fallback_for_blank_value()
-        => Assert.Equal("無", SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeCooperationName(string.Empty));
+        => Assert.Equal("無", Assert.Single(SirdJointDualDegreeStudentsStatisticsRoleTests.RuleCell(SirdJointDualDegreeStudentsStatisticsField.CooperationName, string.Empty, 1).Rows).CooperationName);
 
     /// <summary>
     /// 測試目標：legacy `CooperationUnit.FromValue(chinese, "")` 會把空白英文合作校名轉成 `N/A`。
     /// </summary>
     [Fact]
     public void Normalize_cooperation_english_name_uses_legacy_na_fallback_for_blank_value()
-        => Assert.Equal("N/A", SirdJointDualDegreeStudentsStatisticsValueParser.NormalizeCooperationEnglishName(string.Empty));
+        => Assert.Equal("N/A", Assert.Single(SirdJointDualDegreeStudentsStatisticsRoleTests.RuleCell(SirdJointDualDegreeStudentsStatisticsField.CooperationEnglishName, string.Empty, 1).Rows).CooperationEnglishName);
 
     /// <summary>
     /// 測試目標：data model ctor 參數名稱與 target raw table 欄位一致。

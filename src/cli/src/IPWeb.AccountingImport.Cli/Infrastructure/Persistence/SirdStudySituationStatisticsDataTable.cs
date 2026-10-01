@@ -43,7 +43,7 @@ public static class SirdStudySituationStatisticsDataTable
                 row.SYSTEM_ID,
                 row.STUDEY_KIND,
                 row.GENDER,
-                row.COUNT,
+                row.COUNT.HasValue ? row.COUNT.Value : DBNull.Value,
                 row.HAVE_DATA,
                 row.ACTIVE,
                 row.TRX_DATE,

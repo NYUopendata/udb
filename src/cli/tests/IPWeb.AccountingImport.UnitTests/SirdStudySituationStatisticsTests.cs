@@ -333,10 +333,10 @@ public sealed class SirdStudySituationStatisticsTests
     private static SirdStudySituationStatisticsBatch CreateBatch()
         => new(
         [
-            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Interscholastic", "Male", 1),
-            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Minor", "Male", 2),
-            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "DoubleMajor", "Male", 3),
-            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Coures", "Male", 0),
+            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Interscholastic", "Male", 1) { ExternalDepartmentId = "-" },
+            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Minor", "Male", 2) { ExternalDepartmentId = "-" },
+            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "DoubleMajor", "Male", 3) { ExternalDepartmentId = "-" },
+            new SirdStudySituationStatisticsBatchRow("RPTMST1131", "TVEDB", "UNI-0022", "N/A", "N/A", "應用外語系", "SYSDET-T4DAY", "Coures", "Male", 0) { ExternalDepartmentId = "-" },
         ],
         "Legacy",
         "Dapper",

@@ -1,3 +1,6 @@
+using System.Globalization;
+using IP.Report.Domain.Shared;
+using System.Text;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -88,16 +91,16 @@ public sealed class SirdDelayGraduationStatisticsApplyBusinessRulesStage(
     {
         var rows = new List<SirdDelayGraduationStatisticsRow>();
         var issues = new List<SirdDelayGraduationStatisticsValidationIssue>();
-        var dataSource = SirdDelayGraduationStatisticsValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdDelayGraduationStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = SirdDelayGraduationStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber);
-                var universityId = SirdDelayGraduationStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -107,11 +110,11 @@ public sealed class SirdDelayGraduationStatisticsApplyBusinessRulesStage(
                     ]);
                 }
 
-                var departmentName = SirdDelayGraduationStatisticsValueParser.NormalizeRequiredText(
+                var departmentName = NormalizeRequiredText(
                     raw.DepartmentName,
                     raw.SourceRowNumber,
                     SirdDelayGraduationStatisticsField.DepartmentName);
-                var educationSystemName = SirdDelayGraduationStatisticsValueParser.NormalizeRequiredText(
+                var educationSystemName = NormalizeRequiredText(
                     raw.EducationSystemName,
                     raw.SourceRowNumber,
                     SirdDelayGraduationStatisticsField.EducationSystemName);
@@ -126,23 +129,23 @@ public sealed class SirdDelayGraduationStatisticsApplyBusinessRulesStage(
                     dataSource,
                     universityId,
                     universityKey,
-                    SirdDelayGraduationStatisticsValueParser.NormalizeCollegeName(raw.CollegeName),
-                    SirdDelayGraduationStatisticsValueParser.NormalizeDepartmentId(raw.DepartmentId, departmentName, raw.SourceRowNumber),
+                    NormalizeCollegeName(raw.CollegeName),
+                    NormalizeDepartmentId(raw.DepartmentId, departmentName, raw.SourceRowNumber),
                     departmentName,
                     resolvedSystem.Key,
-                    SirdDelayGraduationStatisticsValueParser.ParseGender(raw.Gender, raw.SourceRowNumber),
-                    SirdDelayGraduationStatisticsValueParser.ParseStatus(raw.Status, raw.SourceRowNumber),
-                    SirdDelayGraduationStatisticsValueParser.ParseDelayTime(raw.DelayTime, raw.SourceRowNumber),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.NotEnough, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.NotEnough),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.DoNotPass, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.DoNotPass),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.DoubleMajor, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.DoubleMajor),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.Minor, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Minor),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.CrossSchool, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.CrossSchool),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.StudyAbroad, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.StudyAbroad),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.TeacherEducationProgram, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.TeacherEducationProgram),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.Sick, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Sick),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.Personal, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Personal),
-                    SirdDelayGraduationStatisticsValueParser.ParseFactorCount(raw.Other, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Other)));
+                    ParseGender(raw.Gender, raw.SourceRowNumber),
+                    ParseStatus(raw.Status, raw.SourceRowNumber),
+                    ParseDelayTime(raw.DelayTime, raw.SourceRowNumber),
+                    ParseFactorCount(raw.NotEnough, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.NotEnough),
+                    ParseFactorCount(raw.DoNotPass, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.DoNotPass),
+                    ParseFactorCount(raw.DoubleMajor, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.DoubleMajor),
+                    ParseFactorCount(raw.Minor, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Minor),
+                    ParseFactorCount(raw.CrossSchool, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.CrossSchool),
+                    ParseFactorCount(raw.StudyAbroad, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.StudyAbroad),
+                    ParseFactorCount(raw.TeacherEducationProgram, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.TeacherEducationProgram),
+                    ParseFactorCount(raw.Sick, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Sick),
+                    ParseFactorCount(raw.Personal, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Personal),
+                    ParseFactorCount(raw.Other, raw.SourceRowNumber, SirdDelayGraduationStatisticsField.Other)));
             }
             catch (SirdDelayGraduationStatisticsImportException ex)
             {
@@ -220,6 +223,222 @@ public sealed class SirdDelayGraduationStatisticsApplyBusinessRulesStage(
 
     private SirdDelayGraduationStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
+
+    private const string MaleGender = "Male";
+    private const string FemaleGender = "Female";
+
+    private static int ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value) && value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdDelayGraduationStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static int ParseSemester(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        return normalized switch
+        {
+            "上" => 1,
+            "下" => 2,
+            "1" => 1,
+            "2" => 2,
+            _ => throw new SirdDelayGraduationStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, SirdDelayGraduationStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdDelayGraduationStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdDelayGraduationStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdDelayGraduationStatisticsField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeDepartmentId(string rawValue, string departmentName, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        if (!string.IsNullOrWhiteSpace(departmentName))
+        {
+            return "N/A";
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {SirdDelayGraduationStatisticsField.DepartmentId}.", rowNumber, SirdDelayGraduationStatisticsField.DepartmentId.ToString()),
+        ]);
+    }
+
+    private static string NormalizeCollegeName(string rawValue)
+        => rawValue.Trim();
+
+    private static string ParseGender(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdDelayGraduationStatisticsImportException(
+            [
+                new("MissingCellValue", $"Missing required value for {SirdDelayGraduationStatisticsField.Gender}.", rowNumber, SirdDelayGraduationStatisticsField.Gender.ToString()),
+            ]);
+        }
+
+        if (string.Equals(normalized, "男", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "M", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, MaleGender, StringComparison.OrdinalIgnoreCase))
+        {
+            return MaleGender;
+        }
+
+        if (string.Equals(normalized, "女", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "F", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, FemaleGender, StringComparison.OrdinalIgnoreCase))
+        {
+            return FemaleGender;
+        }
+
+        return normalized;
+    }
+
+    private static string ParseStatus(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdDelayGraduationStatisticsImportException(
+            [
+                new("MissingCellValue", $"Missing required value for {SirdDelayGraduationStatisticsField.Status}.", rowNumber, SirdDelayGraduationStatisticsField.Status.ToString()),
+            ]);
+        }
+
+        if (string.Equals(normalized, "原住民族學生", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "Y", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Y";
+        }
+
+        if (string.Equals(normalized, "非原住民族學生", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(normalized, "N", StringComparison.OrdinalIgnoreCase))
+        {
+            return "N";
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("InvalidStatus", $"Invalid status '{rawValue}'.", rowNumber, SirdDelayGraduationStatisticsField.Status.ToString()),
+        ]);
+    }
+
+    private static int ParseDelayTime(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdDelayGraduationStatisticsImportException(
+            [
+                new("MissingCellValue", $"Missing required value for {SirdDelayGraduationStatisticsField.DelayTime}.", rowNumber, SirdDelayGraduationStatisticsField.DelayTime.ToString()),
+            ]);
+        }
+
+        if (int.TryParse(
+            normalized,
+            NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("InvalidDelayTime", $"Invalid delay time '{rawValue}'.", rowNumber, SirdDelayGraduationStatisticsField.DelayTime.ToString()),
+        ]);
+    }
+
+    private static int ParseFactorCount(string rawValue, int rowNumber, SirdDelayGraduationStatisticsField field)
+    {
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return 0;
+        }
+
+        if (int.TryParse(
+            normalized,
+            NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+            CultureInfo.InvariantCulture,
+            out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdDelayGraduationStatisticsImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
 }
 
 [Stage("ShapeTarget")]

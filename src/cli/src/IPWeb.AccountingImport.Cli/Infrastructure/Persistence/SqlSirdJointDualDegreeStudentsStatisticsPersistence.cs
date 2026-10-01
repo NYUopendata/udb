@@ -20,7 +20,7 @@ public sealed class SqlSirdJointDualDegreeStudentsStatisticsPersistence(
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rptSeqOffset = ReadNextRptSeq(context, writePlan.TableName);
         var rows = writePlan.Rows.Select((row, index) => new SirdJointDualDegreeStudentsStatisticsDataModel(
-            RPT_SEQ: row.RptSeq + rptSeqOffset,
+            RPT_SEQ: checked(row.RptSeq + rptSeqOffset),
             JOINT_DUAL_KEY: keys[index],
             JOINT_DUAL_SERIAL_KEY: row.JointDualSerialKey,
             RPT_MST_KEY: row.ReportMasterKey,

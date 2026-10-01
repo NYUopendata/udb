@@ -77,7 +77,7 @@ public sealed class SirdDelayGraduationStatisticsTests
     [InlineData("N", "N")]
     public void ParseStatus_converts_identity_to_yn(string input, string expected)
     {
-        var result = SirdDelayGraduationStatisticsValueParser.ParseStatus(input, rowNumber: 2);
+        var result = Assert.Single(SirdDelayGraduationStatisticsRoleTests.RuleCell(SirdDelayGraduationStatisticsField.Status, input, 2).Rows).Status;
         Assert.Equal(expected, result);
     }
 
@@ -88,7 +88,7 @@ public sealed class SirdDelayGraduationStatisticsTests
     public void ParseStatus_throws_on_blank()
     {
         var ex = Assert.Throws<SirdDelayGraduationStatisticsImportException>(
-            () => SirdDelayGraduationStatisticsValueParser.ParseStatus(string.Empty, rowNumber: 3));
+            () => Assert.Single(SirdDelayGraduationStatisticsRoleTests.RuleCell(SirdDelayGraduationStatisticsField.Status, string.Empty, 3).Rows).Status);
         Assert.Equal("MissingCellValue", ex.Issues[0].Code);
     }
 
@@ -99,7 +99,7 @@ public sealed class SirdDelayGraduationStatisticsTests
     public void ParseDelayTime_throws_on_blank_not_zero_fallback()
     {
         var ex = Assert.Throws<SirdDelayGraduationStatisticsImportException>(
-            () => SirdDelayGraduationStatisticsValueParser.ParseDelayTime(string.Empty, rowNumber: 4));
+            () => Assert.Single(SirdDelayGraduationStatisticsRoleTests.RuleCell(SirdDelayGraduationStatisticsField.DelayTime, string.Empty, 4).Rows).DelayTime);
         Assert.Equal("MissingCellValue", ex.Issues[0].Code);
         Assert.Equal("DelayTime", ex.Issues[0].Field);
     }
@@ -110,7 +110,7 @@ public sealed class SirdDelayGraduationStatisticsTests
     [Fact]
     public void ParseDelayTime_parses_valid_integer()
     {
-        Assert.Equal(3, SirdDelayGraduationStatisticsValueParser.ParseDelayTime("3", rowNumber: 5));
+        Assert.Equal(3, Assert.Single(SirdDelayGraduationStatisticsRoleTests.RuleCell(SirdDelayGraduationStatisticsField.DelayTime, "3", 5).Rows).DelayTime);
     }
 
     /// <summary>
