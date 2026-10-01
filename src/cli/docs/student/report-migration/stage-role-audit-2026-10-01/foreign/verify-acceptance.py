@@ -1,4 +1,4 @@
-"""Readonly full lexical/canonical-source-pinned accommodation oracle, actual reference snapshots."""
+"""Readonly full lexical/canonical-source-pinned foreign-student oracle, actual reference snapshots."""
 from pathlib import Path
 from decimal import Decimal
 import argparse,hashlib,json,re,zipfile

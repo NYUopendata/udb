@@ -64,3 +64,5 @@ Cached diff check PASS。作者已執行SQL／secret safe hook subset；impl com
 Evidence包含source workbook replay、兩輪DB完整parity與本次live snapshot confirmation，符合contract既有evidence分級；正式school／HEIP SQL **NOT_RUN**。模擬HEIP僅使用者明示授權acceptancefixture，無runtime mockbranch，不宣稱production-equivalent reference驗收。正式SQL到位必須新隔離庫／同來源／actual reference snapshot與coverage gate。
 
 本休學PASS可作最後pipeline的本批closeout依據。全26的總board／圖與handoff仍由作者在implcommit後依已完成各slice證據收斂；正式CITY／HEIP reference、助學HEDB來源、四排除／兩取代與legacy COE等既有deferred狀態不因本review改變。
+
+2026-10-02 全體收斂分類訂正：以上「會計11／77」依raw實際namespaces為Accounting10／70＋School.TeacherTeachingRatio1／7（非學生合計11／77）。學生26／182、37／259總數及所有簽核不變；目前精確分類與主線會計接線比對見final-role-facts.json。

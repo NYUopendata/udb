@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.40.0
+- Version: 1.41.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.41.0 / 2026-10-02: All twenty-six student role/helper audits closed; suspension implementation 2f2e44c73; formal references remain deferred.
   - 1.40.0 / 2026-10-02: STUDB student statistics role closeout; twenty-five reviewed, one pending; implementation 022ff3481.
   - 1.39.0 / 2026-10-02: STUDB dropout role closeout; twenty-four reviewed, two pending; implementation a6377a653.
   - 1.38.0 / 2026-10-02: STAT foreign role closeout; twenty-three reviewed, three pending; implementation d4264e80c.
@@ -56,6 +57,16 @@ Document metadata:
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
   - 0.1.0 / 2026-05-21: Inventoried student ImportExcel entry points, 156/OpenInfo source candidates, and ERD `CREATE TABLE` DDL paths.
 
+## 目前狀態：26／26 完成（2026-10-02）
+
+本輪學生 Role／Helper 審查與修正已全部完成：26 pipelines／182 stages，EF01／SH01／SH02／HP01 已結案，無剩餘 in-scope 架構填充待辦。原36 legacy入口的30 CLI_DONE／4使用者排除／2被取代不變；既有CLI_DONE與本輪角色驗收分別追蹤。下方較早批次的進度數字及下一步為當時紀錄，以本節及[審查板](stage-role-audit-2026-10-01/audit-board.md)為準。
+
+最後休學實作 `2f2e44c73e2d90914b2dad2ef7dfc92c31c30fc0`：contract0.3、27 successfully compiled（15 Assert red／12 controls）、兩既有檔最小修正 Year 歸 Rules 第一 private invariant／Shape 真1:1八counts及三key容量／private wide checked sequence；原CLI positive文法、signed counts、readonly HEIP及counts-before-lookup不改。fresh Roslyn三project compile0、37 pipelines／259 bindings（學生26／182、會計control10／70及師生比校務control1／7）、Pure query0、四合法1:1 Shape保留。獨立 design／architecture／final PASS；CLI1528／Python174／build0warning0error；原631×13 lexical、完整JSON631／兩輪DB1262、全17schema/model/DataTable/probe／8buckets／1893來源小計／SEQ及7actualnegative三hash回滾、149schools／8simHEIP／完整reference schema復原 PASS。見[休學證據](stage-role-audit-2026-10-01/studb-suspension/)及[全體架構圖](stage-role-audit-2026-10-01/)。
+
+剩餘驗收：正式 CITY／HEIP等reference及建置SQL到位後，在新隔離DB用同一來源全欄重播；助學HEDB真實來源仍待提供。這些保持 NOT_RUN／deferred，已授權模擬資料不升格為正式驗收。Linux完整legacy .NET Framework沿既有COE未跑，不宣稱遠端CI或production驗收；temp不提交、未push。
+
+## 歷史批次紀錄
+
 ## 2026-10-02 學20／21實習主明細職責修正驗收
 
 實作commit `b79782099d4141459a8578c4f13d90b1ae3c9135`：contract1.2.0、96 compiled red（25 assertionfails／71controls）、Rules來源具名metrics及原business Id／Shape主1+權益8或主1+人次10+工時5／Prepare純技術連結、privateparser／family readonly QueryDTO。學20共享structurederror正確轉型，工時decimal10,2容量、5checkedoffset及所有DataTables在Bulk前完成；學21僅target科系名17NFKC，保Rules原name/SHA/Id。FreshRoslyn26／182、3compilations0errors、wrapper6→4；獨立design／architecture／oracle／final review PASS。CLI1058／Python125／build0w0e；四source全lexical／JSON及兩輪五DB13362／106896／5922／59220／29610，全15／10／13／10／9欄、originalId／parent／numericbuckets／SEQunchanged，actual第二權益／第二人次／第三工時共同rollback與missing校／學制failstop、完整reference restore及live11snapshot bytes一致。
@@ -78,7 +89,7 @@ Document metadata:
 
 實作commit `97897847ba8b18c08d764f245782e6778202734d`：contract1.1.0、62 compiled red（17失敗／45controls）、Rules來源粒度／Shape2／5／12、private parser，金額工時精度上界、checked RPT_SEQ及nullable COUNT。fresh Roslyn26／182、semantic0errors、wrapper12→9；獨立架構／oracle／final review PASS。CLI890／Python96／build0；六來源全欄與兩輪DB588／1470／40608、SEQ、實際Bulk共同回滾／缺學校零寫入PASS。見[本批證據](stage-role-audit-2026-10-01/moe-assistant/)。本輪7 pipeline PASS、19 PENDING；下一SIRD參與統計／國際合作／院系學位，1:1 Shape須按語意判定，不把wrapper候選直接當錯。正式reference、CITY／HEIP／助學HEDB deferred不變。
 
-## 2026-10-01 既有學生 stage 職責重審（進行中）
+## 2026-10-01 既有學生 stage 職責重審（當時進行中，現已結案）
 
 使用者授權第3項及剩餘全部學生報表審查修正。已掃26 pipelines／182 bindings；EF01首批20 query stage Pure→Effect，query／construct／型別接線不變。contract/QA先PASS、20validred6controls、fullsource只attribute差異、freshsemantic0errors且queryInPure=0。SH01／SH02／HP01仍open，16wrapper須逐family審／修，不能宣稱全role完成；既有CLI_DONE只表示原遷移及驗收狀態。正式reference/HEDB來源deferred保持。見[審查板](stage-role-audit-2026-10-01/)。
 

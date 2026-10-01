@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.43.0
+- Version: 1.44.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.44.0 / 2026-10-02: All twenty-six student role/helper audits closed; suspension implementation 2f2e44c73; formal references remain deferred.
   - 1.43.0 / 2026-10-02: STUDB student statistics role closeout; twenty-five reviewed, one pending; implementation 022ff3481.
   - 1.42.0 / 2026-10-02: STUDB dropout role closeout; twenty-four reviewed, two pending; implementation a6377a653.
   - 1.41.0 / 2026-10-02: STAT foreign role closeout; twenty-three reviewed, three pending; implementation d4264e80c.
@@ -62,6 +63,16 @@ Document metadata:
 
 EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review PASS，CLI734／Python84／build0，SH/HP仍待依SOP逐批。
 
+## 目前狀態：26／26 完成（2026-10-02）
+
+本輪學生 Role／Helper 審查與修正已全部完成：26 pipelines／182 stages，EF01／SH01／SH02／HP01 已結案，無剩餘 in-scope 架構填充待辦。原36 legacy入口的30 CLI_DONE／4使用者排除／2被取代不變；既有CLI_DONE與本輪角色驗收分別追蹤。下方較早批次的進度數字及下一步為當時紀錄，以本節及[審查板](stage-role-audit-2026-10-01/audit-board.md)為準。
+
+最後休學實作 `2f2e44c73e2d90914b2dad2ef7dfc92c31c30fc0`：contract0.3、27 successfully compiled（15 Assert red／12 controls）、兩既有檔最小修正 Year 歸 Rules 第一 private invariant／Shape 真1:1八counts及三key容量／private wide checked sequence；原CLI positive文法、signed counts、readonly HEIP及counts-before-lookup不改。fresh Roslyn三project compile0、37 pipelines／259 bindings（學生26／182、會計control10／70及師生比校務control1／7）、Pure query0、四合法1:1 Shape保留。獨立 design／architecture／final PASS；CLI1528／Python174／build0warning0error；原631×13 lexical、完整JSON631／兩輪DB1262、全17schema/model/DataTable/probe／8buckets／1893來源小計／SEQ及7actualnegative三hash回滾、149schools／8simHEIP／完整reference schema復原 PASS。見[休學證據](stage-role-audit-2026-10-01/studb-suspension/)及[全體架構圖](stage-role-audit-2026-10-01/)。
+
+剩餘驗收：正式 CITY／HEIP等reference及建置SQL到位後，在新隔離DB用同一來源全欄重播；助學HEDB真實來源仍待提供。這些保持 NOT_RUN／deferred，已授權模擬資料不升格為正式驗收。Linux完整legacy .NET Framework沿既有COE未跑，不宣稱遠端CI或production驗收；temp不提交、未push。
+
+## 歷史批次紀錄
+
 ## 2026-10-02 既有四份SIRD職責與全來源驗收
 
 實作commit `f10f9a83634808e6d443ae4b6b845e9e1013dc36`：進修交換／雙聯／就學 contract0.1.2、延畢0.2.2，保留Rules來源粒度與Shape2／2／4／10、原Seed七階段及泛型介面。四public parser收回Apply private，八resolvers經report readonly QueryService／DTO保持原SQL及TOP1/code-first/sameconnection/key-only語意；前三目標欄位映射移Shape，Prepare僅projection。四offset checked，StudyCOUNT model nullable、DelayCOUNT DataTable NOTNULL對齊schema；唯一Study DEPARTMENT_NAME44筆相容字形target NFKC，raw／normalized不變。
@@ -92,7 +103,7 @@ EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review
 
 實作commit `97897847ba8b18c08d764f245782e6778202734d`：contract1.1.0、62 compiled red（17失敗／45controls）、Rules來源粒度／Shape2／5／12、private parser，金額工時精度上界、checked RPT_SEQ及nullable COUNT。fresh Roslyn26／182、semantic0errors、wrapper12→9；獨立架構／oracle／final review PASS。CLI890／Python96／build0；六來源全欄與兩輪DB588／1470／40608、SEQ、實際Bulk共同回滾／缺學校零寫入PASS。見[本批證據](stage-role-audit-2026-10-01/moe-assistant/)。本輪7 pipeline PASS、19 PENDING；下一SIRD參與統計／國際合作／院系學位，1:1 Shape須按語意判定，不把wrapper候選直接當錯。正式reference、CITY／HEIP／助學HEDB deferred不變。
 
-## 2026-10-01 既有學生 stage 職責重審（進行中）
+## 2026-10-01 既有學生 stage 職責重審（當時進行中，現已結案）
 
 使用者授權第3項及剩餘全部學生報表審查修正。已掃26 pipelines／182 bindings；EF01首批20 query stage Pure→Effect，query／construct／型別接線不變。contract/QA先PASS、20validred6controls、fullsource只attribute差異、freshsemantic0errors且queryInPure=0。SH01／SH02／HP01仍open，16wrapper須逐family審／修，不能宣稱全role完成；既有CLI_DONE只表示原遷移及驗收狀態。正式reference/HEDB來源deferred保持。見[審查板](stage-role-audit-2026-10-01/)。
 
@@ -143,7 +154,7 @@ EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review
 - 不開始下一張 sheet；後續建議仍為 SIRD_ACCOMMODATION_STATUS 的校8／校9 source revalidation。
 
 
-## Current State
+## 歷史遷移驗收狀態（角色重審前）
 
 Student migration 目前已完成二十二張 slices：
 
@@ -243,11 +254,11 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 - dry-run 或 normalized output 驗證。
 - persistence 等價驗證；若涉及資料庫寫入，需有 container 或正式測試庫證據。
 
-## Current Acceptance Gate Reference
+## 歷史驗收參考（住宿批次）
 
 住宿STAT114/1／source329、two-runs658、21columns、43numericbuckets、architecture PASS。CITY simulated／real NOT_RUN；完整facts與正式replay位於stat-accommodation-status packet。
 
-## Suggested Next Work
+## 歷史建議（已由26項角色結案取代）
 
 學生in-scope migration入口待辦已清空。在學生完整驗收與commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa` 已完成；休退學JSONartifact schema標識與oracle lexical守則修正已通過完整驗收，commit `54c186f7118e58114a549cf0414948ddd3e7df37` 已完成。正式CITY／SYS_HEIPreference及SQL到位後依packet新庫重播（當前realNOT_RUN），既有全域stage職責補審獨立follow-up。在學生固定八code沒有degreelookup；四SIRD排除與兩superseded按使用者裁定。
 

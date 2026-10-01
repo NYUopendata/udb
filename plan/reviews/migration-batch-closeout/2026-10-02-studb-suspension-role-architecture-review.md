@@ -101,3 +101,5 @@ Persistence model仍17欄與production欄名／型別／nullability／order對�
 此PASS僅關閉本休學slice的實作後架構／工具gate。接續full CLI／Python／build，再做before-after全631 JSON／兩輪1262 DB、全部17欄／schema／probe／八數值桶／1893 source-only小計／SEQ、actual negative rollback完整hash與149schools／8HEIP完整rows及schema還原，最後獨立final review／selective stage／hooks／impl與progress commits。
 
 Reference仍為既有授權simulated；formal HEIP／school SQL acceptance **NOT_RUN**，正式資料需新隔離庫同source與actuallookup重播。Linux全legacybuild／test未跑。會計當前11／77是current control，不能推論主線歷史baseline已有11；其他25pipeline的簽核仍引用各自既有review。本次不把圖的節點數或合法wrapper計數當成全體資料驗收完成。
+
+2026-10-02 全體收斂分類訂正：以上「會計11／77」依raw實際namespaces為Accounting10／70＋School.TeacherTeachingRatio1／7（非學生合計11／77）。學生26／182、37／259總數及所有簽核不變；目前精確分類與主線會計接線比對見final-role-facts.json。

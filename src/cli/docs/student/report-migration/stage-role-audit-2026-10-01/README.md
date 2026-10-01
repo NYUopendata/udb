@@ -1,32 +1,44 @@
 # 學生七階段職責審查與修正
 
-範圍：26條學生pipeline／182接線；會計11條僅control；四OUT_OF_SCOPE與兩superseded不新增入口。使用現有Seed泛型／介面，逐角色實際call／construction審查。
+**26／26 Role／Helper 已完成，剩餘0。** 學生182個stage綁定；10條會計pipeline／70綁定及1條師生比校務pipeline／7綁定僅作control，從本輪起點33c80e8d到結案，Accounting、Accounting contracts、School、School contracts及Domain無變更。現有SeedPipeline泛型與介面保持可組合，Importer只委派原pipeline，沒有新增另一套編排引擎。
 
-## 第一批 EF01：Effect宣告
-
-20條Apply具readonly query能力卻標Pure。contract／QA先review、具名26cases先20red6controls，再唯一attribute修正；freshRoslyn semantic0errors、26/182不變、全部querycalls與constructors不變、query-in-Pure20→0。全20檔還原該attribute後exact full-source identity，CLI／Domain及freshcallgraph沒有metadata reader。metadata-only豁免review見design review附錄；既有JSON/DB只歷史保留，本批不宣稱重播。
-
-## 尚未關閉
-
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。最後STUDB休學slice仍需完整review，其餘25pipeline已完成本輪。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+## 目前架構：全部通過
 
 ```mermaid
 flowchart LR
- R[ReadSource Effect] --> V[Validate Pure] --> A[Apply Effect：parse／lookup／business]
- A --> S[Shape Pure：target粒度／展列／衍生集合]
- S --> P[Prepare Pure：keys／audit／singleplan] --> C[Commit Effect：persistence port] --> O[Project Pure]
- A -.-> X[已修正20處 Pure 宣告]
- A -.-> Y[待逐family：過早target展列]
- P -.-> Z[待逐family：衍生summary]
- classDef fixed fill:#d1fae5,stroke:#059669
- classDef pending fill:#fee2e2,stroke:#dc2626
- class X fixed
- class Y,Z pending
+ R[ReadSource Effect：來源I/O] --> V[Validate Pure：來源結構]
+ V --> A[Apply Effect：來源粒度、解析及業務規則]
+ A -.唯讀依既有SQL.-> Q[既有query port：依實際caller必要性]
+ A --> S[Shape Pure：目標粒度、展列、衍生集合與容量]
+ S --> P[Prepare Pure：技術鍵、audit與單一write plan]
+ P --> C[Commit Effect：交易、完整materialization與寫入]
+ C --> O[ProjectResult Pure：結果投影]
+ classDef passed fill:#d1fae5,stroke:#059669
+ class R,V,A,Q,S,P,C,O passed
 ```
 
-Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identity.json、effect-scan-comparison.json。scan腳本collect-role-facts.py輸出事實，不裁定business semantics；deferred／interface路徑需code／compiledtests補證。
+| 原差異 | 結案結果 |
+|---|---|
+| EF01：20處readonly query stage標Pure | 均改Effect；fresh Roslyn query-in-Pure=0 |
+| SH01：Rules過早target展列／映射 | 各family來源grain與target grain經code、contract及實際驗收核對，target責任歸Shape |
+| SH02：Prepare內衍生summary | 歸Shape；Prepare僅技術projection及關聯 |
+| HP01：額外helper／不明繞路 | 逐helper核caller、必要性與職責，單stage業務parser收private；確有多caller必要的結構helper／readonly port保留 |
+| 掃描剩餘4個Shape wrapper | College與registration三份的合法1:1，均獨立審查PASS；wrapper數量不等於錯誤 |
+| Capacity／序號／寫入與rollback | 各批compiled red、全JSON／schema／DB欄位、兩輪與實際負向驗證，修正另有證據 |
 
-## 已完成 family
+最後休學commit `2f2e44c73e2d90914b2dad2ef7dfc92c31c30fc0`：[完整證據](studb-suspension/)；CLI1528／Python174／fullbuild0warning0error、獨立finalPASS。[審查板](audit-board.md)列26項與各批commit；[final-role-facts.json](final-role-facts.json)列fresh Roslyn／所有stage接線與source hash。Roslyn三compilation0errors、37pipelines／259bindings；靜態scanner只輸出事實，語意與helper必要性由各批code／contract／測試／獨立review補證。
+
+四OUT_OF_SCOPE與兩superseded不新增入口。正式CITY／HEIP等reference及SQL、助學HEDB来源仍deferred；使用者授權模擬保持NOT_RUN標記，正式SQL到位後新隔離DB同來源全欄重播。Linux完整legacy沿既有COE未跑；本輪不是production驗收或遠端CI聲明。
+
+控制分類訂正：較早packet／review中的「會計11／77」誤標了非學生總數；精確分類是Accounting10／70＋School.TeacherTeachingRatio1／7。[final-role-facts.json](final-role-facts.json)與主線會計10條的typed接線比對完全一致。此為標籤更正，不改學生驗收或stage接線。
+
+## 歷史批次證據
+
+以下進度及「下一」為各批當時紀錄，目前以26／26審查板為準。
+
+### EF01
+
+20條Apply具readonly query能力卻標Pure：contract／QA／compiled26cases（20red6controls）先行，再唯一attribute修正；全20檔還原該attribute後exact full-source identity。metadata-only豁免詳design review；本批不宣稱重播JSON／DB。before-role-facts、effect-role-facts、effect-only-identity、effect-scan-comparison是歷史基線，不是目前待辦。
 
 [StatStudent Normal／Graduate](stat-student/)：sourcegrain／Shape2/6、私有parser／QueryDTO、連續RptSeq／schema nullable；756CLI／84Python、真實兩輪141840／21欄／rollback。其餘14candidate及其它roles/helpers仍待審，本family不代全體PASS。
 
@@ -38,7 +50,7 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 
 [SIRD參與統計／國際合作／院系學位](sird-source/)：來源粒度／Shape4，College合法identity；privateparser／readonly QueryDTO／checked offset／三name限定NFKC，六sourcepins、全JSON／DB／schema逐欄／兩輪與actualBulk rollback／finalreview PASS。CLI963／Python109／build0；commit9c28cd398；目前10完成、16待審，下一論文／實習父子表。
 
-後續oracle必須對repository pinned source identity（hash／sheet／range／header／transform／checksum），不接受工作目錄自述hash作唯一權威；lookup先依原SQLTOP1排序再判blank/fallback；歷史DB損失例外必須限定原欄、原文、結果及次數，after不得沿用丟值例外。SIRD三P2及反例已修，詳oracle-review與test packet。
+後續oracle必須對repository pinned source identity（hash／sheet／range／header／transform／checksum），不接受工作目錄自述hash作唯一權威；lookup必須依各報表原SQL的排序／首列與blank fallback語意核對；原SQL無TOP1、ORDER或ACTIVE時不可自行加上；歷史DB損失例外必須限定原欄、原文、結果及次數，after不得沿用丟值例外。SIRD三P2及反例已修，詳oracle-review與test packet。
 
 [碩博士論文](thesis/)：Rules13具名metrics／Shape主1+明細13／Prepare技術連結，private parser／readonly QueryDTO、decimal容量／checked offsets／兩DataTables先完成。CLI996／Python116／build0；兩source全JSON exact，兩輪主9232／明細120016／SEQ129248、16／7欄、13桶／父子及實際第二Bulk共同回滾／final review PASS。commit2efed104a；目前11完成、15待審，下一學20／21實習父子表。
 
@@ -59,3 +71,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [學基庫退學](studb-dropout/)：Rules year、Shape真1:1八counts/caps、原sharedreadonlyHEIP、checked序號；22compiled11Assertred11controls、freshRoslyn0err、CLI1473/Python166/build0、wholeJSON633／兩輪1266全17欄／7actualnegative／獨立finalPASS。commita6377a653；24完成、2待審，下一在學生統計。正式reference保持NOT_RUN。
 
 [學基庫在學生](studb-student/)：Rules sourceheader counts、Shape fixedcodes/8列/caps、原readonlyschool與TypeDescriptor、checked序號；25compiled19Assertred6controls、freshRoslyn0err、CLI1501/Python170/build0、wholeJSON1176／兩輪2352全13欄／7actualnegative／獨立finalPASS。commit022ff3481；25完成、1待審，下一休學。Degreefixed不需lookup，正式Schoolreference保持NOT_RUN。
+
+[學基庫休學](studb-suspension/)：27compiled15Assertred12controls、CLI1528/Python174/build0、wholeJSON631／兩輪1262全17欄／7actualnegative／獨立finalPASS；commit2f2e44c73，26完成、0待審。
