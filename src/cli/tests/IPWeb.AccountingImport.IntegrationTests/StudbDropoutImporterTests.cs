@@ -41,6 +41,59 @@ public sealed class StudbDropoutImporterTests
         }
         finally { Directory.Delete(Path.GetDirectoryName(path)!,true); }
     }
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Typed_year_failure_stops_in_Rules_before_queries(int year)
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([Headers, ["0001","博士班","20","7","5","8","6","1","4","1"]], "退學(全)", "學基庫.xlsx");
+        try
+        {
+            var university = new CountingUniversity();
+            var education = new CountingEducation();
+            var persistence = new Persistence();
+            var outcome = new StudbDropoutImporter(new OpenXmlWorksheetReader(), university, education, persistence).Import(new(path, "退學(全)", year));
+            Assert.False(outcome.Success);
+            var issue = Assert.Single(outcome.Issues);
+            Assert.Equal(("InvalidYear", "Year"), (issue.Code, issue.Field));
+            Assert.Null(issue.SourceRowNumber);
+            Assert.Equal("Academic year must be positive.", issue.Message);
+            Assert.Equal(["ReadSource", "Validate"], outcome.StageTraces.Select(t => t.Stage));
+            Assert.Equal(0, university.Calls);
+            Assert.Equal(0, education.Calls);
+            Assert.Equal(0, persistence.Calls);
+        }
+        finally { Directory.Delete(Path.GetDirectoryName(path)!, true); }
+    }
+    [Theory]
+    [InlineData(false, "UniversityKey")]
+    [InlineData(true, "EducationSystemId")]
+    public void Late_Shape_capacity_failure_has_no_Prepare_or_Commit(bool educationFailure, string field)
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([Headers, ["0001","博士班","20","7","5","8","6","1","4","1"], ["0002","五專","12","4","3","5","3","1","2","1"]], "退學(全)", "學基庫.xlsx");
+        try
+        {
+            var persistence = new Persistence();
+            var outcome = new StudbDropoutImporter(new OpenXmlWorksheetReader(), new CountingUniversity(!educationFailure), new CountingEducation(educationFailure), persistence).Import(new(path, "退學(全)", 113));
+            Assert.False(outcome.Success);
+            var issue = Assert.Single(outcome.Issues);
+            Assert.Equal(("FieldTooLong", field, 3), (issue.Code, issue.Field, issue.SourceRowNumber));
+            Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules"], outcome.StageTraces.Select(t => t.Stage));
+            Assert.Equal(0, persistence.Calls);
+        }
+        finally { Directory.Delete(Path.GetDirectoryName(path)!, true); }
+    }
+    private sealed class CountingUniversity(bool lateLong = false) : IUniversityKeyResolver
+    {
+        public int Calls { get; private set; }
+        public string Mode => "test";
+        public string Resolve(string id, int row) { Calls++; return lateLong && Calls == 2 ? new string('X', 13) : "UNI-" + id; }
+    }
+    private sealed class CountingEducation(bool lateLong = false) : IStudbSuspensionReferenceQueryService
+    {
+        public int Calls { get; private set; }
+        public StudbSuspensionEducationSystemReference? GetEducationSystemId(string name) { Calls++; return new(lateLong && Calls == 2 ? new string('X', 13) : "D1"); }
+    }
     private sealed class University:IUniversityKeyResolver
     { public string Mode=>"test"; public string Resolve(string id,int row)=>"UNI-"+id; }
     private sealed class References(bool fail=false):IStudbSuspensionReferenceQueryService

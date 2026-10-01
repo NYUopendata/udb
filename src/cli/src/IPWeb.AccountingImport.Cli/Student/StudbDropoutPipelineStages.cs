@@ -31,7 +31,6 @@ public sealed class StudbDropoutValidateStage(StudbDropoutSeedPipelineContext? c
     public StudbDropoutValidatedSource Execute(StudbDropoutSourceWorkbook input)
     {
         var issues = new List<ValidationIssue>();
-        if (input.AcademicYear <= 0) issues.Add(new("InvalidYear", "Academic year must be positive.", null, "Year"));
         if (input.Source.Rows.Count == 0) issues.Add(new("MissingDataRows", "At least one row is required.", null, null));
         var headers = new Dictionary<string,int>(StringComparer.Ordinal);
         for (var i=0; i<input.Source.Headers.Count; i++)
@@ -57,6 +56,7 @@ public sealed class StudbDropoutApplyBusinessRulesStage(IUniversityKeyResolver u
 {
     public IReadOnlyList<StudbDropoutRuledRow> Execute(StudbDropoutValidatedSource input)
     {
+        ValidateAcademicYear(input.Source.AcademicYear);
         var result = new List<StudbDropoutRuledRow>();
         foreach (var row in input.Source.Source.Rows)
         {
@@ -78,6 +78,11 @@ public sealed class StudbDropoutApplyBusinessRulesStage(IUniversityKeyResolver u
         }
         return result;
     }
+    private static void ValidateAcademicYear(int year)
+    {
+        if (year <= 0)
+            throw new AccountingImportException([new("InvalidYear", "Academic year must be positive.", null, "Year")]);
+    }
     ErrorCollection<IReadOnlyList<StudbDropoutRuledRow>> IStage<StudbDropoutValidatedSource, ErrorCollection<IReadOnlyList<StudbDropoutRuledRow>>>.Execute(StudbDropoutValidatedSource input)
         => StudbDropoutSeedStageExecution.Execute("ApplyBusinessRules", Execute, input, RequiredContext(),
             static input => input.Source.Source.Rows.Count, static output => output.Count );
@@ -92,8 +97,18 @@ public sealed class StudbDropoutShapeTargetStage(StudbDropoutSeedPipelineContext
     {
         var result = new List<StudbDropoutRow>();
         foreach (var row in input)
+        {
+            EnsureLength(row.DataSource, nameof(row.DataSource), row.SourceRowNumber);
+            EnsureLength(row.UniversityKey, nameof(row.UniversityKey), row.SourceRowNumber);
+            EnsureLength(row.EducationSystemId, nameof(row.EducationSystemId), row.SourceRowNumber);
             result.Add(new StudbDropoutRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityKey, row.EducationSystemId, row.Counts.TotalDropOutByYear, row.Counts.OriginalSchool, row.Counts.OtherSchool, row.Counts.NotStudying, row.Counts.OriginalSameDegree, row.Counts.OriginalDifferentDegree, row.Counts.OtherSameDegree, row.Counts.OtherDifferentDegree));
+        }
         return result;
+    }
+    private static void EnsureLength(string value, string field, int sourceRowNumber)
+    {
+        if (value.Length > 12)
+            throw new AccountingImportException([new("FieldTooLong", $"{field} exceeds 12 characters.", sourceRowNumber, field)]);
     }
     ErrorCollection<IReadOnlyList<StudbDropoutRow>> IStage<IReadOnlyList<StudbDropoutRuledRow>, ErrorCollection<IReadOnlyList<StudbDropoutRow>>>.Execute(IReadOnlyList<StudbDropoutRuledRow> input)
         => StudbDropoutSeedStageExecution.Execute("ShapeTarget", Execute, input, RequiredContext(),

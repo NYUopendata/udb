@@ -11,7 +11,7 @@ public sealed class SqlStudbDropoutPersistence(IAccountingDbContextFactory conte
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", plan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rows=plan.Rows.Select((row,index)=>new StudbDropoutDataModel(
-            RPT_SEQ: Convert.ToInt32(keys[index],16)-1,
+            RPT_SEQ: ReportSequence(keys[index]),
             YEAR: row.Year,
             DATA_SOURCE: row.DataSource,
             UNIVERSITY_KEY: row.UniversityKey,
@@ -32,4 +32,11 @@ public sealed class SqlStudbDropoutPersistence(IAccountingDbContextFactory conte
         context.Commit();
         return new("mssql", plan.Rows.Count, plan.Rows.Count, true);
     }
+    private static int ReportSequence(string allocatedKey)
+    {
+        var sequence = checked(Convert.ToInt64(allocatedKey, 16) - 1L);
+        if (sequence < 0) throw new InvalidOperationException("Allocated report sequence must be nonnegative.");
+        return checked((int)sequence);
+    }
+
 }
