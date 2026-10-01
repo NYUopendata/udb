@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_stat_foreign_student_statistics_import
 metadata:
   created_date: "2026-05-30"
-  version: "0.3.0"
+  version: "0.4.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstat_foreign_student_statisticsimport
   changelog:
+    - version: "0.4.0"
+      date: "2026-10-01"
+      category: architecture_fix
+      change_set: restore_stage_roles_and_query_service_boundary
+      binding_ref: narratives/student-stat-foreign-student-statistics.md#version-040
     - version: "0.3.0"
       date: "2026-06-10"
       category: behavior_fix
@@ -185,7 +190,7 @@ acceptance_db:
   evidence_tier: B
   current_mode: shared_bootstrap_acceptance_db
   closeout_state: production_equivalent_signoff_completed
-  production_equivalent_database: IPWEB_STAT_FOREIGN_STUDENT_IT
+  production_equivalent_database: IPWEB_FOREIGN_SOP_20261001
   university_key_prefix: UNI-
   period_seed: 114/1=RPTMST1141
   university_key_format_in_target_table: UNI-<UNIVERSITY_ID>
@@ -204,6 +209,7 @@ acceptance_db:
       required_by_callsite: true
       callsite_refs:
         - src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsRptMstKeyResolvers.cs
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatForeignStudentStatisticsReportMasterQueryService.cs
       ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md
       seed_source: bootstrap renderer period row 114/1 -> RPTMST1141
       verification_query_or_assertion: report master lookup succeeds for every source row and converges to RPTMST1141
@@ -224,8 +230,8 @@ acceptance_db:
       seed_source: empty target table
       verification_query_or_assertion: row count starts at 0 and ends at 488766 with RPT_SEQ=0..488765 after 學3-1~4, 學3-5, 學3-7 sequential imports
 quality:
-  unit_tests: 13
+  unit_tests: 22
   integration_tests_reader: 4
-  integration_tests_importer: 1
+  integration_tests_importer: 9
   python_normalization_tests: 2
   acceptance_status: production_equivalent_passed

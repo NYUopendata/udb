@@ -120,7 +120,7 @@ public sealed class StatForeignStudentStatisticsTests
     /// 測試目標：確認學3-1~4 會展開成在學總學生、境外總量與四種身份列。
     /// </summary>
     [Fact]
-    public void Apply_business_rules_expands_current_student_sheet()
+    public void Shape_target_expands_current_student_sheet()
     {
         var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
@@ -137,8 +137,11 @@ public sealed class StatForeignStudentStatisticsTests
             new StubUniversityResolver(),
             new StubReportMasterResolver()).Execute(validated);
 
-        Assert.Equal(15, business.Rows.Count);
-        Assert.All(business.Rows, row =>
+        Assert.Single(business.Rows);
+        var shaped = new StatForeignStudentStatisticsShapeTargetStage().Execute(business);
+
+        Assert.Equal(15, shaped.Rows.Count);
+        Assert.All(shaped.Rows, row =>
         {
             Assert.Equal("STAT", row.DataSource);
             Assert.Equal("RPTMST-114-1", row.ReportMasterKey);
@@ -148,22 +151,51 @@ public sealed class StatForeignStudentStatisticsTests
             Assert.Equal(10.50m, row.ForeignPercent);
         });
 
-        var normalTotal = Assert.Single(business.Rows.Where(static row => row.IdentityStatus == "NormalTotal"));
+        var normalTotal = Assert.Single(shaped.Rows.Where(static row => row.IdentityStatus == "NormalTotal"));
         Assert.Equal("-", normalTotal.Gender);
         Assert.Equal(200, normalTotal.Count);
 
-        Assert.Equal(2, business.Rows.Count(static row => row.IdentityStatus == "ForeignTotal"));
-        Assert.Equal(3, business.Rows.Count(static row => row.IdentityStatus == "Foreign"));
-        Assert.Equal(3, business.Rows.Count(static row => row.IdentityStatus == "Overseas"));
-        Assert.Equal(3, business.Rows.Count(static row => row.IdentityStatus == "Hk"));
-        Assert.Equal(3, business.Rows.Count(static row => row.IdentityStatus == "China"));
+        Assert.Equal(2, shaped.Rows.Count(static row => row.IdentityStatus == "ForeignTotal"));
+        Assert.Equal(3, shaped.Rows.Count(static row => row.IdentityStatus == "Foreign"));
+        Assert.Equal(3, shaped.Rows.Count(static row => row.IdentityStatus == "Overseas"));
+        Assert.Equal(3, shaped.Rows.Count(static row => row.IdentityStatus == "Hk"));
+        Assert.Equal(3, shaped.Rows.Count(static row => row.IdentityStatus == "China"));
     }
+
+    /// <summary>測試目標：角色拆分後保留身份欄位可缺省的列展開語意，並在規則階段檢查身份合計。</summary>
+    [Theory]
+    [InlineData("", "", "", 12)]
+    [InlineData("10", "4", "", 14)]
+    [InlineData("", "4", "6", 14)]
+    [InlineData("11", "4", "6", -1)]
+    public void Rules_and_shape_preserve_optional_identity_counts(string total, string male, string female, int expectedCount)
+    {
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
+            "source.xlsx", "學3-1~4", CurrentStudentHeaders,
+            [new StatForeignStudentStatisticsWorksheetRow(4,
+                ["114", "0001", "01111001", "教育學系", "D", "B", "20", "8", "12", "200", "10.50",
+                 total, male, female, "5", "2", "3", "3", "1", "2", "2", "1", "1"])], "flat")]);
+        var rules = new StatForeignStudentStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubReportMasterResolver());
+        if (expectedCount < 0)
+        {
+            var ex = Assert.Throws<StatForeignStudentStatisticsImportException>(() => rules.Execute(validated));
+            var issue = Assert.Single(ex.Issues);
+            Assert.Equal("TotalMismatch", issue.Code);
+            Assert.Equal("Foreign", issue.Field);
+            Assert.Equal(4, issue.SourceRowNumber);
+            return;
+        }
+        var ruled = rules.Execute(validated);
+        Assert.Single(ruled.Rows);
+        Assert.Equal(expectedCount, new StatForeignStudentStatisticsShapeTargetStage().Execute(ruled).Rows.Count);
+    }
+
 
     /// <summary>
     /// 測試目標：確認學3-5 會固定寫入 GRADE=G、DATA_TYPE=NATION，且只持久化身份別男/女列。
     /// </summary>
     [Fact]
-    public void Apply_business_rules_expands_graduate_sheet()
+    public void Shape_target_expands_graduate_sheet()
     {
         var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
@@ -180,8 +212,11 @@ public sealed class StatForeignStudentStatisticsTests
             new StubUniversityResolver(),
             new StubReportMasterResolver()).Execute(validated);
 
-        Assert.Equal(8, business.Rows.Count);
-        Assert.All(business.Rows, row =>
+        Assert.Single(business.Rows);
+        var shaped = new StatForeignStudentStatisticsShapeTargetStage().Execute(business);
+
+        Assert.Equal(8, shaped.Rows.Count);
+        Assert.All(shaped.Rows, row =>
         {
             Assert.Equal("392", row.Nation);
             Assert.Equal("G", row.Grade);
@@ -195,7 +230,7 @@ public sealed class StatForeignStudentStatisticsTests
     /// 測試目標：確認學3-7 保留 raw grade text，並寫入 ForeignTotal(男/女) 使 SQL 寫入與 Excel 合計欄對齊。
     /// </summary>
     [Fact]
-    public void Apply_business_rules_keeps_raw_grade_for_by_grade_sheet()
+    public void Shape_target_keeps_raw_grade_for_by_grade_sheet()
     {
         var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
@@ -212,15 +247,18 @@ public sealed class StatForeignStudentStatisticsTests
             new StubUniversityResolver(),
             new StubReportMasterResolver()).Execute(validated);
 
-        Assert.Equal(10, business.Rows.Count);
-        Assert.All(business.Rows, row =>
+        Assert.Single(business.Rows);
+        var shaped = new StatForeignStudentStatisticsShapeTargetStage().Execute(business);
+
+        Assert.Equal(10, shaped.Rows.Count);
+        Assert.All(shaped.Rows, row =>
         {
             Assert.Equal("191", row.Grade);
             Assert.Equal("392", row.Nation);
             Assert.Equal("NATION", row.DataType);
         });
 
-        var foreignTotalRows = business.Rows
+        var foreignTotalRows = shaped.Rows
             .Where(static row => row.IdentityStatus == "ForeignTotal")
             .OrderBy(row => row.Gender)
             .ToArray();
@@ -228,10 +266,10 @@ public sealed class StatForeignStudentStatisticsTests
         Assert.Equal(("Female", 6), (foreignTotalRows[0].Gender, foreignTotalRows[0].Count));
         Assert.Equal(("Male", 4), (foreignTotalRows[1].Gender, foreignTotalRows[1].Count));
 
-        var categoryMale = business.Rows
+        var categoryMale = shaped.Rows
             .Where(row => (row.IdentityStatus is "Foreign" or "Overseas" or "Hk" or "China") && row.Gender == "Male")
             .Sum(static row => row.Count);
-        var categoryFemale = business.Rows
+        var categoryFemale = shaped.Rows
             .Where(row => (row.IdentityStatus is "Foreign" or "Overseas" or "Hk" or "China") && row.Gender == "Female")
             .Sum(static row => row.Count);
 

@@ -3,6 +3,7 @@ using ArchUnitNET.Domain;
 using ArchUnitNET.Loader;
 using ArchUnitNET.xUnit;
 using IPWeb.AccountingImport.Cli.Student;
+using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 using static ArchUnitNET.Fluent.ArchRuleDefinition;
 
@@ -44,9 +45,8 @@ public sealed class StudentSeedBoundaryTests
     [Fact]
     public void Foreign_student_importer_does_not_call_stage_implementations_or_commit_port()
     {
-        Classes().That().Are(typeof(StatForeignStudentStatisticsImporter)).Should().NotCallAny(
-            MethodMembers().That().AreDeclaredIn(typeof(StatForeignStudentStatisticsPipelineStages)))
-            .Check(Architecture);
+        Assert.Null(typeof(StatForeignStudentStatisticsImporter).Assembly.GetType(
+            "IPWeb.AccountingImport.Cli.Student.StatForeignStudentStatisticsPipelineStages"));
         Classes().That().Are(typeof(StatForeignStudentStatisticsImporter)).Should().NotCallAny(
             MethodMembers().That().AreDeclaredIn(typeof(StatForeignStudentStatisticsWorksheetReader))
                 .And().HaveNameContaining("Read"))
@@ -54,5 +54,14 @@ public sealed class StudentSeedBoundaryTests
         Classes().That().Are(typeof(StatForeignStudentStatisticsImporter)).Should().NotCallAny(
             MethodMembers().That().AreDeclaredIn(typeof(IStatForeignStudentStatisticsPersistence)))
             .Check(Architecture);
+    }
+    /// <summary>測試目標：報表 resolver 僅依賴 QueryService，不能取得 SQL 或 connection 的執行入口。</summary>
+    [Fact]
+    public void Foreign_report_master_resolver_does_not_execute_sql()
+    {
+        Classes().That().Are(typeof(DapperStatForeignStudentStatisticsRptMstKeyResolver)).Should().NotCallAny(
+            MethodMembers().That().AreDeclaredIn(typeof(Dapper.SqlMapper))).Check(Architecture);
+        var ctor = Assert.Single(typeof(DapperStatForeignStudentStatisticsRptMstKeyResolver).GetConstructors());
+        Assert.Equal(typeof(IStatForeignStudentStatisticsReportMasterQueryService), Assert.Single(ctor.GetParameters()).ParameterType);
     }
 }

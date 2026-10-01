@@ -1,8 +1,8 @@
 # Narrative: student-stat-foreign-student-statistics
 
-Version: 0.3.0
-Status: behavior fix implemented (full acceptance refresh pending)
-Date: 2026-06-10
+Version: 0.4.0
+Status: architecture restoration and full isolated MSSQL acceptance passed
+Date: 2026-10-01
 
 ## Version 0.3.0
 
@@ -13,7 +13,7 @@ Date: 2026-06-10
 ## Version 0.2.0
 
 - Rebound the slice to the shared student normalized-workbook SOP.
-- Closed the slice with shared bootstrap acceptance DB `IPWEB_STAT_FOREIGN_STUDENT_IT`.
+- Closed the historical 0.2.0 slice with shared bootstrap acceptance DB `IPWEB_STAT_FOREIGN_STUDENT_IT`.
 - Recorded the production-DDL fix where sequential MSSQL imports must derive `RPT_SEQ` from the allocated `SEQ_RPT` key range instead of reusing per-plan zero-based `RptSeq`.
 
 ## Context Bindings
@@ -69,9 +69,9 @@ Reader-side raw workbook aggregation remains implemented only as a compatibility
 
 ## Pipeline Bindings
 
-1. **ReadSource** -> `StatForeignStudentStatisticsWorksheetReader` reads one normalized workbook at a time.
+1. **ReadSource** -> `StatForeignStudentStatisticsWorksheetReader` reads the requested worksheet collection; the normalized SOP submits each workbook separately.
 2. **Validate** -> `StatForeignStudentStatisticsHeaderMapBuilder` enforces the current / graduate / by-grade sheet-kind contracts.
-3. **ApplyBusinessRules** -> resolves `UNIVERSITY_KEY`, `RPT_MST_KEY`, parses counts / percent / nation / grade, and enforces `合計 = 男 + 女`.
+3. **ApplyBusinessRules** -> resolves `UNIVERSITY_KEY`, `RPT_MST_KEY`, parses counts / percent / nation / grade, and enforces `合計 = 男 + 女`; returns one typed ruled object per source row.
 4. **ShapeTarget** -> expands each source row into 15 rows (`學3-1~4`), 8 rows (`學3-5`), or 10 rows (`學3-7`).
 5. **PrepareWrite** -> assigns temporary dry-run keys `FS0000000001...`, rounds percent to 2 decimals, and projects fixed audit defaults.
 6. **Commit** -> JSON artifact or SQL bulk insert with `SEQ_RPT`.
@@ -102,11 +102,11 @@ Production-equivalent closeout found one real schema issue: `RPT_SEQ` is the pri
 
 Acceptance DB:
 
-- database: `IPWEB_STAT_FOREIGN_STUDENT_IT`
+- database: `IPWEB_FOREIGN_SOP_20261001`
 - bootstrap mode: shared renderer
 - university key prefix: `UNI-`
 - period seed: `114/1 -> RPTMST1141`
-- deterministic school seed rows: `149`
+- deterministic school seed rows: `147`
 - distinct `UNIVERSITY_KEY` used by imported rows: `147`
 
 Sequential acceptance facts:
@@ -117,16 +117,20 @@ Sequential acceptance facts:
 - total prepared / committed rows: `488766`
 - `RPT_SEQ = 0..488765`
 - `SEQ_RPT.NOW_VALUE = 488766`
-- grouped parity: v0.3.0 behavior fix requires a fresh acceptance replay to refresh bucket-level parity evidence.
+- grouped parity: 113/113 buckets matched across source, JSON and DB on 2026-10-01.
 
-> Note: Version 0.3.0 changes `學3-7` expansion from `1:8` to `1:10` (adds `ForeignTotal` male/female rows). Full-slice aggregate acceptance numbers and grouped parity buckets must be regenerated in the next closeout rerun.
+> Version 0.3.0 的 1:10 變更已於 2026-10-01 完整重播驗證；488766 為本輪實測，不沿用舊 430518／95 buckets。
 
 This closes the slice as production-equivalent. Real production database writes remain outside the SOP boundary.
 
 ## Quality Bindings
 
-- unit tests: `13`
+- unit tests: `22`
 - integration tests (reader): `4`
-- integration tests (importer): `1`
+- integration tests (importer): `9`
 - python normalization tests: `2`
 - production-equivalent acceptance: passed
+
+### Version 0.4.0
+
+依既有七階段設計修正架構漂移：ApplyBusinessRules 產出每個來源列一個已解析、已查詢並完成數值檢核的 typed intermediate；ShapeTarget 才展開目前學生、畢業國別、年級國別列。Validate、PrepareWrite 的行為由各自 stage 擁有，不提供跨階段公開 helper。報表主檔查詢透過 QueryService 與唯讀 DTO，Resolver 僅處理鍵值與業務錯誤。SQL 條件、三種表格輸出語意與單次 Commit 邊界維持既有契約。

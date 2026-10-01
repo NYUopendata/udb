@@ -2,6 +2,8 @@
 
 日期：2026-10-01。狀態：程式修正已提交為 `d4c6c2a9e7796393407c04cbcd91c28515fe8394`，並通過 CLI 驗證。主線對照仍使用原審查快照 `5721e860781df84e69cd148a3e68ab864658c24d`；學生為修正後 `d4c6c2a9e7796393407c04cbcd91c28515fe8394`；修正前基線為 `2945b262c2a20c737eae11c657aebc215022ca3d`。
 
+**此 snapshot 的歷史設計符合性 review：FAIL；後續實作已修正。** [依修訂 SOP 重新審視](../../../../student/report-migration/stat-foreign-student-statistics/architecture-review.md) 當時發現公開跨 role helper、ShapeTarget 職責及 QueryService 邊界待處理；本頁綠色與 DRIFT01～05 無命中只代表編排旁路已修正。
+
 公共 importer 現在只委派 `StatForeignStudentStatisticsSeedPipeline.Import`。Seed 維持既有七角色，順序、失敗停止及階段執行仍由 Seed 管理。
 
 - ReadSource 透過 reader 載入所選來源集合：指定 sheet、三種支援名稱或第一張 fallback；缺檔回傳 `FileNotFound`。
@@ -9,7 +11,7 @@
 - ApplyBusinessRules 逐張轉換三種既有形式並合併規則結果；使用 resolver 查詢，因此邊界標為 Effect。
 - ShapeTarget、PrepareWrite、Commit、ProjectResult 保留原本 stage；所有形式形成一份 plan，序號及暫存 key 跨表連續，只提交一次。
 - 任一角色失敗即停止後續角色；Validate／ApplyBusinessRules 會收集該角色內各表的 validation issues，不跨過失敗角色繼續其他角色。
-- stage 內的 static helper 保留為內部實作；入口不呼叫 helper、reader 或 persistence，不自行建立 StageTrace。
+- stage 內仍呼叫 public static helper，尚不能判為必要且已核准的擴充；入口不呼叫 helper、reader 或 persistence，不自行建立 StageTrace。
 
 ## 修正前後與可視化
 
@@ -50,3 +52,5 @@ python src/cli/docs/shared-cli-runtime/roslyn-architecture-audit-2026-10-01/repr
 空資料探測使用相同 probe 加 `--expect-fixed`；不帶旗標仍保留修正前探測契約，應搭配修正前快照執行。修正後工具另提供 source-relative HTML links，支援此較深層目錄。
 
 本次修正範圍是 F2 編排旁路，以及該 stage 實際查詢所需的 Effect 標記。Debug 設定 gate、其他報表 Pure／Effect 標記、共用 ownership 與支援程式重複仍是原審查的待處理項目。
+
+三項設計漂移已在後續實作修正，見 [conformance-fix](../conformance-fix/README.md)；本目錄保存第一輪接回 Seed 的歷史 snapshot。

@@ -1,9 +1,9 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.22.0
+- Version: 1.23.0
 - Status: active
-- Last updated: 2026-06-05
+- Last updated: 2026-10-01
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
@@ -42,6 +42,18 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 境外生架構修正與 SOP closeout
+
+- 本輪完成 AR01～03 修正：移除跨角色公開 helper、Apply 產出 typed ruled rows、Shape 承擔展開、QueryService／唯讀 DTO 分離報表主檔 SQL。
+- SOP architecture gate 放在實作填充後、完整 green／acceptance 前；既有泛型／介面內可行解直接實作，必要設計變更才提出 review，沒有 blanket static/private 規則。
+- CLI 561／561、Python 39／39、build／Roslyn 通過。
+- 真實 normalized corpus sequential JSON／本地隔離 MSSQL 重播：45378 source → 488766 rows；RPT_SEQ 0..488765，SEQ_RPT 488766；113 grouped buckets 的三方數值與完整逐列 parity 通過。
+- production DDL／DB／DataTable／model 25 欄 type、length、nullable、order、audit shape 通過。驗收 DB IPWEB_FOREIGN_SOP_20261001；bootstrap 本地學校來源147，非舊輪149；sources/config/secrets不提交。
+- reviewer 第一輪 P2 為預期數字混同歷史實績；以本輪 facts 刷新，舊430518／95保留為歷史。第二輪 review 與精確 commit reference 見 plan/reviews/migration-batch-closeout/。
+- commit reference：本文件所屬本輪 closeout commit；提交後由後續 SOP docs commit 記錄精確 hash。
+- 不開始下一張 sheet；後續建議仍為 SIRD_ACCOMMODATION_STATUS 的校8／校9 source revalidation。
+
 
 ## 2026-06-05 STUDB Slice `學16`
 

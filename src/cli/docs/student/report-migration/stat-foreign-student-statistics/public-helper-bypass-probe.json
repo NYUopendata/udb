@@ -1,0 +1,16 @@
+{
+  "fixture": "valid graduate headers with zero rows; in-memory DTO; no database or file IO",
+  "validateStage": {
+    "rejected": true,
+    "issues": [
+      "MissingDataRows"
+    ]
+  },
+  "publicHelperRoute": {
+    "success": true,
+    "preparedRows": 0,
+    "stageTraces": 0,
+    "persistence": null
+  },
+  "scope": "External temporary analysis client calls the public helper API; current CLI importer is not using this route"
+}

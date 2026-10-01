@@ -1,0 +1,23 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "checks": {
+    "no_semantic_errors": true,
+    "cross_role_public_helper_removed": true,
+    "rules_do_not_construct_target_rows": true,
+    "shape_constructs_target_rows": true,
+    "shape_has_no_count_parsing": true,
+    "resolver_uses_query_service": true,
+    "resolver_does_not_execute_dapper": true,
+    "report_master_sql_matches_previous_predicate": true
+  },
+  "verdict": "PASS",
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsRptMstKeyResolvers.cs": "6d363d01e52371ae452a69fb0610dcf8aa6651e114dec303e52d3fba0cbb7f49",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Queries/StatForeignStudentStatisticsReportMasterQueryService.cs": "ecc5236d06e7f3e7dc3a3bfbbf17136f0732666715e0189a98cca71ec83e4c1d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsPipelineStages.cs": "75291d357e8cf4f4cdfc7f60eec48cd613bff9466081a651159cab671f2e58c7",
+    "src/cli/src/IPWeb.AccountingImport.Cli/CommandLine/StatForeignStudentStatisticsCommand.cs": "6d01ce1b80a228f46c969c2d4753b79ad631f7b897fdc9d920125e1e5b610d3d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatForeignStudentStatisticsSeedPipeline.cs": "a1cfdd6927e3d4d1b9271306ed22ab0c6533a3feebbd25531fda8b16b19e560e"
+  },
+  "scope": "resolved call/constructor graph and SQL parity; runtime shape and fail-stop verified by tests"
+}

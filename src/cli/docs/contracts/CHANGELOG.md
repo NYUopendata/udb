@@ -176,6 +176,15 @@ Change type: initial contract baseline.
 
 ## student.stat_foreign_student_statistics.import
 
+### 0.4.0 - 2026-10-01
+
+Change type: restore existing seven-stage architecture.
+
+- Moved target-row expansion to ShapeTarget; ApplyBusinessRules now returns one typed ruled object per source row and retains numeric/key validation.
+- Removed the cross-role public helper API and duplicate outcome path; each stage owns its implementation.
+- Split report-master SQL into QueryService/read-only DTO and retained the original predicate and lookup error mapping.
+- Added role-cardinality, optional identity counts and resolver boundary regression checks. Historical live DB acceptance is not refreshed by these fixture tests.
+
 ### 0.3.0 - 2026-06-10
 
 Change type: behavior fix with contract/test refresh.

@@ -71,6 +71,10 @@ public sealed class StatForeignStudentStatisticsImporterIntegrationTests
         Assert.Equal(
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
+        var rules = Assert.Single(outcome.StageTraces, trace => trace.Stage == "ApplyBusinessRules");
+        Assert.Equal((3, 3), (rules.InputCount, rules.OutputCount));
+        var shape = Assert.Single(outcome.StageTraces, trace => trace.Stage == "ShapeTarget");
+        Assert.Equal((3, 33), (shape.InputCount, shape.OutputCount));
         Assert.Equal(1, persistence.CommitCount);
         Assert.Equal(Enumerable.Range(0, 33), persistence.CapturedWritePlan.Rows.Select(static row => row.RptSeq));
         Assert.Equal(33, persistence.CapturedWritePlan.Rows.Select(static row => row.TemporaryForeignStudentKey).Distinct().Count());

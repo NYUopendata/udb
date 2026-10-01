@@ -1,0 +1,21 @@
+using System.Data;
+using System.Reflection;
+using System.Text.Json;
+using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+
+var table = StatForeignStudentStatisticsDataTable.Create([]);
+var nullability = new NullabilityInfoContext();
+var columns = table.Columns.Cast<DataColumn>().Select(column => new
+{
+    name = column.ColumnName,
+    clrType = column.DataType.Name,
+    nullable = column.AllowDBNull,
+    maxLength = column.MaxLength,
+}).ToArray();
+var model = typeof(StatForeignStudentStatisticsDataModel).GetProperties().Select(property => new
+{
+    name = property.Name,
+    clrType = (Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType).Name,
+    nullable = nullability.Create(property).ReadState == NullabilityState.Nullable,
+}).ToArray();
+Console.WriteLine(JsonSerializer.Serialize(new { columns, model }, new JsonSerializerOptions { WriteIndented = true }));

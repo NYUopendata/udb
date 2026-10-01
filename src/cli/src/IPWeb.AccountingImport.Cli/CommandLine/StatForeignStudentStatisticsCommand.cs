@@ -202,7 +202,8 @@ public static class StatForeignStudentStatisticsCommand
         universityResolver = new LegacyUniversityKeyResolver(
             new DapperUniversityQueryService(universityConnectionFactory),
             string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
-        reportMasterResolver = new DapperStatForeignStudentStatisticsRptMstKeyResolver(reportMasterConnectionFactory);
+        reportMasterResolver = new DapperStatForeignStudentStatisticsRptMstKeyResolver(
+            new DapperStatForeignStudentStatisticsReportMasterQueryService(reportMasterConnectionFactory));
         issue = default!;
         return true;
     }

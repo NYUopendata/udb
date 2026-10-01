@@ -1,4 +1,3 @@
-using Dapper;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -9,21 +8,13 @@ public interface IStatForeignStudentStatisticsRptMstKeyResolver
     string Resolve(string year, string semester, int sourceRowNumber);
 }
 
-public sealed class DapperStatForeignStudentStatisticsRptMstKeyResolver(IDbConnectionFactory connectionFactory) : IStatForeignStudentStatisticsRptMstKeyResolver
+public sealed class DapperStatForeignStudentStatisticsRptMstKeyResolver(IStatForeignStudentStatisticsReportMasterQueryService queryService) : IStatForeignStudentStatisticsRptMstKeyResolver
 {
     public string Resolve(string year, string semester, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-            var reportMasterKey = connection.QuerySingleOrDefault<string>(
-                """
-                SELECT TOP 1 RPT_MST_KEY
-                FROM SYS_RPT_MST
-                WHERE YEAR = @Year AND SEMESTER = @Semester AND ACTIVE = 'Y'
-                ORDER BY RPT_MST_KEY
-                """,
-                new { Year = year, Semester = semester });
+            var reportMasterKey = queryService.GetReportMasterKey(year, semester)?.Key;
 
             if (!string.IsNullOrWhiteSpace(reportMasterKey))
             {

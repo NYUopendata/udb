@@ -1,0 +1,30 @@
+{
+  "fixture": "\u6709\u6548\u5B783-5\u8868\u982D\uFF0C\u96F6\u7B46\u8CC7\u6599\uFF1Bmock persistence\uFF0C\u4E0D\u9023\u8CC7\u6599\u5EAB",
+  "publicImporter": {
+    "success": false,
+    "sourceRowCount": 0,
+    "commitCalled": false,
+    "issues": [
+      {
+        "Code": "MissingDataRows",
+        "Message": "At least one data row is required.",
+        "SourceRowNumber": null,
+        "Field": null
+      }
+    ]
+  },
+  "existingSeedPipeline": {
+    "success": false,
+    "sourceRowCount": 0,
+    "commitCalled": false,
+    "issues": [
+      {
+        "Code": "MissingDataRows",
+        "Message": "At least one data row is required.",
+        "SourceRowNumber": null,
+        "Field": null
+      }
+    ]
+  },
+  "note": "\u4FEE\u6B63\u5F8C\u5165\u53E3\u8207 internal Seed \u4F7F\u7528\u76F8\u540C\u4E03\u968E\u6BB5\uFF1Bmock persistence"
+}

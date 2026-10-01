@@ -1,3 +1,47 @@
+# 境外學生 SOP 完整驗收：2026-10-01
+
+文件中繼資料：版本 1.3.0；狀態：本輪架構修正與完整資料驗收 PASS。
+
+## 本輪來源與執行邊界
+
+- 使用 repository `temp/student-report-114-sources/stat-source/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx` 的真實來源副本；SHA-256 `bea45b2ce8aef7b1c836d563f604c7cde383ae881da007dcd2924cc8cb45d9b1`，9103351 bytes，與歷史來源一致。
+- 重新執行既有 normalize_student_excel.py 與 student-normalization.headers.json；三個 data checksum 與舊紀錄一致，來源本體未改動、不提交。
+- 新建本地隔離 container `foreign-sop-20261001-mssql`，127.0.0.1:14336；DB `IPWEB_FOREIGN_SOP_20261001`。沒有操作 production DB，也未清除既有 container／DB。
+- 以 shared bootstrap renderer 及本地真實來源的學校清單建立 reference／target／seed／reset／smoke；本輪 school seed 147、conflict 0，與舊輪 149 不同，兩者不可混用。實際來源 lookup 及完整重播均通過。
+- 從 isolated run dir `/tmp/ipweb-foreign-sop-20261001/run` 執行乾淨 build 的 CLI，以 renderer 產生 local settings；credential 只存 /tmp，未進 evidence／git。
+
+## 實際 sequential ledger
+
+| 表型 | source rows | JSON／DB rows | RPT_SEQ | SEQ_RPT after |
+| --- | ---: | ---: | --- | ---: |
+| 學3-1~4 | 9642 | 144630 | 0..144629 | 144630 |
+| 學3-5 | 6612 | 52896 | 144630..197525 | 197526 |
+| 學3-7 | 29124 | 291240 | 197526..488765 | 488766 |
+| 合計 | 45378 | 488766 | 0..488765 | 488766 |
+
+## 完整資料與 schema 驗證
+
+- `verify_stat_foreign_student_statistics_mssql_acceptance.py` 從 normalized workbook **獨立展開**來源值，不呼叫 CLI stages；488766 筆來源→JSON→DB 逐列一致。JSON 與 DB 逐欄比較包含業務欄位、nullable 值與 audit defaults；實際 key／RPT_SEQ 依全局配置檢查，TRX_DATE 檢查 runtime 格式。
+- `(DATA_TYPE, IDENTITY_STATUS, GENDER, GRADE)` 的 **113／113** 分組，筆數、COUNT 加總、FOREIGN_PERCENT 加總三方一致。各桶數值保存於 facts.numericTotals，並非只驗 row count。
+- `RPT_SEQ` 全序列 0..488765、實際 hex key、`SYS_SEQ.SEQ_RPT=488766` 均通過，無遺漏／重複。
+- production HEIP DDL 與 SQL sys.columns 的 25 欄順序、SQL type、length、nullable、decimal precision/scale 一致；schema probe 從實際 DataTable／DataModel reflection 核對 CLR type、max length、nullable 與順序一致。TRX_DATE 為 varchar(19)、非 null，runtime 格式通過。
+- CLI 561／561、Python normalization/bootstrap 39／39、build、Roslyn／架構 gate 通過。主線會計未改，使用先前只讀 Roslyn snapshot 作編排對照。
+
+[完整機器事實](acceptance-facts-2026-10-01.json)、[bootstrap provenance／DDL inventory](bootstrap-summary-2026-10-01.json)、[架構審查](architecture-review.md)。巨大 JSON plans／DB export／source workbook 留在 /tmp 或 temp，不提交。
+
+## 重現命令
+
+1. `python src/cli/tools/normalize_student_excel.py --source <真實來源副本> --config src/cli/config/student-normalization.headers.json --out <run-root>/normalized`
+2. `python src/cli/tools/bootstrap_acceptance_db.py render --slice-contract src/cli/docs/contracts/student-stat-foreign-student-statistics.contract.yaml --output-dir <run-root>/bootstrap --database <isolated-db> --university-source-dir <真實學校清單來源目錄> --period 114/1=RPTMST1141 --mssql-port <isolated-port> --connection-string-output <run-root>/run/appsettings.local.json`
+3. 按 00／01／02／03／04／90 順序，以 sqlcmd `-b -v DB_NAME=<isolated-db>` 執行 bootstrap SQL；僅操作隔離驗收 DB。
+4. 從 run dir 依序執行三份 `student-stat-foreign-student-statistics import --file <normalized> --sheet <sheet> --target json --output <run-root>/<kind>-write-plan.json` 與 `--target mssql`，每次保存 outcome 與前後 ledger。
+5. 以安全環境注入 SQLCMDPASSWORD，執行 `python src/cli/tools/verify_stat_foreign_student_statistics_mssql_acceptance.py --run-dir <run-root> --server <host,port> --database <isolated-db> --ddl Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_FOREIGN_STUDENT_STATISTICS.md --output <facts.json>`。
+6. 以 `reproduce/schema-probe/SchemaProbe.csproj -p:AuditCliProject=<clean CLI project>` 核對 DataTable／model 與 sys.columns。每份 source／normalized／plan 的 checksum 與 manifest 已保存在 facts。
+
+## 歷史 1→8 驗收（2026-05-30；不是目前結果）
+
+以下保留舊 430518 筆、95 buckets 與舊 DB／路徑的歷史證據；學3-7 已改為 1→10，本輪實績為上述 488766／113。
+
 # STAT_FOREIGN_STUDENT_STATISTICS 驗收證據
 
 文件中繼資料：

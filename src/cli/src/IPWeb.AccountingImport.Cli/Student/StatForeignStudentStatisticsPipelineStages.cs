@@ -7,681 +7,6 @@ using IPWeb.AccountingImport.Contracts.Student;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
-public static class StatForeignStudentStatisticsPipelineStages
-{
-    private const string TableName = "STAT_FOREIGN_STUDENT_STATISTICS";
-    private const string ForeignTotalStatus = "ForeignTotal";
-    private const string NormalTotalStatus = "NormalTotal";
-    private const string ForeignStatus = "Foreign";
-    private const string OverseasStatus = "Overseas";
-    private const string HkStatus = "Hk";
-    private const string ChinaStatus = "China";
-    private const string MaleGender = "Male";
-    private const string FemaleGender = "Female";
-    private const string TotalGender = "-";
-    private const string GraduateGrade = "G";
-
-    public static StatForeignStudentStatisticsValidatedSourceWorkbook ValidateSource(
-        StatForeignStudentStatisticsSourceWorkbook workbook)
-    {
-        var headerMap = StatForeignStudentStatisticsHeaderMapBuilder.Build(workbook.Headers);
-        var sheetKind = DetermineSheetKind(workbook, headerMap);
-        return new StatForeignStudentStatisticsValidatedSourceWorkbook(workbook, headerMap, sheetKind);
-    }
-
-    public static StatForeignStudentStatisticsBatch ApplyBusinessRules(
-        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
-        Func<string, int, string> universityKeyResolver,
-        Func<string, string, int, string> reportMasterKeyResolver,
-        string universityResolutionMode)
-    {
-        var rows = new List<StatForeignStudentStatisticsRow>();
-        var issues = new List<StatForeignStudentStatisticsValidationIssue>();
-        foreach (var worksheetRow in validatedWorkbook.Source.Rows)
-        {
-            try
-            {
-                var rawRow = BuildRawRow(validatedWorkbook, worksheetRow);
-                var expandedRows = ExpandRows(rawRow, validatedWorkbook.SheetKind, universityKeyResolver, reportMasterKeyResolver);
-                rows.AddRange(expandedRows);
-            }
-            catch (StatForeignStudentStatisticsImportException ex)
-            {
-                issues.AddRange(ex.Issues);
-            }
-        }
-
-        if (issues.Count > 0)
-        {
-            throw new StatForeignStudentStatisticsImportException(issues);
-        }
-
-        return new StatForeignStudentStatisticsBatch(
-            rows,
-            universityResolutionMode);
-    }
-
-    public static StatForeignStudentStatisticsWritePlan PrepareWrite(
-        StatForeignStudentStatisticsPrepareWriteInput input)
-    {
-        var currentSequence = 0;
-        var writeRows = input.Batch.Rows
-            .Select(row =>
-            {
-                var seq = currentSequence++;
-                return new StatForeignStudentStatisticsWritePlanRow(
-                    seq,
-                    $"FS{seq + 1:0000000000}",
-                    1,
-                    row.ReportMasterKey,
-                    row.DataSource,
-                    row.UniversityKey,
-                    row.DepartmentId,
-                    row.DepartmentName,
-                    row.Level,
-                    row.Dns,
-                    row.Nation,
-                    row.AreaName,
-                    row.IdentityStatus,
-                    row.Admission,
-                    row.Class,
-                    decimal.Round(row.ForeignPercent, 2, MidpointRounding.AwayFromZero),
-                    row.Grade,
-                    row.Gender,
-                    row.Count,
-                    "Y",
-                    "N",
-                    "Robot",
-                    1,
-                    row.DataType);
-            })
-            .ToArray();
-
-        return new StatForeignStudentStatisticsWritePlan(
-            TableName,
-            input.DryRun,
-            input.Batch.UniversityResolutionMode,
-            writeRows);
-    }
-
-    public static StatForeignStudentStatisticsImportOutcome BuildOutcome(
-        StatForeignStudentStatisticsSourceWorkbook source,
-        StatForeignStudentStatisticsBatch batch,
-        StatForeignStudentStatisticsWritePlan writePlan,
-        IReadOnlyList<StatForeignStudentStatisticsStageTrace> stageTraces,
-        IReadOnlyList<StatForeignStudentStatisticsValidationIssue> issues,
-        StatForeignStudentStatisticsPersistenceResult? persistence)
-        => new(
-            Success: issues.Count == 0,
-            TableName,
-            SourceRowCount: source.Rows.Count,
-            PreparedRowCount: batch.Rows.Count,
-            StageTraces: stageTraces,
-            Issues: issues,
-            Persistence: persistence);
-
-    private static StatForeignStudentStatisticsSheetKind DetermineSheetKind(
-        StatForeignStudentStatisticsSourceWorkbook workbook,
-        IReadOnlyDictionary<StatForeignStudentStatisticsField, int> headerMap)
-    {
-        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.ForeignPercent) ||
-            headerMap.ContainsKey(StatForeignStudentStatisticsField.NormalTotal))
-        {
-            return StatForeignStudentStatisticsSheetKind.CurrentStudents;
-        }
-
-        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.Grade))
-        {
-            return StatForeignStudentStatisticsSheetKind.StudentsByNationAndGrade;
-        }
-
-        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.Nation))
-        {
-            return StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation;
-        }
-
-        throw new StatForeignStudentStatisticsImportException(
-        [
-            new(
-                "UnknownSheetKind",
-                $"Unable to determine sheet kind for worksheet '{workbook.SheetName}'.",
-                null,
-                null),
-        ]);
-    }
-
-    private static StatForeignStudentStatisticsRawRow BuildRawRow(
-        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
-        StatForeignStudentStatisticsWorksheetRow worksheetRow)
-        => new(
-            worksheetRow.RowNumber,
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Year),
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.UniversityId),
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.DepartmentId),
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.DepartmentName),
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Dns),
-            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Level),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Nation),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.AreaName),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Admission),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Class),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Grade),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Total),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Male),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Female),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignPercent),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.NormalTotal),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Foreign),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignMale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignFemale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Overseas),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.OverseasMale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.OverseasFemale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Hk),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.HkMale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.HkFemale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.China),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaMale),
-            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaFemale));
-
-    private static IReadOnlyList<StatForeignStudentStatisticsRow> ExpandRows(
-        StatForeignStudentStatisticsRawRow rawRow,
-        StatForeignStudentStatisticsSheetKind sheetKind,
-        Func<string, int, string> universityKeyResolver,
-        Func<string, string, int, string> reportMasterKeyResolver)
-    {
-        var common = ResolveCommonValues(rawRow, sheetKind, universityKeyResolver, reportMasterKeyResolver);
-        return sheetKind switch
-        {
-            StatForeignStudentStatisticsSheetKind.CurrentStudents => ExpandCurrentStudents(common, rawRow),
-            StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation => ExpandGraduateStudentsByNation(common, rawRow),
-            StatForeignStudentStatisticsSheetKind.StudentsByNationAndGrade => ExpandStudentsByNationAndGrade(common, rawRow),
-            _ => throw new ArgumentOutOfRangeException(nameof(sheetKind), sheetKind, null),
-        };
-    }
-
-    private static ForeignStudentCommonValues ResolveCommonValues(
-        StatForeignStudentStatisticsRawRow rawRow,
-        StatForeignStudentStatisticsSheetKind sheetKind,
-        Func<string, int, string> universityKeyResolver,
-        Func<string, string, int, string> reportMasterKeyResolver)
-    {
-        var year = StatForeignStudentStatisticsValueParser.ParseYear(rawRow.Year, rawRow.SourceRowNumber);
-        var semester = StatForeignStudentStatisticsValueParser.DefaultSemester;
-        var universityId = StatForeignStudentStatisticsValueParser.NormalizeUniversityId(rawRow.UniversityId, rawRow.SourceRowNumber);
-        var departmentId = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
-            rawRow.DepartmentId,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.DepartmentId,
-            maxLength: 20);
-        var departmentName = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
-            rawRow.DepartmentName,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.DepartmentName,
-            maxLength: 100);
-        var dns = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
-            rawRow.Dns,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Dns,
-            maxLength: 20);
-        var level = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
-            rawRow.Level,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Level,
-            maxLength: 20);
-
-        return new ForeignStudentCommonValues(
-            rawRow.SourceRowNumber,
-            year,
-            semester,
-            StatForeignStudentStatisticsValueParser.DefaultDataSource,
-            universityId,
-            ResolveUniversityKey(universityId, rawRow.SourceRowNumber, universityKeyResolver),
-            reportMasterKeyResolver(year, semester, rawRow.SourceRowNumber),
-            departmentId,
-            departmentName,
-            level,
-            dns,
-            StatForeignStudentStatisticsValueParser.ParseNation(rawRow.Nation, rawRow.SourceRowNumber),
-            StatForeignStudentStatisticsValueParser.NormalizeOptionalText(
-                rawRow.AreaName,
-                rawRow.SourceRowNumber,
-                StatForeignStudentStatisticsField.AreaName,
-                StatForeignStudentStatisticsValueParser.DefaultAreaName,
-                maxLength: 100),
-            StatForeignStudentStatisticsValueParser.NormalizeOptionalText(
-                rawRow.Admission,
-                rawRow.SourceRowNumber,
-                StatForeignStudentStatisticsField.Admission,
-                StatForeignStudentStatisticsValueParser.DefaultAdmission,
-                maxLength: 20),
-            string.IsNullOrWhiteSpace(rawRow.Class)
-                ? null
-                : StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
-                    rawRow.Class,
-                    rawRow.SourceRowNumber,
-                    StatForeignStudentStatisticsField.Class,
-                    maxLength: 20),
-            StatForeignStudentStatisticsValueParser.ParseOptionalPercent(
-                rawRow.ForeignPercent,
-                rawRow.SourceRowNumber,
-                StatForeignStudentStatisticsField.ForeignPercent),
-            sheetKind == StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation
-                ? GraduateGrade
-                : StatForeignStudentStatisticsValueParser.ParseGrade(rawRow.Grade, rawRow.SourceRowNumber),
-            StatForeignStudentStatisticsValueParser.DataTypeFor(sheetKind));
-    }
-
-    private static string ResolveUniversityKey(
-        string universityId,
-        int sourceRowNumber,
-        Func<string, int, string> universityKeyResolver)
-    {
-        var universityKey = universityKeyResolver(universityId, sourceRowNumber);
-        if (!string.IsNullOrWhiteSpace(universityKey))
-        {
-            return universityKey;
-        }
-
-        throw new StatForeignStudentStatisticsImportException(
-        [
-            new("UniversityKeyNotFound", $"Cannot resolve university key for '{universityId}'.", sourceRowNumber, StatForeignStudentStatisticsField.UniversityId.ToString()),
-        ]);
-    }
-
-    private static IReadOnlyList<StatForeignStudentStatisticsRow> ExpandCurrentStudents(
-        ForeignStudentCommonValues common,
-        StatForeignStudentStatisticsRawRow rawRow)
-    {
-        var rows = new List<StatForeignStudentStatisticsRow>();
-
-        var normalTotal = StatForeignStudentStatisticsValueParser.ParseOptionalCount(
-            rawRow.NormalTotal,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.NormalTotal);
-        if (normalTotal is not null)
-        {
-            rows.Add(CreateRow(common, NormalTotalStatus, TotalGender, normalTotal.Value, gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade));
-        }
-
-        var total = StatForeignStudentStatisticsValueParser.ParseOptionalCount(
-            rawRow.Total,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Total);
-        var male = StatForeignStudentStatisticsValueParser.ParseCount(
-            rawRow.Male,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Male);
-        var female = StatForeignStudentStatisticsValueParser.ParseCount(
-            rawRow.Female,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Female);
-        StatForeignStudentStatisticsValueParser.EnsureTotalMatches(
-            total,
-            male,
-            female,
-            rawRow.SourceRowNumber,
-            StatForeignStudentStatisticsField.Total);
-        rows.Add(CreateRow(common, ForeignTotalStatus, MaleGender, male, gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade));
-        rows.Add(CreateRow(common, ForeignTotalStatus, FemaleGender, female, gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade));
-
-        AppendIdentityRows(
-            rows,
-            common,
-            ForeignStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Foreign,
-            rawRow.ForeignMale,
-            rawRow.ForeignFemale,
-            StatForeignStudentStatisticsField.Foreign,
-            StatForeignStudentStatisticsField.ForeignMale,
-            StatForeignStudentStatisticsField.ForeignFemale,
-            includeTotalRow: true,
-            gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade);
-        AppendIdentityRows(
-            rows,
-            common,
-            OverseasStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Overseas,
-            rawRow.OverseasMale,
-            rawRow.OverseasFemale,
-            StatForeignStudentStatisticsField.Overseas,
-            StatForeignStudentStatisticsField.OverseasMale,
-            StatForeignStudentStatisticsField.OverseasFemale,
-            includeTotalRow: true,
-            gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade);
-        AppendIdentityRows(
-            rows,
-            common,
-            HkStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Hk,
-            rawRow.HkMale,
-            rawRow.HkFemale,
-            StatForeignStudentStatisticsField.Hk,
-            StatForeignStudentStatisticsField.HkMale,
-            StatForeignStudentStatisticsField.HkFemale,
-            includeTotalRow: true,
-            gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade);
-        AppendIdentityRows(
-            rows,
-            common,
-            ChinaStatus,
-            rawRow.SourceRowNumber,
-            rawRow.China,
-            rawRow.ChinaMale,
-            rawRow.ChinaFemale,
-            StatForeignStudentStatisticsField.China,
-            StatForeignStudentStatisticsField.ChinaMale,
-            StatForeignStudentStatisticsField.ChinaFemale,
-            includeTotalRow: true,
-            gradeOverride: StatForeignStudentStatisticsValueParser.DefaultGrade);
-
-        return rows;
-    }
-
-    private static IReadOnlyList<StatForeignStudentStatisticsRow> ExpandGraduateStudentsByNation(
-        ForeignStudentCommonValues common,
-        StatForeignStudentStatisticsRawRow rawRow)
-    {
-        var rows = new List<StatForeignStudentStatisticsRow>();
-        ValidateSummaryTotal(
-            rawRow.Total,
-            rawRow.Male,
-            rawRow.Female,
-            rawRow.SourceRowNumber);
-
-        AppendIdentityRows(
-            rows,
-            common with
-            {
-                ForeignPercent = 0m,
-                Grade = GraduateGrade,
-            },
-            ForeignStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Foreign,
-            rawRow.ForeignMale,
-            rawRow.ForeignFemale,
-            StatForeignStudentStatisticsField.Foreign,
-            StatForeignStudentStatisticsField.ForeignMale,
-            StatForeignStudentStatisticsField.ForeignFemale,
-            includeTotalRow: false,
-            gradeOverride: GraduateGrade);
-        AppendIdentityRows(
-            rows,
-            common with
-            {
-                ForeignPercent = 0m,
-                Grade = GraduateGrade,
-            },
-            OverseasStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Overseas,
-            rawRow.OverseasMale,
-            rawRow.OverseasFemale,
-            StatForeignStudentStatisticsField.Overseas,
-            StatForeignStudentStatisticsField.OverseasMale,
-            StatForeignStudentStatisticsField.OverseasFemale,
-            includeTotalRow: false,
-            gradeOverride: GraduateGrade);
-        AppendIdentityRows(
-            rows,
-            common with
-            {
-                ForeignPercent = 0m,
-                Grade = GraduateGrade,
-            },
-            HkStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Hk,
-            rawRow.HkMale,
-            rawRow.HkFemale,
-            StatForeignStudentStatisticsField.Hk,
-            StatForeignStudentStatisticsField.HkMale,
-            StatForeignStudentStatisticsField.HkFemale,
-            includeTotalRow: false,
-            gradeOverride: GraduateGrade);
-        AppendIdentityRows(
-            rows,
-            common with
-            {
-                ForeignPercent = 0m,
-                Grade = GraduateGrade,
-            },
-            ChinaStatus,
-            rawRow.SourceRowNumber,
-            rawRow.China,
-            rawRow.ChinaMale,
-            rawRow.ChinaFemale,
-            StatForeignStudentStatisticsField.China,
-            StatForeignStudentStatisticsField.ChinaMale,
-            StatForeignStudentStatisticsField.ChinaFemale,
-            includeTotalRow: false,
-            gradeOverride: GraduateGrade);
-
-        return rows;
-    }
-
-    private static IReadOnlyList<StatForeignStudentStatisticsRow> ExpandStudentsByNationAndGrade(
-        ForeignStudentCommonValues common,
-        StatForeignStudentStatisticsRawRow rawRow)
-    {
-        var rows = new List<StatForeignStudentStatisticsRow>();
-        AppendIdentityRows(
-            rows,
-            common with { ForeignPercent = 0m },
-            ForeignTotalStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Total,
-            rawRow.Male,
-            rawRow.Female,
-            StatForeignStudentStatisticsField.Total,
-            StatForeignStudentStatisticsField.Male,
-            StatForeignStudentStatisticsField.Female,
-            includeTotalRow: false);
-
-        AppendIdentityRows(
-            rows,
-            common with { ForeignPercent = 0m },
-            ForeignStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Foreign,
-            rawRow.ForeignMale,
-            rawRow.ForeignFemale,
-            StatForeignStudentStatisticsField.Foreign,
-            StatForeignStudentStatisticsField.ForeignMale,
-            StatForeignStudentStatisticsField.ForeignFemale,
-            includeTotalRow: false);
-        AppendIdentityRows(
-            rows,
-            common with { ForeignPercent = 0m },
-            OverseasStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Overseas,
-            rawRow.OverseasMale,
-            rawRow.OverseasFemale,
-            StatForeignStudentStatisticsField.Overseas,
-            StatForeignStudentStatisticsField.OverseasMale,
-            StatForeignStudentStatisticsField.OverseasFemale,
-            includeTotalRow: false);
-        AppendIdentityRows(
-            rows,
-            common with { ForeignPercent = 0m },
-            HkStatus,
-            rawRow.SourceRowNumber,
-            rawRow.Hk,
-            rawRow.HkMale,
-            rawRow.HkFemale,
-            StatForeignStudentStatisticsField.Hk,
-            StatForeignStudentStatisticsField.HkMale,
-            StatForeignStudentStatisticsField.HkFemale,
-            includeTotalRow: false);
-        AppendIdentityRows(
-            rows,
-            common with { ForeignPercent = 0m },
-            ChinaStatus,
-            rawRow.SourceRowNumber,
-            rawRow.China,
-            rawRow.ChinaMale,
-            rawRow.ChinaFemale,
-            StatForeignStudentStatisticsField.China,
-            StatForeignStudentStatisticsField.ChinaMale,
-            StatForeignStudentStatisticsField.ChinaFemale,
-            includeTotalRow: false);
-
-        return rows;
-    }
-
-    private static void AppendIdentityRows(
-        ICollection<StatForeignStudentStatisticsRow> rows,
-        ForeignStudentCommonValues common,
-        string identityStatus,
-        int rowNumber,
-        string? totalValue,
-        string? maleValue,
-        string? femaleValue,
-        StatForeignStudentStatisticsField totalField,
-        StatForeignStudentStatisticsField maleField,
-        StatForeignStudentStatisticsField femaleField,
-        bool includeTotalRow,
-        string? gradeOverride = null)
-    {
-        var total = StatForeignStudentStatisticsValueParser.ParseOptionalCount(totalValue, rowNumber, totalField);
-        var male = StatForeignStudentStatisticsValueParser.ParseOptionalCount(maleValue, rowNumber, maleField);
-        var female = StatForeignStudentStatisticsValueParser.ParseOptionalCount(femaleValue, rowNumber, femaleField);
-
-        if (total is null && male is null && female is null)
-        {
-            return;
-        }
-
-        if (male is not null && female is not null)
-        {
-            StatForeignStudentStatisticsValueParser.EnsureTotalMatches(total, male.Value, female.Value, rowNumber, totalField);
-        }
-
-        if (includeTotalRow && total is not null)
-        {
-            rows.Add(CreateRow(common, identityStatus, TotalGender, total.Value, gradeOverride));
-        }
-
-        if (male is not null)
-        {
-            rows.Add(CreateRow(common, identityStatus, MaleGender, male.Value, gradeOverride));
-        }
-
-        if (female is not null)
-        {
-            rows.Add(CreateRow(common, identityStatus, FemaleGender, female.Value, gradeOverride));
-        }
-    }
-
-    private static void ValidateSummaryTotal(
-        string? totalValue,
-        string? maleValue,
-        string? femaleValue,
-        int rowNumber)
-    {
-        var total = StatForeignStudentStatisticsValueParser.ParseOptionalCount(
-            totalValue,
-            rowNumber,
-            StatForeignStudentStatisticsField.Total);
-        var male = StatForeignStudentStatisticsValueParser.ParseOptionalCount(
-            maleValue,
-            rowNumber,
-            StatForeignStudentStatisticsField.Male);
-        var female = StatForeignStudentStatisticsValueParser.ParseOptionalCount(
-            femaleValue,
-            rowNumber,
-            StatForeignStudentStatisticsField.Female);
-
-        if (male is not null && female is not null)
-        {
-            StatForeignStudentStatisticsValueParser.EnsureTotalMatches(
-                total,
-                male.Value,
-                female.Value,
-                rowNumber,
-                StatForeignStudentStatisticsField.Total);
-        }
-    }
-
-    private static StatForeignStudentStatisticsRow CreateRow(
-        ForeignStudentCommonValues common,
-        string identityStatus,
-        string gender,
-        int count,
-        string? gradeOverride = null)
-        => new(
-            common.SourceRowNumber,
-            common.Year,
-            common.Semester,
-            common.DataSource,
-            common.UniversityId,
-            common.UniversityKey,
-            common.ReportMasterKey,
-            common.DepartmentId,
-            common.DepartmentName,
-            common.Level,
-            common.Dns,
-            common.Nation,
-            common.AreaName,
-            identityStatus,
-            common.Admission,
-            common.Class,
-            common.ForeignPercent,
-            gradeOverride ?? common.Grade,
-            gender,
-            count,
-            common.DataType);
-
-    private static string GetRequiredCell(
-        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
-        StatForeignStudentStatisticsWorksheetRow row,
-        StatForeignStudentStatisticsField field)
-    {
-        if (validatedWorkbook.HeaderMap.TryGetValue(field, out var index) && index < row.Cells.Count)
-        {
-            return row.Cells[index];
-        }
-
-        throw new StatForeignStudentStatisticsImportException(
-        [
-            new("MissingRequiredHeader", $"Missing required header {field}.", row.RowNumber, field.ToString()),
-        ]);
-    }
-
-    private static string? GetOptionalCell(
-        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
-        StatForeignStudentStatisticsWorksheetRow row,
-        StatForeignStudentStatisticsField field)
-        => validatedWorkbook.HeaderMap.TryGetValue(field, out var index) && index < row.Cells.Count
-            ? row.Cells[index]
-            : null;
-
-    private sealed record ForeignStudentCommonValues(
-        int SourceRowNumber,
-        string Year,
-        string Semester,
-        string DataSource,
-        string UniversityId,
-        string UniversityKey,
-        string ReportMasterKey,
-        string DepartmentId,
-        string DepartmentName,
-        string Level,
-        string Dns,
-        string Nation,
-        string AreaName,
-        string Admission,
-        string? Class,
-        decimal ForeignPercent,
-        string Grade,
-        string DataType);
-}
-
 [Stage("ReadSource", StageBoundary.Effect)]
 public sealed class StatForeignStudentStatisticsReadSourceStage(
     StatForeignStudentStatisticsWorksheetReader reader,
@@ -750,7 +75,38 @@ public sealed class StatForeignStudentStatisticsValidateStage(StatForeignStudent
             throw new StatForeignStudentStatisticsImportException(issues);
         }
 
-        return StatForeignStudentStatisticsPipelineStages.ValidateSource(input);
+        var headerMap = StatForeignStudentStatisticsHeaderMapBuilder.Build(input.Headers);
+        return new(input, headerMap, DetermineSheetKind(input, headerMap));
+    }
+
+    private static StatForeignStudentStatisticsSheetKind DetermineSheetKind(
+        StatForeignStudentStatisticsSourceWorkbook workbook,
+        IReadOnlyDictionary<StatForeignStudentStatisticsField, int> headerMap)
+    {
+        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.ForeignPercent) ||
+            headerMap.ContainsKey(StatForeignStudentStatisticsField.NormalTotal))
+        {
+            return StatForeignStudentStatisticsSheetKind.CurrentStudents;
+        }
+
+        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.Grade))
+        {
+            return StatForeignStudentStatisticsSheetKind.StudentsByNationAndGrade;
+        }
+
+        if (headerMap.ContainsKey(StatForeignStudentStatisticsField.Nation))
+        {
+            return StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation;
+        }
+
+        throw new StatForeignStudentStatisticsImportException(
+        [
+            new(
+                "UnknownSheetKind",
+                $"Unable to determine sheet kind for worksheet '{workbook.SheetName}'.",
+                null,
+                null),
+        ]);
     }
 
     ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>> IStage<IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>, ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>>>.Execute(IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook> input)
@@ -775,49 +131,210 @@ public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
 {
     public StatForeignStudentStatisticsBusinessRulesResult Execute(IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook> input)
     {
-        var rows = new List<StatForeignStudentStatisticsRow>();
+        var rows = new List<StatForeignStudentStatisticsRuledRow>();
         var issues = new List<StatForeignStudentStatisticsValidationIssue>();
         foreach (var sheet in input)
+        foreach (var source in sheet.Source.Rows)
         {
             try
             {
-                rows.AddRange(ApplySheetRules(sheet).Rows);
+                rows.Add(ApplyRowRules(BuildRawRow(sheet, source), sheet.SheetKind));
             }
-            catch (StatForeignStudentStatisticsImportException ex)
+            catch (StatForeignStudentStatisticsImportException ex) { issues.AddRange(ex.Issues); }
+            catch (AccountingImportException ex)
             {
-                issues.AddRange(ex.Issues);
+                issues.AddRange(ex.Issues.Select(static issue => new StatForeignStudentStatisticsValidationIssue(
+                    issue.Code, issue.Message, issue.SourceRowNumber, issue.Field)));
             }
         }
-
-        if (issues.Count > 0)
-        {
-            throw new StatForeignStudentStatisticsImportException(issues);
-        }
-
-        return new StatForeignStudentStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
+        if (issues.Count > 0) throw new StatForeignStudentStatisticsImportException(issues);
+        return new(rows, universityKeyResolver.Mode);
     }
 
-    private StatForeignStudentStatisticsBusinessRulesResult ApplySheetRules(StatForeignStudentStatisticsValidatedSourceWorkbook input)
+    private StatForeignStudentStatisticsRuledRow ApplyRowRules(
+        StatForeignStudentStatisticsRawRow raw, StatForeignStudentStatisticsSheetKind kind)
     {
-        try
-        {
-            var batch = StatForeignStudentStatisticsPipelineStages.ApplyBusinessRules(
-                input,
-                universityKeyResolver.Resolve,
-                reportMasterKeyResolver.Resolve,
-                universityKeyResolver.Mode);
-            return new StatForeignStudentStatisticsBusinessRulesResult(batch.Rows, batch.UniversityResolutionMode);
-        }
-        catch (AccountingImportException ex)
-        {
-            throw new StatForeignStudentStatisticsImportException(
-                ex.Issues.Select(static issue => new StatForeignStudentStatisticsValidationIssue(
-                    issue.Code,
-                    issue.Message,
-                    issue.SourceRowNumber,
-                    issue.Field)).ToArray());
-        }
+        var common = ResolveCommonValues(raw, kind, universityKeyResolver.Resolve, reportMasterKeyResolver.Resolve);
+        var normalTotal = kind == StatForeignStudentStatisticsSheetKind.CurrentStudents
+            ? StatForeignStudentStatisticsValueParser.ParseOptionalCount(raw.NormalTotal, raw.SourceRowNumber, StatForeignStudentStatisticsField.NormalTotal)
+            : null;
+        var summary = ParseCounts(raw.Total, raw.Male, raw.Female, raw.SourceRowNumber,
+            StatForeignStudentStatisticsField.Total, StatForeignStudentStatisticsField.Male, StatForeignStudentStatisticsField.Female,
+            requiredGender: kind == StatForeignStudentStatisticsSheetKind.CurrentStudents);
+        return new(kind, common, normalTotal, summary,
+            ParseCounts(raw.Foreign, raw.ForeignMale, raw.ForeignFemale, raw.SourceRowNumber,
+                StatForeignStudentStatisticsField.Foreign, StatForeignStudentStatisticsField.ForeignMale, StatForeignStudentStatisticsField.ForeignFemale),
+            ParseCounts(raw.Overseas, raw.OverseasMale, raw.OverseasFemale, raw.SourceRowNumber,
+                StatForeignStudentStatisticsField.Overseas, StatForeignStudentStatisticsField.OverseasMale, StatForeignStudentStatisticsField.OverseasFemale),
+            ParseCounts(raw.Hk, raw.HkMale, raw.HkFemale, raw.SourceRowNumber,
+                StatForeignStudentStatisticsField.Hk, StatForeignStudentStatisticsField.HkMale, StatForeignStudentStatisticsField.HkFemale),
+            ParseCounts(raw.China, raw.ChinaMale, raw.ChinaFemale, raw.SourceRowNumber,
+                StatForeignStudentStatisticsField.China, StatForeignStudentStatisticsField.ChinaMale, StatForeignStudentStatisticsField.ChinaFemale));
     }
+
+    private static StatForeignStudentStatisticsCounts ParseCounts(
+        string? totalValue, string? maleValue, string? femaleValue, int rowNumber,
+        StatForeignStudentStatisticsField totalField, StatForeignStudentStatisticsField maleField,
+        StatForeignStudentStatisticsField femaleField, bool requiredGender = false)
+    {
+        var total = StatForeignStudentStatisticsValueParser.ParseOptionalCount(totalValue, rowNumber, totalField);
+        var male = requiredGender
+            ? StatForeignStudentStatisticsValueParser.ParseCount(maleValue, rowNumber, maleField)
+            : StatForeignStudentStatisticsValueParser.ParseOptionalCount(maleValue, rowNumber, maleField);
+        var female = requiredGender
+            ? StatForeignStudentStatisticsValueParser.ParseCount(femaleValue, rowNumber, femaleField)
+            : StatForeignStudentStatisticsValueParser.ParseOptionalCount(femaleValue, rowNumber, femaleField);
+        if (male is not null && female is not null)
+            StatForeignStudentStatisticsValueParser.EnsureTotalMatches(total, male.Value, female.Value, rowNumber, totalField);
+        return new(total, male, female);
+    }
+
+    private static StatForeignStudentStatisticsRawRow BuildRawRow(
+        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
+        StatForeignStudentStatisticsWorksheetRow worksheetRow)
+        => new(
+            worksheetRow.RowNumber,
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Year),
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.UniversityId),
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.DepartmentId),
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.DepartmentName),
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Dns),
+            GetRequiredCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Level),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Nation),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.AreaName),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Admission),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Class),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Grade),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Total),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Male),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Female),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignPercent),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.NormalTotal),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Foreign),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignMale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ForeignFemale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Overseas),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.OverseasMale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.OverseasFemale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.Hk),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.HkMale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.HkFemale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.China),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaMale),
+            GetOptionalCell(validatedWorkbook, worksheetRow, StatForeignStudentStatisticsField.ChinaFemale));
+
+    private static ForeignStudentCommonValues ResolveCommonValues(
+        StatForeignStudentStatisticsRawRow rawRow,
+        StatForeignStudentStatisticsSheetKind sheetKind,
+        Func<string, int, string> universityKeyResolver,
+        Func<string, string, int, string> reportMasterKeyResolver)
+    {
+        var year = StatForeignStudentStatisticsValueParser.ParseYear(rawRow.Year, rawRow.SourceRowNumber);
+        var semester = StatForeignStudentStatisticsValueParser.DefaultSemester;
+        var universityId = StatForeignStudentStatisticsValueParser.NormalizeUniversityId(rawRow.UniversityId, rawRow.SourceRowNumber);
+        var departmentId = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
+            rawRow.DepartmentId,
+            rawRow.SourceRowNumber,
+            StatForeignStudentStatisticsField.DepartmentId,
+            maxLength: 20);
+        var departmentName = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
+            rawRow.DepartmentName,
+            rawRow.SourceRowNumber,
+            StatForeignStudentStatisticsField.DepartmentName,
+            maxLength: 100);
+        var dns = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
+            rawRow.Dns,
+            rawRow.SourceRowNumber,
+            StatForeignStudentStatisticsField.Dns,
+            maxLength: 20);
+        var level = StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
+            rawRow.Level,
+            rawRow.SourceRowNumber,
+            StatForeignStudentStatisticsField.Level,
+            maxLength: 20);
+
+        return new ForeignStudentCommonValues(
+            rawRow.SourceRowNumber,
+            year,
+            semester,
+            StatForeignStudentStatisticsValueParser.DefaultDataSource,
+            universityId,
+            ResolveUniversityKey(universityId, rawRow.SourceRowNumber, universityKeyResolver),
+            reportMasterKeyResolver(year, semester, rawRow.SourceRowNumber),
+            departmentId,
+            departmentName,
+            level,
+            dns,
+            StatForeignStudentStatisticsValueParser.ParseNation(rawRow.Nation, rawRow.SourceRowNumber),
+            StatForeignStudentStatisticsValueParser.NormalizeOptionalText(
+                rawRow.AreaName,
+                rawRow.SourceRowNumber,
+                StatForeignStudentStatisticsField.AreaName,
+                StatForeignStudentStatisticsValueParser.DefaultAreaName,
+                maxLength: 100),
+            StatForeignStudentStatisticsValueParser.NormalizeOptionalText(
+                rawRow.Admission,
+                rawRow.SourceRowNumber,
+                StatForeignStudentStatisticsField.Admission,
+                StatForeignStudentStatisticsValueParser.DefaultAdmission,
+                maxLength: 20),
+            string.IsNullOrWhiteSpace(rawRow.Class)
+                ? null
+                : StatForeignStudentStatisticsValueParser.NormalizeRequiredText(
+                    rawRow.Class,
+                    rawRow.SourceRowNumber,
+                    StatForeignStudentStatisticsField.Class,
+                    maxLength: 20),
+            StatForeignStudentStatisticsValueParser.ParseOptionalPercent(
+                rawRow.ForeignPercent,
+                rawRow.SourceRowNumber,
+                StatForeignStudentStatisticsField.ForeignPercent),
+            sheetKind == StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation
+                ? "G"
+                : StatForeignStudentStatisticsValueParser.ParseGrade(rawRow.Grade, rawRow.SourceRowNumber),
+            StatForeignStudentStatisticsValueParser.DataTypeFor(sheetKind));
+    }
+
+    private static string ResolveUniversityKey(
+        string universityId,
+        int sourceRowNumber,
+        Func<string, int, string> universityKeyResolver)
+    {
+        var universityKey = universityKeyResolver(universityId, sourceRowNumber);
+        if (!string.IsNullOrWhiteSpace(universityKey))
+        {
+            return universityKey;
+        }
+
+        throw new StatForeignStudentStatisticsImportException(
+        [
+            new("UniversityKeyNotFound", $"Cannot resolve university key for '{universityId}'.", sourceRowNumber, StatForeignStudentStatisticsField.UniversityId.ToString()),
+        ]);
+    }
+
+    private static string GetRequiredCell(
+        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
+        StatForeignStudentStatisticsWorksheetRow row,
+        StatForeignStudentStatisticsField field)
+    {
+        if (validatedWorkbook.HeaderMap.TryGetValue(field, out var index) && index < row.Cells.Count)
+        {
+            return row.Cells[index];
+        }
+
+        throw new StatForeignStudentStatisticsImportException(
+        [
+            new("MissingRequiredHeader", $"Missing required header {field}.", row.RowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string? GetOptionalCell(
+        StatForeignStudentStatisticsValidatedSourceWorkbook validatedWorkbook,
+        StatForeignStudentStatisticsWorksheetRow row,
+        StatForeignStudentStatisticsField field)
+        => validatedWorkbook.HeaderMap.TryGetValue(field, out var index) && index < row.Cells.Count
+            ? row.Cells[index]
+            : null;
 
     ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult> IStage<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>, ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult>>.Execute(IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook> input)
         => StatForeignStudentStatisticsSeedStageExecution.Execute(
@@ -837,7 +354,62 @@ public sealed class StatForeignStudentStatisticsShapeTargetStage(StatForeignStud
     : IShapeTargetStage<StatForeignStudentStatisticsBusinessRulesResult, StatForeignStudentStatisticsBatch>
 {
     public StatForeignStudentStatisticsBatch Execute(StatForeignStudentStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = new List<StatForeignStudentStatisticsRow>();
+        foreach (var row in input.Rows)
+        {
+            var current = row.SheetKind == StatForeignStudentStatisticsSheetKind.CurrentStudents;
+            var graduate = row.SheetKind == StatForeignStudentStatisticsSheetKind.GraduateStudentsByNation;
+            var common = current ? row.Common with { Grade = StatForeignStudentStatisticsValueParser.DefaultGrade }
+                : row.Common with { ForeignPercent = 0m, Grade = graduate ? "G" : row.Common.Grade };
+            if (current && row.NormalTotal is int normalTotal)
+                rows.Add(CreateRow(common, "NormalTotal", "-", normalTotal));
+            if (!graduate) AppendIdentityRows(rows, common, "ForeignTotal", row.Summary, false);
+            AppendIdentityRows(rows, common, "Foreign", row.Foreign, current);
+            AppendIdentityRows(rows, common, "Overseas", row.Overseas, current);
+            AppendIdentityRows(rows, common, "Hk", row.Hk, current);
+            AppendIdentityRows(rows, common, "China", row.China, current);
+        }
+        return new(rows, input.UniversityResolutionMode);
+    }
+
+    private static void AppendIdentityRows(ICollection<StatForeignStudentStatisticsRow> rows,
+        ForeignStudentCommonValues common, string identity, StatForeignStudentStatisticsCounts counts, bool includeTotal)
+    {
+        if (includeTotal && counts.Total is int total) rows.Add(CreateRow(common, identity, "-", total));
+        if (counts.Male is int male) rows.Add(CreateRow(common, identity, "Male", male));
+        if (counts.Female is int female) rows.Add(CreateRow(common, identity, "Female", female));
+    }
+
+    private static StatForeignStudentStatisticsRow CreateRow(
+        ForeignStudentCommonValues common,
+        string identityStatus,
+        string gender,
+        int count,
+        string? gradeOverride = null)
+        => new(
+            common.SourceRowNumber,
+            common.Year,
+            common.Semester,
+            common.DataSource,
+            common.UniversityId,
+            common.UniversityKey,
+            common.ReportMasterKey,
+            common.DepartmentId,
+            common.DepartmentName,
+            common.Level,
+            common.Dns,
+            common.Nation,
+            common.AreaName,
+            identityStatus,
+            common.Admission,
+            common.Class,
+            common.ForeignPercent,
+            gradeOverride ?? common.Grade,
+            gender,
+            count,
+            common.DataType);
+
 
     ErrorCollection<StatForeignStudentStatisticsBatch> IStage<StatForeignStudentStatisticsBusinessRulesResult, ErrorCollection<StatForeignStudentStatisticsBatch>>.Execute(StatForeignStudentStatisticsBusinessRulesResult input)
         => StatForeignStudentStatisticsSeedStageExecution.Execute(
@@ -856,8 +428,49 @@ public sealed class StatForeignStudentStatisticsShapeTargetStage(StatForeignStud
 public sealed class StatForeignStudentStatisticsPrepareWriteStage(StatForeignStudentStatisticsSeedPipelineContext? context = null)
     : IPrepareWriteStage<StatForeignStudentStatisticsBatch, StatForeignStudentStatisticsWritePlan>
 {
-    public StatForeignStudentStatisticsWritePlan Execute(StatForeignStudentStatisticsPrepareWriteInput input)
-        => StatForeignStudentStatisticsPipelineStages.PrepareWrite(input);
+    public StatForeignStudentStatisticsWritePlan Execute(
+        StatForeignStudentStatisticsPrepareWriteInput input)
+    {
+        var currentSequence = 0;
+        var writeRows = input.Batch.Rows
+            .Select(row =>
+            {
+                var seq = currentSequence++;
+                return new StatForeignStudentStatisticsWritePlanRow(
+                    seq,
+                    $"FS{seq + 1:0000000000}",
+                    1,
+                    row.ReportMasterKey,
+                    row.DataSource,
+                    row.UniversityKey,
+                    row.DepartmentId,
+                    row.DepartmentName,
+                    row.Level,
+                    row.Dns,
+                    row.Nation,
+                    row.AreaName,
+                    row.IdentityStatus,
+                    row.Admission,
+                    row.Class,
+                    decimal.Round(row.ForeignPercent, 2, MidpointRounding.AwayFromZero),
+                    row.Grade,
+                    row.Gender,
+                    row.Count,
+                    "Y",
+                    "N",
+                    "Robot",
+                    1,
+                    row.DataType);
+            })
+            .ToArray();
+
+        return new StatForeignStudentStatisticsWritePlan(
+            "STAT_FOREIGN_STUDENT_STATISTICS",
+            input.DryRun,
+            input.Batch.UniversityResolutionMode,
+            writeRows);
+    }
+
 
     ErrorCollection<StatForeignStudentStatisticsWritePlan> IStage<StatForeignStudentStatisticsBatch, ErrorCollection<StatForeignStudentStatisticsWritePlan>>.Execute(StatForeignStudentStatisticsBatch input)
     {
@@ -935,7 +548,7 @@ public sealed class StatForeignStudentStatisticsProjectResultStage(StatForeignSt
 }
 
 public sealed record StatForeignStudentStatisticsBusinessRulesResult(
-    IReadOnlyList<StatForeignStudentStatisticsRow> Rows,
+    IReadOnlyList<StatForeignStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record StatForeignStudentStatisticsPrepareWriteInput(
@@ -946,3 +559,35 @@ public sealed record StatForeignStudentStatisticsProjectResultInput(
     int SourceRowCount,
     IReadOnlyList<StatForeignStudentStatisticsStageTrace> StageTraces,
     StatForeignStudentStatisticsCommitResult CommitResult);
+
+public sealed record ForeignStudentCommonValues(
+        int SourceRowNumber,
+        string Year,
+        string Semester,
+        string DataSource,
+        string UniversityId,
+        string UniversityKey,
+        string ReportMasterKey,
+        string DepartmentId,
+        string DepartmentName,
+        string Level,
+        string Dns,
+        string Nation,
+        string AreaName,
+        string Admission,
+        string? Class,
+        decimal ForeignPercent,
+        string Grade,
+        string DataType);
+
+public sealed record StatForeignStudentStatisticsCounts(int? Total, int? Male, int? Female);
+
+public sealed record StatForeignStudentStatisticsRuledRow(
+    StatForeignStudentStatisticsSheetKind SheetKind,
+    ForeignStudentCommonValues Common,
+    int? NormalTotal,
+    StatForeignStudentStatisticsCounts Summary,
+    StatForeignStudentStatisticsCounts Foreign,
+    StatForeignStudentStatisticsCounts Overseas,
+    StatForeignStudentStatisticsCounts Hk,
+    StatForeignStudentStatisticsCounts China);
