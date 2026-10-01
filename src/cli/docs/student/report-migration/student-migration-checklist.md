@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.29.0
+- Version: 1.30.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.30.0 / 2026-10-01: MOE assistant three-pipeline role closeout; seven reviewed, nineteen pending; implementation 97897847b.
   - 1.29.0 / 2026-10-01: STAT suspension/dropout role closeout; four pipelines reviewed, twenty-two pending; next MOE assistant family.
   - 1.25.0 / 2026-10-01: In-student seven-role migration and 147-to-2352 full source acceptance; no pending in-scope student importer remains.
   - 1.24.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
@@ -44,6 +45,10 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added implemented first STAT slice packet link and status for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
   - 0.1.0 / 2026-05-21: Inventoried student ImportExcel entry points, 156/OpenInfo source candidates, and ERD `CREATE TABLE` DDL paths.
+
+## 2026-10-01 MOE 學17／18／19 職責修正驗收
+
+實作commit `97897847ba8b18c08d764f245782e6778202734d`：contract1.1.0、62 compiled red（17失敗／45controls）、Rules來源粒度／Shape2／5／12、private parser，金額工時精度上界、checked RPT_SEQ及nullable COUNT。fresh Roslyn26／182、semantic0errors、wrapper12→9；獨立架構／oracle／final review PASS。CLI890／Python96／build0；六來源全欄與兩輪DB588／1470／40608、SEQ、實際Bulk共同回滾／缺學校零寫入PASS。見[本批證據](stage-role-audit-2026-10-01/moe-assistant/)。本輪7 pipeline PASS、19 PENDING；下一SIRD參與統計／國際合作／院系學位，1:1 Shape須按語意判定，不把wrapper候選直接當錯。正式reference、CITY／HEIP／助學HEDB deferred不變。
 
 ## 2026-10-01 既有學生 stage 職責重審（進行中）
 

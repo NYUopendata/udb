@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention與STAT休退學已修，餘12待逐項），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘9待逐項），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -33,3 +33,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [Retention學16](retention/)：Rules学校／Shape五system、私有parser／QueryDTO、重複匯入PK與數值超界修正；786CLI／84Python、真實兩輪602／17欄／actualBulkrollback。Finalreview PASS，其餘24pipeline仍依SOP逐項。
 
 [STAT休學／退學](stat-status/)：Rules來源粒度、Shape17／13明細及校級彙總、privateparser／QueryDTO、重複匯入及數值／nullable修正；844CLI／90Python／build0，兩輪696184／1091792，全欄及實際第二Bulk共同回滾。Finalreview PASS，commit097a2ca1a。目前4個pipeline完成，22待審，12wrapper候選待逐項；下一MOE學17／18／19。
+
+[MOE學17／18／19](moe-assistant/)：Rules來源粒度、Shape2／5／12，stage私有parser、decimal上界／checked序號／nullable COUNT；CLI890／Python96／build0，六來源與两輪DB588／1470／40608、全13／16／15欄、SEQ、Bulk共同回滾及final review PASS。commit97897847b；目前7個完成、19待審、9wrapper候選，下一SIRD逐family。

@@ -1,12 +1,12 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成4，尚待22。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成7，尚待19。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
-| MoePartTimeStudentAssistantAvgSalary | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| MoePartTimeStudentAssistantImplementation | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| MoePartTimeStudentAssistant | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| MoePartTimeStudentAssistantAvgSalary | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
+| MoePartTimeStudentAssistantImplementation | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
+| MoePartTimeStudentAssistant | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
 | SirdAssistancesForStudent | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | SirdCollegeGrandPeopleStatisticsAndDegreeInfo | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | SirdContinuingEducationAndExchangeStudentsStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
