@@ -1,6 +1,6 @@
 # 學生待辦：來源釐清與逐批 SOP 遷移
 
-Version: 1.4.0；2026-10-01；使用者授權：釐清後逐一依 SOP 遷移。
+Version: 1.5.0；2026-10-01；使用者授權：釐清後逐一依 SOP 遷移。
 
 來源範圍：本地core/plan-work/匯入資料實體副本，114清單800 worksheets；live核對候選前12列header及source hash。不是只看worksheet名稱，也不是宣稱全世界沒有其他來源。舊openinfo mount目前No such device；本地實體來源可讀，無需變更mount。
 
@@ -10,10 +10,12 @@ Version: 1.4.0；2026-10-01；使用者授權：釐清後逐一依 SOP 遷移。
 | 2 | STAT_ACCOMMODATION_STATUS | 七stage與完整source329→兩輪658／schema21／43桶PASS；CITY使用者授權simulated，realNOT_RUN；finalreview PASS／commit `f36f38effa134d572fead830c4515945a8a73e36`，正式SQL到位另行重播。 |
 | 3 | STUDB 休學學生狀態追蹤 | 實體來源631、YEAR113、SYS_HEIP八學位模擬／正式NOT_RUN；七stage／schema17／两轮1262／failedBulk-SEQrollbackPASS，finalreview PASS／commit `d04b43c3108469bdef91ca187e1b5786288dd703`，下一批退學雙入口。 |
 | 4 | STUDB 退學學生狀態追蹤／ChineseDegreeDropOutStatus | 使用者批准表頭誤植採退學、broken alternate由canonical承接；完整633→1266／17schema／8桶／1899subtotal／failedBulk-SEQrollbackPASS，HEIP模擬realNOT_RUN，finalreview PASS／commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`。 |
-| 5 | STUDB 在學生統計 | 147×12來源；固定八legacy學位codes不查GIVE_GEGREE，預期1176細列／兩輪2352；退學commit後完整SOP。 |
+| 5 | STUDB 在學生統計 | 147×12 exactrenameonly、固定八code無lookup、1176細列／兩輪2352／13schema／1062zero／actualBulkrollbackPASS，finalreview／commit收尾。 |
 | excluded | SIRD新生來源、校外實習、輔導、程式設計學程 | 使用者2026-10-01明示不用migration；OUT_OF_SCOPE。 |
 | superseded | SIRD_ACCOMMODATION_STATUS | 使用者住宿採STAT數據，本路徑SUPERSEDED_BY_STAT；由新增STAT住宿slice承接。 |
 
 [來源事實](source-revalidation-2026-10-01.json)。每批：reverse → contract／QA → red → implementation → Roslyn架構 → green → schema → bootstrap → normalized source／JSON／MSSQL／numeric parity → review → checklist/evidence → commit/handoff。
 
 已完成報表的全域stage職責補審另列follow-up，不與這次新slice完成度混同。來源／credential／巨大輸出不提交，符合原temp規則。
+
+in-scope importer待辦0；後續獨立修正JSONartifact標識／正式reference與SQL重播／既有全域role補審，不新增migration入口。

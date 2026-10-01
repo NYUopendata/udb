@@ -1,0 +1,69 @@
+{
+  "sourcePath": "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx",
+  "sourceSha256": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+  "sheet": "114在學生",
+  "sourceRows": 147,
+  "columns": 12,
+  "materializedHeaderMatrix": [
+    [
+      "設立別",
+      "學校類別",
+      "學校統計處代碼",
+      "學校名稱",
+      "博士班",
+      "碩士班(日間)",
+      "碩士在職專班",
+      "學士班(日間)",
+      "學士班(進修)",
+      "二專(日間)",
+      "二專(進修)",
+      "五專"
+    ]
+  ],
+  "academicYear": 114,
+  "yearEvidence": "literal sheet title; explicit request metadata; no synthetic source YEAR",
+  "degreeMapping": [
+    {
+      "sourceHeader": "博士班",
+      "code": "D"
+    },
+    {
+      "sourceHeader": "碩士班(日間)",
+      "code": "MR"
+    },
+    {
+      "sourceHeader": "碩士在職專班",
+      "code": "MT"
+    },
+    {
+      "sourceHeader": "學士班(日間)",
+      "code": "4R"
+    },
+    {
+      "sourceHeader": "學士班(進修)",
+      "code": "4T"
+    },
+    {
+      "sourceHeader": "二專(日間)",
+      "code": "2R"
+    },
+    {
+      "sourceHeader": "二專(進修)",
+      "code": "2T"
+    },
+    {
+      "sourceHeader": "五專",
+      "code": "5"
+    }
+  ],
+  "numericTotals": [
+    23117,
+    115301,
+    51091,
+    607661,
+    97631,
+    408,
+    5264,
+    64743
+  ]
+}

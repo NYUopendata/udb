@@ -36,3 +36,7 @@ CLI642/642、Python73/73、build0error、freshRoslyn9checks、source631→DB兩�
 ## STUDB退學批次
 
 完整CLI666core與analyzer9、Python78、build0error、Roslyn9、source633→DB1266／17schema／8桶／實際failedBulk/SEQ回滾PASS。沿用既有Linux rootlegacyhook範圍限制，stageddiff／SQL／secret另實際核對；本批無legacyproject修改，沒有遠端CI聲稱。HEIP明示simulated／正式NOT_RUN。
+
+## 在學生批次
+
+完整CLI706含analyzer／Python82／build0error／Roslyn9、147source→2352／13schema／8桶／1062zero／actualBulk與SEQ回滾PASS。rootlegacyLinux不適用限制沿用，SQL/secret/stageddiff實際檢查，不變更sharedhook／legacyproject／不宣稱remoteCI。

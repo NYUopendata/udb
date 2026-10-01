@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.27.0
+- Version: 1.28.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.28.0 / 2026-10-01: In-student seven-role migration and 147-to-2352 full source acceptance; no pending in-scope student importer remains.
   - 1.27.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
   - 1.26.0 / 2026-10-01: STUDB suspension true-source/two-run/failed-Bulk rollback acceptance with simulated HEIP degree reference.
   - 1.25.0 / 2026-10-01: STAT accommodation source acceptance with authorized simulated CITY, formal reference replay gate and next STUDB suspension.
@@ -46,6 +47,10 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 STUDB在學生完整驗收
+
+147校原12cells exact、僅校碼header rename、Year114metadata；固定八legacycodes無degreequery，Apply schoolDTO與numeric、Shape school-major八rows含零。31validred後fill，freshRoslyn9checks先PASS再CLI706含analyzer／Python82／build0error；JSON1176／DB兩輪2352、13欄／8桶／1062zerorows／keys/SEQ／actualBulk回滾PASS。[packet](studb-student-statistics/)。本輪149school seed涵蓋147source，actualkeys oracle；正式SQL到位另建DB重播。
 
 ## 2026-10-01 STUDB退學使用者裁定與完整驗收
 
@@ -196,6 +201,4 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Suggested Next Work
 
-canonical退學完整SOP驗收完成，commit後開始唯一剩餘在學生入口，逐批SOP。在學生legacy固定D/MR/MT/4R/4T/2R/2T/5，不呼叫GIVE_GEGREE；休學／退學lookup為SYS_HEIP_EDU_SYSTEM（simulated，real NOT_RUN）。正式SQL到位新DB重播。四SIRD不migration，SIRD住宿由STAT取代，broken退學由完整canonical取代。既有全域stage職責補審獨立follow-up。
-
-2026-10-01 canonical退學實作commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`；本批finalreview PASS，下一批在學生。
+學生in-scope migration入口待辦已清空。在學生完整驗收完成待commit；下一個獨立fix為休退學JSONartifact schema標识複製錯誤及regression。正式CITY／SYS_HEIPreference及SQL到位後依packet新庫重播（當前realNOT_RUN），既有全域stage職責補審獨立follow-up。在學生固定八code沒有degreelookup；四SIRD排除與兩superseded按使用者裁定。

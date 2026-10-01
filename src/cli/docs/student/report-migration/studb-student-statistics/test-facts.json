@@ -1,0 +1,25 @@
+{
+  "cliTests": {
+    "unit": 453,
+    "integration": 46,
+    "functional": 187,
+    "architecture": 11,
+    "coreTotal": 697,
+    "analyzer": 9,
+    "total": 706,
+    "failed": 0
+  },
+  "pythonTests": {
+    "total": 82,
+    "failed": 0
+  },
+  "buildErrors": 0,
+  "unitRed": 25,
+  "integrationRed": 2,
+  "functionalRed": 4,
+  "oracleRed": 3,
+  "architectureChecks": 9,
+  "localSettingsExcluded": true,
+  "oracleReviewRed": 1,
+  "oracleTotalCases": 4
+}

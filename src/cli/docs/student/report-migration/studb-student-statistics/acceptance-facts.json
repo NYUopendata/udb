@@ -1,0 +1,226 @@
+{
+  "schema": "ipweb.student.studb-student.acceptance.v1",
+  "success": true,
+  "degreeSource": "fixed_legacy_codes_no_lookup_no_simulation",
+  "sourceRows": 147,
+  "preparedRowsPerRun": 1176,
+  "databaseRows": 2352,
+  "sequenceNowValue": 2352,
+  "academicYear": 114,
+  "normalizedSourceParity": "PASS",
+  "full13ColumnSourceJsonDbParity": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "numericBucketCount": 8,
+  "groupedNumericParity": "PASS",
+  "zeroTargetRows": 1062,
+  "failedBulkRollback": "PASS",
+  "database": "IPWEB_STUDB_STUDENT_SOP_20261001",
+  "ledger": [
+    {
+      "label": "full-json",
+      "before": "0\t0\t-1",
+      "after": "0\t0\t-1",
+      "sourceRows": 147,
+      "preparedRows": 1176
+    },
+    {
+      "label": "full-mssql",
+      "before": "0\t0\t-1",
+      "after": "1176\t1176\t1175",
+      "sourceRows": 147,
+      "preparedRows": 1176
+    },
+    {
+      "label": "second-mssql",
+      "before": "1176\t1176\t1175",
+      "after": "2352\t2352\t2351",
+      "sourceRows": 147,
+      "preparedRows": 1176
+    },
+    {
+      "label": "bulk-failure",
+      "before": "2352\t2352\t2351",
+      "after": "2352\t2352\t2351",
+      "sourceRows": 147,
+      "preparedRows": 0
+    }
+  ],
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDB_STUDENT_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "STUDB_STUDENT_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "YEAR",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "EDU_SYSTEM_ID",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "COUNT",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "HAVE_DATA",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "sqlType": "varchar",
+      "maxLength": 19,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    }
+  ],
+  "provenance": {
+    "/home/cys/core/plan-work/匯入資料/11410/資訊公開/學基庫/【學基庫】學生類_學16_1141205.xlsx": "6434406762e7f257e6093d3894eec4740f015616625488b7032327d4ae2bae17",
+    "/tmp/ipweb-studb-student-sop-20261001/normalized/學基庫-學生類-在學生統計-114在學生-student-studb-student-statistics-c79542fa7db0.normalized.xlsx": "ca33866c7c4e684c582bbcd67638d8d5e7376e34e01d2ad8ca8a631c2eb3e488",
+    "Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_STUDENT_STATISTICS.md": "a66495d674bc6e84204b760882a04d3bec07a3f0f2e36c322d158b618f844ec5",
+    "/tmp/ipweb-studb-student-sop-20261001/reference-snapshot.json": "6353e9425944bec81766ebf1f0c3649da8173b963890fc98ff7aca0ea1ff3742"
+  },
+  "groupedTotals": [
+    {
+      "year": 114,
+      "educationSystemId": "2R",
+      "values": [
+        294,
+        816
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "2T",
+      "values": [
+        294,
+        10528
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "4R",
+      "values": [
+        294,
+        1215322
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "4T",
+      "values": [
+        294,
+        195262
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "5",
+      "values": [
+        294,
+        129486
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "D",
+      "values": [
+        294,
+        46234
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "MR",
+      "values": [
+        294,
+        230602
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "MT",
+      "values": [
+        294,
+        102182
+      ]
+    }
+  ]
+}

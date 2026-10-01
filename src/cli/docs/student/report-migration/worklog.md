@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.27.0
+- Version: 1.28.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.28.0 / 2026-10-01: In-student seven-role migration and 147-to-2352 full source acceptance; no pending in-scope student importer remains.
   - 1.27.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
   - 1.26.0 / 2026-10-01: STUDB suspension true-source/two-run/failed-Bulk rollback acceptance with simulated HEIP degree reference.
   - 1.25.0 / 2026-10-01: STAT accommodation source acceptance with authorized simulated CITY, formal reference replay gate and next STUDB suspension.
@@ -46,6 +47,10 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 STUDB在學生完整驗收
+
+147校原12cells exact、僅校碼header rename、Year114metadata；固定八legacycodes無degreequery，Apply schoolDTO與numeric、Shape school-major八rows含零。31validred後fill，freshRoslyn9checks先PASS再CLI706含analyzer／Python82／build0error；JSON1176／DB兩輪2352、13欄／8桶／1062zerorows／keys/SEQ／actualBulk回滾PASS。[packet](studb-student-statistics/)。本輪149school seed涵蓋147source，actualkeys oracle；正式SQL到位另建DB重播。
 
 ## 2026-10-01 STUDB退學使用者裁定與完整驗收
 
@@ -854,8 +859,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. canonical退學final review／commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90` 已完成，資料驗收633→1266／17欄與failedBulk-SEQrollback已PASS。
-2. 在學生固定八codes寬表→school-major細列，reverse／contract／QA／red／七stage／Roslyn／green／schema／bootstrap／fullsourceparity／review／commit。
-3. 正式CITY／SYS_HEIPreference與SQL到位，依各packet新庫重播；當前模擬驗收不升格正式驗收。全域既有stage職責補審另follow-up。
-
-2026-10-01 canonical退學實作commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`；本批finalreview PASS，下一批在學生。
+1. 在學生fullreview與commit收尾，in-scope importer待辦0。
+2. 獨立修正休退學JSONartifact schema錯標住宿字串，補兩個regression後commit。
+3. 正式CITY／SYS_HEIP reference與SQL到位，新DB同source全schema/numeric/coverage/rollback重播，当前正式NOT_RUN；已完成舊slice全域stage職責補審另follow-up。

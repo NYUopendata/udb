@@ -1,0 +1,91 @@
+schema: ipweb.contract.v1
+id: student.studb_student_statistics.import
+kind: cli_import_contract
+metadata:
+  version: 0.1.0
+  status: approved-for-implementation
+  created_date: '2026-10-01'
+  changelog_ref: CHANGELOG.md#studentstudb_student_statisticsimport
+bindings:
+  narrative_ref: narratives/student-studb-student-statistics.md
+source:
+  source_facts_ref: ../student/report-migration/studb-student-statistics/source-facts.json
+  sheet: 114在學生
+  rows: 147
+  columns: 12
+  materialized_header_rows: 1
+  academic_year: explicit_request114_from_literal_sheet_title
+  normalization: preserve_all12_cells_no_synthetic_YEAR
+  header_rename:
+    學校統計處代碼: 學校代碼
+pipeline:
+  stages:
+  - ReadSource
+  - Validate
+  - ApplyBusinessRules
+  - ShapeTarget
+  - PrepareWrite
+  - Commit
+  - ProjectResult
+  responsibility:
+    ReadSource: normalized_workbook_and_explicit_year_metadata
+    Validate: nonempty_positiveyear_university_header_no_duplicate_headers
+    ApplyBusinessRules: legacy_TypeDescriptor_Int32_conversion_university_lookup_school_DTO_with_eight_fixed_code_counts
+    ShapeTarget: school_major_eight_rows_preserve_zeros_no_parsing_or_lookup
+    PrepareWrite: single_plan_audit_defaults_placeholder_sequence_and_keys
+    Commit: existing_SYS_SEQ_keys_and_bulk_same_transaction
+    ProjectResult: outcome_traces
+  extension: existing_generic_Seed_no_orchestrator_or_public_business_helper
+behavior:
+  data_source: STUDB
+  degree_mapping:
+  - sourceHeader: 博士班
+    code: D
+  - sourceHeader: 碩士班(日間)
+    code: MR
+  - sourceHeader: 碩士在職專班
+    code: MT
+  - sourceHeader: 學士班(日間)
+    code: 4R
+  - sourceHeader: 學士班(進修)
+    code: 4T
+  - sourceHeader: 二專(日間)
+    code: 2R
+  - sourceHeader: 二專(進修)
+    code: 2T
+  - sourceHeader: 五專
+    code: '5'
+  lookup: university_only_no_GIVE_GEGREE_no_SYS_HEIP_EDU_SYSTEM
+  numeric: legacy_TypeDescriptor_Int32Converter_currentculture_raw_Trim_quotes_then_whitespace_signed_and_hex_forms_blank_missingcolumn_missingcell_default0_invalidoverflow_failstop_rowfield
+  missing_university: failstop_zero_commit
+persistence:
+  table: STUDB_STUDENT_STATISTICS
+  columns: 13
+  year: 114
+  have_data: Y
+  active: N
+  serial: 1
+  user: Robot
+  sequence_decision: existing_SEQ_RPT_hexkeys_and_businesskey_per_row_RPT_SEQ_hexkey_minus1_for_continuity_legacy_localAutoIncrement0_collides_nonidentityPK_no_new_allocator
+acceptance_db:
+  bootstrap_contract_ref: shared.acceptance_db.bootstrap
+  evidence_tier: B
+  university_key_prefix: UNI-
+  isolated_acceptance_database: IPWEB_STUDB_STUDENT_SOP_20261001
+  actual_callsite_dependencies:
+  - object_name: SYS_B_UNIVERSITY
+    object_role: university_lookup
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md
+  - object_name: SYS_SEQ
+    object_role: key_sequence
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md
+  - object_name: STUDB_STUDENT_STATISTICS
+    object_role: target_report_raw_table
+    required_by_callsite: true
+    ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_STUDENT_STATISTICS.md
+quality:
+  acceptance_status: pending
+  full_source_tests: 147schools12cells_JSON1176_DB1176_second2352_13cols8degreebuckets_zeros_keys_sequencerollback
+  formal_reference_note: no_degree_mock_or_degree_query_required_fixedcodes_are_legacy_contract_universitykeys_from_actual_snapshot

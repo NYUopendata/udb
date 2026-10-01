@@ -1,0 +1,174 @@
+{
+  "sourceBaseRevision": "249480b4da30c85b538653319121b713cc4b3730",
+  "worktreeIdentity": "sourceSha256 pins the uncommitted source snapshot",
+  "mainSnapshotRevision": "5721e860781df84e69cd148a3e68ab864658c24d",
+  "rawGraphSha256": "25d83e6f62cf1841467205a51878106573d85dd0c365346101f4330c47c60997",
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "checks": {
+    "rules_construct_program_counts": true,
+    "no_semantic_errors": true,
+    "importer_delegates_to_seed": true,
+    "rules_do_not_construct_target_rows": true,
+    "shape_constructs_target_rows": true,
+    "shape_does_not_parse_numeric": true,
+    "rules_do_not_query_education": true,
+    "stages_do_not_execute_dapper": true,
+    "no_cross_role_public_business_helper": true
+  },
+  "verdict": "PASS",
+  "importer": {
+    "importer": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsImporter",
+    "entryMethod": "M:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsImporter.Import(IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportRequest)",
+    "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsImporter.cs",
+    "line": 11,
+    "expectedPipelines": [
+      "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline"
+    ],
+    "candidateMapping": "constructor-wiring",
+    "executorPathFound": true,
+    "executorPaths": [
+      [
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsImporter.Import(IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportRequest)",
+          "target": "M:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportRequest)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsImporter.cs",
+          "line": 11,
+          "deferred": false,
+          "receiverType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+          "stageTraceLabel": null,
+          "definitionArgument": null
+        },
+        {
+          "source": "M:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Import(IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportRequest)",
+          "target": "M:Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor.Execute``2(Infrastructure.Seed.DataPipeline.TrackedPipelineDefinition{``0,``1},``0)",
+          "kind": "call",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+          "line": 33,
+          "deferred": false,
+          "receiverType": "Infrastructure.Seed.DataPipeline.TrackedPipelineExecutor",
+          "stageTraceLabel": null,
+          "definitionArgument": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition"
+        }
+      ]
+    ],
+    "activePipelineTypes": [
+      "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline"
+    ],
+    "configuredRoleCount": 7,
+    "resolvedExecutorDefinitions": [
+      "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition"
+    ],
+    "roles": [
+      "ReadSource",
+      "Validate",
+      "ApplyBusinessRules",
+      "ShapeTarget",
+      "PrepareWrite",
+      "Commit",
+      "ProjectResult"
+    ],
+    "roleBindings": [
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "ReadSource",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsReadSourceStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportRequest",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsSourceWorkbook",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 21
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "Validate",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsValidateStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsSourceWorkbook",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsValidatedSource",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 22
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "ApplyBusinessRules",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsApplyBusinessRulesStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsValidatedSource",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsRuledRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 23
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "ShapeTarget",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsShapeTargetStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsRuledRow>",
+        "outputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsRow>",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 24
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "PrepareWrite",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsPrepareWriteStage",
+        "inputType": "System.Collections.Generic.IReadOnlyList<IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsRow>",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsWritePlan",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 25
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "Commit",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsCommitStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsWritePlan",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsCommitResult",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 26
+      },
+      {
+        "pipelineType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline",
+        "definitionSource": "F:IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsSeedPipeline.Definition",
+        "role": "ProjectResult",
+        "stageType": "IPWeb.AccountingImport.Cli.Student.StudbStudentStatisticsProjectResultStage",
+        "inputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsCommitResult",
+        "outputType": "IPWeb.AccountingImport.Contracts.Student.StudbStudentStatisticsImportOutcome",
+        "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs",
+        "line": 27
+      }
+    ],
+    "directRoleBypasses": [],
+    "manualTraceSites": [],
+    "rules": []
+  },
+  "snapshotCounts": {
+    "student": {
+      "importerCount": 37,
+      "executorPathCount": 37,
+      "configuredRoleBindings": 259,
+      "flaggedImporterCount": 0
+    },
+    "main": {
+      "importerCount": 11,
+      "executorPathCount": 11,
+      "configuredRoleBindings": 77,
+      "flaggedImporterCount": 0
+    }
+  },
+  "sourceSha256": {
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsImporter.cs": "add048a2d896eaa208446c6043c5771c102707b63838548c7c35985f91c9d54d",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsPipelineStages.cs": "fdb6fc4253e4388d3b6db6b76553999a55228531b95446beb4b5e66ab0645417",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipeline.cs": "ad4005a0bccd40c24a8a5f5cee0ea8d9899d51411fdba95fa74c69b8c61135f0",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudbStudentStatisticsSeedPipelineSupport.cs": "ccac81bd9d1b66693df92f81c9016215af7ba48b9d1f997aae1954c9b91e88cc",
+    "src/cli/src/IPWeb.AccountingImport.Contracts/Student/StudbStudentStatisticsContracts.cs": "19055d05577df8c35d80c8f0017619596b11f11b1a5a5954f6af0cb1dd64acf5",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/JsonStudbStudentStatisticsPersistence.cs": "090f747b7a4f9ac6fcc2b5ae0a0622ef69ab8a8c107475baf669b7ce6121508a",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/SqlStudbStudentStatisticsPersistence.cs": "9f6dac5ec1a55ec84e84fe87bd00b32ae2930258908df7ade76fd70821fd3168",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StudbStudentStatisticsDataTable.cs": "baa1d7a11c99c671b6314a5dfbd2560d1615fbfd2126aaaeaf832adf3afff022",
+    "src/cli/src/IPWeb.AccountingImport.Cli/Infrastructure/Persistence/StudbStudentStatisticsDataModel.cs": "9f24dfebe2f95cfea15ae535fe5c2e5855c277d909b4cfd85cff5aac554df004"
+  },
+  "limitations": "Resolved calls/constructors and definition bindings; interface runtime dispatch and per-stage business semantics require tests/review. Other slices are not newly role-reviewed."
+}

@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.85.0
+- Version: 1.86.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1174,3 +1174,7 @@ Change type: initial contract baseline.
 ## student.stat_accommodation_status.import
 
 - 0.1.0 / 2026-10-01：使用者改採STAT住宿，校8/校9 profile、年度semester1、preservedcampusgrain、source329→target329；legacy numeric／county／21欄schema，驗收需正式CITY對照。
+
+## student.studb_student_statistics.import
+
+2026-10-01 0.1.0：固定八legacycodes、147校→1176細列、TypeDescriptor空值預設及hex忠實語意、13欄／SEQ交易；contract/QA先行。

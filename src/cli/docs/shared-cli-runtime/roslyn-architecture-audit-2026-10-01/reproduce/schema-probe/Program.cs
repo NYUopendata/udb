@@ -3,12 +3,13 @@ using System.Reflection;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
+var studentStatistics = args.Contains("--student-statistics");
 var dropout = args.Contains("--dropout");
 var suspension = args.Contains("--suspension");
 var accommodation = args.Contains("--accommodation");
 var assistance = args.Contains("--assistance");
-var table = dropout ? StudbDropoutDataTable.Create([]) : suspension ? StudbSuspensionDataTable.Create([]) : accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
-var modelType = dropout ? typeof(StudbDropoutDataModel) : suspension ? typeof(StudbSuspensionDataModel) : accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
+var table = studentStatistics ? StudbStudentStatisticsDataTable.Create([]) : dropout ? StudbDropoutDataTable.Create([]) : suspension ? StudbSuspensionDataTable.Create([]) : accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
+var modelType = studentStatistics ? typeof(StudbStudentStatisticsDataModel) : dropout ? typeof(StudbDropoutDataModel) : suspension ? typeof(StudbSuspensionDataModel) : accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
 var nullability = new NullabilityInfoContext();
 var columns = table.Columns.Cast<DataColumn>().Select(column => new
 {
