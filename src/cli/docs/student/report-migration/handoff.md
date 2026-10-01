@@ -1,14 +1,15 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.33.0
+- Version: 1.34.0
 - Status: active
-- Last updated: 2026-10-01
+- Last updated: 2026-10-02
 - Owner: Student report CLI migration
 - Branch: `migration/student-report-migration`
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.34.0 / 2026-10-02: SIRD three-pipeline role closeout; ten reviewed, sixteen pending; implementation 9c28cd398.
   - 1.33.0 / 2026-10-01: MOE assistant three-pipeline role closeout; seven reviewed, nineteen pending; implementation 97897847b.
   - 1.32.0 / 2026-10-01: STAT suspension/dropout role closeout; four pipelines reviewed, twenty-two pending; next MOE assistant family.
   - 1.28.0 / 2026-10-01: In-student seven-role migration and 147-to-2352 full source acceptance; no pending in-scope student importer remains.
@@ -51,6 +52,12 @@ Document metadata:
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
 
 EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review PASS，CLI734／Python84／build0，SH/HP仍待依SOP逐批。
+
+## 2026-10-02 SIRD參與統計／國際合作／院系學位職責修正驗收
+
+實作commit `9c28cd398590baff6a5d4463ba5244856c4ca47b`：Rules來源粒度／Shape原四列，College保留合法1:1兩性同列；三public parser收回stage，readonly QueryDTO保留原SQL與同connection fallback，原MAXoffset加checked，nullable對齊DDL。院系三name欄限定NFKC，原來源lexical不改，beforeDB文字loss42cell與afterNFKC4／33／7各自留證。48 compiled red（25 assertionfails／23controls），fresh Roslyn26／182 semantic0errors；design／architecture／oracle／final review全PASS。完整CLI963／Python109／build0warning0error；真實六來源兩輪DB6872／17648／18202，全19／14／19欄及SEQ6872／17648／0、actualBulk rollback／缺校零寫入全快照hash相同。
+
+[本批證據](stage-role-audit-2026-10-01/sird-source/)；本輪10 pipeline PASS、16 PENDING。wrapper掃描7候選中College1:1已核PASS，餘6逐項核，不能用wrapper總數取代角色判定。下一碩博士論文，再學20／21實習父子表，之後其餘SIRD／STAT／STUDB；四排除與兩取代維持。正式reference、CITY／HEIP建置SQL與助學HEDB來源仍deferred。
 
 ## 2026-10-01 MOE 學17／18／19 職責修正驗收
 
