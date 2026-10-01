@@ -884,3 +884,5 @@ StatStudent role／correctness完整SOP commit：`e0e051437a3435e9383ea4b5368e03
 ## 2026-10-01 學16就學穩定率角色與實作修正
 
 contract0.3.0／QA先review、formal14red＋controls後fill；Rules accepted school＋typedmetrics，Shape擁有五system codes／STUDB targets，report-only parser private，period readonly QueryService exactSQL，Prepare technicalonly。修正重複匯入RPT_SEQ碰非identityPK（同transaction SEQ_RPT allocatedcheckedkey−1）與超Int32 count漏UnexpectedImportError。FreshRoslyn26/182 semantic0errors／architecturegate獨立PASS才fullCLI786／Python84／build0。真實147×18rawtokens保持、same before/after完整JSONexact301；149fixture覆盖147source，two-runDB602／17欄／5numeric桶／SEQcontinuous、actualBulkjointrollback、duplicateperiodfailstop零writePASS。formalreferenceNOT_RUN。Finalcloseout review PASS，scope外與historicalCLI_DONE不升格全體架構PASS。[packet](stage-role-audit-2026-10-01/retention/)；其餘24pipeline仍依SOP，下一STAT休學／退學family。
+
+Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee25f8a088`；第二人finalreview PASS，下一STAT休學／退學family。
