@@ -1,0 +1,7 @@
+# 住宿角色審查SOP
+
+前助學實作261525888/進度b24b945b8關閉後才開始。完整讀legacy/current/contract；新isolatedIPWEB_ACCOMMODATION_ROLES_20261002用既有shared-bootstrap契約input附CITY22authorizedfixture，不改任何runtimequery。原166/163 source normalized17欄無transforms，兩profilecombined plan329/兩輪658，wholeXML lexical／allJSON／21schema-model/probe／allDBfields／keys／SEQ及987subtotal/ratio329 PASS，before保存完整references。先contract0.3、narrative、CHANGELOG1.99及QA，待獨立designPASS才formalcompiledred及填充。
+
+独立designPASS→36compiled27Assertred9controls→fill兩runtime（period到Rules／percent到Shape／Prepare純projection／checked序號）→focusedunit63/integration3/build0w0e/fresh37/259 student26/182 accounting11/77 compilation0→architecture/toolPASS（numericP2獨立probe18/6adversarial關閉）→CLI1380/Python157/build0w0e→same-source校8/9 wholeJSON329／before-after各兩輪658全21schema/allfields/8sums／SEQ→8actualnegative完整3hash／school150/master1/combo27restore/CHECK0。Formalreference維持NOT_RUN。全numeric sum facts補充後Python157重新PASS；runtime與Roslyn未變。最終selectstagedreview待gate，隨後先implcommit再progresscommit、才進下一境外生。
+
+2026-10-02 independent staged final PASS／0阻擋：完整oracle、6工具反例、live target/schema/fullSEQ＋fullschools/master/combo六SHA與原snapshots精確一致、8actualnegative及全restore，正式CITY/reference與Linuxlegacy完整方案NOT_RUN。選擇性stage、SQL/secret/diffcheck通過，commit準備完成。

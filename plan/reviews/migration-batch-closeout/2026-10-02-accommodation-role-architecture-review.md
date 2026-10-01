@@ -1,0 +1,13 @@
+# STAT Accommodation：獨立 architecture／tool gate
+
+2026-10-02。**PASS，0阻擋 findings；工具P2 CLOSED。** 可進fullgreen／after實際驗收，尚未簽finalacceptance。唯讀review，只寫本檔，未改runtime／DB。
+
+- Runtime兩檔diff吻合批准範圍：Validate只structural及profileenum，Apply Execute第一句實際callprivateValidatePeriods整批正year／rawyear+semester mixed預掃、原issue順序／code／row／field，任何原query前完成；mixedstructural優先是契約明示差異。
+- Rules原CurrentCulture／NumericStyles／percellfallback0及negative未變；Shape1:1 sourceorder／campusduplicates原樣，以privateRoundTargetPercent完成原Round4AwayFromZero後signedDECIMAL(10,4)容量及sourceRow／ResidencePercent InvalidPercent。Prepare不再round，只投影typedtarget。原countycleanup／missingempty／master→school→countylookup、原readonlyDTO／SQL／無ORDER／county無ACTIVE保持，無NFKC／新query／engine／publichelper。
+- AdapterprivateReportSequence是只供Commit的技術轉換，Int64hex減1後checkedInt32／negativeguard；原DataTable.Create全枚舉後才Bulk，原allocatortransaction／key／audit不變。合法2147483648→IntMax／非法0與overflow／lateerror guards正確，NOW_VALUE>MAX前置條件不長自動MAXrepair。
+- FreshrawSHA與canonicalfact相符，3compilations0errors，學生26/182、accounting11/77控制保持／wrapper4原identity；Rules只到原3lookupports，Validate／Shape／Prepare無query/publicbusinesshelper。實際call/definition補核Roslyninterface/deferred限制；不能僅attribute或類名判PASS。
+- 正式compiled36=27assertred＋9controls，TRXhash獨立match；focusedunit63及integration3／essentialbuild0w0e依保留log。新late第二profileShape容量錯 integration核ReadSource／Validate／Rules三success traces、InvalidPercent row2／ResidencePercent、零persistence／Plan，確保不進Prepare/Commit；原mixedYear只改觸發Rules保留issue。未重跑已核全集。
+
+工具P2關閉：oracle明示固定pin來源Invariant/en-US lexical profile，runtime仍CurrentCulture（C#en-US/fr-FR controls），不將工具scope冒稱通用文化。獨立96bit coefficient／scale0..28／ties-even decimalparse，max copy_abs/copy_negate避Pythoncontextround；int從未量化原值判whole，避免decimalround誤收長fraction。獨立對照18actual.NET10 en-US probe(decimal/int全部exact)，含29位max正負、overflow、scale28邊界ties、非零長尾；6adversarial重跑PASS。Beforeoracle再exit0：166+163原17欄、329wholeJSON、兩輪658DB全部21schema/probes/fields／SEQ、987subtotal與ratio0exceptions。工具targetround4仍AwayFromZero，未改runtimeparse。
+
+後續fullCLI/Python/build、同sourceafter全部欄／schema／tworun／actualBulk/lateallocator/Shapefail/reference失敗與完整hashrestore、independentstagedfinalreview仍需依SOP完成。CITY22為authorizedsim、source-derived150school/masterfixture，formalreferences NOT_RUN；本gate不升格正式資料庫reference或全學生完成。

@@ -37,7 +37,6 @@ public sealed class StatAccommodationStatusValidateStage(StatAccommodationStatus
     {
         var issues = new List<ValidationIssue>(); var result = new List<StatAccommodationStatusValidatedSource>();
         if (input.Count == 0) issues.Add(new("MissingSources", "At least one source is required.", null, null));
-        string? period = null;
         foreach (var source in input)
         {
             if (source.Grade is not ("N" or "1")) issues.Add(new("InvalidGrade", "Grade must be N or 1.", null, "Grade"));
@@ -53,11 +52,6 @@ public sealed class StatAccommodationStatusValidateStage(StatAccommodationStatus
             {
                 if (RequiredHeaders.Any(h => headers[h] >= row.Cells.Count))
                 { issues.Add(new("MissingCell", "Required cell is missing.", row.RowNumber, null)); continue; }
-                var year = row.Cells[headers["學年度"]].Trim();
-                if (!int.TryParse(year, out var value) || value <= 0) issues.Add(new("InvalidYear", "Year must be positive.", row.RowNumber, "Year"));
-                var rowPeriod = year + "/" + source.Semester;
-                period ??= rowPeriod;
-                if (rowPeriod != period) issues.Add(new("MixedPeriod", "All profiles must use the same period.", row.RowNumber, "Year"));
             }
             result.Add(new(source, headers));
         }
@@ -78,6 +72,7 @@ public sealed class StatAccommodationStatusApplyBusinessRulesStage(IUniversityKe
     private const NumberStyles NumericStyles = NumberStyles.AllowParentheses | NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign;
     public IReadOnlyList<StatAccommodationStatusRuledRow> Execute(IReadOnlyList<StatAccommodationStatusValidatedSource> input)
     {
+        ValidatePeriods(input);
         var result = new List<StatAccommodationStatusRuledRow>();
         foreach (var source in input)
         foreach (var row in source.Source.Source.Rows)
@@ -104,6 +99,23 @@ public sealed class StatAccommodationStatusApplyBusinessRulesStage(IUniversityKe
         }
         return result;
     }
+    private static void ValidatePeriods(IReadOnlyList<StatAccommodationStatusValidatedSource> input)
+    {
+        var issues = new List<ValidationIssue>();
+        string? period = null;
+        foreach (var source in input)
+        foreach (var row in source.Source.Source.Rows)
+        {
+            var year = row.Cells[source.Headers["學年度"]].Trim();
+            if (!int.TryParse(year, out var value) || value <= 0)
+                issues.Add(new("InvalidYear", "Year must be positive.", row.RowNumber, "Year"));
+            var rowPeriod = year + "/" + source.Source.Semester;
+            period ??= rowPeriod;
+            if (rowPeriod != period)
+                issues.Add(new("MixedPeriod", "All profiles must use the same period.", row.RowNumber, "Year"));
+        }
+        if (issues.Count > 0) throw new AccountingImportException(issues);
+    }
     private static int ParseInt(string value) => int.TryParse(value, NumericStyles, CultureInfo.CurrentCulture, out var number) ? number : 0;
     private static decimal ParseDecimal(string value) => decimal.TryParse(value, NumericStyles, CultureInfo.CurrentCulture, out var number) ? number : 0m;
     ErrorCollection<IReadOnlyList<StatAccommodationStatusRuledRow>> IStage<IReadOnlyList<StatAccommodationStatusValidatedSource>, ErrorCollection<IReadOnlyList<StatAccommodationStatusRuledRow>>>.Execute(IReadOnlyList<StatAccommodationStatusValidatedSource> input)
@@ -125,8 +137,15 @@ public sealed class StatAccommodationStatusShapeTargetStage(StatAccommodationSta
                 row.DataSource, row.UniversityKey, row.CountyId, row.Grade, row.Values.NumberOfApplicants,
                 row.Values.OwnersResidenceMale, row.Values.OwnersResidenceFemale, row.Values.RentResidenceMale,
                 row.Values.RentResidenceFemale, row.Values.OutsideResidenceMale, row.Values.OutsideResidenceFemale,
-                row.Values.ResidencePercent));
+                RoundTargetPercent(row.Values.ResidencePercent, row.SourceRowNumber)));
         return result;
+    }
+    private static decimal RoundTargetPercent(decimal value, int sourceRowNumber)
+    {
+        var rounded = decimal.Round(value, 4, MidpointRounding.AwayFromZero);
+        if (rounded is < -999999.9999m or > 999999.9999m)
+            throw new AccountingImportException([new("InvalidPercent", "Rounded percent exceeds decimal(10,4) capacity.", sourceRowNumber, "ResidencePercent")]);
+        return rounded;
     }
     ErrorCollection<IReadOnlyList<StatAccommodationStatusRow>> IStage<IReadOnlyList<StatAccommodationStatusRuledRow>, ErrorCollection<IReadOnlyList<StatAccommodationStatusRow>>>.Execute(IReadOnlyList<StatAccommodationStatusRuledRow> input)
         => StatAccommodationStatusSeedStageExecution.Execute("ShapeTarget", Execute, input, RequiredContext(),
@@ -145,7 +164,7 @@ public sealed class StatAccommodationStatusPrepareWriteStage(StatAccommodationSt
                 row.ReportMasterKey, row.DataSource, row.UniversityKey, row.CountyId, row.Grade,
                 row.NumberOfApplicants, row.OwnersResidenceMale, row.OwnersResidenceFemale, row.RentResidenceMale,
                 row.RentResidenceFemale, row.OutsideResidenceMale, row.OutsideResidenceFemale,
-                decimal.Round(row.ResidencePercent, 4, MidpointRounding.AwayFromZero), "Y", "N", "Robot", 1)).ToArray());
+                row.ResidencePercent, "Y", "N", "Robot", 1)).ToArray());
     ErrorCollection<StatAccommodationStatusWritePlan> IStage<IReadOnlyList<StatAccommodationStatusRow>, ErrorCollection<StatAccommodationStatusWritePlan>>.Execute(IReadOnlyList<StatAccommodationStatusRow> input)
         => StatAccommodationStatusSeedStageExecution.Execute("PrepareWrite", Execute, input, RequiredContext(),
             static input => input.Count, static output => output.Rows.Count);

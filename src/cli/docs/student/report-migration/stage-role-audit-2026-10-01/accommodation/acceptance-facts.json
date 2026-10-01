@@ -1,0 +1,141 @@
+{
+  "sourceRows": 329,
+  "rowsPerRun": 329,
+  "dbRows": 658,
+  "phases": [
+    "before",
+    "after"
+  ],
+  "wholeLexical": "PASS",
+  "wholePlan": "PASS",
+  "all21DbFields": "PASS",
+  "schema": "PASS",
+  "sequence": "PASS",
+  "numericTotals": {
+    "numberOfApplicants": "449744",
+    "ownersResidenceMale": "172468",
+    "ownersResidenceFemale": "202962",
+    "rentResidenceMale": "8825",
+    "rentResidenceFemale": "10178",
+    "outsideResidenceMale": "134205",
+    "outsideResidenceFemale": "118816",
+    "residencePercent": "25832.5500"
+  },
+  "dbNumericTotals": {
+    "numberOfApplicants": "899488",
+    "ownersResidenceMale": "344936",
+    "ownersResidenceFemale": "405924",
+    "rentResidenceMale": "17650",
+    "rentResidenceFemale": "20356",
+    "outsideResidenceMale": "268410",
+    "outsideResidenceFemale": "237632",
+    "residencePercent": "51665.1000"
+  },
+  "countyGradeBuckets": 43,
+  "subtotalChecks": 987,
+  "formulaExceptions": [],
+  "referenceMode": "simulated",
+  "formalReferences": "NOT_RUN",
+  "database": "IPWEB_ACCOMMODATION_ROLES_20261002",
+  "workdir": "/tmp/student-accommodation-role-20261002",
+  "afterSnapshots": {
+    "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+    "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+    "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+  },
+  "negativeCases": [
+    {
+      "case": "actualBulkFailure",
+      "error": null,
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "missingSchool",
+      "error": "UniversityKeyNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "missingMaster",
+      "error": "ReportMasterLookupNotFound",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "unavailableCounty",
+      "error": "ReferenceLookupUnavailable",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "actualLateSequenceOverflow",
+      "error": "UnexpectedImportError",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "c637157e7e695ebafdf361b77d3e15596cedbe95d6a38f8cdaf2eded1f3e3d32"
+      },
+      "temporarySequenceFixture": 2147483647
+    },
+    {
+      "case": "invalidYear",
+      "error": "InvalidYear",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "mixedProfile",
+      "error": "MixedPeriod",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    },
+    {
+      "case": "lateShapeCapacity",
+      "error": "InvalidPercent",
+      "result": "PASS",
+      "beforeAfterHashes": {
+        "db": "67fba6a3bcf9c1e62aad63474f59ed0fe1969830dbc8c365752a986fe43fa86e",
+        "schema": "9d8bc54784b881ddda0351dae0d49dccaa8cb0b7791dc5a99971124f2906af5f",
+        "sequence": "b27d8c7091bf2ae7c5550baae2abd00ed9aa51b8b7f51c0032bfae8887e513c5"
+      }
+    }
+  ],
+  "reference": {
+    "schools": 150,
+    "masters": 1,
+    "city": 22,
+    "fullCombobox": 27,
+    "fullSchoolRestoredSha256": "e4a1ca9c10e701a4a819ebdc8e95340589a01062c8f5b8af68efb8f6ecd45626",
+    "fullMasterRestoredSha256": "db637308cbd71d7eb81f262e2ca7b3ba978115cf3a4f47e5db3fd24cf8d85e8d",
+    "fullComboRestoredSha256": "1a120efe7573d31fe02d3c4ae02f810fe7445663b9266279f7f6f21ca57c2aec",
+    "tier": "source-derived schools and authorized simulated CITY plus master fixture",
+    "formal": "NOT_RUN"
+  },
+  "sequenceReadiness": "NOW_VALUE>MAX(target RPT_SEQ); wide minus one then checked; legalkey1..2147483648; no runtime MAX repair"
+}

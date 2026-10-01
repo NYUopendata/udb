@@ -1,0 +1,650 @@
+{
+  "columns": 21,
+  "exceptions": [],
+  "actualDbSchema": [
+    {
+      "name": "RPT_SEQ",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "ACCOMMODATION_KEY",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "ACCOMMODATION_SERIAL_KEY",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "COUNTY_ID",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": true,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "NUMBER_OF_APPLICANTS",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "OWNERS_RESIDENCE_MALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "OWNERS_RESIDENCE_FEMALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "RENT_RESIDENCE_MALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "RENT_RESIDENCE_FEMALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "RESIDENCE_PERCENT",
+      "sql_type": "decimal",
+      "max_length": 9,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 4
+    },
+    {
+      "name": "HAVE_DATA",
+      "sql_type": "varchar",
+      "max_length": 1,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "ACTIVE",
+      "sql_type": "varchar",
+      "max_length": 1,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "TRX_DATE",
+      "sql_type": "varchar",
+      "max_length": 19,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": false,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": false,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "GRADE",
+      "sql_type": "varchar",
+      "max_length": 12,
+      "is_nullable": true,
+      "precision": 0,
+      "scale": 0
+    },
+    {
+      "name": "OUTSIDE_RESIDENCE_MALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": true,
+      "precision": 10,
+      "scale": 0
+    },
+    {
+      "name": "OUTSIDE_RESIDENCE_FEMALE",
+      "sql_type": "int",
+      "max_length": 4,
+      "is_nullable": true,
+      "precision": 10,
+      "scale": 0
+    }
+  ],
+  "beforeProbe": {
+    "columns": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "ACCOMMODATION_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "ACCOMMODATION_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "COUNTY_ID",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 12
+      },
+      {
+        "name": "NUMBER_OF_APPLICANTS",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "OWNERS_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "OWNERS_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RENT_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RENT_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RESIDENCE_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 19
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 12
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": true,
+        "maxLength": -1
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": true,
+        "maxLength": -1
+      }
+    ],
+    "model": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "ACCOMMODATION_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ACCOMMODATION_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "COUNTY_ID",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "NUMBER_OF_APPLICANTS",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "OWNERS_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "OWNERS_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RENT_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RENT_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RESIDENCE_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": true
+      }
+    ]
+  },
+  "afterProbe": {
+    "columns": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "ACCOMMODATION_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "ACCOMMODATION_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "COUNTY_ID",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 12
+      },
+      {
+        "name": "NUMBER_OF_APPLICANTS",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "OWNERS_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "OWNERS_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RENT_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RENT_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "RESIDENCE_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 1
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 19
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false,
+        "maxLength": 12
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false,
+        "maxLength": -1
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true,
+        "maxLength": 12
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": true,
+        "maxLength": -1
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": true,
+        "maxLength": -1
+      }
+    ],
+    "model": [
+      {
+        "name": "RPT_SEQ",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "ACCOMMODATION_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ACCOMMODATION_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "DATA_SOURCE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "RPT_MST_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "UNIVERSITY_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "COUNTY_ID",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "NUMBER_OF_APPLICANTS",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "OWNERS_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "OWNERS_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RENT_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RENT_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "RESIDENCE_PERCENT",
+        "clrType": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "HAVE_DATA",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "ACTIVE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_DATE",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_KEY",
+        "clrType": "String",
+        "nullable": false
+      },
+      {
+        "name": "TRX_USER_SERIAL_KEY",
+        "clrType": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "GRADE",
+        "clrType": "String",
+        "nullable": true
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_MALE",
+        "clrType": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "OUTSIDE_RESIDENCE_FEMALE",
+        "clrType": "Int32",
+        "nullable": true
+      }
+    ]
+  },
+  "beforeProbeSha256": "277d1ae4f5d36e1959b6138b7dc8638260f1016863037bfef7f1ac50f988332a",
+  "afterProbeSha256": "277d1ae4f5d36e1959b6138b7dc8638260f1016863037bfef7f1ac50f988332a"
+}

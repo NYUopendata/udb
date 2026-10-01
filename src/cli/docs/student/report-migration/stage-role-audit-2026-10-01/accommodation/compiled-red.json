@@ -1,0 +1,190 @@
+{
+  "cases": 36,
+  "assertionRed": 27,
+  "controls": 9,
+  "compile": "PASS",
+  "trx": "/tmp/student-accommodation-role-20261002/red-results/accommodation-formal-red.trx",
+  "trxSha256": "02760d38ba608c6cd4832dbfb5738d6dd6994b55590e8a957d00efbfcb94008f",
+  "results": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Cross_profile_period_prescan_has_original_exact_year_policy(year: \"113\", semester: \"1\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Profile_metadata_format_failure_has_priority_over_year_business_error(grade: \"N\", semester: \"3\", code: \"InvalidSemester\")",
+      "outcome": "Failed",
+      "error": "Assert.Single() Failure: The collection contained 2 items"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_allocated_global_key_minus_one_remains(key: 101, sequence: 100)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Missing_cell_stops_structural_stage_without_combining_period_errors",
+      "outcome": "Failed",
+      "error": "Assert.Single() Failure: The collection contained 2 items"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_decimal_parse_outside_rounded_target_capacity_is_structured_in_Shape(raw: \"1000000\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Same_campus_profiles_keep_order_and_unknown_county_empty",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Rules_keep_source_percent_while_Shape_owns_target_quantization(raw: \"-1.23445\", rounded: \"-1.2345\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Late_DataTable_length_failure_materializes_before_first_Bulk",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Profile_metadata_format_failure_has_priority_over_year_business_error(grade: \"2\", semester: \"1\", code: \"InvalidGrade\")",
+      "outcome": "Failed",
+      "error": "Assert.Single() Failure: The collection contained 2 items"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_invalid_decimal_input_falls_back_to_zero_before_Shape(raw: \"79228162514264337593543950336\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_decimal_parse_outside_rounded_target_capacity_is_structured_in_Shape(raw: \"-999999.99995\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_invalid_decimal_input_falls_back_to_zero_before_Shape(raw: \"1e3\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_decimal_parse_outside_rounded_target_capacity_is_structured_in_Shape(raw: \"999999.99995\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Cross_profile_period_prescan_has_original_exact_year_policy(year: \"0114\", semester: \"1\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_CurrentCulture_parse_remains(culture: \"en-US\", raw: \"1.23445\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Legal_signed_and_over_100_percent_keeps_original_scale(raw: \"-999999.99994\", expected: \"-999999.9999\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_allocated_global_key_minus_one_remains(key: 1, sequence: 0)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Year_business_validation_belongs_to_Rules_before_queries(year: \"bad\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_allocated_global_key_minus_one_remains(key: 2147483648, sequence: 2147483647)",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Cross_profile_period_prescan_has_original_exact_year_policy(year: \"114\", semester: \"2\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_invalid_decimal_input_falls_back_to_zero_before_Shape(raw: \"invalid\")",
+      "outcome": "Passed",
+      "error": ""
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Year_business_validation_belongs_to_Rules_before_queries(year: \"-1\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Complete_period_issue_aggregation_precedes_all_lookups",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Rules_keep_source_percent_while_Shape_owns_target_quantization(raw: \"1.23445\", rounded: \"1.2345\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Prepare_only_projects_already_typed_target_percent",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_decimal_parse_outside_rounded_target_capacity_is_structured_in_Shape(raw: \"-1000000\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Legal_signed_and_over_100_percent_keeps_original_scale(raw: \"999999.99994\", expected: \"999999.9999\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Valid_decimal_parse_outside_rounded_target_capacity_is_structured_in_Shape(raw: \"79228162514264337593543950335\")",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Year_business_validation_belongs_to_Rules_before_queries(year: \"0\")",
+      "outcome": "Failed",
+      "error": "Assert.Null() Failure: Value is not null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_CurrentCulture_parse_remains(culture: \"fr-FR\", raw: \"1,23445\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Late_sequence_overflow_materializes_before_first_Bulk",
+      "outcome": "Failed",
+      "error": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Legal_signed_and_over_100_percent_keeps_original_scale(raw: \"120.12345\", expected: \"120.1235\")",
+      "outcome": "Failed",
+      "error": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatAccommodationStatusRoleTests.Original_invalid_decimal_input_falls_back_to_zero_before_Shape(raw: \"66.7%\")",
+      "outcome": "Passed",
+      "error": ""
+    }
+  ]
+}

@@ -47,6 +47,25 @@ public sealed class StatAccommodationStatusImporterTests
         }
         finally { Delete(all); Delete(freshmen); }
     }
+    [Fact]
+    public void Late_percent_capacity_failure_stops_before_Prepare_and_Commit()
+    {
+        var all = Make("校8 ", "臺北市");
+        var freshmen = TestWorkbookFactory.CreateWorkbook([Headers, ["114", "0001", "新北市", "20", "3", "4", "5", "6", "7", "8", "999999.99995"]], "校9", "住宿.xlsx");
+        try
+        {
+            var persistence = new RecordingPersistence();
+            var importer = new StatAccommodationStatusImporter(new OpenXmlWorksheetReader(), new University(), new References(), persistence);
+            var result = importer.Import(new([new(all, "校8", "N"), new(freshmen, "校9", "1")]));
+            Assert.False(result.Success);
+            var issue = Assert.Single(result.Issues);
+            Assert.Equal(("InvalidPercent", 2, "ResidencePercent"), (issue.Code, issue.SourceRowNumber, issue.Field));
+            Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules"], result.StageTraces.Select(t => t.Stage));
+            Assert.Equal(0, persistence.Calls);
+            Assert.Null(persistence.Plan);
+        }
+        finally { Delete(all); Delete(freshmen); }
+    }
     private static string Make(string sheet, string county)
         => TestWorkbookFactory.CreateWorkbook([Headers, ["114", "0001", county, "20", "3", "4", "5", "6", "7", "8", "66.7"]], sheet, "住宿.xlsx");
     private static void Delete(string file) => Directory.Delete(Path.GetDirectoryName(file)!, true);

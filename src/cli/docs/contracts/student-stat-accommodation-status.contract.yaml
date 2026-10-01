@@ -3,7 +3,7 @@ id: student.stat_accommodation_status.import
 kind: cli_import_contract
 display_key: student_stat_accommodation_status_import
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   created_date: "2026-10-01"
   status: acceptance-complete-reference-simulated
   reviewers: [closeout_review_contract_qa_2026_10_01, closeout_review_final_pass_2026_10_01]
@@ -23,9 +23,9 @@ pipeline:
   stages: [ReadSource, Validate, ApplyBusinessRules, ShapeTarget, PrepareWrite, Commit, ProjectResult]
   responsibility:
     ReadSource: normalized_source_files_and_explicit_profile_metadata_to_readonly_source_batches
-    Validate: headers_nonempty_sources_single_year_semester_allowed_grade_profiles
-    ApplyBusinessRules: one_ruled_row_per_source_parse_numbers_lookup_keys_no_target_construction
-    ShapeTarget: one_target_row_per_ruled_row_flatten_typed_values_no_university_deduplication
+    Validate: headers_nonempty_sources_required_cell_positions_and_allowed_profile_metadata
+    ApplyBusinessRules: original_year_and_cross_profile_period_prescan_before_queries_one_ruled_row_per_source_parse_numbers_lookup_keys_no_target_construction
+    ShapeTarget: one_target_row_per_ruled_row_flatten_typed_values_percent_round4_capacity_no_university_deduplication
     PrepareWrite: one_combined_plan_in_input_profile_and_source_order_audit_defaults
     Commit: one_persistence_call_one_transaction_for_all_selected_profiles
   extension: existing_seed_generics_and_readonly_batch_types_no_alternate_executor
@@ -99,3 +99,20 @@ quality:
   reference_validation_mode: simulated
   real_reference_acceptance: NOT_RUN
   replacement_policy: rebuild_isolated_db_with_real_SQL_replay_same_sources_verify_every_column_numeric_total_and_actual_lookup_snapshot
+
+role_amendment:
+  date: "2026-10-02"
+  validate: unique_required_headers_nonempty_sources_required_cell_positions_profile_grade_N_1_and_semester_1_2_metadata_enum
+  business_period: Apply_first_private_prescan_positive_year_raw_year_cross_profile_period_before_any_lookup
+  aggregation: original_period_issue_order_code_row_field_for_structural_clean_input
+  mixed_error_priority: structural_and_profile_metadata_errors_stop_at_Validate_period_issues_not_combined_across_stages
+  percent_rules: original_CurrentCulture_NumberStyles_TryParse_fallback_zero_preserve_parsed_source_value
+  percent_shape: target_decimal10_4_round4_away_from_zero_then_signed_capacity_check
+  percent_bounds: "-999999.9999..999999.9999 after rounding; no 0..100 cap"
+  percent_error: InvalidPercent_with_original_source_row_and_ResidencePercent_field_before_Prepare
+  prepare: technical_only_projection_no_rounding
+  sequence: allocated_hex_Int64_minus_one_checked_Int32_nonnegative_all_DataTable_before_Bulk
+  sequence_readiness: "NOW_VALUE > MAX(target RPT_SEQ); no MAX repair"
+  legal_allocated_keys: "1..2147483648 -> RPT_SEQ0..2147483647"
+  preserves: [one_combined_plan_for_selected_profiles, source_order_and_grade, campus_county_duplicates, query_SQL_predicates_no_order_no_extra_active, missing_county_empty, negative_numeric, per_cell_fallback_zero, no_NFKC]
+  references: authorized_simulated_CITY_only_formal_NOT_RUN

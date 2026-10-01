@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.98.0
+- Version: 1.99.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.99.0 / 2026-10-02: Accommodation0.3.0 amends period role, Shape-owned target percent quantization/capacity and checked allocated sequence before implementation.
   - 1.98.0 / 2026-10-02: Assistance0.2.0 moves business period validation to Rules and adds checked allocated-key bounds before implementation.
   - 1.97.0 / 2026-10-02: Registration three-slice role, readonly period queries, numeric/text capacity and repeat-import sequence amendment before implementation.
   - 1.96.0 / 2026-10-02: Four existing SIRD contracts amend role/query boundaries, checked offsets and exact COUNT schema; only study department target text uses pinned NFKC.
@@ -1233,3 +1234,7 @@ Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape
 ## 2026-10-02 student.sird_assistances_for_student.import 0.2.0
 
 角色修訂先於red/fill：Validate結構、Apply原期間業務檢查；既有私有parser／readonly query／Shape／Prepare及numeric保持，Commit wide subtraction checked bound。正式references與HEDB仍待補。
+
+## 2026-10-02 student.stat_accommodation_status.import 0.3.0
+
+Validate結構/metadata枚舉、Rules原period業務、Shape目標decimal10,4round/capacity、Preparetechnical，adapterwidechecked序號。保campus/grade/order/numeric/query與simulatedCITY限制；先contract/QA才red/fill。

@@ -1,0 +1,15 @@
+# STAT Accommodation：獨立 design／QA＋before oracle review
+
+2026-10-02。**Design／QA PASS；允許正式可編譯 assertion red，再填充批准範圍。** 未改runtime或DB，尚未簽architecture／after／finalacceptance。
+
+- 原泛型Seed七角色足以承接：Validate維持header/requiredpositions、nonempty sources與SourceFile GradeN/1／Semester1/2格式enum；Yearpositive及跨profile rawyear＋semester period全批預掃移Rules第一private方法、任何lookup前完成。structural/profile錯優先、僅structural-clean保留原period issue順序/code/row/field的相容性差異已明載並有草稿control，不新增跨stageaggregateengine。
+- Rules原CurrentCulture／NumberStyles parenthesis/thousands/decimalpoint/leadingSign TryParse、單欄fallback0與negative保持。Ruled parsedpercent留來源值；Shape round4 AwayFromZero後驗signed DECIMAL(10,4) ±999999.9999容量、InvalidPercent sourceRow／ResidencePercent欄；Prepare只投影typedtarget，沒有0..100cap或重算ratio。原source小計／ratio只驗證，不作runtimevalidator。
+- Shape1source→1target與N/1profileorder／countycampusduplicate保留，不dedup／NFKC；unknownCounty原空值、原master/county TOP1 SQL predicate/noORDER/noCountyACTIVE維持。Existing readonly DTO/query/privateparser原已符合，沒有新publichelper／queryengine／Seedcore演化必要。
+- Adapter原transaction allocator先Int64hex減1再checkedInt32／nonnegative，完整DataTable首次Bulk前materialize；legalkeys1..2147483648、key0／FFFFFFFF／overflow／latefailure與NOW_VALUE>MAX／noMAXrepair方向正確。
+- 36草稿cases依實際stage／adapter observable assertion，不靠未實作型別compilefail；含structural/profilemixedpriority、rawyear0114mixed、period全集零兩lookup、Rules不round／Shape負中點／Prepare不round、signedcarry/maxDecimal target拒絕、en-US/fr-FR、invalid原fallback0、duplicates/unknowncounty、key上下界與lateoverflow/lengthfailure。建議填充後integration補lateShapecapacity failure零Prepare／Commit控制，再進fullgreen。
+
+獨立before oracle exit0：校8/9原166＋163＝329×17lexical無transforms、wholeJSON329、DB兩輪658全部21欄／canonicalDDL-model-DataTable-probe／SEQ658，987subtotal checks／329ratio0exceptions。固定repositorysourcepins不可self-rehash改契約；persistenceprovider/counts/sideeffects/absoluteartifactPath、allDBcolumnset/values/order一起核，不用sum代全欄。5Python工具反例獨立PASS。CITY22authorizedsim／150school／master114/1fixture明載，不提升formalreference。
+
+**工具後續gate待釐清P2：** `legacy_decimal`目前Python任意precision不等同.NET Decimal.TryParse的96-bit/scale28高精度rounding；copy_abs/copy_negate只避免Pythoncontext改max值。若以更高精度decimalparse量化補oracle，`legacy_int`不能沿用已rounddecimal判whole（Int32.TryParse對fraction尾非0直接0）。現有pinnedsource普通tokens、逐格／全欄before證據不受影響；工具須明載fixedsource文化tokenprofile限制，或actual.NETprobe＋独立precisionparser／反例封住generalgrammar shortcut，再簽architecture/toolgate。原CurrentCulture runtime政策不因此改Invariant。
+
+Formal CITY/reference NOT_RUN、原simulatedfixture精確核對；HEDB不屬本STATsource完整聲稱。填充後freshRoslyn actualcall／角色職責＋獨立architecturegate→fullgreen→same-source雙profilewholeplan/allfields/schema/tworun／actualrollback/reference完整restore→stagedfinalreview仍必須依序完成。

@@ -11,7 +11,7 @@ public sealed class SqlStatAccommodationStatusPersistence(IAccountingDbContextFa
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", plan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
         var rows = plan.Rows.Select((row, index) => new StatAccommodationStatusDataModel(
-            RPT_SEQ: Convert.ToInt32(keys[index], 16) - 1,
+            RPT_SEQ: ReportSequence(keys[index]),
             ACCOMMODATION_KEY: keys[index],
             ACCOMMODATION_SERIAL_KEY: row.SerialKey,
             DATA_SOURCE: row.DataSource,
@@ -36,4 +36,11 @@ public sealed class SqlStatAccommodationStatusPersistence(IAccountingDbContextFa
         context.Commit();
         return new("mssql", plan.Rows.Count, plan.Rows.Count, true);
     }
+    private static int ReportSequence(string key)
+    {
+        var sequence = checked((int)(Convert.ToInt64(key, 16) - 1));
+        if (sequence < 0) throw new InvalidOperationException("Allocated key must produce a nonnegative report sequence.");
+        return sequence;
+    }
+
 }

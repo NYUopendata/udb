@@ -82,7 +82,10 @@ public sealed class StatAccommodationStatusTests
             "missingHeader" => [source with { Source = source.Source with { Headers = Headers[1..] } }],
             _ => [source with { Source = source.Source with { Headers = [.. Headers, Headers[0]] } }],
         };
-        Assert.Throws<AccountingImportException>(() => new StatAccommodationStatusValidateStage().Execute(sources));
+        if (scenario == "mixedYear")
+            Assert.Throws<AccountingImportException>(() => Rules(sources));
+        else
+            Assert.Throws<AccountingImportException>(() => new StatAccommodationStatusValidateStage().Execute(sources));
     }
     /// <summary>測試目標：報表主檔不可缺，SQL例外需明確來源歸屬。</summary>
     [Theory]
