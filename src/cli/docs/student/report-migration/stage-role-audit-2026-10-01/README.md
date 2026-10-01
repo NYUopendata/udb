@@ -1,0 +1,27 @@
+# 學生七階段職責審查與修正
+
+範圍：26條學生pipeline／182接線；會計11條僅control；四OUT_OF_SCOPE與兩superseded不新增入口。使用現有Seed泛型／介面，逐角色實際call／construction審查。
+
+## 第一批 EF01：Effect宣告
+
+20條Apply具readonly query能力卻標Pure。contract／QA先review、具名26cases先20red6controls，再唯一attribute修正；freshRoslyn semantic0errors、26/182不變、全部querycalls與constructors不變、query-in-Pure20→0。全20檔還原該attribute後exact full-source identity，CLI／Domain及freshcallgraph沒有metadata reader。metadata-only豁免review見design review附錄；既有JSON/DB只歷史保留，本批不宣稱重播。
+
+## 尚未關閉
+
+SH01/SH02：16wrapper是候選，不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+
+```mermaid
+flowchart LR
+ R[ReadSource Effect] --> V[Validate Pure] --> A[Apply Effect：parse／lookup／business]
+ A --> S[Shape Pure：target粒度／展列／衍生集合]
+ S --> P[Prepare Pure：keys／audit／singleplan] --> C[Commit Effect：persistence port] --> O[Project Pure]
+ A -.-> X[已修正20處 Pure 宣告]
+ A -.-> Y[待逐family：過早target展列]
+ P -.-> Z[待逐family：衍生summary]
+ classDef fixed fill:#d1fae5,stroke:#059669
+ classDef pending fill:#fee2e2,stroke:#dc2626
+ class X fixed
+ class Y,Z pending
+```
+
+Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identity.json、effect-scan-comparison.json。scan腳本collect-role-facts.py輸出事實，不裁定business semantics；deferred／interface路徑需code／compiledtests補證。

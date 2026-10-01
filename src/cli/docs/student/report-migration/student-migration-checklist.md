@@ -1,7 +1,7 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.25.0
+- Version: 1.26.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -43,6 +43,10 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added implemented first STAT slice packet link and status for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
   - 0.1.0 / 2026-05-21: Inventoried student ImportExcel entry points, 156/OpenInfo source candidates, and ERD `CREATE TABLE` DDL paths.
+
+## 2026-10-01 既有學生 stage 職責重審（進行中）
+
+使用者授權第3項及剩餘全部學生報表審查修正。已掃26 pipelines／182 bindings；EF01首批20 query stage Pure→Effect，query／construct／型別接線不變。contract/QA先PASS、20validred6controls、fullsource只attribute差異、freshsemantic0errors且queryInPure=0。SH01／SH02／HP01仍open，16wrapper須逐family審／修，不能宣稱全role完成；既有CLI_DONE只表示原遷移及驗收狀態。正式reference/HEDB來源deferred保持。見[審查板](stage-role-audit-2026-10-01/)。
 
 ## 2026-10-01 STUDB在學生完整驗收
 

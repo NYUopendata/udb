@@ -131,3 +131,7 @@ Acceptance DB 需要同時保留：
 - missing required header 會在 `Validate` 階段 fail-stop
 - invalid lookup mode 與 dry-run target conflict 會回 structured failure
 - JSON persistence 與 MSSQL persistence 都能正確寫入 target table，且 `SEQ_RPT` / `RPT_SEQ` 行為正確
+
+## 2026-10-01 Stage effect amendment 0.2.1
+
+ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。

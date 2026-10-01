@@ -72,7 +72,7 @@ public sealed class StatDropOutStudentStatisticsValidateStage(
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class StatDropOutStudentStatisticsApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     IStatDropOutStudentStatisticsPeriodKeyResolver periodKeyResolver,

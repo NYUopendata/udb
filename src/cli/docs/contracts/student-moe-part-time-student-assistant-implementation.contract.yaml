@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_moe_part_time_student_assistant_implementation_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.0.0"
+  version: "1.0.1"
   status: implemented
   reviewers:
     - rubber-duck/student18-duck
@@ -278,3 +278,9 @@ quality:
     - dry_run_target_conflict_returns_structured_failure
     - json_persistence_artifact_schema_matches_contract
     - mssql_persistence_offsets_rpt_seq_for_sequential_dual_source_acceptance
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

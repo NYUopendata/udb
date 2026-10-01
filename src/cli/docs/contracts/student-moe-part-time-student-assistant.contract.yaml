@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_moe_part_time_student_assistant_import
 metadata:
   created_date: "2026-05-26"
-  version: "1.0.0"
+  version: "1.0.1"
   status: implemented
   reviewers:
     - rubber-duck/student-17-plan-review
@@ -266,3 +266,9 @@ quality:
     - json_persistence_writes_artifact_without_database_side_effects
     - sql_persistence_allocates_student_assistant_keys_bulk_inserts_and_commits
     - data_table_columns_match_erd_order_type_length_nullability
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

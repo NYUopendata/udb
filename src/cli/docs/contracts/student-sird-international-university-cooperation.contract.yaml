@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_sird_international_university_cooperation_import
 metadata:
   created_date: "2026-05-28"
-  version: "0.1.0"
+  version: "0.1.1"
   status: acceptance-complete
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_international_university_cooperationimport
@@ -290,3 +290,9 @@ quality:
     - shared_bootstrap_acceptance_db
     - sequential_mssql_import
     - grouped_counts_and_rpt_seq_verification
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

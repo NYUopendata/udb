@@ -122,3 +122,7 @@ shared baseline 裡的 `SYS_B_PERIOD`、`SYS_RPT_MST`、`SYS_SEQ` 不是這張 s
 - missing required header 會在 `Validate` 階段 fail-stop
 - invalid lookup mode 與 dry-run target conflict 會回 structured failure
 - JSON persistence 與 MSSQL persistence 都能正確寫入 `SIRD_COLLEGE_GRAND_PEOPLE_STATISTICS_AND_DEGREE_INFO`
+
+## 2026-10-01 Stage effect amendment 1.0.1
+
+ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。

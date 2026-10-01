@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_sird_delay_graduation_statistics_import
 metadata:
   created_date: "2026-05-30"
-  version: "0.2.0"
+  version: "0.2.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_delay_graduation_statisticsimport
@@ -258,3 +258,9 @@ quality:
   functional_tests_importer: 3
   python_normalization_tests: 2
   acceptance_status: passed
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

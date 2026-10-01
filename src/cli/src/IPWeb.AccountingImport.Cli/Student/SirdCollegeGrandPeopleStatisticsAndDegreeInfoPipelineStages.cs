@@ -74,7 +74,7 @@ public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoValidateStage(
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class SirdCollegeGrandPeopleStatisticsAndDegreeInfoApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     ISirdCollegeGrandPeopleStatisticsAndDegreeInfoEduSystemResolver eduSystemResolver,

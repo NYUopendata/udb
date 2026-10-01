@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantAvgSalaryPipelineStages.cs",
+      "before": "dbdd2df22c2855cdb01b121366f101cf7ae6620c275e1c0b39eced63adc2248f",
+      "after": "bd09c8ee43dcafa6356b04aebbd738bd758ad9f06a74518f6a0f06d48475b0c6",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantImplementationPipelineStages.cs",
+      "before": "d6ab210eeb1db335934a6615d2d50491fe8e62837c34b99cc10189542b9236d7",
+      "after": "ce53505510faa1d8c6adfcd26be872a001dad54b470904a4c9f80506c7ce466f",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/MoePartTimeStudentAssistantPipelineStages.cs",
+      "before": "7f1d08ab2fe69c17091a39e79748ebc4f2d02a0380b536943557bd891e9b9146",
+      "after": "9450d0a3e6a8d7a60228722a627b1219ad6adc7bde56c46d8e161388863c1288",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdCollegeGrandPeopleStatisticsAndDegreeInfoPipelineStages.cs",
+      "before": "068b7c1221655eb4761e6d6ff4ebb0394b14c80042f6475634394dce036a9821",
+      "after": "5fc9542d479b25ca9d9bd7642bdeb43597dcf5f37865c8a9f178a39effbac9af",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdContinuingEducationAndExchangeStudentsStatisticsPipelineStages.cs",
+      "before": "2a622d2f3b96f8e32d87bf009f5cc43d438d18ad148c2375738af180d28300c7",
+      "after": "04cf4da47452aa8cfbdba8427ff539debcedd12767fd34f4247cb64c06daf8df",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdDelayGraduationStatisticsPipelineStages.cs",
+      "before": "75d051f5fdfaffbc5b931c1b1fed171392afcc067cb1fe04f59eae477046bd40",
+      "after": "6465e7a40b6a6ab203ecaa9e0e77291ec568c8fa6dd3b7650a931a18fd33bf85",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+      "before": "bc908745c21ba4e1a6e4bb4d094063d8f0063df60b8a51c736c6d53a7235cb28",
+      "after": "37e5efcd08b2ee6d529df6945aa258889f5a5c2f054c6003bcd2ba32b916c092",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdInternationalUniversityCooperationPipelineStages.cs",
+      "before": "9ad7040fbea1f1fd06aa5ea115191077345d679853d758db078f53806f4126fb",
+      "after": "66d96a4f8255a5783b470250f16606739391aa113aed56c829d804b08e019fb7",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdJointDualDegreeStudentsStatisticsPipelineStages.cs",
+      "before": "117bd3dc8560aa7f0cae7fb32955fe2ec60578993ea8becba7442b506b8ed8b9",
+      "after": "25e9c1d654ad052102a85382cf04c132a82b774295d1ebb26fc4b53fd3847343",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdParticipationStatisticsPipelineStages.cs",
+      "before": "6fbdfff97455959a7590911289dd1f78eab1444b4b03d88bb96420e3d7d9add4",
+      "after": "e9d3ecba5c4cd3000a7601e8f035eca98715ee23a1f8d2aea1b56c91218affd3",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdStudySituationStatisticsPipelineStages.cs",
+      "before": "102532b9b0b52c73604635c7e04cd244295e2047c215e435953c864f717b223f",
+      "after": "8a1c2e85e552e8938136418d04cf29e9130f002ceddd34a5f47de1f9c403343c",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+      "before": "6f5f73de848dd2675eb4d115218aa8eb9718c17406ad520751cb43098997ecfc",
+      "after": "dfe28eedfebd153800bda169cb28dd2b6ad0a06773f66d23dfd9320a1a416085",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDropOutStudentStatisticsPipelineStages.cs",
+      "before": "a79308ca1fdfc2b85733f3fa21e3cf59c7db259dd25b1bb19260c4648e60ea2a",
+      "after": "f5a6915874dbb6b009377667091dd5923654e394da2cad578ded9b29b823da62",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentRetentionRateStatisticsPipelineStages.cs",
+      "before": "4fca38b164bae8baf4c8f1f8be731422d7196787f3491b5fabb2003821580c5c",
+      "after": "a6749408e919d2191abe7e16031249cf1348901dad4e8ff4500f6aca1aee0ceb",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatStudentStatisticsPipelineStages.cs",
+      "before": "d217c5984aa319417c979017a76632300d76a8f3986df0de5577569e5f7bc375",
+      "after": "48365db25f59a532cfd66a4b7ced7ed858a91cf598868b37be75f5084217c544",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSuspendStudentStatisticsPipelineStages.cs",
+      "before": "c80ec073489c9a17396f7fcf01b368c25baf934dc85c1c1f8d847b3e9b59cdbb",
+      "after": "f9bbca09928583c8f9a7541db736436cad1e9fe6832b1e223b0739eb9f8ee746",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+      "before": "5d5a6c357a41ace043dbd5f415fb157085b72a360adc66470a80a75dd3486a1a",
+      "after": "57c1b796f08a66660ee04b5f5696a15b2e4e744d95e04000b693f06e39acc4c5",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+      "before": "829a106593c33d8cddaef17f949b79ad08b6729dcbd1ae8c4da2d72f6eb78230",
+      "after": "90bcf40c46849c10159156ea1d66fdca32b2cef2692690126f568ab2ac558421",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipInstitutionPipelineStages.cs",
+      "before": "bda29caf0a4fb9f5e8f29880ba95f9ee8390744c827a12d1838fb07764043878",
+      "after": "ab82def913614bda2d4e191352ad062e0031dd6defd6166dd3aedfd94ff69b9c",
+      "onlyApprovedAttributeDiff": true
+    },
+    {
+      "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StudentInternshipSituationPipelineStages.cs",
+      "before": "e4bdf236a242a94f9659fbf71f454628d4abe89b0ca4f6a569127d74d644fddb",
+      "after": "4a4007b9dc66767e026874919b83cf2a16c5ee0d7d5d2b9a8a794221b3b56045",
+      "onlyApprovedAttributeDiff": true
+    }
+  ],
+  "count": 20,
+  "noOtherRuntimeDiff": true
+}

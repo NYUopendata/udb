@@ -1,0 +1,5 @@
+# 學生報表逐角色審查
+
+26條學生pipeline、182bindings。20條querystage誤標Pure先修正效果宣告；16個wrapperShape必須逐一審語意，不能全部自動判漂移。四SIRD已在Shape正確展列，僅需Effect修正。六近期slice重審保持。sourceDTO、businessDTO、targetRow、WritePlan/dataModel分離；businessnumeric/lookup與targetrowgrain由相應stage負責。
+
+既有genericstage與介面可承接，不加helper／engine；static/public只線索，檢查可繞路入口及必要性。必要設計變更先review；無資料變更的效果批次，以全部stage methodbody identity、freshgraph與完整green證明，既有MSSQL驗收維持历史證據。後續targetshape批次需要source/JSON與受影響DB重驗，不能只改Effect後稱全完成。

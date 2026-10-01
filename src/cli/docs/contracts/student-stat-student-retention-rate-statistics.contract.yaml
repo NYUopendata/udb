@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_stat_student_retention_rate_statistics_import
 metadata:
   created_date: "2026-06-05"
-  version: "0.2.0"
+  version: "0.2.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstat_student_retention_rate_statisticsimport
@@ -298,3 +298,9 @@ quality:
     real_workbook_normalization: passed
     real_workbook_json_replay: passed
     shared_bootstrap_mssql_replay: passed
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

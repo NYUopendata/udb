@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_student_internship_institution_import
 metadata:
   created_date: "2026-05-26"
-  version: "1.1.0"
+  version: "1.1.1"
   status: implemented
   reviewers:
     - rubber-duck/student-21-plan-review
@@ -435,3 +435,9 @@ quality:
     - sql_persistence_commits_institution_and_equity_tables
     - sql_persistence_does_not_commit_when_detail_bulk_insert_fails
     - sql_persistence_offsets_rpt_seq_from_existing_rows
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

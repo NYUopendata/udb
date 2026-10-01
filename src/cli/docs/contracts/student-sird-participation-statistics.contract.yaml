@@ -4,7 +4,7 @@ kind: cli_import_contract
 display_key: student_sird_participation_statistics_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.0.0"
+  version: "1.0.1"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_participation_statisticsimport
@@ -441,3 +441,9 @@ quality:
     - json_persistence_writes_artifact_without_database_side_effects
     - sql_persistence_commits_participation_rows
     - sql_persistence_offsets_rpt_seq_from_existing_rows
+
+architecture_conformance:
+  contract_ref: student.stage_role_conformance
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  effect_correction: ApplyBusinessRules_query_ports_are_Effect
+  value_policy: no_query_predicate_numeric_row_order_or_persistence_change

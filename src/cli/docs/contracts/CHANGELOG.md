@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.87.0
+- Version: 1.88.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1184,3 +1184,7 @@ Change type: initial contract baseline.
 ## 2026-10-01 休退學 artifact identity 修正
 
 0.2.0：JSON輸出標識應各自是studb-suspension-status／studb-dropout-status，不得誤用住宿標識；無輸入／數值／stage／MSSQL變更，補兩項regression與重播。
+
+## student.stage_role_conformance
+
+2026-10-01 0.1.0：26學生七階段逐角色審查；首批20pure-query效果宣告校正，各slicepatch版本/narrative先行，不等同Shape職責已通過。

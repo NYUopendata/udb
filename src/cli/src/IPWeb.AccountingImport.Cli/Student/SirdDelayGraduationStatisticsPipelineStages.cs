@@ -75,7 +75,7 @@ public sealed class SirdDelayGraduationStatisticsValidateStage(
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class SirdDelayGraduationStatisticsApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     ISirdDelayGraduationStatisticsEduSystemResolver eduSystemResolver,

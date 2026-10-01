@@ -108,3 +108,7 @@ Target raw table 是 `SIRD_PARTICIPATION_STATISTICS`。JSON artifact 先保留 d
 - invalid lookup mode 與 dry-run target conflict 會回 structured failure
 - `學生在學情況` canonicalization 與 `校庫/技專` data source inference 受測
 - JSON persistence 與 MSSQL persistence 都能正確寫入 `SIRD_PARTICIPATION_STATISTICS`
+
+## 2026-10-01 Stage effect amendment 1.0.1
+
+ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。

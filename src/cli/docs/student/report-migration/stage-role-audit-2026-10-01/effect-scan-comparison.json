@@ -1,0 +1,11 @@
+{
+  "pipelines": 26,
+  "bindings": 182,
+  "queryCapabilitiesUnchanged": true,
+  "constructorsUnchanged": true,
+  "sevenRoleTypesUnchanged": true,
+  "queryInPureBefore": 20,
+  "queryInPureAfter": 0,
+  "shapeCandidatesOpen": 16,
+  "compilationErrors": 0
+}

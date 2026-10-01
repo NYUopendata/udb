@@ -72,3 +72,7 @@ The expected source-to-target expansion for full workbook acceptance is 9,642 so
 ## Quality Bindings
 
 Minimum tests cover the Python normalization of the raw STAT P3 header block, raw header alias mapping, normalized-workbook reader compatibility, `計=男+女` fail-stop, two-row gender expansion, DataTable/DDL column shape, JSON artifact persistence, and MSSQL persistence key allocation through `SYS_SEQ`.
+
+## 2026-10-01 Stage effect amendment 1.1.1
+
+ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。

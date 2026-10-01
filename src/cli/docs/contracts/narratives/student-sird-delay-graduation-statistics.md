@@ -65,3 +65,7 @@ Real acceptance evidence is:
 - Combined MSSQL rows: `127810`
 - `RPT_SEQ=0..127809`, `SEQ_RPT.NOW_VALUE=127810`
 - DB `(DATA_SOURCE, FACTOR)` grouped `SUM(COUNT)` exactly matches the JSON write plan
+
+## 2026-10-01 Stage effect amendment 0.2.1
+
+ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
