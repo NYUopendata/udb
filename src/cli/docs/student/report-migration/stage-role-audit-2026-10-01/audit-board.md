@@ -1,6 +1,6 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成23，尚待3。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成24，尚待2。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
@@ -25,7 +25,7 @@
 | StatSuspendStudentStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | two-run DB 696184／全欄／secondBulk rollback；commit 097a2ca1a；下一MOE三份 |
 | StatSystemRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
 | StatUniversityRegistrationRateStatistics | PASS | PASS：合法1:1／private parser／QueryDTO／容量及PK／完整驗收finalreview | two-run17742全欄／9negative rollback；commit39b829983；下一助學 |
-| StudbDropout | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| StudbDropout | PASS | PASS：Rules year／Shape真1:1八counts與12字容量／原sharedHEIP／checked序號／全驗收finalreview | 同633源two-run1266全17欄／7actualnegative；commita6377a653；下一在學生統計 |
 | StudbStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudbSuspension | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StudentInternshipInstitution | PASS | PASS：來源具名metrics／Shape flat ParentIndex／private parser／QueryDTO／完整驗收及finalreview | two-run五DB13362／106896／5922／59220／29610；actual第二第三Bulk共同rollback；commitb79782099 |

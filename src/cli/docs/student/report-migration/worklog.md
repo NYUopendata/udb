@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.41.0
+- Version: 1.42.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.42.0 / 2026-10-02: STUDB dropout role closeout; twenty-four reviewed, two pending; implementation a6377a653.
   - 1.41.0 / 2026-10-02: STAT foreign role closeout; twenty-three reviewed, three pending; implementation d4264e80c.
   - 1.40.0 / 2026-10-02: STAT accommodation role closeout; twenty-two reviewed, four pending; implementation 8ca4b59f6.
   - 1.39.0 / 2026-10-02: Assistance role closeout; twenty-one reviewed, five pending; implementation 261525888.
@@ -958,3 +959,9 @@ Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee
 實作commit `d4264e80c3da12b6a23599b9d9974503a5fbaf7b`：contract0.5.0，public businessparser收Apply private、原兩sourcecaller HeaderMapBuilder保internal immutable grammar；六required positions在Validate，Reader原padding保留。Rules只source原grain／signedcounts/rawpercent/rawgrade，Shape15/8/10、optional省列、G/DataType與round2/容量，Prepare技術projection；原readonlymaster query去新增ORDER復原legacyTOP1/noORDER，adapter wide−1checked/noMAXrepair。不擴Seed／ports／DTOcopy／编排入口。64compiled46Assertred18controls→freshRoslyn3compile0err／26/182student／11/77accounting→獨立architecture/toolPASS→CLI1447／Python162／fullbuild0w0e→全45378source/488766wholeJSON/before-after各兩輪977532全25schema/allfields／113COUNT+PERCENT分組／SEQ977532→8actualnegative完整三hash／school150/master1restore/CHECK0→獨立finalPASS。三normalizedsheet的lexical-identicalbundle為明示驗收fixture，原ReadAll承接；production單profilerequest仍独立transaction，沒有捏造三命令atomic。現raw與歷史rawwholeSHA不同但三完整source矩陣直接EXACT，原hash雙版本保留。Oracle限pin來源tokenprofile，formalrefs NOT_RUN/Linuxlegacy沿COE。
 
 [本批證據](stage-role-audit-2026-10-01/foreign/)；本輪23pipeline PASS、3PENDING：STUDB退學／在學生／休學；逐項SOP下一退學。正式CITY／HEIPSQL與助學HEDB來源仍待補，四排除／兩取代不變。
+
+## 2026-10-02 學基庫退學角色驗收
+
+實作commit `a6377a6531a33dee23284a29e0c51126cf7cfc3f`：contract0.3，兩檔最小修正typed Year invariant移Apply首private、原CLI positive input grammar保持；Shape真1:1flatten八counts、三keys12字capacity，原signed parser/sharedreadonlyHEIP/noACTIVE/noORDER/unknownempty政策不改；adapter widehex−1checked/nonnegative/preBulk原transaction，不擴Seed/helper/port/DTOcopy/engine。22compiled11Assertred11controls→必要build/freshRoslyn3compile0err/26student182bindings/11accounting77→獨立architecture/toolPASS→CLI1473/Python166/fullbuild0w0e→before/after633wholeJSON／two-run1266全17schema/probe/allfields/8numeric buckets/1899sourceonly小計/SEQ1266→7actualnegative完整三hash rollback/149schools8HEIP完整rows+DDL restore/CHECK0，另missingdegree633emptyID JSON成功零DB效果→獨立finalPASS。原Year113/使用者採認休學表頭誤植為退學/壞alternate由canonical取代保持；正式HEIPSQL NOT_RUN、Linuxlegacy沿既有COE。
+
+[本批證據](stage-role-audit-2026-10-01/studb-dropout/)；本輪24pipeline PASS、2PENDING：STUDB在學生／休學，下一在學生統計，逐項完整SOP再提交。正式CITY／HEIPSQL與助學HEDB來源待补，四排除／兩取代不變。
