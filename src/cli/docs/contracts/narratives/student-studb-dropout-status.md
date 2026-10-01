@@ -1,0 +1,7 @@
+# 學基庫退學狀態追蹤
+
+Version0.1.0；2026-10-01；contract-review。原633row／13cell／113year追蹤114nextsemester；source「退學(全)」totalheader寫休學，使用者明示採認為退學誤植。只renamecanonicalheader、原數值和cell保留、明示Year113metadata。完整8項追蹤一對一17欄DROP_UP productiontarget；strict8Int32、unknownHEIPnameempty／unavailablefailstop；percent無此資料，不套住宿fallback0。
+
+FrmStudbChineseDegreeDropOutStatus Initial未實作／ACADEMIC_YEAR錯欄／缺4NOTNULLcounts／degreecode來源缺，使用者批准以完整canonical路徑承接並列被取代。不新增第二個brokenprofile、也不以同表稱等價duplicate。
+
+原7stageSeed完整實作；existingIStudbSuspensionReferenceQueryService的HEIP exactname readonly契約可直接共用，既有service不局限source種類，故不新增queryhelper。仍保持每slice typedstage與contracts。Seq由既有SYS_SEQ transactionport保持跨runRptSeqcontinuity。633→JSON633→兩輪1266、17schema/8桶/failedBulk+SEQrollback要驗證；reference使用明示模擬fixture、正式NOT_RUN，正式SQLnewDBactualkeys/coverage重播。

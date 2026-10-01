@@ -50,7 +50,8 @@
     "sheetMeaning": "退學",
     "literalTotalHeader": "113學年度至學期底總休學人數",
     "legacyRequiredHeader": "該學年度至學期底總退學人數",
-    "state": "AWAITING_USER_SOURCE_DECISION"
+    "state": "APPROVED_BY_USER_HEADER_TYPO",
+    "userDecision": "2026-10-01 採認為退學，表頭誤植"
   },
   "alternateLegacy": {
     "form": "FrmStudbChineseDegreeDropOutStatus",
@@ -59,6 +60,7 @@
     "dataTableActuallyDefines": "YEAR",
     "missingFourRequiredTrackingColumns": true,
     "degreeMode": "direct學制代碼_not_name_lookup",
-    "state": "AWAITING_USER_SUPERSESSION_DECISION"
+    "state": "SUPERSEDED_BY_CANONICAL_DROPOUT",
+    "userDecision": "2026-10-01 以完整退學遷移承接，舊入口列被取代"
   }
 }

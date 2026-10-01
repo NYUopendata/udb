@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.26.0
+- Version: 1.27.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.27.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
   - 1.26.0 / 2026-10-01: STUDB suspension true-source/two-run/failed-Bulk rollback acceptance with simulated HEIP degree reference.
   - 1.25.0 / 2026-10-01: STAT accommodation source acceptance with authorized simulated CITY, formal reference replay gate and next STUDB suspension.
   - 1.24.0 / 2026-10-01: Closed assistance TVEDB113/1 and applied user migration scope decision; next target STAT accommodation.
@@ -45,6 +46,12 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Implemented the first STAT slice packet and CLI seam for `STAT_STUDENT_STATISTICS`.
   - 0.2.0 / 2026-05-21: Added complete student migration checklist, source workbook catalog, and ERD DDL coverage notes.
   - 0.1.0 / 2026-05-21: Preserved student-only inventory after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 STUDB退學使用者裁定與完整驗收
+
+原退學sheet總欄寫休學，使用者採認表頭誤植；literal與SHA保存、canonical header rename、原633×13cells不變。broken FrmStudbChineseDegreeDropOutStatus由完整八項canonical承接，非duplicate等價宣稱。
+
+新七stage／重用既有HEIP readonlyport／singleplan、strict8counts、YEAR113 metadata、17DDL；24cases validred後填充，Roslyn9checksPASS才fullCLI666 core另analyzer9／Python78／build0error。真實633→JSON633→兩次DB1266、17欄／8桶／1899subtotal／sequence1266、actualfailedBulk兩者rollbackPASS。初次seed缺1148在581列零寫入，source-derived146校school-list补本批union149學校。degree8fixture使用者授權simulated，正式NOT_RUN。[packet](studb-dropout-status/)及[正式重播](studb-dropout-status/real-reference-replay.md)。
 
 ## 2026-10-01 STUDB休學
 
@@ -847,6 +854,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 住宿commit `f36f38effa134d572fead830c4515945a8a73e36` 與review已完成；next STUDB休學。
-2. STUDB休學逐欄reverse→contract/QA→red→七stage→Roslyn→green→schema/bootstrap/fullsourceparity→review→commit。
-3. 退學兩legacy路徑釐清後再遷移；最後在學生。正式reference尚未提供，沿用明示模擬政策，正式SQL到位再新庫重播驗收。
+1. canonical退學final review／commit，資料驗收633→1266／17欄與failedBulk-SEQrollback已PASS。
+2. 在學生固定八codes寬表→school-major細列，reverse／contract／QA／red／七stage／Roslyn／green／schema／bootstrap／fullsourceparity／review／commit。
+3. 正式CITY／SYS_HEIPreference與SQL到位，依各packet新庫重播；當前模擬驗收不升格正式驗收。全域既有stage職責補審另follow-up。

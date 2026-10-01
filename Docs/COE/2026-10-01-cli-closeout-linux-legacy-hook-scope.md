@@ -32,3 +32,7 @@
 ## STUDB休學批次
 
 CLI642/642、Python73/73、build0error、freshRoslyn9checks、source631→DB兩輪1262／17schema／8桶／實際failedBulk+SEQrollback通過；SYS_HEIP degree明示授權simulated，realNOT_RUN。沿用Linux legacy hook不適用範圍，SQL/secret/stageddiff本批檢查，無legacyproject修改，不宣稱legacyfullsolution或遠端CI。
+
+## STUDB退學批次
+
+完整CLI666core與analyzer9、Python78、build0error、Roslyn9、source633→DB1266／17schema／8桶／實際failedBulk/SEQ回滾PASS。沿用既有Linux rootlegacyhook範圍限制，stageddiff／SQL／secret另實際核對；本批無legacyproject修改，沒有遠端CI聲稱。HEIP明示simulated／正式NOT_RUN。

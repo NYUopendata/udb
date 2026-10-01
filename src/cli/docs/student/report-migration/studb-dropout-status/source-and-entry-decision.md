@@ -12,3 +12,7 @@
 後者沒有現行來源「學制代碼」欄位，也沒有缺的四項可補值依據。保留broken output或自補0都不是忠實正確搬移；若保留獨立profile，必須先有正式來源／欄位政策／設計review。序號沿休學既有SEQ_RPTport的修正可重用，但不以同表為理由抹去兩路徑差異。
 
 前批休學完整SOP commit d04b43c31、handoff0fbcdd5ef；本文件僅完成read-only來源與入口釐清。兩個userasync問題保持pending，不將無回覆當成採認。
+
+## 使用者裁定已收到
+
+2026-10-01：採認為退學、表頭誤植；以完整退學遷移承接，舊入口列被取代。source-facts保存原表頭與兩個裁定，不把來源original值改寫。Normalization只把總欄canonical名修為退學，原633×13cells保持，YEAR113metadata。FrmStudbChineseDegreeDropOutStatus列SUPERSEDED_BY_CANONICAL_DROPOUT，不複製broken4counts／ACADEMIC_YEAR／Initial。可繼續完整canonical八項SOP；前面的pending為裁定前歷史。

@@ -1,0 +1,30 @@
+[
+  {
+    "label": "full-json",
+    "before": "0\t0\t-1",
+    "after": "0\t0\t-1",
+    "sourceRows": 633,
+    "preparedRows": 633
+  },
+  {
+    "label": "full-mssql",
+    "before": "0\t0\t-1",
+    "after": "633\t633\t632",
+    "sourceRows": 633,
+    "preparedRows": 633
+  },
+  {
+    "label": "second-mssql",
+    "before": "633\t633\t632",
+    "after": "1266\t1266\t1265",
+    "sourceRows": 633,
+    "preparedRows": 633
+  },
+  {
+    "label": "bulk-failure",
+    "before": "1266\t1266\t1265",
+    "after": "1266\t1266\t1265",
+    "sourceRows": 633,
+    "preparedRows": 0
+  }
+]

@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.23.0
+- Version: 1.24.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.24.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
   - 1.23.0 / 2026-10-01: STUDB suspension full source and rollback acceptance pass with authorized simulated SYS_HEIP degree reference; formal NOT_RUN.
   - 1.22.0 / 2026-10-01: STAT accommodation implementation and source parity pass with explicitly authorized simulated CITY; real reference acceptance remains NOT_RUN.
   - 1.21.0 / 2026-10-01: Closed assistance TVEDB113/1 scope; user excluded four SIRD migrations and superseded SIRD accommodation with STAT accommodation; next serial SOP target STAT_ACCOMMODATION_STATUS.
@@ -42,6 +43,12 @@ Document metadata:
   - 0.2.0 / 2026-05-22: Linked STAT implementation gates as the execution companion for the first statistics-office slice.
   - 0.1.0 / 2026-05-21: Inventoried student ImportExcel entry points, 156/OpenInfo source candidates, and ERD `CREATE TABLE` DDL paths.
 
+## 2026-10-01 STUDB退學使用者裁定與完整驗收
+
+原退學sheet總欄寫休學，使用者採認表頭誤植；literal與SHA保存、canonical header rename、原633×13cells不變。broken FrmStudbChineseDegreeDropOutStatus由完整八項canonical承接，非duplicate等價宣稱。
+
+新七stage／重用既有HEIP readonlyport／singleplan、strict8counts、YEAR113 metadata、17DDL；24cases validred後填充，Roslyn9checksPASS才fullCLI666 core另analyzer9／Python78／build0error。真實633→JSON633→兩次DB1266、17欄／8桶／1899subtotal／sequence1266、actualfailedBulk兩者rollbackPASS。初次seed缺1148在581列零寫入，source-derived146校school-list补本批union149學校。degree8fixture使用者授權simulated，正式NOT_RUN。[packet](studb-dropout-status/)及[正式重播](studb-dropout-status/real-reference-replay.md)。
+
 ## Purpose
 
 本 checklist 用來追蹤 student 系列表冊從 legacy `ImportExcel` WinForms / command handler migration 到 CLI pipeline 的待辦狀態。列入範圍以 `ImportExcel/Procedure.cs` 的 `OpenData.Student` 常數、`ImportExcel/OpenData/Student` 表單、`ImportExcel/OpenDataInputModel/Student` command handler 為準；`SIRD_ACCOMMODATION_STATUS` 與 `SIRD_ASSISTANCES_FOR_STUDENT` 雖位於 legacy `OpenData/School` 目錄，但 procedure 歸在 student family，因此列入並標註 legacy folder quirk。
@@ -61,6 +68,7 @@ Document metadata:
 | `JSON_ACCEPTED` | 真實 workbook JSON replay 已通過。 |
 | `LOCAL_MSSQL_ACCEPTED` | 真實 workbook 已在 local scratch MSSQL DB 驗證通過，但尚未升格為 shared bootstrap acceptance DB sign-off。 |
 | `OUT_OF_SCOPE` | 使用者明示不migration，保留legacy inventory，不計CLI待辦。 |
+| `SUPERSEDED_BY_CANONICAL_DROPOUT` | 使用者批准broken退學入口由完整八項canonical承接；非duplicate等價聲稱。 |
 | `SUPERSEDED_BY_STAT` | 住宿改採STAT來源，原SIRD路徑退出；新STAT row另走完整SOP。 |
 | `CLI_DONE_REFERENCE_SIMULATED` | 完成本批架構／來源JSON/MSSQL／review／commit；reference為使用者明示模擬，正式代碼驗收NOT_RUN，後續新庫正式SQL重播。 |
 | `CLI_DONE` | 已完成 contract、normalization、JSON/MSSQL acceptance、closeout docs 與 next-slice handoff。 |
@@ -100,8 +108,8 @@ Document metadata:
 | `STAT_DROP_OUT_STUDENT_STATISTICS` / [`FrmStatDropOutStudentStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatDropOutStudentStatistics.cs) | [STAT_DROP_OUT_STUDENT_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_DROP_OUT_STUDENT_STATISTICS.md), [STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_UNIVERSITY_DROP_OUT_STUDENT_STATISTICS.md) | `SRC-STAT-P2` / `學14` | `CLI_DONE`; packet [`stat-drop-out-student-statistics/`](stat-drop-out-student-statistics/) 與 contract [`student-stat-drop-out-student-statistics.contract.yaml`](../../contracts/student-stat-drop-out-student-statistics.contract.yaml) 已完成 normalization、focused tests、real-workbook JSON replay，以及 shared bootstrap acceptance DB `IPWEB_STAT_DROP_OUT_STUDENT_IT` closeout：`545896` prepared rows、detail `506857`、derived university summary `39039`、`RPT_SEQ=0..506856 / 0..39038`、`SEQ_RPT.NOW_VALUE=545896`、`148` distinct `UNIVERSITY_KEY`、`2913` distinct `DEPARTMENT_ID`、`DROPOUT_STATUS=-/StudentInitiatedSuspend/UniversityOrderedSuspend`，且 dual-table ordered parity 通過。 |
 | `StatStudentRetentionRateStatistics` / [`FrmStatStudentRetentionRateStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStatStudentRetentionRateStatistics.cs) | [STAT_STUDENT_RETENTION_RATE_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_STUDENT_RETENTION_RATE_STATISTICS.md) | `SRC-STUDB-1141205` / `學16.學士班以下就學穩定率` | `CLI_DONE`; command `student-stat-student-retention-rate-statistics import`, normalization mapping, focused tests, and contract [`student-stat-student-retention-rate-statistics.contract.yaml`](../../contracts/student-stat-student-retention-rate-statistics.contract.yaml) are landed. Shared bootstrap acceptance DB `IPWEB_STAT_STUDENT_RETENTION_RATE_IT` closes the slice with `147 -> 301` rows, `139` distinct `UNIVERSITY_KEY`, `RPT_SEQ=0..300`, `SEQ_RPT.NOW_VALUE=301`, and ordered write-plan / DB parity. Command family stays under `student-stat-*`, but persisted `DATA_SOURCE` is fixed to `STUDB` because the real source filename is 學基庫. |
 | `StudbFllowUpOfStudentStatus` / [`FrmStudbFllowUpOfStudentStatus`](../../../../../ImportExcel/OpenData/Student/FrmStudbFllowUpOfStudentStatus.cs) | [STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT.md) | `SRC-STUDB-1141205` / `休學(全)` | `CLI_DONE_REFERENCE_SIMULATED`; 真實113YEAR source631→兩輪1262／17schema／8數值桶／失敗Bulk與SEQ共同rollbackPASS，Roslyn／CLI642／Python73PASS；finalreview PASS。SYS_HEIP學位為使用者授權模擬，正式referenceNOT_RUN；[packet](studb-suspension-status/acceptance-evidence.md)。 |
-| `StudbFllowUpOfDropOutStudent` / [`FrmStudbFllowUpOfDropOutStudent`](../../../../../ImportExcel/OpenData/Student/FrmStudbFllowUpOfDropOutStudent.cs) | [STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md) | `SRC-STUDB-1141205` / `退學(全)` | `SOURCE_CONFLICT_AWAITING_DECISION`, `CLI_PENDING`; 「退學(全)」633筆但totalheader寫休學，待使用者採認；[來源釐清](studb-dropout-status/source-and-entry-decision.md)。target `DROP_UP` legacy spelling保留。 |
-| `FrmStudbChineseDegreeDropOutStatus` / [`FrmStudbChineseDegreeDropOutStatus`](../../../../../ImportExcel/OpenData/Student/FrmStudbChineseDegreeDropOutStatus.cs) | [STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md) | `SRC-STUDB-1141205` / `退學(全)` | `LEGACY_ENTRY_DECISION_PENDING`; Initial未實作、ACADEMIC_YEAR不存在、缺4個必填trackingcounts；不是已證實duplicate，是否完整canonical取代待使用者裁定。 |
+| `StudbFllowUpOfDropOutStudent` / [`FrmStudbFllowUpOfDropOutStudent`](../../../../../ImportExcel/OpenData/Student/FrmStudbFllowUpOfDropOutStudent.cs) | [STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md) | `SRC-STUDB-1141205` / `退學(全)` | `CLI_DONE`; [完整退學packet](studb-dropout-status/)，使用者採認表頭誤植；七階段、633來源→两輪1266、17欄／8numeric桶／1899加總／failedBulk與SEQ回滾PASS。HEIP明示simulated，正式NOT_RUN；target `DROP_UP` spelling保留。 |
+| `FrmStudbChineseDegreeDropOutStatus` / [`FrmStudbChineseDegreeDropOutStatus`](../../../../../ImportExcel/OpenData/Student/FrmStudbChineseDegreeDropOutStatus.cs) | [STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_DROP_UP_STUDENT.md) | `SRC-STUDB-1141205` / `退學(全)` | `SUPERSEDED_BY_CANONICAL_DROPOUT`; 使用者已批准完整八項canonical遷移承接，broken Initial／ACADEMIC_YEAR／缺4必填counts不另遷移；不是duplicate等價宣稱。 |
 | `StudbStudentStatistics` / [`FrmStudbStudentStatistics`](../../../../../ImportExcel/OpenData/Student/FrmStudbStudentStatistics.cs), [`BatchInsertStudbStudentStatisticsCommand`](../../../../../ImportExcel/OpenDataInputModel/Student/StudbStudentStatistics/BatchInsertStudbStudentStatisticsCommand.cs) | [STUDB_STUDENT_STATISTICS](../../../../../Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_STUDENT_STATISTICS.md) | `SRC-STUDB-1141205` / `114在學生` | `INVENTORIED`, `SOURCE_CANDIDATE_FOUND`, `ERD_READY`, `CLI_PENDING`; reverse wide-to-row flattening for degree columns. |
 
 ### SIRD
@@ -146,6 +154,8 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next-step Recommendation
 
-住宿STAT114/1已完成七階段與完整source/DB parity，final review PASS，commit `f36f38effa134d572fead830c4515945a8a73e36` 已完成，STUDB休學commit `d04b43c3108469bdef91ca187e1b5786288dd703` 已完成，下一批退學雙入口釐清。CITY使用授權模擬，正式reference仍NOT_RUN；不把模擬簽核等同正式代碼驗收。
+住宿、休學與canonical退學已完成完整SOP／source與DB驗收；退學取代broken alternate為使用者裁定，不稱duplicate等價。CITY／HEIP模擬驗收不等同正式代碼驗收；正式SQL到位新庫重播。
 
-住宿與休學已commit；依序退學兩入口reverse、在學生。四項SIRD OUT_OF_SCOPE；SIRD住宿SUPERSEDED_BY_STAT。剩3個CLI_PENDING legacy entries（退學2／在學生1），退學兩路徑是否同slice須reverse裁定；每批完整SOP再下一批。既有已完成報表全域role補審另列follow-up。
+## Next serial batch
+
+僅剩 `FrmStudbStudentStatistics`／在學生1個CLI_PENDING入口；已reverse確認固定八學位legacycodes，並未呼叫GIVE_GEGREE。canonical退學commit後才依完整SOP開始本批實作。四項SIRD OUT_OF_SCOPE、SIRD住宿SUPERSEDED_BY_STAT、broken退學SUPERSEDED_BY_CANONICAL_DROPOUT。既有已完成報表全域role補審另列follow-up。
