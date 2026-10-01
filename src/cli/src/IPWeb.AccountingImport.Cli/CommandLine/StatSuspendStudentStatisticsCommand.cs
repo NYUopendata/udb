@@ -213,7 +213,7 @@ public static class StatSuspendStudentStatisticsCommand
             new DapperUniversityQueryService(new SqlConnectionFactory(opendataConnectionString)),
             string.Equals(mode, "dapper", StringComparison.OrdinalIgnoreCase) ? "Dapper" : "Legacy");
         periodResolver = new DapperStatSuspendStudentStatisticsPeriodKeyResolver(
-            new SqlConnectionFactory(periodConnectionString));
+            new DapperStatSuspendStudentStatisticsPeriodQueryService(new SqlConnectionFactory(periodConnectionString)));
         issue = default!;
         return true;
     }

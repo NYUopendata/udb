@@ -1,6 +1,6 @@
 # Narrative: student-stat-suspend-student-statistics
 
-Version: 0.1.0
+Version: 0.2.0
 Status: implemented
 Date: 2026-06-03
 
@@ -168,3 +168,17 @@ Final closeout facts:
 ## 2026-10-01 Stage effect amendment 0.1.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 0.2.0
+
+本輪source/target分工重審：Rules每筆accepted系所×性別保留一筆已lookup與驗證的source business model，typed source field counts包含verification context，不先落factor/status/STAT或target列。Shape依既有順序展detail並在同pipeline推導university target summary，保留零值／group keys／ordinal sort／legacy tokens（退學StudentInitiatedSuspend與UniversityOrderedSuspend照留）。Prepare僅對已Shape兩集合配置audit／JSONlocalplaceholder，單plan單port單transaction不變。Rules／Shape／Prepare中間trace改已宣告粒度，最終JSON全欄全序保持。
+
+report-only public numeric helper既有stageprivate足以承接，不需替代engine；sharedHeader recognition有ReadSource及Validate兩使用者，屬已存在presentation alias契約。period SQL轉QueryService先readonlyDTO materialize，YEAR/SEMESTER、singleordefault及duplicatefail語意不變。
+
+Both nonidentity RPT_SEQ PK repeat collision改在Commit adapter沿既有SEQ_RPT各table已配置keys，checkedInt32−1及nonnegative；JSONlocalindex保留。Existingsequence須涵蓋target存量，未授權自動MAXrepair。兩tabledata與sequence及第二Bulk失敗必須共同rollback。
+
+ProductionDDL：detailDEPARTMENT_ID／COUNT／CLASS／IDENTITY_STATUS nullable；summaryCOUNT nullable。DataModel與DataTable如實對齊；business仍required Int32，不因persistencenullable放寬來源。
+
+Subtotal原Int32加法會wrap或未映射overflow，改Int64比對以回原subtotal mismatch issue；summary Shape用Int64算後驗targetInt32範圍，超界SummaryCountOutOfRange（Field Count）在Prepare前failstop，不跨stage建公共業務helper。既有signed integer文字parse policy保持，沒有默改numeric interpretation。
+
+Audit readonly schema probe增加optional factory method（defaultCreate），用於既有兩factory的DataTables，非runtime架構擴充。Formalreference未提供，source-derivedbootstrap fixture的驗收不得升格正式碼；本輪實際sourceSHA及全部cells另pin，不混歷史provenance。

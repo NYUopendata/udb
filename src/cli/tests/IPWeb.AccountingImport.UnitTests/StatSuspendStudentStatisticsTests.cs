@@ -93,15 +93,15 @@ public sealed class StatSuspendStudentStatisticsTests
     [Fact]
     public void Normalize_university_id_preserves_alphanumeric_school_codes()
     {
-        Assert.Equal("0007", StatSuspendStudentStatisticsValueParser.NormalizeUniversityId("7", 6));
-        Assert.Equal("1R04", StatSuspendStudentStatisticsValueParser.NormalizeUniversityId("1R04", 6));
+        Assert.Equal("0007", Assert.Single(UniversityRules("7").Rows).UniversityId);
+        Assert.Equal("1R04", Assert.Single(UniversityRules("1R04").Rows).UniversityId);
     }
 
     /// <summary>
     /// 測試目標：學13 應展成 detail rows、固定 semester=2，並以 suspend total 驗證 reason subtotal。
     /// </summary>
     [Fact]
-    public void Apply_business_rules_expands_detail_rows_and_uses_semester_two()
+    public void Shape_target_expands_detail_rows_and_uses_semester_two()
     {
         var source = new StatSuspendStudentStatisticsSourceWorkbook(
             "TO平台PART2_114學年公開指標資料_(休退學).xlsx",
@@ -122,9 +122,11 @@ public sealed class StatSuspendStudentStatisticsTests
             new StubUniversityResolver(),
             new StubPeriodResolver()).Execute(validated);
 
-        Assert.Equal(17, business.Rows.Count);
+        Assert.Single(business.Rows);
+        var shaped = new StatSuspendStudentStatisticsShapeTargetStage().Execute(business);
+        Assert.Equal(17, shaped.Rows.Count);
 
-        var studentTotal = business.Rows.Single(row => row.IdentityStatus == "Normal");
+        var studentTotal = shaped.Rows.Single(row => row.IdentityStatus == "Normal");
         Assert.Equal("2", studentTotal.Semester);
         Assert.Equal("PERIOD-114-2", studentTotal.PeriodKey);
         Assert.Equal("-", studentTotal.Term);
@@ -133,11 +135,11 @@ public sealed class StatSuspendStudentStatisticsTests
         Assert.Equal(49, studentTotal.Count);
         Assert.Equal("統計與數據科學研究所", studentTotal.DepartmentName);
 
-        var work = business.Rows.Single(row => row.SuspendStatus == "StudentInitiatedSuspend" && row.Factor == "N005");
+        var work = shaped.Rows.Single(row => row.SuspendStatus == "StudentInitiatedSuspend" && row.Factor == "N005");
         Assert.Equal("TOTAL", work.Term);
         Assert.Equal(6, work.Count);
 
-        var violate = business.Rows.Single(row => row.SuspendStatus == "UniversityOrderedSuspend" && row.Factor == "N015");
+        var violate = shaped.Rows.Single(row => row.SuspendStatus == "UniversityOrderedSuspend" && row.Factor == "N015");
         Assert.Equal(1, violate.Count);
     }
 
@@ -172,7 +174,7 @@ public sealed class StatSuspendStudentStatisticsTests
     }
 
     /// <summary>
-    /// 測試目標：PrepareWrite 應同步產生 detail 與 university summary rows，且 summary 來自 detail 聚合。
+    /// 測試目標：PrepareWrite 應投影 Shape 已備妥的兩集合，不重新計算校級彙總。
     /// </summary>
     [Fact]
     public void Prepare_write_projects_detail_and_university_summary_rows()
@@ -182,6 +184,10 @@ public sealed class StatSuspendStudentStatisticsTests
             new StatSuspendStudentStatisticsRow(6, "114", "2", "STAT", "0001", "UNI-0001", "01111001", "教育學系", "D", "D", "Female", null, "PERIOD-114-2", "TOTAL", "N005", "Suspend", "StudentInitiatedSuspend", 6),
             new StatSuspendStudentStatisticsRow(7, "114", "2", "STAT", "0001", "UNI-0001", "01111002", "外文學系", "D", "D", "Female", null, "PERIOD-114-2", "TOTAL", "N005", "Suspend", "StudentInitiatedSuspend", 4),
             new StatSuspendStudentStatisticsRow(6, "114", "2", "STAT", "0001", "UNI-0001", "01111001", "教育學系", "D", "D", "Female", null, "PERIOD-114-2", "-", "-", "Normal", "-", 49),
+        ],
+        [
+            new StatSuspendStudentStatisticsUniversityRow("PERIOD-114-2", "STAT", "UNI-0001", "D", "D", "TOTAL", "N005", "Suspend", "Female", "StudentInitiatedSuspend", 123),
+            new StatSuspendStudentStatisticsUniversityRow("PERIOD-114-2", "STAT", "UNI-0001", "D", "D", "-", "-", "Normal", "Female", "-", 49),
         ], "Legacy");
 
         var plan = new StatSuspendStudentStatisticsPrepareWriteStage()
@@ -194,7 +200,7 @@ public sealed class StatSuspendStudentStatisticsTests
         Assert.Equal("DRYRUN-STAT-SUSPEND-DETAIL-000001", plan.DetailRows[0].TemporarySuspendKey);
 
         var workSummary = plan.UniversityRows.Single(row => row.Factor == "N005");
-        Assert.Equal(10, workSummary.Count);
+        Assert.Equal(123, workSummary.Count);
         Assert.Equal("StudentInitiatedSuspend", workSummary.SuspendStatus);
 
         var normalSummary = plan.UniversityRows.Single(row => row.IdentityStatus == "Normal");
@@ -294,14 +300,14 @@ public sealed class StatSuspendStudentStatisticsTests
                 TERM: "-",
                 FACTOR: "-",
                 GENDER: "Female",
-                COUNT: 49,
+                COUNT: null,
                 HAVE_DATA: "Y",
                 ACTIVE: "N",
                 TRX_DATE: "2026/06/03 12:00:00",
                 TRX_USER_KEY: "Robot",
                 TRX_USER_SERIAL_KEY: 1,
                 CLASS: null,
-                IDENTITY_STATUS: "Normal",
+                IDENTITY_STATUS: null,
                 SUSPEND_STATUS: "-"),
         ]);
         var universityTable = StatSuspendStudentStatisticsDataTables.CreateUniversity(
@@ -319,7 +325,7 @@ public sealed class StatSuspendStudentStatisticsTests
                 FACTOR: "N005",
                 IDENTITY_STATUS: "Suspend",
                 GENDER: "Female",
-                COUNT: 10,
+                COUNT: null,
                 HAVE_DATA: "Y",
                 ACTIVE: "N",
                 TRX_DATE: "2026/06/03 12:00:00",
@@ -333,6 +339,9 @@ public sealed class StatSuspendStudentStatisticsTests
         Assert.True(detailTable.Columns["CLASS"]!.AllowDBNull);
         Assert.Equal(DBNull.Value, detailTable.Rows[0]["DEPARTMENT_ID"]);
         Assert.Equal(DBNull.Value, detailTable.Rows[0]["CLASS"]);
+        Assert.Equal(DBNull.Value, detailTable.Rows[0]["COUNT"]);
+        Assert.Equal(DBNull.Value, detailTable.Rows[0]["IDENTITY_STATUS"]);
+        Assert.Equal(DBNull.Value, universityTable.Rows[0]["COUNT"]);
 
         Assert.Equal("dbo.STAT_UNIVERSITY_SUSPEND_STUDENT_STATISTICS", universityTable.TableName);
         Assert.Contains("SUSPEND_STATUS", universityTable.Columns.Cast<DataColumn>().Select(static column => column.ColumnName));
@@ -410,6 +419,56 @@ public sealed class StatSuspendStudentStatisticsTests
         Assert.Equal("000000000001", context.BulkTables[0].Rows[0]["SUSPEND_KEY"]);
         Assert.Equal("000000000003", context.BulkTables[1].Rows[0]["SUSPEND_KEY"]);
         Assert.Equal("2026/06/03 12:00:00", context.BulkTables[0].Rows[0]["TRX_DATE"]);
+    }
+
+    [Fact]
+    public void Both_tables_use_their_allocated_sequence_keys_for_RptSeq()
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatSuspendStudentStatisticsPersistence(new RecordingDbContextFactory(context), new StubSysSequenceService(100));
+        persistence.Commit(CreateWritePlan(), new("input.xlsx", "學13", false, "json", StatSuspendStudentStatisticsPersistenceTarget.Mssql));
+        Assert.Equal(new[] { 100, 101 }, context.BulkTables[0].Rows.Cast<DataRow>().Select(r => (int)r["RPT_SEQ"]));
+        Assert.Equal(new[] { 102, 103 }, context.BulkTables[1].Rows.Cast<DataRow>().Select(r => (int)r["RPT_SEQ"]));
+    }
+
+    [Theory]
+    [InlineData("000000000000", typeof(InvalidOperationException))]
+    [InlineData("000080000000", typeof(OverflowException))]
+    [InlineData("000080000001", typeof(OverflowException))]
+    public void Late_university_invalid_key_is_rejected_before_any_Bulk(string key, Type errorType)
+    {
+        var context = new RecordingDbContext();
+        var persistence = new SqlStatSuspendStudentStatisticsPersistence(new RecordingDbContextFactory(context), new LateUniversityKey(key));
+        var error = Record.Exception(() => persistence.Commit(CreateWritePlan(),
+            new("input.xlsx", "學13", false, "json", StatSuspendStudentStatisticsPersistenceTarget.Mssql)));
+        Assert.NotNull(error);
+        Assert.Equal(errorType, error.GetType());
+        Assert.Empty(context.BulkTables);
+        Assert.False(context.Committed);
+    }
+
+    private sealed class LateUniversityKey(string key) : ISysSequenceService
+    {
+        private int _calls;
+        public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
+            => ++_calls == 1 ? ["000000000065", "000000000066"] : ["000000000067", key];
+    }
+
+    private static StatSuspendStudentStatisticsBusinessRulesResult UniversityRules(string id)
+    {
+        var headers = SuspendCanonicalHeaders();
+        var map = StatSuspendStudentStatisticsHeaderMapBuilder.Build(headers);
+        var cells = Enumerable.Repeat("0", headers.Length).ToArray();
+        cells[map[StatSuspendStudentStatisticsField.Year]] = "113";
+        if (map.TryGetValue(StatSuspendStudentStatisticsField.Semester, out var sem)) cells[sem] = "2";
+        cells[map[StatSuspendStudentStatisticsField.UniversityId]] = id;
+        cells[map[StatSuspendStudentStatisticsField.DepartmentId]] = "01111001";
+        cells[map[StatSuspendStudentStatisticsField.DepartmentName]] = "教育學系";
+        cells[map[StatSuspendStudentStatisticsField.Dns]] = "D";
+        cells[map[StatSuspendStudentStatisticsField.Level]] = "B";
+        cells[map[StatSuspendStudentStatisticsField.Gender]] = "女";
+        var source = new StatSuspendStudentStatisticsSourceWorkbook("source.xlsx", "學13", headers, [new(6, cells)], "importexcel_flat_headers");
+        return new StatSuspendStudentStatisticsApplyBusinessRulesStage(new StubUniversityResolver(), new StubPeriodResolver()).Execute(new StatSuspendStudentStatisticsValidateStage().Execute(source));
     }
 
     private static string[] SuspendCanonicalHeaders()
@@ -576,9 +635,9 @@ public sealed class StatSuspendStudentStatisticsTests
         }
     }
 
-    private sealed class StubSysSequenceService : ISysSequenceService
+    private sealed class StubSysSequenceService(int start = 0) : ISysSequenceService
     {
-        private int _current;
+        private int _current = start;
 
         public string[] GetsysKey(IAccountingDbContext context, string seqId, int count)
         {

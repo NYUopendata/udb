@@ -58,6 +58,9 @@ public sealed class StatSuspendStudentStatisticsImporterFunctionalTests
                 OutputPath: "out.json"));
 
         Assert.True(outcome.Success);
+        Assert.Equal(1, outcome.StageTraces.Single(t => t.Stage == "ApplyBusinessRules").OutputCount);
+        Assert.Equal(34, outcome.StageTraces.Single(t => t.Stage == "ShapeTarget").OutputCount);
+        Assert.Equal(34, outcome.StageTraces.Single(t => t.Stage == "PrepareWrite").InputCount);
         Assert.Equal(1, outcome.SourceRowCount);
         Assert.Equal(34, outcome.PreparedRowCount);
         Assert.Equal(
@@ -118,6 +121,60 @@ public sealed class StatSuspendStudentStatisticsImporterFunctionalTests
         Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
         Assert.DoesNotContain(outcome.StageTraces, trace => trace.Stage == "PrepareWrite");
     }
+
+    [Fact]
+    public void Late_bad_subtotal_stops_the_whole_batch_before_prepare_or_persistence()
+    {
+        var headers = Headers();
+        string[] first = ["113", "公立", "一般大學", "學校", "教育學系", "D", "B", "女", "49", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0001", "01111001"];
+        var last = first.ToArray();
+        last[StatSuspendStudentStatisticsHeaderMapBuilder.Build(headers)[StatSuspendStudentStatisticsField.SuspendTotal]] = "1";
+        var path = TestWorkbookFactory.CreateWorkbook("late-bad-status.xlsx", "學13", [headers, first, last]);
+        var persistence = new RecordingPersistence();
+        var outcome = StatSuspendStudentStatisticsImporter.CreateDefault(persistence,
+            new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["0001"] = "UNI-0001" }),
+            new ResolvedPeriodKeyResolver("PERIOD-113-2"))
+            .Import(new(path, "學13", true, "json", StatSuspendStudentStatisticsPersistenceTarget.Json, "out.json"));
+        Assert.False(outcome.Success);
+        Assert.Equal("SuspendTotalMismatch", Assert.Single(outcome.Issues).Code);
+        Assert.Equal(3, outcome.Issues[0].SourceRowNumber);
+        Assert.Equal(2, outcome.SourceRowCount);
+        Assert.Null(persistence.LastWritePlan);
+        Assert.DoesNotContain(outcome.StageTraces, t => t.Stage == "PrepareWrite" || t.Stage == "Commit");
+    }
+
+    private static string[] Headers()
+        =>
+        [
+            "學年度",
+            "設立別",
+            "學校類別",
+            "學校名稱",
+            "科系名稱",
+            "日間/進修",
+            "等級別",
+            "性別",
+            "學生總人數",
+            "於學期底處於休學狀態之人數總計",
+            "學生自請休學原因傷病",
+            "學生自請休學原因經濟困難",
+            "學生自請休學原因就讀學校、科系不符期待",
+            "學生自請休學原因學業成績不佳",
+            "學生自請休學原因工作",
+            "學生自請休學原因懷孕",
+            "學生自請休學原因育嬰",
+            "學生自請休學原因兵役",
+            "學生自請休學原因出國",
+            "學生自請休學原因論文撰寫",
+            "學生自請休學原因就學環境",
+            "學生自請休學原因家務或家人照顧",
+            "學生自請休學原因考試訓練",
+            "學生自請休學原因其他",
+            "學校勒令休學原因違反校規",
+            "學校勒令休學原因其他",
+            "學校代碼",
+            "科系代碼",
+        ];
 
     private sealed class ResolvedUniversityKeyResolver(IReadOnlyDictionary<string, string> keys) : IUniversityKeyResolver
     {

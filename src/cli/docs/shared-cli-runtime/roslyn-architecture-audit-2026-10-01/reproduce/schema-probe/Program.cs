@@ -21,8 +21,12 @@ if (modelOption >= 0)
     const string prefix = "IPWeb.AccountingImport.Cli.Infrastructure.Persistence.";
     modelType = assembly.GetType(prefix + args[modelOption + 1], throwOnError: true)!;
     var tableType = assembly.GetType(prefix + args[tableOption + 1], throwOnError: true)!;
+    var factoryOption = Array.IndexOf(args, "--factory-method");
+    if (factoryOption >= 0 && factoryOption + 1 >= args.Length)
+        throw new ArgumentException("--factory-method requires an existing public factory method name.");
+    var factoryMethod = factoryOption >= 0 ? args[factoryOption + 1] : "Create";
     var create = tableType.GetMethods(BindingFlags.Public | BindingFlags.Static)
-        .Single(method => method.Name == "Create" && method.GetParameters().Length == 1);
+        .Single(method => method.Name == factoryMethod && method.GetParameters().Length == 1);
     table = (DataTable)create.Invoke(null, [Array.CreateInstance(modelType, 0)])!;
 }
 var nullability = new NullabilityInfoContext();

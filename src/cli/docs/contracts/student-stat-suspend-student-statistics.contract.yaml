@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_stat_suspend_student_statistics_import
 metadata:
   created_date: "2026-06-03"
-  version: "0.1.1"
+  version: "0.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstatsuspend_student_statisticsimport
   changelog:
+    - version: "0.2.0"
+      date: "2026-10-01"
+      category: stage_role_and_schema_correctness
+      change_set: ruled_source_shape_detail_summary_query_boundary_repeat_sequence_and_nullable_schema
+      binding_ref: narratives/student-stat-suspend-student-statistics.md#version-020
     - version: "0.1.0"
       date: "2026-06-03"
       category: initial
@@ -257,7 +262,7 @@ persistence:
       sequence_id: SEQ_RPT
       format: uppercase_hex_12
     RPT_SEQ:
-      source: write_plan_zero_based_placeholder_or_database_identity_if_mssql_acceptance_is_enabled
+      source: json_batch_local_placeholder_or_existing_allocated_SEQ_RPT_checked_key_minus_one
       verification_status: production_equivalent_acceptance_db_parity_verified
   fixed_values:
     SUSPEND_SERIAL_KEY: 1
@@ -331,3 +336,47 @@ architecture_conformance:
   review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
   value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+
+role_amendment:
+  ruled_grain: one_accepted_source_department_gender_with_readonly_typed_field_counts
+  ApplyBusinessRules: required_source_cells_year_school_lookup_numeric_subtotal_then_period_department_text_normalization
+  ShapeTarget: existing_measure_order_factor_status_defaults_detail_and_ordered_university_summary
+  PrepareWrite: project_already_shaped_detail_and_university_rows_to_single_plan_with_audit_and_local_placeholders
+  trace_change: Apply_output_and_Shape_input_accepted_source_count_Shape_output_and_Prepare_input_detail_plus_summary_target_count
+  helper_disposition: stage_private_report_only_numeric_helper_existing_shared_header_recognition_retained
+  period_query: exact_YEAR_SEMESTER_QuerySingleOrDefault_readonly_QueryService_DTO_no_added_filter_sort
+  numeric_correction:
+    count_parser: preserve_existing_Int32_literal_semantics
+    subtotal_math: Int64_to_prevent_Int32_wrap_or_unattributed_overflow
+    summary_count: Int64_sum_then_validate_both_Int32_bounds_or_SummaryCountOutOfRange_before_Prepare
+  schema_alignment:
+    detail_nullable: [DEPARTMENT_ID, COUNT, CLASS, IDENTITY_STATUS]
+    university_nullable: [COUNT]
+    unchanged_business_counts: source_counts_are_required_Int32
+    authority: production_DDL_DataTable_DataModel_type_length_nullability_and_order
+  repeat_import_correction:
+    reason: both_detail_and_summary_nonidentity_RPT_SEQ_PK_currently_collide_on_repeat
+    strategy: each_table_uses_its_existing_transaction_SEQ_RPT_allocated_key_checked_Int32_minus_one
+    precondition: existing_sequence_covers_existing_target_keys
+    rejected_keys: zero_negative_or_Int32_conversion_overflow_before_any_Bulk
+    materialization: both_DataTables_complete_before_first_Bulk_including_late_university_key_failure
+    json: original_order_and_all_detail_university_writeplan_fields_exact
+    acceptance: two_runs_both_tables_all_columns_numeric_buckets_keys_and_seq_second_Bulk_failure_joint_rollback
+  audit_probe:
+    scope: readonly_existing_DataTables_factory_method_selection
+    optional_argument: factory_method_defaults_Create_and_allows_CreateDetail_CreateUniversity
+    reason: both_existing_table_builders_have_two_factory_methods_and_no_Create_method
+    runtime_impact: none
+
+current_role_reaudit_source:
+  raw_path: "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART2_114學年公開指標資料_(休退學).xlsx"
+  raw_sha256: 8be2fae2e609d2513c2b944b6bf69ec3b4867bf23242cb852d479d0fee50733f
+  normalized_sha256: a220639c202e03ce65fd14313302347b4fad580c67ff609d972d156f78ac7598
+  data_checksum: 4f140f0c3c84cb9becee773750995d13a249ae4f45cba5f51f1a8f516f2eb70e
+  reference_tier: user_authorized_source_derived_150_school_fixture
+  historical_provenance: prior_source_snapshot_not_current_raw
+  formal_reference_acceptance: NOT_RUN
+
+current_acceptance_inventory:
+  source_school_pool: source_derived_150_union_including_1195
+  source_periods: [113/2]

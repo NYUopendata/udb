@@ -1,3 +1,5 @@
+using System.Text;
+using IP.Report.Domain.Shared;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -79,27 +81,6 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
     StatSuspendStudentStatisticsSeedPipelineContext? context = null)
     : IApplyBusinessRulesStage<StatSuspendStudentStatisticsValidatedSourceWorkbook, StatSuspendStudentStatisticsBusinessRulesResult>
 {
-    private static readonly MeasureSpec[] PersistedMeasures =
-    [
-        new(StatSuspendStudentStatisticsField.StudentTotal, StatSuspendStudentStatisticsValueParser.NormalIdentityStatus, StatSuspendStudentStatisticsValueParser.DefaultSuspendStatus, StatSuspendStudentStatisticsValueParser.DefaultTerm, StatSuspendStudentStatisticsValueParser.DefaultFactor),
-        new(StatSuspendStudentStatisticsField.SelfInjuries, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N001"),
-        new(StatSuspendStudentStatisticsField.SelfEconomy, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N002"),
-        new(StatSuspendStudentStatisticsField.SelfExpectation, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N003"),
-        new(StatSuspendStudentStatisticsField.SelfStudies, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N004"),
-        new(StatSuspendStudentStatisticsField.SelfWork, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N005"),
-        new(StatSuspendStudentStatisticsField.SelfPregnant, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N006"),
-        new(StatSuspendStudentStatisticsField.SelfParental, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N007"),
-        new(StatSuspendStudentStatisticsField.SelfConscript, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N008"),
-        new(StatSuspendStudentStatisticsField.SelfAbroad, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N009"),
-        new(StatSuspendStudentStatisticsField.SelfDissertation, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N010"),
-        new(StatSuspendStudentStatisticsField.SelfEnvironment, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N011"),
-        new(StatSuspendStudentStatisticsField.SelfFamily, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N012"),
-        new(StatSuspendStudentStatisticsField.SelfExam, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N013"),
-        new(StatSuspendStudentStatisticsField.SelfOther, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.StudentInitiatedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N014"),
-        new(StatSuspendStudentStatisticsField.OrderedViolate, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.UniversityOrderedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N015"),
-        new(StatSuspendStudentStatisticsField.OrderedOther, StatSuspendStudentStatisticsValueParser.SuspendIdentityStatus, StatSuspendStudentStatisticsValueParser.UniversityOrderedSuspendStatus, StatSuspendStudentStatisticsValueParser.TotalTerm, "N014"),
-    ];
-
     private static readonly StatSuspendStudentStatisticsField[] SuspendReasonFields =
     [
         StatSuspendStudentStatisticsField.SelfInjuries,
@@ -122,7 +103,7 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
 
     public StatSuspendStudentStatisticsBusinessRulesResult Execute(StatSuspendStudentStatisticsValidatedSourceWorkbook input)
     {
-        var rows = new List<StatSuspendStudentStatisticsRow>();
+        var rows = new List<StatSuspendStudentStatisticsRuledRow>();
         var issues = new List<StatSuspendStudentStatisticsValidationIssue>();
 
         foreach (var row in input.Source.Rows)
@@ -130,9 +111,9 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = StatSuspendStudentStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = StatSuspendStudentStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber);
-                var universityId = StatSuspendStudentStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -140,40 +121,22 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
                 }
 
                 var measureCounts = ParseMeasures(raw);
-                StatSuspendStudentStatisticsValueParser.EnsureSuspendTotalMatches(
+                EnsureSuspendTotalMatches(
                     measureCounts[StatSuspendStudentStatisticsField.SuspendTotal],
                     SuspendReasonFields.Select(field => measureCounts[field]).ToArray(),
                     raw.SourceRowNumber);
 
                 var periodKey = periodKeyResolver.Resolve(year, semester, raw.SourceRowNumber);
-                var departmentId = StatSuspendStudentStatisticsValueParser.NormalizeDepartmentId(raw.DepartmentId, raw.SourceRowNumber);
-                var departmentName = StatSuspendStudentStatisticsValueParser.NormalizeDepartmentName(raw.DepartmentName, raw.SourceRowNumber);
-                var dns = StatSuspendStudentStatisticsValueParser.NormalizeDns(raw.Dns, raw.SourceRowNumber);
-                var level = StatSuspendStudentStatisticsValueParser.NormalizeLevel(raw.Level, raw.SourceRowNumber);
-                var gender = StatSuspendStudentStatisticsValueParser.ParseGender(raw.Gender, raw.SourceRowNumber);
+                var departmentId = NormalizeDepartmentId(raw.DepartmentId, raw.SourceRowNumber);
+                var departmentName = NormalizeDepartmentName(raw.DepartmentName, raw.SourceRowNumber);
+                var dns = NormalizeDns(raw.Dns, raw.SourceRowNumber);
+                var level = NormalizeLevel(raw.Level, raw.SourceRowNumber);
+                var gender = ParseGender(raw.Gender, raw.SourceRowNumber);
 
-                foreach (var measure in PersistedMeasures)
-                {
-                    rows.Add(new StatSuspendStudentStatisticsRow(
-                        raw.SourceRowNumber,
-                        year,
-                        semester,
-                        StatSuspendStudentStatisticsValueParser.DefaultDataSource,
-                        universityId,
-                        universityKey,
-                        departmentId,
-                        departmentName,
-                        level,
-                        dns,
-                        gender,
-                        null,
-                        periodKey,
-                        measure.Term,
-                        measure.Factor,
-                        measure.IdentityStatus,
-                        measure.SuspendStatus,
-                        measureCounts[measure.Field]));
-                }
+                rows.Add(new StatSuspendStudentStatisticsRuledRow(
+                    raw.SourceRowNumber, year, semester, universityId, universityKey,
+                    departmentId, departmentName, level, dns, gender, null, periodKey,
+                    new System.Collections.ObjectModel.ReadOnlyDictionary<StatSuspendStudentStatisticsField, int>(measureCounts)));
             }
             catch (StatSuspendStudentStatisticsImportException ex)
             {
@@ -200,24 +163,24 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
     private static Dictionary<StatSuspendStudentStatisticsField, int> ParseMeasures(StatSuspendStudentStatisticsRawRow raw)
         => new()
         {
-            [StatSuspendStudentStatisticsField.StudentTotal] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.StudentTotal, raw.SourceRowNumber, StatSuspendStudentStatisticsField.StudentTotal),
-            [StatSuspendStudentStatisticsField.SuspendTotal] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SuspendTotal, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SuspendTotal),
-            [StatSuspendStudentStatisticsField.SelfInjuries] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfInjuries, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfInjuries),
-            [StatSuspendStudentStatisticsField.SelfEconomy] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfEconomy, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfEconomy),
-            [StatSuspendStudentStatisticsField.SelfExpectation] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfExpectation, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfExpectation),
-            [StatSuspendStudentStatisticsField.SelfStudies] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfStudies, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfStudies),
-            [StatSuspendStudentStatisticsField.SelfWork] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfWork, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfWork),
-            [StatSuspendStudentStatisticsField.SelfPregnant] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfPregnant, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfPregnant),
-            [StatSuspendStudentStatisticsField.SelfParental] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfParental, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfParental),
-            [StatSuspendStudentStatisticsField.SelfConscript] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfConscript, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfConscript),
-            [StatSuspendStudentStatisticsField.SelfAbroad] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfAbroad, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfAbroad),
-            [StatSuspendStudentStatisticsField.SelfDissertation] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfDissertation, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfDissertation),
-            [StatSuspendStudentStatisticsField.SelfEnvironment] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfEnvironment, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfEnvironment),
-            [StatSuspendStudentStatisticsField.SelfFamily] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfFamily, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfFamily),
-            [StatSuspendStudentStatisticsField.SelfExam] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfExam, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfExam),
-            [StatSuspendStudentStatisticsField.SelfOther] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.SelfOther, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfOther),
-            [StatSuspendStudentStatisticsField.OrderedViolate] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.OrderedViolate, raw.SourceRowNumber, StatSuspendStudentStatisticsField.OrderedViolate),
-            [StatSuspendStudentStatisticsField.OrderedOther] = StatSuspendStudentStatisticsValueParser.ParseCount(raw.OrderedOther, raw.SourceRowNumber, StatSuspendStudentStatisticsField.OrderedOther),
+            [StatSuspendStudentStatisticsField.StudentTotal] = ParseCount(raw.StudentTotal, raw.SourceRowNumber, StatSuspendStudentStatisticsField.StudentTotal),
+            [StatSuspendStudentStatisticsField.SuspendTotal] = ParseCount(raw.SuspendTotal, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SuspendTotal),
+            [StatSuspendStudentStatisticsField.SelfInjuries] = ParseCount(raw.SelfInjuries, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfInjuries),
+            [StatSuspendStudentStatisticsField.SelfEconomy] = ParseCount(raw.SelfEconomy, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfEconomy),
+            [StatSuspendStudentStatisticsField.SelfExpectation] = ParseCount(raw.SelfExpectation, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfExpectation),
+            [StatSuspendStudentStatisticsField.SelfStudies] = ParseCount(raw.SelfStudies, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfStudies),
+            [StatSuspendStudentStatisticsField.SelfWork] = ParseCount(raw.SelfWork, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfWork),
+            [StatSuspendStudentStatisticsField.SelfPregnant] = ParseCount(raw.SelfPregnant, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfPregnant),
+            [StatSuspendStudentStatisticsField.SelfParental] = ParseCount(raw.SelfParental, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfParental),
+            [StatSuspendStudentStatisticsField.SelfConscript] = ParseCount(raw.SelfConscript, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfConscript),
+            [StatSuspendStudentStatisticsField.SelfAbroad] = ParseCount(raw.SelfAbroad, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfAbroad),
+            [StatSuspendStudentStatisticsField.SelfDissertation] = ParseCount(raw.SelfDissertation, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfDissertation),
+            [StatSuspendStudentStatisticsField.SelfEnvironment] = ParseCount(raw.SelfEnvironment, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfEnvironment),
+            [StatSuspendStudentStatisticsField.SelfFamily] = ParseCount(raw.SelfFamily, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfFamily),
+            [StatSuspendStudentStatisticsField.SelfExam] = ParseCount(raw.SelfExam, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfExam),
+            [StatSuspendStudentStatisticsField.SelfOther] = ParseCount(raw.SelfOther, raw.SourceRowNumber, StatSuspendStudentStatisticsField.SelfOther),
+            [StatSuspendStudentStatisticsField.OrderedViolate] = ParseCount(raw.OrderedViolate, raw.SourceRowNumber, StatSuspendStudentStatisticsField.OrderedViolate),
+            [StatSuspendStudentStatisticsField.OrderedOther] = ParseCount(raw.OrderedOther, raw.SourceRowNumber, StatSuspendStudentStatisticsField.OrderedOther),
         };
 
     private static StatSuspendStudentStatisticsRawRow ReadRawRow(
@@ -287,12 +250,154 @@ public sealed class StatSuspendStudentStatisticsApplyBusinessRulesStage(
     private StatSuspendStudentStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 
-    private sealed record MeasureSpec(
-        StatSuspendStudentStatisticsField Field,
-        string IdentityStatus,
-        string SuspendStatus,
-        string Term,
-        string Factor);
+    private const string DefaultSemester = "2";
+
+
+    private static string ParseYear(string value, int sourceRowNumber)
+    {
+        var trimmed = value.Trim();
+        if (trimmed.Length == 3 && trimmed.All(char.IsDigit))
+        {
+            return trimmed;
+        }
+
+        throw ValidationError(
+            "InvalidYear",
+            $"Invalid year '{value}'.",
+            sourceRowNumber,
+            StatSuspendStudentStatisticsField.Year);
+    }
+
+    private static string ParseSemester(string? value, int sourceRowNumber)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return DefaultSemester;
+        }
+
+        var trimmed = value.Trim();
+        if (trimmed == DefaultSemester)
+        {
+            return trimmed;
+        }
+
+        throw ValidationError(
+            "InvalidSemester",
+            $"學13 suspend statistics only supports semester '{DefaultSemester}', but got '{value}'.",
+            sourceRowNumber,
+            StatSuspendStudentStatisticsField.Semester);
+    }
+
+    private static string NormalizeUniversityId(string value, int sourceRowNumber)
+    {
+        var normalized = value.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return UniversityCode.FromText(normalized);
+        }
+
+        throw ValidationError(
+            "InvalidUniversityId",
+            $"Invalid university id '{value}'.",
+            sourceRowNumber,
+            StatSuspendStudentStatisticsField.UniversityId);
+    }
+
+    private static string NormalizeDepartmentId(string value, int sourceRowNumber)
+        => NormalizeRequiredText(value, sourceRowNumber, StatSuspendStudentStatisticsField.DepartmentId, maxLength: 12);
+
+    private static string NormalizeDepartmentName(string value, int sourceRowNumber)
+        => NormalizeRequiredText(value, sourceRowNumber, StatSuspendStudentStatisticsField.DepartmentName, maxLength: 100)
+            .Normalize(NormalizationForm.FormKC);
+
+    private static string NormalizeDns(string value, int sourceRowNumber)
+        => NormalizeRequiredText(value, sourceRowNumber, StatSuspendStudentStatisticsField.Dns, maxLength: 12);
+
+    private static string NormalizeLevel(string value, int sourceRowNumber)
+        => NormalizeRequiredText(value, sourceRowNumber, StatSuspendStudentStatisticsField.Level, maxLength: 12);
+
+    private static string ParseGender(string value, int sourceRowNumber)
+    {
+        var trimmed = value.Trim();
+        return trimmed switch
+        {
+            "男" or "Male" => "Male",
+            "女" or "Female" => "Female",
+            _ when !string.IsNullOrWhiteSpace(trimmed) && trimmed.Length <= 40 => trimmed,
+            _ => throw ValidationError(
+                "InvalidGender",
+                $"Invalid gender '{value}'.",
+                sourceRowNumber,
+                StatSuspendStudentStatisticsField.Gender),
+        };
+    }
+
+    private static int ParseCount(string value, int sourceRowNumber, StatSuspendStudentStatisticsField field)
+    {
+        var trimmed = value.Trim();
+        if (int.TryParse(trimmed, out var parsed))
+        {
+            return parsed;
+        }
+
+        throw ValidationError(
+            "InvalidCount",
+            $"Invalid integer value '{value}' for {field}.",
+            sourceRowNumber,
+            field);
+    }
+
+    private static void EnsureSuspendTotalMatches(int suspendTotal, IReadOnlyList<int> reasonCounts, int sourceRowNumber)
+    {
+        var sum = reasonCounts.Sum(static count => (long)count);
+        if (suspendTotal != sum)
+        {
+            throw ValidationError(
+                "SuspendTotalMismatch",
+                $"Suspend total '{suspendTotal}' does not match reason subtotal '{sum}'.",
+                sourceRowNumber,
+                StatSuspendStudentStatisticsField.SuspendTotal);
+        }
+    }
+
+    private static string NormalizeRequiredText(
+        string value,
+        int sourceRowNumber,
+        StatSuspendStudentStatisticsField field,
+        int maxLength)
+    {
+        var trimmed = value.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            throw ValidationError(
+                "MissingCellValue",
+                $"Missing required value for {field}.",
+                sourceRowNumber,
+                field);
+        }
+
+        if (trimmed.Length > maxLength)
+        {
+            throw ValidationError(
+                "FieldTooLong",
+                $"{field} exceeds max length {maxLength}.",
+                sourceRowNumber,
+                field);
+        }
+
+        return trimmed;
+    }
+
+    private static StatSuspendStudentStatisticsImportException ValidationError(
+        string code,
+        string message,
+        int sourceRowNumber,
+        StatSuspendStudentStatisticsField field)
+        => new(
+        [
+            new(code, message, sourceRowNumber, field.ToString()),
+        ]);
+
 }
 
 [Stage("ShapeTarget")]
@@ -300,8 +405,113 @@ public sealed class StatSuspendStudentStatisticsShapeTargetStage(
     StatSuspendStudentStatisticsSeedPipelineContext? context = null)
     : IShapeTargetStage<StatSuspendStudentStatisticsBusinessRulesResult, StatSuspendStudentStatisticsBatch>
 {
+    private const string DefaultDataSource = "STAT";
+    private const string NormalIdentityStatus = "Normal";
+    private const string SuspendIdentityStatus = "Suspend";
+    private const string StudentInitiatedSuspendStatus = "StudentInitiatedSuspend";
+    private const string UniversityOrderedSuspendStatus = "UniversityOrderedSuspend";
+    private const string TotalTerm = "TOTAL";
+    private const string DefaultTerm = "-";
+    private const string DefaultFactor = "-";
+    private const string DefaultSuspendStatus = "-";
+
+    private static readonly MeasureSpec[] PersistedMeasures =
+    [
+        new(StatSuspendStudentStatisticsField.StudentTotal, NormalIdentityStatus, DefaultSuspendStatus, DefaultTerm, DefaultFactor),
+        new(StatSuspendStudentStatisticsField.SelfInjuries, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N001"),
+        new(StatSuspendStudentStatisticsField.SelfEconomy, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N002"),
+        new(StatSuspendStudentStatisticsField.SelfExpectation, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N003"),
+        new(StatSuspendStudentStatisticsField.SelfStudies, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N004"),
+        new(StatSuspendStudentStatisticsField.SelfWork, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N005"),
+        new(StatSuspendStudentStatisticsField.SelfPregnant, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N006"),
+        new(StatSuspendStudentStatisticsField.SelfParental, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N007"),
+        new(StatSuspendStudentStatisticsField.SelfConscript, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N008"),
+        new(StatSuspendStudentStatisticsField.SelfAbroad, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N009"),
+        new(StatSuspendStudentStatisticsField.SelfDissertation, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N010"),
+        new(StatSuspendStudentStatisticsField.SelfEnvironment, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N011"),
+        new(StatSuspendStudentStatisticsField.SelfFamily, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N012"),
+        new(StatSuspendStudentStatisticsField.SelfExam, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N013"),
+        new(StatSuspendStudentStatisticsField.SelfOther, SuspendIdentityStatus, StudentInitiatedSuspendStatus, TotalTerm, "N014"),
+        new(StatSuspendStudentStatisticsField.OrderedViolate, SuspendIdentityStatus, UniversityOrderedSuspendStatus, TotalTerm, "N015"),
+        new(StatSuspendStudentStatisticsField.OrderedOther, SuspendIdentityStatus, UniversityOrderedSuspendStatus, TotalTerm, "N014"),
+    ];
+
+
     public StatSuspendStudentStatisticsBatch Execute(StatSuspendStudentStatisticsBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode);
+    {
+        var rows = input.Rows.SelectMany(raw => PersistedMeasures.Select(measure => new StatSuspendStudentStatisticsRow(
+            raw.SourceRowNumber,
+            raw.Year,
+            raw.Semester,
+            DefaultDataSource,
+            raw.UniversityId,
+            raw.UniversityKey,
+            raw.DepartmentId,
+            raw.DepartmentName,
+            raw.Level,
+            raw.Dns,
+            raw.Gender,
+            raw.Class,
+            raw.PeriodKey,
+            measure.Term,
+            measure.Factor,
+            measure.IdentityStatus,
+            measure.SuspendStatus,
+            raw.Measures[measure.Field]))).ToArray();
+        var universityRows = rows
+            .GroupBy(static row => new
+            {
+                row.PeriodKey,
+                row.DataSource,
+                row.UniversityKey,
+                row.Level,
+                row.Dns,
+                row.Term,
+                row.Factor,
+                row.IdentityStatus,
+                row.Gender,
+                row.SuspendStatus,
+            })
+            .OrderBy(static group => group.Key.PeriodKey, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.DataSource, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.UniversityKey, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.Level, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.Dns, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.Term, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.Factor, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.IdentityStatus, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.Gender, StringComparer.Ordinal)
+            .ThenBy(static group => group.Key.SuspendStatus, StringComparer.Ordinal)
+            .Select(group => new StatSuspendStudentStatisticsUniversityRow(
+                PeriodKey: group.Key.PeriodKey,
+                DataSource: group.Key.DataSource,
+                UniversityKey: group.Key.UniversityKey,
+                Level: group.Key.Level,
+                Dns: group.Key.Dns,
+                Term: group.Key.Term,
+                Factor: group.Key.Factor,
+                IdentityStatus: group.Key.IdentityStatus,
+                Gender: group.Key.Gender,
+                SuspendStatus: group.Key.SuspendStatus,
+                Count: CheckedSummaryCount(group.Sum(static row => (long)row.Count), group.First().SourceRowNumber)))
+            .ToArray();
+        return new(rows, universityRows, input.UniversityResolutionMode);
+    }
+
+    private static int CheckedSummaryCount(long count, int sourceRowNumber)
+    {
+        if (count is < int.MinValue or > int.MaxValue)
+            throw new StatSuspendStudentStatisticsImportException([new("SummaryCountOutOfRange", "University summary count exceeds the target Int32 range.", sourceRowNumber, "Count")]);
+        return (int)count;
+    }
+
+    private sealed record MeasureSpec(
+        StatSuspendStudentStatisticsField Field,
+        string IdentityStatus,
+        string SuspendStatus,
+        string Term,
+        string Factor);
+
 
     ErrorCollection<StatSuspendStudentStatisticsBatch> IStage<StatSuspendStudentStatisticsBusinessRulesResult, ErrorCollection<StatSuspendStudentStatisticsBatch>>.Execute(StatSuspendStudentStatisticsBusinessRulesResult input)
         => StatSuspendStudentStatisticsSeedStageExecution.Execute(
@@ -310,7 +520,7 @@ public sealed class StatSuspendStudentStatisticsShapeTargetStage(
             input,
             RequiredContext(),
             static source => source.Rows.Count,
-            static output => output.Rows.Count);
+            static output => output.Rows.Count + output.UniversityRows.Count);
 
     private StatSuspendStudentStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
@@ -349,49 +559,26 @@ public sealed class StatSuspendStudentStatisticsPrepareWriteStage(
             IdentityStatus: row.IdentityStatus,
             SuspendStatus: row.SuspendStatus)).ToArray();
 
-        var universityRows = detailRows
-            .GroupBy(static row => new
-            {
-                row.RptMstKey,
-                row.DataSource,
-                row.UniversityKey,
-                row.Level,
-                row.Dns,
-                row.Term,
-                row.Factor,
-                row.IdentityStatus,
-                row.Gender,
-                row.SuspendStatus,
-            })
-            .OrderBy(static group => group.Key.RptMstKey, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.DataSource, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.UniversityKey, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.Level, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.Dns, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.Term, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.Factor, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.IdentityStatus, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.Gender, StringComparer.Ordinal)
-            .ThenBy(static group => group.Key.SuspendStatus, StringComparer.Ordinal)
-            .Select((group, index) => new StatSuspendStudentStatisticsWritePlanUniversityRow(
+        var universityRows = input.Batch.UniversityRows
+            .Select((row, index) => new StatSuspendStudentStatisticsWritePlanUniversityRow(
                 RptSeq: index,
                 TemporarySuspendKey: $"DRYRUN-STAT-SUSPEND-UNIVERSITY-{index + 1:000000}",
                 SuspendSerialKey: 1,
-                RptMstKey: group.Key.RptMstKey,
-                DataSource: group.Key.DataSource,
-                UniversityKey: group.Key.UniversityKey,
-                Level: group.Key.Level,
-                Dns: group.Key.Dns,
-                Term: group.Key.Term,
-                Factor: group.Key.Factor,
-                IdentityStatus: group.Key.IdentityStatus,
-                Gender: group.Key.Gender,
-                Count: group.Sum(static row => row.Count),
+                RptMstKey: row.PeriodKey,
+                DataSource: row.DataSource,
+                UniversityKey: row.UniversityKey,
+                Level: row.Level,
+                Dns: row.Dns,
+                Term: row.Term,
+                Factor: row.Factor,
+                IdentityStatus: row.IdentityStatus,
+                Gender: row.Gender,
+                SuspendStatus: row.SuspendStatus,
+                Count: row.Count,
                 HaveData: "Y",
                 Active: "N",
                 TransactionUserKey: "Robot",
-                TransactionUserSerialKey: 1,
-                SuspendStatus: group.Key.SuspendStatus))
+                TransactionUserSerialKey: 1))
             .ToArray();
 
         return new StatSuspendStudentStatisticsWritePlan(
@@ -413,7 +600,7 @@ public sealed class StatSuspendStudentStatisticsPrepareWriteStage(
                 input,
                 pipelineContext.Request.Target == StatSuspendStudentStatisticsPersistenceTarget.Json),
             pipelineContext,
-            static source => source.Batch.Rows.Count,
+            static source => source.Batch.Rows.Count + source.Batch.UniversityRows.Count,
             static output => output.DetailRows.Count + output.UniversityRows.Count);
     }
 
@@ -484,7 +671,7 @@ public sealed class StatSuspendStudentStatisticsProjectResultStage(
 }
 
 public sealed record StatSuspendStudentStatisticsBusinessRulesResult(
-    IReadOnlyList<StatSuspendStudentStatisticsRow> Rows,
+    IReadOnlyList<StatSuspendStudentStatisticsRuledRow> Rows,
     string UniversityResolutionMode);
 
 public sealed record StatSuspendStudentStatisticsPrepareWriteInput(

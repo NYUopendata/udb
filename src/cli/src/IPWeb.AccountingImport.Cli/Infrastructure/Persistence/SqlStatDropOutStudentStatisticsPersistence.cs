@@ -23,8 +23,13 @@ public sealed class SqlStatDropOutStudentStatisticsPersistence(
             : sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.UniversityRows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
 
-        var detailRows = writePlan.DetailRows.Select((row, index) => new StatDropOutStudentStatisticsDataModel(
-            RPT_SEQ: row.RptSeq,
+        var detailRows = writePlan.DetailRows.Select((row, index) =>
+        {
+            var rptSeq = checked((int)Convert.ToInt64(detailKeys[index], 16) - 1);
+            if (rptSeq < 0)
+                throw new InvalidOperationException("Allocated sequence must produce a nonnegative RPT_SEQ.");
+            return new StatDropOutStudentStatisticsDataModel(
+            RPT_SEQ: rptSeq,
             DROP_OUT_KEY: detailKeys[index],
             DROP_OUT_SERIAL_KEY: row.DropOutSerialKey,
             RPT_MST_KEY: row.RptMstKey,
@@ -44,10 +49,16 @@ public sealed class SqlStatDropOutStudentStatisticsPersistence(
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey,
             CLASS: row.Class,
             IDENTITY_STATUS: row.IdentityStatus,
-            DROPOUT_STATUS: row.DropoutStatus));
+            DROPOUT_STATUS: row.DropoutStatus);
+        });
 
-        var universityRows = writePlan.UniversityRows.Select((row, index) => new StatUniversityDropOutStudentStatisticsDataModel(
-            RPT_SEQ: row.RptSeq,
+        var universityRows = writePlan.UniversityRows.Select((row, index) =>
+        {
+            var rptSeq = checked((int)Convert.ToInt64(universityKeys[index], 16) - 1);
+            if (rptSeq < 0)
+                throw new InvalidOperationException("Allocated sequence must produce a nonnegative RPT_SEQ.");
+            return new StatUniversityDropOutStudentStatisticsDataModel(
+            RPT_SEQ: rptSeq,
             DROP_OUT_KEY: universityKeys[index],
             DROP_OUT_SERIAL_KEY: row.DropOutSerialKey,
             RPT_MST_KEY: row.RptMstKey,
@@ -64,10 +75,13 @@ public sealed class SqlStatDropOutStudentStatisticsPersistence(
             TRX_DATE: trxDate,
             TRX_USER_KEY: row.TransactionUserKey,
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey,
-            DROPOUT_STATUS: row.DropoutStatus));
+            DROPOUT_STATUS: row.DropoutStatus);
+        });
 
-        context.BulkInsert(StatDropOutStudentStatisticsDataTables.CreateDetail(detailRows));
-        context.BulkInsert(StatDropOutStudentStatisticsDataTables.CreateUniversity(universityRows));
+        var detailTable = StatDropOutStudentStatisticsDataTables.CreateDetail(detailRows);
+        var universityTable = StatDropOutStudentStatisticsDataTables.CreateUniversity(universityRows);
+        context.BulkInsert(detailTable);
+        context.BulkInsert(universityTable);
         context.Commit();
 
         var preparedRowCount = writePlan.DetailRows.Count + writePlan.UniversityRows.Count;

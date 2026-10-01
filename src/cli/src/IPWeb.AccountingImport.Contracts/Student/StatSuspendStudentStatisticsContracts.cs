@@ -66,6 +66,22 @@ public sealed record StatSuspendStudentStatisticsRawRow(
     string OrderedViolate,
     string OrderedOther);
 
+[DataContract("student.stat_suspend_student_statistics.ruled_row")]
+public sealed record StatSuspendStudentStatisticsRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string Semester,
+    string UniversityId,
+    string UniversityKey,
+    string DepartmentId,
+    string DepartmentName,
+    string Level,
+    string Dns,
+    string Gender,
+    string? Class,
+    string PeriodKey,
+    IReadOnlyDictionary<StatSuspendStudentStatisticsField, int> Measures);
+
 [DataContract("student.stat_suspend_student_statistics.normalized_row")]
 public sealed record StatSuspendStudentStatisticsRow(
     int SourceRowNumber,
@@ -87,9 +103,24 @@ public sealed record StatSuspendStudentStatisticsRow(
     string SuspendStatus,
     int Count);
 
+[DataContract("student.stat_suspend_student_statistics.university_row")]
+public sealed record StatSuspendStudentStatisticsUniversityRow(
+    string PeriodKey,
+    string DataSource,
+    string UniversityKey,
+    string Level,
+    string Dns,
+    string Term,
+    string Factor,
+    string IdentityStatus,
+    string Gender,
+    string SuspendStatus,
+    int Count);
+
 [DataContract("student.stat_suspend_student_statistics.batch")]
 public sealed record StatSuspendStudentStatisticsBatch(
     IReadOnlyList<StatSuspendStudentStatisticsRow> Rows,
+    IReadOnlyList<StatSuspendStudentStatisticsUniversityRow> UniversityRows,
     string UniversityResolutionMode);
 
 [DataContract("student.stat_suspend_student_statistics.write_plan")]

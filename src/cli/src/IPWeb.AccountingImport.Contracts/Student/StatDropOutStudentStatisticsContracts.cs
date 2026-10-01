@@ -65,6 +65,22 @@ public sealed record StatDropOutStudentStatisticsRawRow(
     string OrderedResumed,
     string OrderedOther);
 
+[DataContract("student.stat_drop_out_student_statistics.ruled_row")]
+public sealed record StatDropOutStudentStatisticsRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string Semester,
+    string UniversityId,
+    string UniversityKey,
+    string DepartmentId,
+    string DepartmentName,
+    string Level,
+    string Dns,
+    string Gender,
+    string? Class,
+    string PeriodKey,
+    IReadOnlyDictionary<StatDropOutStudentStatisticsField, int> Measures);
+
 [DataContract("student.stat_drop_out_student_statistics.normalized_row")]
 public sealed record StatDropOutStudentStatisticsRow(
     int SourceRowNumber,
@@ -85,9 +101,23 @@ public sealed record StatDropOutStudentStatisticsRow(
     string DropoutStatus,
     int Count);
 
+[DataContract("student.stat_drop_out_student_statistics.university_row")]
+public sealed record StatDropOutStudentStatisticsUniversityRow(
+    string PeriodKey,
+    string DataSource,
+    string UniversityKey,
+    string Level,
+    string Dns,
+    string Factor,
+    string IdentityStatus,
+    string Gender,
+    string DropoutStatus,
+    int Count);
+
 [DataContract("student.stat_drop_out_student_statistics.batch")]
 public sealed record StatDropOutStudentStatisticsBatch(
     IReadOnlyList<StatDropOutStudentStatisticsRow> Rows,
+    IReadOnlyList<StatDropOutStudentStatisticsUniversityRow> UniversityRows,
     string UniversityResolutionMode);
 
 [DataContract("student.stat_drop_out_student_statistics.write_plan")]

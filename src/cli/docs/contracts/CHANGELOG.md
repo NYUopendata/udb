@@ -1,7 +1,7 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.90.0
+- Version: 1.91.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
@@ -1198,3 +1198,7 @@ StatStudent1.2.2：補同表連續RPT_SEQ correctness fix及STATUS/COUNT persist
 ## 2026-10-01 學16角色重審 0.3.0
 
 Rules source-school typed metrics；Shape owns5system targets；stageprivate parser，QueryService readonly period DTO exact SQL；修正重複匯入RPT_SEQ碰PK與count超界驗證，schema17欄不變。Contract及QA須先review後red及fill。
+
+## 2026-10-01 STAT休退學職責複核0.2.0
+
+Rules sourcegrain→Shape detail與universitysummary→Prepare technicalplan；private numeric／readonlyperiodQueryDTO、repeatPK修正、subtotal與summaryoverflow guard及productionnullable對齊；原orderedJSON及legacy numeric/token保持。Contract/QA review後正式red，再fill。

@@ -25,14 +25,14 @@ public static class StatDropOutStudentStatisticsDataTables
                 row.DNS,
                 row.FACTOR,
                 row.GENDER,
-                row.COUNT,
+                row.COUNT is null ? DBNull.Value : row.COUNT.Value,
                 row.HAVE_DATA,
                 row.ACTIVE,
                 row.TRX_DATE,
                 row.TRX_USER_KEY,
                 row.TRX_USER_SERIAL_KEY,
                 row.CLASS is null ? DBNull.Value : row.CLASS,
-                row.IDENTITY_STATUS,
+                row.IDENTITY_STATUS is null ? DBNull.Value : row.IDENTITY_STATUS,
                 row.DROPOUT_STATUS);
         }
 
@@ -56,7 +56,7 @@ public static class StatDropOutStudentStatisticsDataTables
                 row.FACTOR,
                 row.IDENTITY_STATUS,
                 row.GENDER,
-                row.COUNT,
+                row.COUNT is null ? DBNull.Value : row.COUNT.Value,
                 row.HAVE_DATA,
                 row.ACTIVE,
                 row.TRX_DATE,
@@ -83,14 +83,14 @@ public static class StatDropOutStudentStatisticsDataTables
         AddRequiredStringColumn(table, "DNS", 12);
         AddRequiredStringColumn(table, "FACTOR", 12);
         AddRequiredStringColumn(table, "GENDER", 40);
-        AddRequiredColumn<int>(table, "COUNT");
+        table.Columns.Add("COUNT", typeof(int)).AllowDBNull = true;
         AddRequiredStringColumn(table, "HAVE_DATA", 1);
         AddRequiredStringColumn(table, "ACTIVE", 1);
         AddRequiredStringColumn(table, "TRX_DATE", 19);
         AddRequiredStringColumn(table, "TRX_USER_KEY", 12);
         AddRequiredColumn<int>(table, "TRX_USER_SERIAL_KEY");
         AddOptionalStringColumn(table, "CLASS", 200);
-        AddRequiredStringColumn(table, "IDENTITY_STATUS", 12);
+        AddOptionalStringColumn(table, "IDENTITY_STATUS", 12);
         AddRequiredStringColumn(table, "DROPOUT_STATUS", 35);
         return table;
     }
@@ -109,7 +109,7 @@ public static class StatDropOutStudentStatisticsDataTables
         AddRequiredStringColumn(table, "FACTOR", 12);
         AddRequiredStringColumn(table, "IDENTITY_STATUS", 12);
         AddRequiredStringColumn(table, "GENDER", 40);
-        AddRequiredColumn<int>(table, "COUNT");
+        table.Columns.Add("COUNT", typeof(int)).AllowDBNull = true;
         AddRequiredStringColumn(table, "HAVE_DATA", 1);
         AddRequiredStringColumn(table, "ACTIVE", 1);
         AddRequiredStringColumn(table, "TRX_DATE", 19);
