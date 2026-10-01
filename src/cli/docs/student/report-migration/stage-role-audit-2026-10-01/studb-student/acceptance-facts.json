@@ -1,0 +1,188 @@
+{
+  "sourceRows": 147,
+  "rowsPerRun": 1176,
+  "dbRows": 2352,
+  "lexical": "PASS",
+  "sourcePins": "PASS",
+  "yearAndFixedCodes": "PASS",
+  "phases": [
+    {
+      "phase": "before",
+      "wholeJson": "PASS",
+      "all13DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    },
+    {
+      "phase": "after",
+      "wholeJson": "PASS",
+      "all13DbFields": "PASS",
+      "schema": "PASS",
+      "sequence": "PASS"
+    }
+  ],
+  "numericBuckets": 8,
+  "zeroRowsTwoRuns": 1062,
+  "numericTotals": [
+    {
+      "year": 114,
+      "educationSystemId": "2R",
+      "values": [
+        147,
+        408
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "2T",
+      "values": [
+        147,
+        5264
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "4R",
+      "values": [
+        147,
+        607661
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "4T",
+      "values": [
+        147,
+        97631
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "5",
+      "values": [
+        147,
+        64743
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "D",
+      "values": [
+        147,
+        23117
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "MR",
+      "values": [
+        147,
+        115301
+      ]
+    },
+    {
+      "year": 114,
+      "educationSystemId": "MT",
+      "values": [
+        147,
+        51091
+      ]
+    }
+  ],
+  "degreeReferences": "NOT_REQUIRED",
+  "formalSchoolReferences": "NOT_RUN",
+  "database": "IPWEB_STUDB_STUDENT_ROLES_20261002",
+  "workdir": "/tmp/student-studb-student-role-20261002",
+  "afterSnapshots": {
+    "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+    "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+    "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+  },
+  "negatives": {
+    "negativeCases": [
+      {
+        "case": "actualBulkFailure",
+        "error": null,
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      },
+      {
+        "case": "missingSchool",
+        "error": "UniversityKeyNotFound",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      },
+      {
+        "case": "unavailableSchool",
+        "error": "UniversityLookupUnavailable",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      },
+      {
+        "case": "actualLateSequenceOverflow",
+        "error": "UnexpectedImportError",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "c637157e7e695ebafdf361b77d3e15596cedbe95d6a38f8cdaf2eded1f3e3d32"
+        }
+      },
+      {
+        "case": "invalidCliYear",
+        "error": "InvalidYear",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      },
+      {
+        "case": "lateInvalidInteger",
+        "error": "InvalidInteger",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      },
+      {
+        "case": "lateShapeCapacity",
+        "error": "FieldTooLong",
+        "result": "PASS",
+        "beforeAfterHashes": {
+          "db": "8612bbeb7a8310ff6c5b04fe384f76d94dfcacb08fd077de5f0332e679b97464",
+          "schema": "8e886b00ace85e67512bb89024e331e49024152c2dc64520975ab1b9a0e88648",
+          "sequence": "a92a97b7cb3d45c2273213cca890e9cae5bacfa6d4d4e1cc86b507bea3e6aa01"
+        }
+      }
+    ],
+    "referenceRowsAndSchemaRestored": true,
+    "schoolPrimaryKeyRestored": true,
+    "primaryKeyHash": "de33df23282457ddd6e6ade91a233d6fb176686919e69f46ad5e1fab8cf594c5",
+    "fixtureSetupNote": "Initial ALTER widening was rejected before mutation because key is PK; resumed only lateShape with temporary PK drop/widen; restored original clustered two-column PK, full149rows and schema",
+    "lateShapeRow": 148
+  },
+  "reference": {
+    "schools": 149,
+    "schoolHash": "4b41abcfca37e63c7301f55f8583bd8f65d4e473c67ba0c140545969178ed02b",
+    "schoolSchemaHash": "997bb1ac3b636a83076296f5212314cf53f34bb5a6b5af71edfc896f3c53d192",
+    "mode": "source-derived schools; degree codes fixed legacy no degree query or simulation",
+    "formal": "NOT_RUN"
+  },
+  "sequenceReadiness": "NOW2352>MAX2351; first new RPT_SEQ=oldNOW; wide minus one checked; no runtime MAXrepair"
+}

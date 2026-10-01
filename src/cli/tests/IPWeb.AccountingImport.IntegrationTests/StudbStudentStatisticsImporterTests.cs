@@ -20,6 +20,42 @@ public sealed class StudbStudentStatisticsImporterTests
         }
         finally{Directory.Delete(Path.GetDirectoryName(path)!,true);}
     }
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Typed_year_rule_stops_before_university_lookup(int year)
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([Headers, ["0001","12","0","2","3","4","5","6","7"]], "114在學生", "學基庫.xlsx");
+        try
+        {
+            var university = new CountingUniversity(); var persistence = new Persistence();
+            var outcome = new StudbStudentStatisticsImporter(new OpenXmlWorksheetReader(), university, persistence).Import(new(path, "114在學生", year));
+            Assert.False(outcome.Success); var issue = Assert.Single(outcome.Issues);
+            Assert.Equal(("InvalidYear", "Year"), (issue.Code, issue.Field)); Assert.Null(issue.SourceRowNumber);
+            Assert.Equal(["ReadSource", "Validate"], outcome.StageTraces.Select(t => t.Stage));
+            Assert.Equal(0, university.Calls); Assert.Equal(0, persistence.Calls);
+        }
+        finally { Directory.Delete(Path.GetDirectoryName(path)!, true); }
+    }
+    [Fact]
+    public void Late_Shape_capacity_stops_without_Prepare_or_Commit()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([Headers, ["0001","12","0","2","3","4","5","6","7"], ["0002","0","0","0","0","0","0","0","0"]], "114在學生", "學基庫.xlsx");
+        try
+        {
+            var persistence = new Persistence();
+            var outcome = new StudbStudentStatisticsImporter(new OpenXmlWorksheetReader(), new CountingUniversity(true), persistence).Import(new(path, "114在學生", 114));
+            Assert.False(outcome.Success); var issue = Assert.Single(outcome.Issues);
+            Assert.Equal(("FieldTooLong", "UniversityKey", 3), (issue.Code, issue.Field, issue.SourceRowNumber));
+            Assert.Equal(["ReadSource", "Validate", "ApplyBusinessRules"], outcome.StageTraces.Select(t => t.Stage)); Assert.Equal(0, persistence.Calls);
+        }
+        finally { Directory.Delete(Path.GetDirectoryName(path)!, true); }
+    }
+    private sealed class CountingUniversity(bool lateLong = false) : IUniversityKeyResolver
+    {
+        public int Calls { get; private set; } public string Mode => "test";
+        public string Resolve(string id, int row) { Calls++; return lateLong && Calls == 2 ? new string('X', 13) : "UNI-" + id; }
+    }
     private sealed class University:IUniversityKeyResolver{public string Mode=>"test";public string Resolve(string id,int row)=>"UNI-"+id;}
     private sealed class Persistence:IStudbStudentStatisticsPersistence
     {

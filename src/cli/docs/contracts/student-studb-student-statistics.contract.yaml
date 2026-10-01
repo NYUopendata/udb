@@ -2,7 +2,7 @@ schema: ipweb.contract.v1
 id: student.studb_student_statistics.import
 kind: cli_import_contract
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   status: approved-for-implementation
   created_date: '2026-10-01'
   changelog_ref: CHANGELOG.md#studentstudb_student_statisticsimport
@@ -29,9 +29,9 @@ pipeline:
   - ProjectResult
   responsibility:
     ReadSource: normalized_workbook_and_explicit_year_metadata
-    Validate: nonempty_positiveyear_university_header_no_duplicate_headers
-    ApplyBusinessRules: legacy_TypeDescriptor_Int32_conversion_university_lookup_school_DTO_with_eight_fixed_code_counts
-    ShapeTarget: school_major_eight_rows_preserve_zeros_no_parsing_or_lookup
+    Validate: original_nonempty_university_header_cell_structure_no_duplicates
+    ApplyBusinessRules: positive_year_first_then_original_TypeDescriptor_conversion_university_lookup_school_DTO_with_eight_source_header_counts
+    ShapeTarget: source_header_to_original_eight_fixed_codes_school_major_expansion_preserve_zeros_and_true_target_capacity_no_parsing_or_lookup
     PrepareWrite: single_plan_audit_defaults_placeholder_sequence_and_keys
     Commit: existing_SYS_SEQ_keys_and_bulk_same_transaction
     ProjectResult: outcome_traces
@@ -89,3 +89,22 @@ quality:
   acceptance_status: source_JSON_MSSQL_schema_rollback_PASS
   full_source_tests: 147schools12cells_JSON1176_DB1176_second2352_13cols8degreebuckets_zeros_keys_sequencerollback
   formal_reference_note: no_degree_mock_or_degree_query_required_fixedcodes_are_legacy_contract_universitykeys_from_actual_snapshot
+
+role_amendment:
+  date: '2026-10-02'
+  qa_ref: ../student/report-migration/stage-role-audit-2026-10-01/studb-student/contract-qa.md
+  source_payload: existing_ProgramCount_EducationSystemId_renamed_SourceHeader_no_new_DTO_copy_callers_Rules_and_Shape_only
+  rules: positive_typed_year_private_first_preserve_InvalidYear_nullrow_Year_message_before_lookup_or_count_then_original_optional_counts_signed_hex_quote_whitespace_grammar
+  shape: original_source_program_name_to_fixed_target_code_then_8_rows_school_major_no_filter_no_sum_rewrite
+  target_max_utf16: {DataSource: 12, UniversityKey: 12, EducationSystemId: 12}
+  capacity: FieldTooLong_row_field_before_Prepare_no_truncate_NFKC
+  mixed_errors: typed_structural_first_without_aggregate_engine
+  cli: original_explicit_positive_year_input_grammar_before_read_unchanged
+  parser_helper: original_Rules_local_Count_TypeDescriptor_no_new_public_or_shared_helper
+  queries: original_parameterized_university_RIGHT_padded_id_ACTIVE_no_TOP_no_ORDER_first_reader_row_name_projection_first_blank_fallback_no_degree_lookup_or_simulation
+  prepare: original_technical_keys_audit_defaults_only
+  adapter: private_wide_hex_minus_one_checked_Int32_nonnegative_full_DataTable_before_Bulk_original_transaction_no_MAXrepair
+  acceptance: {database: IPWEB_STUDB_STUDENT_ROLES_20261002, sourceRows: 147, rowsPerRun: 1176, twoRuns: 2352, schemaColumns: 13, sourceSchools: 147, bootstrapSchools: 149, buckets: 8, zeroRowsTwoRuns: 1062}
+  formal_school_reference: NOT_RUN
+  degree_reference: NOT_REQUIRED_fixed_legacy_codes
+  bootstrap_readiness: 'NOW_VALUE > MAX(RPT_SEQ), equivalently NOW_VALUE >= MAX+1; first new RPT_SEQ equals previous NOW_VALUE; no runtime MAXrepair'

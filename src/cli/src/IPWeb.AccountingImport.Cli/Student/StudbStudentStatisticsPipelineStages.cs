@@ -31,7 +31,6 @@ public sealed class StudbStudentStatisticsValidateStage(StudbStudentStatisticsSe
     public StudbStudentStatisticsValidatedSource Execute(StudbStudentStatisticsSourceWorkbook input)
     {
         var issues = new List<ValidationIssue>();
-        if (input.AcademicYear <= 0) issues.Add(new("InvalidYear", "Academic year must be positive.", null, "Year"));
         if (input.Source.Rows.Count == 0) issues.Add(new("MissingDataRows", "At least one row is required.", null, null));
         var headers = new Dictionary<string,int>(StringComparer.Ordinal);
         for (var i=0; i<input.Source.Headers.Count; i++)
@@ -57,6 +56,7 @@ public sealed class StudbStudentStatisticsApplyBusinessRulesStage(IUniversityKey
 {
     public IReadOnlyList<StudbStudentStatisticsRuledRow> Execute(StudbStudentStatisticsValidatedSource input)
     {
+        ValidateAcademicYear(input.Source.AcademicYear);
         var result = new List<StudbStudentStatisticsRuledRow>();
         foreach (var row in input.Source.Source.Rows)
         {
@@ -73,13 +73,18 @@ public sealed class StudbStudentStatisticsApplyBusinessRulesStage(IUniversityKey
             if (string.IsNullOrWhiteSpace(universityKey)) throw new AccountingImportException([new("UniversityKeyNotFound", "University key is required.", row.RowNumber, "UniversityId")]);
             var programs = new StudbStudentStatisticsProgramCount[]
             {
-                new("D", Count("博士班")), new("MR", Count("碩士班(日間)")), new("MT", Count("碩士在職專班")),
-                new("4R", Count("學士班(日間)")), new("4T", Count("學士班(進修)")),
-                new("2R", Count("二專(日間)")), new("2T", Count("二專(進修)")), new("5", Count("五專")),
+                new("博士班", Count("博士班")), new("碩士班(日間)", Count("碩士班(日間)")), new("碩士在職專班", Count("碩士在職專班")),
+                new("學士班(日間)", Count("學士班(日間)")), new("學士班(進修)", Count("學士班(進修)")),
+                new("二專(日間)", Count("二專(日間)")), new("二專(進修)", Count("二專(進修)")), new("五專", Count("五專")),
             };
             result.Add(new(row.RowNumber, input.Source.AcademicYear, "STUDB", universityKey.Trim(), programs));
         }
         return result;
+    }
+    private static void ValidateAcademicYear(int year)
+    {
+        if (year <= 0)
+            throw new AccountingImportException([new("InvalidYear", "Academic year must be positive.", null, "Year")]);
     }
     ErrorCollection<IReadOnlyList<StudbStudentStatisticsRuledRow>> IStage<StudbStudentStatisticsValidatedSource, ErrorCollection<IReadOnlyList<StudbStudentStatisticsRuledRow>>>.Execute(StudbStudentStatisticsValidatedSource input)
         => StudbStudentStatisticsSeedStageExecution.Execute("ApplyBusinessRules", Execute, input, RequiredContext(),
@@ -95,10 +100,35 @@ public sealed class StudbStudentStatisticsShapeTargetStage(StudbStudentStatistic
     {
         var result = new List<StudbStudentStatisticsRow>();
         foreach (var row in input)
+        {
+            EnsureLength(row.DataSource, nameof(row.DataSource), row.SourceRowNumber);
+            EnsureLength(row.UniversityKey, nameof(row.UniversityKey), row.SourceRowNumber);
             foreach (var program in row.Programs)
-                result.Add(new StudbStudentStatisticsRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityKey, program.EducationSystemId, program.Count));
+            {
+                var educationSystemId = EducationSystemId(program.SourceHeader, row.SourceRowNumber);
+                EnsureLength(educationSystemId, nameof(StudbStudentStatisticsRow.EducationSystemId), row.SourceRowNumber);
+                result.Add(new StudbStudentStatisticsRow(row.SourceRowNumber, row.Year, row.DataSource, row.UniversityKey, educationSystemId, program.Count));
+            }
+        }
         return result;
     }
+    private static void EnsureLength(string value, string field, int sourceRowNumber)
+    {
+        if (value.Length > 12)
+            throw new AccountingImportException([new("FieldTooLong", $"{field} exceeds 12 characters.", sourceRowNumber, field)]);
+    }
+    private static string EducationSystemId(string sourceHeader, int sourceRowNumber) => sourceHeader switch
+    {
+        "博士班" => "D",
+        "碩士班(日間)" => "MR",
+        "碩士在職專班" => "MT",
+        "學士班(日間)" => "4R",
+        "學士班(進修)" => "4T",
+        "二專(日間)" => "2R",
+        "二專(進修)" => "2T",
+        "五專" => "5",
+        _ => throw new AccountingImportException([new("InvalidProgram", "Unknown source program header.", sourceRowNumber, "SourceHeader")]),
+    };
     ErrorCollection<IReadOnlyList<StudbStudentStatisticsRow>> IStage<IReadOnlyList<StudbStudentStatisticsRuledRow>, ErrorCollection<IReadOnlyList<StudbStudentStatisticsRow>>>.Execute(IReadOnlyList<StudbStudentStatisticsRuledRow> input)
         => StudbStudentStatisticsSeedStageExecution.Execute("ShapeTarget", Execute, input, RequiredContext(),
             static input => input.Count, static output => output.Count );

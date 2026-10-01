@@ -1,0 +1,28 @@
+{
+  "compiled": true,
+  "total": 25,
+  "assertionFailures": 19,
+  "passingControls": 6,
+  "failedTests": [
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"二專(進修)\", code: \"2T\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Legal_twelve_keys_and_signed_count_remain_unmodified",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"碩士在職專班\", code: \"MT\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_owns_target_capacity(field: \"UniversityKey\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"學士班(日間)\", code: \"4R\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"學士班(進修)\", code: \"4T\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Structural_error_precedes_typed_year_without_aggregate_engine",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Year_invariant_belongs_to_Rules_before_lookup(year: 0)",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Rules_program_payload_preserves_source_headers_instead_of_target_codes",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Late_sequence_overflow_materializes_before_first_Bulk",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"碩士班(日間)\", code: \"MR\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"博士班\", code: \"D\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 2147483649)",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Invalid_allocated_key_stops_before_Bulk(key: 4294967295)",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Year_invariant_belongs_to_Rules_before_lookup(year: -1)",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_owns_target_capacity(field: \"DataSource\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"二專(日間)\", code: \"2R\")",
+    "IPWeb.AccountingImport.UnitTests.StudbStudentStatisticsRoleTests.Shape_maps_source_program_name_to_original_target_code(header: \"五專\", code: \"5\")"
+  ],
+  "trx": "/tmp/student-studb-student-role-20261002/formal-red.trx"
+}

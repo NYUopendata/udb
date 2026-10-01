@@ -12,7 +12,7 @@ public sealed record StudbStudentStatisticsSourceWorkbook(SourceWorkbook Source,
 public sealed record StudbStudentStatisticsValidatedSource(StudbStudentStatisticsSourceWorkbook Source, IReadOnlyDictionary<string, int> Headers);
 
 [DataContract("student.studb_student_statistics.programcount")]
-public sealed record StudbStudentStatisticsProgramCount(string EducationSystemId, int Count);
+public sealed record StudbStudentStatisticsProgramCount(string SourceHeader, int Count);
 [DataContract("student.studb_student_statistics.ruledrow")]
 public sealed record StudbStudentStatisticsRuledRow(int SourceRowNumber, int Year, string DataSource, string UniversityKey, IReadOnlyList<StudbStudentStatisticsProgramCount> Programs);
 [DataContract("student.studb_student_statistics.row")]
