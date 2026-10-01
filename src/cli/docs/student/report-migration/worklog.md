@@ -1,7 +1,7 @@
 # Student Report Migration Worklog
 
 Document metadata:
-- Version: 1.31.0
+- Version: 1.32.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.32.0 / 2026-10-01: STAT suspension/dropout role closeout; four pipelines reviewed, twenty-two pending; next MOE assistant family.
   - 1.28.0 / 2026-10-01: In-student seven-role migration and 147-to-2352 full source acceptance; no pending in-scope student importer remains.
   - 1.27.0 / 2026-10-01: Canonical dropout migration accepts user-approved header typo and supersedes broken alternate; full source/DB parity with simulated HEIP reference.
   - 1.26.0 / 2026-10-01: STUDB suspension true-source/two-run/failed-Bulk rollback acceptance with simulated HEIP degree reference.
@@ -886,3 +887,11 @@ StatStudent role／correctness完整SOP commit：`e0e051437a3435e9383ea4b5368e03
 contract0.3.0／QA先review、formal14red＋controls後fill；Rules accepted school＋typedmetrics，Shape擁有五system codes／STUDB targets，report-only parser private，period readonly QueryService exactSQL，Prepare technicalonly。修正重複匯入RPT_SEQ碰非identityPK（同transaction SEQ_RPT allocatedcheckedkey−1）與超Int32 count漏UnexpectedImportError。FreshRoslyn26/182 semantic0errors／architecturegate獨立PASS才fullCLI786／Python84／build0。真實147×18rawtokens保持、same before/after完整JSONexact301；149fixture覆盖147source，two-runDB602／17欄／5numeric桶／SEQcontinuous、actualBulkjointrollback、duplicateperiodfailstop零writePASS。formalreferenceNOT_RUN。Finalcloseout review PASS，scope外與historicalCLI_DONE不升格全體架構PASS。[packet](stage-role-audit-2026-10-01/retention/)；其餘24pipeline仍依SOP，下一STAT休學／退學family。
 
 Retention role／correctness完整SOP commit：`19881dafe6f1cebe8f4defc0633b40ee25f8a088`；第二人finalreview PASS，下一STAT休學／退學family。
+
+## 2026-10-01 統計處休學／退學職責與完整驗收
+
+實作 commit `097a2ca1a9dfcf8556970e3f2b053125bb7fd042`。兩 contract 0.2.0／QA／獨立設計先通過，55 compiled red（32 assertion failures／23 controls）後填充；Rules 保留來源系所與性別粒度，Shape 擁有17／13明細與校級彙總，Prepare 僅技術投影，report-only parser 收回 private，period lookup 沿 readonly QueryService／DTO 保持原 SQL。修正重複匯入主鍵與數值溢位、四表 nullable；既有七階段編排不變。Fresh Roslyn 26／182、semantic 0 errors，獨立架構 gate 後完整 CLI844／Python90／build0。
+
+真實休學18,986→每輪348,092、退學38,989→每輪545,896；raw／normalized28欄及修正前後完整 write plan exact。四表DDL／model／DataTables／actualDB逐欄一致；兩輪DB696,184／1,091,792、全部欄位／keys／SEQ通過。實際第二Bulk失敗共同回滾、duplicate period零寫入，負向前後完整表快照與SEQ hash相同。最終獨立review PASS、無未解 finding。150校來源衍生fixture，正式reference NOT_RUN。
+
+[packet](stage-role-audit-2026-10-01/stat-status/)；目前4個pipeline角色審查完成、其餘22待逐項；wrapper候選12待審，不以舊CLI_DONE升格全體PASS。下一批MOE兼任助理學17／18／19，兩來源依相同SOP。
