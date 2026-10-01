@@ -17,8 +17,8 @@ internal sealed class StatForeignStudentStatisticsSeedPipeline(
 
     private static readonly TrackedPipelineDefinition<StatForeignStudentStatisticsImportRequest, StatForeignStudentStatisticsImportOutcome> Definition =
         TrackedPipelineDefinition.Start<StatForeignStudentStatisticsImportRequest>("student.stat_foreign_student_statistics.import")
-            .ReadSource<StatForeignStudentStatisticsReadSourceStage, StatForeignStudentStatisticsSourceWorkbook>()
-            .Validate<StatForeignStudentStatisticsValidateStage, StatForeignStudentStatisticsValidatedSourceWorkbook>()
+            .ReadSource<StatForeignStudentStatisticsReadSourceStage, IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>>()
+            .Validate<StatForeignStudentStatisticsValidateStage, IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>>()
             .ApplyBusinessRules<StatForeignStudentStatisticsApplyBusinessRulesStage, StatForeignStudentStatisticsBusinessRulesResult>()
             .ShapeTarget<StatForeignStudentStatisticsShapeTargetStage, StatForeignStudentStatisticsBatch>()
             .PrepareWrite<StatForeignStudentStatisticsPrepareWriteStage, StatForeignStudentStatisticsWritePlan>()

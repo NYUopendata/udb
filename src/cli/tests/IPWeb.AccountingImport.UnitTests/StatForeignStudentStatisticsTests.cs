@@ -122,7 +122,7 @@ public sealed class StatForeignStudentStatisticsTests
     [Fact]
     public void Apply_business_rules_expands_current_student_sheet()
     {
-        var validated = new StatForeignStudentStatisticsValidateStage().Execute(new StatForeignStudentStatisticsSourceWorkbook(
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
             "學3-1~4",
             CurrentStudentHeaders,
@@ -131,7 +131,7 @@ public sealed class StatForeignStudentStatisticsTests
                     4,
                     ["114", "0001", "01111001", "教育學系", "D", "B", "20", "8", "12", "200", "10.50", "10", "4", "6", "5", "2", "3", "3", "1", "2", "2", "1", "1"]),
             ],
-            "flat"));
+            "flat")]);
 
         var business = new StatForeignStudentStatisticsApplyBusinessRulesStage(
             new StubUniversityResolver(),
@@ -165,7 +165,7 @@ public sealed class StatForeignStudentStatisticsTests
     [Fact]
     public void Apply_business_rules_expands_graduate_sheet()
     {
-        var validated = new StatForeignStudentStatisticsValidateStage().Execute(new StatForeignStudentStatisticsSourceWorkbook(
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
             "學3-5",
             GraduateHeaders,
@@ -174,7 +174,7 @@ public sealed class StatForeignStudentStatisticsTests
                     5,
                     ["114", "0001", "01111001", "教育學系", "D", "B", "392", "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2"]),
             ],
-            "flat"));
+            "flat")]);
 
         var business = new StatForeignStudentStatisticsApplyBusinessRulesStage(
             new StubUniversityResolver(),
@@ -197,7 +197,7 @@ public sealed class StatForeignStudentStatisticsTests
     [Fact]
     public void Apply_business_rules_keeps_raw_grade_for_by_grade_sheet()
     {
-        var validated = new StatForeignStudentStatisticsValidateStage().Execute(new StatForeignStudentStatisticsSourceWorkbook(
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
             "學3-7",
             ByGradeHeaders,
@@ -206,7 +206,7 @@ public sealed class StatForeignStudentStatisticsTests
                     5,
                     ["114", "0001", "01111001", "教育學系", "D", "B", "392", "191", "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2"]),
             ],
-            "flat"));
+            "flat")]);
 
         var business = new StatForeignStudentStatisticsApplyBusinessRulesStage(
             new StubUniversityResolver(),
@@ -245,7 +245,7 @@ public sealed class StatForeignStudentStatisticsTests
     [Fact]
     public void Apply_business_rules_rejects_rows_when_total_does_not_match_gender_sum()
     {
-        var validated = new StatForeignStudentStatisticsValidateStage().Execute(new StatForeignStudentStatisticsSourceWorkbook(
+        var validated = new StatForeignStudentStatisticsValidateStage().Execute([new StatForeignStudentStatisticsSourceWorkbook(
             "source.xlsx",
             "學3-1~4",
             CurrentStudentHeaders,
@@ -254,7 +254,7 @@ public sealed class StatForeignStudentStatisticsTests
                     4,
                     ["114", "0001", "01111001", "教育學系", "D", "B", "21", "8", "12", "200", "10.50", "10", "4", "6", "5", "2", "3", "3", "1", "2", "2", "1", "1"]),
             ],
-            "flat"));
+            "flat")]);
 
         var ex = Assert.Throws<StatForeignStudentStatisticsImportException>(() => new StatForeignStudentStatisticsApplyBusinessRulesStage(
             new StubUniversityResolver(),

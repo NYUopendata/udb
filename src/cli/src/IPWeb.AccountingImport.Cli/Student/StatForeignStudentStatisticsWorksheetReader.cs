@@ -6,6 +6,70 @@ namespace IPWeb.AccountingImport.Cli.Student;
 
 public sealed class StatForeignStudentStatisticsWorksheetReader
 {
+    private static readonly string[] SupportedSheetNames =
+    [
+        "學3-1~4",
+        "學3-5",
+        "學3-7",
+    ];
+
+    public IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook> ReadAll(StatForeignStudentStatisticsImportRequest request)
+        => ResolveSheetNames(request)
+            .Select(sheetName => Read(request with { SheetName = sheetName }))
+            .ToArray();
+
+    private static IReadOnlyList<string> ResolveSheetNames(StatForeignStudentStatisticsImportRequest request)
+    {
+        if (!string.IsNullOrWhiteSpace(request.SheetName))
+        {
+            return [request.SheetName.Trim()];
+        }
+
+        if (!File.Exists(request.FilePath))
+        {
+            throw new StatForeignStudentStatisticsImportException(
+            [
+                new("FileNotFound", $"File not found: {request.FilePath}", null, null),
+            ]);
+        }
+
+        var workbookSheets = ReadSheetNames(request.FilePath);
+        var supportedSheets = workbookSheets
+            .Where(static sheet => SupportedSheetNames.Contains(sheet, StringComparer.Ordinal))
+            .ToArray();
+
+        if (supportedSheets.Length > 0)
+        {
+            return supportedSheets;
+        }
+
+        if (workbookSheets.Length == 0)
+        {
+            throw new StatForeignStudentStatisticsImportException(
+            [
+                new("MissingWorksheet", "Workbook has no worksheets.", null, null),
+            ]);
+        }
+
+        return [workbookSheets[0]];
+    }
+
+    private static string[] ReadSheetNames(string filePath)
+    {
+        if (!File.Exists(filePath))
+        {
+            return [];
+        }
+
+        using var document = SpreadsheetDocument.Open(filePath, false);
+        return document.WorkbookPart?.Workbook?.Sheets?.Elements<Sheet>()
+            .Select(static sheet => sheet.Name?.Value?.Trim())
+            .Where(static name => !string.IsNullOrWhiteSpace(name))
+            .Cast<string>()
+            .ToArray()
+            ?? [];
+    }
+
     private const string RawGroupedSourceShape = "raw-grouped";
     private const string FlatSourceShape = "flat";
 

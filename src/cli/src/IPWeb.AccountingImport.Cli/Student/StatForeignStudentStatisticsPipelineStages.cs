@@ -686,19 +686,19 @@ public static class StatForeignStudentStatisticsPipelineStages
 public sealed class StatForeignStudentStatisticsReadSourceStage(
     StatForeignStudentStatisticsWorksheetReader reader,
     StatForeignStudentStatisticsSeedPipelineContext? context = null)
-    : IReadSourceStage<StatForeignStudentStatisticsImportRequest, StatForeignStudentStatisticsSourceWorkbook>
+    : IReadSourceStage<StatForeignStudentStatisticsImportRequest, IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>>
 {
-    public StatForeignStudentStatisticsSourceWorkbook Execute(StatForeignStudentStatisticsImportRequest input) => reader.Read(input);
+    public IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook> Execute(StatForeignStudentStatisticsImportRequest input) => reader.ReadAll(input);
 
-    ErrorCollection<StatForeignStudentStatisticsSourceWorkbook> IStage<StatForeignStudentStatisticsImportRequest, ErrorCollection<StatForeignStudentStatisticsSourceWorkbook>>.Execute(StatForeignStudentStatisticsImportRequest input)
+    ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>> IStage<StatForeignStudentStatisticsImportRequest, ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>>>.Execute(StatForeignStudentStatisticsImportRequest input)
         => StatForeignStudentStatisticsSeedStageExecution.Execute(
             "ReadSource",
             Execute,
             input,
             RequiredContext(),
             static _ => 1,
-            static output => output.Rows.Count,
-            output => RequiredContext().SetSourceRowCount(output.Rows.Count));
+            static output => output.Sum(static sheet => sheet.Rows.Count),
+            output => RequiredContext().SetSourceRowCount(output.Sum(static sheet => sheet.Rows.Count)));
 
     private StatForeignStudentStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
@@ -706,9 +706,33 @@ public sealed class StatForeignStudentStatisticsReadSourceStage(
 
 [Stage("Validate")]
 public sealed class StatForeignStudentStatisticsValidateStage(StatForeignStudentStatisticsSeedPipelineContext? context = null)
-    : IValidateStage<StatForeignStudentStatisticsSourceWorkbook, StatForeignStudentStatisticsValidatedSourceWorkbook>
+    : IValidateStage<IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>, IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>>
 {
-    public StatForeignStudentStatisticsValidatedSourceWorkbook Execute(StatForeignStudentStatisticsSourceWorkbook input)
+    public IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook> Execute(IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook> input)
+    {
+        var validated = new List<StatForeignStudentStatisticsValidatedSourceWorkbook>();
+        var issues = new List<StatForeignStudentStatisticsValidationIssue>();
+        foreach (var sheet in input)
+        {
+            try
+            {
+                validated.Add(ValidateSheet(sheet));
+            }
+            catch (StatForeignStudentStatisticsImportException ex)
+            {
+                issues.AddRange(ex.Issues);
+            }
+        }
+
+        if (issues.Count > 0)
+        {
+            throw new StatForeignStudentStatisticsImportException(issues);
+        }
+
+        return validated;
+    }
+
+    private static StatForeignStudentStatisticsValidatedSourceWorkbook ValidateSheet(StatForeignStudentStatisticsSourceWorkbook input)
     {
         var issues = new List<StatForeignStudentStatisticsValidationIssue>();
         if (input.Headers.Count == 0)
@@ -729,27 +753,51 @@ public sealed class StatForeignStudentStatisticsValidateStage(StatForeignStudent
         return StatForeignStudentStatisticsPipelineStages.ValidateSource(input);
     }
 
-    ErrorCollection<StatForeignStudentStatisticsValidatedSourceWorkbook> IStage<StatForeignStudentStatisticsSourceWorkbook, ErrorCollection<StatForeignStudentStatisticsValidatedSourceWorkbook>>.Execute(StatForeignStudentStatisticsSourceWorkbook input)
+    ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>> IStage<IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook>, ErrorCollection<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>>>.Execute(IReadOnlyList<StatForeignStudentStatisticsSourceWorkbook> input)
         => StatForeignStudentStatisticsSeedStageExecution.Execute(
             "Validate",
             Execute,
             input,
             RequiredContext(),
-            static source => source.Rows.Count,
-            static output => output.Source.Rows.Count);
+            static source => source.Sum(static sheet => sheet.Rows.Count),
+            static output => output.Sum(static sheet => sheet.Source.Rows.Count));
 
     private StatForeignStudentStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
 }
 
-[Stage("ApplyBusinessRules")]
+[Stage("ApplyBusinessRules", StageBoundary.Effect)]
 public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
     IUniversityKeyResolver universityKeyResolver,
     IStatForeignStudentStatisticsRptMstKeyResolver reportMasterKeyResolver,
     StatForeignStudentStatisticsSeedPipelineContext? context = null)
-    : IApplyBusinessRulesStage<StatForeignStudentStatisticsValidatedSourceWorkbook, StatForeignStudentStatisticsBusinessRulesResult>
+    : IApplyBusinessRulesStage<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>, StatForeignStudentStatisticsBusinessRulesResult>
 {
-    public StatForeignStudentStatisticsBusinessRulesResult Execute(StatForeignStudentStatisticsValidatedSourceWorkbook input)
+    public StatForeignStudentStatisticsBusinessRulesResult Execute(IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook> input)
+    {
+        var rows = new List<StatForeignStudentStatisticsRow>();
+        var issues = new List<StatForeignStudentStatisticsValidationIssue>();
+        foreach (var sheet in input)
+        {
+            try
+            {
+                rows.AddRange(ApplySheetRules(sheet).Rows);
+            }
+            catch (StatForeignStudentStatisticsImportException ex)
+            {
+                issues.AddRange(ex.Issues);
+            }
+        }
+
+        if (issues.Count > 0)
+        {
+            throw new StatForeignStudentStatisticsImportException(issues);
+        }
+
+        return new StatForeignStudentStatisticsBusinessRulesResult(rows, universityKeyResolver.Mode);
+    }
+
+    private StatForeignStudentStatisticsBusinessRulesResult ApplySheetRules(StatForeignStudentStatisticsValidatedSourceWorkbook input)
     {
         try
         {
@@ -771,13 +819,13 @@ public sealed class StatForeignStudentStatisticsApplyBusinessRulesStage(
         }
     }
 
-    ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult> IStage<StatForeignStudentStatisticsValidatedSourceWorkbook, ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult>>.Execute(StatForeignStudentStatisticsValidatedSourceWorkbook input)
+    ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult> IStage<IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook>, ErrorCollection<StatForeignStudentStatisticsBusinessRulesResult>>.Execute(IReadOnlyList<StatForeignStudentStatisticsValidatedSourceWorkbook> input)
         => StatForeignStudentStatisticsSeedStageExecution.Execute(
             "ApplyBusinessRules",
             Execute,
             input,
             RequiredContext(),
-            static source => source.Source.Rows.Count,
+            static source => source.Sum(static sheet => sheet.Source.Rows.Count),
             static output => output.Rows.Count);
 
     private StatForeignStudentStatisticsSeedPipelineContext RequiredContext()

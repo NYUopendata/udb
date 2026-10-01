@@ -68,15 +68,133 @@ public sealed class StatForeignStudentStatisticsImporterIntegrationTests
         Assert.Equal("STAT_FOREIGN_STUDENT_STATISTICS", outcome.TableName);
         Assert.NotNull(persistence.CapturedWritePlan);
         Assert.Equal(33, persistence.CapturedWritePlan!.Rows.Count);
-        Assert.Contains(outcome.StageTraces, trace => trace.Stage == "ReadSource[學3-1~4]");
-        Assert.Contains(outcome.StageTraces, trace => trace.Stage == "ReadSource[學3-5]");
-        Assert.Contains(outcome.StageTraces, trace => trace.Stage == "ReadSource[學3-7]");
+        Assert.Equal(
+            ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
+            outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Equal(1, persistence.CommitCount);
+        Assert.Equal(Enumerable.Range(0, 33), persistence.CapturedWritePlan.Rows.Select(static row => row.RptSeq));
+        Assert.Equal(33, persistence.CapturedWritePlan.Rows.Select(static row => row.TemporaryForeignStudentKey).Distinct().Count());
         Assert.Contains(persistence.CapturedWritePlan.Rows, row => row.DataType == "PERCENTAGE" && row.Grade == "-" && row.IdentityStatus == "NormalTotal");
         Assert.Contains(persistence.CapturedWritePlan.Rows, row => row.DataType == "NATION" && row.Grade == "G" && row.Gender == "Male");
         Assert.Contains(persistence.CapturedWritePlan.Rows, row => row.DataType == "NATION" && row.Grade == "191" && row.IdentityStatus == "ForeignTotal" && row.Gender == "Male" && row.Count == 4);
         Assert.Contains(persistence.CapturedWritePlan.Rows, row => row.DataType == "NATION" && row.Grade == "191" && row.IdentityStatus == "ForeignTotal" && row.Gender == "Female" && row.Count == 6);
         Assert.Contains(persistence.CapturedWritePlan.Rows, row => row.DataType == "NATION" && row.Grade == "191" && row.Gender == "Female");
     }
+
+    /// <summary>
+    /// 測試目標：確認空資料會被 Seed Validate 擋下，無論是否明確指定 sheet 都不提交。
+    /// </summary>
+    [Theory]
+    [InlineData(null)]
+    [InlineData("學3-5")]
+    public void Header_only_sheet_fails_validation_without_commit(string? sheetName)
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([GraduateHeaders], "學3-5", "empty.xlsx");
+        var persistence = new RecordingPersistence();
+        var outcome = CreateImporter(persistence).Import(CreateRequest(path, sheetName));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, static issue => issue.Code == "MissingDataRows");
+        Assert.Equal(["ReadSource"], outcome.StageTraces.Select(static trace => trace.Stage));
+        Assert.Equal(0, persistence.CommitCount);
+    }
+
+    /// <summary>
+    /// 測試目標：確認多 sheet 中任何一張驗證或規則失敗，都不提交其他成功資料。
+    /// </summary>
+    [Theory]
+    [InlineData(true, "MissingDataRows")]
+    [InlineData(false, "TotalMismatch")]
+    public void Invalid_sheet_prevents_commit_of_entire_workbook(bool empty, string issueCode)
+    {
+        var invalidRow = GraduateRow.ToArray();
+        invalidRow[7] = "999";
+        var path = TestWorkbookFactory.CreateWorkbook(
+        [
+            ("學3-5", [GraduateHeaders, GraduateRow]),
+            ("學3-7", empty ? [GradeHeaders] : [GradeHeaders, [.. invalidRow.Take(7), "191", .. invalidRow.Skip(7)]]),
+        ], "invalid-multi.xlsx");
+        var persistence = new RecordingPersistence();
+        var outcome = CreateImporter(persistence).Import(CreateRequest(path));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, issue => issue.Code == issueCode);
+        Assert.Equal(empty ? 1 : 2, outcome.SourceRowCount);
+        Assert.Equal(0, persistence.CommitCount);
+        Assert.DoesNotContain(outcome.StageTraces, static trace => trace.Stage == "PrepareWrite");
+    }
+
+    /// <summary>
+    /// 測試目標：確認指定 sheet 僅匯入該表，未指定則在沒有支援名稱時使用第一張表。
+    /// </summary>
+    [Theory]
+    [InlineData("學3-5", "學3-5")]
+    [InlineData("自訂表", null)]
+    public void Sheet_selection_preserves_explicit_and_fallback_behavior(string validName, string? selectedName)
+    {
+        var path = TestWorkbookFactory.CreateWorkbook(
+        [
+            (validName, [GraduateHeaders, GraduateRow]),
+            ("其他表", [["無效表頭"]]),
+        ], "selection.xlsx");
+        var persistence = new RecordingPersistence();
+        var outcome = CreateImporter(persistence).Import(CreateRequest(path, selectedName));
+
+        Assert.True(outcome.Success);
+        Assert.Equal(1, outcome.SourceRowCount);
+        Assert.Equal(8, outcome.PreparedRowCount);
+        Assert.Equal(1, persistence.CommitCount);
+    }
+
+    /// <summary>
+    /// 測試目標：確認缺檔由 ReadSource 映射成失敗結果，不從公共入口逸出例外。
+    /// </summary>
+    [Fact]
+    public void Missing_file_returns_read_failure_without_commit()
+    {
+        var persistence = new RecordingPersistence();
+        var outcome = CreateImporter(persistence).Import(CreateRequest(Path.Combine(Path.GetTempPath(), $"missing-{Guid.NewGuid():N}.xlsx")));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, static issue => issue.Code == "FileNotFound");
+        Assert.Empty(outcome.StageTraces);
+        Assert.Equal(0, persistence.CommitCount);
+    }
+
+    /// <summary>
+    /// 測試目標：確認提交例外由 Seed 映射成失敗，不宣告 Commit 或 ProjectResult 成功。
+    /// </summary>
+    [Fact]
+    public void Commit_exception_returns_seed_failure()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook([GraduateHeaders, GraduateRow], "學3-5", "commit-error.xlsx");
+        var persistence = new RecordingPersistence { CommitException = new IOException("test commit failure") };
+        var outcome = CreateImporter(persistence).Import(CreateRequest(path));
+
+        Assert.False(outcome.Success);
+        Assert.Contains(outcome.Issues, static issue => issue.Code == "UnexpectedImportError");
+        Assert.Equal(1, persistence.CommitCount);
+        Assert.Equal("PrepareWrite", outcome.StageTraces.Last().Stage);
+        Assert.Null(outcome.Persistence);
+    }
+
+    private static readonly string[] GraduateHeaders =
+    [
+        "學年度", "學校代碼", "科系代碼", "科系名稱", "日夜別", "等級別", "國別代碼",
+        "合計", "合計男", "合計女", "外國學生", "外國學生男", "外國學生女",
+        "僑生", "僑生男", "僑生女", "港澳生", "港澳生男", "港澳生女",
+        "大陸地區來臺學位生", "大陸地區來臺學位生男", "大陸地區來臺學位生女",
+    ];
+
+    private static readonly string[] GradeHeaders = [.. GraduateHeaders.Take(7), "年級別", .. GraduateHeaders.Skip(7)];
+    private static readonly string[] GraduateRow =
+    ["114", "0001", "01111001", "教育學系", "D", "B", "392", "10", "4", "6", "4", "1", "3", "2", "1", "1", "1", "1", "0", "3", "1", "2"];
+
+    private static StatForeignStudentStatisticsImportRequest CreateRequest(string path, string? sheetName = null)
+        => new(path, sheetName, true, "json");
+
+    private static StatForeignStudentStatisticsImporter CreateImporter(IStatForeignStudentStatisticsPersistence persistence)
+        => new(new StatForeignStudentStatisticsWorksheetReader(), new StubUniversityResolver(), new StubReportMasterKeyResolver(), persistence);
 
     private sealed class StubUniversityResolver : IUniversityKeyResolver
     {
@@ -96,10 +214,20 @@ public sealed class StatForeignStudentStatisticsImporterIntegrationTests
     {
         public StatForeignStudentStatisticsWritePlan? CapturedWritePlan { get; private set; }
 
+        public int CommitCount { get; private set; }
+
+        public Exception? CommitException { get; init; }
+
         public StatForeignStudentStatisticsPersistenceResult Commit(
             StatForeignStudentStatisticsWritePlan writePlan,
             StatForeignStudentStatisticsImportRequest request)
         {
+            CommitCount++;
+            if (CommitException is not null)
+            {
+                throw CommitException;
+            }
+
             CapturedWritePlan = writePlan;
             return new StatForeignStudentStatisticsPersistenceResult(
                 Provider: "test",
