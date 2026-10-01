@@ -50,7 +50,7 @@ Document metadata:
 - 校8/校9真實329來源、GradeN/1、114/1 profile有提供flat全cellproof；一個Seed七stage／combinedplan／一次commit。原SIRD住宿不遷移。
 - architecture fresh10checksPASS、build0error、CLI618/618、Python70/70；normalized／JSON／MSSQL329、第二次658／21欄／43桶／987小計／329比例formula0異常、JSON無DB副作用／Seq連續全PASS。
 - CITY使用者明示授權simulated22namefixture，runtimeQueryService無mock分支、既有bootstrapsharedcontract即可配置。正式CITY/GIVE_GEGREE／建置SQL尚未提供，realReferenceAcceptance NOT_RUN。正式資料到位須新庫SQL／相同source重播／actuallookup snapshotkeys，coverage缺項INCOMPLETE不誤簽PASS。[替換流程](stat-accommodation-status/real-reference-replay.md)。
-- 第二人finalreview P2 formalcoverage誤簽已修；review結果見plan/reviews。完整收尾commit reference回填下一次docscommit；localDB IPWEB_ACCOMMODATION_SOP_20261001保留，temp/raw/credentials不提交。rootlegacyhookLinux限制保留COE，獨立SQL／secret／本批測試通過，不宣稱legacyfullsolution／remoteCI。
+- 第二人finalreview P2 formalcoverage誤簽已修；review結果見plan/reviews。完整收尾commit `f36f38effa134d572fead830c4515945a8a73e36` 已完成；localDB IPWEB_ACCOMMODATION_SOP_20261001保留，temp/raw/credentials不提交。rootlegacyhookLinux限制保留COE，獨立SQL／secret／本批測試通過，不宣稱legacyfullsolution／remoteCI。
 - 本批commit後下一張STUDB休學，依序退學雙入口釐清、在學生；四legacyentries待辦。每批completeSOP再commit，不並行開新實作。
 
 ## 2026-10-01 最新closeout與範圍決策
@@ -839,6 +839,6 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. 住宿review修正完成後commit／回填reference。
+1. 住宿commit `f36f38effa134d572fead830c4515945a8a73e36` 與review已完成；next STUDB休學。
 2. STUDB休學逐欄reverse→contract/QA→red→七stage→Roslyn→green→schema/bootstrap/fullsourceparity→review→commit。
 3. 退學兩legacy路徑釐清後再遷移；最後在學生。正式reference尚未提供，沿用明示模擬政策，正式SQL到位再新庫重播驗收。
