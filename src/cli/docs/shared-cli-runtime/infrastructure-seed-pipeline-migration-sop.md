@@ -1,12 +1,13 @@
 # Infrastructure.Seed Pipeline Migration SOP
 
 Document metadata:
-- Version: 1.2.3
+- Version: 1.3.0
 - Status: active
-- Last updated: 2026-04-29
+- Last updated: 2026-10-01
 - Owner: Accounting CLI migration
 - Scope: Accounting import pipeline migration from local legacy executor to `Infrastructure.Seed.DataPipeline`.
 - Changelog:
+  - 1.3.0 / 2026-10-01: Added the post-implementation Roslyn architecture conformance gate before analyzer guards and full green; linked approved design-change criteria to the shared migration SOP.
   - 1.2.3 / 2026-04-29: Recorded the second direct Seed-stage slice after W1 `財2-2` tuition-fees-income removed its adapter stage wrappers.
   - 1.2.2 / 2026-04-29: Added the direct Seed-stage path after W1 `財2-1` cash-flow removed its adapter stage wrappers.
   - 1.2.1 / 2026-04-29: Recorded cleanup of remaining local legacy pipeline analyzer, wrapper naming, and transition-test residue.
@@ -76,6 +77,7 @@ Update or add the importer contract before runtime code changes.
 Required contract points:
 
 - Seed owns orchestration order and fail-stop behavior.
+- Expected stage responsibilities, dependency boundaries, generic/interface composition, and permitted extension scope are explicit; design changes require review before implementation.
 - Existing public CLI outcome remains stable.
 - Public `StageTrace` compatibility is explicitly stated.
 - Stage behavior calls are allowed only inside Seed DataPipeline stage boundaries.
@@ -154,6 +156,25 @@ Exit criteria:
 - No unrelated importer is changed.
 - Architecture tests prove the selected direct-stage importer no longer has report-specific adapter wrappers.
 
+### Step 5a - Post-Implementation Architecture Scan And Conformance Review
+
+After implementation filling / direct-stage binding, and before Step 6 guards and Step 7 full green, follow the canonical [shared migration SOP architecture gate](../shared-workbook-normalization/migration-sop.md#實作後架構掃描與設計符合性-gate). It applies to accounting and student consumers alike.
+
+Required evidence:
+
+- Use Roslyn semantic symbols / operations and actual MSBuild inputs to trace the public entry, executor definition argument, seven-role generic bindings, calls, construction and interface/delegate bindings.
+- Compare approved expected architecture to actual nodes and relationships; inspect stage responsibilities, effects, dependency direction, multi-source composition, persistence boundary and additional entry points.
+- Review new helpers / abstractions against design authorization and necessity. Static or visibility alone is not a violation; stage-internal use alone is not approval evidence. Composition already allowed by the design does not require a separate change proposal for each implementation.
+- If the existing design can support the requirement, correct the drift. If it cannot, or forces concrete design smells, submit a reasoned design change and review it before updating contracts, tests and implementation.
+- Save expected / actual / marked difference diagrams and findings with source location, governing contract / design, revision, verdict, review reference and analysis limits.
+
+Exit criteria:
+
+- Architecture verdict is PASS or PASS_WITH_CONDITIONS with no unresolved condition affecting current correctness or boundaries; otherwise FAIL blocks green / acceptance closeout.
+- Necessary design changes are reviewed and the approved baseline is updated; the implementation itself is not treated as its own approval.
+- Re-scan after corrections or any later test / acceptance fix affecting architecture.
+- Finding an executor path is orchestration evidence, not proof of complete architectural conformance.
+
 ### Step 6 - Analyzer Guard
 
 Update analyzer policy only as narrowly as required.
@@ -161,6 +182,7 @@ Update analyzer policy only as narrowly as required.
 Required behavior:
 
 - Direct concrete report stage behavior calls remain rejected.
+- Guard the specific bypass / unapproved extension routes identified by Step 5a, including helper or persistence-port calls where relevant; do not implement a blanket static/public ban.
 - Direct `[Stage].Execute()` calls remain rejected outside Seed DataPipeline stage implementations.
 - Seed DataPipeline stage boundaries are the only approved exception.
 
@@ -264,6 +286,7 @@ Exit criteria:
 
 Update all relevant documentation before commit:
 
+- Architecture conformance report, diagrams, findings and necessary design-review references.
 - Contract YAML.
 - Contract narrative.
 - Contract changelog.

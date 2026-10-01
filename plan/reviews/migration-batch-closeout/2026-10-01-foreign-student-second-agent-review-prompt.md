@@ -11,7 +11,10 @@ Version: 1.0.0；2026-10-01；scope: 既有七階段角色修復、查詢邊界�
 精確 staged scope（此review prompt本身另加於commit）：
 
 ```text
+Docs/COE/2026-10-01-cli-closeout-linux-legacy-hook-scope.md
+Docs/COE/README.md
 plan/reviews/migration-batch-closeout/2026-10-01-foreign-student-closeout.md
+plan/reviews/migration-batch-closeout/2026-10-01-foreign-student-second-agent-review-prompt.md
 plan/reviews/migration-batch-closeout/2026-10-01-foreign-student-second-agent-review.md
 src/cli/docs/contracts/CHANGELOG.md
 src/cli/docs/contracts/narratives/student-stat-foreign-student-statistics.md
@@ -55,3 +58,5 @@ src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsRepor
 src/cli/tests/IPWeb.AccountingImport.UnitTests/StatForeignStudentStatisticsTests.cs
 src/cli/tools/verify_stat_foreign_student_statistics_mssql_acceptance.py
 ```
+
+以上為最終實作commit 392ab8e8b7debefb44f0cf9ba3912a56593f196f 的精確範圍；其後SOP docs commit僅收尾共同規範與commit refs。

@@ -1,5 +1,12 @@
 # 共用報表遷移 SOP 變更紀錄
 
+## 1.17.0 / 2026-10-01
+
+- 在實作填充完成後、完整 green／acceptance 前加入 Roslyn 架構掃描與設計符合性 gate，必要工作流程調整為 25 步。
+- 定義預期／實際節點、七階段泛型接線、職責／依賴／效果、額外擴充與維護性檢查及差異證據。
+- 以核准設計與擴充必要性判定漂移；不以 static／可見性單獨判錯，允許有證據的設計限制或壞味道提出變更並先完成 review。
+- 加入 gate 判定、影響架構時重跑、每張 sheet 完成條件及已知錯誤；同步 Seed 專用 SOP 引用，釐清 direct stage 與核准 adapter 過渡模式。
+
 ## 1.16.0 / 2026-06-05
 
 - 在 `必要工作流程` 收尾階段補上 review 作業過程整理。
@@ -71,3 +78,5 @@
 ## 1.0.0 / 2026-04-23
 
 - 首次整理 cash-flow migration session 中累積的 migration strategy、required workflow、caution 與 known mistake。
+
+2026-10-01 實際套用：境外生修正commit `392ab8e8b7debefb44f0cf9ba3912a56593f196f`，架構gate、561 CLI／39 Python／488766筆與113 buckets三方驗收通過；review、schema、checklist、worklog、handoff已補齊。root legacy hook Linux範圍限制保存COE，未宣稱legacy full-solution或remote CI green。

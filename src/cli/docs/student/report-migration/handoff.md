@@ -51,7 +51,7 @@ Document metadata:
 - 真實 normalized corpus sequential JSON／本地隔離 MSSQL 重播：45378 source → 488766 rows；RPT_SEQ 0..488765，SEQ_RPT 488766；113 grouped buckets 的三方數值與完整逐列 parity 通過。
 - production DDL／DB／DataTable／model 25 欄 type、length、nullable、order、audit shape 通過。驗收 DB IPWEB_FOREIGN_SOP_20261001；bootstrap 本地學校來源147，非舊輪149；sources/config/secrets不提交。
 - reviewer 第一輪 P2 為預期數字混同歷史實績；以本輪 facts 刷新，舊430518／95保留為歷史。第二輪 review 與精確 commit reference 見 plan/reviews/migration-batch-closeout/。
-- commit reference：本文件所屬本輪 closeout commit；提交後由後續 SOP docs commit 記錄精確 hash。
+- commit reference：`392ab8e8b7debefb44f0cf9ba3912a56593f196f`（實作／完整驗收）；共用 SOP 更新由本輪後續 docs commit 收尾。
 - 不開始下一張 sheet；後續建議仍為 SIRD_ACCOMMODATION_STATUS 的校8／校9 source revalidation。
 
 

@@ -2284,5 +2284,6 @@
   },
   "auditDefaultsSourceAssertions": "PASS",
   "verifierSha256": "84a5c035f852bf7e359dfb857201f0ff4b55d5fbc3885ca7126bc13492440a3a",
-  "verificationRerun": "PASS after independent audit-default assertions added"
+  "verificationRerun": "PASS after independent audit-default assertions added",
+  "implementationCommit": "392ab8e8b7debefb44f0cf9ba3912a56593f196f"
 }

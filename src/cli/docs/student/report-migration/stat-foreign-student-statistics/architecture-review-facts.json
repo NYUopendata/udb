@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "date": "2026-10-01",
   "sourceRevision": "6d16540142e6f6dbbf3c1211a318dbf9d377b973",
-  "sourceState": "uncommitted architecture restoration; use SHA256 for current source",
+  "sourceState": "captured from uncommitted architecture restoration; now committed at implementationCommit, checksums unchanged",
   "contractVersion": "0.4.0",
   "sopVersion": "1.17.0",
   "gateVerdict": "PASS",
@@ -554,5 +554,6 @@
     "liveDatabaseReplay": true,
     "databaseReplayScope": "new isolated local production-DDL acceptance DB; no production access",
     "acceptanceFactsRef": "acceptance-facts-2026-10-01.json"
-  }
+  },
+  "implementationCommit": "392ab8e8b7debefb44f0cf9ba3912a56593f196f"
 }

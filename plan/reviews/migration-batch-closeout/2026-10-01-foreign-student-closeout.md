@@ -28,6 +28,6 @@ Version: 1.0.0；2026-10-01；scope: 七階段忠實實作 + 共用 SOP 架構 g
 - 完整CLI561、Python39、build與MSSQL驗收已做。沒有執行production資料庫寫入。
 - Net48 repository-wide hook在Linux會遇Microsoft.WebApplication.targets，與本批.NET10 CLI範圍不同。先執行hook並保存實際結果；若僅此環境阻擋，使用已通過CLI驗證並在commit body明載。不可宣稱legacy full solution測試通過。
 - 在提交前，git staged diff whitespace／secrets／SQLpatterns檢查與第二位review完成。原始temp來源、credential、local appsettings不提交。
-- 此批沒有未解決runtime／資料驗收缺陷；若review或hook揭露可修正問題，先修復再commit。commit reference由後續SOP docs commit補記。
+- 此批沒有未解決runtime／資料驗收缺陷；若review或hook揭露可修正問題，先修復再commit。實作與完整驗收 commit：`392ab8e8b7debefb44f0cf9ba3912a56593f196f`；共用SOP由後續docs commit收尾。
 
 實際hook SQL／secrets PASS，root test MSB4019確認；環境限制依 Docs/COE/2026-10-01-cli-closeout-linux-legacy-hook-scope.md保存，未宣稱legacy／remote CI green。
