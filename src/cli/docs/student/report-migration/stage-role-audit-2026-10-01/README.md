@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4wrapper已核合法1:1（College及registration3）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。五近期slice仍需完整review（助學已完成本輪）。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -49,3 +49,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [進修交換／雙聯／就學／延畢](sird-existing/)：原Rules grain及Shape2/2/4/10保留，privateparser／readonly QueryDTO、前三目標mapping移Shape、四checkedoffset與兩COUNT schema對齊；Study科系44限定NFKC。133compiled26red107controls、freshRoslyn0errors、CLI1191/Python138/build0；八來源兩輪448312全schema/欄位，16actualBulk/missingrefs與完整45systemsnapshot restore、finalreview PASS。commitf10f9a836；17完成、9待審，下一registration三份，其1:1 Shape逐語意核准。
 
 [註冊率三份](registration/)：合法identity Shape、private parser／readonly Period DTO、容量及重複匯入PK修正。133compiled53red80controls、freshRoslyn0errors、CLI1324／Python146／build0、兩輪17742全22/20/17欄與schema／9actualnegative完整hash rollback、finalreview PASS。commit39b829983；20完成、6待審，下一助學。
+
+[助學](assistance/)：原privateparser／readonlyquery／Shape男女已符合，period移Rules與checked序號修正；19compiled13Assertred6controls、freshRoslyn0errors、CLI1343/Python151/build0、兩輪1212全16欄／7actualnegative及formalreviewPASS。commit261525888；21完成、5待審，下一住宿。正式ref與HEDBdeferred不變。

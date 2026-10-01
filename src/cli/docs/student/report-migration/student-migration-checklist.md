@@ -1,12 +1,13 @@
 # Student Migration Checklist
 
 Document metadata:
-- Version: 1.35.0
+- Version: 1.36.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
 - Scope: `src/cli/docs/student/report-migration`
 - Changelog:
+  - 1.36.0 / 2026-10-02: Assistance role closeout; twenty-one reviewed, five pending; implementation 261525888.
   - 1.35.0 / 2026-10-02: Registration three-pipeline role closeout; twenty reviewed, six pending; implementation 39b829983.
   - 1.34.0 / 2026-10-02: Four existing SIRD role closeout; seventeen reviewed, nine pending; implementation f10f9a836.
   - 1.33.0 / 2026-10-02: Internship two-pipeline role closeout; thirteen reviewed, thirteen pending; implementation b79782099.
@@ -231,3 +232,9 @@ contract0.3.0／QA先review、formal14red＋controls後fill；Rules accepted sch
 實作commit `39b829983feceedf250170bbc3d60c4095b11e28`。保留泛型Seed七階段與合法1:1 Shape；三private parser／readonly Period QueryDTO，原single-or-default SQL／publication／skip及fail政策不變。修正數值容量、numeric-only HTML與escaped UTF16容量、System nullable及原交易allocated key−1 checked序號。133 compiled正式red53assertfails／80controls→必要build/freshRoslyn學生26/182、會計11/77、3compilation0errors→獨立architecture→CLI1324/Python146/build0→同source全JSON及22/20/17欄schema、兩輪16010/1440/292（17742）與SEQ→九actualBulk/missing/duplicatePeriod failstop、七完整hash不變與fullperiod還原→獨立finalreview PASS。150校／3期間fixture；正式reference NOT_RUN，Linux完整legacy沿COE未跑。
 
 [本批證據](stage-role-audit-2026-10-01/registration/)；本輪20 pipeline PASS、6 PENDING：助學、住宿、境外生、STUDB休學／退學／在學生。四wrapper均合法College＋registration已核PASS，不以掃描數字造DTOcopy。下一助學逐SOP；CITY／HEIP正式SQL及助學HEDB deferred不變。
+
+## 2026-10-02 助學角色驗收
+
+實作commit `26152588882b85489f860b6408ce506caf4ecb08`：contract0.2.0，原期間業務pre-scan移Apply第一private方法，Validate只結構；structural-clean保period集合，混錯structural-first差異明載。保原numeric signedInt32逐欄fallback0/negative、kind exact/raw、Shape男major／Prepare單plan及readonly主檔query。序號widekey−1 checked/nonnegative，先全materialize才Bulk，沒有新helper／query／engine。19compiled13Assertred6controls→必要build/freshRoslyn3compile0err/26student182/accounting11/77→獨立architecture→CLI1343/Python151/fullbuild0w0e→同303源13lexical/JSON606及before/after各兩輪1212，全16schema/allfields/3metrics/sourceC606/keys/SEQ1212→7actualnegative完整hash／full150schools/master1restore/CHECK0→獨立finalreview PASS。Essential首次build62既有warning0error如實留證；formalreferences NOT_RUN、HEDB真實來源DEFERRED、Linuxlegacy沿COE未跑。
+
+[本批證據](stage-role-audit-2026-10-01/assistance/)；本輪21 pipeline PASS、5 PENDING：住宿、境外生、STUDB休學／退學／在學生。下一住宿STAT校8/9，CITY／HEIP正式SQL與助學HEDB後續資料待補維持。

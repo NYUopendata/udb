@@ -1,13 +1,13 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成20，尚待6。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成21，尚待5。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
 | MoePartTimeStudentAssistantAvgSalary | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
 | MoePartTimeStudentAssistantImplementation | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
 | MoePartTimeStudentAssistant | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
-| SirdAssistancesForStudent | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| SirdAssistancesForStudent | PASS | PASS：Rules期間／原Shape與query／checked序號／全驗收finalreview | 同303源two-run1212全16欄／7actualnegative；commit261525888；下一住宿 |
 | SirdCollegeGrandPeopleStatisticsAndDegreeInfo | PASS | PASS：合法1:1／三name NFKC／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
 | SirdContinuingEducationAndExchangeStudentsStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | SirdDelayGraduationStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
