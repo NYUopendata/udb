@@ -1,10 +1,12 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.81.0
+- Version: 1.83.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
+  - 1.83.0 / 2026-10-01: Accommodation 0.2 explicitly records user-authorized simulated CITY acceptance through existing bootstrap input; real-reference signoff remains NOT_RUN, with rebuild/replay migration boundary.
+  - 1.82.0 / 2026-10-01: Added STAT accommodation contract with two source profiles, one Seed write boundary, numeric/lookup legacy rules and explicit official CITY seed prerequisite.
   - 1.81.0 / 2026-10-01: Added student SIRD_ASSISTANCES_FOR_STUDENT contract, explicit source, seven-role boundaries, numeric legacy semantics and acceptance dependency inventory.
   - 1.80.0 / 2026-06-05: Closed the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with shared bootstrap acceptance, container run-dir override, and exact write-plan / DB parity.
   - 1.79.0 / 2026-06-05: Added the student `STAT_STUDENT_RETENTION_RATE_STATISTICS` slice contract with grouped-header normalization, five-system row expansion, fixed `DATA_SOURCE=STUDB`, and the current lookup-auth acceptance blocker.
@@ -1166,3 +1168,7 @@ Change type: initial contract baseline.
 ## student.sird_assistances_for_student.import
 
 - 0.1.0 / 2026-10-01：技專113/1 flat來源、303列；exact kinds、有號Int32逐欄fallback與male-major shape；七階段Seed／QueryService／single persistence boundary。mixed period明確拒絕；production RPT_SEQ由現有SEQ_RPT推導。
+
+## student.stat_accommodation_status.import
+
+- 0.1.0 / 2026-10-01：使用者改採STAT住宿，校8/校9 profile、年度semester1、preservedcampusgrain、source329→target329；legacy numeric／county／21欄schema，驗收需正式CITY對照。

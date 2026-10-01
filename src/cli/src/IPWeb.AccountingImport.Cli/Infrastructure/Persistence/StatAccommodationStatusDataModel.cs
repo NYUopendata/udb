@@ -1,0 +1,23 @@
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+public sealed record StatAccommodationStatusDataModel(
+    int RPT_SEQ,
+    string ACCOMMODATION_KEY,
+    int ACCOMMODATION_SERIAL_KEY,
+    string DATA_SOURCE,
+    string RPT_MST_KEY,
+    string UNIVERSITY_KEY,
+    string? COUNTY_ID,
+    int NUMBER_OF_APPLICANTS,
+    int OWNERS_RESIDENCE_MALE,
+    int OWNERS_RESIDENCE_FEMALE,
+    int RENT_RESIDENCE_MALE,
+    int RENT_RESIDENCE_FEMALE,
+    decimal RESIDENCE_PERCENT,
+    string HAVE_DATA,
+    string ACTIVE,
+    string TRX_DATE,
+    string TRX_USER_KEY,
+    int TRX_USER_SERIAL_KEY,
+    string? GRADE,
+    int? OUTSIDE_RESIDENCE_MALE,
+    int? OUTSIDE_RESIDENCE_FEMALE);

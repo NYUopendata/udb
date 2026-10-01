@@ -3,9 +3,10 @@ using System.Reflection;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
+var accommodation = args.Contains("--accommodation");
 var assistance = args.Contains("--assistance");
-var table = assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
-var modelType = assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
+var table = accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
+var modelType = accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
 var nullability = new NullabilityInfoContext();
 var columns = table.Columns.Cast<DataColumn>().Select(column => new
 {

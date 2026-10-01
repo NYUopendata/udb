@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.24.0
+- Version: 1.25.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.25.0 / 2026-10-01: STAT accommodation source acceptance with authorized simulated CITY, formal reference replay gate and next STUDB suspension.
   - 1.24.0 / 2026-10-01: Closed assistance TVEDB113/1 and applied user migration scope decision; next target STAT accommodation.
   - 1.22.0 / 2026-06-05: Closed `學16 / STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance, container run-dir override, and returned the next recommendation to accommodation source revalidation.
   - 1.21.0 / 2026-06-05: Landed the in-flight `學16 / STAT_STUDENT_RETENTION_RATE_STATISTICS` implementation, recorded the lookup-auth blocker, and changed the next recommendation to finish `學16` acceptance closeout before resuming accommodation source revalidation.
@@ -43,6 +44,14 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 STAT住宿：授權模擬reference驗收
+
+- 校8/校9真實329來源、GradeN/1、114/1 profile有提供flat全cellproof；一個Seed七stage／combinedplan／一次commit。原SIRD住宿不遷移。
+- architecture fresh10checksPASS、build0error、CLI618/618、Python70/70；normalized／JSON／MSSQL329、第二次658／21欄／43桶／987小計／329比例formula0異常、JSON無DB副作用／Seq連續全PASS。
+- CITY使用者明示授權simulated22namefixture，runtimeQueryService無mock分支、既有bootstrapsharedcontract即可配置。正式CITY/GIVE_GEGREE／建置SQL尚未提供，realReferenceAcceptance NOT_RUN。正式資料到位須新庫SQL／相同source重播／actuallookup snapshotkeys，coverage缺項INCOMPLETE不誤簽PASS。[替換流程](stat-accommodation-status/real-reference-replay.md)。
+- 第二人finalreview P2 formalcoverage誤簽已修；review結果見plan/reviews。完整收尾commit reference回填下一次docscommit；localDB IPWEB_ACCOMMODATION_SOP_20261001保留，temp/raw/credentials不提交。rootlegacyhookLinux限制保留COE，獨立SQL／secret／本批測試通過，不宣稱legacyfullsolution／remoteCI。
+- 本批commit後下一張STUDB休學，依序退學雙入口釐清、在學生；四legacyentries待辦。每批completeSOP再commit，不並行開新實作。
 
 ## 2026-10-01 最新closeout與範圍決策
 
@@ -168,12 +177,8 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 
 ## Current Acceptance Gate Reference
 
-最新助學金gate source：student-sird-assistances-for-student.contract.yaml、packet architecture／acceptance facts／review-process；TVEDB113/1，303→606，two runs1212，全欄、numeric、schema、JSON sideeffect、keys PASS；第二人review PASS。
-
-## Recently Closed Slice
-
-student-sird-assistances-for-student import；TVEDB完整來源scope已關閉，HEDB真實source驗收仍未完成。
+住宿STAT114/1／source329、two-runs658、21columns、43numericbuckets、architecture PASS。CITY simulated／real NOT_RUN；完整facts與正式replay位於stat-accommodation-status packet。
 
 ## Suggested Next Work
 
-STAT_ACCOMMODATION_STATUS（統計處校8/校9），再STUDB休學、退學雙路徑釐清、在學生。四项SIRD不用migration、SIRD住宿SUPERSEDED_BY_STAT；不再等待它們的來源。每批SOP完整commit後才下一批，詳見migration-sequence-2026-10-01.md。
+STUDB休學→退學雙入口reverse→在學生，逐批完整SOP。正式GIVE_GEGREE可依使用者授權模擬，但須reverse後明示fixture與realNOT_RUN。四項SIRD不migration／SIRD住宿由STAT取代。既有全域stage職責補審獨立follow-up。

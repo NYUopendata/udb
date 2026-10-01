@@ -34,6 +34,8 @@ return args.Length > 0 && args[0] == "related-ratio"
         ? SirdContinuingEducationAndExchangeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-joint-dual-degree-students-statistics"
         ? SirdJointDualDegreeStudentsStatisticsCommand.Run(args, Console.Out, Console.Error)
+    : args.Length > 0 && args[0] == "student-stat-accommodation-status"
+        ? StatAccommodationStatusCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-assistances-for-student"
         ? SirdAssistancesForStudentCommand.Run(args, Console.Out, Console.Error)
     : args.Length > 0 && args[0] == "student-sird-study-situation-statistics"

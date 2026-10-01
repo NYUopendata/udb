@@ -1,0 +1,869 @@
+{
+  "schema": "ipweb.student.stat-accommodation.acceptance.v1",
+  "success": true,
+  "referenceMode": "simulated",
+  "referenceCoverageComplete": true,
+  "missingCountyNames": [],
+  "realReferenceAcceptance": "NOT_RUN",
+  "sourceRows": 329,
+  "preparedRowsPerRun": 329,
+  "databaseRows": 658,
+  "sequenceNowValue": 658,
+  "normalizedSourceParity": "PASS",
+  "full21ColumnSourceJsonDbParity": "PASS",
+  "schemaProductionDdlParity": "PASS",
+  "numericBucketCount": 43,
+  "groupedNumericParity": "PASS",
+  "subtotalChecks": 987,
+  "sourceRatioFormulaChecks": 329,
+  "sourceRatioFormulaExceptions": [],
+  "database": "IPWEB_ACCOMMODATION_SOP_20261001",
+  "ledger": [
+    {
+      "label": "full-json",
+      "before": "0\t0\t-1",
+      "after": "0\t0\t-1",
+      "sourceRows": 329,
+      "preparedRows": 329
+    },
+    {
+      "label": "full-mssql",
+      "before": "0\t0\t-1",
+      "after": "329\t329\t328",
+      "sourceRows": 329,
+      "preparedRows": 329
+    },
+    {
+      "label": "second-mssql",
+      "before": "329\t329\t328",
+      "after": "658\t658\t657",
+      "sourceRows": 329,
+      "preparedRows": 329
+    }
+  ],
+  "schemaColumns": [
+    {
+      "name": "RPT_SEQ",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACCOMMODATION_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACCOMMODATION_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "DATA_SOURCE",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "RPT_MST_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "UNIVERSITY_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "COUNTY_ID",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "NUMBER_OF_APPLICANTS",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "OWNERS_RESIDENCE_MALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "OWNERS_RESIDENCE_FEMALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "RENT_RESIDENCE_MALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "RENT_RESIDENCE_FEMALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "RESIDENCE_PERCENT",
+      "sqlType": "decimal",
+      "maxLength": 9,
+      "precision": 10,
+      "scale": 4,
+      "nullable": false
+    },
+    {
+      "name": "HAVE_DATA",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "ACTIVE",
+      "sqlType": "varchar",
+      "maxLength": 1,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_DATE",
+      "sqlType": "varchar",
+      "maxLength": 19,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_KEY",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "TRX_USER_SERIAL_KEY",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": false
+    },
+    {
+      "name": "GRADE",
+      "sqlType": "varchar",
+      "maxLength": 12,
+      "precision": 0,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "OUTSIDE_RESIDENCE_MALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": true
+    },
+    {
+      "name": "OUTSIDE_RESIDENCE_FEMALE",
+      "sqlType": "int",
+      "maxLength": 4,
+      "precision": 10,
+      "scale": 0,
+      "nullable": true
+    }
+  ],
+  "provenance": {
+    "/home/cys/core/plan-work/匯入資料/11410/資訊公開/教育部/統計處/TO平台PART3_114學年公開指標資料_(學生類及其他).xlsx": "91d333b6f64e07ea3e9817daab3d364fefd6f154b4e2ac3b829d6eb5ed1c2045",
+    "/tmp/ipweb-accommodation-sop-20261001/normalized/統計處-校務-學生住宿-all-校8_-student-stat-accommodation-status-all-8b4c151acd84.normalized.xlsx": "c9301f54a06fceafab876d582b0bd04dc6b3cc81c78cec6d489f461fb16c56d6",
+    "/tmp/ipweb-accommodation-sop-20261001/normalized/統計處-校務-學生住宿-freshmen-校9-student-stat-accommodation-status-freshmen-6bf8a12a3850.normalized.xlsx": "49b07d7095848cea08243fe8f434b984a62b0a91d0565008ac9ac03b757cf888",
+    "Docs/ERD/HEIP_114_PRODUCTION/tables/STAT_ACCOMMODATION_STATUS.md": "e8133830e064be538041b48310f361fd33a0fa5ffdeca04bbfed8566fabfeca7",
+    "/tmp/ipweb-accommodation-sop-20261001/reference-snapshot.json": "251477054cf761ff20929c276f5cb0838681a9f1e18d291202ca1baaddb73ce2",
+    "src/cli/docs/student/report-migration/stat-accommodation-status/simulated-city-reference.json": "b333bb64096e5a2b589c70a5a0486257c0f5f6920059734b6dcf45f57ea2e9b4"
+  },
+  "groupedTotals": [
+    {
+      "grade": "1",
+      "countyId": "SIMCITY01",
+      "values": [
+        "6",
+        "3114",
+        "1428",
+        "1686",
+        "0",
+        "0",
+        "226",
+        "288",
+        "565.2000"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY02",
+      "values": [
+        "4",
+        "3552",
+        "1370",
+        "1252",
+        "0",
+        "0",
+        "36",
+        "34",
+        "392.2400"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY03",
+      "values": [
+        "12",
+        "9854",
+        "3492",
+        "4460",
+        "34",
+        "34",
+        "202",
+        "198",
+        "1132.0800"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY04",
+      "values": [
+        "6",
+        "3946",
+        "2086",
+        "1554",
+        "0",
+        "0",
+        "428",
+        "202",
+        "507.7200"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY05",
+      "values": [
+        "10",
+        "3052",
+        "1632",
+        "1450",
+        "62",
+        "70",
+        "58",
+        "48",
+        "988.7600"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY06",
+      "values": [
+        "10",
+        "7522",
+        "3532",
+        "3760",
+        "0",
+        "0",
+        "456",
+        "224",
+        "930.9600"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY07",
+      "values": [
+        "6",
+        "3946",
+        "2176",
+        "1584",
+        "0",
+        "0",
+        "106",
+        "104",
+        "555.7400"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY08",
+      "values": [
+        "50",
+        "26782",
+        "6688",
+        "12462",
+        "2088",
+        "1354",
+        "3160",
+        "2514",
+        "4483.9800"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY09",
+      "values": [
+        "10",
+        "13812",
+        "7262",
+        "5210",
+        "106",
+        "74",
+        "5180",
+        "2788",
+        "764.7600"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY10",
+      "values": [
+        "6",
+        "2602",
+        "1456",
+        "1092",
+        "0",
+        "0",
+        "148",
+        "160",
+        "530.8600"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY11",
+      "values": [
+        "30",
+        "26456",
+        "11242",
+        "12422",
+        "250",
+        "234",
+        "2370",
+        "1618",
+        "2785.1200"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY12",
+      "values": [
+        "2",
+        "838",
+        "458",
+        "290",
+        "0",
+        "0",
+        "94",
+        "120",
+        "155.5000"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY13",
+      "values": [
+        "34",
+        "41772",
+        "16078",
+        "20252",
+        "1412",
+        "1236",
+        "4898",
+        "5842",
+        "2626.3800"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY14",
+      "values": [
+        "56",
+        "43344",
+        "15678",
+        "20212",
+        "424",
+        "490",
+        "1952",
+        "2296",
+        "5094.1200"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY15",
+      "values": [
+        "30",
+        "24418",
+        "10702",
+        "11462",
+        "234",
+        "228",
+        "3580",
+        "2326",
+        "2542.3000"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY16",
+      "values": [
+        "4",
+        "1910",
+        "998",
+        "864",
+        "0",
+        "0",
+        "16",
+        "26",
+        "384.7800"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY17",
+      "values": [
+        "4",
+        "5050",
+        "2384",
+        "2526",
+        "0",
+        "0",
+        "128",
+        "128",
+        "381.4200"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY18",
+      "values": [
+        "6",
+        "4116",
+        "2346",
+        "1718",
+        "0",
+        "0",
+        "230",
+        "150",
+        "544.7000"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY20",
+      "values": [
+        "4",
+        "1144",
+        "608",
+        "536",
+        "0",
+        "0",
+        "30",
+        "20",
+        "391.5200"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY21",
+      "values": [
+        "6",
+        "7566",
+        "4246",
+        "2736",
+        "0",
+        "0",
+        "2510",
+        "842",
+        "470.9600"
+      ]
+    },
+    {
+      "grade": "1",
+      "countyId": "SIMCITY22",
+      "values": [
+        "30",
+        "29786",
+        "13276",
+        "13746",
+        "846",
+        "1508",
+        "2852",
+        "2588",
+        "2601.6800"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY01",
+      "values": [
+        "6",
+        "8502",
+        "3306",
+        "3418",
+        "0",
+        "0",
+        "3850",
+        "4434",
+        "467.0800"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY02",
+      "values": [
+        "4",
+        "5092",
+        "1950",
+        "2178",
+        "0",
+        "0",
+        "954",
+        "896",
+        "318.7800"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY03",
+      "values": [
+        "12",
+        "22370",
+        "6168",
+        "10000",
+        "218",
+        "180",
+        "7386",
+        "6578",
+        "884.7600"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY04",
+      "values": [
+        "6",
+        "9912",
+        "3648",
+        "3004",
+        "0",
+        "0",
+        "3482",
+        "2164",
+        "360.9400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY05",
+      "values": [
+        "10",
+        "7612",
+        "2514",
+        "4158",
+        "618",
+        "530",
+        "2964",
+        "1574",
+        "844.7400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY06",
+      "values": [
+        "10",
+        "17558",
+        "6720",
+        "9896",
+        "0",
+        "0",
+        "9086",
+        "6402",
+        "695.6200"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY07",
+      "values": [
+        "6",
+        "10532",
+        "4988",
+        "4272",
+        "0",
+        "0",
+        "1482",
+        "1518",
+        "424.6000"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY08",
+      "values": [
+        "52",
+        "54220",
+        "14376",
+        "26628",
+        "2940",
+        "3534",
+        "17822",
+        "18370",
+        "3875.7000"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY09",
+      "values": [
+        "10",
+        "40600",
+        "20658",
+        "15286",
+        "286",
+        "258",
+        "20038",
+        "11836",
+        "649.1000"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY10",
+      "values": [
+        "8",
+        "5824",
+        "3026",
+        "2496",
+        "0",
+        "0",
+        "420",
+        "544",
+        "660.4200"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY11",
+      "values": [
+        "30",
+        "74830",
+        "27602",
+        "33388",
+        "1098",
+        "1322",
+        "18202",
+        "15126",
+        "2284.0400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY12",
+      "values": [
+        "2",
+        "1336",
+        "762",
+        "472",
+        "0",
+        "0",
+        "1976",
+        "1084",
+        "57.4800"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY13",
+      "values": [
+        "34",
+        "74422",
+        "26612",
+        "35582",
+        "2190",
+        "2082",
+        "55950",
+        "63714",
+        "1413.2600"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY14",
+      "values": [
+        "56",
+        "125236",
+        "43834",
+        "53076",
+        "1610",
+        "2218",
+        "18202",
+        "21222",
+        "4215.7400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY15",
+      "values": [
+        "30",
+        "59896",
+        "23416",
+        "27730",
+        "294",
+        "320",
+        "23844",
+        "21542",
+        "1957.5800"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY16",
+      "values": [
+        "4",
+        "5012",
+        "2210",
+        "2298",
+        "0",
+        "0",
+        "2182",
+        "2076",
+        "284.1400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY17",
+      "values": [
+        "4",
+        "17466",
+        "6360",
+        "8704",
+        "0",
+        "0",
+        "3744",
+        "3644",
+        "304.3400"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY18",
+      "values": [
+        "6",
+        "11716",
+        "4884",
+        "5910",
+        "0",
+        "0",
+        "5496",
+        "1394",
+        "437.6600"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY19",
+      "values": [
+        "2",
+        "172",
+        "88",
+        "84",
+        "0",
+        "0",
+        "0",
+        "0",
+        "200.0000"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY20",
+      "values": [
+        "4",
+        "2288",
+        "1030",
+        "1046",
+        "0",
+        "0",
+        "1430",
+        "1220",
+        "287.5200"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY21",
+      "values": [
+        "6",
+        "12400",
+        "6226",
+        "4400",
+        "0",
+        "0",
+        "19924",
+        "6942",
+        "304.0600"
+      ]
+    },
+    {
+      "grade": "N",
+      "countyId": "SIMCITY22",
+      "values": [
+        "30",
+        "67910",
+        "25420",
+        "30624",
+        "2940",
+        "4684",
+        "21316",
+        "22836",
+        "1906.7600"
+      ]
+    }
+  ]
+}

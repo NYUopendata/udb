@@ -1,7 +1,7 @@
 # 共用報表遷移 SOP
 
 文件中繼資料：
-- 版本：1.17.0
+- 版本：1.18.0
 - 狀態：active
 - 最後更新：2026-10-01
 - 變更紀錄：[`migration-sop.changelog.md`](migration-sop.changelog.md)
@@ -235,6 +235,12 @@ Bootstrap verification 必須在 import acceptance 前完成。最低要求包�
 - MSSQL persistence 必須把 key allocation 與 bulk insert 包在同一個 transaction boundary。
 - Final acceptance 會用讀 normalized workbook 的 Python verifier，直接比對資料庫值與 numeric sum。
 - 目前 `財2-1` 的 baseline evidence 已是完整 normalized-corpus MSSQL acceptance；只做單筆 smoke evidence 不足以 sign-off。
+
+### 模擬 reference 與正式資料替換
+
+當正式對照或建置SQL尚未提供且使用者明示授權模擬時：在驗收庫建置設定中保存明示fixture、provenance與hash，不新增importer/QueryService mock分支。source-to-DB驗收和reference真實性分開記錄；標示simulated與realReferenceAcceptance NOT_RUN，禁止宣称production-equivalent代碼驗收。正式SQL到位後使用新隔離庫重建／相同source重播，oracle以actuallookup snapshot驗證keys，逐欄與numeric核對，review後才升格正式驗收。不得直接搬入模擬目標列或就地改key。Schema改變須回schema gate。
+
+來源Excel numeric的短文字與XML長文字若表示相同IEEE-754值，僅數值欄可用binary equality驗證表示等價，另檢查目標decimal精度的原始值一致；identifier／text仍exact，不使用一般容差掩蓋資料差異，不改source值。
 
 ## 注意事項
 

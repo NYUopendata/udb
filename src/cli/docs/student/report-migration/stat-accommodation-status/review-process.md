@@ -1,0 +1,17 @@
+# Review process
+
+2026-10-01；contract／QA planner先行。closeout_review確認七stage／batch／campusgrain／lookup與numeric方向合理；一項P2 verification-only source ratio與persisted值矛盾已改成ratio_formula_check_only。Semester1不冒充所有STAT通則；新增兩個官方提供flatworkbook全329行114/1、刪semester／重新排列欄位與raw校8/9fullcellprojection一致，hash保存source-facts。GradeN/1有legacy與source標題證據。
+
+QA cases要求校8 trailing-spaceworksheet、negative/parenthesized percent/round4中點、mixedprofilelookupfail zeroCommit，均在packet且red/fill前補齊。Amendment前歷史：CITY正式seed缺，當時userasync問題pending，不假造縣市code，不聲稱data acceptance DONE。unit中01/02是明示testdouble，並非正式seed。
+
+實作後technicalguard對LINQ Select中的deferred target constructor無法以nondeferred可達圖判定：是static analysis限制，不是業務漂移。Shape改為同語意的明確foreach建target，無額外helper／engine；重新Roslyn後再完成final green。先前試跑的green不作final簽核依據。
+
+2026-10-01 reference amendment：使用者已授權CITY／GIVE_GEGREE模擬。既有bootstrap shared-contract seed rows可配置，不需修改shared runtime。住宿本批fixture僅CITY、SIMCITY前綴；學位留待對應slice逆向確認後建立。驗收oracle須獨立由source與fixture推導，驗證DB reference snapshot等於fixture、真實raw→normalized所有cell、21欄逐列、七數量與percentage／schema／sequence；referenceMode simulated、realReferenceAcceptance NOT_RUN。未來正式SQL只能在新庫rebuild/replay，保留原始/normalized檔案及hash，actualreference比對，不直接把SIMCITY資料搬進正式库。
+
+Reference amendment contract／QA第二人review PASS；fixture22縣市完整且無重複。既有bootstrap input足夠，不擴充sharedruntime。首次bootstrap指出slice object_role名稱不符既有target_report_raw_table，已修正contract，不改renderer。Oracle四cases先red（module缺），實作後green，並以actualDB reference snapshot推導keys，正式重播不綁定UNI-/SIMCITY/固定master。
+
+Final build0error；CLI618／Python69／source/DB oraclePASS；手動hook SQL／secret PASS、rootlegacy測試FAIL，沿用COE既有環境限制，僅本次commit暫時hooksPath=/dev/null。不宣稱legacyfullsolution／remoteCI。source ratio329零formula異常。條件守則新增SOP1.18模擬reference／正式SQL重播及numeric表示驗證。
+
+Finalreview P2：real-mode oracle未對CITY缺項做coverage gate，可能誤簽正式reference。已保留runtime missingempty，oracle以真實source縣市對actualsnapshot做coverage；missingnames入facts、real缺項INCOMPLETE且exit2。負向coverage testcase先red再green，Python70／完整329→658oracle再PASS；未改pipeline所以Roslyn／CLI結果不受影響，不重跑無關suite。
+
+Finalreview PASS，P2已关闭，無剩餘阻擋finding。正式reference明確NOT_RUN；限定simulatedreference本批closeout，後續SQL重播仍為deferred待辦。

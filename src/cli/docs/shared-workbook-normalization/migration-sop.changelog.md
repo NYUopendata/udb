@@ -1,5 +1,10 @@
 # 共用報表遷移 SOP 變更紀錄
 
+## 1.18.0 / 2026-10-01
+
+- 加入使用者授權模擬reference的建置設定邊界與正式SQL新庫重播、actualkeys／numeric驗收條件；禁止把模擬簽核當正式對照驗收。
+- 補充Excel numeric文字表示的binary equality驗證；identifier/文字不得放寬，不使用容差改寫來源。
+
 ## 1.17.0 / 2026-10-01
 
 - 在實作填充完成後、完整 green／acceptance 前加入 Roslyn 架構掃描與設計符合性 gate，必要工作流程調整為 25 步。
