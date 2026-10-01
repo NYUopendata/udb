@@ -197,3 +197,5 @@ Student 表冊進入 CLI migration 前，至少需要完成：
 ## Suggested Next Work
 
 canonical退學完整SOP驗收完成，commit後開始唯一剩餘在學生入口，逐批SOP。在學生legacy固定D/MR/MT/4R/4T/2R/2T/5，不呼叫GIVE_GEGREE；休學／退學lookup為SYS_HEIP_EDU_SYSTEM（simulated，real NOT_RUN）。正式SQL到位新DB重播。四SIRD不migration，SIRD住宿由STAT取代，broken退學由完整canonical取代。既有全域stage職責補審獨立follow-up。
+
+2026-10-01 canonical退學實作commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`；本批finalreview PASS，下一批在學生。

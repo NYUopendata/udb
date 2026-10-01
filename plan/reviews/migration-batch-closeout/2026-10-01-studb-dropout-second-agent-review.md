@@ -23,7 +23,7 @@ Reviewer 自原 workbook 驗證633資料列／146學校、原source SHA、八項
 
 本批九項 Roslyn checks PASS，source SHA與現行runtime一致；全CLI666核心＋analyzer9、Python78、build0error為主 agent完整驗證紀錄。最新 canonical DB facts 已落位並完成複審：633每輪／兩輪1266、17欄、8bucket、1899subtotal、JSON無DB，以及 failedBulk 時 target1266／SEQ1266／MaxRptSeq1265共同保持原值。
 
-Reviewer 獨立加總八桶筆數為1266；八 numeric sums 各等於 source-facts 原始加總的兩倍。17 schema欄順序、DATA_SOURCE NVARCHAR(12)的SQL24bytes、正式reference NOT_RUN／completecoverage、sourceHeaderTypoDecisionParity與失敗ledger一致。驗收文件中舊suite分母666/642及78/73為單純文字誤植，已通知主 agent同步為正確完成數；不影響通過的機器facts。
+Reviewer 獨立加總八桶筆數為1266；八 numeric sums 各等於 source-facts 原始加總的兩倍。17 schema欄順序、DATA_SOURCE NVARCHAR(12)的SQL24bytes、正式reference NOT_RUN／completecoverage、sourceHeaderTypoDecisionParity與失敗ledger一致。驗收文件suite分母誤植已同步為666/666及78/78，與test-facts吻合；oracle共五個red案例（包含兩個source-decision guards），文件中的舊3案例數已通知主 agent同步。
 
 Actual reference snapshots提供 expected university／HEIP keys；simulated mode fixtureexact、real reference NOT_RUN。正式degree缺項INCOMPLETE／successfalse／exit2，runtimeunknownempty維持。後續正式SQL另建庫重播原資料、actualkeys與coverage／schema／numeric／sequence／rollback全重驗；不就地改SIM資料。
 

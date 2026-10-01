@@ -854,6 +854,8 @@ ERD DDL coverage:
 
 ## Next Steps
 
-1. canonical退學final review／commit，資料驗收633→1266／17欄與failedBulk-SEQrollback已PASS。
+1. canonical退學final review／commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90` 已完成，資料驗收633→1266／17欄與failedBulk-SEQrollback已PASS。
 2. 在學生固定八codes寬表→school-major細列，reverse／contract／QA／red／七stage／Roslyn／green／schema／bootstrap／fullsourceparity／review／commit。
 3. 正式CITY／SYS_HEIPreference與SQL到位，依各packet新庫重播；當前模擬驗收不升格正式驗收。全域既有stage職責補審另follow-up。
+
+2026-10-01 canonical退學實作commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`；本批finalreview PASS，下一批在學生。

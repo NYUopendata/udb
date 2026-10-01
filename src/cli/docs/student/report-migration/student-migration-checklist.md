@@ -158,4 +158,6 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 ## Next serial batch
 
-僅剩 `FrmStudbStudentStatistics`／在學生1個CLI_PENDING入口；已reverse確認固定八學位legacycodes，並未呼叫GIVE_GEGREE。canonical退學commit後才依完整SOP開始本批實作。四項SIRD OUT_OF_SCOPE、SIRD住宿SUPERSEDED_BY_STAT、broken退學SUPERSEDED_BY_CANONICAL_DROPOUT。既有已完成報表全域role補審另列follow-up。
+僅剩 `FrmStudbStudentStatistics`／在學生1個CLI_PENDING入口；已reverse確認固定八學位legacycodes，並未呼叫GIVE_GEGREE。canonical退學commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90` 已完成，接著才依完整SOP開始本批實作。四項SIRD OUT_OF_SCOPE、SIRD住宿SUPERSEDED_BY_STAT、broken退學SUPERSEDED_BY_CANONICAL_DROPOUT。既有已完成報表全域role補審另列follow-up。
+
+2026-10-01 canonical退學實作commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`；本批finalreview PASS，下一批在學生。

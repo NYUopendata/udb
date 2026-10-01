@@ -1,6 +1,6 @@
 # STUDB退學 reverse／root cause／條件守則
 
-2026-10-01；實作及來源驗收完成，final review PASS，待commit。Legacy FrmStudbFllowUpOfDropOutStudent / model / Public.GetHeipEduSystemIdByName與另一broken入口完整閱讀。原DATA_SOURCE filename學基庫→STUDB；本scope明示固定STUDB。source113total／114next-semester，YEAR113，不能用114建檔目錄推year。source633 schooldegree rows、13欄兩mergedheader，normalizer materialize matching後renameflat，不變原cells／不補syntheticYEAR；metadata請求year113。
+2026-10-01；實作及來源驗收完成，final review PASS，commit `77b9ff7333dfd4289961d2a371bd05b5bb77ea90`。Legacy FrmStudbFllowUpOfDropOutStudent / model / Public.GetHeipEduSystemIdByName與另一broken入口完整閱讀。原DATA_SOURCE filename學基庫→STUDB；本scope明示固定STUDB。source113total／114next-semester，YEAR113，不能用114建檔目錄推year。source633 schooldegree rows、13欄兩mergedheader，normalizer materialize matching後renameflat，不變原cells／不補syntheticYEAR；metadata請求year113。
 
 八數量strict int.Parse signed允許leading/trailing whitespace，invalid/overflow拒絕整批、不沿用住宿fallback0。學位讀SYS_HEIP_EDU_SYSTEM HEIP_EDU_SYSTEM_NAME首筆、不ACTIVE、不排序，取trimId；查無emptylegacy、unavailablefailstop。八學位simfixture與真實來源名稱exact，正式referenceNOT_RUN。原147校seed缺1148／大漢，首輪JSON在581列零寫入失敗；以raw來源衍生146校school-list加入本批bootstrap，union149校後涵蓋146來源校。
 
