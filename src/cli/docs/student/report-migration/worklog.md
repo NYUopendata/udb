@@ -860,9 +860,11 @@ ERD DDL coverage:
 ## Next Steps
 
 1. 在學生fullreview PASS／commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa` 已完成，in-scope importer待辦0。
-2. 休退學JSONartifact schema與oracle lexical保留已修正，四red→green／全CLI708、Python84與重播PASS，待commit。
+2. 休退學JSONartifact schema與oracle lexical保留已修正，四red→green／全CLI708、Python84與重播PASS，commit `54c186f7118e58114a549cf0414948ddd3e7df37` 已完成。
 3. 正式CITY／SYS_HEIP reference與SQL到位，新DB同source全schema/numeric/coverage/rollback重播，当前正式NOT_RUN；已完成舊slice全域stage職責補審另follow-up。
 
 在學生實作commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa`；四排除與兩取代維持使用者決策，in-scope pending0。
 
 休退學artifact identity與oracle原空白保留收尾：[修正packet](studb-artifact-identity/)，完整CLI708／Python84／source重播PASS，正式reference NOT_RUN。
+
+artifact身份／lexical oracle修正commit `54c186f7118e58114a549cf0414948ddd3e7df37`，全review PASS；僅保留正式reference／SQL新庫重播與既有全域role補審follow-up。

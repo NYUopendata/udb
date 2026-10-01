@@ -161,8 +161,10 @@ Before marking any row `CLI_DONE`, complete these gates:
 
 本次來源與範圍釐清後的學生入口已依序完整遷移，in-scope CLI_PENDING=0。四SIRD OUT_OF_SCOPE；SIRD住宿SUPERSEDED_BY_STAT；broken退學SUPERSEDED_BY_CANONICAL_DROPOUT。住宿CITY與休退學SYS_HEIPdegree授權模擬，正式reference NOT_RUN，正式SQL新DB重播另列待辦。在學生八code固定legacy常數，無學位reference依賴。
 
-收尾發現休退學JSONartifact schema字串誤用住宿標識，獨立修正批次已修正並補regression／重播，待commit；既有已完成報表全域stage職責補審另列follow-up，不將37Seed接線PASS當所有業務role驗收。
+收尾發現休退學JSONartifact schema字串誤用住宿標識，獨立修正批次已修正並補regression／重播，commit `54c186f7118e58114a549cf0414948ddd3e7df37` 已完成；既有已完成報表全域stage職責補審另列follow-up，不將37Seed接線PASS當所有業務role驗收。
 
 在學生實作commit `a2afc643d0a9535bdc4ffbc2c216b739d2868daa`；四排除與兩取代維持使用者決策，in-scope pending0。
 
 休退學artifact identity與oracle原空白保留收尾：[修正packet](studb-artifact-identity/)，完整CLI708／Python84／source重播PASS，正式reference NOT_RUN。
+
+artifact身份／lexical oracle修正commit `54c186f7118e58114a549cf0414948ddd3e7df37`，全review PASS；僅保留正式reference／SQL新庫重播與既有全域role補審follow-up。
