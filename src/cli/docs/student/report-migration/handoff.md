@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.25.0
+- Version: 1.26.0
 - Status: active
 - Last updated: 2026-10-01
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.26.0 / 2026-10-01: STUDB suspension true-source/two-run/failed-Bulk rollback acceptance with simulated HEIP degree reference.
   - 1.25.0 / 2026-10-01: STAT accommodation source acceptance with authorized simulated CITY, formal reference replay gate and next STUDB suspension.
   - 1.24.0 / 2026-10-01: Closed assistance TVEDB113/1 and applied user migration scope decision; next target STAT accommodation.
   - 1.22.0 / 2026-06-05: Closed `學16 / STAT_STUDENT_RETENTION_RATE_STATISTICS` with shared bootstrap acceptance, container run-dir override, and returned the next recommendation to accommodation source revalidation.
@@ -44,6 +45,13 @@ Document metadata:
   - 0.3.0 / 2026-05-22: Added first STAT slice implementation handoff and remaining gates.
   - 0.2.0 / 2026-05-21: Added student migration checklist and updated first-slice recommendation to internship `學20` / `學21`.
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
+
+## 2026-10-01 STUDB休學
+
+- 真實631schooldegree、113YEAR追蹤至114semester；source13cells保持、yearmetadata明示113。實際學位lookup為SYS_HEIP_EDU_SYSTEM，不是GIVE_GEGREE；8name fixture僅验收seed，QueryService無mock分支、正式referenceNOT_RUN。
+- 七stage直接Seed委派、readonly ruledcounts→flattarget，一plan／port transaction。Legacy本批RptSeq0每輪碰PK，依contract/QA明示改用既有SEQ_RPT維持跨runcontinuity，無新allocator／engine/helper。
+- Red17unit／3integration／4functional後fill，先Roslyn9checks→完整CLI642/642、Python73/73、build0error。原始source631→normalized631→JSON631→兩轮DB1262／17schema（NVARCHAR12=24bytes）／8numericbuckets／1893subtotal／SEQ1262皆PASS；強制Bulk CHECK失敗，target與SEQ一起rollbackPASS。
+- Finalreview PASS；本批完成commit後才處理退學兩入口reverse，之後在學生。Realreference待正式SQL新庫same source replayactualkeys／coverage，不能把本simscope標正式碼驗收DONE。[完整證據](studb-suspension-status/acceptance-evidence.md)。
 
 ## 2026-10-01 STAT住宿：授權模擬reference驗收
 

@@ -1,0 +1,105 @@
+{
+  "schema": "ipweb.acceptance.reference-fixture.v1",
+  "mode": "simulated",
+  "authorization": "2026-10-01 user permits reference simulation pending real construction SQL",
+  "table": "SYS_HEIP_EDU_SYSTEM",
+  "realReferenceAcceptance": "NOT_RUN",
+  "rows": [
+    {
+      "edu_system_key": "SIMHEIP01",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG01",
+      "heip_edu_system_name": "二專(日間)",
+      "basic_edu_system": "SIMDEG01",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 1
+    },
+    {
+      "edu_system_key": "SIMHEIP02",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG02",
+      "heip_edu_system_name": "二專(進修)",
+      "basic_edu_system": "SIMDEG02",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 2
+    },
+    {
+      "edu_system_key": "SIMHEIP03",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG03",
+      "heip_edu_system_name": "五專",
+      "basic_edu_system": "SIMDEG03",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 3
+    },
+    {
+      "edu_system_key": "SIMHEIP04",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG04",
+      "heip_edu_system_name": "博士班",
+      "basic_edu_system": "SIMDEG04",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 4
+    },
+    {
+      "edu_system_key": "SIMHEIP05",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG05",
+      "heip_edu_system_name": "學士班(日間)",
+      "basic_edu_system": "SIMDEG05",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 5
+    },
+    {
+      "edu_system_key": "SIMHEIP06",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG06",
+      "heip_edu_system_name": "學士班(進修)",
+      "basic_edu_system": "SIMDEG06",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 6
+    },
+    {
+      "edu_system_key": "SIMHEIP07",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG07",
+      "heip_edu_system_name": "碩士在職專班",
+      "basic_edu_system": "SIMDEG07",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 7
+    },
+    {
+      "edu_system_key": "SIMHEIP08",
+      "edu_system_serial_key": 1,
+      "heip_edu_system": "SIMDEG08",
+      "heip_edu_system_name": "碩士班(日間)",
+      "basic_edu_system": "SIMDEG08",
+      "level": "SIM",
+      "active": "Y",
+      "trx_user_key": "Robot",
+      "trx_user_serial_key": 1,
+      "sorting_code": 8
+    }
+  ]
+}

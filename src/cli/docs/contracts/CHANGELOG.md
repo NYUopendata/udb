@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.83.0
+- Version: 1.84.0
 - Status: implemented
 - Last updated: 2026-10-01
 - Changelog:
+  - 1.84.0 / 2026-10-01: Added STUDB suspension contract with source-year113 metadata, strict counts, SYS_HEIP education lookup, explicit legacy sequence collision correction and user-authorized simulated-reference scope.
   - 1.83.0 / 2026-10-01: Accommodation 0.2 explicitly records user-authorized simulated CITY acceptance through existing bootstrap input; real-reference signoff remains NOT_RUN, with rebuild/replay migration boundary.
   - 1.82.0 / 2026-10-01: Added STAT accommodation contract with two source profiles, one Seed write boundary, numeric/lookup legacy rules and explicit official CITY seed prerequisite.
   - 1.81.0 / 2026-10-01: Added student SIRD_ASSISTANCES_FOR_STUDENT contract, explicit source, seven-role boundaries, numeric legacy semantics and acceptance dependency inventory.

@@ -1,0 +1,9 @@
+# STUDB休學 reverse／root cause／條件守則
+
+2026-10-01；尚未實作。Legacy FrmStudbFllowUpOfStudentStatus / model / Public.GetHeipEduSystemIdByName完整閱讀。原DATA_SOURCE filename學基庫→STUDB；本scope明示固定STUDB。source113total／114next-semester，YEAR113，不能用114建檔目錄推year。source631 schooldegree rows、13欄兩mergedheader，normalizer materialize matching後renameflat，不變原cells／不補syntheticYEAR；metadata請求year113。
+
+八數量strict int.Parse signed允許leading/trailing whitespace，invalid/overflow拒絕整批、不沿用住宿fallback0。學位讀SYS_HEIP_EDU_SYSTEM HEIP_EDU_SYSTEM_NAME首筆、不ACTIVE、不排序，取trimId；查無emptylegacy、unavailablefailstop。八學位simfixture與真實來源名稱exact，正式referenceNOT_RUN。147校真實reference覆蓋146來源校。
+
+Production17欄：YEAR int、DATA_SOURCE nvarchar12、University/Edu varchar12、八int、ActiveN/date19/Robot/serial1，只有RPT_SEQ PK，無identity/hex businesskey/master/HaveData/Status。Legacy transient Status從就學情形推值但沒有存欄，不發明STATUS。DataTable有AutoIncrement0每批重置，第二輪會PK衝突：沿用既有SYS_SEQ service給跨runRPTSEQ，新增庫依0..631/1262驗證，contractreview先裁定明示偏差，不寫新allocator。
+
+Conditional guards：mergedmatrix apply2×13；subtotalverification apply3等式no rewrite；derivedsummary skip本target無summary；identifierparity apply學校碼原cell四位；run-dirconfig apply；scientificnumeric skipstrictint不接受e；multi-source skip本批單source；reference simulation applyuserauthorization、runtime無mockbranch、realcoverage gate／正式SQLnewDBreplay。前批住宿commit f36f38eff、docs30852cb82已完成，才開始本批。

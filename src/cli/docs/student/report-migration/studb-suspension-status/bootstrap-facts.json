@@ -1,0 +1,236 @@
+{
+  "artifacts": {
+    "00-create-database.sql": {
+      "path": "00-create-database.sql",
+      "sha256": "5513daa27bbeb9c488cd244050aae0b96033dc3dfe20c7f7603afd20190ea15d",
+      "size": 406
+    },
+    "01-shared-reference-schema.sql": {
+      "path": "01-shared-reference-schema.sql",
+      "sha256": "740365ec03d26fbc204bb54c6a7fca2b70a33e13862f8249962841fa5fa23429",
+      "size": 5104
+    },
+    "02-slice-target-schema.sql": {
+      "path": "02-slice-target-schema.sql",
+      "sha256": "adec1dfc42cc9a076aefdf379f30a4f8fb4ca97cdef6f22d7e33d3993da7ccc6",
+      "size": 1346
+    },
+    "03-reference-seed.sql": {
+      "path": "03-reference-seed.sql",
+      "sha256": "8d8dffd38d5ad5d183156fd99a0854b6db98f7967eddfae5d1d8df6a586b61e7",
+      "size": 31103
+    },
+    "04-reset-target-tables.sql": {
+      "path": "04-reset-target-tables.sql",
+      "sha256": "12126e03ca46ed7c22720a85228d642afda54a41bef6c929e33c7e7089305ddd",
+      "size": 247
+    },
+    "90-verify-bootstrap.sql": {
+      "path": "90-verify-bootstrap.sql",
+      "sha256": "fe269fd998817391b4af07452536403d74f55a627bfec26836d2805c366b66b3",
+      "size": 2817
+    }
+  },
+  "baselineTables": [
+    "SYS_B_UNIVERSITY",
+    "SYS_B_PERIOD",
+    "SYS_RPT_MST",
+    "SYS_SEQ",
+    "SSYS_COMBOBOX_LIST",
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL",
+    "SYS_SYSTEM_DET",
+    "SYS_HEIP_EDU_SYSTEM"
+  ],
+  "contracts": {
+    "shared": {
+      "path": "/tmp/ipweb-studb-suspension-sop-20261001/shared-bootstrap-simulated-heip.yaml",
+      "sha256": "df4056f08827bf44513427df5f084beff7ee3e1af0d86e713dec16a18e204373",
+      "size": 8748
+    },
+    "slice": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/src/cli/docs/contracts/student-studb-suspension-status.contract.yaml",
+      "sha256": "f92c9fc8d2ab7c67efef204e60ea8344382814d3f238c9b4c0af7ceccb7eb3f7",
+      "size": 4075
+    }
+  },
+  "database": "IPWEB_STUDB_SUSPENSION_SOP_20261001",
+  "ddlSources": {
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/views/OPENDATA_B_SBRD_UNIVERSITY_MTL.md",
+      "sha256": "eb59187c4146fa053b79f70ba79226b5833cd7ac7865c0f9ffdace4bf24260cb",
+      "size": 887
+    },
+    "SSYS_COMBOBOX_LIST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SSYS_COMBOBOX_LIST.md",
+      "sha256": "af2c3f058dc0935f3f178119450f0e582ac2af836d682a144da8732273b8d61c",
+      "size": 1045
+    },
+    "STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT.md",
+      "sha256": "7f842842da421a270e73fae35f9d3abe8aed6b484ce43151562bf75c699e0ded",
+      "size": 1838
+    },
+    "SYS_B_PERIOD": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/IP_114_PRODUCTION/tables/SYS_B_PERIOD.md",
+      "sha256": "139d95bbefbf466860e89bcccc18680949c50518eaf05e1b4ab61933ad3652e9",
+      "size": 794
+    },
+    "SYS_B_UNIVERSITY": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_B_UNIVERSITY.md",
+      "sha256": "8a963d6f774ef240c4861fc6f6c295d5a986d61ac50522fd8134b57c9be2bab8",
+      "size": 1483
+    },
+    "SYS_HEIP_EDU_SYSTEM": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_HEIP_EDU_SYSTEM.md",
+      "sha256": "6c260fbf844d4bfb0615f13a4a1ce2de4f02c995821aee39f12927a7e8a8e0a5",
+      "size": 1089
+    },
+    "SYS_RPT_MST": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_RPT_MST.md",
+      "sha256": "a966833e1ce1e7d6b59efbd3d20b6f8f77e038ecee8626f1e5152ee245e44f02",
+      "size": 779
+    },
+    "SYS_SEQ": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SEQ.md",
+      "sha256": "9d7bb5737f8010921d889243068af4b2ee49bbb693fe607c6fb7c6e441e77729",
+      "size": 524
+    },
+    "SYS_SYSTEM_DET": {
+      "path": "/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration/Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md",
+      "sha256": "50edf048bc5d89967f98aaaaa0c64da6507f2905637437f883088ce8885e48ef",
+      "size": 1177
+    }
+  },
+  "gitRev": "30852cb820f700f7fc71ccddc25455bdf2690140",
+  "localConnectionOverride": {
+    "containsSecret": true,
+    "path": "appsettings.local.json",
+    "sha256": "redacted",
+    "size": 821
+  },
+  "periodSeeds": [
+    {
+      "periodKey": "RPTMST1131",
+      "semester": 1,
+      "year": 113
+    }
+  ],
+  "provider": "mssql",
+  "schema": "ipweb.acceptance-db.bootstrap-render.v1",
+  "success": true,
+  "targetTables": [
+    "STUDB_FOLLOW_UP_THE_STATUS_OF_CHINESE_DEGREE_SUSPENSION_STUDENT"
+  ],
+  "toolVersion": "1.0.0",
+  "universityKeyPrefix": "UNI-",
+  "universitySeed": {
+    "conflict_count": 0,
+    "conflict_policy": "latest_overwrite",
+    "conflicts": [],
+    "scanned_files": [
+      {
+        "file": "(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "mtime_ns": 1760343037468310800,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "mtime_ns": 1760343111922934700,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "mtime_ns": 1761873244734346000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "mtime_ns": 1761873268067135000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "mtime_ns": 1764726274062726800,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "mtime_ns": 1764726274081450000,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學20、學21】.學生實習(高教).xlsx",
+        "mtime_ns": 1764917632527011100,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)【學18、學19】兼任助理-3.xlsx",
+        "mtime_ns": 1764918485551022600,
+        "school_rows": 147
+      },
+      {
+        "file": "(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "mtime_ns": 1765875259345930500,
+        "school_rows": 147
+      }
+    ],
+    "schema": "ipweb.acceptance-db.university-seed-report.v1",
+    "selected_row_count": 147,
+    "source_dir": "/tmp/ipweb-foreign-sop-20261001/university-source",
+    "source_files": [
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)(高2科姿諭)學20、學21.學生實習.xlsx",
+        "sha256": "650a07aa36542d4e14f9420e783c24d50557f8116e86646bc1c9ecf3c92fb761",
+        "size": 30448
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)(高5科至良)學17、學18、學19.兼任助理.xlsx",
+        "sha256": "4647c993363295883116b069ce3370217001ff892e0c1fa1929d3ef0e19a98b9",
+        "size": 36782
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤).xlsx",
+        "sha256": "baebab8dbe4389442370e8ceaf86233065c048363d78a3653d1f115f73d9b314",
+        "size": 35906
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華).xlsx",
+        "sha256": "1a6cde5b2014c9593383a4bfa5b13f9e02a47f6073d9cb11f5d416f2008a93a8",
+        "size": 29684
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學17、學18、學19.兼任助理(技職沛妤)-回填.xlsx",
+        "sha256": "f9361e803002d6f552930307e8015e1bd0bc9c67f719140ff9084d679835437f",
+        "size": 121550
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(技職冠華)-回填.xlsx",
+        "sha256": "4e3e00e4251ad40d08e4fb64ace74d1d0c18f92e9ce5c5aa9a1dfc1e150002f0",
+        "size": 527223
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)【學20、學21】.學生實習(高教).xlsx",
+        "sha256": "f3f4c76c10297a973d738ea7657cf5b6a5d4ddfc07b66d5c75beaa791ab898f8",
+        "size": 461836
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)【學18、學19】兼任助理-3.xlsx",
+        "sha256": "7e872a4c76bce507200fccae0e90f652ac5a436a776a986a58524cae3142a0fe",
+        "size": 102391
+      },
+      {
+        "path": "/tmp/ipweb-foreign-sop-20261001/university-source/(1階)學20、學21.學生實習(高教)(1141215).xlsx",
+        "sha256": "3aaf92296512dd121a57f39ed28a893c35113e7439285325ba059ff7c2f5fdbc",
+        "size": 447642
+      }
+    ],
+    "source_order": "mtime_ns_asc_name_asc"
+  },
+  "viewProjectionTables": [
+    "OPENDATA_B_SBRD_UNIVERSITY_MTL"
+  ],
+  "referenceMode": "simulated",
+  "realReferenceAcceptance": "NOT_RUN",
+  "postSchemaReferenceSeedSha256": "7c9dbb750e8b2cb019ad79d5518e691467aadc1e6cdee559f4e270c210421d2e",
+  "referenceFixtureSha256": "d3a86d3142385ff97796695b206cdf4f162df05996e5b08ee17482b0b87ce6fe"
+}

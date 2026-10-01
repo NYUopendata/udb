@@ -1,0 +1,9 @@
+# 學基庫休學狀態追蹤
+
+Version0.1.0；2026-10-01；acceptance-complete-reference-simulated。631筆來源13欄school/degree明細，113年休學追蹤至114年第一學期；targetYEAR必須113。legacy需YEARflat但原表沒有，使用明示yearmetadata，不造欄或用filename推114。
+
+原有七階段Seed泛型可完整完成：Read workbookmetadata→Validate→Apply strict八counts與university/HEIPlookup ruled→Shape flatrow→Prepare singleplan→Commit既有SEQ_RPTtransaction→Project。SYS_HEIP_EDU_SYSTEM不是GIVE_GEGREE；QueryService exactname首筆noActive/noOrder、missingempty、不含mock。八名稱模擬fixture僅驗收庫，正式referenceNOT_RUN。
+
+原RPTSEQ每批localautoIncrement會在noidentity productionPK重複；使用現有SYS_SEQ port保持跨批sequence，無新公共businesshelper/dispatcher/allocator。source sums只驗不改，strict數字失败拒绝而非住宿0。17schema及all631／兩輪1262／8buckets numeric parity完整後才closeout；正式SQL到位newDBsame source replayactualkeys／coverage。
+
+完整來源631／兩輪1262／17schema／8numeric／Bulk與SEQ共同rollback已通過；第二人finalreview PASS。正式學位reference NOT_RUN。

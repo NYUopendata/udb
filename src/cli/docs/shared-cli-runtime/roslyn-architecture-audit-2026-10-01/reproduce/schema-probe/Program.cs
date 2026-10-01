@@ -3,10 +3,11 @@ using System.Reflection;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
 
+var suspension = args.Contains("--suspension");
 var accommodation = args.Contains("--accommodation");
 var assistance = args.Contains("--assistance");
-var table = accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
-var modelType = accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
+var table = suspension ? StudbSuspensionDataTable.Create([]) : accommodation ? StatAccommodationStatusDataTable.Create([]) : assistance ? SirdAssistancesForStudentDataTable.Create([]) : StatForeignStudentStatisticsDataTable.Create([]);
+var modelType = suspension ? typeof(StudbSuspensionDataModel) : accommodation ? typeof(StatAccommodationStatusDataModel) : assistance ? typeof(SirdAssistancesForStudentDataModel) : typeof(StatForeignStudentStatisticsDataModel);
 var nullability = new NullabilityInfoContext();
 var columns = table.Columns.Cast<DataColumn>().Select(column => new
 {

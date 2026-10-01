@@ -28,3 +28,7 @@
 ## 住宿批次驗證
 
 同日住宿CLI618/618、Python70/70、build0error、Roslyn10checks／完整329→兩輪658／21欄與43桶parity通過；CITY明示使用授權模擬，正式reference NOT_RUN。沿用本文件已確認的root legacy hook環境限制；本批precommit驗證另記review-process，無legacy工程修改，不宣稱legacy全solution或遠端CI。
+
+## STUDB休學批次
+
+CLI642/642、Python73/73、build0error、freshRoslyn9checks、source631→DB兩輪1262／17schema／8桶／實際failedBulk+SEQrollback通過；SYS_HEIP degree明示授權simulated，realNOT_RUN。沿用Linux legacy hook不適用範圍，SQL/secret/stageddiff本批檢查，無legacyproject修改，不宣稱legacyfullsolution或遠端CI。

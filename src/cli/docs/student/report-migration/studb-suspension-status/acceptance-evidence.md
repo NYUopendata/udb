@@ -1,0 +1,15 @@
+# STUDB休學驗收
+
+2026-10-01；113休學追蹤至114第一學期；SOURCE 631schooldegree明細、13欄與147真實校reference涵蓋146source校。原113YEAR依source literalheader明示requestmetadata，不取114檔目錄或tracking header。目標17欄，無master/status/businesshexkey/HaveData。
+
+真實source631與normalized13cell逐列exact；JSON631，MSSQL631→second1262，17欄逐列／8學位numericbuckets／1893 source subtotal checks／SEQ_RPT1262／RptSeq0..1261 PASS。JSON前後DB/SEQ不變。schema ERD/DataModel/DataTable/DB型别、columnorder、nullable、varcharlength全匹配，DATA_SOURCE nvarchar12為SQL24bytes／CLRString length12。
+
+Reference8個source學位name為明示SIMDEG fixture，使用者授權模擬；實際呼叫SYS_HEIP_EDU_SYSTEM，不是GIVE_GEGREE。production QueryService無mock分支。expecteddegree/universitykeys從actualDB snapshot推，fixture對degree snapshot exact；source degree coveragecomplete。**realReferenceAcceptance NOT_RUN**；正式資料尚未提供，不宣稱正式學位碼已驗證。
+
+真實failed-Bulk交易驗證：成功兩輪後在隔離表WITH NOCHECK暫加拒絕ACTIVE=N的CHECK；bulkCheckConstraints引發SQL錯誤、CLIexit2，target仍1262且SEQ仍1262／MaxRptSeq1261。finally移除constraint；先前數據完整保留。既有SEQ_RPT與Bulk同contexttransaction確實一起rollback。
+
+Red unit17/integration3/functional4與oracle3cases未填功能失敗。填充後先Roslyn9checks PASS再完整CLI642/642／Python73/73；build0error。本輪35Seed paths/245bindings與main11/77是definition接線事實，其他slice未宣稱逐role全review。
+
+偏差：舊每batchAutoIncrement0會與既有nonidentityPK衝突，沿用既有SEQ_RPT port改為跨run連續；contract/QA事前明載必要修正，未寫新allocator/helper。Strict int失敗停止整批，lastcount等不同field亦保留row+field；unknown度保持empty、unavailablelookup則零Commit。
+
+[正式重播](real-reference-replay.md)。Raw/normalized/DB巨量逐列/temp/credentials保留本地不提交；Finalreview PASS。rootlegacyhookLinux限制沿用已记錄COE，僅本批CLI驗證有green，不宣稱legacy全solution／remoteCI。

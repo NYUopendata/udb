@@ -1,0 +1,19 @@
+namespace IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
+public sealed record StudbSuspensionDataModel(
+    int RPT_SEQ,
+    int YEAR,
+    string DATA_SOURCE,
+    string UNIVERSITY_KEY,
+    string EDU_SYSTEM_ID,
+    int TOTAL_SUSPENSION_BY_YEAR,
+    int STUDY_IN_ORIGINAL_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR,
+    int STUDY_IN_OTHER_SCHOOL_ON_FIRST_SEMISTER_OF_NEXT_YEAR,
+    int NOT_STUDY_ON_FIRST_SEMISTER_OF_NEXT_YEAR,
+    int STUDY_IN_ORIGINAL_SAME_SYSTEM,
+    int STUDY_IN_ORIGINAL_DIFF_SYSTEM,
+    int STUDY_IN_OTHER_SAME_SYSTEM,
+    int STUDY_IN_OTHER_DIFF_SYSTEM,
+    string ACTIVE,
+    string TRX_DATE,
+    string TRX_USER_KEY,
+    int TRX_USER_SERIAL_KEY);
