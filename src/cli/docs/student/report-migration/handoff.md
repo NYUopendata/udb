@@ -218,3 +218,5 @@ artifact身份／lexical oracle修正commit `54c186f7118e58114a549cf0414948ddd3e
 ## 2026-10-01 StatStudent Normal／Graduate角色與實作修正
 
 contract1.2.2：Rules sourcegrain＋typed男女pairs、Shape2／6target、stageprivateparser、readonlyperiodQueryDTO且SQLexact；原先Normal後Graduate主鍵0撞錯已真實red，Commit沿SEQ_RPT keychecked−1修復，JSONlocalindex不變。DataModel STATUS/COUNT nullable與21schema一致，上游numeric不變。正式role5red、SEQ5red、schema2red後fill，每次freshRoslyn0err26/182／reviewPASS，再fullCLI756／Python84／build0error。149來源衍生reference覆盖147／148source校；真實9642→19284及8606→51636、independent完整source/JSONbeforeafter；DB两輪141840、21欄/6+2numeric桶／continuouskeysSEQ、实际failedBulkjointrollback与duplicateperiodfailstop无writePASS。正式reference／HEDBdeferred不升格。其他25pipeline本輪role/helper仍待核，勿以本批或舊CLI_DONE聲稱全體架構已完成。[packet](stage-role-audit-2026-10-01/stat-student/)／[auditboard](stage-role-audit-2026-10-01/audit-board.md)。
+
+StatStudent role／correctness完整SOP commit：`e0e051437a3435e9383ea4b5368e031dd3e578a1`；第二人finalreview PASS，下一Retention。

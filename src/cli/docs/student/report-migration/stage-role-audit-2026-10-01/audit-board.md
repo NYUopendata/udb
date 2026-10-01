@@ -21,7 +21,7 @@
 | StatDropOutStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatForeignStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatStudentRetentionRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| StatStudentStatistics | PASS | PASS：contract1.2.2，Shape2／6／privateparser／QueryDTO／PK及schema修正 | 完整SOP與finalreview PASS，待本批commit |
+| StatStudentStatistics | PASS | PASS：contract1.2.2，Shape2／6／privateparser／QueryDTO／PK及schema修正 | 完整SOP與finalreview PASS；commit e0e051437 |
 | StatSuspendStudentStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatSystemRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatUniversityRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
