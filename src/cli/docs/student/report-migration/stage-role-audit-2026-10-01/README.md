@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4候選（College1:1已核PASS；registration3待逐項）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘4候選（College1:1已核PASS；registration3待逐項）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與registration三份仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -45,3 +45,5 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 多表commit必須在第一次Bulk前完成所有DataTables materialization，或提供不會在後續materialization失敗的具體證據；只有model lists已建完不足以證明此邊界。論文late-detail-length compiled反例與actual第二Bulk rollback分別驗證技術建表與交易邊界。
 
 [學20／21實習](internship/)：Rules原stablebusinessId＋具名metrics／Shape主1+8及主1+10+5／Prepare technicalparentId，privateparser／readonly QueryDTO、工時capacity／5checkedoffset/allDataTablespreBulk及學20structuredmapping，學21唯一科系名targetNFKC保原Id。96 compiled25red71controls→freshRoslyn0errors→獨立架構→CLI1058／Python125／build0→四source兩輪215010全欄／actual第二第三Bulk與missreference rollback→finalreview PASS。commitb79782099；13完成、13待審。下一進修交換／雙聯／就學／延畢四SIRD；正式referencedeferred不變。
+
+[進修交換／雙聯／就學／延畢](sird-existing/)：原Rules grain及Shape2/2/4/10保留，privateparser／readonly QueryDTO、前三目標mapping移Shape、四checkedoffset與兩COUNT schema對齊；Study科系44限定NFKC。133compiled26red107controls、freshRoslyn0errors、CLI1191/Python138/build0；八來源兩輪448312全schema/欄位，16actualBulk/missingrefs與完整45systemsnapshot restore、finalreview PASS。commitf10f9a836；17完成、9待審，下一registration三份，其1:1 Shape逐語意核准。

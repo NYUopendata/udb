@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.36.0
+- Version: 1.37.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.37.0 / 2026-10-02: Four existing SIRD role closeout; seventeen reviewed, nine pending; implementation f10f9a836.
   - 1.36.0 / 2026-10-02: Internship two-pipeline role closeout; thirteen reviewed, thirteen pending; implementation b79782099.
   - 1.35.0 / 2026-10-02: Thesis role closeout; eleven reviewed, fifteen pending; implementation 2efed104a.
   - 1.34.0 / 2026-10-02: SIRD three-pipeline role closeout; ten reviewed, sixteen pending; implementation 9c28cd398.
@@ -54,6 +55,14 @@ Document metadata:
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
 
 EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review PASS，CLI734／Python84／build0，SH/HP仍待依SOP逐批。
+
+## 2026-10-02 既有四份SIRD職責與全來源驗收
+
+實作commit `f10f9a83634808e6d443ae4b6b845e9e1013dc36`：進修交換／雙聯／就學 contract0.1.2、延畢0.2.2，保留Rules來源粒度與Shape2／2／4／10、原Seed七階段及泛型介面。四public parser收回Apply private，八resolvers經report readonly QueryService／DTO保持原SQL及TOP1/code-first/sameconnection/key-only語意；前三目標欄位映射移Shape，Prepare僅projection。四offset checked，StudyCOUNT model nullable、DelayCOUNT DataTable NOTNULL對齊schema；唯一Study DEPARTMENT_NAME44筆相容字形target NFKC，raw／normalized不變。
+
+133 compiled正式red26assertfails／107controls→fill→必要build/fresh Roslyn37/259、學生26/182、會計11/77 control不變、3compilation0errors→獨立architecture PASS→CLI1191／Python138／build0w0e→八source完整lexical／wholeJSON／24/26/19/21 schema及兩輪四DB46816/17788/128088/255620，共448312，所有欄位／numeric／keys／SEQ448312→16actualBulk或missingreference failstop／九完整snapshot hash unchanged／45systems（union44＋baseline1）與150schools/3masters exactrestore→獨立final review PASS。Linux完整legacy未跑，沿COE CLI範圍；正式references NOT_RUN。
+
+[本批證據](stage-role-audit-2026-10-01/sird-existing/)；本輪17 pipeline PASS、9 PENDING：registration三份、助學、住宿、境外生、STUDB休學／退學／在學生。下一registration三份，其Shape1:1須按實際grain核，不因wrapper候選造DTOcopy。四排除與兩取代、CITY／HEIP正式SQL及助學HEDB deferred不變。
 
 ## 2026-10-02 學20／21實習主明細職責修正驗收
 

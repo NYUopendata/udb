@@ -1,6 +1,6 @@
 # 學生 stage 審查板
 
-26 pipeline／182 bindings；Role／Helper已完成13，尚待13。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
+26 pipeline／182 bindings；Role／Helper已完成17，尚待9。Effect宣告已全核；下面Role／Helper是本轮重審狀態，與既有CLI_DONE來源遷移狀態分開。
 
 | Pipeline | Effect | Role／helper本輪 | 下一步 |
 |---|---|---|---|
@@ -9,13 +9,13 @@
 | MoePartTimeStudentAssistant | PASS | PASS：來源粒度／Shape／private parser／完整驗收及final review | 六來源兩輪DB588／1470／40608；commit97897847b；下一SIRD |
 | SirdAssistancesForStudent | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | SirdCollegeGrandPeopleStatisticsAndDegreeInfo | PASS | PASS：合法1:1／三name NFKC／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
-| SirdContinuingEducationAndExchangeStudentsStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
-| SirdDelayGraduationStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| SirdContinuingEducationAndExchangeStudentsStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
+| SirdDelayGraduationStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | SirdGraudatedMasterAndDoctorateThesis | PASS | PASS：Rules13metrics／Shape1+13／private parser／QueryDTO／完整驗收及final review | two-run主9232／明細120016／SEQ129248；actual第二Bulk共同回滾；commit2efed104a |
 | SirdInternationalUniversityCooperation | PASS | PASS：來源粒度／Shape4／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
-| SirdJointDualDegreeStudentsStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| SirdJointDualDegreeStudentsStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | SirdParticipationStatistics | PASS | PASS：來源粒度／Shape4／private parser／QueryDTO／完整驗收及finalreview | two-run DB6872／17648／18202全欄與rollback；commit9c28cd398 |
-| SirdStudySituationStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
+| SirdStudySituationStatistics | PASS | PASS：原來源粒度／Shape、private parser／QueryDTO、schema及全驗收finalreview | two-run448312全欄／16negative完整回滾；commitf10f9a836；下一registration |
 | StatAccommodationStatus | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatDepartmentRegistrationRateStatistics | PASS | PENDING：逐角色、query／helper必要性重審 | sourcegrain／target／Prepare／ports／helper逐項核 |
 | StatDropOutStudentStatistics | PASS | PASS：角色／helper／query／完整驗收及finalreview | two-run DB 1091792／全欄／secondBulk rollback；commit 097a2ca1a；下一MOE三份 |
