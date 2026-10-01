@@ -1,7 +1,7 @@
 # Student Report Migration Handoff
 
 Document metadata:
-- Version: 1.34.0
+- Version: 1.35.0
 - Status: active
 - Last updated: 2026-10-02
 - Owner: Student report CLI migration
@@ -9,6 +9,7 @@ Document metadata:
 - Worktree: `/home/cys/mnt/e/work/repos/IP_Web.Git-student-report-migration`
 - Base: `github1/master` at `ea9334d91`
 - Changelog:
+  - 1.35.0 / 2026-10-02: Thesis role closeout; eleven reviewed, fifteen pending; implementation 2efed104a.
   - 1.34.0 / 2026-10-02: SIRD three-pipeline role closeout; ten reviewed, sixteen pending; implementation 9c28cd398.
   - 1.33.0 / 2026-10-01: MOE assistant three-pipeline role closeout; seven reviewed, nineteen pending; implementation 97897847b.
   - 1.32.0 / 2026-10-01: STAT suspension/dropout role closeout; four pipelines reviewed, twenty-two pending; next MOE assistant family.
@@ -52,6 +53,12 @@ Document metadata:
   - 0.1.0 / 2026-05-21: Preserved student-only handoff after moving school17 evidence to `../../school/report-migration/`.
 
 EF01 commit：`5dbdc7fa2ccb7f04e9ba1bd9297960f93ea0b919`；獨立closeout review PASS，CLI734／Python84／build0，SH/HP仍待依SOP逐批。
+
+## 2026-10-02 碩博士論文主明細職責修正驗收
+
+實作commit `2efed104a1a3c4fc3e15dffa98d0c386c6de47f7`：contract1.1.0、47 compiled red（13 assertionfails／34controls）、Rules保留13具名來源metrics、Shape主1／明細13及ParentIndex，Prepare僅技術projection；private parser／readonly QueryDTO保留name-first同connection SQL，decimal10,3與乘100溢位回原欄位failure，兩checked offsets及兩DataTables在Bulk前完成。Fresh Roslyn26／182 semantic0errors、wrapper7→6；design／architecture／oracle／final review PASS。CLI996／Python116／build0；真實3667／949全部JSON exact、兩輪主9232／明細120016／SEQ129248，全16／7欄、13桶與父子keys，actual第二Bulk共同回滾／missing school與system零寫入、reference還原及完整快照hash通過。
+
+[本批證據](stage-role-audit-2026-10-01/thesis/)；本輪11 pipeline PASS、15 PENDING。wrapper6候選中College合法1:1已PASS，餘registration3／Internship2待審。下一學20／21實習父子表，再其餘SIRD／STAT／STUDB。四排除與兩取代維持；正式reference、CITY／HEIP建置SQL與助學HEDB來源仍deferred。
 
 ## 2026-10-02 SIRD參與統計／國際合作／院系學位職責修正驗收
 

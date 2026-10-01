@@ -8,7 +8,7 @@
 
 ## 尚未關閉
 
-SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘7候選（College1:1已核PASS；其餘6待逐項）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
+SH01/SH02：原16wrapper是候選（StatStudent、Retention、STAT休退學及MOE已修，餘6候選（College1:1已核PASS；registration3與實習2待逐項）），不是全FAIL；對照grain／default／parentcollection／derivedsummary逐family修正。HP01：額外helper逐一審必要性與職責，static/public不能單獨判錯也不能證明已授權。六近期slice與四已有SIRD Shape作control但仍需完整review。正式CITY/HEIP／建置SQL與助學HEDB來源驗收仍為既有deferred事項，不由架構batch升格。
 
 ```mermaid
 flowchart LR
@@ -39,3 +39,7 @@ Evidence：before-role-facts.json、effect-role-facts.json、effect-only-identit
 [SIRD參與統計／國際合作／院系學位](sird-source/)：來源粒度／Shape4，College合法identity；privateparser／readonly QueryDTO／checked offset／三name限定NFKC，六sourcepins、全JSON／DB／schema逐欄／兩輪與actualBulk rollback／finalreview PASS。CLI963／Python109／build0；commit9c28cd398；目前10完成、16待審，下一論文／實習父子表。
 
 後續oracle必須對repository pinned source identity（hash／sheet／range／header／transform／checksum），不接受工作目錄自述hash作唯一權威；lookup先依原SQLTOP1排序再判blank/fallback；歷史DB損失例外必須限定原欄、原文、結果及次數，after不得沿用丟值例外。SIRD三P2及反例已修，詳oracle-review與test packet。
+
+[碩博士論文](thesis/)：Rules13具名metrics／Shape主1+明細13／Prepare技術連結，private parser／readonly QueryDTO、decimal容量／checked offsets／兩DataTables先完成。CLI996／Python116／build0；兩source全JSON exact，兩輪主9232／明細120016／SEQ129248、16／7欄、13桶／父子及實際第二Bulk共同回滾／final review PASS。commit2efed104a；目前11完成、15待審，下一學20／21實習父子表。
+
+多表commit必須在第一次Bulk前完成所有DataTables materialization，或提供不會在後續materialization失敗的具體證據；只有model lists已建完不足以證明此邊界。論文late-detail-length compiled反例與actual第二Bulk rollback分別驗證技術建表與交易邊界。
