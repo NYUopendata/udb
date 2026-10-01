@@ -1,12 +1,13 @@
 # Shared CLI Runtime Docs Index
 
 Document metadata:
-- Version: 1.1.0
+- Version: 1.2.0
 - Status: active
-- Last updated: 2026-05-21
+- Last updated: 2026-10-01
 - Owner: CLI migration
 - Scope: `src/cli/docs/shared-cli-runtime`
 - Changelog:
+  - 1.2.0 / 2026-10-01: Added Roslyn architecture review evidence for the student branch and current accounting mainline.
   - 1.1.0 / 2026-05-21: Renamed the folder to `shared-cli-runtime/` because the runtime decisions apply across report families.
   - 1.0.0 / 2026-04-30: Established the runtime folder entry point and separated current direct Seed evidence from historical adapter evidence.
 
@@ -75,3 +76,9 @@ Use these files only when reconstructing the adapter-mode transition history:
 Direct Seed-stage convergence is the current path. Adapter-mode files remain as historical evidence and should not be used as the default implementation target for new accounting import work.
 
 Do not add new adapter-mode docs unless a deliberate rollback or compatibility investigation is approved and recorded in the relevant contract changelog.
+
+## Architecture Review Evidence
+
+- [2026-10-01 Roslyn architecture audit](roslyn-architecture-audit-2026-10-01/README.md): Student and accounting snapshot nodes, semantic dependencies, build/test evidence, reproduced failures, and prioritized boundary findings. This is review evidence; it does not change migration or acceptance status.
+
+- [Foreign student Seed orchestration fix](roslyn-architecture-audit-2026-10-01/execution-comparison/post-fix/README.md): Multi-sheet generic batches, connected seven-role execution, regression tests, and updated Roslyn visualization.

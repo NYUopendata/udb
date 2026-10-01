@@ -1,0 +1,37 @@
+{
+  "scope": "CLI solution; isolated source copy excluding private local settings",
+  "tests": {
+    "IPWeb.AccountingImport.AnalyzerTests": 9,
+    "IPWeb.AccountingImport.IntegrationTests": 33,
+    "IPWeb.AccountingImport.UnitTests": 332,
+    "IPWeb.AccountingImport.FunctionalTests": 167,
+    "IPWeb.AccountingImport.ArchitectureTests": 10
+  },
+  "totalPassed": 551,
+  "totalFailed": 0,
+  "build": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.92",
+  "roslynProjects": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 422,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 33,
+      "compilationErrors": 0
+    }
+  ],
+  "orchestration": {
+    "studentExecutorPaths": 32,
+    "studentImporters": 32,
+    "matchedDefinitionsIncludingMainBaseline": 43,
+    "foreignBypassFindings": 0
+  },
+  "databaseWrites": false
+}

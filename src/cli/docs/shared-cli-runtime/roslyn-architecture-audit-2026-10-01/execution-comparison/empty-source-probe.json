@@ -1,0 +1,23 @@
+{
+  "fixture": "有效學3-5表頭，零筆資料；mock persistence，不連資料庫",
+  "publicImporter": {
+    "success": true,
+    "sourceRowCount": 0,
+    "commitCalled": true,
+    "issues": []
+  },
+  "existingSeedPipeline": {
+    "success": false,
+    "sourceRowCount": 0,
+    "commitCalled": false,
+    "issues": [
+      {
+        "Code": "MissingDataRows",
+        "Message": "At least one data row is required.",
+        "SourceRowNumber": null,
+        "Field": null
+      }
+    ]
+  },
+  "note": "只為分析，以 reflection 呼叫現有 internal Seed，未修改 production wiring"
+}

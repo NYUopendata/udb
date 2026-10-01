@@ -1,0 +1,30 @@
+{
+  "fixture": "有效學3-5表頭，零筆資料；mock persistence，不連資料庫",
+  "publicImporter": {
+    "success": false,
+    "sourceRowCount": 0,
+    "commitCalled": false,
+    "issues": [
+      {
+        "Code": "MissingDataRows",
+        "Message": "At least one data row is required.",
+        "SourceRowNumber": null,
+        "Field": null
+      }
+    ]
+  },
+  "existingSeedPipeline": {
+    "success": false,
+    "sourceRowCount": 0,
+    "commitCalled": false,
+    "issues": [
+      {
+        "Code": "MissingDataRows",
+        "Message": "At least one data row is required.",
+        "SourceRowNumber": null,
+        "Field": null
+      }
+    ]
+  },
+  "note": "修正後入口與 internal Seed 使用相同七階段；mock persistence"
+}

@@ -1,0 +1,159 @@
+{
+  "date": "2026-10-01",
+  "sdk": "10.0.102",
+  "snapshots": {
+    "student": {
+      "revision": "2945b262c2a20c737eae11c657aebc215022ca3d",
+      "projects": [
+        {
+          "project": "IP.Report.Domain",
+          "files": 7,
+          "compilationErrors": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.Cli",
+          "files": 422,
+          "compilationErrors": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.Contracts",
+          "files": 33,
+          "compilationErrors": 0
+        }
+      ],
+      "types": 1449,
+      "sourceReferenceSites": 58354,
+      "localReferenceSites": 27082,
+      "localTypeDependencyPairs": 6231,
+      "entrypointReferenceSites": 64,
+      "moduleTypeCounts": {
+        "IP.Report.Domain": 7,
+        "Accounting": 164,
+        "CommandLine": 33,
+        "Configuration": 1,
+        "Infrastructure": 144,
+        "Queries": 7,
+        "School": 23,
+        "Student": 491,
+        "IPWeb.AccountingImport.Contracts": 579
+      },
+      "crossFamilyTypePairs": 137,
+      "pureBusinessStages": 32,
+      "pureBusinessStagesCallingResolverDirectly": 31,
+      "invalidProjectDirectionSites": 0,
+      "tests": [
+        {
+          "project": "IPWeb.AccountingImport.AnalyzerTests",
+          "total": 9,
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.ArchitectureTests",
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.FunctionalTests",
+          "total": 167,
+          "passed": 167,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.IntegrationTests",
+          "total": 25,
+          "passed": 25,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.UnitTests",
+          "total": 332,
+          "passed": 332,
+          "failed": 0
+        }
+      ],
+      "testTotal": 541,
+      "testPassed": 541
+    },
+    "main": {
+      "revision": "5721e860781df84e69cd148a3e68ab864658c24d",
+      "projects": [
+        {
+          "project": "IP.Report.Domain",
+          "files": 7,
+          "compilationErrors": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.Cli",
+          "files": 134,
+          "compilationErrors": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.Contracts",
+          "files": 12,
+          "compilationErrors": 0
+        }
+      ],
+      "types": 433,
+      "sourceReferenceSites": 14900,
+      "localReferenceSites": 7438,
+      "localTypeDependencyPairs": 1929,
+      "entrypointReferenceSites": 22,
+      "moduleTypeCounts": {
+        "IP.Report.Domain": 7,
+        "Accounting": 164,
+        "CommandLine": 12,
+        "Configuration": 1,
+        "Evaluation": 26,
+        "Infrastructure": 53,
+        "Queries": 7,
+        "IPWeb.AccountingImport.Contracts": 163
+      },
+      "crossFamilyTypePairs": 0,
+      "pureBusinessStages": 11,
+      "pureBusinessStagesCallingResolverDirectly": 11,
+      "invalidProjectDirectionSites": 0,
+      "tests": [
+        {
+          "project": "IPWeb.AccountingImport.AnalyzerTests",
+          "total": 9,
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.ArchitectureTests",
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.FunctionalTests",
+          "total": 55,
+          "passed": 55,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.IntegrationTests",
+          "total": 4,
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "project": "IPWeb.AccountingImport.UnitTests",
+          "total": 114,
+          "passed": 114,
+          "failed": 0
+        }
+      ],
+      "testTotal": 190,
+      "testPassed": 190
+    }
+  },
+  "limitations": [
+    "Type dependency graph, not runtime coverage or dynamic dispatch proof",
+    "Only src/cli/src application/domain/contracts declarations; analyzers reviewed separately",
+    "Roslyn regex source generator runs; generated declarations excluded from architecture inventory",
+    "No live SQL Server, production data, full legacy parity, Python normalizer or load benchmark verification"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "authority": [
+    "User clarified seven-role composable Seed design",
+    "infrastructure-seed-pipeline-migration-sop.md direct-stage rules",
+    "infrastructure-seed-adoption-plan.md runtime contract",
+    "Infrastructure.Seed/Contract 3.2.0 actual referenced API"
+  ],
+  "roles": [
+    {
+      "order": 1,
+      "role": "ReadSource",
+      "interface": "IReadSourceStage<TRequest,TSourceBatch>"
+    },
+    {
+      "order": 2,
+      "role": "Validate",
+      "interface": "IValidateStage<TSourceBatch,TValidatedBatch>"
+    },
+    {
+      "order": 3,
+      "role": "ApplyBusinessRules",
+      "interface": "IApplyBusinessRulesStage<TValidatedBatch,TRuledBatch>"
+    },
+    {
+      "order": 4,
+      "role": "ShapeTarget",
+      "interface": "IShapeTargetStage<TRuledBatch,TShapedBatch>"
+    },
+    {
+      "order": 5,
+      "role": "PrepareWrite",
+      "interface": "IPrepareWriteStage<TShapedBatch,TWritePlan>"
+    },
+    {
+      "order": 6,
+      "role": "Commit",
+      "interface": "ICommitStage<TWritePlan,TCommitReceipt>"
+    },
+    {
+      "order": 7,
+      "role": "ProjectResult",
+      "interface": "IProjectResultStage<TCommitReceipt,TResponse>"
+    }
+  ],
+  "invariants": [
+    "Public importer delegates workflow execution to Seed",
+    "Role order and fail-stop/status are owned by Seed",
+    "Generic stage inputs/outputs may carry multi-source batches",
+    "Format handlers can be composed through interfaces inside role implementations",
+    "Helpers are allowed within stage implementations; they do not replace Seed orchestration",
+    "Multi-sheet results form one write plan and one transaction for this report"
+  ],
+  "edgeKinds": {
+    "resolved-call": "Roslyn IInvocationOperation; conditional branches not distinguished",
+    "delegate-binding": "method passed as delegate, not proof of invocation",
+    "definition-binding": "Roslyn-resolved Seed generic builder binding, executor dispatch inferred from Seed contract"
+  }
+}
