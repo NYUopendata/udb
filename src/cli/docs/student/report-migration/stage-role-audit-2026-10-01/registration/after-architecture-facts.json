@@ -1,0 +1,451 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "eb659512bdd76ef806fd1dfa2b20eea93ba01091",
+  "rawGraphSha256": "eba764f59bb667b1280a8c6bb72855d7f76764cc653541ba6060ee47718de59a",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 466,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 4,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 15,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 79,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.IStatDepartmentRegistrationRateStatisticsPeriodKeyResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 444,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 465,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 522,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatDepartmentRegistrationRateStatisticsPipelineStages.cs",
+          "line": 547,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatDepartmentRegistrationRateStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "5315f83a4ac00503e63a77431da61e1117dab70631a3b2003b0781f7feeadb83"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 15,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 79,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.IStatSystemRegistrationRateStatisticsPeriodKeyResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 416,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 437,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 492,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatSystemRegistrationRateStatisticsPipelineStages.cs",
+          "line": 517,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatSystemRegistrationRateStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "74bd6d3520a59382bf05ea2bd0569f28211639df5c3bf78365229c54e898ee35"
+    },
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 15,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 38,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 79,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsRow",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.IStatUniversityRegistrationRateStatisticsPeriodKeyResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 409,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsBatch"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 430,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsWritePlanRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 482,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/StatUniversityRegistrationRateStatisticsPipelineStages.cs",
+          "line": 507,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.StatUniversityRegistrationRateStatisticsImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": true,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "393c3fe6773ad92341b418b1af988a220536010a3c701882b6ad84b26226428c"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

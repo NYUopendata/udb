@@ -1,0 +1,755 @@
+{
+  "compiled": true,
+  "total": 133,
+  "assertionFailures": 53,
+  "controls": 80,
+  "trxSha256": "ec57933ed3189949c2243f0e81370613dd32b982014e1c7c20077c8a64877bed",
+  "cases": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"2147483647.0\", expected: 2147483647)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Prepare_keeps_already_typed_percent_and_local_sequence",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#128;\", expected: \"\u0080\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1e1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1+\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Prepare_keeps_already_typed_percent_and_local_sequence",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1.1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#55296;\", expected: \"&#55296;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: null)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0-\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#x1F600;\", expected: \"\\ud83d\\ude00\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#0;\", expected: \"\\0\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1,%\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#x1F600;\", expected: \"\\ud83d\\ude00\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: \" \")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"+0\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#55296;\", expected: \"&#55296;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.School_skip_precedes_bad_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#55296;\", expected: \"&#55296;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1,%\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#128;\", expected: \"\u0080\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1+\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"2147483647.0\", expected: 2147483647)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"-1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"+0\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1.1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#x1F600;\", expected: \"\\ud83d\\ude00\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: null)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Original_SQL_parameters_and_trim_are_preserved",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#X41;\", expected: \"A\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_percent_rounding_scientific_and_over_100_remain",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Features_decode_numeric_entities_keep_named_and_original_quote_doubling",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1.0\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Features_decode_numeric_entities_keep_named_and_original_quote_doubling",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Rules_and_Shape_remain_legitimate_identity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: \" \")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.School_skip_precedes_bad_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: \" \")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1.0\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1,%\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1.0\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#128;\", expected: \"\u0080\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_percent_rounding_scientific_and_over_100_remain",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"2147483647.0\", expected: 2147483647)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Original_SQL_parameters_and_trim_are_preserved",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#1114112;\", expected: \"&#1114112;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Features_raw_limit_and_post_conversion_limit_are_distinct",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1.1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Rules_and_Shape_remain_legitimate_identity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Features_raw_limit_and_post_conversion_limit_are_distinct",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Legal_rounded_boundary_is_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Legal_rounded_boundary_is_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"-1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Legal_rounded_boundary_is_accepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#0;\", expected: \"\\0\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0-\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Features_decode_numeric_entities_keep_named_and_original_quote_doubling",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Prepare_keeps_already_typed_percent_and_local_sequence",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#X41;\", expected: \"A\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#1114112;\", expected: \"&#1114112;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1e1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#0;\", expected: \"\\0\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Duplicate_period_is_Unavailable_instead_of_arbitrary_first",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Rules_and_Shape_remain_legitimate_identity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Original_SQL_parameters_and_trim_are_preserved",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Features_raw_limit_and_post_conversion_limit_are_distinct",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsPeriodQueryTests.Duplicate_period_is_Unavailable_instead_of_arbitrary_first",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Nullable_foreign_model_and_DBNull_match_DDL",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.School_skip_precedes_bad_numeric_value",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"-1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_percent_rounding_scientific_and_over_100_remain",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#1114112;\", expected: \"&#1114112;\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#X41;\", expected: \"A\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Missing_or_blank_key_is_original_structured_NotFound(key: null)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Duplicate_period_is_Unavailable_instead_of_arbitrary_first",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0-\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"1+\", expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"1e1\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "outcome": "Failed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"+0\", expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsPeriodQueryTests.Original_query_error_and_OOM_policy_remain(oom: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Original_count_forms_remain_valid(raw: \"0\", expected: 0)",
+      "outcome": "Passed"
+    }
+  ],
+  "failures": [
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#128;\", expected: \"\u0080\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\u0080\"\nActual:   \"&#128;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#x1F600;\", expected: \"\\ud83d\\ude00\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\\ud83d\\ude00\"\nActual:   \"&#x1F600;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 100\nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#128;\", expected: \"\u0080\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\u0080\"\nActual:   \"&#128;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2147483647\nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#x1F600;\", expected: \"\\ud83d\\ude00\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\\ud83d\\ude00\"\nActual:   \"&#x1F600;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#X41;\", expected: \"A\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"A\"\nActual:   \"&#X41;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 2147483649)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Features_decode_numeric_entities_keep_named_and_original_quote_doubling",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\u6578&reg; O''Brien\"\nActual:   \"&#x6578;&reg; O&#39;Brien\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1e6\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_allocated_sequence_never_reaches_Bulk(start: 0)",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.InvalidOperationException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Features_validate_length_after_original_quote_doubling",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Resolver_accepts_readonly_period_query_port",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#0;\", expected: \"\\0\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\\0\"\nActual:   \"&#0;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Rounded_boundary_carry_is_rejected",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Features_decode_numeric_entities_keep_named_and_original_quote_doubling",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\u6578&reg; O''Brien\"\nActual:   \"&#x6578;&reg; O&#39;Brien\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648.0\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Report_parser_is_private_to_Rules",
+      "message": "Assert.Null() Failure: Value is not null\nExpected: null\nActual:   typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsValueParser)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#0;\", expected: \"\\0\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"\\0\"\nActual:   \"&#0;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 100\nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatDepartmentRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Persistence_derives_sequence_from_allocated_key_instead_of_batch_local_index",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 100\nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Nullable_foreign_model_and_DBNull_match_DDL",
+      "message": "Assert.NotNull() Failure: Value is null"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Invalid_count_is_structured_with_original_row_field(raw: \"2147483648\")",
+      "message": "Assert.Throws() Failure: Exception type was not an exact match\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatSystemRegistrationRateStatisticsImportException)\nActual:   typeof(System.OverflowException)\n---- System.OverflowException : Value was either too large or too small for an Int32."
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Late_sequence_overflow_never_reaches_Bulk",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(System.OverflowException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Numeric_entity_decode_matches_original_scalar_policy(raw: \"&#X41;\", expected: \"A\")",
+      "message": "Assert.Equal() Failure: Strings differ\n           \u2193 (pos 0)\nExpected: \"A\"\nActual:   \"&#X41;\"\n           \u2191 (pos 0)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatUniversityRegistrationRateStatisticsRoleTests.Percent_outside_decimal_capacity_is_structured(raw: \"1000000%\")",
+      "message": "Assert.Throws() Failure: No exception was thrown\nExpected: typeof(IPWeb.AccountingImport.Cli.Student.StatUniversityRegistrationRateStatisticsImportException)"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatSystemRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2147483647\nActual:   0"
+    },
+    {
+      "name": "IPWeb.AccountingImport.UnitTests.StatDepartmentRegistrationRateStatisticsRoleTests.Maximum_legal_sequence_and_late_materialization_guard",
+      "message": "Assert.Equal() Failure: Values differ\nExpected: 2147483647\nActual:   0"
+    }
+  ]
+}

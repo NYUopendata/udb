@@ -1,8 +1,8 @@
 # Narrative: student-stat-university-registration-rate-statistics
 
-Version: 0.1.0
+Version: 0.2.0
 Status: implemented
-Date: 2026-06-02
+Date: 2026-10-02
 
 ## Version 0.1.0
 
@@ -153,3 +153,11 @@ Final closeout facts:
 ## 2026-10-01 Stage effect amendment 0.1.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## 2026-10-02 Role amendment 020
+
+三份註冊率source與target都是合法1:1，Shape保留identity，不造假展列或新DTOcopy。Rules負責既有解析／lookup／公布filter；Prepare只有typed值投影、temporarykeys/audit。Public report-only parser收Apply private，Period resolver經report readonly QueryService／DTO，原QuerySingleOrDefault SQL無TOP1/order/ACTIVE維持，duplicate仍Unavailable；unknownschool skip原行為保留。
+
+原count非負Int32及decimal整數表現保留，超界結構化InvalidCount。Percent保留系所2位／學制全校4位AwayFromZero，round後受DECIMAL(10,4)容量，不另加100%上限。FEATURES依legacy numeric-entity-only decoder還原（本真實source沒有numeric entities），named entities與原批准quote doubling保留；decode／doubling後再次檢查persisted長度以FieldTooLong failstop，不截字。SystemFOREIGN_REGISTER_COUNT infra nullable對齊DDL，上游blank仍0；Uni blank foreign仍null。
+
+JSON本地RptSeq不變；MSSQL依同transaction SEQ_RPT配key轉checked Int32減一且不得負，以免第二輪非identityPK碰撞。Before全部來源／JSON／DB欄位一致，未觀測name丟值，target不追加NFKC。三份學12-1/2/3同raw來源hash由本packet鎖定，before只有System nullablemodel例外；正式reference NOT_RUN。

@@ -1,0 +1,44 @@
+{
+  "cliTotal": 1324,
+  "cliProjects": {
+    "Analyzer": 9,
+    "Architecture": 37,
+    "Functional": 195,
+    "Integration": 46,
+    "Unit": 1037
+  },
+  "python": 146,
+  "focused": 155,
+  "oracleAdversarial": 8,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE",
+  "logs": [
+    {
+      "file": "/tmp/student-registration-role-20261002/formal-red.log",
+      "sha256": "fdc84ffbbe17bdbb737e0b1f0faabce61d18aad57013418afe82d571defc7e2f"
+    },
+    {
+      "file": "/tmp/student-registration-role-20261002/focused-green.log",
+      "sha256": "dbe31ac080f88a45c864dbaf8c8e4c6427787b754de56724db303de112d2713b"
+    },
+    {
+      "file": "/tmp/student-registration-role-20261002/essential-build.log",
+      "sha256": "6f0e549ae7ff0b54dbb36ed580ece4cfd599c4bd35eb3d8c81924835078715fa"
+    },
+    {
+      "file": "/tmp/student-registration-role-20261002/full-cli.log",
+      "sha256": "7cbeaba130aa008e4b2d804d37241603c498d16797708c216536bb2a1169da38"
+    },
+    {
+      "file": "/tmp/student-registration-role-20261002/full-python.log",
+      "sha256": "8ca6ea43d63150881204be332eec4f719a92611eb665f6befc7938185837f9ce"
+    },
+    {
+      "file": "/tmp/student-registration-role-20261002/full-build.log",
+      "sha256": "e54033f4fef38069b5f6bc1fa1ed00cb996d77a23b21e5d2325e633bc29e242d"
+    }
+  ]
+}

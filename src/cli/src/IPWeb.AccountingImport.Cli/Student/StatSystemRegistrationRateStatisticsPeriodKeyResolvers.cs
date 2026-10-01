@@ -1,4 +1,3 @@
-using Dapper;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -9,21 +8,22 @@ public interface IStatSystemRegistrationRateStatisticsPeriodKeyResolver
     string Resolve(string year, string semester, int sourceRowNumber);
 }
 
-public sealed class DapperStatSystemRegistrationRateStatisticsPeriodKeyResolver(IDbConnectionFactory connectionFactory)
+public sealed class DapperStatSystemRegistrationRateStatisticsPeriodKeyResolver
     : IStatSystemRegistrationRateStatisticsPeriodKeyResolver
 {
+    private readonly IStatSystemRegistrationRateStatisticsPeriodQueryService references;
+
+    public DapperStatSystemRegistrationRateStatisticsPeriodKeyResolver(IDbConnectionFactory connectionFactory)
+        : this(new DapperStatSystemRegistrationRateStatisticsPeriodQueryService(connectionFactory)) { }
+
+    public DapperStatSystemRegistrationRateStatisticsPeriodKeyResolver(IStatSystemRegistrationRateStatisticsPeriodQueryService references)
+        => this.references = references;
+
     public string Resolve(string year, string semester, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-            var periodKey = connection.QuerySingleOrDefault<string>(
-                """
-                SELECT PERIOD_KEY
-                FROM SYS_B_PERIOD
-                WHERE YEAR = @Year AND SEMESTER = @Semester
-                """,
-                new { Year = year, Semester = semester });
+            var periodKey = references.GetPeriod(year, semester)?.Key;
 
             if (!string.IsNullOrWhiteSpace(periodKey))
             {

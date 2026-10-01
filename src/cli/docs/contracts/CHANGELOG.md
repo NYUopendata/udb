@@ -1,10 +1,11 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.96.0
+- Version: 1.97.0
 - Status: implemented
 - Last updated: 2026-10-02
 - Changelog:
+  - 1.97.0 / 2026-10-02: Registration three-slice role, readonly period queries, numeric/text capacity and repeat-import sequence amendment before implementation.
   - 1.96.0 / 2026-10-02: Four existing SIRD contracts amend role/query boundaries, checked offsets and exact COUNT schema; only study department target text uses pinned NFKC.
   - 1.95.0 / 2026-10-02: Internship institution/situation contract1.2.0 role, query, capacity and materialization amendment.
   - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
@@ -1223,3 +1224,7 @@ Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape
 - public parser收回Apply private；resolver沿readonly QueryService／DTO保持原SQL、TOP1、同connection code/name fallback與key-only成功條件。前三target欄映射移Shape，Prepare僅projection。
 - 四RPT_SEQ offset checked；Study COUNT model nullable及Delay COUNT DataTable NOTNULL對齊DDL。只有Study DEPARTMENT_NAME限定44筆相容字形target NFKC；其他name不改，raw／normalized不變。
 - Contract／QA／獨立design在formal26 assertion red前完成；本aggregate changelog entry於closeout補登，不宣稱它先於implementation。正式reference NOT_RUN，source-derived fixtures與production reference驗收分列。
+
+## 2026-10-02 註冊率三份職責修訂
+
+系所0.3.0／學制與全校0.2.0：核准合法identity Shape，privateparser／readonly PeriodDTO QueryService，Int32count與decimal10,4及escapedtext容量，原numeric-only HTML decode／namedliteral、百分比rounding與查詢語意保留。MSSQL RPT_SEQ使用已配SEQ_RPT key checked減一，SystemFOREIGN_REGISTER_COUNT model nullable對齊DDL；以同來源两輪、全欄、actualBulkjointrollback驗收。正式reference NOT_RUN。

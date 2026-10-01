@@ -1,0 +1,62 @@
+[
+  {
+    "id": "student-stat-department-registration-rate-statistics",
+    "result": "EXPECTED_FAILURE",
+    "exit": 2,
+    "issues": [
+      {
+        "code": "UnexpectedImportError",
+        "message": "Violation of PRIMARY KEY constraint 'PK_STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS'. Cannot insert duplicate key in object 'dbo.STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS'. The duplicate key value is (0).\nThe statement has been terminated."
+      }
+    ],
+    "unchanged": {
+      "sequence.json": "6391f2ea191afd13bfdfcc20c10c1591200889edc18be9c495abfaf1522f464f",
+      "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+      "university-db.json": "ee525fc0ca5249eb2bfb348340bfbc1bd31c27d3f9630c4db7799f9c4eb3d8da",
+      "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+      "system-db.json": "905370592f3d38767b1ef8a47b816412f2e461b33c36f067d8b6171ae3ca3216",
+      "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+      "department-db.json": "8b79ca5a48e71cc89e815c523b7490404a10793b4894e8e87bb43f405883f848"
+    }
+  },
+  {
+    "id": "student-stat-system-registration-rate-statistics",
+    "result": "EXPECTED_FAILURE",
+    "exit": 2,
+    "issues": [
+      {
+        "code": "UnexpectedImportError",
+        "message": "Violation of PRIMARY KEY constraint 'PK_STAT_SYSTEM_REGISTRATION_RATE_STATISTICS'. Cannot insert duplicate key in object 'dbo.STAT_SYSTEM_REGISTRATION_RATE_STATISTICS'. The duplicate key value is (0).\nThe statement has been terminated."
+      }
+    ],
+    "unchanged": {
+      "sequence.json": "6391f2ea191afd13bfdfcc20c10c1591200889edc18be9c495abfaf1522f464f",
+      "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+      "university-db.json": "ee525fc0ca5249eb2bfb348340bfbc1bd31c27d3f9630c4db7799f9c4eb3d8da",
+      "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+      "system-db.json": "905370592f3d38767b1ef8a47b816412f2e461b33c36f067d8b6171ae3ca3216",
+      "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+      "department-db.json": "8b79ca5a48e71cc89e815c523b7490404a10793b4894e8e87bb43f405883f848"
+    }
+  },
+  {
+    "id": "student-stat-university-registration-rate-statistics",
+    "result": "EXPECTED_FAILURE",
+    "exit": 2,
+    "issues": [
+      {
+        "code": "UnexpectedImportError",
+        "message": "Violation of PRIMARY KEY constraint 'PK_STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS'. Cannot insert duplicate key in object 'dbo.STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS'. The duplicate key value is (0).\nThe statement has been terminated."
+      }
+    ],
+    "unchanged": {
+      "sequence.json": "6391f2ea191afd13bfdfcc20c10c1591200889edc18be9c495abfaf1522f464f",
+      "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+      "university-db.json": "ee525fc0ca5249eb2bfb348340bfbc1bd31c27d3f9630c4db7799f9c4eb3d8da",
+      "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+      "system-db.json": "905370592f3d38767b1ef8a47b816412f2e461b33c36f067d8b6171ae3ca3216",
+      "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+      "department-db.json": "8b79ca5a48e71cc89e815c523b7490404a10793b4894e8e87bb43f405883f848"
+    }
+  }
+]

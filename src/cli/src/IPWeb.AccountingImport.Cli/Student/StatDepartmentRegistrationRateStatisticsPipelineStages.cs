@@ -1,3 +1,7 @@
+using System.Globalization;
+using System.Net;
+using System.Text.RegularExpressions;
+using IP.Report.Domain.Shared;
 using Infrastructure.Contract.Pipeline;
 using Infrastructure.Seed.DataPipeline;
 using Infrastructure.Seed.Errors.ServiceErrors;
@@ -89,14 +93,14 @@ public sealed class StatDepartmentRegistrationRateStatisticsApplyBusinessRulesSt
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                if (!StatDepartmentRegistrationRateStatisticsValueParser.IsPublished(raw.Published))
+                if (!IsPublished(raw.Published))
                 {
                     continue;
                 }
 
-                var year = StatDepartmentRegistrationRateStatisticsValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var semester = StatDepartmentRegistrationRateStatisticsValueParser.ParseSemester(raw.Semester, raw.SourceRowNumber);
-                var universityId = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var semester = ParseSemester(raw.Semester, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -104,45 +108,45 @@ public sealed class StatDepartmentRegistrationRateStatisticsApplyBusinessRulesSt
                 }
 
                 var periodKey = periodKeyResolver.Resolve(year, semester, raw.SourceRowNumber);
-                var departmentId = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeRequiredText(
+                var departmentId = NormalizeRequiredText(
                     raw.DepartmentId,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.DepartmentId,
                     maxLength: 12);
-                var departmentName = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeRequiredText(
+                var departmentName = NormalizeRequiredText(
                     raw.DepartmentName,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.DepartmentName,
                     maxLength: 100);
-                var dns = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeRequiredText(
+                var dns = NormalizeRequiredText(
                     raw.Dns,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.Dns,
                     maxLength: 12);
-                var level = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeRequiredText(
+                var level = NormalizeRequiredText(
                     raw.Level,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.Level,
                     maxLength: 12);
-                var features = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeLegacyFeatures(raw.Features, raw.SourceRowNumber);
-                var website = StatDepartmentRegistrationRateStatisticsValueParser.NormalizeWebsite(raw.Website, raw.SourceRowNumber);
-                var allowedStudent = StatDepartmentRegistrationRateStatisticsValueParser.ParseCount(
+                var features = NormalizeLegacyFeatures(raw.Features, raw.SourceRowNumber);
+                var website = NormalizeWebsite(raw.Website, raw.SourceRowNumber);
+                var allowedStudent = ParseCount(
                     raw.AllowedStudent,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.AllowedStudent);
-                var keepQualification = StatDepartmentRegistrationRateStatisticsValueParser.ParseCount(
+                var keepQualification = ParseCount(
                     raw.KeepQualification,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.KeepQualification);
-                var registerCount = StatDepartmentRegistrationRateStatisticsValueParser.ParseCount(
+                var registerCount = ParseCount(
                     raw.RegisterCount,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.RegisterCount);
-                var foreignRegisterCount = StatDepartmentRegistrationRateStatisticsValueParser.ParseCount(
+                var foreignRegisterCount = ParseCount(
                     raw.ForeignRegisterCount,
                     raw.SourceRowNumber,
                     StatDepartmentRegistrationRateStatisticsField.ForeignRegisterCount);
-                var registerPercent = StatDepartmentRegistrationRateStatisticsValueParser.ParseRegisterPercent(
+                var registerPercent = ParseRegisterPercent(
                     raw.RegisterPercent,
                     raw.SourceRowNumber);
 
@@ -150,7 +154,7 @@ public sealed class StatDepartmentRegistrationRateStatisticsApplyBusinessRulesSt
                     raw.SourceRowNumber,
                     year,
                     semester,
-                    StatDepartmentRegistrationRateStatisticsValueParser.DefaultDataSource,
+                    DefaultDataSource,
                     universityId,
                     universityKey,
                     periodKey,
@@ -243,6 +247,198 @@ public sealed class StatDepartmentRegistrationRateStatisticsApplyBusinessRulesSt
 
     private StatDepartmentRegistrationRateStatisticsSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
+
+    private static readonly Regex NumericHtmlEntityPattern = new(@"&#\w+;", RegexOptions.Compiled);
+
+    private const string DefaultDataSource = "STAT";
+    private const string DefaultSemester = "1";
+    private const int LegacyStoredRegisterPercentScale = 2;
+
+    private static string ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            return normalized;
+        }
+
+        throw new StatDepartmentRegistrationRateStatisticsImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, StatDepartmentRegistrationRateStatisticsField.Year.ToString()),
+        ]);
+    }
+
+    private static string ParseSemester(string? rawValue, int rowNumber)
+    {
+        var normalized = rawValue?.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return DefaultSemester;
+        }
+
+        return normalized switch
+        {
+            "上" => "1",
+            "下" => "2",
+            "1" => "1",
+            "2" => "2",
+            _ => throw new StatDepartmentRegistrationRateStatisticsImportException(
+            [
+                new("InvalidSemester", $"Invalid semester '{rawValue}'.", rowNumber, StatDepartmentRegistrationRateStatisticsField.Semester.ToString()),
+            ]),
+        };
+    }
+
+    private static bool IsPublished(string? rawValue)
+        => string.Equals(NormalizeNumericText(rawValue), "1", StringComparison.Ordinal);
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StatDepartmentRegistrationRateStatisticsImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, StatDepartmentRegistrationRateStatisticsField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        StatDepartmentRegistrationRateStatisticsField field,
+        int? maxLength = null)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new StatDepartmentRegistrationRateStatisticsImportException(
+            [
+                new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        if (maxLength is not null && normalized.Length > maxLength.Value)
+        {
+            throw new StatDepartmentRegistrationRateStatisticsImportException(
+            [
+                new("FieldTooLong", $"Value '{normalized}' exceeds max length {maxLength.Value}.", rowNumber, field.ToString()),
+            ]);
+        }
+
+        return normalized;
+    }
+
+    private static string? NormalizeOptionalText(
+        string? rawValue,
+        int rowNumber,
+        StatDepartmentRegistrationRateStatisticsField field,
+        int? maxLength = null)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue))
+        {
+            return null;
+        }
+
+        return NormalizeRequiredText(rawValue, rowNumber, field, maxLength);
+    }
+
+    private static string? NormalizeLegacyFeatures(string? rawValue, int rowNumber)
+    {
+        var normalized = NormalizeOptionalText(rawValue, rowNumber, StatDepartmentRegistrationRateStatisticsField.Features, maxLength: 800);
+        if (normalized is null)
+        {
+            return null;
+        }
+
+        var decoded = NumericHtmlEntityPattern.Replace(normalized, match => WebUtility.HtmlDecode(match.Value));
+        var persisted = decoded.Replace("'", "''", StringComparison.Ordinal);
+        if (persisted.Length > 800)
+        {
+            throw new StatDepartmentRegistrationRateStatisticsImportException(
+            [
+                new("FieldTooLong", "Converted features exceed persisted length 800.", rowNumber, StatDepartmentRegistrationRateStatisticsField.Features.ToString()),
+            ]);
+        }
+        return persisted;
+    }
+
+    private static string? NormalizeWebsite(string? rawValue, int rowNumber)
+        => NormalizeOptionalText(
+            rawValue,
+            rowNumber,
+            StatDepartmentRegistrationRateStatisticsField.Website,
+            maxLength: 800);
+
+    private static int ParseCount(string? rawValue, int rowNumber, StatDepartmentRegistrationRateStatisticsField field)
+    {
+        var normalized = NormalizeNumericText(rawValue);
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            return 0;
+        }
+
+        if (int.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Integer,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            return value;
+        }
+
+        if (decimal.TryParse(
+                normalized,
+                NumberStyles.AllowThousands | NumberStyles.AllowLeadingSign | NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out var decimalValue) &&
+            decimalValue >= 0 &&
+            decimalValue <= int.MaxValue &&
+            decimal.Truncate(decimalValue) == decimalValue)
+        {
+            return decimal.ToInt32(decimalValue);
+        }
+
+        throw new StatDepartmentRegistrationRateStatisticsImportException(
+        [
+            new("InvalidCount", $"Invalid count '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static decimal ParseRegisterPercent(string? rawValue, int rowNumber)
+    {
+        var normalized = NormalizeNumericText(rawValue);
+        if (decimal.TryParse(
+                normalized,
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture,
+                out var value) &&
+            value >= 0)
+        {
+            var rounded = Math.Round(value, LegacyStoredRegisterPercentScale, MidpointRounding.AwayFromZero);
+            if (rounded <= 999999.9999m)
+            {
+                return rounded;
+            }
+        }
+
+        throw new StatDepartmentRegistrationRateStatisticsImportException(
+        [
+            new("InvalidPercent", $"Invalid percent '{rawValue}'.", rowNumber, StatDepartmentRegistrationRateStatisticsField.RegisterPercent.ToString()),
+        ]);
+    }
+
+    private static string NormalizeNumericText(string? rawValue)
+        => rawValue?
+               .Replace(",", string.Empty, StringComparison.Ordinal)
+               .Replace("%", string.Empty, StringComparison.Ordinal)
+               .Trim()
+           ?? string.Empty;
+
 }
 
 [Stage("ShapeTarget")]

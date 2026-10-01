@@ -1,0 +1,1172 @@
+{
+  "beforeException": "System FOREIGN_REGISTER_COUNT model int, DDL/DataTable nullable; recorded before, corrected after",
+  "afterExceptions": [],
+  "tables": [
+    {
+      "tag": "department",
+      "table": "STAT_DEPARTMENT_REGISTRATION_RATE_STATISTICS",
+      "columns": 22,
+      "schema": [
+        {
+          "name": "RPT_SEQ",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "DEPARTMENT_REGISTRATION_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DEPARTMENT_REGISTRATION_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DATA_SOURCE",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DEPARTMENT_ID",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DEPARTMENT_NAME",
+          "sql_type": "varchar",
+          "max_length": 100,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "LEVEL",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DNS",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "FEATURES",
+          "sql_type": "nvarchar",
+          "max_length": 1600,
+          "is_nullable": true,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "WEB_SITE",
+          "sql_type": "nvarchar",
+          "max_length": 1600,
+          "is_nullable": true,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "NEW_STUDENT_ALLOWED_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "KEEP_QUALIFICATION_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_PERCENT",
+          "sql_type": "decimal",
+          "max_length": 9,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 4
+        },
+        {
+          "name": "HAVE_DATA",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "ACTIVE",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_DATE",
+          "sql_type": "varchar",
+          "max_length": 19,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "FOREIGN_REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": true,
+          "precision": 10,
+          "scale": 0
+        }
+      ],
+      "probe": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "DEPARTMENT_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DEPARTMENT_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DEPARTMENT_ID",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DEPARTMENT_NAME",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 100
+          },
+          {
+            "name": "LEVEL",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DNS",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": true,
+            "maxLength": 800
+          },
+          {
+            "name": "WEB_SITE",
+            "clrType": "String",
+            "nullable": true,
+            "maxLength": 800
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 19
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true,
+            "maxLength": -1
+          }
+        ],
+        "model": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "DEPARTMENT_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DEPARTMENT_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DEPARTMENT_ID",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DEPARTMENT_NAME",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "LEVEL",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DNS",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": true
+          },
+          {
+            "name": "WEB_SITE",
+            "clrType": "String",
+            "nullable": true
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true
+          }
+        ]
+      },
+      "beforeProbeSha256": "c1345795d959e62e763dbc0c53dd18d218d0e0c9d2f00ad922ebae6dc769e89b",
+      "afterProbeSha256": "c1345795d959e62e763dbc0c53dd18d218d0e0c9d2f00ad922ebae6dc769e89b"
+    },
+    {
+      "tag": "system",
+      "table": "STAT_SYSTEM_REGISTRATION_RATE_STATISTICS",
+      "columns": 20,
+      "schema": [
+        {
+          "name": "RPT_SEQ",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "SYSTEM_REGISTRATION_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "SYSTEM_REGISTRATION_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DATA_SOURCE",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "LEVEL",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DNS",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "FEATURES",
+          "sql_type": "nvarchar",
+          "max_length": 1200,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "WEB_SITE",
+          "sql_type": "nvarchar",
+          "max_length": 800,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "NEW_STUDENT_ALLOWED_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "KEEP_QUALIFICATION_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_PERCENT",
+          "sql_type": "decimal",
+          "max_length": 9,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 4
+        },
+        {
+          "name": "HAVE_DATA",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "ACTIVE",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_DATE",
+          "sql_type": "varchar",
+          "max_length": 19,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "FOREIGN_REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": true,
+          "precision": 10,
+          "scale": 0
+        }
+      ],
+      "probe": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "SYSTEM_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "SYSTEM_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "LEVEL",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DNS",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 600
+          },
+          {
+            "name": "WEB_SITE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 400
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 19
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true,
+            "maxLength": -1
+          }
+        ],
+        "model": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "SYSTEM_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "SYSTEM_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "LEVEL",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DNS",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "WEB_SITE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true
+          }
+        ]
+      },
+      "beforeProbeSha256": "2ded798cd91eb2882aceaba245ad209971b34831fcd185e9959a41e42e4badc0",
+      "afterProbeSha256": "eeb005cf7413f6bd5f15ef7cc9c3ec337240d9ca86d273361105056549b5de68"
+    },
+    {
+      "tag": "university",
+      "table": "STAT_UNIVERSITY_REGISTRATION_RATE_STATISTICS",
+      "columns": 17,
+      "schema": [
+        {
+          "name": "RPT_SEQ",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "UNIVERSITY_REGISTRATION_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "UNIVERSITY_REGISTRATION_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "RPT_MST_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "DATA_SOURCE",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "UNIVERSITY_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "FEATURES",
+          "sql_type": "nvarchar",
+          "max_length": 1600,
+          "is_nullable": true,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "NEW_STUDENT_ALLOWED_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "KEEP_QUALIFICATION_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "REGISTER_PERCENT",
+          "sql_type": "decimal",
+          "max_length": 9,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 4
+        },
+        {
+          "name": "HAVE_DATA",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "ACTIVE",
+          "sql_type": "varchar",
+          "max_length": 1,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_DATE",
+          "sql_type": "varchar",
+          "max_length": 19,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_KEY",
+          "sql_type": "varchar",
+          "max_length": 12,
+          "is_nullable": false,
+          "precision": 0,
+          "scale": 0
+        },
+        {
+          "name": "TRX_USER_SERIAL_KEY",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": false,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "name": "FOREIGN_REGISTER_COUNT",
+          "sql_type": "int",
+          "max_length": 4,
+          "is_nullable": true,
+          "precision": 10,
+          "scale": 0
+        }
+      ],
+      "probe": {
+        "columns": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "UNIVERSITY_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "UNIVERSITY_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": true,
+            "maxLength": 800
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 1
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 19
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false,
+            "maxLength": 12
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false,
+            "maxLength": -1
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true,
+            "maxLength": -1
+          }
+        ],
+        "model": [
+          {
+            "name": "RPT_SEQ",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "UNIVERSITY_REGISTRATION_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "UNIVERSITY_REGISTRATION_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "RPT_MST_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "DATA_SOURCE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "UNIVERSITY_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "FEATURES",
+            "clrType": "String",
+            "nullable": true
+          },
+          {
+            "name": "NEW_STUDENT_ALLOWED_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "KEEP_QUALIFICATION_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "REGISTER_PERCENT",
+            "clrType": "Decimal",
+            "nullable": false
+          },
+          {
+            "name": "HAVE_DATA",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "ACTIVE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_DATE",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_KEY",
+            "clrType": "String",
+            "nullable": false
+          },
+          {
+            "name": "TRX_USER_SERIAL_KEY",
+            "clrType": "Int32",
+            "nullable": false
+          },
+          {
+            "name": "FOREIGN_REGISTER_COUNT",
+            "clrType": "Int32",
+            "nullable": true
+          }
+        ]
+      },
+      "beforeProbeSha256": "c54546db166cc364fdaea0803ecd9272d87c3e00751d0ec3f256a57c6d01babc",
+      "afterProbeSha256": "c54546db166cc364fdaea0803ecd9272d87c3e00751d0ec3f256a57c6d01babc"
+    }
+  ]
+}

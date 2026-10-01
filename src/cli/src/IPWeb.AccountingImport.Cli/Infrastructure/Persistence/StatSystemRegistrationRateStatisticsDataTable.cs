@@ -31,7 +31,7 @@ public static class StatSystemRegistrationRateStatisticsDataTable
                 row.TRX_DATE,
                 row.TRX_USER_KEY,
                 row.TRX_USER_SERIAL_KEY,
-                row.FOREIGN_REGISTER_COUNT);
+                row.FOREIGN_REGISTER_COUNT.HasValue ? row.FOREIGN_REGISTER_COUNT.Value : DBNull.Value);
         }
 
         return table;

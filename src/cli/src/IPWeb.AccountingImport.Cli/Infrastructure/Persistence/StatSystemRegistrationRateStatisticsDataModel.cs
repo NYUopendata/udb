@@ -20,4 +20,4 @@ public sealed record StatSystemRegistrationRateStatisticsDataModel(
     string TRX_DATE,
     string TRX_USER_KEY,
     int TRX_USER_SERIAL_KEY,
-    int FOREIGN_REGISTER_COUNT);
+    int? FOREIGN_REGISTER_COUNT);

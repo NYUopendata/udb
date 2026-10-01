@@ -1,0 +1,215 @@
+{
+  "profiles": [
+    {
+      "id": "student-stat-department-registration-rate-statistics",
+      "sourceRows": 8023,
+      "targetRows": 8005,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-stat-system-registration-rate-statistics",
+      "sourceRows": 720,
+      "targetRows": 720,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    },
+    {
+      "id": "student-stat-university-registration-rate-statistics",
+      "sourceRows": 146,
+      "targetRows": 146,
+      "lexical": "PASS",
+      "wholePlan": "PASS"
+    }
+  ],
+  "allFields": "PASS",
+  "before": "PASS",
+  "after": "PASS",
+  "formalReferences": "NOT_RUN",
+  "database": "IPWEB_REGISTRATION_ROLES_20261002",
+  "workdir": "/tmp/student-registration-role-20261002",
+  "twoRoundRows": {
+    "department": 16010,
+    "system": 1440,
+    "university": 292
+  },
+  "sequenceRows": [
+    {
+      "ID": "SEQ_RPT",
+      "DESCRIPTION": "Acceptance report key sequence",
+      "NOW_VALUE": 17742,
+      "START_VAL": 1,
+      "MAX_VAL": 999999999999,
+      "ID_LEN": 12
+    }
+  ],
+  "afterSnapshots": {
+    "after-sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+    "after-university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+    "after-university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+    "after-system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+    "after-system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+    "after-department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+    "after-department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce",
+    "after-json-afterfill-sequence.json": "6e375d530f1cea10b8303138cb13b04b1e4ef3c432d18ee91c3fa374659e516d",
+    "after-json-afterfill-university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+    "after-json-afterfill-university-db.json": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after-json-afterfill-system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+    "after-json-afterfill-system-db.json": "c630c33e0137d4d998074a69873c704204d96f389c5b91a78dfbceaf9ab7d6a1",
+    "after-json-afterfill-department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+    "after-json-afterfill-department-db.json": "18ca59bcae900eff587364e7cf69d7b2a068ca0f2f721b93af10374e21aa4160",
+    "after-json-sequence.json": "6e375d530f1cea10b8303138cb13b04b1e4ef3c432d18ee91c3fa374659e516d",
+    "after-json-university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+    "after-json-university-db.json": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "after-json-system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+    "after-json-system-db.json": "905370592f3d38767b1ef8a47b816412f2e461b33c36f067d8b6171ae3ca3216",
+    "after-json-department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+    "after-json-department-db.json": "8b79ca5a48e71cc89e815c523b7490404a10793b4894e8e87bb43f405883f848"
+  },
+  "actualNegativeCases": [
+    {
+      "kind": "department",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "system",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "university",
+      "case": "actualBulkFailure",
+      "exit": 2,
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "department",
+      "case": "missingPeriod",
+      "error": "PeriodLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "system",
+      "case": "missingPeriod",
+      "error": "PeriodLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "university",
+      "case": "missingPeriod",
+      "error": "PeriodLookupNotFound",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "department",
+      "case": "duplicatePeriod",
+      "error": "PeriodLookupUnavailable",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "system",
+      "case": "duplicatePeriod",
+      "error": "PeriodLookupUnavailable",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    },
+    {
+      "kind": "university",
+      "case": "duplicatePeriod",
+      "error": "PeriodLookupUnavailable",
+      "beforeAfterHashes": {
+        "sequence.json": "fe3ef7b20088e569610c6c033b8368a95744891bd01de580661855d57482a3ab",
+        "university-schema.json": "9d76e29ea6307e553022a31dc2efaf3d291e55b447674e263722b042e3bf6209",
+        "university-db.json": "8ec37e472213416d21a3736a4f6de306dc3ac3de873bdbe7d01810f3eea2d047",
+        "system-schema.json": "b645e015ba7117fab3e17475b9430bd7ef3498167ca2f0e1f5438c293279a402",
+        "system-db.json": "48fb6fb7e6e64ec910d1b60a937abc16ec0bdabd89dcb3b451e58daa6c38ff58",
+        "department-schema.json": "4749fb111d399a7cf60544252d493c330e955efac718b09a383c95ff05b1d781",
+        "department-db.json": "947f78c120204f265b7d49c9128dce897cb19ee64a8370457b8146170ca213ce"
+      },
+      "result": "PASS"
+    }
+  ],
+  "reference": {
+    "schools": 150,
+    "periodRows": 3,
+    "source": "source-derived schools plus explicit period fixture",
+    "fullPeriodRestored": "PASS",
+    "originalFullPeriodSha256": "b6170e01d2d692be453f381f878311e1c7ae5179ab2e744e4f19ff86734fb0c5"
+  },
+  "rptSeqPolicy": "allocated global SEQ_RPT key minus one, checked after wide subtraction; per-table gaps valid; NOW_VALUE>MAX(target.RPT_SEQ); no runtime MAX repair",
+  "formalLegacy": "NOT_RUN_Linux_MSWebApplicationtargets_scope_COE"
+}

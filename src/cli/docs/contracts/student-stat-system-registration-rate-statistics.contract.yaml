@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_stat_system_registration_rate_statistics_import
 metadata:
   created_date: "2026-06-02"
-  version: "0.1.0"
+  version: "0.2.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentstatsystem_registration_rate_statisticsimport
   changelog:
+    - version: "0.2.0"
+      date: "2026-10-02"
+      category: architecture_conformance
+      change_set: registration_role_capacity_sequence_amendment
+      binding_ref: narratives/student-stat-system-registration-rate-statistics.md#2026-10-02-role-amendment-020
     - version: "0.1.0"
       date: "2026-06-02"
       category: initial
@@ -287,3 +292,17 @@ quality:
   python_normalization_tests: 1
   build: solution_passed
   acceptance_status: production_equivalent_passed
+
+role_amendment:
+  rules: original_source_grain_parse_lookup_filter_private_report_parser
+  shape: legitimate_identity_one_accepted_source_row_to_one_target_row
+  prepare: already_typed_values_technical_keys_audit_single_write_plan
+  query: report_owned_readonly_period_dto_queryservice_original_single_or_default_no_added_filter
+  count_capacity: nonnegative_int32_including_original_integer_decimal_forms_or_structured_InvalidCount
+  percent_capacity: original_2_or_4_decimal_away_from_zero_then_decimal_10_4_capacity_or_structured_InvalidPercent
+  features: original_numeric_entity_only_decode_named_literal_quote_doubling_then_persisted_length_validation
+  rpt_seq: wide_integer_allocated_hex_key_minus_one_then_checked_nonnegative_int32_transactional
+  sequence_readiness: NOW_VALUE_greater_than_every_existing_target_MAX_RPT_SEQ_no_automatic_repair
+  schema: FOREIGN_REGISTER_COUNT_nullable_model_and_DataTable_business_blank_zero
+  target_text: exact_original_no_NFKC_required_by_current_before_all_fields
+  formal_references: NOT_RUN_source_derived_acceptance_only

@@ -17,8 +17,15 @@ public sealed class SqlStatSystemRegistrationRateStatisticsPersistence(
         using var context = contextFactory.Create();
         var keys = sysSequenceService.GetsysKey(context, "SEQ_RPT", writePlan.Rows.Count);
         var trxDate = _clock().ToString("yyyy/MM/dd HH:mm:ss");
-        var rows = writePlan.Rows.Select((row, index) => new StatSystemRegistrationRateStatisticsDataModel(
-            RPT_SEQ: row.RptSeq,
+        var rows = writePlan.Rows.Select((row, index) =>
+        {
+            var rptSeq = checked((int)(Convert.ToInt64(keys[index], 16) - 1));
+            if (rptSeq < 0)
+            {
+                throw new InvalidOperationException("Allocated sequence must produce a nonnegative RPT_SEQ.");
+            }
+            return new StatSystemRegistrationRateStatisticsDataModel(
+            RPT_SEQ: rptSeq,
             SYSTEM_REGISTRATION_KEY: keys[index],
             SYSTEM_REGISTRATION_SERIAL_KEY: row.SystemRegistrationSerialKey,
             RPT_MST_KEY: row.RptMstKey,
@@ -37,7 +44,8 @@ public sealed class SqlStatSystemRegistrationRateStatisticsPersistence(
             TRX_DATE: trxDate,
             TRX_USER_KEY: row.TransactionUserKey,
             TRX_USER_SERIAL_KEY: row.TransactionUserSerialKey,
-            FOREIGN_REGISTER_COUNT: row.ForeignRegisterCount));
+            FOREIGN_REGISTER_COUNT: row.ForeignRegisterCount);
+        });
 
         context.BulkInsert(StatSystemRegistrationRateStatisticsDataTable.Create(rows));
         context.Commit();
