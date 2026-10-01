@@ -61,8 +61,35 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisRawRow(
     string ExaminationCommitteeG,
     string ExaminationCommitteeH);
 
+[DataContract("student.sird_graudated_master_and_doctorate_thesis.ruled_row")]
+public sealed record SirdGraudatedMasterAndDoctorateThesisRuledRow(
+    int SourceRowNumber,
+    string Year,
+    string DataSource,
+    string UniversityId,
+    string UniversityKey,
+    string CollegeName,
+    string DepartmentId,
+    string DepartmentName,
+    string EducationSystemId,
+    string Grouping,
+    decimal GraudatedCount,
+    decimal AcademicResearchEthicsEducationA1,
+    decimal AcademicResearchEthicsEducationA2,
+    decimal AcademicResearchEthicsEducationA3,
+    decimal AcademicResearchEthicsEducationB,
+    decimal ThesisC1,
+    decimal ThesisC2,
+    decimal ThesisC3,
+    decimal ThesisD,
+    decimal ExaminationCommitteeE,
+    decimal ExaminationCommitteeF,
+    decimal ExaminationCommitteeG,
+    decimal ExaminationCommitteeH);
+
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.detail_value")]
 public sealed record SirdGraudatedMasterAndDoctorateThesisDetailValue(
+    int ParentIndex,
     string DataType,
     string DataItem,
     decimal Value);
@@ -78,12 +105,12 @@ public sealed record SirdGraudatedMasterAndDoctorateThesisRow(
     string DepartmentId,
     string DepartmentName,
     string EducationSystemId,
-    string Grouping,
-    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDetailValue> Details);
+    string Grouping);
 
 [DataContract("student.sird_graudated_master_and_doctorate_thesis.batch")]
 public sealed record SirdGraudatedMasterAndDoctorateThesisBatch(
     IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisRow> Rows,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisDetailValue> DetailRows,
     string UniversityResolutionMode,
     string EducationSystemResolutionMode);
 

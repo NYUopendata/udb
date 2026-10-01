@@ -40,6 +40,9 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests
         Assert.True(outcome.Success);
         Assert.Equal(1, outcome.SourceRowCount);
         Assert.Equal(14, outcome.PreparedRowCount);
+        Assert.Equal((1,1),(outcome.StageTraces.Single(t=>t.Stage=="ApplyBusinessRules").InputCount,outcome.StageTraces.Single(t=>t.Stage=="ApplyBusinessRules").OutputCount));
+        Assert.Equal((1,14),(outcome.StageTraces.Single(t=>t.Stage=="ShapeTarget").InputCount,outcome.StageTraces.Single(t=>t.Stage=="ShapeTarget").OutputCount));
+        Assert.Equal((14,14),(outcome.StageTraces.Single(t=>t.Stage=="PrepareWrite").InputCount,outcome.StageTraces.Single(t=>t.Stage=="PrepareWrite").OutputCount));
         Assert.Equal(
             ["ReadSource", "Validate", "ApplyBusinessRules", "ShapeTarget", "PrepareWrite", "Commit", "ProjectResult"],
             outcome.StageTraces.Select(static trace => trace.Stage));
@@ -56,6 +59,41 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisImporterFunctionalTests
         Assert.Equal(100m, writePlan.DetailRows.Single(static row => row.DataItem == "B").Value);
         Assert.Equal(33.33m, writePlan.DetailRows.Single(static row => row.DataItem == "D").Value);
         Assert.Equal(0m, writePlan.DetailRows.Single(static row => row.DataItem == "H").Value);
+    }
+
+    [Fact]
+    public void Late_percentage_overflow_fail_stops_before_shape_and_persistence()
+    {
+        var path = TestWorkbookFactory.CreateWorkbook(
+            "技專-學生類.xlsx",
+            "學2-4",
+            [
+                ["學年度", "學校代碼(統計處)", "學校名稱", "學院名稱", "單位代碼(統計處代碼)", "單位名稱", "學制班別", "學籍分組", "畢業總人數(A)", "畢業生修讀學術倫理教育課程人數及比率-課程必修或畢業條件(A1)", "畢業生修讀學術倫理教育課程人數及比率-自主修讀(A2)", "畢業生修讀學術倫理教育課程人數及比率-無修讀(A3)", "畢業生修讀學術倫理教育課程人數及比率-修習比率(%)", "學位論文-公開件數(C1)", "學位論文-延後公開件數(C2)", "學位論文-不公開件數(C3)", "學位論文-延後及不公開比率(%)", "學位論文考試委員人次-符合各學位考試委員職級之教師或院士(E)", "學位論文考試委員人次-有博士學位且學術有成就(F)", "學位論文考試委員人次-屬稀少或特殊性考試委員(G)", "學位論文考試委員人次-遴聘稀少或特殊條件之考試委員人次比率(%)"],
+                ["113", "0022", "國立臺灣科技大學", "人文社會學院", "01116002", "數位學習與教育研究所", "博士班", "", "3", "3", "0", "0", "100%", "2", "1", "0", "33.33%", "15", "0", "0", "79228162514264337593543950335"],
+                [],
+                ["統計說明", "footer"],
+            ]);
+
+        var persistence = new RecordingPersistence();
+        var outcome = SirdGraudatedMasterAndDoctorateThesisImporter.CreateDefault(
+                persistence,
+                new ResolvedUniversityKeyResolver(new Dictionary<string, string> { ["0022"] = "UNI-0022" }),
+                new ResolvedEduSystemResolver(byName: new Dictionary<string, string>
+                {
+                    ["博士班"] = "SYSDET-RD1",
+                }))
+            .Import(new SirdGraudatedMasterAndDoctorateThesisImportRequest(
+                path,
+                "學2-4",
+                true,
+                "json",
+                SirdGraudatedMasterAndDoctorateThesisPersistenceTarget.Json));
+
+        Assert.False(outcome.Success);
+        var issue=Assert.Single(outcome.Issues);
+        Assert.Equal(("InvalidMetricValue",2,"ExaminationCommitteeH"),(issue.Code,issue.SourceRowNumber,issue.Field));
+        Assert.DoesNotContain(outcome.StageTraces,t=>t.Stage is "ShapeTarget" or "PrepareWrite" or "Commit");
+        Assert.Null(persistence.LastWritePlan);
     }
 
     /// <summary>

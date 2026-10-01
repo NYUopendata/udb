@@ -1,0 +1,89 @@
+{
+  "profiles": [
+    {
+      "mode": "hedb",
+      "sourceRows": 3667,
+      "masterRows": 3667,
+      "detailRows": 47671,
+      "sourceSha256": "17ebd7304cb0693a88d0e0914edab1612f02ff9986ff961d2ffc12baebe2e72a",
+      "normalizedSha256": "528e36643936774cbb1d216004b3d1de8d122a03eb6dc4dad83a82e8d8b5a0e1",
+      "lexicalMatrix": "PASS",
+      "wholeBeforeAfterPlan": "PASS"
+    },
+    {
+      "mode": "tvedb",
+      "sourceRows": 949,
+      "masterRows": 949,
+      "detailRows": 12337,
+      "sourceSha256": "564c72c1b71841da009a9fc70d11d05525b900ec2a671ed5ca0a87ded2632460",
+      "normalizedSha256": "01bbdb83a0f90d8cfeba81655c6697fa75f7bb3280b54eadb9f95ea29735a52b",
+      "lexicalMatrix": "PASS",
+      "wholeBeforeAfterPlan": "PASS"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "before",
+      "masterRows": 4616,
+      "detailRows": 60008,
+      "sequence": 64624,
+      "numericSums": {
+        "A": "60872.000",
+        "A1": "58994.000",
+        "A2": "1267.000",
+        "A3": "612.000",
+        "B": "449680.240",
+        "C1": "49797.000",
+        "C2": "11050.000",
+        "C3": "26.000",
+        "D": "57066.750",
+        "E": "203314.000",
+        "F": "7978.000",
+        "G": "1134.000",
+        "H": "2343.800"
+      },
+      "allFieldsAndParentKeys": "PASS"
+    },
+    {
+      "phase": "after",
+      "masterRows": 9232,
+      "detailRows": 120016,
+      "sequence": 129248,
+      "numericSums": {
+        "A": "121744.000",
+        "A1": "117988.000",
+        "A2": "2534.000",
+        "A3": "1224.000",
+        "B": "899360.480",
+        "C1": "99594.000",
+        "C2": "22100.000",
+        "C3": "52.000",
+        "D": "114133.500",
+        "E": "406628.000",
+        "F": "15956.000",
+        "G": "2268.000",
+        "H": "4687.600"
+      },
+      "allFieldsAndParentKeys": "PASS"
+    }
+  ],
+  "schema": "PASS",
+  "columns": [
+    16,
+    7
+  ],
+  "formalReference": "NOT_RUN",
+  "negative": {
+    "actualSecondBulkJointRollback": "PASS",
+    "schoolAndSystemFailStop": "PASS",
+    "referenceScopeRestore": "PASS",
+    "allTargetSchemaSequenceHashUnchanged": "PASS",
+    "snapshotSha256": {
+      "master-db": "985181bc954ea9849c0aa9e11c8b1b0f88793aea14d5141ce803a23ccd2cce18",
+      "detail-db": "228ac9c3085cde303b5ceeacde562ee4a75cca49cd64f0c3f71adb19e036a24f",
+      "master-schema": "85b95b097aa0ba2e0dd3a5e31e60c3002131451681ee823fc18191c8979f53ab",
+      "detail-schema": "efe03d5c0afbd5dec638653b178bf0f9d2a37ff2dd2c75ed995335e0694de359",
+      "metadata": "25a6987e46904804b3346d1ee029a1cbe2583bca47052745513e9024a7424783"
+    }
+  }
+}

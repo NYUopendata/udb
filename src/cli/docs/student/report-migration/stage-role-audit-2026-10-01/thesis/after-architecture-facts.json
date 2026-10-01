@@ -1,0 +1,179 @@
+{
+  "engine": "Roslyn IInvocationOperation / IObjectCreationOperation / IMethodReferenceOperation",
+  "roslynVersion": "5.0.0.0",
+  "sourceRevision": "8c8008624f2283348a5a26e569926399cf1d1cef",
+  "rawGraphSha256": "a72112fb6c052144425df42308f7106a0d705022b3491892a6cc3dfee1e0dd4c",
+  "compilation": [
+    {
+      "project": "IP.Report.Domain",
+      "files": 7,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Cli",
+      "files": 467,
+      "compilationErrors": 0
+    },
+    {
+      "project": "IPWeb.AccountingImport.Contracts",
+      "files": 38,
+      "compilationErrors": 0
+    }
+  ],
+  "diagnostics": [],
+  "studentPipelines": 26,
+  "roleBindings": 182,
+  "factsSummary": {
+    "queryInPureRules": 0,
+    "shapeWrapsRulesRows": 6,
+    "shapeCallsValueParser": 0
+  },
+  "pipelines": [
+    {
+      "pipeline": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisSeedPipeline",
+      "roles": {
+        "ReadSource": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisReadSourceStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisImportRequest",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisSourceWorkbook",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 12,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidationIssue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWorksheetRow",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>",
+            "string"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisHeaderMapBuilder"
+          ]
+        },
+        "Validate": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisValidateStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 36,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidationIssue",
+            "System.Collections.Generic.Dictionary<TKey, TValue>",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": [
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisHeaderMapBuilder"
+          ]
+        },
+        "ApplyBusinessRules": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook",
+          "output": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 79,
+          "constructedTypes": [
+            "IP.Report.Domain.Shared.UniversityCode",
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult",
+            "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisImportException",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisRawRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisRuledRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisValidationIssue",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Accounting.IUniversityKeyResolver.Resolve(System.String,System.Int32)",
+              "file": null,
+              "line": null
+            },
+            {
+              "symbol": "M:IPWeb.AccountingImport.Cli.Student.ISirdGraudatedMasterAndDoctorateThesisEduSystemResolver.Resolve(System.String,System.String,System.Int32)",
+              "file": null,
+              "line": null
+            }
+          ],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ShapeTarget": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisShapeTargetStage",
+          "input": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisBatch",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 336,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisBatch",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisDetailValue",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisRow",
+            "System.Collections.Generic.List<T>"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "PrepareWrite": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisPrepareWriteStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisBatch",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWritePlan",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 389,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWritePlan",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWritePlanDetailRow",
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWritePlanMasterRow"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "Commit": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisCommitStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisWritePlan",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisCommitResult",
+          "boundary": "Effect",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 456,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisCommitResult"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        },
+        "ProjectResult": {
+          "stage": "IPWeb.AccountingImport.Cli.Student.SirdGraudatedMasterAndDoctorateThesisProjectResultStage",
+          "input": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisCommitResult",
+          "output": "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisImportOutcome",
+          "boundary": "Pure",
+          "file": "src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisPipelineStages.cs",
+          "line": 482,
+          "constructedTypes": [
+            "IPWeb.AccountingImport.Contracts.Student.SirdGraudatedMasterAndDoctorateThesisImportOutcome"
+          ],
+          "queryCalls": [],
+          "parserCalls": [],
+          "publicBusinessHelpers": []
+        }
+      },
+      "facts": {
+        "queryInPureRules": false,
+        "shapeWrapsRulesRows": false,
+        "shapeCallsValueParser": false
+      },
+      "sourceSha256": "f1d188712f8e6abdd6042230939b76483b8ea0022d18196a59f590c84e57c58c"
+    }
+  ],
+  "limitations": "Includes deferred call expressions as lexical evidence; interface dispatch, domain vs target semantics and helper necessity require independent code/contract review; wrapper finding alone is not verdict."
+}

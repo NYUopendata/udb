@@ -4,6 +4,8 @@ using Infrastructure.Seed.Errors.ServiceErrors;
 using IPWeb.AccountingImport.Cli.Accounting;
 using IPWeb.AccountingImport.Contracts.Governance;
 using IPWeb.AccountingImport.Contracts.Student;
+using System.Globalization;
+using IP.Report.Domain.Shared;
 
 namespace IPWeb.AccountingImport.Cli.Student;
 
@@ -84,17 +86,17 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage
     public SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult Execute(
         SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook input)
     {
-        var rows = new List<SirdGraudatedMasterAndDoctorateThesisRow>();
+        var rows = new List<SirdGraudatedMasterAndDoctorateThesisRuledRow>();
         var issues = new List<SirdGraudatedMasterAndDoctorateThesisValidationIssue>();
-        var dataSource = SirdGraudatedMasterAndDoctorateThesisValueParser.InferDataSource(input.Source.FilePath);
+        var dataSource = InferDataSource(input.Source.FilePath);
 
         foreach (var row in input.Source.Rows)
         {
             try
             {
                 var raw = ReadRawRow(row, input.HeaderMap);
-                var year = SirdGraudatedMasterAndDoctorateThesisValueParser.ParseYear(raw.Year, raw.SourceRowNumber);
-                var universityId = SirdGraudatedMasterAndDoctorateThesisValueParser.NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
+                var year = ParseYear(raw.Year, raw.SourceRowNumber);
+                var universityId = NormalizeUniversityId(raw.UniversityId, raw.SourceRowNumber);
                 var universityKey = universityKeyResolver.Resolve(universityId, raw.SourceRowNumber);
                 if (string.IsNullOrWhiteSpace(universityKey))
                 {
@@ -105,18 +107,30 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage
                 }
 
                 var resolvedSystem = eduSystemResolver.Resolve(raw.EducationSystemCode, raw.EducationSystemName, raw.SourceRowNumber);
-                rows.Add(new SirdGraudatedMasterAndDoctorateThesisRow(
+                rows.Add(new SirdGraudatedMasterAndDoctorateThesisRuledRow(
                     raw.SourceRowNumber,
                     year,
                     dataSource,
                     universityId,
                     universityKey,
-                    SirdGraudatedMasterAndDoctorateThesisValueParser.NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.CollegeName),
-                    SirdGraudatedMasterAndDoctorateThesisValueParser.NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.DepartmentId),
-                    SirdGraudatedMasterAndDoctorateThesisValueParser.NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.DepartmentName),
+                    NormalizeRequiredText(raw.CollegeName, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.CollegeName),
+                    NormalizeRequiredText(raw.DepartmentId, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.DepartmentId),
+                    NormalizeRequiredText(raw.DepartmentName, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.DepartmentName),
                     resolvedSystem.Key,
-                    SirdGraudatedMasterAndDoctorateThesisValueParser.NormalizeGroupingOrDash(raw.Grouping),
-                    SirdGraudatedMasterAndDoctorateThesisValueParser.BuildDetails(raw, raw.SourceRowNumber)));
+                    NormalizeGroupingOrDash(raw.Grouping),
+                    ParseMetricOrZero(raw.GraudatedCount, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.GraudatedCount, percentage: false),
+                    ParseMetricOrZero(raw.AcademicResearchEthicsEducationA1, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.AcademicResearchEthicsEducationA1, percentage: false),
+                    ParseMetricOrZero(raw.AcademicResearchEthicsEducationA2, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.AcademicResearchEthicsEducationA2, percentage: false),
+                    ParseMetricOrZero(raw.AcademicResearchEthicsEducationA3, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.AcademicResearchEthicsEducationA3, percentage: false),
+                    ParseMetricOrZero(raw.AcademicResearchEthicsEducationB, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.AcademicResearchEthicsEducationB, percentage: true),
+                    ParseMetricOrZero(raw.ThesisC1, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ThesisC1, percentage: false),
+                    ParseMetricOrZero(raw.ThesisC2, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ThesisC2, percentage: false),
+                    ParseMetricOrZero(raw.ThesisC3, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ThesisC3, percentage: false),
+                    ParseMetricOrZero(raw.ThesisD, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ThesisD, percentage: true),
+                    ParseMetricOrZero(raw.ExaminationCommitteeE, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ExaminationCommitteeE, percentage: false),
+                    ParseMetricOrZero(raw.ExaminationCommitteeF, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ExaminationCommitteeF, percentage: false),
+                    ParseMetricOrZero(raw.ExaminationCommitteeG, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ExaminationCommitteeG, percentage: false),
+                    ParseMetricOrZero(raw.ExaminationCommitteeH, raw.SourceRowNumber, SirdGraudatedMasterAndDoctorateThesisField.ExaminationCommitteeH, percentage: true)));
             }
             catch (SirdGraudatedMasterAndDoctorateThesisImportException ex)
             {
@@ -195,6 +209,116 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage
             ? row.Cells[index].Trim()
             : string.Empty;
 
+    private static string ParseYear(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Replace("學年度", string.Empty, StringComparison.Ordinal).Trim();
+        if (int.TryParse(normalized, NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+        {
+            return normalized;
+        }
+
+        throw new SirdGraudatedMasterAndDoctorateThesisImportException(
+        [
+            new("InvalidYear", $"Invalid year '{rawValue}'.", rowNumber, SirdGraudatedMasterAndDoctorateThesisField.Year.ToString()),
+        ]);
+    }
+
+    private static string NormalizeUniversityId(string rawValue, int rowNumber)
+    {
+        var normalized = rawValue.Trim();
+        if (string.IsNullOrWhiteSpace(normalized))
+        {
+            throw new SirdGraudatedMasterAndDoctorateThesisImportException(
+            [
+                new("MissingUniversityId", "University id is required.", rowNumber, SirdGraudatedMasterAndDoctorateThesisField.UniversityId.ToString()),
+            ]);
+        }
+
+        return UniversityCode.FromText(normalized);
+    }
+
+    private static string NormalizeRequiredText(
+        string rawValue,
+        int rowNumber,
+        SirdGraudatedMasterAndDoctorateThesisField field)
+    {
+        var normalized = rawValue.Trim();
+        if (!string.IsNullOrWhiteSpace(normalized))
+        {
+            return normalized;
+        }
+
+        throw new SirdGraudatedMasterAndDoctorateThesisImportException(
+        [
+            new("MissingCellValue", $"Missing required value for {field}.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string NormalizeGroupingOrDash(string rawValue)
+        => string.IsNullOrWhiteSpace(rawValue)
+            ? "-"
+            : rawValue.Trim();
+
+    private static decimal ParseMetricOrZero(
+        string rawValue,
+        int rowNumber,
+        SirdGraudatedMasterAndDoctorateThesisField field,
+        bool percentage)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue))
+        {
+            return 0m;
+        }
+
+        var normalized = rawValue.Replace(",", string.Empty, StringComparison.Ordinal).Trim();
+        var containsPercent = normalized.Contains('%', StringComparison.Ordinal);
+        if (containsPercent)
+        {
+            normalized = normalized.Replace("%", string.Empty, StringComparison.Ordinal);
+        }
+
+        if (decimal.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) &&
+            value >= 0m && (!percentage || containsPercent || value <= decimal.MaxValue / 100m))
+        {
+            if (percentage && !containsPercent)
+            {
+                value *= 100m;
+            }
+
+            var rounded = Math.Round(value, 3, MidpointRounding.AwayFromZero);
+            if (rounded <= 9999999.999m)
+            {
+                return rounded;
+            }
+        }
+
+        throw new SirdGraudatedMasterAndDoctorateThesisImportException(
+        [
+            new("InvalidMetricValue", $"Invalid metric value '{rawValue}'.", rowNumber, field.ToString()),
+        ]);
+    }
+
+    private static string InferDataSource(string filePath)
+    {
+        var normalized = Path.GetFullPath(filePath).Trim();
+        if (normalized.Contains("高教", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("校庫", StringComparison.OrdinalIgnoreCase))
+        {
+            return "HEDB";
+        }
+
+        if (normalized.Contains("技職", StringComparison.OrdinalIgnoreCase) ||
+            normalized.Contains("技專", StringComparison.OrdinalIgnoreCase))
+        {
+            return "TVEDB";
+        }
+
+        throw new SirdGraudatedMasterAndDoctorateThesisImportException(
+        [
+            new("UnsupportedDataSource", $"Cannot infer data source from '{filePath}'.", null, null),
+        ]);
+    }
+
     ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult> IStage<SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook, ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult>>.Execute(
         SirdGraudatedMasterAndDoctorateThesisValidatedSourceWorkbook input)
         => SirdGraudatedMasterAndDoctorateThesisSeedStageExecution.Execute(
@@ -215,7 +339,38 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisShapeTargetStage(
     : IShapeTargetStage<SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult, SirdGraudatedMasterAndDoctorateThesisBatch>
 {
     public SirdGraudatedMasterAndDoctorateThesisBatch Execute(SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult input)
-        => new(input.Rows, input.UniversityResolutionMode, input.EducationSystemResolutionMode);
+    {
+        var masters = input.Rows.Select(row => new SirdGraudatedMasterAndDoctorateThesisRow(
+            row.SourceRowNumber,
+            row.Year,
+            row.DataSource,
+            row.UniversityId,
+            row.UniversityKey,
+            row.CollegeName,
+            row.DepartmentId,
+            row.DepartmentName,
+            row.EducationSystemId,
+            row.Grouping)).ToArray();
+        var details = new List<SirdGraudatedMasterAndDoctorateThesisDetailValue>(input.Rows.Count * 13);
+        for (var parentIndex = 0; parentIndex < input.Rows.Count; parentIndex++)
+        {
+            var row = input.Rows[parentIndex];
+            details.Add(new(parentIndex, "GraudatedCount", "A", row.GraudatedCount));
+            details.Add(new(parentIndex, "AcademicResearchEthicsEducation", "A1", row.AcademicResearchEthicsEducationA1));
+            details.Add(new(parentIndex, "AcademicResearchEthicsEducation", "A2", row.AcademicResearchEthicsEducationA2));
+            details.Add(new(parentIndex, "AcademicResearchEthicsEducation", "A3", row.AcademicResearchEthicsEducationA3));
+            details.Add(new(parentIndex, "AcademicResearchEthicsEducation", "B", row.AcademicResearchEthicsEducationB));
+            details.Add(new(parentIndex, "Thesis", "C1", row.ThesisC1));
+            details.Add(new(parentIndex, "Thesis", "C2", row.ThesisC2));
+            details.Add(new(parentIndex, "Thesis", "C3", row.ThesisC3));
+            details.Add(new(parentIndex, "Thesis", "D", row.ThesisD));
+            details.Add(new(parentIndex, "ExaminationCommittee", "E", row.ExaminationCommitteeE));
+            details.Add(new(parentIndex, "ExaminationCommittee", "F", row.ExaminationCommitteeF));
+            details.Add(new(parentIndex, "ExaminationCommittee", "G", row.ExaminationCommitteeG));
+            details.Add(new(parentIndex, "ExaminationCommittee", "H", row.ExaminationCommitteeH));
+        }
+        return new(masters, details, input.UniversityResolutionMode, input.EducationSystemResolutionMode);
+    }
 
     ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBatch> IStage<SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult, ErrorCollection<SirdGraudatedMasterAndDoctorateThesisBatch>>.Execute(
         SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult input)
@@ -225,7 +380,7 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisShapeTargetStage(
             input,
             RequiredContext(),
             static source => source.Rows.Count,
-            static output => output.Rows.Count);
+            static output => output.Rows.Count + output.DetailRows.Count);
 
     private SirdGraudatedMasterAndDoctorateThesisSeedPipelineContext RequiredContext()
         => context ?? throw new InvalidOperationException("Seed pipeline context is required for direct Seed execution.");
@@ -258,17 +413,15 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisPrepareWriteStage(
             TransactionUserKey: "Robot",
             TransactionUserSerialKey: 1)).ToArray();
 
-        var detailRows = input.Batch.Rows
-            .Select((row, rowIndex) => new { row.Details, MasterKey = masterRows[rowIndex].TemporaryMasterKey })
-            .SelectMany(item => item.Details.Select(detail => (item.MasterKey, detail)))
-            .Select((item, index) => new SirdGraudatedMasterAndDoctorateThesisWritePlanDetailRow(
+        var detailRows = input.Batch.DetailRows
+            .Select((detail, index) => new SirdGraudatedMasterAndDoctorateThesisWritePlanDetailRow(
                 RptSeq: index,
                 TemporaryDetailKey: $"DRYRUN-SIRD-THESIS-D-{index + 1:000000}",
                 GraudatedThesisDetailSerialKey: 1,
-                TemporaryMasterKey: item.MasterKey,
-                DataType: item.detail.DataType,
-                DataItem: item.detail.DataItem,
-                Value: item.detail.Value))
+                TemporaryMasterKey: masterRows[detail.ParentIndex].TemporaryMasterKey,
+                DataType: detail.DataType,
+                DataItem: detail.DataItem,
+                Value: detail.Value))
             .ToArray();
 
         return new SirdGraudatedMasterAndDoctorateThesisWritePlan(
@@ -292,7 +445,7 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisPrepareWriteStage(
                 input,
                 pipelineContext.Request.Target == SirdGraudatedMasterAndDoctorateThesisPersistenceTarget.Json),
             pipelineContext,
-            static source => source.Batch.Rows.Count,
+            static source => source.Batch.Rows.Count + source.Batch.DetailRows.Count,
             static output => output.MasterRows.Count + output.DetailRows.Count);
     }
 
@@ -361,7 +514,7 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisProjectResultStage(
 }
 
 public sealed record SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult(
-    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisRow> Rows,
+    IReadOnlyList<SirdGraudatedMasterAndDoctorateThesisRuledRow> Rows,
     string UniversityResolutionMode,
     string EducationSystemResolutionMode);
 

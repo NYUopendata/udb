@@ -1,9 +1,9 @@
 # CLI Contracts Changelog
 
 Document metadata:
-- Version: 1.93.0
+- Version: 1.94.0
 - Status: implemented
-- Last updated: 2026-10-01
+- Last updated: 2026-10-02
 - Changelog:
   - 1.87.0 / 2026-10-01: Corrected suspension/dropout JSON artifact identity and added regression coverage.
   - 1.86.0 / 2026-10-01: Added in-student contract with faithful converter defaults, fixed eight legacy codes and zero-row preservation.
@@ -1210,3 +1210,7 @@ Rules sourcegrain→Shape detail與universitysummary→Prepare technicalplan；p
 ## 1.93.0 / 2026-10-01 SIRD source role amendment
 
 Participation1.1.0／Cooperation0.2.0／College1.1.0：Rules來源粒度與Shape四列或忠實1:1，stage-private parser，readonly QueryService exactSQL，checkedMAXoffset／nullablemodel對齊及cooperation Int32邊界structuredissue。Contract及QA先行，未填充或驗收前不簽PASS。
+
+## student.sird_graudated_master_and_doctorate_thesis.import
+
+- 1.1.0 / 2026-10-02：Rules來源十三具名metrics、Shape主明細平坦集合與ParentIndex，privateparser／report-owned readonly QueryDTO，保留原百分比與name-first lookup，明示decimal／checked offset容量失敗修正。

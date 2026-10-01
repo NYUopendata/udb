@@ -4,11 +4,16 @@ kind: cli_import_contract
 display_key: student_sird_graudated_master_and_doctorate_thesis_import
 metadata:
   created_date: "2026-05-27"
-  version: "1.0.1"
+  version: "1.1.0"
   status: implemented
   reviewers: []
   changelog_ref: CHANGELOG.md#studentsird_graudated_master_and_doctorate_thesisimport
   changelog:
+    - version: "1.1.0"
+      date: "2026-10-02"
+      category: role_boundary_correction
+      change_set: source_metrics_shape_parent_details_private_parser_readonly_query_checked_offsets_and_decimal_capacity
+      binding_ref: narratives/student-sird-graudated-master-and-doctorate-thesis.md#version-110
     - version: "1.0.0"
       date: "2026-05-27"
       category: initial
@@ -232,6 +237,16 @@ normalization:
     - column: 單位類別
       rationale: HEDB source retains the research-institute discriminator for provenance, but neither target table stores this column.
 pipeline:
+  roles:
+    ReadSource: effect_workbook_only
+    Validate: pure_headers_and_source_structure
+    ApplyBusinessRules: effect_one_source_grain_with_thirteen_named_metrics_and_original_readonly_lookup_order
+    ShapeTarget: pure_one_master_and_thirteen_flat_details_with_parent_index_source_major
+    PrepareWrite: pure_technical_row_indexes_placeholders_audit_and_parent_key_substitution_only
+    Commit: effect_original_key_allocation_max_offsets_and_joint_transaction
+    ProjectResult: pure_outcome
+  parser_policy: report_only_conversions_private_in_ApplyBusinessRules_no_alternate_entry
+  query_policy: report_owned_readonly_DTO_name_first_code_fallback_same_connection_exact_original_SQL
   runtime_contract_ref: accounting.cli_runtime.environment
   runtime_mode: infrastructure_seed_data_pipeline_direct
   stage_order:
@@ -306,6 +321,12 @@ rules:
       - data_type: ExaminationCommittee
         item: H
         source_header: 遴聘稀少或特殊條件之考試委員人次比率(%)(H)
+  numeric_capacity:
+    detail_sql_type: decimal_10_3
+    accepted_range_after_original_rounding: 0_to_9999999_999
+    percent_multiplication_overflow: structured_InvalidMetricValue_original_row_and_field
+    rounded_capacity_overflow: structured_InvalidMetricValue_original_row_and_field
+    valid_percentage_semantics: original_percent_fraction_blank_scientific_notation_and_away_from_zero_rounding_unchanged
   percentage_columns:
     columns:
       - 修習比率(%)(B)
@@ -347,6 +368,8 @@ persistence:
       detail_table:
         source: write_plan_zero_based_placeholder
         sql_offset: select_max_rpt_seq_plus_one_on_detail_table
+  offset_capacity: checked_addition_for_master_and_detail_materialization_before_any_bulk
+  materialization_boundary: both_DataTables_complete_before_either_bulk
   table_columns:
     primary_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisMaster.md
     detail_table_ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/GraudatedMasterAndDoctorateThesisDetail.md
@@ -390,6 +413,7 @@ acceptance_db:
       object_role: education_system_lookup
       required_by_callsite: true
       callsite_refs:
+        - src/cli/src/IPWeb.AccountingImport.Cli/Queries/SirdGraudatedMasterAndDoctorateThesisReferenceQueryService.cs
         - src/cli/src/IPWeb.AccountingImport.Cli/Student/SirdGraudatedMasterAndDoctorateThesisResolvers.cs
       ddl_source: Docs/ERD/HEIP_114_PRODUCTION/tables/SYS_SYSTEM_DET.md
       seed_source: deterministic_minimum_reference_rows_plus_slice_specific_system_names_and_codes
@@ -444,6 +468,7 @@ quality:
 
 architecture_conformance:
   contract_ref: student.stage_role_conformance
-  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/
+  review_packet: ../student/report-migration/stage-role-audit-2026-10-01/thesis/
   effect_correction: ApplyBusinessRules_query_ports_are_Effect
-  value_policy: no_query_predicate_numeric_row_order_or_persistence_change
+  value_policy: valid_values_query_predicates_row_order_and_original_transaction_strategy_preserved_except_explicit_capacity_failure_corrections
+  current_source_pins: ../student/report-migration/stage-role-audit-2026-10-01/thesis/source-manifests.json

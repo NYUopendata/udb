@@ -1,4 +1,5 @@
 using System.Data;
+using IPWeb.AccountingImport.Cli.Accounting;
 using System.Text.Json;
 using IPWeb.AccountingImport.Cli.Infrastructure.Database;
 using IPWeb.AccountingImport.Cli.Infrastructure.Persistence;
@@ -82,7 +83,7 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisTests
             ExaminationCommitteeG: "0",
             ExaminationCommitteeH: "");
 
-        var details = SirdGraudatedMasterAndDoctorateThesisValueParser.BuildDetails(raw, raw.SourceRowNumber);
+        var details = new SirdGraudatedMasterAndDoctorateThesisShapeTargetStage().Execute(RunRules(raw, "/tmp/高教/input.xlsx")).DetailRows;
 
         Assert.Equal(13, details.Count);
         Assert.Equal(9m, details.Single(static detail => detail.DataItem == "A").Value);
@@ -100,18 +101,10 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisTests
     {
         Assert.Equal(
             3.85m,
-            SirdGraudatedMasterAndDoctorateThesisValueParser.ParseMetricOrZero(
-                "3.85E-2",
-                35,
-                SirdGraudatedMasterAndDoctorateThesisField.ThesisD,
-                percentage: true));
+            ParsePercentageThroughRules("3.85E-2"));
         Assert.Equal(
             8.99m,
-            SirdGraudatedMasterAndDoctorateThesisValueParser.ParseMetricOrZero(
-                "8.9899999999999994E-2",
-                71,
-                SirdGraudatedMasterAndDoctorateThesisField.ExaminationCommitteeH,
-                percentage: true));
+            ParsePercentageThroughRules("8.9899999999999994E-2"));
     }
 
     /// <summary>
@@ -120,11 +113,11 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisTests
     [Fact]
     public void Infer_data_source_uses_full_path_tokens_and_rejects_ambiguous_filename()
     {
-        Assert.Equal("HEDB", SirdGraudatedMasterAndDoctorateThesisValueParser.InferDataSource("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx"));
-        Assert.Equal("TVEDB", SirdGraudatedMasterAndDoctorateThesisValueParser.InferDataSource("/mnt/openinfo/114/技專/學生類.xlsx"));
+        Assert.Equal("HEDB", InferDataSourceThroughRules("/mnt/openinfo/114/校庫/114【校庫】學生類.xlsx"));
+        Assert.Equal("TVEDB", InferDataSourceThroughRules("/mnt/openinfo/114/技專/學生類.xlsx"));
 
         var ex = Assert.Throws<SirdGraudatedMasterAndDoctorateThesisImportException>(
-            () => SirdGraudatedMasterAndDoctorateThesisValueParser.InferDataSource("學生類.xlsx"));
+            () => InferDataSourceThroughRules("學生類.xlsx"));
         Assert.Equal("UnsupportedDataSource", ex.Issues.Single().Code);
     }
 
@@ -340,6 +333,21 @@ public sealed class SirdGraudatedMasterAndDoctorateThesisTests
             MasterRows: masterRows,
             DetailRows: detailRows);
     }
+
+    private static SirdGraudatedMasterAndDoctorateThesisRawRow BasicRaw(string percentage = "0")
+        => new(1,"113","0001","院","D1","系","RD1","博士班","","0","0","0","0","0","0","0","0",percentage,"0","0","0","0");
+    private static decimal ParsePercentageThroughRules(string raw)
+        => new SirdGraudatedMasterAndDoctorateThesisShapeTargetStage().Execute(RunRules(BasicRaw(raw),"/tmp/高教/input.xlsx")).DetailRows.Single(d=>d.DataItem=="D").Value;
+    private static string InferDataSourceThroughRules(string path) => RunRules(BasicRaw(),path).Rows[0].DataSource;
+    private static SirdGraudatedMasterAndDoctorateThesisBusinessRulesResult RunRules(SirdGraudatedMasterAndDoctorateThesisRawRow raw,string path)
+    {
+        var fields=Enum.GetValues<SirdGraudatedMasterAndDoctorateThesisField>();
+        var cells=fields.Select(f=>(string)raw.GetType().GetProperty(f.ToString())!.GetValue(raw)!).ToArray();
+        var workbook=new SirdGraudatedMasterAndDoctorateThesisSourceWorkbook(path,"test",fields.Select(f=>f.ToString()).ToArray(),[new(raw.SourceRowNumber,cells)],"flat");
+        return new SirdGraudatedMasterAndDoctorateThesisApplyBusinessRulesStage(new Schools(),new Systems()).Execute(new(workbook,fields.Select((f,i)=>(f,i)).ToDictionary(x=>x.f,x=>x.i)));
+    }
+    private sealed class Schools:IUniversityKeyResolver {public string Mode=>"Legacy";public string Resolve(string id,int row)=>"UNI-"+id;}
+    private sealed class Systems:ISirdGraudatedMasterAndDoctorateThesisEduSystemResolver {public string Mode=>"Dapper";public ResolvedEduSystem Resolve(string? code,string name,int row)=>new("SYSDET240001","RD1","博士班");}
 
     private sealed class StubSqlSysSequenceService : ISysSequenceService
     {

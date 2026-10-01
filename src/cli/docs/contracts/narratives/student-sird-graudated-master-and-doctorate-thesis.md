@@ -1,11 +1,12 @@
 # SirdGraudatedMasterAndDoctorateThesis narrative
 
 Document metadata:
-- Version: 1.0.0
+- Version: 1.1.0
 - Status: implemented
-- Last updated: 2026-05-27
+- Last updated: 2026-10-02
 - Contract binding: `../student-sird-graudated-master-and-doctorate-thesis.contract.yaml`
 - Changelog:
+  - 1.1.0 / 2026-10-02: source-grain rules, Shape parent/detail collections, private conversion, readonly query boundary and explicit numeric/offset capacity failures.
   - 1.0.0 / 2026-05-27: Added the student thesis CLI slice contract for `學2-4` + `學20-3`.
 
 ## Version 1.0.0
@@ -134,3 +135,15 @@ Acceptance DB 需要保留真實 HEDB codes `RD1`, `RM1`, `RNM2`，讓：
 ## 2026-10-01 Stage effect amendment 1.0.1
 
 ApplyBusinessRules依既有query ports讀取校／學制／period／master為Effect；ShapeTarget與PrepareWrite維持Pure。既有Seed泛型設計可以承接，無新增編排/helper/lookup。這次效果宣告修正不改數值、filter、source order、schema或Commit。完整role審查與後續Shape分工修正見student-stage-role-conformance.contract.yaml及stage-role-audit packet。
+
+## Version 1.1.0
+
+七階段Seed與泛型接線保留。Rules每來源一個ruled row，十三個具名decimal metrics保留原欄位、順序、blank/percent/fraction/scientific與round3規則；不建立DataType/DataItem或父子target。Shape產一個master及十三個平坦detail，detail帶零基ParentIndex連到同批master；source-major且zeros保留。Prepare只為已有兩集合配置各自索引、temporarykeys、serial/audit，按ParentIndex取master placeholder；沒有SelectMany展detail或metric分類。現有Row成master target，Batch含Rows及DetailRows，屬既有stage型別組合空間，artifact外部writePlan不變。
+
+公開report-only parser無必要額外入口，轉為Rules private。學制lookup使用報表owned readonlyQueryDTO，保留原同connection name-first／blank或missingkey後code-fallback、原SQL及row/field錯誤。HeaderMapBuilder為Reader/Validate共同純結構仍保留，不依static修飾詞判錯。
+
+已觀測數值失敗路徑：合法非負decimal可能在百分比乘100時Overflow漏Unexpected，或round後超DECIMAL(10,3)到Commit才失敗。限定在原round3後0..9999999.999，原合法值與大於100的百分比不新設限制；超界回原row/field InvalidMetricValue。SQL原MAX(RptSeq)+1、序號key分配及兩Bulk transaction不變，只將兩offset加法checked在所有模型建立前攔overflow。
+
+本輪source為core第三次HEDB／TVEDB原xlsx，3667／949、23／21欄，raw與normalizedhash、slice範圍、blank synthetic grouping在thesis source-manifests固定。歷史07ec／0eee來源紀錄保留。原完整JSON與DBbaseline先保留；之後fresh Roslyn獨立架構gate才完整green／schema／兩輪DB及实际第二Bulk共同回滾。正式reference仍NOT_RUN，授權source-derived150校／既有SYSDET fixture，未加入runtime mock。
+
+兩DataTable完整materialize後才進任何Bulk；對合法source寫入與原transaction相同，technical detail錯誤提早於寫入。原A/Csubtotal consolewarning不升為validation。13metrics互異與zero、各percentage格式與上界、兩parentassociation及實際第二Bulk共同回滾納入QA。

@@ -1,4 +1,3 @@
-using Dapper;
 using IPWeb.AccountingImport.Cli.Queries;
 using IPWeb.AccountingImport.Contracts.Student;
 
@@ -11,64 +10,22 @@ public interface ISirdGraudatedMasterAndDoctorateThesisEduSystemResolver
     ResolvedEduSystem Resolve(string? educationSystemCode, string educationSystemName, int sourceRowNumber);
 }
 
-public sealed class DapperSirdGraudatedMasterAndDoctorateThesisEduSystemResolver(IDbConnectionFactory connectionFactory)
+public sealed class DapperSirdGraudatedMasterAndDoctorateThesisEduSystemResolver(ISirdGraudatedMasterAndDoctorateThesisReferenceQueryService queryService)
     : ISirdGraudatedMasterAndDoctorateThesisEduSystemResolver
 {
+    public DapperSirdGraudatedMasterAndDoctorateThesisEduSystemResolver(IDbConnectionFactory connectionFactory)
+        : this(new DapperSirdGraudatedMasterAndDoctorateThesisReferenceQueryService(connectionFactory)) { }
+
     public string Mode => "Dapper";
 
     public ResolvedEduSystem Resolve(string? educationSystemCode, string educationSystemName, int sourceRowNumber)
     {
         try
         {
-            using var connection = connectionFactory.CreateConnection();
-
-            var byName = connection.QueryFirstOrDefault<ResolvedEduSystem>(
-                """
-                SELECT TOP 1
-                    SYSTEM_DET_KEY AS [Key],
-                    SCHOOL_SYSTEM AS [Id],
-                    SYSTEM_NAME AS [Name]
-                FROM SYS_SYSTEM_DET
-                WHERE LTRIM(RTRIM(SYSTEM_NAME)) = @Name
-                ORDER BY SYSTEM_DET_KEY
-                """,
-                new { Name = educationSystemName.Trim() });
-
-            if (byName is not null &&
-                !string.IsNullOrWhiteSpace(byName.Key))
+            var resolved = queryService.GetEducationSystem(educationSystemCode, educationSystemName);
+            if (resolved is not null && !string.IsNullOrWhiteSpace(resolved.Key))
             {
-                return byName with
-                {
-                    Key = byName.Key.Trim(),
-                    Id = byName.Id.Trim(),
-                    Name = byName.Name.Trim(),
-                };
-            }
-
-            if (!string.IsNullOrWhiteSpace(educationSystemCode))
-            {
-                var byCode = connection.QueryFirstOrDefault<ResolvedEduSystem>(
-                    """
-                    SELECT TOP 1
-                        SYSTEM_DET_KEY AS [Key],
-                        SCHOOL_SYSTEM AS [Id],
-                        SYSTEM_NAME AS [Name]
-                    FROM SYS_SYSTEM_DET
-                    WHERE LTRIM(RTRIM(SCHOOL_SYSTEM)) = @Code
-                    ORDER BY SYSTEM_DET_KEY
-                    """,
-                    new { Code = educationSystemCode.Trim() });
-
-                if (byCode is not null &&
-                    !string.IsNullOrWhiteSpace(byCode.Key))
-                {
-                    return byCode with
-                    {
-                        Key = byCode.Key.Trim(),
-                        Id = byCode.Id.Trim(),
-                        Name = byCode.Name.Trim(),
-                    };
-                }
+                return new ResolvedEduSystem(resolved.Key.Trim(), resolved.Id.Trim(), resolved.Name.Trim());
             }
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)

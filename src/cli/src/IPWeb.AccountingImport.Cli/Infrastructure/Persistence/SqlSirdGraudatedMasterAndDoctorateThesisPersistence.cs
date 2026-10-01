@@ -30,7 +30,7 @@ public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
         {
             var actualMasterKey = keys[keyIndex++];
             masterRows.Add(new SirdGraudatedMasterAndDoctorateThesisMasterDataModel(
-                RptSeq: masterRow.RptSeq + masterRptSeqOffset,
+                RptSeq: checked(masterRow.RptSeq + masterRptSeqOffset),
                 GraudatedThesisMasterKey: actualMasterKey,
                 GraudatedThesisMasterSerialKey: masterRow.GraudatedThesisMasterSerialKey,
                 Year: masterRow.Year,
@@ -50,7 +50,7 @@ public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
             foreach (var detailRow in detailLookup[masterRow.TemporaryMasterKey])
             {
                 detailRows.Add(new SirdGraudatedMasterAndDoctorateThesisDetailDataModel(
-                    RptSeq: detailRow.RptSeq + detailRptSeqOffset,
+                    RptSeq: checked(detailRow.RptSeq + detailRptSeqOffset),
                     GraudatedThesisDetailKey: keys[keyIndex++],
                     GraudatedThesisDetailSerialKey: detailRow.GraudatedThesisDetailSerialKey,
                     GraudatedThesisMasterKey: actualMasterKey,
@@ -60,8 +60,10 @@ public sealed class SqlSirdGraudatedMasterAndDoctorateThesisPersistence(
             }
         }
 
-        context.BulkInsert(SirdGraudatedMasterAndDoctorateThesisDataTables.CreateMaster(masterRows));
-        context.BulkInsert(SirdGraudatedMasterAndDoctorateThesisDataTables.CreateDetail(detailRows));
+        var masterTable = SirdGraudatedMasterAndDoctorateThesisDataTables.CreateMaster(masterRows);
+        var detailTable = SirdGraudatedMasterAndDoctorateThesisDataTables.CreateDetail(detailRows);
+        context.BulkInsert(masterTable);
+        context.BulkInsert(detailTable);
         context.Commit();
 
         return new SirdGraudatedMasterAndDoctorateThesisPersistenceResult(
